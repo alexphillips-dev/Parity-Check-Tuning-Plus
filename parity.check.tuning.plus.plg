@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.05.01">
+<!ENTITY version "2026.12.05.02">
 <!ENTITY branch "dev">
-<!ENTITY md5 "be74665fd26e2f1c2aa0034c51924543">
-<!ENTITY sha256 "abc7e358595cc052d75a40ef7706feb66058c0cfab1ec7e44d22dcf4cb784566">
+<!ENTITY md5 "a14f62a187863ab1e651ba0e53d9815f">
+<!ENTITY sha256 "cf4d63cd381bb5ac5972c5e8ee98393845c48f7d936dcff3712756d6b6e28f6f">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -17,6 +17,15 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.05.02
+
+- Serialize Assistant starts and validate the observed correction mode, size, and offset before claiming a bounded check. Retain stop ownership while native state is unavailable.
+- Keep Assistant diagnostics separate from later full checks. Reject reversed or equal percentage endpoints and disable Check on stopped arrays.
+- Save Plus history in private annotations merged into the History view. Preserve concurrent native records and suppress duplicate notices after verified delivery.
+- Keep Custom schedule state under cron control and restore the previous schedule if activation fails. Restore verified automatic pause ownership after an offset restart.
+- Handle unavailable temperature readings in Celsius and Fahrenheit. Render localized read-check labels once.
+- Validate native backup executability before removal. Stage and validate the complete package output set before replacement and check issue links in the selected candidate.
+
 ### 2026.12.05.01
 
 - Limit offset restart to cleanly interrupted full parity/read checks. Match the saved operation and leave active native operations alone. Interrupted Assistant checks keep their diagnostics and end with the array stop.
@@ -248,10 +257,12 @@ chmod 755 "$plugin_dir"/event/*
 for catalog in /usr/local/emhttp/languages/*/paritychecktuningplus.dot; do
   rm -f -- "$catalog"
 done
-ln -sfn "$plugin_dir/&plugin;.php" /usr/local/bin/parity.check.plus
 if [ ! -f "$config_dir/&plugin;.cfg" ]; then
   cp "$plugin_dir/default.cfg" "$config_dir/&plugin;.cfg"
 fi
+echo "&version;" &gt; "$plugin_dir/&plugin;.version"
+"$plugin_dir/&plugin;.php" config
+ln -sfn "$plugin_dir/&plugin;.php" /usr/local/bin/parity.check.plus
 
 # Save each native hook once; updating Plus must preserve the native backup.
 install_hook() {
@@ -284,8 +295,6 @@ elif [ -f /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php ]; then
   install_hook /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php "$plugin_dir/&plugin;.history.php"
 fi
 rm -f "$config_dir/&plugin;.stopping"
-echo "&version;" &gt; "$plugin_dir/&plugin;.version"
-"$plugin_dir/&plugin;.php" config
 echo "Parity Check Tuning Plus &version; installed."
 </INLINE>
 </FILE>
@@ -302,7 +311,14 @@ for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/pari
         if [ ! -f "$hook.&plugin;.orig" ]; then
           echo "Native backup missing for $hook; removal stopped."
           exit 1
-        fi ;;
+        fi
+        case "$hook" in
+          */mdcmd|*/notify)
+            if [ ! -x "$hook.&plugin;.orig" ]; then
+              echo "Native backup is not executable for $hook; removal stopped."
+              exit 1
+            fi ;;
+        esac ;;
     esac
   fi
 done

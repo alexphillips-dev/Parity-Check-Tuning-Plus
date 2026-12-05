@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Build the Plus package reproducibly and refresh local manifest checksums."""
 from pathlib import Path
+from contextlib import contextmanager
 import argparse
 import hashlib
 import io
+import os
 import re
+import shutil
 import tarfile
 import tempfile
 import xml.etree.ElementTree as ET
@@ -64,8 +67,33 @@ def channel_manifest(text, channel):
     return text
 
 
+@contextmanager
+def package_build_lock(root):
+    directory = root / 'build'
+    directory.mkdir(exist_ok=True)
+    with (directory / 'package.lock').open('a+b') as lock:
+        if os.name == 'nt':
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 def build(branch=None, dry_run=False, root=None):
     root = Path(ROOT if root is None else root)
+    if dry_run:
+        return build_candidate(root, branch, True)
+    if branch is not None and branch not in CHANNELS:
+        raise ValueError('Build channel must be dev or main')
+    manifest_channel((root / f'{PLUGIN}.plg').read_text(encoding='utf-8'))
+    with package_build_lock(root):
+        return build_candidate(root, branch, False)
+
+
+def build_candidate(root, branch, dry_run):
     manifest = root / f"{PLUGIN}.plg"
     text = manifest.read_text(encoding="utf-8")
     current = manifest_channel(text)
@@ -80,23 +108,48 @@ def build(branch=None, dry_run=False, root=None):
         print(f'Would build {output.name}: channel {branch}; {len(files)} files; no files changed')
         return
     output.parent.mkdir(exist_ok=True)
-    with tempfile.NamedTemporaryFile(prefix='.'+PLUGIN+'-', suffix='.txz.tmp', dir=output.parent, delete=False) as file:
-        staged = Path(file.name)
-    try:
-        write_archive(staged, files, directories)
-        with tarfile.open(staged) as archive:
+    destinations = [output, output.with_suffix('.md5'), output.with_suffix('.sha256'),
+                    output.with_suffix('.plg'), manifest]
+    for path in destinations:
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise ValueError(f'Invalid package output path: {path}')
+    with tempfile.TemporaryDirectory(prefix='.'+PLUGIN+'-', dir=output.parent) as temporary:
+        staged = [Path(temporary)/f'next-{index}' for index in range(len(destinations))]
+        write_archive(staged[0], files, directories)
+        with tarfile.open(staged[0]) as archive:
             validate_members(archive.getmembers())
-        data = staged.read_bytes()
-        staged.replace(output)
-    finally:
-        if staged.exists(): staged.unlink()
-    for algorithm in ("md5", "sha256"):
-        digest = hashlib.new(algorithm, data).hexdigest()
-        text = re.sub(rf'<!ENTITY {algorithm} "[^"]*">', f'<!ENTITY {algorithm} "{digest}">', text)
-        output.with_suffix(f".{algorithm}").write_text(f"{digest}  {output.name}\n", encoding="utf-8", newline="\n")
-    ET.fromstring(text)
-    manifest.write_text(text, encoding="utf-8", newline="\n")
-    output.with_suffix(".plg").write_text(text, encoding="utf-8", newline="\n")
+        data = staged[0].read_bytes()
+        if output.exists() and output.read_bytes() != data:
+            raise ValueError('This version already has different archive bytes. Select a new version.')
+        for algorithm, path in zip(('md5', 'sha256'), staged[1:3]):
+            digest = hashlib.new(algorithm, data).hexdigest()
+            text = re.sub(rf'<!ENTITY {algorithm} "[^"]*">', f'<!ENTITY {algorithm} "{digest}">', text)
+            path.write_text(f"{digest}  {output.name}\n", encoding='utf-8', newline='\n')
+        ET.fromstring(text)
+        for path in staged[3:]:
+            path.write_text(text, encoding='utf-8', newline='\n')
+
+        # Stage metadata and recovery copies before replacing any destinations.
+        backups = {}
+        for index, path in enumerate(destinations):
+            if path.exists():
+                backup = Path(temporary)/f'previous-{index}'
+                shutil.copy2(path, backup)
+                backups[path] = backup
+        replaced = []
+        try:
+            for source, destination in zip(staged, destinations):
+                if destination in backups and source.read_bytes() == backups[destination].read_bytes():
+                    continue
+                source.replace(destination)
+                replaced.append(destination)
+        except OSError:
+            for destination in reversed(replaced):
+                if destination in backups:
+                    backups[destination].replace(destination)
+                else:
+                    destination.unlink()
+            raise
     print(f"Built {output.name}: channel {branch}; {len(files)} files; SHA256 {hashlib.sha256(data).hexdigest()}")
 
 

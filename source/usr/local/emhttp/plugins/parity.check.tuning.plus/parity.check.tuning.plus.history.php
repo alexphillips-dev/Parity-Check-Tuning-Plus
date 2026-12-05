@@ -22,6 +22,7 @@
 ?>
 <?
 require_once  '/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php';
+require_once PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.history.store.php';
 parityTuningPlusLogger("Parity History invoked");
 extract(parse_plugin_cfg('dynamix',true));
 
@@ -49,7 +50,7 @@ function this_duration($time) {
 }
 
 parityTuningPlusLoggerTesting("Parity History: Checking for records in extended format");
-$lines = @file($log);
+$lines = pctHistoryRows($log);
 $extended = false;
 if ($lines != false) {
   foreach ($lines as $row) {
@@ -69,10 +70,9 @@ parityTuningPlusLoggerTesting("Parity History: records with extended format pres
 <?
 
 
-if (file_exists($log)) {
-  $handle = fopen($log, 'r');
+if ($lines) {
   $lineNumber = 0;
-  while (($row = fgets($handle))!==false) {
+  foreach (array_reverse($lines) as $row) {
 	$lineNumber ++;
 	// workout what format the record it in and handle accordingly
 	parityTuningPlusLoggerTesting("Parity History Record $lineNumber: $row");
@@ -123,7 +123,7 @@ if (file_exists($log)) {
     $action = preg_split('/\s+/',$action);
     switch ($action[0]) {
       case 'recon': $action = in_array($action[1] ?? '',['P','Q']) ? pctT('Parity-Sync') : pctT('Data-Rebuild'); break;
-      case 'check': $action = count($action)>1 ? pctT('Parity-Check') : pctT('Read-Check'); 
+      case 'check': $actionToken = count($action)>1 ? 'Parity-Check' : 'Read-Check';
 	  				$parityTuningPlusAction = preg_split('/\s+/',$parityTuningPlusType);
 					// Determine trigger type
 					switch (strtoupper($parityTuningPlusAction[0])) {
@@ -139,12 +139,13 @@ if (file_exists($log)) {
 					// Add in Correcting/Non-Correcting if known
 					if (count($parityTuningPlusAction) > 1) {
 						// Need to allow for cases before this was added to plugin extra info
-						if (! ($action === $parityTuningPlusAction[1])) {
+						if ($actionToken !== $parityTuningPlusAction[1]) {
 							$parityTuningPlusType .= ' ' . pctT($parityTuningPlusAction[1]);
 						}
 					}
 					// Build full expanded action
-					$action = $parityTuningPlusType.' '.$action;
+					$action = $parityTuningPlusType.' '.pctT('Read-Check');
+                    if ($actionToken === 'Parity-Check') $action = $parityTuningPlusType.' '.pctT('Parity-Check');
 					break;
       case 'clear': $action = pctT('Disk-Clear'); break;
       default     : $action = '-';  break;
@@ -161,11 +162,10 @@ if (file_exists($log)) {
     $speed = $speed ? (is_numeric($speed) ? my_scale($speed,$unit,1)." $unit/s" : $speed) : pctT('Unavailable');
     $status = $status==0 ? pctT('OK') : ($status==-4 ? pctT('Canceled') : $status);
     foreach (['action','date','size','duration','speed','status','error','elapsed','increments'] as $field) $$field = pctEscape($$field);
-    array_unshift($list, "<tr><td>$action</td><td>$date</td><td>$size</td><td>&nbsp;$duration</td><td>&nbsp;$speed</td><td>&nbsp;$status</td><td>&nbsp;$error</td>"
-	.($extended?"<td>&nbsp;$elapsed</td><td>&nbsp;$increments</td>":'')."</tr>");
+    $list[] = "<tr><td>$action</td><td>$date</td><td>$size</td><td>&nbsp;$duration</td><td>&nbsp;$speed</td><td>&nbsp;$status</td><td>&nbsp;$error</td>"
+	.($extended?"<td>&nbsp;$elapsed</td><td>&nbsp;$increments</td>":'')."</tr>";
 
   }
-  fclose($handle);
 }
 echo $list ? implode($list) : "<tr><td colspan='7' style='text-align:center;padding-top:12px'>".pctT('No parity check history present')."!</td></tr>";
 ?>

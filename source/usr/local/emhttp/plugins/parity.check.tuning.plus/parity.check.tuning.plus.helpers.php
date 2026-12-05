@@ -39,6 +39,7 @@ define('PARITY_TUNING_PLUS_FILE_PREFIX', PARITY_TUNING_PLUS_BOOT_DIR . '/' . PAR
 define('PARITY_TUNING_PLUS_DEFAULTS_FILE', PARITY_TUNING_PLUS_EMHTTP_DIR . '/default.cfg');
 define('PARITY_TUNING_PLUS_CFG_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'cfg');
 define('PARITY_TUNING_PLUS_LOG_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'log');
+define('PARITY_TUNING_PLUS_HISTORY_OVERLAY', PARITY_TUNING_PLUS_FILE_PREFIX . 'history.overlay');
 define('PARITY_TUNING_PLUS_PARTIAL_FILE',PARITY_TUNING_PLUS_FILE_PREFIX . 'partial');  // Create when partial check in progress (contains end sector value)
 define('EMHTTP_VAR_DIR' ,           '/var/local/emhttp/');
 define('PARITY_TUNING_PLUS_EMHTTP_VAR_FILE',  EMHTTP_VAR_DIR . 'var.ini');
@@ -197,6 +198,30 @@ function pctSetOperationTrigger($trigger) {
     foreach ($markers as $type => $path) if ($path !== null && $type !== $trigger) parityTuningPlusDeleteFile($path);
     if ($markers[$trigger] !== null) createMarkerFile($markers[$trigger]);
     return true;
+}
+
+function pctWithStateLock($path, callable $callback, $nonblocking = false) {
+    $lock = @fopen($path, 'c');
+    if ($lock === false) return false;
+    try {
+        if (!flock($lock, LOCK_EX | ($nonblocking ? LOCK_NB : 0))) return false;
+        return $callback();
+    } finally {
+        fclose($lock);
+    }
+}
+
+function pctAtomicStateWrite($path, $text) {
+    $directory = dirname($path);
+    $temporary = @tempnam($directory, '.pct-');
+    if ($temporary === false) return false;
+    try {
+        return dirname($temporary) === realpath($directory)
+            && @file_put_contents($temporary, $text) === strlen($text)
+            && @rename($temporary, $path);
+    } finally {
+        if (is_file($temporary)) @unlink($temporary);
+    }
 }
 
 /** Return a normalized five-field cron expression, or false without accepting commands. */

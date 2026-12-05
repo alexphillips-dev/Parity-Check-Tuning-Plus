@@ -85,13 +85,14 @@ function pctSameParityKind($first, $second) {
     return $first === 'paritysync/datarebuild' && in_array($second, ['paritysync', 'datarebuild'], true);
 }
 
-function pctCompletionReceipt($directory, array $var, $action, $status, $errors) {
+function pctCompletionReceipt($directory, array $var, $action, $status, $errors, $nativeStatus = null) {
     // Never hide a kernel error by trusting a contradictory plugin result.
     if ((int)($var['mdResyncPos'] ?? 0) !== 0 || (int)($var['sbSynced'] ?? 0) <= 0
         || (int)($var['sbSynced2'] ?? 0) <= 0 || !isset($var['sbSyncExit'])
         || (int)$var['sbSyncExit'] !== (int)$status || !pctParityKind($action)) return false;
     $receipt = ['start' => (int)$var['sbSynced'], 'end' => (int)$var['sbSynced2'],
                 'status' => (int)$status, 'errors' => (int)$errors, 'kind' => pctParityKind($action), 'created' => time()];
+    if ($nativeStatus === 0) $receipt['nativeSuccess'] = true;
     $path = $directory . '/parity.check.tuning.plus.completion.json';
     $temporary = @tempnam($directory, '.completion-');
     if (!$temporary) return false;
@@ -114,8 +115,9 @@ function pctOwnsNativeFinish(array $notice, $directory, array $var, $now = null)
         && (int)$var['sbSynced'] === $receipt['start'] && isset($var['sbSynced2'], $var['sbSyncExit'])
         && ctype_digit((string)$var['sbSynced2']) && preg_match('/^-?[0-9]+$/D', (string)$var['sbSyncExit'])
         && (int)$var['sbSynced2'] === $receipt['end'] && (int)$var['sbSyncExit'] === $receipt['status']
-        // A late monitor can still hold a canceled increment after a successfully delivered finish.
-        && ($notice['status'] === $receipt['status'] || ($notice['status'] === -4 && $receipt['status'] === 0))
+        // A late monitor can hold a canceled increment or read a stale success from this run.
+        && ($notice['status'] === $receipt['status'] || ($notice['status'] === -4 && $receipt['status'] === 0)
+            || ($notice['status'] === 0 && ($receipt['nativeSuccess'] ?? false) === true))
         && $notice['errors'] <= $receipt['errors'] && isset($var['sbSyncErrs'])
         && ctype_digit((string)$var['sbSyncErrs']) && (int)$var['sbSyncErrs'] <= $receipt['errors']
         && pctSameParityKind($kind, $receipt['kind'])) return true;

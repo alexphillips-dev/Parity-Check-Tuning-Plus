@@ -1,6 +1,15 @@
 # Release notes
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.01**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.02**
+
+## 2026.12.05.02 development
+
+- Serialize Assistant starts and validate the observed correction mode, size, and offset before claiming a bounded check. Retain stop ownership while native state is unavailable.
+- Keep Assistant diagnostics separate from later full checks. Reject reversed or equal percentage endpoints and disable Check on stopped arrays.
+- Save Plus history in private annotations merged into the History view. Preserve concurrent native records and suppress duplicate notices after verified delivery.
+- Keep Custom schedule state under cron control and restore the previous schedule if activation fails. Restore verified automatic pause ownership after an offset restart.
+- Handle unavailable temperature readings in Celsius and Fahrenheit. Render localized read-check labels once.
+- Validate native backup executability before removal. Stage and validate the complete package output set before replacement and check issue links in the selected candidate.
 
 ## 2026.12.05.01 development
 

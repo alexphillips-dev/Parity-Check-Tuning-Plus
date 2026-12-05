@@ -40,8 +40,9 @@ import json,os,sys,time
 from pathlib import Path
 root=Path(os.environ['PCT_PLUS_FIXTURE'])
 history=root/'boot/config/parity-checks.log'
+overlay=root/'boot/config/plugins/parity.check.tuning.plus/parity.check.tuning.plus.history.overlay'
 with (root/'notify-calls').open('a') as out:
-    out.write(json.dumps({'argv':sys.argv[1:],'history':history.read_text() if history.exists() else ''})+'\\n')
+    out.write(json.dumps({'argv':sys.argv[1:],'history':history.read_text() if history.exists() else '',\n                          'overlay':json.loads(overlay.read_text()) if overlay.is_file() else {}})+'\\n')
 if 'Parity Check Tuning Plus' in sys.argv and (root/'hold-plus').exists():
     (root/'plus-entered').touch()
     until=time.monotonic()+8
@@ -104,8 +105,9 @@ if (root/'native-exit').exists():
         self.analyze()
         message=self.messages()[0]
         self.assertIn('finished (0 errors)',self.option(message,'-s'))
-        self.assertEqual(message['history'].split('|')[3],'0')
-        self.assertEqual(self.history.read_text().split('|')[3],'0')
+        self.assertEqual(message['history'].split('|')[3],'-4')
+        self.assertEqual(next(iter(message['overlay'].values()))['row'].split('|')[3],'0')
+        self.assertEqual(self.host.history_rows()[0].split('|')[3],'0')
         self.assertTrue(self.receipt.exists())
         self.assertIn('keep="1"',(self.root/'var/local/emhttp/monitor.ini').read_text())
         self.assertIn('parity="Parity-Check"',(self.root/'var/local/emhttp/monitor.ini').read_text(), 'Native monitor retains ownership of its state')
@@ -139,7 +141,7 @@ if (root/'native-exit').exists():
     def test_actual_cancellation_remains_cancelled_with_alert(self):
         self.prepare(status=-4,old_status=0)
         self.analyze()
-        self.assertEqual(self.history.read_text().split('|')[3],'-4')
+        self.assertEqual(self.host.history_rows()[0].split('|')[3],'-4')
         message=self.messages()[0]
         self.assertIn('canceled',self.option(message,'-s'))
         self.assertEqual(self.option(message,'-i'),'alert')
@@ -149,7 +151,7 @@ if (root/'native-exit').exists():
     def test_nonzero_error_code_is_not_changed_to_success(self):
         self.prepare(status=-7,old_status=0)
         self.analyze()
-        self.assertEqual(self.history.read_text().split('|')[3],'-7')
+        self.assertEqual(self.host.history_rows()[0].split('|')[3],'-7')
         self.assertIn('exit code: -7',self.option(self.messages()[0],'-s'))
         self.assertEqual(self.option(self.messages()[0],'-i'),'alert')
 
@@ -158,7 +160,7 @@ if (root/'native-exit').exists():
         self.analyze()
         self.assertIn('finished (7 errors)',self.option(self.messages()[0],'-s'))
         self.assertEqual(self.option(self.messages()[0],'-i'),'alert')
-        self.assertEqual(self.history.read_text().split('|')[4],'7')
+        self.assertEqual(self.host.history_rows()[0].split('|')[4],'7')
 
     def test_no_history_creates_a_record_without_losing_unrelated_history(self):
         for existing in [None, self.stamp(self.begin-100)+'|100|1|-4|0|check P|1000\n', self.stamp(self.finish+100)+'|100|1|-4|0|recon P|1000\n']:
@@ -167,15 +169,34 @@ if (root/'native-exit').exists():
                 if existing is None:self.history.unlink()
                 else:self.history.write_text(existing)
                 self.analyze()
-                text=self.history.read_text()
-                if existing:self.assertTrue(text.startswith(existing))
-                self.assertEqual(text.splitlines()[-1].split('|')[3],'0')
+                rows=self.host.history_rows()
+                if existing:
+                    self.assertIn(existing.strip(),rows)
+                    self.assertEqual(self.history.read_text(), existing)
+                final=next(row for row in rows if len(row.split("|")) == 10)
+                self.assertEqual(final.split('|')[3],'0')
+
+    def test_native_append_between_history_read_and_completion_commit_survives(self):
+        self.prepare()
+        original=self.history.read_text()
+        appended=self.stamp(self.finish+60)+'|60|1|0|0|recon P|1000\n'
+        store=self.host.plugin/f'{PLUGIN}.history.store.php'
+        text=store.read_text()
+        point='    $lock = @fopen('
+        store.write_text(text.replace(point,'    file_put_contents('+json.dumps(str(self.history))+','
+                                     +json.dumps(appended)+', FILE_APPEND | LOCK_EX);\n'+point,1))
+        self.analyze()
+        self.assertEqual(self.history.read_text(),original+appended)
+        final,unrelated=self.host.history_rows()
+        self.assertEqual(final.split('|')[3],'0')
+        self.assertEqual(unrelated,appended.strip())
+        self.assertTrue(self.receipt.exists())
 
     def test_pause_resume_completion_has_final_time_status_and_total_duration(self):
         self.prepare(paused=True)
         self.history.write_text(f'{self.stamp(self.begin+900)}|900|1|-4|0|check P|1000\n'+self.history.read_text())
         self.analyze()
-        record=self.history.read_text().splitlines()[-1].split('|')
+        record=self.host.history_rows()[-1].split('|')
         self.assertEqual(record[3],'0')
         self.assertEqual(record[1],'2700')
         self.assertEqual(record[-3:-1],['3600','2'])
@@ -191,7 +212,7 @@ if (root/'native-exit').exists():
             if line.startswith('RESUME|'):rows.append(line.replace('RESUME|','RESUME (MANUAL)|',1))
         self.progress.write_text('\n'.join(rows)+'\n')
         self.analyze()
-        record=self.history.read_text().splitlines()[-1].split('|')
+        record=self.host.history_rows()[-1].split('|')
         self.assertEqual(record[1],'2700')
         self.assertEqual(record[-3:-1],['3600','2'])
 
@@ -239,7 +260,7 @@ if (root/'native-exit').exists():
                                 history = '|'.join(history.rstrip().split('|')[:6])+'\n'
                             case.history.write_text(history)
                             case.analyze()
-                            records = case.history.read_text().splitlines()
+                            records = case.host.history_rows()
                             self.assertEqual(len(records), 1)
                             record = records[0].split('|')
                             self.assertEqual(len(record), 9 if legacy_history else 10)
@@ -315,7 +336,7 @@ if (root/'native-exit').exists():
                 fields=lines[-1].split('|');fields[6]=str(stale_status)
                 self.progress.write_text('\n'.join(lines[:-1]+['|'.join(fields)])+'\n')
                 self.analyze()
-                self.assertEqual(self.history.read_text().split('|')[3],str(final_status))
+                self.assertEqual(self.host.history_rows()[0].split('|')[3],str(final_status))
 
     def test_delayed_monitor_still_matches_completed_operation_identity(self):
         self.prepare()
@@ -389,8 +410,7 @@ if (root/'native-exit').exists():
 
     def test_failed_history_write_does_not_claim_completion(self):
         self.prepare()
-        self.history.unlink()
-        self.history.mkdir()
+        (self.config/f'{PLUGIN}.history.overlay').mkdir()
         # Suppress only the expected filesystem warning in this fault-injection process.
         result=subprocess.run(['php','-d','short_open_tag=1','-d','display_errors=0','-d','log_errors=0',str(self.host.cli),'analyze'],env=self.env,capture_output=True,text=True,timeout=10)
         self.assertEqual(result.returncode,0)

@@ -668,7 +668,7 @@ $(function() {
 
 <?=pctHelp('parity_tuning_plus_defaults_plug')?>
 
-<?if (file_exists("/boot/config/parity-checks.log")):?>
+<?if (file_exists("/boot/config/parity-checks.log") || is_file(PARITY_TUNING_PLUS_HISTORY_OVERLAY)):?>
 
 &nbsp; <!-- Dummy label to get button alignment -->
 : <span class="buttons-spaced">

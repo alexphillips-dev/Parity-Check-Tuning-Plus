@@ -18,13 +18,19 @@ function pctDiskTemperatureLimit(array $disk, array $display, $field) {
     return is_numeric($display[$key] ?? null) ? (float)$display[$key] : ($key === 'hot' ? 45 : 55);
 }
 
+function pctDiskTemperature(array $disk) {
+    $reading = $disk['temp'] ?? null;
+    return is_numeric($reading) && is_finite((float)$reading) ? (float)$reading : null;
+}
+
 function pctCriticalTemperatureDrives(array $disks, array $display, $offset) {
     $critical = [];
     foreach ($disks as $key => $disk) {
         $name = $disk['name'] ?? $key;
-        if ($name === 'flash' || strpos($disk['status'] ?? '', 'DISK_NP') === 0 || !is_numeric($disk['temp'] ?? null)) continue;
+        $temperature = pctDiskTemperature($disk);
+        if ($name === 'flash' || strpos($disk['status'] ?? '', 'DISK_NP') === 0 || $temperature === null) continue;
         $limit = pctDiskTemperatureLimit($disk, $display, 'maxTemp');
-        if ($limit > 0 && (float)$disk['temp'] >= $limit - (float)$offset) $critical[$name] = $disk['temp'];
+        if ($limit > 0 && $temperature >= $limit - (float)$offset) $critical[$name] = $temperature;
     }
     return $critical;
 }

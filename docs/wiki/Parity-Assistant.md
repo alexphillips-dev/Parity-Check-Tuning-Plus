@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.01**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.02**
 
 Find the assistant under **Tools > Parity Check Tuning Plus**. Use it to investigate a selected range after parity/read-check problems have been reported. It does not replace a complete parity check after the underlying problem is addressed.
 
@@ -29,7 +29,7 @@ Use valid numbers between 0 and 100, with end greater than start. The backend co
 
 Validation is repeated before creating a running marker or invoking `mdcmd`. Invalid, injected, out-of-range, or incorrectly ordered values do not start a check.
 
-The running `parity.check.tuning.plus.partial` JSON stores `startSector`, `endSector`, `correct`, `kernelStart`, and `size`. The marker is bound to the observed kernel run, size, operation type, and correction policy. The monitor uses that stored end bound; later settings edits cannot silently move it.
+The running `parity.check.tuning.plus.partial` JSON stores `startSector`, `endSector`, `correct`, `kernelStart`, and `size`. Each form submission carries its own range and correction policy. Starts are serialized, and a pending marker protects the request until Plus can verify the observed kernel run, size, operation type, correction policy and position. The page disables submission when the array is stopped, including when Unraid still reports a positive size. The monitor uses that stored end bound; later settings edits cannot silently move it.
 
 ## Timing and interpretation
 
@@ -43,4 +43,4 @@ Kernel messages are escaped literal text, with machine values kept LTR where app
 
 ## Failure and update behavior
 
-A native command must succeed and become active before Plus announces a partial start. A failed stop keeps its marker for retry and emits no completion notice. Unknown, malformed, stale, and legacy markers without kernel identity are discarded without canceling an operation. An already-running partial check created by an older build can therefore continue as a normal native check after updating; cancel it deliberately through native controls if needed. Changing assistant fields does not change the running range or correction label. In dev, an array stop ends the partial check, keeps the progress for diagnostics, and leaves the Assistant available for a fresh bounded check after array start. The UI retains the native grid on desktop/mobile and with translated help.
+A native command must succeed and become active within the requested operation constraints before Plus announces a partial start. Monitoring retains ownership when a stop fails or native state is unavailable. The Assistant verifies terminal timing and identity before announcing completion, cancellation, or error. Malformed, stale and legacy markers are detached from unrelated operations. Their partial progress is kept separate from the next full run. An already-running partial check created by an older build can therefore continue as a normal native check after updating; cancel it deliberately through native controls if needed. Changing assistant fields does not change the running range or correction label. In dev, an array stop ends the partial check, keeps the progress for diagnostics, and leaves the Assistant available for a fresh bounded check after array start. The UI retains the native grid on desktop/mobile and with translated help.

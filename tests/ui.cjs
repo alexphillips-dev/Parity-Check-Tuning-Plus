@@ -129,6 +129,26 @@ async function main() {
         await page.locator('[name="parityProblemPlusEndPercent"]').fill('20');
         await page.locator('[name="parityProblemPlusEndPercent"]').dispatchEvent('change');
         assert.equal(await page.locator('#Apply').isEnabled(),true);
+        if (item.locale==='en_US') {
+          const request = await page.evaluate(() => {
+            const form = document.getElementById('parityProblemPlusPage');
+            let request;
+            form.addEventListener('submit', event => {
+              assertSubmitState(event);
+              request = JSON.parse(form.elements['#arg[2]'].value);
+              event.preventDefault();
+            }, {once:true});
+            function assertSubmitState(event) {
+              if (event.defaultPrevented) throw Error('Valid Assistant submission was blocked');
+            }
+            form.requestSubmit();
+            return request;
+          });
+          assert.equal(request.parityProblemPlusType,'percent');
+          assert.equal(request.parityProblemPlusStartPercent,'10');
+          assert.equal(request.parityProblemPlusEndPercent,'20');
+          assert.equal(request.parityProblemPlusCorrect,'0');
+        }
         await page.locator('[name="parityProblemPlusEndPercent"]').fill('101');
         assert.equal(await page.evaluate(()=>checkStartEnd(document.getElementById('parityProblemPlusPage'),true)),false);
         assert.equal(await page.locator('#Apply').isDisabled(),true);
@@ -155,6 +175,21 @@ async function main() {
           assert.deepEqual(popupCalls[1],['focus']);
           await page.evaluate(()=>{window.setTimeout=window.pctNativeTimeout;delete window.pctNativeTimeout;});
         }
+      } else if (item.kind==='assistant-stopped') {
+        assert.ok(await page.evaluate(()=>totalSectors>0));
+        assert.equal(await page.locator('#Apply').isDisabled(),true);
+        const attempts=await page.evaluate(()=>{
+          const form=document.getElementById('parityProblemPlusPage');
+          const attempts=[];
+          form.addEventListener('submit',event=>{
+            attempts.push(event.defaultPrevented);
+            event.preventDefault();
+          });
+          form.elements['#apply'].click();
+          form.requestSubmit();
+          return attempts;
+        });
+        assert.deepEqual(attempts,[true],'A stopped array blocks both the button and a direct form submission');
       } else if (item.kind==='popup') {
         assert.equal(await page.locator('html').getAttribute('dir'),item.rtl?'rtl':'ltr');
         assert.ok((await page.locator('body').innerText()).includes('<script>bad()</script>'));
@@ -164,6 +199,10 @@ async function main() {
         assert.ok(body.includes(item.expected.Action));
         assert.ok(body.includes(item.expected.Scheduled));
         assert.ok(body.includes(item.expected['Non-Correcting']));
+        if (['en_US','ja_JA'].includes(item.locale)) {
+          const action = await page.locator('tr').filter({hasText:item.expected['Read-Check']}).innerText();
+          assert.equal(action.split(item.expected['Read-Check']).length-1,1);
+        }
       }
       assert.deepEqual(failures, [], `${item.locale}/${item.kind}: interaction JS errors`);
       if (['settings','assistant'].includes(item.kind)) {

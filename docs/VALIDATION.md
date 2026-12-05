@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.05.02
+
+The second repository-wide audit found 18 defects. Its regression checks exercise competing Assistant submissions, rejected or delayed native starts, lost markers, unavailable terminal state, cleared native action fields, fractional ranges, and a following full-array completion. The suite also covers native appends during completion and restart cleanup, disappearing progress journals, cron window and activation rollback, pause ownership across restart, missing temperature readings, removal preflight, package rollback, and candidate-relative issue links.
+
+Local qualification ran 175 Linux/WSL tests, 226 Chromium page cases, 945 native-grid layouts, and 602 comparisons against the pinned original plugin. It also checked 42 offline catalogs, 15 PHP/page entry points for syntax, publication inputs, and the package's 115 installed files. The Windows and Linux builds matched across the archive, root and snapshot manifests, and both checksum files. The archive SHA256 is `cf4d63cd381bb5ac5972c5e8ee98393845c48f7d936dcff3712756d6b6e28f6f`.
+
+Array commands, notification delivery, sensor readings, and restart/power behavior used isolated fixtures. Physical array, reboot, sensor, and native Unraid installation checks remain separate.
+
 ## Development release 2026.12.05.01
 
 The repo-wide audit repairs passed 160 tests on Linux/WSL with no skips. The regressions replay all ten reported defects. They also verify matching full-check restart, preserved native rebuild state, completion shutdown after a successful history write, shutdown cancellation if a new run appears, thermal handoff followed by cooling, stale pause rejection, native notification fallback after failed Plus delivery, and installer preflight before configuration or links are created.

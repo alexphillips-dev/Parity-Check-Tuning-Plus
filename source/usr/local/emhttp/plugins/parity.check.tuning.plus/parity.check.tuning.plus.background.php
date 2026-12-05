@@ -42,11 +42,12 @@ function pctHotArrayDrives() {
     if (($parityTuningPlusCfg['parityTuningPlusHeat'] ?? '0') !== '1') return [];
     $hot = [];
     foreach (($disks ?? []) as $name => $disk) {
-        if (!preg_match('/^(parity\d*|disk\d+)$/D', $name) || !is_numeric($disk['temp'] ?? null)
+        $temperature = pctDiskTemperature($disk);
+        if (!preg_match('/^(parity\d*|disk\d+)$/D', $name) || $temperature === null
             || strpos($disk['status'] ?? '', 'DISK_NP') === 0) continue;
         $warning = pctDiskTemperatureLimit($disk, $dynamixCfg['display'] ?? [], 'hotTemp');
         $threshold = $warning - (float)$parityTuningPlusCfg['parityTuningPlusHeatHigh'];
-        if ($warning > 0 && (float)$disk['temp'] >= $threshold) $hot[] = $name;
+        if ($warning > 0 && $temperature >= $threshold) $hot[] = $name;
     }
     return $hot;
 }
@@ -71,6 +72,33 @@ function pctOwnsHeatPause() {
     $operation = pctPauseOperation($var);
     $state = json_decode((string)@file_get_contents(PARITY_TUNING_PLUS_HOT_FILE), true);
     return $operation && ($state['paused'] ?? null) === $operation;
+}
+
+function pctRestartPauseOwner() {
+    global $var, $parityTuningPlusPaused;
+    if (!$parityTuningPlusPaused) return '';
+    if (pctOwnsHeatPause()) return 'heat';
+    $operation = pctPauseOperation($var);
+    foreach (['backup' => PARITY_TUNING_PLUS_BACKUP_FILE, 'mover' => PARITY_TUNING_PLUS_MOVER_FILE] as $owner => $path) {
+        $state = json_decode((string)@file_get_contents($path), true);
+        if ($operation && ($state['paused'] ?? null) === $operation) return $owner;
+    }
+    return '';
+}
+
+function pctRestoreRestartPauseOwner($owner) {
+    global $var;
+    $operation = pctPauseOperation($var);
+    if (!$operation) return;
+    $markers = ['heat' => PARITY_TUNING_PLUS_HOT_FILE, 'backup' => PARITY_TUNING_PLUS_BACKUP_FILE,
+                'mover' => PARITY_TUNING_PLUS_MOVER_FILE];
+    if (!isset($markers[$owner])) return;
+    $path = $markers[$owner];
+    $prior = json_decode((string)@file_get_contents($path), true);
+    $state = ['paused' => $operation] + (is_array($prior) ? $prior : []);
+    if (!pctAtomicStateWrite($path, json_encode($state))) {
+        parityTuningPlusLogger('Unable to restore saved restart pause ownership');
+    }
 }
 
 /** One snapshot of both tasks prevents an early resume while another task is active. */

@@ -13,6 +13,7 @@ class IssueForms(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         shutil.copytree(forms.ROOT/'.github',self.root/'.github')
+        shutil.copytree(forms.ROOT/'docs/wiki',self.root/'docs/wiki')
         self.bug = self.root/'.github/ISSUE_TEMPLATE/01-bug-report.yml'
 
     def test_real_forms_and_label_references_are_valid(self):
@@ -34,4 +35,9 @@ class IssueForms(unittest.TestCase):
         next(item for item in value['body'] if item.get('id')=='logs')['validations']['required']=True
         self.bug.write_text(forms.yaml.safe_dump(value,sort_keys=False))
         with self.assertRaisesRegex(ValueError,'diagnostics must remain optional'):
+            forms.validate(self.root)
+
+    def test_missing_documentation_is_checked_in_the_candidate_root(self):
+        (self.root/'docs/wiki/Troubleshooting.md').unlink()
+        with self.assertRaisesRegex(ValueError, 'Troubleshooting'):
             forms.validate(self.root)

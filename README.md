@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.11.04.05`
-**Development release:** `2026.12.05.01`
+**Development release:** `2026.12.05.02`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -18,7 +18,7 @@ The `2026.11.04.05` metadata update connects the plugin manager's **Support Thre
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
 
-The [2026.12.05.01 development release](docs/releases/2026.12.05.01.md) fixes restart, completion shutdown, pause ownership, notification fallback, scheduling, and installation checks. The behavior changes below apply to this development release.
+The [2026.12.05.02 development release](docs/releases/2026.12.05.02.md) fixes Assistant ownership and bounds, concurrent history writes, Custom scheduling, restart pause ownership, temperature reads, and removal preflight. It includes the [previous development repairs](docs/releases/2026.12.05.01.md).
 
 ## Documentation and support
 
@@ -90,7 +90,7 @@ Plus has its own plugin ID, files, configuration keys, state markers, language c
 
 Recreate desired settings through the Plus UI. Copying the previous configuration verbatim does not convert its keys. Do not copy old progress, restart, temperature, or pause-ownership markers into Plus.
 
-The installer rejects the previous plugin and foreign symlink ownership of the native command/history hooks. Those hooks cannot be shared safely by two tuning integrations. Unraid's shared `/boot/config/parity-checks.log` remains the system history file.
+The installer rejects the previous plugin and foreign symlink ownership of the native command/history hooks. Those hooks cannot be shared safely by two tuning integrations. Unraid owns `/boot/config/parity-checks.log`. Dev stores Plus completion details in a private file and merges them with the shared records in the History view.
 
 ## Initial defaults and first configuration
 
@@ -121,7 +121,7 @@ Suppose a complete parity check needs about 30 hours and you want it to run for 
 
 The plugin does not itself create the normal monthly parity-check start schedule. Configure that in Unraid's Scheduler. Background tasks, temperature conditions, interruptions, and monitoring intervals can extend the calendar time further.
 
-Custom schedules use five cron fields. The UI rejects missing fields and identical custom pause/resume entries. Complex cron boundary behavior, time-zone/DST changes, and physical host timing require test-host qualification; local tests do not certify every possible cron expression.
+Custom schedules use five cron fields. The UI rejects missing fields and identical custom pause/resume entries. In dev, cron owns the Custom window marker and manual CLI actions preserve its schedule. Failed cron activation restores the prior job file. Complex cron boundary behavior, time-zone/DST changes, and physical host timing require test-host qualification; local tests do not certify every possible cron expression.
 
 ## Background tasks and notifications
 

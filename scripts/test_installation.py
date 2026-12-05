@@ -96,6 +96,19 @@ class Installation(unittest.TestCase):
         self.run_script(2)
         self.assertEqual(self.history.read_text(), "native legacy history\n")
 
+    def test_configuration_failure_does_not_take_native_hooks(self):
+        hooks=(self.mdcmd,self.history,self.notify)
+        original={hook:hook.read_bytes() for hook in hooks}
+        self.write(self.plugin/f'{PLUGIN}.php', '#!/bin/sh\nexit 1\n', executable=True)
+        self.run_script(0)
+        result=self.run_script(1,success=False)
+        self.assertNotIn('installed.',result.stdout)
+        self.assertFalse(self.cli.exists())
+        for hook in hooks:
+            self.assertFalse(hook.is_symlink())
+            self.assertFalse(self.backup(hook).exists())
+            self.assertEqual(hook.read_bytes(),original[hook])
+
     def test_explicit_channel_switch_preserves_settings_and_native_backups(self):
         native = {p:p.read_bytes() for p in (self.mdcmd,self.history,self.notify)}
         self.install()
@@ -217,6 +230,19 @@ class Installation(unittest.TestCase):
         self.run_script(2)
         self.assertEqual(self.notify.resolve(),other)
         self.assertEqual(other.read_text(),'#!/bin/sh\necho foreign-notify\n')
+
+    def test_nonexecutable_native_backups_block_removal_before_any_restore(self):
+        self.install()
+        for hook in (self.mdcmd,self.notify):
+            with self.subTest(hook=hook.name):
+                backup=self.backup(hook)
+                backup.chmod(0o644)
+                self.run_script(2,success=False)
+                self.assertTrue(all(path.is_symlink() for path in (self.mdcmd,self.history,self.notify)))
+                self.assertTrue(self.plugin.exists())
+                backup.chmod(0o755)
+        self.run_script(2)
+        self.assertTrue(all(os.access(path,os.X_OK) for path in (self.mdcmd,self.notify)))
 
     def test_removal_preserves_another_owners_hook(self):
         self.install()

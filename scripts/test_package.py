@@ -11,6 +11,45 @@ from validate_package import validate_members
 
 
 class Package(unittest.TestCase):
+    def test_package_output_set_survives_failed_destinations_and_replacements(self):
+        from build_package import build
+        with tempfile.TemporaryDirectory(prefix='pct-plus-output-') as directory:
+            root=Path(directory)
+            archives=root/'archives'
+            archives.mkdir()
+            manifest=root/f'{PLUGIN}.plg'
+            original=(ROOT/manifest.name).read_bytes()
+            manifest.write_bytes(original)
+            version=ET.fromstring(original.decode()).attrib['version']
+            artifact=archives/f'{PLUGIN}-{version}.txz'
+            targets=[artifact,artifact.with_suffix('.md5'),artifact.with_suffix('.sha256'),
+                     artifact.with_suffix('.plg'),manifest]
+            replace=Path.replace
+            with patch('build_package.package_files',return_value={}):
+                for failed in targets[1:]:
+                    with self.subTest(failed=failed.suffix,phase='replace'):
+                        def fail(source,destination):
+                            if destination==failed and source.name.startswith('next-'):
+                                raise OSError('fixture replacement failed')
+                            return replace(source,destination)
+                        with patch.object(Path,'replace',fail),self.assertRaisesRegex(OSError,'fixture replacement'):
+                            build(root=root)
+                        self.assertEqual(manifest.read_bytes(),original)
+                        self.assertEqual(list(archives.iterdir()),[])
+                blocked=artifact.with_suffix('.sha256')
+                blocked.mkdir()
+                with self.assertRaisesRegex(ValueError,'Invalid package output path'):
+                    build(root=root)
+                self.assertEqual(list(archives.iterdir()),[blocked])
+                self.assertEqual(manifest.read_bytes(),original)
+                blocked.rmdir()
+                build(root=root)
+            prior={path:path.read_bytes() for path in targets}
+            with patch('build_package.package_files',return_value={f'usr/local/emhttp/plugins/{PLUGIN}/changed':manifest}):
+                with self.assertRaisesRegex(ValueError,'already has different archive bytes'):
+                    build(root=root)
+            self.assertEqual({path:path.read_bytes() for path in targets},prior)
+
     def test_failed_package_validation_preserves_the_existing_archive(self):
         import build_package
         with tempfile.TemporaryDirectory(prefix='pct-plus-atomic-') as directory:

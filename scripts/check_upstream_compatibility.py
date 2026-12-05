@@ -198,13 +198,13 @@ def check_cron(old, scratch):
     code += 'define("PARITY_TUNING_PLUS_CRON_FILE",'+json.dumps(cron.as_posix())+');'
     code += 'define("PARITY_TUNING_PLUS_INCREMENT_FILE",'+json.dumps((scratch/'increment').as_posix())+');'
     stubs = '''function _($s){return $s;} function pctT($s){return $s;}
-    function parityTuningPlusLoggerTesting($s){} function parityTuningPlusLoggerDebug($s){}
+    function parityTuningPlusLoggerTesting($s){} function parityTuningPlusLoggerDebug($s){} function parityTuningPlusLogger($s){}
     function parityTuningPlusPartial(){return $GLOBALS['partial'];}
     function parityTuningPlusDeleteFile($p){if(is_file($p))unlink($p);}
-    function exec($s){if($s!=='/usr/local/sbin/update_cron')throw new \\Exception('Unexpected command');$GLOBALS['cronCalls']++;}'''
+    function exec($s,&$output=null,&$status=null){$status=0;if($s!=='/usr/local/sbin/update_cron')throw new \\Exception('Unexpected command');$GLOBALS['cronCalls']++;}'''
     code += definitions(old/f'{ORIGINAL}.php',['updateCronEntries'],'Original',stubs)
-    code += definitions(CURRENT/f'{PLUGIN}.php',['updateCronEntries'],'Current',stubs)
-    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.helpers.php').as_posix())+',["pctCronExpression"]));'
+    code += definitions(CURRENT/f'{PLUGIN}.php',['updateCronEntries','pctUpdateCronEntriesLocked'],'Current',stubs)
+    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.helpers.php').as_posix())+',["pctCronExpression","pctWithStateLock","pctAtomicStateWrite"]));'
     code += '$defaults=parse_ini_file('+json.dumps((CURRENT/'default.cfg').as_posix())+');'
     code += r'''
     $count=0;

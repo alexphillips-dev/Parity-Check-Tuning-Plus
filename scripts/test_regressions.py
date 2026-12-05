@@ -188,10 +188,13 @@ class Regressions(unittest.TestCase):
         invalid += [dict(cfg,parityProblemPlusCorrect='true'),dict(cfg,parityProblemPlusType='bad')]
         percent = dict(cfg,parityProblemPlusType='percent',parityProblemPlusStartPercent='10',parityProblemPlusEndPercent='20')
         invalid += [dict(percent,parityProblemPlusEndPercent=value) for value in ['101','nan','10','20abc']]
-        result = self.php(code,[cfg,percent]+invalid)
+        narrow = dict(percent,parityProblemPlusStartPercent='10.04',parityProblemPlusEndPercent='10.05')
+        invalid += [dict(narrow,parityProblemPlusEndPercent=value) for value in ['10.02','10.04']]
+        result = self.php(code,[cfg,percent,narrow]+invalid)
         self.assertEqual(result[0], {'startSector':8,'endSector':100,'correct':False})
         self.assertEqual(result[1], {'startSector':96,'endSector':200,'correct':False})
-        self.assertEqual(result[2:], [False]*len(invalid))
+        self.assertEqual(result[2], {'startSector':96,'endSector':101,'correct':False})
+        self.assertEqual(result[3:], [False]*len(invalid))
 
     def test_version_missing_empty_invalid_and_normal(self):
         code = '''require $base.'/parity.check.tuning.plus.i18n.php';$r=[];$p=$fixture.'/version';

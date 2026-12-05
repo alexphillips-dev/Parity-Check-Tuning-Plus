@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.01**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.02**
 
 ## Locations
 
@@ -11,6 +11,7 @@
 | Configuration | State-directory `parity.check.tuning.plus.cfg` |
 | Displayed version | Runtime-directory `parity.check.tuning.plus.version` |
 | Shared history | `/boot/config/parity-checks.log` |
+| Plus history | `parity.check.tuning.plus.history.overlay` in the plugin state directory. |
 | Native catalogs | `/usr/local/emhttp/languages/<locale>/paritychecktuningplus.txt` |
 | Bundled catalog data | Runtime `locales/` directory |
 
@@ -51,7 +52,7 @@ Keys, state identity, filenames, and protocol values are stable. Locale changes 
 
 ## Validation and ownership
 
-Kernel numeric fields must fit the host integer range; unavailable, incomplete, or corrupt state cannot create an active-operation claim. Reloading state refreshes displayed descriptions. Explicit scheduled/manual/automatic trigger markers are mutually exclusive. Restart state validates action, bounds, integer overflow, and correction flag; removed, added, or replaced array assignments prevent offset restart. Pool-only assignment changes do not invalidate the array snapshot. In dev, partial checks, rebuilds, and clears are ineligible for Plus offset restart. Legacy pause markers without kernel identity cannot authorize automatic resume. Canceled-history cleanup must match the saved operation, never just the latest canceled row.
+Kernel numeric fields must fit the host integer range; unavailable, incomplete, or corrupt state cannot create an active-operation claim. Reloading state refreshes displayed descriptions. Explicit scheduled/manual/automatic trigger markers are mutually exclusive. Restart state validates action, bounds, integer overflow, and correction flag; removed, added, or replaced array assignments prevent offset restart. Pool-only assignment changes do not invalidate the array snapshot. In dev, partial checks, rebuilds, and clears are ineligible for Plus offset restart. Legacy pause markers without kernel identity cannot authorize automatic resume. A saved automatic owner can follow a verified restart and confirmed pause to its new kernel identity. A manual pause stays paused until an explicit action. Canceled-history cleanup must match the saved operation, never just the latest canceled row.
 
 ## Progress record protocol
 
