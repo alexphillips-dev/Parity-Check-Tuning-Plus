@@ -27,9 +27,9 @@ function pctStoreHistoryAnnotation($key, array $entry) {
     }
 }
 
-function pctHistoryRows($nativeFile) {
+function pctHistoryRows($nativeFile, $annotations = null) {
     $rows = @file($nativeFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
-    $annotations = pctHistoryAnnotations();
+    $annotations = $annotations ?? pctHistoryAnnotations();
     $replacements = [];
     $undatedAction = [];
     $replacedRows = [];

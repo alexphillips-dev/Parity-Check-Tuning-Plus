@@ -69,11 +69,28 @@ async function main() {
           });
           assert.deepEqual(submissions,[
             {blocked:false,command:'defaults'},
-            {blocked:true,command:'config'},
+            {blocked:true,command:'apply-settings'},
             {blocked:false,command:'defaults'},
-            {blocked:false,command:'config'},
+            {blocked:false,command:'apply-settings'},
           ],'Defaults must recover invalid settings and canceled resets must not change Apply');
           const form = page.locator('#parityTuningPlusPage');
+          assert.equal(await form.locator('[name="#file"]').count(),0,'Scheduler must delegate persistence to its backend command');
+          await page.getByText('Parity Check Tuning Plus status',{exact:true}).click();
+          await page.getByText('Preview support data',{exact:true}).click();
+          const support = JSON.parse(await page.locator('.pct-support-preview').inputValue());
+          assert.equal(support.state,'idle');
+          assert.deepEqual(Object.keys(support.hooks),['mdcmd','history','notify']);
+          await page.evaluate(()=>{
+            window.fetch = async (url) => {
+              window.previewDraft = JSON.parse(new URL(url, 'http://fixture.invalid').searchParams.get('settings'));
+              return {ok:true,json:async() => ({state:'enabled',timezone:'America/New_York',native_start:'2026-12-06 00:00 EST',
+                types:['Scheduled'],events:[{edge:'resume',display:'2026-12-06 01:00 EST'}]})};
+            };
+          });
+          await form.getByRole('button',{name:'Preview schedule'}).click();
+          assert.equal(await page.evaluate(()=>window.previewDraft.parityTuningPlusResumeCustom),'0 1 * * *');
+          assert.match(await form.locator('.pct-schedule-result').innerText(),/2026-12-06 00:00 EST/);
+          assert.match(await form.locator('.pct-schedule-result').innerText(),/2026-12-06 01:00 EST/);
           const frequency = form.locator('[name="parityTuningPlusFrequency"]');
           const customResume = form.locator('[name="parityTuningPlusResumeCustom"]');
           const customPause = form.locator('[name="parityTuningPlusPauseCustom"]');
@@ -130,6 +147,10 @@ async function main() {
         await page.locator('[name="parityProblemPlusEndPercent"]').dispatchEvent('change');
         assert.equal(await page.locator('#Apply').isEnabled(),true);
         if (item.locale==='en_US') {
+          assert.match(await page.locator('.pct-range-preview').innerText(),/Aligned start sector: 200/);
+          await page.getByText('Last Assistant result',{exact:true}).click();
+          assert.match(await page.locator('details[open]').innerText(),/Last observed sector:\s*104/);
+          assert.match(await page.locator('details[open]').innerText(),/Plus stop confirmed/);
           const request = await page.evaluate(() => {
             const form = document.getElementById('parityProblemPlusPage');
             let request;
@@ -202,6 +223,17 @@ async function main() {
         if (['en_US','ja_JA'].includes(item.locale)) {
           const action = await page.locator('tr').filter({hasText:item.expected['Read-Check']}).innerText();
           assert.equal(action.split(item.expected['Read-Check']).length-1,1);
+        }
+        if (item.locale==='en_US') {
+          const filter = page.locator('[data-pct-history-filter]');
+          await filter.selectOption('errors');
+          assert.equal(await page.locator('[data-pct-outcome]:visible').count(),1);
+          await filter.selectOption('canceled');
+          assert.equal(await page.locator('[data-pct-outcome]:visible').count(),1);
+          await filter.selectOption('success');
+          assert.equal(await page.locator('[data-pct-outcome]:visible').count(),2);
+          await page.getByText('Observed wait times',{exact:true}).click();
+          assert.match(await page.locator('details[open]').innerText(),/mover: 30 sec/);
         }
       }
       assert.deepEqual(failures, [], `${item.locale}/${item.kind}: interaction JS errors`);

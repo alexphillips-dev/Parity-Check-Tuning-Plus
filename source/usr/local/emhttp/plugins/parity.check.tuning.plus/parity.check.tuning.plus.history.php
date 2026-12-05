@@ -23,6 +23,8 @@
 <?
 require_once  '/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php';
 require_once PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.history.store.php';
+require_once PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.status.php';
+require_once PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.wait.php';
 parityTuningPlusLogger("Parity History invoked");
 extract(parse_plugin_cfg('dynamix',true));
 
@@ -50,7 +52,13 @@ function this_duration($time) {
 }
 
 parityTuningPlusLoggerTesting("Parity History: Checking for records in extended format");
-$lines = pctHistoryRows($log);
+$annotations = pctHistoryAnnotations();
+$lines = pctHistoryRows($log, $annotations);
+$waitsByRow = [];
+foreach ($annotations as $entry) {
+    if (!is_string($entry['row'] ?? null) || !is_array($entry['waits'] ?? null)) continue;
+    $waitsByRow[hash('sha256', $entry['row'])] = array_intersect_key($entry['waits'], array_flip(pctWaitReasons()));
+}
 $extended = false;
 if ($lines != false) {
   foreach ($lines as $row) {
@@ -62,7 +70,19 @@ if ($lines != false) {
 }
 parityTuningPlusLoggerTesting("Parity History: records with extended format present:$extended");
 ?>
-<div class="TableContainer">
+<div class="TableContainer pct-parity-history">
+<style>.pct-parity-history [hidden]{display:none}</style>
+<?php if ($lines): ?>
+<label><?=pctH('Outcome')?>
+  <select data-pct-history-filter onchange="const view = this.closest('.pct-parity-history'); for (const row of view.querySelectorAll('[data-pct-outcome]')) { row.hidden = this.value !== 'all' && this.value !== row.dataset.pctOutcome; } view.querySelector('[data-pct-history-no-results]').hidden = !!view.querySelector('[data-pct-outcome]:not([hidden])');">
+    <option value="all"><?=pctH('All')?></option>
+    <option value="success"><?=pctH('OK')?></option>
+    <option value="errors"><?=pctH('Errors')?></option>
+    <option value="canceled"><?=pctH('Canceled')?></option>
+  </select>
+</label>
+<p data-pct-history-no-results hidden role="status"><?=pctH('No matching history rows')?></p>
+<?php endif; ?>
 <table style='margin-top:10px;background-color:inherit'>
 <tr style='font-weight:bold'><td><?=pctH('Action')?></td><td><?=pctH('Date')?></td><td><?=pctH('Size')?></td><td><?=pctH('Duration')?></td><td><?=pctH('Speed')?></td><td><?=pctH('Status')?></td><td><?=pctH('Errors')?></td>
 <?=($extended?"<td>".pctH('Elapsed Time')."</td><td>".pctH('Increments')."</td>":'')?></tr>
@@ -160,10 +180,17 @@ if ($lines) {
 	$increments = ctype_digit(trim($increments)) ? trim($increments) : '';
     // handle both old and new speed notation
     $speed = $speed ? (is_numeric($speed) ? my_scale($speed,$unit,1)." $unit/s" : $speed) : pctT('Unavailable');
+    $outcome = $status == -4 ? 'canceled' : ($status == 0 && (int)$error === 0 ? 'success' : 'errors');
     $status = $status==0 ? pctT('OK') : ($status==-4 ? pctT('Canceled') : $status);
     foreach (['action','date','size','duration','speed','status','error','elapsed','increments'] as $field) $$field = pctEscape($$field);
-    $list[] = "<tr><td>$action</td><td>$date</td><td>$size</td><td>&nbsp;$duration</td><td>&nbsp;$speed</td><td>&nbsp;$status</td><td>&nbsp;$error</td>"
-	.($extended?"<td>&nbsp;$elapsed</td><td>&nbsp;$increments</td>":'')."</tr>";
+    $waits = [];
+    foreach ($waitsByRow[hash('sha256', $row)] ?? [] as $reason => $seconds) {
+        if (is_int($seconds) && $seconds > 0) $waits[] = pctEscape(pctBlockerLabel($reason) . ': ' . this_duration($seconds));
+    }
+    $waitDetails = $waits ? '<details><summary>' . pctH('Observed wait times') . '</summary>'
+        . implode('<br>', $waits) . '</details>' : '';
+    $list[] = "<tr data-pct-outcome='$outcome'><td>$action</td><td>$date</td><td>$size</td><td>&nbsp;$duration</td><td>&nbsp;$speed</td><td>&nbsp;$status</td><td>&nbsp;$error</td>"
+	.($extended?"<td>&nbsp;$elapsed$waitDetails</td><td>&nbsp;$increments</td>":'')."</tr>";
 
   }
 }

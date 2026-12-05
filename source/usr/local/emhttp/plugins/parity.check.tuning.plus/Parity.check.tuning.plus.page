@@ -25,7 +25,11 @@ Parity.check.tuning.plus.page
 ########################
 -->
 <?
+if (!defined('PCT_PLUS_READ_ONLY')) define('PCT_PLUS_READ_ONLY', true);
 require_once "/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php";
+require_once PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.status.php';
+$pctSnapshot = pctStatusSnapshot(new DateTimeImmutable());
+$pctSupport = json_encode($pctSnapshot, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
 $days   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 
@@ -310,14 +314,70 @@ function parityTuningPlusHistory() {
 	}
 }
 
+function parityTuningPlusSettings(form) {
+    return Object.fromEntries(Array.from(new FormData(form)).filter(([name]) => name.startsWith('parityTuningPlus')));
+}
+
+async function previewParityTuningPlus(form) {
+    const view = form.querySelector('.pct-schedule-result');
+    const button = form.querySelector('.pct-preview-button');
+    button.disabled = true;
+    view.textContent = <?=pctJ('Loading schedule preview')?>;
+    const types = {
+        Scheduled: <?=pctJ('Scheduled')?>, Manual: <?=pctJ('Manual')?>, Automatic: <?=pctJ('Automatic')?>,
+        Recon: <?=pctJ('Parity Sync / Data Rebuild')?>, Clear: <?=pctJ('Disk Clear')?>
+    };
+    const states = {
+        native: <?=pctJ('Unraid cumulative scheduling controls increments')?>,
+        disabled: <?=pctJ('Plus increments are disabled')?>, invalid: <?=pctJ('Invalid schedule')?>
+    };
+    const settings = JSON.stringify(parityTuningPlusSettings(form));
+    try {
+        const query = new URLSearchParams({settings});
+        const response = await fetch('/plugins/parity.check.tuning.plus/parity.check.tuning.plus.preview.php?' + query,
+            {credentials: 'same-origin', cache: 'no-store'});
+        if (!response.ok && response.status !== 422) throw new Error();
+        const preview = await response.json();
+        if (settings !== JSON.stringify(parityTuningPlusSettings(form))) {
+            view.textContent = '';
+            return;
+        }
+        const lines = [];
+        if (preview.timezone) lines.push(<?=pctJ('Server time')?> + ': ' + preview.timezone);
+        if (preview.state !== 'invalid') {
+            lines.push(<?=pctJ('Unraid scheduled check')?> + ': ' + (preview.native_start || <?=pctJ('Unavailable')?>));
+        }
+        if (states[preview.state]) {
+            lines.push(states[preview.state]);
+        } else {
+            lines.push(<?=pctJ('Plus operation types')?> + ': ' + preview.types.map(type => types[type]).join(', '));
+            if (!preview.events.length) lines.push(<?=pctJ('No upcoming schedule edges')?>);
+            for (const event of preview.events) {
+                lines.push((event.edge === 'resume' ? <?=pctJ('Resume')?> : <?=pctJ('Pause')?>) + ': ' + event.display);
+            }
+        }
+        view.textContent = lines.join('\n');
+    } catch {
+        view.textContent = <?=pctJ('Schedule preview unavailable')?>;
+    } finally {
+        button.disabled = false;
+    }
+}
+
 function submitParityTuningPlus(form, event) {
     // Select the command for every submission so a canceled reset cannot arm Apply.
     const defaults = event && event.submitter && event.submitter.id === 'Defaults';
-    form.elements['#arg[1]'].value = defaults ? 'defaults' : 'config';
-    return defaults || checkCustomOptions(form);
+    form.elements['#arg[1]'].value = defaults ? 'defaults' : 'apply-settings';
+    form.elements['#arg[2]'].value = '';
+    if (defaults) return true;
+    if (!checkCustomOptions(form)) return false;
+    form.elements['#arg[2]'].value = JSON.stringify(parityTuningPlusSettings(form));
+    return true;
 }
 
 $(function() {
+  const form = document.getElementById('parityTuningPlusPage');
+  form.addEventListener('input', () => { form.querySelector('.pct-schedule-result').textContent = ''; });
   if ( typeof caPluginUpdateCheck === "function" ) {
     caPluginUpdateCheck("parity.check.tuning.plus.plg",{element:".pluginUpdate"});
   }
@@ -326,8 +386,22 @@ $(function() {
 
 </script>
 
-<style>.pct-plus input[type="text"]{direction:ltr;unicode-bidi:isolate}</style>
+<style>
+.pct-plus input[type="text"]{direction:ltr;unicode-bidi:isolate}
+.pct-status-lines,.pct-schedule-result{white-space:pre-line;overflow-wrap:anywhere}
+.pct-support-preview{display:block;inline-size:min(100%,42em);box-sizing:border-box}
+</style>
 <div class="pluginUpdate"></div>
+
+<details class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
+  <summary><?=pctH('Parity Check Tuning Plus status')?></summary>
+  <p class="pct-status-lines"><?=pctEscape(implode("\n", pctStatusLines($pctSnapshot)))?></p>
+  <details>
+    <summary><?=pctH('Preview support data')?></summary>
+    <textarea class="pct-support-preview" aria-label="<?=pctH('Preview support data')?>" rows="12" dir="ltr" readonly><?=pctEscape($pctSupport)?></textarea>
+    <a download="parity-check-tuning-plus-status.json" href="data:application/json;charset=utf-8,<?=rawurlencode($pctSupport)?>"><?=pctH('Download support data')?></a>
+  </details>
+</details>
 
 <form   class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>" markdown = "1" 
         id       = "parityTuningPlusPage"
@@ -336,16 +410,19 @@ $(function() {
         target   = "progressFrame" onsubmit="return submitParityTuningPlus(this, event)">
         
 <input type="hidden" 
-       name="#file"    
-       value="<?=PARITY_TUNING_PLUS_CFG_FILE?>">
-<input type="hidden" 
        name="#command" 
        value="<?=PARITY_TUNING_PLUS_PHP_FILE?>">
 <input type="hidden"
        name="#arg[1]"
-       value="config">
+       value="apply-settings">
+<input type="hidden" name="#arg[2]">
 
 <?=pctHelp('parity_tuning_plus_explain_plug')?>
+
+<div>
+  <button type="button" class="pct-preview-button" onclick="previewParityTuningPlus(this.form)"><?=pctH('Preview schedule')?></button>
+  <p class="pct-schedule-result" role="status"></p>
+</div>
 
 <div id="parityTuningPlusScheduledDisplay" markdown="1" style="display:none">
 <?= sprintf(pctT('Use increments for %s %s'), pctT('scheduled'), ($parityTuningPlusNoParity ? pctT('Read Check') : pctT('Parity Check'))); ?>:

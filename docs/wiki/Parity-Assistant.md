@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.02**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 Find the assistant under **Tools > Parity Check Tuning Plus**. Use it to investigate a selected range after parity/read-check problems have been reported. It does not replace a complete parity check after the underlying problem is addressed.
 
@@ -16,6 +16,8 @@ Find the assistant under **Tools > Parity Check Tuning Plus**. Use it to investi
 | Check | Submit when client validation permits it. |
 
 The array must be eligible and started, another array operation must not be active, and a usable size must be reported. Missing size is rejected rather than guessed.
+
+Review the aligned start sector, requested end sector, and correction mode in the form before choosing **Check**. After the run, open **Last Assistant result** to see the requested range, outcome, errors when available, and the last observed sector. **Plus stop confirmed** means the stop command succeeded and the matching native operation became terminal. A naturally completed, canceled, or interrupted run can have a different outcome.
 
 ## Sector mode
 

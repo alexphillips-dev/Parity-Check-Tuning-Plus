@@ -63,27 +63,71 @@ function pctRecordHeatPause($drives) {
     global $var;
     $operation = pctPauseOperation($var);
     if (!$operation) return false;
-    $state = json_encode(['paused' => $operation, 'drives' => $drives]);
-    return $state !== false && file_put_contents(PARITY_TUNING_PLUS_HOT_FILE, $state, LOCK_EX) === strlen($state);
+    $state = json_encode(['paused' => $operation, 'pausedAt' => (int)$var['sbSynced2'], 'drives' => $drives]);
+    return $state !== false && pctAtomicStateWrite(PARITY_TUNING_PLUS_HOT_FILE, $state);
 }
 
 function pctOwnsHeatPause() {
     global $var;
+    return pctOwnsPauseMarker(PARITY_TUNING_PLUS_HOT_FILE, $var);
+}
+
+function pctOwnsPauseMarker($path, array $var) {
+    if (!is_file($path)) return false;
     $operation = pctPauseOperation($var);
-    $state = json_decode((string)@file_get_contents(PARITY_TUNING_PLUS_HOT_FILE), true);
-    return $operation && ($state['paused'] ?? null) === $operation;
+    $state = json_decode((string)@file_get_contents($path), true);
+    return $operation && ($state['paused'] ?? null) === $operation
+        && (!isset($state['pausedAt']) || $state['pausedAt'] === (int)($var['sbSynced2'] ?? 0));
+}
+
+function pctHeatBlocksExplicitResume() {
+    global $parityTuningPlusCfg, $dynamixCfg;
+    $disks = @parse_ini_file(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE, true);
+    if (!is_array($disks) || !$disks) return true;
+    foreach ($disks as $key => $disk) {
+        $name = $disk['name'] ?? $key;
+        if (!preg_match('/^(?:parity[0-9]*|disk[0-9]+)$/D', $name)
+            || strpos($disk['status'] ?? '', 'DISK_NP') === 0 || ($disk['temp'] ?? null) === '*') continue;
+        $limit = pctDiskTemperatureLimit($disk, $dynamixCfg['display'] ?? [], 'hotTemp');
+        $temperature = pctDiskTemperature($disk);
+        if ($limit > 0 && ($temperature === null || $temperature > $limit - (float)$parityTuningPlusCfg['parityTuningPlusHeatLow'])) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function pctRecordPauseOwner($path, array $var) {
+    $operation = pctPauseOperation($var);
+    if (!$operation || !pctAtomicStateWrite($path, json_encode(['paused' => $operation, 'pausedAt' => (int)$var['sbSynced2']]))) {
+        parityTuningPlusLogger('Unable to persist pause ownership');
+        return false;
+    }
+    if ($path === PARITY_TUNING_PLUS_MANUAL_PAUSE) {
+        parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_WINDOW_PAUSE);
+        foreach ([PARITY_TUNING_PLUS_MOVER_FILE, PARITY_TUNING_PLUS_BACKUP_FILE] as $marker) {
+            if (!is_file($marker)) continue;
+            $state = json_decode((string)@file_get_contents($marker), true);
+            if (!empty($state['notified'])) {
+                pctAtomicStateWrite($marker, json_encode(['paused' => false, 'notified' => true]));
+            } else {
+                parityTuningPlusDeleteFile($marker);
+            }
+        }
+    }
+    return true;
 }
 
 function pctRestartPauseOwner() {
     global $var, $parityTuningPlusPaused;
     if (!$parityTuningPlusPaused) return '';
+    if (pctOwnsPauseMarker(PARITY_TUNING_PLUS_MANUAL_PAUSE, $var)) return 'manual';
     if (pctOwnsHeatPause()) return 'heat';
-    $operation = pctPauseOperation($var);
-    foreach (['backup' => PARITY_TUNING_PLUS_BACKUP_FILE, 'mover' => PARITY_TUNING_PLUS_MOVER_FILE] as $owner => $path) {
-        $state = json_decode((string)@file_get_contents($path), true);
-        if ($operation && ($state['paused'] ?? null) === $operation) return $owner;
+    foreach (['backup' => PARITY_TUNING_PLUS_BACKUP_FILE, 'mover' => PARITY_TUNING_PLUS_MOVER_FILE,
+              'window' => PARITY_TUNING_PLUS_WINDOW_PAUSE] as $owner => $path) {
+        if (pctOwnsPauseMarker($path, $var)) return $owner;
     }
-    return '';
+    return 'manual';
 }
 
 function pctRestoreRestartPauseOwner($owner) {
@@ -91,11 +135,13 @@ function pctRestoreRestartPauseOwner($owner) {
     $operation = pctPauseOperation($var);
     if (!$operation) return;
     $markers = ['heat' => PARITY_TUNING_PLUS_HOT_FILE, 'backup' => PARITY_TUNING_PLUS_BACKUP_FILE,
-                'mover' => PARITY_TUNING_PLUS_MOVER_FILE];
+                'mover' => PARITY_TUNING_PLUS_MOVER_FILE, 'window' => PARITY_TUNING_PLUS_WINDOW_PAUSE,
+                'manual' => PARITY_TUNING_PLUS_MANUAL_PAUSE, '' => PARITY_TUNING_PLUS_MANUAL_PAUSE];
     if (!isset($markers[$owner])) return;
     $path = $markers[$owner];
+    if (in_array($owner, ['', 'window', 'manual'], true)) return pctRecordPauseOwner($path, $var);
     $prior = json_decode((string)@file_get_contents($path), true);
-    $state = ['paused' => $operation] + (is_array($prior) ? $prior : []);
+    $state = ['paused' => $operation, 'pausedAt' => (int)$var['sbSynced2']] + (is_array($prior) ? $prior : []);
     if (!pctAtomicStateWrite($path, json_encode($state))) {
         parityTuningPlusLogger('Unable to restore saved restart pause ownership');
     }
@@ -115,7 +161,8 @@ function pctHandleBackgroundTasks(array $tasks) {
     foreach ($tasks as &$task) {
         $task['prior'] = is_file($task['marker'])
             ? json_decode((string)@file_get_contents($task['marker']), true) : null;
-        if ($parityTuningPlusPaused && $operation && ($task['prior']['paused'] ?? null) === $operation) {
+        if ($parityTuningPlusPaused && $operation && ($task['prior']['paused'] ?? null) === $operation
+            && (!isset($task['prior']['pausedAt']) || $task['prior']['pausedAt'] === (int)$var['sbSynced2'])) {
             $ownerMarker = $task['marker'];
         }
         $task['enabled'] = ($parityTuningPlusCfg[$task['config']] ?? '0') === '1';
@@ -127,7 +174,8 @@ function pctHandleBackgroundTasks(array $tasks) {
         && parityTuningPlusPause(sprintf(pctT('Background activity: %s'), implode(', ', $blocking)), $notify)) {
         $owned = $operation && $operation === pctPauseOperation($var);
     }
-    $canResume = !$blocking && $owned && !file_exists(PARITY_TUNING_PLUS_HOT_FILE)
+    $canResume = !$blocking && $owned && !pctOwnsPauseMarker(PARITY_TUNING_PLUS_MANUAL_PAUSE, $var)
+        && !file_exists(PARITY_TUNING_PLUS_HOT_FILE)
         && !file_exists(PARITY_TUNING_PLUS_RESTART_FILE) && !parityTuningPlusPartial();
     if ($canResume && ($hot = pctHotArrayDrives())) {
         if (pctRecordHeatPause(implode(' ', $hot))) $ownerMarker = null;
@@ -150,8 +198,11 @@ function pctHandleBackgroundTasks(array $tasks) {
         $keepPause = $blocking ? ($owned && $task['running'] && $task['enabled']) : $ownerMarker === $task['marker'];
         if ($task['running'] || $keepPause) {
             $state = ['paused' => $keepPause ? $operation : false, 'notified' => $task['running'] && $notified];
+            if ($keepPause) $state['pausedAt'] = (int)$var['sbSynced2'];
             if ($state !== $task['prior']) {
-                file_put_contents($task['marker'], json_encode($state), LOCK_EX);
+                if (!pctAtomicStateWrite($task['marker'], json_encode($state))) {
+                    parityTuningPlusLogger('Unable to save background task pause state');
+                }
             }
         } else {
             parityTuningPlusDeleteFile($task['marker']);

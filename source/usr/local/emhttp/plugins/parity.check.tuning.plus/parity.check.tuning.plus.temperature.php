@@ -34,3 +34,11 @@ function pctCriticalTemperatureDrives(array $disks, array $display, $offset) {
     }
     return $critical;
 }
+
+function pctReadCriticalDrives(array $config) {
+    $disks = @parse_ini_file(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE, true);
+    if (!is_array($disks)) return [];
+    $native = @parse_ini_file('/boot/config/plugins/dynamix/dynamix.cfg', true);
+    if ($native === false && is_file('/boot/config/plugins/dynamix/dynamix.cfg')) return [];
+    return pctCriticalTemperatureDrives($disks, $native['display'] ?? [], $config['parityTuningPlusHeatCritical']);
+}

@@ -90,9 +90,9 @@ var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
 ''')
         command.chmod(0o755)
 
-    def command(self, action, expected_status=0):
+    def command(self, action, expected_status=0, arguments=()):
         env = dict(os.environ, PCT_PLUS_FIXTURE=str(self.root), PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
-        result = subprocess.run(["php", "-d", "short_open_tag=1", str(self.cli), action],
+        result = subprocess.run(["php", "-d", "short_open_tag=1", str(self.cli), action, *arguments],
                                 text=True, capture_output=True, timeout=15, env=env)
         self.assertEqual(result.returncode, expected_status, result.stdout + result.stderr)
         self.assertEqual(result.stderr, "", result.stderr)
@@ -175,7 +175,7 @@ var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
         self.command('partial')
         import json
         state=json.loads((self.config/f'{PLUGIN}.partial').read_text())
-        self.assertEqual(state,{'startSector':200,'endSector':400,'correct':False,'kernelStart':1793700000,'size':1000})
+        self.assertEqual(state,{'startSector':200,'endSector':400,'correct':False,'kernelStart':1793700000,'size':1000,'lastSector':200})
         self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 200\n')
         self.assertEqual(self.helper("pctPartialState()['endSector']"),400)
 
@@ -194,6 +194,7 @@ var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
         marker.write_text('{"paused":true,"notified":false}')
         self.command('pause')
         self.assertFalse(marker.exists())
+        self.assertTrue((self.config/f'{PLUGIN}.manual-pause').exists())
 
     def test_completed_history_keeps_english_protocol_under_japanese_locale(self):
         import calendar

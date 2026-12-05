@@ -1,5 +1,15 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.05.03
+
+All 186 Linux/WSL tests passed. The regressions replay cooling or lost sensor data during the shutdown warning, explicit pauses across schedule and restart events, overlapping thermal and manual holds, failed and interrupted settings activation, and observation of Assistant stop and History wait results. Synthetic install, upgrade, removal, channel, native notification fallback, and legacy progress cases also passed.
+
+Chromium passed 226 page cases and 945 native-grid layouts. Coverage includes draft schedule preview, support snapshot, Assistant preview and result, History outcome filtering, native controls, locale aliases and RTL. The 602 original-plugin comparisons, 42 offline catalog checks, 19 PHP/page syntax checks, source/package parity, issue forms, and documentation checks passed.
+
+Windows and Linux builds matched for all five release artifacts, including the 119-file archive. Its SHA256 is `c6244f5a1146788b2cf3d8ed0927f01c58244f8b7b40c8660e35075f8ad218ac`.
+
+The fixture commands simulate the array, sensors, notifications, cron activation and restart. Physical Unraid installation, real reboot and thermal shutdown, hardware behavior, and native cron behavior across DST remain live-host acceptance.
+
 ## Development release 2026.12.05.02
 
 The second repository-wide audit found 18 defects. Its regression checks exercise competing Assistant submissions, rejected or delayed native starts, lost markers, unavailable terminal state, cleared native action fields, fractional ranges, and a following full-array completion. The suite also covers native appends during completion and restart cleanup, disappearing progress journals, cron window and activation rollback, pause ownership across restart, missing temperature readings, removal preflight, package rollback, and candidate-relative issue links.

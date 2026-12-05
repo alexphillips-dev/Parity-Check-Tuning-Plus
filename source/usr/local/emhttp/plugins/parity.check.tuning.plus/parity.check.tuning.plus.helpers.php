@@ -49,6 +49,15 @@ define('PARITY_TUNING_PLUS_APPBACKUP_FILE',   PLUGINS_DIR . '/appdata.backup.plg
 define('PARITY_TUNING_PLUS_RESTART_FILE',   PARITY_TUNING_PLUS_FILE_PREFIX . 'restart');  // Created if array stopped with array operation active to hold restart info
 define('PARITY_TUNING_PLUS_SCHEDULED_FILE', PARITY_TUNING_PLUS_FILE_PREFIX . 'scheduled');// Created when we detect an array operation started by cron
 define('PARITY_TUNING_PLUS_MANUAL_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'manual');   // Created when we detect an array operation started manually
+define('PARITY_TUNING_PLUS_MANUAL_PAUSE', PARITY_TUNING_PLUS_FILE_PREFIX . 'manual-pause');
+define('PARITY_TUNING_PLUS_WINDOW_PAUSE', PARITY_TUNING_PLUS_FILE_PREFIX . 'window-pause');
+define('PARITY_TUNING_PLUS_SETTINGS_PENDING', PARITY_TUNING_PLUS_FILE_PREFIX . 'settings-pending');
+define('PARITY_TUNING_PLUS_INCREMENT_FILE',  PARITY_TUNING_PLUS_FILE_PREFIX . 'increment');// Present when within increment times
+define('PARITY_TUNING_PLUS_MOVER_FILE',     PARITY_TUNING_PLUS_FILE_PREFIX . 'mover');	 // Present when paused because mover is running
+define('PARITY_TUNING_PLUS_BACKUP_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'backup');	// Present when paused because CA Backup is running
+define('PARITY_TUNING_PLUS_HOT_FILE',       PARITY_TUNING_PLUS_FILE_PREFIX . 'hot');	    // Present when paused because at least one drive found to have reached 'hot' temperature
+define('PARITY_TUNING_PLUS_STOPPING_FILE',  PARITY_TUNING_PLUS_FILE_PREFIX . 'stopping');	// Create when array stop is initiated
+define('PARITY_TUNING_PLUS_PROGRESS_FILE',  PARITY_TUNING_PLUS_FILE_PREFIX . 'progress'); // Created when array operation active to hold increment info
 define('PARITY_TUNING_PLUS_AUTOMATIC_FILE', PARITY_TUNING_PLUS_FILE_PREFIX . 'automatic');// Created when we detect an array operation started automatically after unclean shutdown
 define('PARITY_TUNING_PLUS_DATE_FORMAT', 'Y M d H:i:s');
 // Logging modes supported
@@ -62,13 +71,19 @@ define('PARITY_TUNING_PLUS_LOGGING_FLASH' ,'2');
 
 // Configuration information
 // (automatically merge defauls with current settings)
-$parityTuningPlusCfg = parse_plugin_cfg($plugin);
-// Hand-edited or damaged offsets must not stop the monitor with PHP arithmetic errors.
-$offsetDefaults = ['parityTuningPlusHeatHigh'=>'3','parityTuningPlusHeatLow'=>'8',
-                   'parityTuningPlusHeatCritical'=>'2','parityTuningPlusHeatTooLong'=>'30'];
-foreach ($offsetDefaults as $key => $fallback) {
-    $value = $parityTuningPlusCfg[$key] ?? null;
-    if (!is_numeric($value) || !is_finite((float)$value) || $value < 0 || $value > PHP_INT_MAX) $parityTuningPlusCfg[$key] = $fallback;
+$parityTuningPlusCfg = pctNormalizeConfig(parse_plugin_cfg($plugin));
+
+function pctNormalizeConfig(array $config) {
+    // Hand-edited or damaged offsets must not stop the monitor with PHP arithmetic errors.
+    $offsetDefaults = ['parityTuningPlusHeatHigh'=>'3','parityTuningPlusHeatLow'=>'8',
+                       'parityTuningPlusHeatCritical'=>'2','parityTuningPlusHeatTooLong'=>'30'];
+    foreach ($offsetDefaults as $key => $fallback) {
+        $value = $config[$key] ?? null;
+        if (!is_numeric($value) || !is_finite((float)$value) || $value < 0 || $value > PHP_INT_MAX) {
+            $config[$key] = $fallback;
+        }
+    }
+    return $config;
 }
 
 // Only want this line active while debugging to help clear up all PHP errors.
@@ -87,6 +102,7 @@ if (!array_key_exists('locale', $_SESSION ?? [])) {
 }
 $login_locale = $_SESSION['locale'];
 require_once __DIR__ . '/parity.check.tuning.plus.i18n.php';
+require_once __DIR__ . '/parity.check.tuning.plus.schedule.php';
 if (file_exists(EMHTTP_DIR . '/webGui/include/Translations.php')) {
     require_once "$docroot/webGui/include/Translations.php";
     parse_plugin('paritychecktuningplus');
@@ -171,7 +187,7 @@ loadVars();
 
 
 // Establish fallback trigger markers for an operation detected during initial loading.
-if ($parityTuningPlusActive) {
+if ($parityTuningPlusActive && !defined('PCT_PLUS_READ_ONLY')) {
 	$parityTuningPlusDescription = actionDescription($parityTuningPlusAction, $parityTuningPlusCorrecting);
 	parityTuningPlusLoggerDebug($parityTuningPlusDescription.' '.($parityTuningPlusPaused ? pctT('paused') : pctT('running')));
 }

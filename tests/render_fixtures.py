@@ -39,9 +39,16 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
     # Make optional setting groups available to the layout matrix without a live daemon.
     fixture.write(fixture.root/'boot/config/plugins/appdata.backup.plg','fixture')
     fixture.write(fixture.root/'var/log/syslog','Nov 3 kernel: md: recovery thread: P incorrect, sector=432 <script>bad()</script>\n')
+    fixture.write(fixture.config/f'{fixture.plugin.name}.partial-result',json.dumps({
+        'startSector':8,'endSector':100,'lastSector':104,'correct':False,'stopConfirmed':True,
+        'outcome':'finished','errors':0}))
+    annotated = '2026 Nov 03 10:00:00|3600|1000000|0|0|check P|1000|7200|2|Scheduled Non-Correcting Parity-Check'
+    fixture.write(fixture.config/f'{fixture.plugin.name}.history.overlay',json.dumps({
+        'fixture':{'finish':1793700000,'action':'check P','row':annotated,'waits':{'mover':30,'backup':120}}}))
     fixture.write(fixture.root/'boot/config/parity-checks.log',
-                  '2026 Nov 03 10:00:00|3600|1000000|0|0|check P|1000|7200|2|Scheduled Non-Correcting Parity-Check\n'
-                  '2026 Nov 03 12:00:00|3600|1000000|0|0|check|1000|7200|2|Scheduled Read-Check\n')
+                  '2026 Nov 03 12:00:00|3600|1000000|0|0|check|1000|7200|2|Scheduled Read-Check\n'
+                  '2026 Nov 03 14:00:00|3600|1000000|0|2|check P|1000|7200|2|Scheduled Non-Correcting Parity-Check\n'
+                  '2026 Nov 03 16:00:00|3600|1000000|-4|0|check P|1000|7200|2|Scheduled Non-Correcting Parity-Check\n')
     metadata=json.loads((fixture.plugin/'locales/locales.json').read_text(encoding='utf-8'))
     cases=[]
     routes=[('settings','Parity.check.tuning.plus.page','/Settings/Scheduler'),

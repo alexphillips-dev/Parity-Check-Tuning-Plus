@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.02**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 ## Locations
 
@@ -27,11 +27,15 @@ These use the `parity.check.tuning.plus.` prefix in the state directory.
 | `restart`, `disks` | Restart information and disk-identity snapshot. |
 | `scheduled`, `manual`, `automatic` | Trigger classification. |
 | `increment` | Increment-window state. |
+| `manual-pause`, `window-pause` | Explicit and window pause ownership tied to the observed native operation. |
+| `settings-pending` | Schedule recovery receipt for an interrupted Apply or Defaults. |
 | `mover`, `backup` | Background observation/pause-ownership JSON. |
 | `background.lock` | Serializes background-state handling. |
 | `completion.lock` | Serializes history/notification analysis and matching native finish requests. |
 | `completion.json` | Delivered-summary receipt: kernel start/end/status, category, reported errors, and creation time. New identities do not reuse it. |
 | `partial` | Validated running partial range. |
+| `partial-result` | Latest Assistant result and last observed sector. |
+| `restart-result`, `waits` | Latest restart outcome and observed wait times for the matching journal. |
 | `hot`, `critical` | Temperature state. In dev, the heat pause records its kernel identity. |
 | `stopping`, `tidy` | Lifecycle observations. |
 | `shutdown` | Completion shutdown policy marker. Dev binds it to the first progress record of the operation. |

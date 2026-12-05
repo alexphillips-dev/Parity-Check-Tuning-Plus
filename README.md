@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.11.04.05`
-**Development release:** `2026.12.05.02`
+**Development release:** `2026.12.05.03`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -18,7 +18,7 @@ The `2026.11.04.05` metadata update connects the plugin manager's **Support Thre
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
 
-The [2026.12.05.02 development release](docs/releases/2026.12.05.02.md) fixes Assistant ownership and bounds, concurrent history writes, Custom scheduling, restart pause ownership, temperature reads, and removal preflight. It includes the [previous development repairs](docs/releases/2026.12.05.01.md).
+The [2026.12.05.03 development release](docs/releases/2026.12.05.03.md) rechecks the critical shutdown condition, preserves explicit pauses, and activates settings and cron together. It adds Scheduler status, support export and schedule preview, plus more detailed Assistant and History results.
 
 ## Documentation and support
 
@@ -228,7 +228,7 @@ python -B tests/render_fixtures.py
 npm run test:ui
 ```
 
-The current validation suite contains 160 synthetic tests, including 48 legacy-progress subcases, 225 browser page/route cases, and 945 native-grid layout cases. Install development dependencies with `python -m pip install -r requirements-dev.txt` before discovering the suite; PyYAML is used only for repository issue-form checks. The optional offline upstream checker adds 602 executable comparisons. The browser renderer uses official Unraid Markdown/translation parser fixtures. Checks for the 114-file package cover source parity, checksums, ownership/modes, dangerous paths, root-preserving extraction, and failure-safe archive replacement. Reproducibility checks compare Windows/Linux package bytes. See [validation evidence and limits](docs/VALIDATION.md).
+Install development dependencies with `python -m pip install -r requirements-dev.txt` before discovering the suite. PyYAML is used only for repository issue-form checks. The browser renderer uses official Unraid Markdown and translation parser fixtures. Package checks cover source parity, checksums, ownership and modes, safe extraction, and failure-safe replacement. See [validation evidence and limits](docs/VALIDATION.md) for release-specific counts, package verification, compatibility comparisons, and physical-host acceptance.
 
 The runtime reference check tokenizes owned PHP functions and follows entry-point/callback references, with native parser compatibility functions declared as external roots. It also checks named page JavaScript references. These checks help catch unused functions and complement real-browser/runtime tests; they do not prove every dynamic host path or branch is reachable.
 

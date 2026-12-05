@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.02**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 ## Detection
 
@@ -25,7 +25,7 @@ Background markers store JSON:
 
 Mover and backup are observed together under a background-state lock. Ownership can transfer through overlapping tasks. Finishing mover while backup remains active cannot cause an early resume.
 
-A pre-existing manual pause is not acquired as a background pause. An explicit CLI pause releases background ownership. Temperature, partial-check, restart, and increment-window restrictions are checked before resume. Hot disks can transfer the pause to temperature handling.
+A pre-existing manual pause is not acquired as a background pause. An explicit CLI pause retains priority while mover, backup, and heat conditions are tracked. Temperature, partial-check, restart, and increment-window restrictions are checked before resume. Hot disks can transfer a Plus-owned pause to temperature handling.
 
 ## Notifications
 

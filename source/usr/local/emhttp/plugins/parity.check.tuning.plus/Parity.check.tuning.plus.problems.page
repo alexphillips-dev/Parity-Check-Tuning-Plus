@@ -32,6 +32,7 @@ require_once "/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tu
 ?>
 <? 
 loadVars(0);
+$pctPartialResult = pctReadPartialResult();
 if ($parityTuningPlusNoParity)     echo "<p class='notice'>" . pctT('No Parity disk present') . ".</p>";
 if ($parityTuningPlusActive)   echo "<p class='notice'>" . $parityTuningPlusDescription . ' ' .  pctT('running') . "</p>"; 
 if ($var['mdState'] != 'STARTED') echo "<p class='notice'>" . pctT('Array must be started to use this assistant') . "</p>";
@@ -61,6 +62,7 @@ $(document).ready(function(){
   oForm.parityProblemPlusEndPercent.disabled   = isDisabled;  
   oForm.parityProblemPlusCorrect.disabled      = isDisabled;
   setProblemType(oForm);
+  oForm.addEventListener('input', () => checkStartEnd(oForm));
   if (pctProblemActive) setTimeout(refreshPage, 1000 * 30);
 });
 
@@ -94,6 +96,16 @@ function checkStartEnd(form, showError = false) {
         && Number.isFinite(Number(first)) && Number.isFinite(Number(last))
         && Number(first) >= 0 && Number(last) > Number(first) && Number(last) <= limit;
     form.elements['#apply'].disabled = !valid;
+    const preview = form.querySelector('.pct-range-preview');
+    if (valid) {
+        const start = percent ? Math.floor(Number(first) / 100 * totalSectors) : Number(first);
+        const end = percent ? Math.ceil(Number(last) / 100 * totalSectors) : Number(last);
+        const mode = form.parityProblemPlusCorrect.value === '1' ? <?=pctJ('Correcting')?> : <?=pctJ('Non-Correcting')?>;
+        preview.textContent = <?=pctJ('Aligned start sector')?> + ': ' + (start - start % 8) + ' · '
+            + <?=pctJ('Requested end sector')?> + ': ' + end + ' · ' + mode;
+    } else {
+        preview.textContent = '';
+    }
     if (!valid && showError) {
         swal({title: <?=pctJ('Invalid check range')?>,
               text: <?=pctJ('Choose a start point and a larger end point within the disk')?>, icon: 'error'});
@@ -171,9 +183,6 @@ function positionPopup() {
         action   = "/update.php" 
         target   = "progressFrame" onsubmit="return submitPartialCheck(this)">
 <input type="hidden" 
-       name="#file"    
-       value="<?=PARITY_TUNING_PLUS_CFG_FILE?>">  
-<input type="hidden" 
        name="#command" 
        value="<?=PARITY_TUNING_PLUS_PHP_FILE?>">
 <input type="hidden"
@@ -237,6 +246,8 @@ function positionPopup() {
 
 <?=pctHelp('parityProblemsPlus_correct_plug')?>
 
+<p class="pct-range-preview" aria-live="polite"></p>
+
 &nbsp; <!--  This is to have a dummy field so buttons are correctly aligned --> 
  
 : <span class="buttons-spaced"><input type="button"
@@ -263,4 +274,21 @@ function positionPopup() {
 <?=pctHelp('parityProblemsPlus_check_plug')?>
 
 </form>
+
+<?php if ($pctPartialResult): ?>
+<details class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
+  <summary><?=pctH('Last Assistant result')?></summary>
+  <p>
+    <?=pctEscape(pctPartialRangeText($pctPartialResult))?> ·
+    <?=$pctPartialResult['correct'] ? pctH('Correcting') : pctH('Non-Correcting')?> ·
+    <?=pctEscape(['finished' => pctT('finished'), 'canceled' => pctT('canceled'), 'error' => pctT('Error'),
+                   'interrupted' => pctT('Interrupted')][$pctPartialResult['outcome']])?>
+  </p>
+  <p><?=pctH('Last observed sector')?>:
+    <?=pctEscape($pctPartialResult['lastSector'] ?? pctT('Unavailable'))?> ·
+    <?=$pctPartialResult['stopConfirmed'] ? pctH('Plus stop confirmed') : pctH('No confirmed Plus stop')?>
+    <?php if ($pctPartialResult['errors'] !== null): ?> · <?=pctH('Errors')?>: <?=$pctPartialResult['errors']?><?php endif; ?>
+  </p>
+</details>
+<?php endif; ?>
 

@@ -1,6 +1,6 @@
 # Scheduling
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.02**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 ## Two schedules with different jobs
 
@@ -38,4 +38,8 @@ Background activity, temperature, manual requests, and restart state affect exec
 
 ## Inspecting schedules
 
-Plus generates `parity.check.tuning.plus.cron` in its configuration directory and invokes Unraid's `update_cron`. Inspect that file during diagnosis. It is regenerated from configuration and is not the authoritative settings source.
+Choose **Preview schedule** in Scheduler to inspect draft settings before applying them. The preview lists the selected operation categories, the next resume and pause times in the server timezone, and the native scheduled check when its cron entry is available. It also shows whether native cumulative scheduling controls increments. The preview uses cron clock times. Verify clock changes and DST behavior on the host.
+
+Apply and Defaults commit settings after native cron activation succeeds. Failed activation preserves the previous settings and restores the previous cron file. If the process is interrupted, the next schedule reconciliation uses the saved settings to determine whether to keep or roll back the proposed jobs. Use the progress dialog result and Scheduler status to confirm what took effect.
+
+Plus generates `parity.check.tuning.plus.cron` in its configuration directory and invokes Unraid's `update_cron`. Inspect that file during diagnosis. Explicit pauses stay held when a Plus window opens. An eligible schedule-owned pause can resume when its window opens and the other blockers clear.

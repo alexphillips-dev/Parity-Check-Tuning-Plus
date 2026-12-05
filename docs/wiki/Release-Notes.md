@@ -1,6 +1,13 @@
 # Release notes
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.02**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+
+## 2026.12.05.03 development
+
+- Recheck available temperatures, limits, and policy after a critical shutdown warning.
+- Retain explicit pauses across automatic resume attempts and verified restarts. Commit Scheduler settings and cron together and recover interrupted activation.
+- Inspect blockers, hook health, and the last restart through Scheduler status and the CLI. Preview draft increment schedules and the native check schedule.
+- Review the effective Assistant range and recorded result. Filter History by outcome and inspect observed wait times.
 
 ## 2026.12.05.02 development
 
