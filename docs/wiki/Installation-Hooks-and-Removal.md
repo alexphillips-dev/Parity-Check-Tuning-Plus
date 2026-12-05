@@ -1,6 +1,6 @@
 # Installation hooks and removal
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.01**
 
 ## Native integrations
 
@@ -25,7 +25,7 @@ This cleanup leaves saved settings and native-hook backups under their existing 
 
 ## Conflicts
 
-Preflight rejects the previous tuning plugin and foreign native-hook symlinks. A missing required hook or backup is reported; the installer/remover does not invent a replacement.
+Preflight rejects the previous tuning plugin and foreign native-hook symlinks. Dev preflight verifies that the native command and notification executables, or their saved originals, are available before creating preferences or links. Missing required backups and foreign hook ownership stop the installation.
 
 ## Removal sequence
 

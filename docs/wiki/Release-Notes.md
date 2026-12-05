@@ -1,6 +1,15 @@
 # Release notes
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.01**
+
+## 2026.12.05.01 development
+
+- Limit offset restart to cleanly interrupted full parity/read checks. Match the saved operation and leave active native operations alone. Interrupted Assistant checks keep their diagnostics and end with the array stop.
+- Request completion shutdown only after a verified successful run has been saved to history. Recheck the same completion and saved policy before powering off.
+- Match mover, backup, and heat pause ownership to the kernel run. Keep scheduled resume blocked when a background pause transfers to heat.
+- Preserve native completion alerts until Plus confirms delivery. Keep duplicate suppression for matching delivered summaries and confirmed paused increments.
+- Keep Plus increment jobs inactive with native cumulative mode. Recover Apply when switching away from an invalid Custom schedule.
+- Label saved temperature offsets in Celsius on every host. Validate native command availability before installing.
 
 ## 2026.11.04.05
 

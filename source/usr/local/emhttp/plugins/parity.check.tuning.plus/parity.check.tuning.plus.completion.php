@@ -33,6 +33,13 @@ function pctProgressRecords($lines) {
     return $records ?: false;
 }
 
+function pctPartialProgress(array $records) {
+    foreach ($records as $record) {
+        if (in_array($record[0], ['PARTIAL', 'PARTIAL STOP'], true)) return true;
+    }
+    return false;
+}
+
 function pctParityKind($action) {
     $parts = preg_split('/\s+/', trim((string)$action));
     switch ($parts[0]) {
@@ -60,7 +67,17 @@ function pctNativeFinishNotice(array $arguments) {
     $kind = strtolower(str_replace(['-', ' '], '', $name));
     if (!in_array($kind, ['paritycheck', 'readcheck', 'paritysync', 'datarebuild', 'diskclear', 'paritysync/datarebuild'], true)) return '';
     if (!preg_match('/^Notice \[[^\]\r\n]+\] - ' . preg_quote($name, '/') . ' finished \(([0-9]+) errors\)$/D', $options['-s'] ?? '', $match)) return null;
-    return ['kind' => $kind, 'errors' => (int)$match[1]];
+    $description = $options['-d'] ?? '';
+    if ($description === 'Canceled') {
+        $status = -4;
+    } elseif (strpos($description, 'Duration: ') === 0) {
+        $status = 0;
+    } elseif (preg_match('/^Error code: (-?[0-9]+)$/D', $description, $code)) {
+        $status = (int)$code[1];
+    } else {
+        return null;
+    }
+    return ['kind' => $kind, 'errors' => (int)$match[1], 'status' => $status];
 }
 
 function pctSameParityKind($first, $second) {
@@ -97,15 +114,31 @@ function pctOwnsNativeFinish(array $notice, $directory, array $var, $now = null)
         && (int)$var['sbSynced'] === $receipt['start'] && isset($var['sbSynced2'], $var['sbSyncExit'])
         && ctype_digit((string)$var['sbSynced2']) && preg_match('/^-?[0-9]+$/D', (string)$var['sbSyncExit'])
         && (int)$var['sbSynced2'] === $receipt['end'] && (int)$var['sbSyncExit'] === $receipt['status']
+        // A late monitor can still hold a canceled increment after a successfully delivered finish.
+        && ($notice['status'] === $receipt['status'] || ($notice['status'] === -4 && $receipt['status'] === 0))
         && $notice['errors'] <= $receipt['errors'] && isset($var['sbSyncErrs'])
         && ctype_digit((string)$var['sbSyncErrs']) && (int)$var['sbSyncErrs'] <= $receipt['errors']
         && pctSameParityKind($kind, $receipt['kind'])) return true;
 
+    // Before successful delivery, only a confirmed, still-paused increment can
+    // account for a native cancellation. Any terminal operation keeps native fallback.
+    if ($notice['status'] !== -4 || ($var['mdState'] ?? '') !== 'STARTED'
+        || !ctype_digit((string)($var['mdResyncPos'] ?? '')) || (int)$var['mdResyncPos'] <= 0
+        || ($var['mdResync'] ?? null) !== '0' || ($var['sbSyncExit'] ?? null) !== '-4'
+        || !ctype_digit((string)($var['sbSynced2'] ?? ''))
+        || (int)$var['sbSynced2'] <= (int)$var['sbSynced']
+        || !ctype_digit((string)($var['sbSyncErrs'] ?? ''))) return false;
     $lines = @file($directory . '/parity.check.tuning.plus.progress', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     $records = pctProgressRecords($lines);
     if (!$records) return false;
     // Last complete record identifies the tracked kernel increment; another run cannot borrow its ownership.
     $fields = $records[count($records) - 1];
-    return !in_array($fields[0], ['ABORTED', 'RESTART CANCELLED'], true)
-        && (int)$fields[3] === (int)$var['sbSynced'] && pctSameParityKind($kind, pctParityKind($fields[12]));
+    return preg_match('/^PAUSE(?: \((?:MANUAL|HOT)\))?$/D', $fields[0])
+        && (int)$fields[3] === (int)$var['sbSynced']
+        && (int)$fields[4] === (int)$var['sbSynced2']
+        && (int)$fields[6] === -4 && (int)$fields[8] === 0
+        && (int)$fields[9] === (int)$var['mdResyncPos']
+        && (int)$fields[5] === (int)$var['sbSyncErrs'] && $notice['errors'] <= (int)$fields[5]
+        && $fields[12] === ($var['mdResyncAction'] ?? null)
+        && pctSameParityKind($kind, pctParityKind($fields[12]));
 }

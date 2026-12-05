@@ -37,89 +37,104 @@ function isBackupRunning() {
         || file_exists('/tmp/ca.backup2/tempFiles/restoreInProgress');
 }
 
-function pctBackgroundHeatBlock() {
+function pctHotArrayDrives() {
     global $parityTuningPlusCfg, $dynamixCfg, $disks;
-    if (($parityTuningPlusCfg['parityTuningPlusHeat'] ?? '0') !== '1') return false;
+    if (($parityTuningPlusCfg['parityTuningPlusHeat'] ?? '0') !== '1') return [];
     $hot = [];
     foreach (($disks ?? []) as $name => $disk) {
-        if (!preg_match('/^(parity\d*|disk\d+)$/D', $name) || !is_numeric($disk['temp'] ?? null)) continue;
+        if (!preg_match('/^(parity\d*|disk\d+)$/D', $name) || !is_numeric($disk['temp'] ?? null)
+            || strpos($disk['status'] ?? '', 'DISK_NP') === 0) continue;
         $warning = pctDiskTemperatureLimit($disk, $dynamixCfg['display'] ?? [], 'hotTemp');
         $threshold = $warning - (float)$parityTuningPlusCfg['parityTuningPlusHeatHigh'];
         if ($warning > 0 && (float)$disk['temp'] >= $threshold) $hot[] = $name;
     }
-    if ($hot) {
-        // Transfer the pause to the existing temperature handler, which waits for cooling.
-        file_put_contents(PARITY_TUNING_PLUS_HOT_FILE, implode(' ', $hot), LOCK_EX);
-        return true;
-    }
-    return false;
+    return $hot;
+}
+
+function pctPauseOperation(array $var) {
+    $start = (int)($var['sbSynced'] ?? 0);
+    if ($start <= 0) return null;
+    return ['start' => $start, 'action' => $var['mdResyncAction'],
+            'size' => (int)$var['mdResyncSize'], 'correct' => (int)$var['mdResyncCorr']];
+}
+
+function pctRecordHeatPause($drives) {
+    global $var;
+    $operation = pctPauseOperation($var);
+    if (!$operation) return false;
+    $state = json_encode(['paused' => $operation, 'drives' => $drives]);
+    return $state !== false && file_put_contents(PARITY_TUNING_PLUS_HOT_FILE, $state, LOCK_EX) === strlen($state);
+}
+
+function pctOwnsHeatPause() {
+    global $var;
+    $operation = pctPauseOperation($var);
+    $state = json_decode((string)@file_get_contents(PARITY_TUNING_PLUS_HOT_FILE), true);
+    return $operation && ($state['paused'] ?? null) === $operation;
 }
 
 /** One snapshot of both tasks prevents an early resume while another task is active. */
 function pctHandleBackgroundTasks(array $tasks) {
-    global $parityTuningPlusCfg, $parityTuningPlusActive, $parityTuningPlusPaused, $parityTuningPlusAction;
+    global $parityTuningPlusCfg, $parityTuningPlusActive, $parityTuningPlusPaused, $parityTuningPlusAction, $var;
     $notify = ($parityTuningPlusCfg['parityTuningPlusBackground'] ?? '0') === '1';
-    $owned = false;
-    $blocking = [];
-    foreach ($tasks as &$task) {
-        $task['prior'] = is_file($task['marker'])
-            ? json_decode((string)file_get_contents($task['marker']), true) : null;
-        $owned = $owned || !empty($task['prior']['paused']);
-        $task['enabled'] = ($parityTuningPlusCfg[$task['config']] ?? '0') === '1';
-        if ($task['running'] && $task['enabled']) $blocking[] = $task['label'];
-    }
-    unset($task);
     if (!$parityTuningPlusActive) {
         foreach ($tasks as $task) parityTuningPlusDeleteFile($task['marker']);
         return false;
     }
-    if ($blocking && !$parityTuningPlusPaused) {
-        parityTuningPlusPause(sprintf(pctT('Background activity: %s'), implode(', ', $blocking)), $notify);
-        $owned = (bool)$parityTuningPlusActive && (bool)$parityTuningPlusPaused;
+    $operation = pctPauseOperation($var);
+    $ownerMarker = null;
+    $blocking = [];
+    foreach ($tasks as &$task) {
+        $task['prior'] = is_file($task['marker'])
+            ? json_decode((string)@file_get_contents($task['marker']), true) : null;
+        if ($parityTuningPlusPaused && $operation && ($task['prior']['paused'] ?? null) === $operation) {
+            $ownerMarker = $task['marker'];
+        }
+        $task['enabled'] = ($parityTuningPlusCfg[$task['config']] ?? '0') === '1';
+        if ($task['running'] && $task['enabled']) $blocking[] = $task['label'];
     }
+    unset($task);
+    $owned = $ownerMarker !== null;
+    if ($blocking && !$parityTuningPlusPaused
+        && parityTuningPlusPause(sprintf(pctT('Background activity: %s'), implode(', ', $blocking)), $notify)) {
+        $owned = $operation && $operation === pctPauseOperation($var);
+    }
+    $canResume = !$blocking && $owned && !file_exists(PARITY_TUNING_PLUS_HOT_FILE)
+        && !file_exists(PARITY_TUNING_PLUS_RESTART_FILE) && !parityTuningPlusPartial();
+    if ($canResume && ($hot = pctHotArrayDrives())) {
+        if (pctRecordHeatPause(implode(' ', $hot))) $ownerMarker = null;
+        $canResume = false;
+    }
+
     foreach ($tasks as $task) {
-        if ($task['running']) {
-            $started = is_array($task['prior']);
-            $notified = !empty($task['prior']['notified']);
-            if (!$started && $notify) {
-                sendNotification(sprintf(pctT('%s running'), $task['label']));
-                $notified = true;
+        $notified = !empty($task['prior']['notified']);
+        if ($task['running'] && !is_array($task['prior']) && $notify) {
+            sendNotification(sprintf(pctT('%s running'), $task['label']));
+            $notified = true;
+        } elseif (!$task['running'] && $notified && $notify) {
+            sendNotificationWithCompletion(sprintf(pctT('%s no longer running'), $task['label']));
+            if ($canResume && !isIncrementActive($parityTuningPlusAction)) {
+                sendNotificationWithCompletion(pctT('Array operation not resumed - outside increment window'));
             }
-            // Never acquire ownership of a pause that was already manual/temperature-driven.
-            $state = ['paused' => $owned && $task['enabled'], 'notified' => $notified];
+        }
+        // Retain an eligible pause across a closed window or failed resume.
+        // Transfer it to an overlapping blocker or to the thermal handler when appropriate.
+        $keepPause = $blocking ? ($owned && $task['running'] && $task['enabled']) : $ownerMarker === $task['marker'];
+        if ($task['running'] || $keepPause) {
+            $state = ['paused' => $keepPause ? $operation : false, 'notified' => $task['running'] && $notified];
             if ($state !== $task['prior']) {
                 file_put_contents($task['marker'], json_encode($state), LOCK_EX);
             }
-        } elseif (is_file($task['marker'])) {
+        } else {
             parityTuningPlusDeleteFile($task['marker']);
-            if ($notify && !empty($task['prior']['notified'])) {
-                sendNotificationWithCompletion(sprintf(pctT('%s no longer running'), $task['label']));
-            }
         }
     }
-    if ($blocking) return true;
-    if ($owned && $parityTuningPlusPaused
-        && !file_exists(PARITY_TUNING_PLUS_HOT_FILE)
-        && !file_exists(PARITY_TUNING_PLUS_RESTART_FILE)
-        && !parityTuningPlusPartial() && !pctBackgroundHeatBlock()) {
-        if (isIncrementActive($parityTuningPlusAction)) {
-            parityTuningPlusResume($notify);
-            if ($parityTuningPlusActive && $parityTuningPlusPaused) {
-                foreach ($tasks as $task) {
-                    if (!empty($task['prior']['paused'])) {
-                        file_put_contents($task['marker'], json_encode(['paused'=>true, 'notified'=>false]), LOCK_EX);
-                        break;
-                    }
-                }
-            }
-        } elseif ($notify) {
-            sendNotificationWithCompletion(pctT('Array operation not resumed - outside increment window'));
-        }
-    }
-    return false;
+    if ($canResume && isIncrementActive($parityTuningPlusAction)) parityTuningPlusResume($notify);
+    return (bool)$blocking;
 }
 
 function backGroundTaskRunning() {
+    global $parityTuningPlusStateValid;
     $lock = @fopen(PARITY_TUNING_PLUS_FILE_PREFIX . 'background.lock', 'c');
     if ($lock === false || !flock($lock, LOCK_EX)) {
         if (is_resource($lock)) fclose($lock);
@@ -127,6 +142,8 @@ function backGroundTaskRunning() {
         return true;
     }
     try {
+        loadVars();
+        if (!$parityTuningPlusStateValid) return true;
         return pctHandleBackgroundTasks([
             ['config' => 'parityTuningPlusMover', 'label' => pctT('mover'),
              'marker' => PARITY_TUNING_PLUS_MOVER_FILE, 'running' => isMoverRunning()],

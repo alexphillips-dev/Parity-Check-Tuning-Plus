@@ -73,6 +73,30 @@ async function main() {
             {blocked:false,command:'defaults'},
             {blocked:false,command:'config'},
           ],'Defaults must recover invalid settings and canceled resets must not change Apply');
+          const form = page.locator('#parityTuningPlusPage');
+          const frequency = form.locator('[name="parityTuningPlusFrequency"]');
+          const customResume = form.locator('[name="parityTuningPlusResumeCustom"]');
+          const customPause = form.locator('[name="parityTuningPlusPauseCustom"]');
+          const apply = form.getByRole('button',{name:'Apply',exact:true});
+          await frequency.selectOption('1');
+          await customPause.fill('61 * * * *');
+          await customResume.fill('60 * * * *');
+          await customResume.press('Tab');
+          assert.equal(await apply.isDisabled(),true);
+          await customResume.fill('0 1 * * *');
+          await customResume.press('Tab');
+          assert.equal(await apply.isDisabled(),true,'Fixing one field must not hide an invalid second field');
+          for (const mode of ['0','2']) {
+            await frequency.selectOption(mode);
+            assert.equal(await customPause.isHidden(),true);
+            assert.equal(await apply.isEnabled(),true,'A valid non-Custom mode must recover Apply without resetting');
+            await frequency.selectOption('1');
+            assert.equal(await apply.isDisabled(),true,'Returning to invalid Custom mode must block Apply');
+          }
+          const scheduled = form.locator('[name="parityTuningPlusScheduled"]');
+          await scheduled.selectOption('0');
+          assert.equal(await apply.isEnabled(),true,'Disabling increments must recover Apply');
+          await scheduled.selectOption('1');
         }
         await page.evaluate(()=>{form=document.getElementById('parityTuningPlusPage');form.parityTuningPlusFrequency.value='1';form.parityTuningPlusPauseCustom.value='0 1 * * *';form.parityTuningPlusResumeCustom.value='0 1 * * *';window.pctCustomResult=checkCustomOptions(form);});
         assert.equal(await page.evaluate(()=>pctCustomResult),false,`${item.locale}: identical custom schedules must block Apply`);

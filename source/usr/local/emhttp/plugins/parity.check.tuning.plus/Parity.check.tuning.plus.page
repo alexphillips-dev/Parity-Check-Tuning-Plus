@@ -123,6 +123,7 @@ function presetParityTuningPlus(form) {
 
   // Hide crtial heat temperature shutdown setting unless heat for shutdown
   document.getElementById('parityTuningPlusCriticalDisplay').style.display = (form.parityTuningPlusHeatShutdown.value == "0" ? "none" : "inline");
+  checkCustomOptions(form, false);
   
   switch (form.parityTuningPlusLogging.value) {
 	case "0": // Basic
@@ -178,33 +179,27 @@ function normalizedCron(value) {
     return fields.join(' ');
 }
 
-function checkCustom(fld) {
-    if (normalizedCron(fld.value) === false) {
+function checkCustomOptions(form, showDialog = true) {
+    const increments = ['Manual','Scheduled','Automatic','Clear','Recon'].some(key=>form['parityTuningPlus'+key].value==='1');
+    const apply = form.elements['#apply'];
+    if (!increments) {
+        apply.disabled = false;
+        return true;
+    }
+    if (form.parityTuningPlusFrequency.value !== '1') return checkTimeRange(form, showDialog);
+    const pause = normalizedCron(form.parityTuningPlusPauseCustom.value);
+    const resume = normalizedCron(form.parityTuningPlusResumeCustom.value);
+    const valid = pause !== false && resume !== false && pause !== resume;
+    apply.disabled = !valid;
+    if (showDialog && (pause === false || resume === false)) {
         swal({title: <?=pctJ('Error in custom entry')?>,
               text: <?=pctJ('A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week.  Click on the crontab link to get more details on valid formats.')?>,
               icon:"error"});
-		// Disable Apply button as saving invalid Custom entry will cause problems later
-		fld.form.elements['#apply'].disabled = true;
-		return false;
-    } 
-	fld.form.elements['#apply'].disabled = false;
-	return true;
-}
-
-function checkCustomOptions(form) {
-    const increments = ['Manual','Scheduled','Automatic','Clear','Recon'].some(key=>form['parityTuningPlus'+key].value==='1');
-    if (!increments) return true;
-    if (form.parityTuningPlusFrequency.value !== '1') return checkTimeRange(form);
-    const pause = form.parityTuningPlusPauseCustom;
-    const resume = form.parityTuningPlusResumeCustom;
-    if (!checkCustom(pause) || !checkCustom(resume)) return false;
-    if (normalizedCron(pause.value) === normalizedCron(resume.value)) {
+    } else if (showDialog && !valid) {
         swal({title: <?=pctJ('Pause and Resume times?')?>,
               text: <?=pctJ('The Pause and Resume custom times cannot be identical.')?>, icon: 'error'});
-        form.elements['#apply'].disabled = true;
-        return false;
     }
-    return true;
+    return valid;
 }
 
 function checkNotifications (me) {
@@ -216,7 +211,7 @@ function checkNotifications (me) {
 <?endif;?>
 }
 
-function checkTimeRange(form) {
+function checkTimeRange(form, showDialog = true) {
 	var resumeTime = Number((form.parityTuningPlusResumeHour.value) * 60) + Number(form.parityTuningPlusResumeMinute.value);
 	var pauseTime  = Number((form.parityTuningPlusPauseHour.value) * 60)  + Number(form.parityTuningPlusPauseMinute.value);
     if (form.parityTuningPlusFrequency.value === '2') {
@@ -225,7 +220,7 @@ function checkTimeRange(form) {
     }
     var difference = pauseTime - resumeTime;
 	if (difference == 0) {
-		swal({title: <?=pctJ('Pause and Resume times?')?>,
+		if (showDialog) swal({title: <?=pctJ('Pause and Resume times?')?>,
 			text:<?=pctJ('The Pause and Resume times cannot be identical.')?>,
 			icon:"error"});
 		form.elements['#apply'].disabled = true;
@@ -233,7 +228,7 @@ function checkTimeRange(form) {
 	}
     form.elements['#apply'].disabled = false;
     if ( difference < 0) difference += (form.parityTuningPlusFrequency.value === '2' ? 7 : 1) * 1440;
-	if (difference > (12 * 60) ) {
+	if (showDialog && difference > (12 * 60)) {
 		swal({title: <?=pctJ('Pause and Resume times?')?>,
 			  text:<?=pctJ('The Pause and Resume times would give an increment length of more than 12 hours which is unusual.  Are you sure you these are the right way around?')?>,
 			  icon:"warning"});
@@ -438,7 +433,7 @@ $(function() {
          size="1" class="narrow"
          name="parityTuningPlusResumeCustom"
          value="<?=pctEscape($parityTuningPlusCfg['parityTuningPlusResumeCustom'])?>"
-         onblur="checkCustom(this)"><span>&nbsp; <?=sprintf(pctT('entry in %s format'),'<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>')?></span></span>
+         onchange="checkCustomOptions(this.form)"><span>&nbsp; <?=sprintf(pctT('entry in %s format'),'<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>')?></span></span>
 </div> <!-- parityTuningPlusCustomResume -->   
 
 <div id="parityTuningPlusResumeDisplay" markdown="1" style="display:none">
@@ -475,7 +470,7 @@ $(function() {
           size="1" class="narrow"
           name="parityTuningPlusPauseCustom"
           value="<?=pctEscape($parityTuningPlusCfg['parityTuningPlusPauseCustom'])?>"
-          onblur="checkCustom(this)"><span>&nbsp; <?=sprintf(pctT('entry in %s format'),'<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>')?></span></span>
+         onchange="checkCustomOptions(this.form)"><span>&nbsp; <?=sprintf(pctT('entry in %s format'),'<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>')?></span></span>
 </div> <!-- parityTuningPlusCustomPause -->
 
 <div id="parityTuningPlusPauseDisplay" markdown="1" style="display:none">
@@ -582,7 +577,7 @@ $(function() {
          size="1" class="narrow"
          type="text"        
 		 onchange="presetParityTuningPlus(this.form); checkHeatVeryLarge(this.form.parityTuningPlusHeatHigh.value),checkHeatLow(this.form)"
-         value="<?=pctEscape($parityTuningPlusCfg['parityTuningPlusHeatHigh'])?>">&deg;<?= $parityTuningPlusTempUnit ?> <?=pctH('below warning disk temperature threshold')?></span>
+         value="<?=pctEscape($parityTuningPlusCfg['parityTuningPlusHeatHigh'])?>">&deg;C <?=pctH('below warning disk temperature threshold')?></span>
 		 
 <?=pctHelp('parity_tuning_plus_warn_plug')?>
 
@@ -591,7 +586,7 @@ $(function() {
          size="1" class="narrow"
          type="text"	
 		 onchange="presetParityTuningPlus(this.form); checkHeatVeryLarge(this.form.parityTuningPlusHeatLow.value),checkHeatLow(this.form)"
-         value="<?=pctEscape($parityTuningPlusCfg['parityTuningPlusHeatLow'])?>">&deg;<?= $parityTuningPlusTempUnit ?> <?=pctH('below warning disk temperature threshold')?></span>
+         value="<?=pctEscape($parityTuningPlusCfg['parityTuningPlusHeatLow'])?>">&deg;C <?=pctH('below warning disk temperature threshold')?></span>
 
 <?=pctHelp('parity_tuning_plus_low_plug')?>
 
@@ -623,7 +618,7 @@ $(function() {
 : <span><input name="parityTuningPlusHeatCritical" 
            size="1" class="narrow"
            type="text"
-           value="<?=pctEscape($parityTuningPlusCfg['parityTuningPlusHeatCritical'])?>">&deg;<?= $parityTuningPlusTempUnit ?> <?=pctH('below critical disk temperature threshold')?></span>
+           value="<?=pctEscape($parityTuningPlusCfg['parityTuningPlusHeatCritical'])?>">&deg;C <?=pctH('below critical disk temperature threshold')?></span>
 		   
 <?=pctHelp('parity_tuning_plus_critical_plug')?>
 

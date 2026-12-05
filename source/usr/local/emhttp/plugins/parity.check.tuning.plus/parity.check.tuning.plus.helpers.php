@@ -228,6 +228,7 @@ function pctRestartRange($state) {
     if (!is_array($state)) return false;
     $numbers = [];
     foreach (['mdResyncPos', 'mdResyncSize', 'mdResync', 'mdResyncCorr'] as $key) {
+        if (!is_scalar($state[$key] ?? null)) return false;
         $value = (string)($state[$key] ?? '');
         $canonical = ltrim($value, '0');
         if (!ctype_digit($value) || (string)(int)$value !== ($canonical === '' ? '0' : $canonical)) return false;
@@ -235,7 +236,8 @@ function pctRestartRange($state) {
     }
     if ($numbers['mdResyncPos'] <= 0 || $numbers['mdResyncPos'] >= $numbers['mdResyncSize']
         || $numbers['mdResyncPos'] > intdiv(PHP_INT_MAX, 2) || $numbers['mdResyncCorr'] > 1) return false;
-    $action = trim((string)($state['mdResyncAction'] ?? ''));
+    if (!is_string($state['mdResyncAction'] ?? null)) return false;
+    $action = trim($state['mdResyncAction']);
     if (!preg_match('/^(check|recon|clear)(?: [A-Za-z0-9]+)*$/D', $action)) return false;
     $sector = $numbers['mdResyncPos'] * 2;
     return ['sector'=>$sector - $sector % 8, 'correct'=>$numbers['mdResyncCorr'], 'action'=>$action];

@@ -4,6 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.11.04.05`
+**Development release:** `2026.12.05.01`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -16,6 +17,8 @@ The first stable Plus release is published on `main`. It consolidates the fixes 
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.05.01 development release](docs/releases/2026.12.05.01.md) fixes restart, completion shutdown, pause ownership, notification fallback, scheduling, and installation checks. The behavior changes below apply to this development release.
 
 ## Documentation and support
 
@@ -108,7 +111,7 @@ The installer rejects the previous plugin and foreign symlink ownership of the n
 | Shutdown after completion | Disabled |
 | Logging level | Basic |
 
-Unraid's native cumulative parity-check option and the plugin's increment scheduling should not both manage the same operation. The UI disables incompatible increment choices when cumulative mode is enabled.
+With native cumulative parity checking enabled, Plus skips scheduled increment commands and omits the pause/resume jobs when regenerating cron. Manual CLI controls and separately enabled background and thermal policies remain available.
 
 The [complete settings reference](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Settings-Reference) includes raw configuration defaults, monitor intervals, and the distinction between UI-enforced logging targets and the raw default file.
 
@@ -126,7 +129,7 @@ The plugin validates `/var/run/mover.pid` against the process command line inste
 
 Mover/backup activity is sampled by the monitor. A short task that starts and ends between polls may not be observed.
 
-Background markers record whether Plus owned the pause and whether it sent the start notification. Overlapping mover and backup activity is evaluated together. Finishing one task cannot resume an operation while another blocking task remains active. A manually paused operation is not automatically resumed merely because a background task finishes.
+Background markers record the kernel identity of the Plus-owned pause and whether Plus sent the start notification. Overlapping mover and backup activity is evaluated together. Finishing one task cannot resume an operation while another blocking task remains active. A manually paused operation is not automatically resumed merely because a background task finishes.
 
 Informational background notifications are opt-in on fresh installations. Changing that notification preference does not disable pause/resume handling. Existing saved preferences survive updates. Unraid's own system-notification configuration must also allow delivery.
 
@@ -173,7 +176,7 @@ These entry points share reconciliation code. Treat commands as operational inte
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-There are 42 canonical catalogs with 336 messages each, plus native exported aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian/European Portuguese and Simplified/Traditional Chinese. Labels, dialogs, help, CLI descriptions, history presentation, and notification templates are covered.
+There are 42 canonical catalogs with 333 messages each, plus native exported aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian/European Portuguese and Simplified/Traditional Chinese. Labels, dialogs, help, CLI descriptions, history presentation, and notification templates are covered.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 
@@ -181,7 +184,7 @@ Paths, IDs, command names, severity codes, configuration keys, and history proto
 
 A successful operation keeps its final status in history even if an earlier increment left a canceled entry. Plus saves history and merges errors before sending its summary. Genuine cancellations and errors remain alerts.
 
-A narrow wrapper around Unraid's native `notify` entry point suppresses matching parity-finish duplicates for a tracked run or a delivered Plus summary. New/unowned runs, changed errors, unknown state, unrelated alerts, and management commands pass through. The native monitor retains ownership of its own state. The installer preserves the original notifier and restores it on removal.
+The native monitor retains its pending finish state. Plus suppresses matching duplicates after confirmed delivery and suppresses a canceled-increment notice only while the same verified increment is still paused. Terminal events can reach the native notifier before or after a failed Plus delivery. The installer preserves the original notifier and restores it on removal.
 
 See [notification coordination](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Background-Tasks-and-Notifications).
 
@@ -225,7 +228,7 @@ python -B tests/render_fixtures.py
 npm run test:ui
 ```
 
-The current validation suite contains 143 synthetic tests, including 48 legacy-progress subcases, 225 browser page/route cases, and 945 native-grid layout cases. Install development dependencies with `python -m pip install -r requirements-dev.txt` before discovering the suite; PyYAML is used only for repository issue-form checks. The optional offline upstream checker adds 602 executable comparisons. The browser renderer uses official Unraid Markdown/translation parser fixtures. Checks for the 114-file package cover source parity, checksums, ownership/modes, dangerous paths, root-preserving extraction, and failure-safe archive replacement. Reproducibility checks compare Windows/Linux package bytes. See [validation evidence and limits](docs/VALIDATION.md).
+The current validation suite contains 160 synthetic tests, including 48 legacy-progress subcases, 225 browser page/route cases, and 945 native-grid layout cases. Install development dependencies with `python -m pip install -r requirements-dev.txt` before discovering the suite; PyYAML is used only for repository issue-form checks. The optional offline upstream checker adds 602 executable comparisons. The browser renderer uses official Unraid Markdown/translation parser fixtures. Checks for the 114-file package cover source parity, checksums, ownership/modes, dangerous paths, root-preserving extraction, and failure-safe archive replacement. Reproducibility checks compare Windows/Linux package bytes. See [validation evidence and limits](docs/VALIDATION.md).
 
 The runtime reference check tokenizes owned PHP functions and follows entry-point/callback references, with native parser compatibility functions declared as external roots. It also checks named page JavaScript references. These checks help catch unused functions and complement real-browser/runtime tests; they do not prove every dynamic host path or branch is reachable.
 

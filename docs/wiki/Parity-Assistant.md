@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.01**
 
 Find the assistant under **Tools > Parity Check Tuning Plus**. Use it to investigate a selected range after parity/read-check problems have been reported. It does not replace a complete parity check after the underlying problem is addressed.
 
@@ -43,4 +43,4 @@ Kernel messages are escaped literal text, with machine values kept LTR where app
 
 ## Failure and update behavior
 
-A native command must succeed and become active before Plus announces a partial start. A failed stop keeps its marker for retry and emits no completion notice. Unknown, malformed, stale, and legacy markers without kernel identity are discarded without canceling an operation. An already-running partial check created by an older build can therefore continue as a normal native check after updating; cancel it deliberately through native controls if needed. Changing assistant fields does not change the running range or correction label. The UI retains the native grid on desktop/mobile and with translated help.
+A native command must succeed and become active before Plus announces a partial start. A failed stop keeps its marker for retry and emits no completion notice. Unknown, malformed, stale, and legacy markers without kernel identity are discarded without canceling an operation. An already-running partial check created by an older build can therefore continue as a normal native check after updating; cancel it deliberately through native controls if needed. Changing assistant fields does not change the running range or correction label. In dev, an array stop ends the partial check, keeps the progress for diagnostics, and leaves the Assistant available for a fresh bounded check after array start. The UI retains the native grid on desktop/mobile and with translated help.

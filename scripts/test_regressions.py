@@ -70,10 +70,11 @@ class Regressions(unittest.TestCase):
         function isIncrementActive($a){return $GLOBALS['window'];}
         function sendNotification($s){$GLOBALS['notices'][]=$s;}
         function sendNotificationWithCompletion($s){$GLOBALS['notices'][]=$s;}
-        function parityTuningPlusPause($s,$notify){$GLOBALS['calls'][]=['pause',$notify];$GLOBALS['parityTuningPlusPaused']=true;}
-        function parityTuningPlusResume($notify){$GLOBALS['calls'][]=['resume',$notify];$GLOBALS['parityTuningPlusPaused']=false;}
+        function parityTuningPlusPause($s,$notify){$GLOBALS['calls'][]=['pause',$notify];$GLOBALS['parityTuningPlusPaused']=true;return true;}
+        function parityTuningPlusResume($notify){$GLOBALS['calls'][]=['resume',$notify];$GLOBALS['parityTuningPlusPaused']=false;return true;}
         $input=json_decode(stream_get_contents(STDIN),true);
         $parityTuningPlusCfg=$input['config'];$parityTuningPlusAction='check P';
+        $var=['sbSynced'=>'100','mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
         $parityTuningPlusActive=true;$parityTuningPlusPaused=false;
         $results=[];
         foreach($input['steps'] as $step){
@@ -133,10 +134,14 @@ class Regressions(unittest.TestCase):
         $parityTuningPlusCfg=['parityTuningPlusHeat'=>'1','parityTuningPlusHeatHigh'=>'3'];
         $dynamixCfg=['display'=>['hot'=>45]];
         $disks=['parity'=>['temp'=>44],'disk1'=>['temp'=>30],'cache'=>['temp'=>99]];
-        $blocked=pctBackgroundHeatBlock();
-        echo json_encode([$blocked,file_get_contents(PARITY_TUNING_PLUS_HOT_FILE)]);
+        $var=['sbSynced'=>'100','mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
+        $hot=pctHotArrayDrives();
+        $recorded=pctRecordHeatPause(implode(' ',$hot));
+        $owned=pctOwnsHeatPause();
+        $var['sbSynced']='200';
+        echo json_encode([$hot,$recorded,$owned,pctOwnsHeatPause()]);
         '''
-        self.assertEqual(self.php(code),[True,'parity'])
+        self.assertEqual(self.php(code),[['parity'],True,True,False])
 
     def test_real_pause_resume_functions_keep_commands_and_notification_protocol(self):
         harness=(ROOT/'scripts/php_functions.php').as_posix()

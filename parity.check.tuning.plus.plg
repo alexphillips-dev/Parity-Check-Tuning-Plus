@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.11.04.05">
+<!ENTITY version "2026.12.05.01">
 <!ENTITY branch "dev">
-<!ENTITY md5 "00723dd5ec680d7c769acda09c705e85">
-<!ENTITY sha256 "c9720e3fd994c6ceddb4a6284b0b88fa7df941f9e7953eb8c0aa89cad3805667">
+<!ENTITY md5 "be74665fd26e2f1c2aa0034c51924543">
+<!ENTITY sha256 "abc7e358595cc052d75a40ef7706feb66058c0cfab1ec7e44d22dcf4cb784566">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -17,6 +17,15 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.05.01
+
+- Limit offset restart to cleanly interrupted full parity/read checks. Match the saved operation and leave active native operations alone. Interrupted Assistant checks keep their diagnostics and end with the array stop.
+- Request completion shutdown only after a verified successful run has been saved to history. Recheck the same completion and saved policy before powering off.
+- Match mover, backup, and heat pause ownership to the kernel run. Keep scheduled resume blocked when a background pause transfers to heat.
+- Preserve native completion alerts until Plus confirms delivery. Keep duplicate suppression for matching delivered summaries and confirmed paused increments.
+- Keep Plus increment jobs inactive with native cumulative mode. Recover Apply when switching away from an invalid Custom schedule.
+- Label saved temperature offsets in Celsius on every host. Validate native command availability before installing.
+
 ### 2026.11.04.05
 
 - Point the plugin manager's Support Thread link to the dedicated Unraid forum topic.
@@ -189,21 +198,31 @@ if [ -f "/boot/config/plugins/${previous_plugin}.plg" ] ||
 fi
 plugin_dir="&plugdir;"
 for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/parity_history /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php /usr/local/emhttp/webGui/scripts/notify; do
+  case "$hook" in
+    */mdcmd) target="$plugin_dir/&plugin;.mdcmd" ;;
+    */notify) target="$plugin_dir/&plugin;.notify.php" ;;
+    *) target="$plugin_dir/&plugin;.history.php" ;;
+  esac
+  native="$hook"
   if [ -L "$hook" ]; then
     case "$(readlink "$hook")" in
-      "$plugin_dir"/*)
-        if [ ! -f "$hook.&plugin;.orig" ]; then
+      "$target")
+        native="$hook.&plugin;.orig"
+        if [ ! -f "$native" ]; then
           echo "Native backup missing for $hook; installation stopped."
           exit 1
         fi ;;
       *) echo "Another plugin owns $hook. Remove that integration before installing Parity Check Tuning Plus."; exit 1 ;;
     esac
   fi
+  case "$hook" in
+    */mdcmd|*/notify)
+      if [ ! -f "$native" ] || [ ! -x "$native" ]; then
+        echo "Required native command unavailable: $native; installation stopped."
+        exit 1
+      fi ;;
+  esac
 done
-if [ ! -f /usr/local/emhttp/webGui/scripts/notify ] || [ ! -x /usr/local/emhttp/webGui/scripts/notify ]; then
-  echo "Native notification command missing; installation stopped."
-  exit 1
-fi
 mkdir -p "/boot/config/plugins/&plugin;"
 </INLINE>
 </FILE>
@@ -243,6 +262,10 @@ install_hook() {
       return 1
     fi
     return 0
+  fi
+  if [ -L "$hook" ]; then
+    echo "Another integration owns $hook; installation stopped."
+    return 1
   fi
   if [ ! -f "$hook" ]; then
     echo "Native hook missing: $hook"

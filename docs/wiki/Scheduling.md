@@ -1,12 +1,14 @@
 # Scheduling
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.01**
 
 ## Two schedules with different jobs
 
 Unraid's Scheduler starts normal scheduled parity checks. Plus controls pause/resume windows after an operation exists. Plus does not normally generate the monthly parity-check start event.
 
 Scheduled, manual, automatic, parity-sync/data-rebuild, and disk-clear categories are configured independently. Extending rebuild/sync or clear work also extends the time before that operation finishes; those choices default off.
+
+Dev skips Plus scheduled pause/resume commands when native cumulative mode is enabled. Regenerating cron omits those jobs and keeps Plus monitoring active. Switching from an invalid Custom schedule to a valid Daily or Weekly schedule restores Apply.
 
 ## Daily increments
 

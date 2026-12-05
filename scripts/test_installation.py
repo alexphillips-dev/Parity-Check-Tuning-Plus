@@ -168,6 +168,20 @@ class Installation(unittest.TestCase):
         self.run_script(0, success=False)
         self.assertFalse(self.backup(self.mdcmd).exists())
 
+    def test_missing_or_nonexecutable_native_mdcmd_blocks_before_any_changes(self):
+        for mode in ('missing','nonexecutable'):
+            with self.subTest(mode=mode):
+                if mode == 'missing':
+                    self.mdcmd.unlink()
+                else:
+                    self.write(self.mdcmd,'native without executable mode\n')
+                result = self.run_script(0, success=False)
+                self.assertIn('Required native command unavailable', result.stdout)
+                self.assertFalse(self.config.exists())
+                self.assertFalse(self.backup(self.mdcmd).exists())
+                self.assertFalse(self.cli.exists())
+                self.assertFalse(self.notify.is_symlink())
+
     def test_upgrade_adds_notification_hook_to_previous_plus_install(self):
         self.install()
         self.notify.unlink()

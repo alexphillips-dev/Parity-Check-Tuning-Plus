@@ -88,7 +88,8 @@ if (root/'native-exit').exists():
         native=(ROOT/'tests/fixtures/unraid/monitor').read_text()
         native=native.split('/* Process parity check, parity sync, and data-rebuild notifications */',1)[1].split('// check read-write status of Boot drive',1)[0]
         native=native.replace("'/var/tmp/resync.ini'",json.dumps(str(self.root/'var/tmp/resync.ini')))
-        code='$item="array";$saved=["array"=>["parity"=>"Parity-Check"]];$var=["mdResyncPos"=>0,"sbSyncErrs"=>0];$server="FIXTURE";$notify='+json.dumps(str(self.notify))+';'
+        saved = json.dumps(str(self.root/'var/local/emhttp/monitor.ini'))
+        code='$item="array";$saved=parse_ini_file('+saved+',true);$var=["mdResyncPos"=>0,"sbSyncErrs"=>0];$server="FIXTURE";$notify='+json.dumps(str(self.notify))+';'
         code+='function last_parity_log(){return explode("|",trim(file_get_contents('+json.dumps(str(self.history))+')));}'
         code+='function last_parity_check(){return [3600,0,-4,0,"check P",1000];}'
         code+='function my_check($duration,$speed){return "$duration seconds";}'
@@ -332,6 +333,30 @@ if (root/'native-exit').exists():
         var.write_text(var.read_text().replace('mdResyncPos="0"','mdResyncPos="300"').replace('sbSyncExit="0"','sbSyncExit="-4"'))
         self.run_native()
         self.assertEqual(self.messages(),[])
+
+    def test_native_terminal_cancellation_passes_through_before_plus_runs(self):
+        self.prepare(status=-4, errors=5, old_status=-4, old_errors=5)
+        self.run_native()
+        self.assertEqual(len(self.messages()), 1)
+        self.assertIn('finished (5 errors)', self.option(self.messages()[0], '-s'))
+        self.assertEqual(self.option(self.messages()[0], '-d'), 'Canceled')
+        self.assertFalse(self.receipt.exists())
+
+    def test_gui_cancel_keeps_monitor_fallback_after_failed_plus_delivery(self):
+        self.prepare(status=-4, old_status=-4)
+        runtime = self.host.plugin/f'{PLUGIN}.php'
+        source = runtime.read_text()
+        runtime.write_text(source.replace('loadVars(5)', 'loadVars(0)'))
+        (self.root/'native-exit').write_text('17')
+        result = subprocess.run(['php','-d','short_open_tag=1',str(self.host.cli),'mdcmd','sh','nocheck','cancel'],
+                                env=self.env, capture_output=True, text=True, timeout=10)
+        self.assertEqual((result.returncode, result.stderr), (0, 'native stderr\n'), result.stdout+result.stderr)
+        self.assertFalse(self.receipt.exists())
+        (self.root/'native-exit').unlink()
+        self.run_native()
+        self.assertEqual(len(self.messages()), 2)
+        self.assertEqual(self.option(self.messages()[-1], '-e'), 'Unraid Parity-Check')
+        self.assertEqual(self.option(self.messages()[-1], '-d'), 'Canceled')
 
     def test_higher_native_error_count_and_aborted_run_are_not_suppressed(self):
         self.prepare()

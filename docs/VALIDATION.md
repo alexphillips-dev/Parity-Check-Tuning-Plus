@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.05.01
+
+The repo-wide audit repairs passed 160 tests on Linux/WSL with no skips. The regressions replay all ten reported defects. They also verify matching full-check restart, preserved native rebuild state, completion shutdown after a successful history write, shutdown cancellation if a new run appears, thermal handoff followed by cooling, stale pause rejection, native notification fallback after failed Plus delivery, and installer preflight before configuration or links are created.
+
+Chromium passed 225 browser page cases and 945 native-grid layouts, including recovery when switching from invalid Custom scheduling to valid Daily or Weekly scheduling. The 602 original-plugin comparisons, offline catalog checks, documentation checks, issue-form checks, and package/source parity also passed. The 114-file archive and its manifests and checksums matched byte for byte between Windows and Linux. The archive SHA256 is `abc7e358595cc052d75a40ef7706feb66058c0cfab1ec7e44d22dcf4cb784566`.
+
+The tests use synthetic native commands and state. Physical array operations, sensors, power commands, and native Unraid installation still need host qualification.
+
 ## Support-link metadata update: 2026.11.04.05
 
 The manifest's support target now points to the dedicated Unraid forum topic. All 21 focused channel/installer regressions passed on Linux, along with the support-target, channel, package/source/checksum, documentation/wiki, and 42-catalog checks. Runtime source, installed package bytes, settings, native hook scripts, and language catalogs are unchanged. The complete runtime qualification below remains the evidence for the unchanged runtime.

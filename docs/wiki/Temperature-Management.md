@@ -1,6 +1,6 @@
 # Temperature management
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.01**
 
 ## Relative thresholds
 
@@ -11,7 +11,7 @@ Settings are offsets from Unraid warning/critical limits, not absolute temperatu
 | Pause | 3 | `42°C` |
 | Resume | 8 | `37°C` |
 
-The resume offset should exceed the pause offset so its resulting temperature is lower. This hysteresis avoids repeatedly switching near one threshold.
+Dev labels all three offsets in Celsius, including on Fahrenheit hosts. The resume offset should exceed the pause offset so its resulting temperature is lower. This hysteresis avoids repeatedly switching near one threshold.
 
 Explicit nonnegative per-drive limits take precedence; zero disables that limit. Negative per-drive values inherit native NVMe-reported limits, SSD overrides, or general Unraid limits. Malformed or negative Plus offsets use shipped defaults in memory without rewriting saved settings. The implementation uses Celsius internally and converts display values where required.
 

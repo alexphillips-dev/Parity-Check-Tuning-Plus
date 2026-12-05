@@ -1,6 +1,6 @@
 # Architecture
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.01**
 
 ## Runtime responsibilities
 
@@ -49,7 +49,7 @@ The builder reads installed source, catalogs, and notices; applies deterministic
 
 ## Native command sequencing
 
-The Bash wrapper preserves argument quoting and returns native write failures. A preparation callback reconciles old inactive progress before a new check; a separate callback observes state after the native write. Pause/resume/full/partial/cancel/restart paths verify command status and observed native state. Restart polling is bounded to six five-second observations per wait. Native Unraid owns button updates; the inert refresh integration has been removed.
+The Bash wrapper preserves argument quoting and returns native write failures. A preparation callback reconciles old inactive progress before a new check; a separate callback observes state after the native write. Pause/resume/full/partial/cancel/restart paths verify command status and observed native state. Dev restart polling is bounded to six five-second observations. It requires the saved full-check action, correction policy, size, and offset to match the observed restart. Existing native work keeps control of the array. Native Unraid owns button updates; the inert refresh integration has been removed.
 
 ## Lifecycle entry points
 
