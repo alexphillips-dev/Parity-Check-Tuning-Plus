@@ -39,6 +39,7 @@ define('PARITY_TUNING_PLUS_FILE_PREFIX', PARITY_TUNING_PLUS_BOOT_DIR . '/' . PAR
 define('PARITY_TUNING_PLUS_DEFAULTS_FILE', PARITY_TUNING_PLUS_EMHTTP_DIR . '/default.cfg');
 define('PARITY_TUNING_PLUS_CFG_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'cfg');
 define('PARITY_TUNING_PLUS_LOG_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'log');
+define('PARITY_TUNING_PLUS_HISTORY_OVERLAY', PARITY_TUNING_PLUS_FILE_PREFIX . 'history.overlay');
 define('PARITY_TUNING_PLUS_PARTIAL_FILE',PARITY_TUNING_PLUS_FILE_PREFIX . 'partial');  // Create when partial check in progress (contains end sector value)
 define('EMHTTP_VAR_DIR' ,           '/var/local/emhttp/');
 define('PARITY_TUNING_PLUS_EMHTTP_VAR_FILE',  EMHTTP_VAR_DIR . 'var.ini');
@@ -48,6 +49,15 @@ define('PARITY_TUNING_PLUS_APPBACKUP_FILE',   PLUGINS_DIR . '/appdata.backup.plg
 define('PARITY_TUNING_PLUS_RESTART_FILE',   PARITY_TUNING_PLUS_FILE_PREFIX . 'restart');  // Created if array stopped with array operation active to hold restart info
 define('PARITY_TUNING_PLUS_SCHEDULED_FILE', PARITY_TUNING_PLUS_FILE_PREFIX . 'scheduled');// Created when we detect an array operation started by cron
 define('PARITY_TUNING_PLUS_MANUAL_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'manual');   // Created when we detect an array operation started manually
+define('PARITY_TUNING_PLUS_MANUAL_PAUSE', PARITY_TUNING_PLUS_FILE_PREFIX . 'manual-pause');
+define('PARITY_TUNING_PLUS_WINDOW_PAUSE', PARITY_TUNING_PLUS_FILE_PREFIX . 'window-pause');
+define('PARITY_TUNING_PLUS_SETTINGS_PENDING', PARITY_TUNING_PLUS_FILE_PREFIX . 'settings-pending');
+define('PARITY_TUNING_PLUS_INCREMENT_FILE',  PARITY_TUNING_PLUS_FILE_PREFIX . 'increment');// Present when within increment times
+define('PARITY_TUNING_PLUS_MOVER_FILE',     PARITY_TUNING_PLUS_FILE_PREFIX . 'mover');	 // Present when paused because mover is running
+define('PARITY_TUNING_PLUS_BACKUP_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'backup');	// Present when paused because CA Backup is running
+define('PARITY_TUNING_PLUS_HOT_FILE',       PARITY_TUNING_PLUS_FILE_PREFIX . 'hot');	    // Present when paused because at least one drive found to have reached 'hot' temperature
+define('PARITY_TUNING_PLUS_STOPPING_FILE',  PARITY_TUNING_PLUS_FILE_PREFIX . 'stopping');	// Create when array stop is initiated
+define('PARITY_TUNING_PLUS_PROGRESS_FILE',  PARITY_TUNING_PLUS_FILE_PREFIX . 'progress'); // Created when array operation active to hold increment info
 define('PARITY_TUNING_PLUS_AUTOMATIC_FILE', PARITY_TUNING_PLUS_FILE_PREFIX . 'automatic');// Created when we detect an array operation started automatically after unclean shutdown
 define('PARITY_TUNING_PLUS_DATE_FORMAT', 'Y M d H:i:s');
 // Logging modes supported
@@ -61,13 +71,19 @@ define('PARITY_TUNING_PLUS_LOGGING_FLASH' ,'2');
 
 // Configuration information
 // (automatically merge defauls with current settings)
-$parityTuningPlusCfg = parse_plugin_cfg($plugin);
-// Hand-edited or damaged offsets must not stop the monitor with PHP arithmetic errors.
-$offsetDefaults = ['parityTuningPlusHeatHigh'=>'3','parityTuningPlusHeatLow'=>'8',
-                   'parityTuningPlusHeatCritical'=>'2','parityTuningPlusHeatTooLong'=>'30'];
-foreach ($offsetDefaults as $key => $fallback) {
-    $value = $parityTuningPlusCfg[$key] ?? null;
-    if (!is_numeric($value) || !is_finite((float)$value) || $value < 0 || $value > PHP_INT_MAX) $parityTuningPlusCfg[$key] = $fallback;
+$parityTuningPlusCfg = pctNormalizeConfig(parse_plugin_cfg($plugin));
+
+function pctNormalizeConfig(array $config) {
+    // Hand-edited or damaged offsets must not stop the monitor with PHP arithmetic errors.
+    $offsetDefaults = ['parityTuningPlusHeatHigh'=>'3','parityTuningPlusHeatLow'=>'8',
+                       'parityTuningPlusHeatCritical'=>'2','parityTuningPlusHeatTooLong'=>'30'];
+    foreach ($offsetDefaults as $key => $fallback) {
+        $value = $config[$key] ?? null;
+        if (!is_numeric($value) || !is_finite((float)$value) || $value < 0 || $value > PHP_INT_MAX) {
+            $config[$key] = $fallback;
+        }
+    }
+    return $config;
 }
 
 // Only want this line active while debugging to help clear up all PHP errors.
@@ -86,6 +102,7 @@ if (!array_key_exists('locale', $_SESSION ?? [])) {
 }
 $login_locale = $_SESSION['locale'];
 require_once __DIR__ . '/parity.check.tuning.plus.i18n.php';
+require_once __DIR__ . '/parity.check.tuning.plus.schedule.php';
 if (file_exists(EMHTTP_DIR . '/webGui/include/Translations.php')) {
     require_once "$docroot/webGui/include/Translations.php";
     parse_plugin('paritychecktuningplus');
@@ -170,7 +187,7 @@ loadVars();
 
 
 // Establish fallback trigger markers for an operation detected during initial loading.
-if ($parityTuningPlusActive) {
+if ($parityTuningPlusActive && !defined('PCT_PLUS_READ_ONLY')) {
 	$parityTuningPlusDescription = actionDescription($parityTuningPlusAction, $parityTuningPlusCorrecting);
 	parityTuningPlusLoggerDebug($parityTuningPlusDescription.' '.($parityTuningPlusPaused ? pctT('paused') : pctT('running')));
 }
@@ -197,6 +214,30 @@ function pctSetOperationTrigger($trigger) {
     foreach ($markers as $type => $path) if ($path !== null && $type !== $trigger) parityTuningPlusDeleteFile($path);
     if ($markers[$trigger] !== null) createMarkerFile($markers[$trigger]);
     return true;
+}
+
+function pctWithStateLock($path, callable $callback, $nonblocking = false) {
+    $lock = @fopen($path, 'c');
+    if ($lock === false) return false;
+    try {
+        if (!flock($lock, LOCK_EX | ($nonblocking ? LOCK_NB : 0))) return false;
+        return $callback();
+    } finally {
+        fclose($lock);
+    }
+}
+
+function pctAtomicStateWrite($path, $text) {
+    $directory = dirname($path);
+    $temporary = @tempnam($directory, '.pct-');
+    if ($temporary === false) return false;
+    try {
+        return dirname($temporary) === realpath($directory)
+            && @file_put_contents($temporary, $text) === strlen($text)
+            && @rename($temporary, $path);
+    } finally {
+        if (is_file($temporary)) @unlink($temporary);
+    }
 }
 
 /** Return a normalized five-field cron expression, or false without accepting commands. */
@@ -228,6 +269,7 @@ function pctRestartRange($state) {
     if (!is_array($state)) return false;
     $numbers = [];
     foreach (['mdResyncPos', 'mdResyncSize', 'mdResync', 'mdResyncCorr'] as $key) {
+        if (!is_scalar($state[$key] ?? null)) return false;
         $value = (string)($state[$key] ?? '');
         $canonical = ltrim($value, '0');
         if (!ctype_digit($value) || (string)(int)$value !== ($canonical === '' ? '0' : $canonical)) return false;
@@ -235,7 +277,8 @@ function pctRestartRange($state) {
     }
     if ($numbers['mdResyncPos'] <= 0 || $numbers['mdResyncPos'] >= $numbers['mdResyncSize']
         || $numbers['mdResyncPos'] > intdiv(PHP_INT_MAX, 2) || $numbers['mdResyncCorr'] > 1) return false;
-    $action = trim((string)($state['mdResyncAction'] ?? ''));
+    if (!is_string($state['mdResyncAction'] ?? null)) return false;
+    $action = trim($state['mdResyncAction']);
     if (!preg_match('/^(check|recon|clear)(?: [A-Za-z0-9]+)*$/D', $action)) return false;
     $sector = $numbers['mdResyncPos'] * 2;
     return ['sector'=>$sector - $sector % 8, 'correct'=>$numbers['mdResyncCorr'], 'action'=>$action];

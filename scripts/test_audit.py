@@ -1,9 +1,11 @@
 """Repository audit regressions exercising isolated copies of actual runtime code."""
 import json
+import hashlib
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import time
 import unittest
 
 import test_runtime
@@ -26,6 +28,7 @@ class Audit(unittest.TestCase):
                 for quote in ['"', "'"]:
                     text = text.replace(quote+prefix, quote+self.root.as_posix()+prefix)
             text = text.replace('sleep (30);', 'usleep(1);').replace('loadVars(5)', 'loadVars(0)').replace('loadVars(10)', 'loadVars(0)').replace('loadVars(30)', 'loadVars(0)')
+            text = text.replace('sleep ($sleepTime);', 'usleep(1);')
             path.write_text(text)
         self.host.write(self.root/'usr/local/emhttp/webGui/include/CustomMerge.php', '<?php\n')
         self.host.write(self.root/'sbin/shutdown', '#!/bin/sh\nprintf "%s\\n" "$*" >> "$PCT_PLUS_FIXTURE/shutdown-calls"\n')
@@ -47,6 +50,83 @@ class Audit(unittest.TestCase):
 
     def disk(self, temperature):
         self.host.write(self.root/'var/local/emhttp/disks.ini',f'[parity]\nname="parity"\nstatus="DISK_OK"\ntemp="{temperature}"\nsize="1000"\nhotTemp="45"\nmaxTemp="55"\nid="fixture-disk"\n')
+
+    def marker(self, suffix):
+        return self.config/f'{PLUGIN}.{suffix}'
+
+    def native_state(self, **values):
+        path = self.root/'var/local/emhttp/var.ini'
+        fields = dict(line.split('=', 1) for line in path.read_text().splitlines())
+        fields.update({key: json.dumps(str(value)) for key, value in values.items()})
+        path.write_text(''.join(f'{key}={value}\n' for key,value in fields.items()))
+
+    def command_hook(self, *arguments):
+        env = dict(os.environ, PCT_PLUS_FIXTURE=str(self.root), PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
+        result = subprocess.run(['php','-d','short_open_tag=1',str(self.main),*arguments],
+                                env=env, capture_output=True, text=True, timeout=15)
+        self.assertEqual((result.returncode, result.stderr), (0, ''), result.stdout + result.stderr)
+
+    def record_pause(self, suffix):
+        identity = {'start':1793700000, 'action':'check P', 'size':1000, 'correct':0}
+        self.marker(suffix).write_text(json.dumps({'paused':identity, 'notified':False}))
+
+    def enable_history_scaling(self):
+        with (self.root/'usr/local/emhttp/webGui/include/Helpers.php').open('a') as file:
+            file.write('\nfunction my_scale($value,&$unit,$precision){$unit="B";return (string)$value;}\n')
+
+    def arm_completion_shutdown(self):
+        self.active()
+        self.disk(30)
+        self.enable_history_scaling()
+        self.configure({'parityTuningPlusShutdown':'1'})
+        self.host.simulate_kernel()
+        self.host.command('monitor')
+        self.assertTrue(self.marker('shutdown').exists())
+
+    def test_cancel_cannot_trigger_completion_shutdown(self):
+        self.arm_completion_shutdown()
+        self.host.command('cancel')
+        self.assertIn('|-4|', self.host.history_rows()[0])
+        self.assertFalse((self.root/'shutdown-calls').exists())
+        self.assertFalse(self.marker('shutdown').exists())
+
+    def test_matching_successful_completion_still_requests_shutdown_once(self):
+        self.arm_completion_shutdown()
+        self.native_state(mdResync=0, mdResyncPos=0, sbSynced2=1793700600, sbSyncExit=0)
+        self.host.command('monitor')
+        self.host.command('analyze')
+        self.assertEqual((self.root/'shutdown-calls').read_text(), '-h -P now\n')
+
+    def test_completion_shutdown_rejects_new_run_during_notification_delay(self):
+        self.arm_completion_shutdown()
+        self.native_state(mdResync=0, mdResyncPos=0, sbSynced2=1793700600, sbSyncExit=0)
+        php = 'file_put_contents(PARITY_TUNING_PLUS_EMHTTP_VAR_FILE, str_replace(\'mdResyncPos="0"\', \'mdResyncPos="10"\', file_get_contents(PARITY_TUNING_PLUS_EMHTTP_VAR_FILE)));'
+        delay = "sendNotification(pctT('Array shutdown'), $msg, 'alert');\n    "
+        source = self.main.read_text()
+        self.assertIn(delay+'usleep(1);', source)
+        self.main.write_text(source.replace(delay+'usleep(1);', delay+php))
+        self.host.command('analyze')
+        self.assertIn('Shutdown aborted',self.marker('log').read_text())
+        self.assertFalse((self.root/'shutdown-calls').exists())
+
+    def test_completion_shutdown_requires_persisted_history(self):
+        self.arm_completion_shutdown()
+        self.native_state(mdResync=0, mdResyncPos=0, sbSynced2=1793700600, sbSyncExit=0)
+        self.marker('history.overlay').mkdir()
+        self.host.command('analyze')
+        self.assertFalse((self.root/'shutdown-calls').exists())
+
+    def test_completion_shutdown_never_borrows_previous_run_marker(self):
+        self.arm_completion_shutdown()
+        original = self.marker('shutdown').read_text()
+        self.marker('progress').unlink()
+        self.native_state(sbSynced=1793701000)
+        self.host.command('monitor')
+        self.assertNotEqual(self.marker('shutdown').read_text(), original)
+        self.marker('shutdown').write_text(original)
+        self.native_state(mdResync=0, mdResyncPos=0, sbSynced2=1793701600, sbSyncExit=0)
+        self.host.command('analyze')
+        self.assertFalse((self.root/'shutdown-calls').exists())
 
     def test_critical_heat_shutdown_is_independent_of_completion_shutdown(self):
         self.active()
@@ -105,6 +185,27 @@ class Audit(unittest.TestCase):
         self.host.command('monitor')
         self.assertFalse((self.root/'shutdown-calls').exists())
 
+    def test_critical_shutdown_rechecks_native_disk_snapshot_after_warning(self):
+        self.active()
+        self.configure({'parityTuningPlusHeatShutdown':'1'})
+        source = self.main.read_text()
+        delay = "sendNotification(pctT('Array shutdown'), $msg, 'alert');\n    usleep(1);"
+        disappearing = 'unlink(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE);'
+        for reading, change in [
+                ('30', None), ('*', None), ('60', None), ('unavailable', disappearing)]:
+            with self.subTest(reading=reading):
+                self.disk(60)
+                target = self.root/'shutdown-calls'
+                target.unlink(missing_ok=True)
+                if change is None:
+                    change = ("file_put_contents(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE, "
+                              "str_replace('temp=\"60\"', 'temp=\"" + reading
+                              + "\"', file_get_contents(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE)));")
+                self.assertIn(delay, source)
+                self.main.write_text(source.replace(delay, delay + '\n    ' + change))
+                self.host.command('monitor')
+                self.assertEqual(target.exists(), reading == '60')
+
     def test_declared_unraid_feature_version_boundaries(self):
         for version,expected in [('6.10.2',[False,False]),('6.10.3',[True,False]),('6.11.0',[True,True]),('7.2.0',[True,True])]:
             with self.subTest(version=version):
@@ -129,7 +230,7 @@ class Audit(unittest.TestCase):
         var.write_text(var.read_text().replace('mdResyncPos="100"','mdResyncPos="0"'))
         self.configure({'parityTuningPlusFrequency':'1'})
         self.host.command('config')
-        self.host.command('resume')
+        self.command_hook('resume')
         marker=self.config/f'{PLUGIN}.increment'
         self.assertTrue(marker.exists())
         self.configure({'parityTuningPlusMonitorDefault':'23'})
@@ -187,32 +288,97 @@ r=Path(os.environ['PCT_PLUS_FIXTURE'])
 
     def test_history_cancel_cleanup_handles_missing_and_retains_other_runs(self):
         path=self.root/'boot/config/parity-checks.log'
-        code='(function(){define("UNRAID_PARITY_HISTORY_FILE",'+json.dumps(str(path))+');define("PARITY_TUNING_PLUS_HISTORY_FILE",'+json.dumps(str(self.config/'history'))+');require '+json.dumps(str(ROOT/'scripts/php_functions.php'))+';eval(pctFixtureFunctions('+json.dumps(str(self.main))+',["removeHistoryCancelEntry"]));removeHistoryCancelEntry(1793700000,null,"check P");return file_exists(UNRAID_PARITY_HISTORY_FILE)?file_get_contents(UNRAID_PARITY_HISTORY_FILE):null;})()'
-        self.assertIsNone(self.host.helper(code))
+        code = ('(function(){define("UNRAID_PARITY_HISTORY_FILE",'
+                + json.dumps(str(path)) + ');require PARITY_TUNING_PLUS_EMHTTP_DIR . "/' + PLUGIN + '.history.store.php";'
+                + 'require ' + json.dumps(str(ROOT/'scripts/php_functions.php'))
+                + ';eval(pctFixtureFunctions(' + json.dumps(str(self.main))
+                + ',["removeHistoryCancelEntry"]));removeHistoryCancelEntry(1793700000,null,"check P");'
+                + 'return pctHistoryRows(UNRAID_PARITY_HISTORY_FILE);})()')
+        self.assertEqual(self.host.helper(code), [])
         old='2026 Nov 01 10:00:00|3600|1|-4|0|check P|1000\n'
         path.write_text(old)
-        self.assertEqual(self.host.helper(code),old)
+        self.assertEqual(self.host.helper(code), [old.strip()])
         matching='2026 Nov 03 11:00:00|3600|1|-4|0|check P|1000\n'
+        new='2026 Nov 03 12:00:00|3600|1|0|0|check P|1000\n'
         path.write_text(old+matching)
-        self.assertEqual(self.host.helper(code),old)
+        store = self.host.plugin/f'{PLUGIN}.history.store.php'
+        text = store.read_text()
+        point = '    $lock = @fopen('
+        store.write_text(text.replace(point, '    file_put_contents(' + json.dumps(str(path)) + ','
+                         + json.dumps(new) + ', FILE_APPEND | LOCK_EX);\n' + point, 1))
+        self.assertEqual(self.host.helper(code), [old.strip(), new.strip()])
+        self.assertEqual(path.read_text(), old+matching+new)
         successful=matching.replace('|-4|','|0|')
         path.write_text(successful)
-        self.assertEqual(self.host.helper(code),successful)
+        self.assertEqual(self.host.helper(code), [successful.strip()])
 
-    def test_restart_wait_is_bounded_and_failed_start_is_not_reported_successful(self):
+    def test_restart_does_not_cancel_an_existing_native_operation(self):
         self.prepare_restart()
         var=self.root/'var/local/emhttp/var.ini'
         var.write_text(var.read_text().replace('mdResyncPos="0"','mdResyncPos="100"'))
         env=dict(os.environ,PCT_PLUS_FIXTURE=str(self.root),PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
         result=subprocess.run(['php','-d','short_open_tag=1',str(self.host.cli),'started'],env=env,text=True,capture_output=True,timeout=3)
         self.assertEqual(result.returncode,0,result.stderr)
-        self.assertEqual((self.root/'mdcmd-calls').read_text(),'nocheck\n')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.assertFalse(self.marker('restart').exists())
 
     def test_failed_restart_start_does_not_announce_restart(self):
         self.prepare_restart()
         self.host.command('started')
         log=(self.config/f'{PLUGIN}.log').read_text()
         self.assertNotIn('Send notification: Array operation restarted',log)
+
+    def test_restart_rejects_legacy_partial_state_even_without_marker(self):
+        self.prepare_restart()
+        path = self.marker('progress')
+        path.write_text(path.read_text().replace('SCHEDULED|', 'PARTIAL|'))
+        self.host.command('started')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.assertFalse(self.marker('restart').exists())
+        self.assertIn('PARTIAL|',self.marker('progress.save').read_text())
+
+    def test_interrupted_assistant_check_never_restarts_without_its_bound(self):
+        self.disk(30)
+        self.configure({'parityTuningPlusRestart':'1','parityProblemPlusStartSector':'8','parityProblemPlusEndSector':'400'})
+        self.native_state(mdState='STARTED', startMode='normal')
+        self.host.simulate_kernel()
+        self.host.command('partial')
+        self.native_state(mdResyncPos=100)
+        self.host.command('stopping')
+        self.assertFalse(self.marker('restart').exists())
+        self.native_state(mdState='STOPPED', mdResyncPos=0, mdResync=0)
+        self.host.command('stopped')
+        self.assertFalse(self.marker('partial').exists())
+        self.native_state(mdState='STARTED')
+        for event in ('starting','array_started','started','monitor'):
+            self.host.command(event)
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 8\n')
+        self.assertIn('PARTIAL|',self.marker('progress.save').read_text())
+
+    def test_saved_rebuild_cannot_replace_native_rebuild_with_parity_check(self):
+        self.prepare_restart()
+        restart = self.marker('restart')
+        restart.write_text(restart.read_text().replace('check P', 'recon D1'))
+        progress = self.marker('progress')
+        progress.write_text(progress.read_text().replace('check P', 'recon D1'))
+        self.native_state(mdResyncAction='recon D1', mdResync=1, mdResyncPos=100)
+        self.host.simulate_kernel()
+        self.host.command('started')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.assertIn('mdResyncAction="recon D1"', (self.root/'var/local/emhttp/var.ini').read_text())
+        self.assertNotIn('Send notification: Array operation restarted', self.marker('log').read_text())
+
+    def test_restart_rejects_observed_check_with_different_native_action(self):
+        self.prepare_restart()
+        restart = self.marker('restart')
+        restart.write_text(restart.read_text().replace('check P', 'check P Q'))
+        progress = self.marker('progress')
+        progress.write_text(progress.read_text().replace('check P|', 'check P Q|'))
+        self.host.simulate_kernel()
+        self.host.command('started')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 200\n')
+        self.assertNotIn('Send notification: Array operation restarted', self.marker('log').read_text())
+        self.assertFalse(self.marker('restart').exists())
 
     def test_scheduled_native_callback_keeps_explicit_trigger(self):
         self.active()
@@ -269,7 +435,7 @@ if sys.argv[1]=='check':
         self.disk(30)
         self.configure({'parityTuningPlusMover':'0','parityTuningPlusBackup':'1','parityTuningPlusBackground':'1'})
         marker=self.config/f'{PLUGIN}.backup'
-        marker.write_text('{"paused":true,"notified":true}')
+        self.record_pause('backup')
         self.host.command('monitor')
         self.assertTrue(marker.exists())
         self.assertTrue(json.loads(marker.read_text())['paused'])
@@ -288,9 +454,87 @@ if sys.argv[1]=='check':
         self.active(running=False)
         self.disk(30)
         self.configure({'parityTuningPlusHeat':'1'})
-        marker=self.config/f'{PLUGIN}.hot';marker.write_text('parity')
+        marker=self.marker('hot')
+        self.record_pause('hot')
         self.host.command('monitor')
         self.assertTrue(marker.exists())
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check resume\n')
+
+    def test_scheduled_resume_honors_thermal_handoff_then_resumes_after_cooling(self):
+        self.active(running=False)
+        self.disk(44)
+        self.configure({'parityTuningPlusHeat':'1','parityTuningPlusManual':'1','parityTuningPlusFrequency':'1'})
+        self.record_pause('backup')
+        self.host.simulate_kernel()
+        self.command_hook('resume')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.assertTrue(self.marker('hot').exists())
+        self.assertFalse(self.marker('backup').exists())
+        self.disk(30)
+        self.command_hook('monitor')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check resume\n')
+        self.assertFalse(self.marker('hot').exists())
+
+    def test_ending_backup_cannot_resume_new_manual_pause(self):
+        self.active()
+        self.disk(30)
+        self.host.simulate_kernel()
+        self.enable_history_scaling()
+        task = self.root/'tmp/appdata.backup/running'
+        self.host.write(task, 'active')
+        self.host.command('monitor')
+        self.assertEqual(json.loads(self.marker('backup').read_text())['paused']['start'],1793700000)
+        self.host.command('cancel')
+        self.native_state(mdResyncPos=100, mdResync=0, sbSynced=1793700900, sbSynced2=0, sbSyncExit=0)
+        task.unlink()
+        self.host.command('monitor')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'nocheck PAUSE\nnocheck cancel\n')
+        self.assertFalse(self.marker('backup').exists())
+
+    def test_stale_heat_owner_cannot_resume_new_manual_pause(self):
+        self.active(running=False)
+        self.disk(30)
+        self.configure({'parityTuningPlusHeat':'1'})
+        self.record_pause('hot')
+        self.native_state(sbSynced=1793700900)
+        self.host.command('monitor')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.assertFalse(self.marker('hot').exists())
+
+    def test_native_cumulative_mode_stops_existing_cron_actions_and_removes_jobs(self):
+        self.active()
+        self.disk(30)
+        self.configure({'parityTuningPlusManual':'1','parityTuningPlusFrequency':'1'})
+        self.host.command('config')
+        self.assertIn('"pause"', self.marker('cron').read_text())
+        native = self.root/'boot/config/plugins/dynamix/dynamix.cfg'
+        native.write_text(native.read_text().replace('cumulative="0"', 'cumulative="1"'))
+        self.command_hook('pause')
+        self.native_state(mdResync=0)
+        self.command_hook('resume')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.host.command('updatecron')
+        cron = self.marker('cron').read_text()
+        self.assertNotIn('"pause"',cron)
+        self.assertNotIn('"resume"',cron)
+        self.assertIn('"monitor"',cron)
+        self.assertIn('parityTuningPlusManual="1"',self.host.cfg.read_text())
+        native.write_text(native.read_text().replace('cumulative="1"', 'cumulative="0"'))
+        self.host.command('updatecron')
+        self.assertIn('"pause"', self.marker('cron').read_text())
+
+    def test_fahrenheit_hosts_show_fixed_celsius_offsets(self):
+        native = self.root/'boot/config/plugins/dynamix/dynamix.cfg'
+        native.write_text(native.read_text().replace('unit="C"', 'unit="F"'))
+        rendered = self.render('Parity.check.tuning.plus.page')
+        self.assertEqual(rendered.count('&deg;C'),3)
+        self.assertNotIn('&deg;F',rendered)
+        self.active()
+        self.disk(40)
+        self.configure({'parityTuningPlusHeat':'1','parityTuningPlusHeatHigh':'8'})
+        self.host.simulate_kernel()
+        self.host.command('monitor')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'nocheck PAUSE\n')
 
     def test_syslog_popup_has_one_valid_language_attribute(self):
         helpers=self.root/'usr/local/emhttp/webGui/include/Helpers.php'
@@ -303,8 +547,9 @@ if sys.argv[1]=='check':
     def test_missing_host_state_is_safe_and_reload_updates_description(self):
         var=self.root/'var/local/emhttp/var.ini'
         original=var.read_text();var.unlink()
-        self.assertIn('Array not yet started',self.host.command('status'))
+        self.assertIn('Native array state unavailable',self.host.command('status'))
         var.write_text(original)
+        self.assertIn('Array not yet started',self.host.command('status'))
         updated=original.replace('mdState="STOPPED"','mdState="STARTED"').replace('mdResyncPos="0"','mdResyncPos="100"').replace('mdResyncAction="check"','mdResyncAction="check P"')
         code='(function(){file_put_contents(PARITY_TUNING_PLUS_EMHTTP_VAR_FILE,'+json.dumps(updated)+');loadVars();global $parityTuningPlusDescription;return $parityTuningPlusDescription;})()'
         self.assertIn('Parity-Check',self.host.helper(code))
@@ -333,7 +578,7 @@ if sys.argv[1]=='check':
             with self.subTest(value=value):
                 self.configure({'parityTuningPlusResumeCustom':'5,15,25,35,45,55 * * * *','parityTuningPlusMonitorDefault':'17'})
                 self.configure({key:value})
-                self.host.command('updatecron')
+                self.host.command('updatecron', expected_status=1)
                 self.assertEqual(cron.read_bytes(),good)
 
     def render(self, page):
@@ -379,7 +624,13 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         var=self.root/'var/local/emhttp/var.ini';var.write_text(var.read_text().replace('mdResyncPos="100"','mdResyncPos="0"'))
         self.configure({'parityProblemPlusType':'percent','parityProblemPlusStartPercent':'10','parityProblemPlusEndPercent':'20'})
         self.host.command('partial')
-        self.assertFalse((self.config/f'{PLUGIN}.partial').exists())
+        marker = self.marker('partial')
+        pending = json.loads(marker.read_text())
+        self.assertNotIn('kernelStart', pending)
+        pending['issuedAt'] = 1
+        marker.write_text(json.dumps(pending))
+        self.host.command('monitor')
+        self.assertFalse(marker.exists())
         self.assertNotIn('Send notification: Partial parity check',(self.config/f'{PLUGIN}.log').read_text())
 
     def test_stale_partial_marker_never_cancels_another_operation(self):
@@ -405,9 +656,414 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         self.host.command('monitor');self.assertTrue(marker.exists())
         native.write_text(accepted)
         self.host.command('monitor');self.assertFalse(marker.exists())
+        result = json.loads(self.marker('partial-result').read_text())
+        self.assertEqual((result['startSector'], result['endSector'], result['lastSector']), (200, 400, 420))
+        self.assertEqual((result['outcome'], result['stopConfirmed'], result['correct']), ('finished', True, False))
         log=(self.config/f'{PLUGIN}.log').read_text()
         self.assertIn('Sectors 200-400',log)
         self.assertIn('Completed partial check',log)
+
+    def start_assistant(self):
+        self.native_state(mdState='STARTED')
+        self.disk(30)
+        self.configure({'parityProblemPlusStartSector':'8','parityProblemPlusEndSector':'400'})
+        self.host.simulate_kernel()
+        self.host.command('partial')
+        self.assertEqual(json.loads(self.marker('partial').read_text())['endSector'],400)
+
+    def test_competing_assistant_submissions_keep_the_accepted_request(self):
+        self.native_state(mdState='STARTED')
+        self.disk(30)
+        self.host.simulate_kernel()
+        native=self.root/'usr/local/sbin/mdcmd'
+        source=native.read_text()
+        native.write_text(source.replace('import os,re,sys','import os,re,sys,time').replace(
+            "if args[0]=='check':",
+            "if args[0]=='check':\n    (root/'native-entered').touch()\n"
+            "    deadline=time.monotonic()+5\n"
+            "    while not (root/'release-native').exists() and time.monotonic()<deadline: time.sleep(.01)"))
+        assistant=self.host.plugin/f'{PLUGIN}.assistant.php'
+        source=assistant.read_text()
+        callback='function pctStartPartial(array $cfg) {'
+        guard="if (getenv('PCT_OTHER_SUBMIT')) touch("+json.dumps(str(self.root/'other-entered'))+");"
+        assistant.write_text(source.replace(callback,callback+'\n    '+guard))
+        self.configure({'parityProblemPlusStartSector':'8','parityProblemPlusEndSector':'200'})
+        command=['php','-d','short_open_tag=1',str(self.host.cli),'partial']
+        env=dict(os.environ,PCT_PLUS_FIXTURE=str(self.root),PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
+        fields={'parityProblemPlusType':'sector','parityProblemPlusStartSector':'8',
+                'parityProblemPlusEndSector':'400','parityProblemPlusCorrect':'0'}
+        def wait(path):
+            deadline=time.monotonic()+5
+            while not path.exists() and time.monotonic()<deadline: time.sleep(.01)
+            self.assertTrue(path.exists(),path.name)
+        with subprocess.Popen(command+[json.dumps(fields)],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as first:
+            try:
+                wait(self.root/'native-entered')
+                with subprocess.Popen(command+[json.dumps(dict(fields,parityProblemPlusEndSector='600'))],
+                                      env=dict(env,PCT_OTHER_SUBMIT='1'),stdout=subprocess.PIPE,
+                                      stderr=subprocess.PIPE,text=True) as second:
+                    wait(self.root/'other-entered')
+                    (self.root/'release-native').touch()
+                    for process in (first,second):
+                        output,errors=process.communicate(timeout=10)
+                        self.assertEqual((process.returncode,errors),(0,''),output+errors)
+            finally:
+                (self.root/'release-native').touch()
+        self.assertEqual(json.loads(self.marker('partial').read_text())['endSector'],400)
+        self.native_state(mdResyncPos=220)
+        self.host.command('monitor')
+        self.assertFalse(self.marker('partial').exists())
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 8\nnocheck\n')
+
+    def test_assistant_validates_observed_mode_and_offset_then_accepts_delayed_state(self):
+        self.native_state(mdState='STARTED')
+        self.disk(30)
+        self.configure({'parityProblemPlusStartSector':'80','parityProblemPlusEndSector':'400'})
+        self.host.simulate_kernel()
+        native=self.root/'usr/local/sbin/mdcmd'
+        accepted=native.read_text()
+        for changed in (accepted.replace("else '0',sbSynced", "else '1',sbSynced"),
+                        accepted.replace('int(args[2])//2','1')):
+            native.write_text(changed)
+            self.host.command('partial')
+            self.assertFalse(self.marker('partial').exists())
+            self.native_state(mdResync=0,mdResyncPos=0)
+        self.assertNotIn('Send notification: Partial parity check',self.marker('log').read_text())
+        native.write_text('#!/bin/sh\nexit 0\n')
+        self.host.command('partial')
+        self.assertNotIn('kernelStart',json.loads(self.marker('partial').read_text()))
+        self.native_state(mdResync=1,mdResyncPos=45,mdResyncAction='check P',mdResyncCorr=0)
+        self.host.command('monitor')
+        self.assertEqual(json.loads(self.marker('partial').read_text())['kernelStart'],1793700000)
+        self.assertIn('Send notification: Partial parity check',self.marker('log').read_text())
+
+    def test_disappearing_assistant_marker_cannot_stop_at_zero_or_release_a_valid_stop(self):
+        self.start_assistant()
+        self.native_state(mdResyncPos=220)
+        assistant=self.host.plugin/f'{PLUGIN}.assistant.php'
+        original=assistant.read_text()
+        point='        $range = pctPartialState();'
+        assistant.write_text(original.replace(point,point+'\n        @unlink(PARITY_TUNING_PLUS_PARTIAL_FILE);'))
+        bounds=self.marker('partial').read_text()
+        self.host.command('monitor')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 8\n')
+        assistant.write_text(original)
+        self.marker('partial').write_text(bounds)
+        native=self.root/'usr/local/sbin/mdcmd'
+        native.write_text('#!/bin/sh\nprintf \'NAME="FIXTURE"\\n\' > "$PCT_PLUS_FIXTURE/var/local/emhttp/var.ini"\nexit 0\n')
+        host_state=(self.root/'var/local/emhttp/var.ini').read_text()
+        self.host.command('monitor')
+        self.assertTrue(json.loads(self.marker('partial').read_text())['stopAccepted'])
+        self.assertNotIn('Completed partial check',self.marker('log').read_text())
+        (self.root/'var/local/emhttp/var.ini').write_text(host_state)
+        self.native_state(mdResync=0,mdResyncPos=0,mdResyncAction='',mdResyncCorr=0,sbSynced2=1793700600,sbSyncExit=-4)
+        self.host.command('monitor')
+        self.assertFalse(self.marker('partial').exists())
+        self.assertIn('Completed partial check',self.marker('log').read_text())
+        self.assertIn('PARTIAL STOP|',self.marker('progress.save').read_text())
+
+    def test_assistant_external_cancellation_survives_cleared_action(self):
+        self.start_assistant()
+        self.native_state(mdResync=0,mdResyncPos=0,mdResyncAction='',sbSynced2=1793700600,sbSyncExit=-4)
+        self.host.command('monitor')
+        self.assertFalse(self.marker('partial').exists())
+        self.assertIn('Send notification: canceled: Range: Sectors 8-400',self.marker('log').read_text())
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 8\n')
+
+    def test_stale_assistant_is_archived_before_a_new_full_operation(self):
+        self.start_assistant()
+        self.enable_history_scaling()
+        self.native_state(sbSynced=1793700900, mdResyncPos=100)
+        self.host.command('monitor')
+        self.assertFalse(self.marker('partial').exists())
+        self.assertIn('PARTIAL|',self.marker('progress.save').read_text())
+        self.assertNotIn('PARTIAL|',self.marker('progress').read_text())
+        self.native_state(mdResyncPos=0, mdResync=0, sbSynced2=1793701500)
+        self.host.command('monitor')
+        self.assertEqual(len(self.host.history_rows()[0].split('|')),10)
+
+    def test_progress_read_ignores_a_disappearing_journal_after_confirmed_pause(self):
+        self.active()
+        self.disk(30)
+        self.host.simulate_kernel()
+        self.host.command('monitor')
+        original=self.marker('progress').read_bytes()
+        source=self.main.read_text()
+        target='$lines = @file($filename);'
+        self.main.write_text(source.replace(target,'pctProgressSaveLocked();\n    '+target))
+        self.host.command('pause')
+        self.assertEqual(self.marker('progress.save').read_bytes(),original)
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'nocheck PAUSE\n')
+
+    def test_manual_resume_and_pause_preserve_cron_window_ownership(self):
+        self.active(running=False)
+        self.disk(30)
+        self.host.simulate_kernel()
+        self.configure({'parityTuningPlusFrequency':'1','parityTuningPlusManual':'1','parityTuningPlusBackup':'1'})
+        self.host.command('config')
+        self.host.write(self.root/'tmp/appdata.backup/running','fixture')
+        self.record_pause('backup')
+        self.host.command('resume')
+        self.assertFalse(self.marker('increment').exists())
+        (self.root/'tmp/appdata.backup/running').unlink()
+        self.host.command('monitor')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.command_hook('resume')
+        self.assertTrue(self.marker('increment').exists())
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check resume\n')
+        self.host.command('pause')
+        self.assertTrue(self.marker('increment').exists())
+        self.command_hook('pause')
+        self.assertFalse(self.marker('increment').exists())
+
+    def test_explicit_pause_survives_cron_resume_and_background_completion(self):
+        self.active()
+        self.disk(30)
+        self.host.simulate_kernel()
+        self.configure({'parityTuningPlusFrequency':'1','parityTuningPlusManual':'1'})
+        self.host.command('config')
+        self.host.command('pause')
+        self.record_pause('backup')
+        self.command_hook('resume')
+        self.host.command('monitor')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(), 'nocheck PAUSE\n')
+        self.assertIn('mdResync="0"', (self.root/'var/local/emhttp/var.ini').read_text())
+        self.host.command('resume')
+        self.assertFalse(self.marker('manual-pause').exists())
+        self.assertIn('mdResync="1"', (self.root/'var/local/emhttp/var.ini').read_text())
+        self.command_hook('pause')
+        self.assertTrue(self.marker('window-pause').exists())
+        self.command_hook('resume')
+        self.assertFalse(self.marker('window-pause').exists())
+        self.assertIn('mdResync="1"', (self.root/'var/local/emhttp/var.ini').read_text())
+
+    def test_native_pause_after_window_pause_claims_explicit_ownership(self):
+        self.active()
+        self.disk(30)
+        self.host.simulate_kernel()
+        self.configure({'parityTuningPlusFrequency':'1','parityTuningPlusManual':'1'})
+        self.command_hook('pause')
+        self.command_hook('mdcmd', 'sh', 'nocheck', 'PAUSE')
+        self.assertTrue(self.marker('manual-pause').exists())
+        self.command_hook('resume')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(), 'nocheck PAUSE\n')
+        self.native_state(mdResync=1)
+        self.command_hook('mdcmd', 'sh', 'check', 'resume')
+        self.assertFalse(self.marker('manual-pause').exists())
+
+    def test_explicit_resume_after_heat_and_manual_hold_requires_cooling(self):
+        self.active()
+        self.disk(50)
+        self.host.simulate_kernel()
+        self.configure({'parityTuningPlusHeat':'1'})
+        self.host.command('monitor')
+        self.assertTrue(self.marker('hot').exists())
+        self.host.command('pause')
+        self.disk(40)
+        self.host.command('resume')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(), 'nocheck PAUSE\n')
+        self.disk(30)
+        self.host.command('monitor')
+        self.assertTrue(self.marker('manual-pause').exists())
+        self.host.command('resume')
+        self.assertIn('mdResync="1"', (self.root/'var/local/emhttp/var.ini').read_text())
+        self.assertFalse(self.marker('manual-pause').exists())
+
+    def test_restart_preserves_explicit_pause_for_following_window(self):
+        self.active()
+        self.disk(30)
+        self.host.simulate_kernel()
+        self.configure({'parityTuningPlusRestart':'1','parityTuningPlusFrequency':'1','parityTuningPlusManual':'1'})
+        self.host.command('pause')
+        self.command_hook('stopping')
+        self.assertIn('pauseOwner=manual', self.marker('restart').read_text())
+        native = self.root/'usr/local/sbin/mdcmd'
+        native.write_text(native.read_text().replace("sbSynced='1793700000'", "sbSynced='1793700900'"))
+        self.native_state(mdState='STOPPED', mdResync=0, mdResyncPos=0)
+        self.command_hook('stopped')
+        self.native_state(mdState='STARTED')
+        self.command_hook('started')
+        self.assertEqual(json.loads(self.marker('manual-pause').read_text())['paused']['start'], 1793700900)
+        self.command_hook('resume')
+        self.assertIn('mdResync="0"', (self.root/'var/local/emhttp/var.ini').read_text())
+        self.assertNotIn('check resume', (self.root/'mdcmd-calls').read_text())
+
+    def test_verified_restart_rebinds_backup_owned_pause(self):
+        self.active(running=False)
+        self.disk(30)
+        self.configure({'parityTuningPlusRestart':'1','parityTuningPlusBackup':'1','parityTuningPlusManual':'0'})
+        self.record_pause('backup')
+        self.host.simulate_kernel()
+        native=self.root/'usr/local/sbin/mdcmd'
+        native.write_text(native.read_text().replace("sbSynced='1793700000'","sbSynced='1793700900'"))
+        self.host.write(self.root/'tmp/appdata.backup/running','fixture')
+        self.command_hook('stopping')
+        self.assertIn('pauseOwner=backup',self.marker('restart').read_text())
+        self.native_state(mdState='STOPPED',mdResync=0,mdResyncPos=0)
+        self.command_hook('stopped')
+        self.native_state(mdState='STARTED')
+        self.command_hook('started')
+        self.assertEqual(json.loads(self.marker('backup').read_text())['paused']['start'],1793700900)
+        self.command_hook('monitor')
+        self.assertNotIn('check resume',(self.root/'mdcmd-calls').read_text())
+        (self.root/'tmp/appdata.backup/running').unlink()
+        self.command_hook('monitor')
+        self.assertTrue((self.root/'mdcmd-calls').read_text().endswith('check resume\n'))
+
+    def test_unknown_temperature_defers_owned_resume_in_celsius_and_fahrenheit(self):
+        self.active()
+        self.disk('N/A')
+        self.configure({'parityTuningPlusHeat':'1','parityTuningPlusHeatShutdown':'1'})
+        self.host.simulate_kernel()
+        self.host.command('monitor')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        config=self.root/'boot/config/plugins/dynamix/dynamix.cfg'
+        config.write_text(config.read_text().replace('unit="C"','unit="F"'))
+        self.host.command('monitor')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        disks=self.root/'var/local/emhttp/disks.ini'
+        with disks.open('a') as file:
+            file.write('[disk1]\nname="disk1"\nstatus="DISK_OK"\ntemp="47"\nsize="1000"\n')
+        self.host.command('monitor')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'nocheck PAUSE\n')
+        disks.write_text(disks.read_text().replace('temp="47"','temp="30"'))
+        self.host.command('monitor')
+        self.assertTrue(self.marker('hot').exists())
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'nocheck PAUSE\n')
+        self.disk(30)
+        self.host.command('monitor')
+        self.assertTrue((self.root/'mdcmd-calls').read_text().endswith('check resume\n'))
+
+    def test_failed_native_cron_activation_rolls_back_schedule_and_window(self):
+        self.native_state(mdState='STARTED')
+        self.configure({'parityTuningPlusFrequency':'1'})
+        self.host.command('config')
+        self.command_hook('resume')
+        prior=self.marker('cron').read_bytes()
+        native=self.root/'usr/local/sbin/update_cron'
+        accepted=native.read_text()
+        native.write_text(accepted+'exit 47\n')
+        self.configure({'parityTuningPlusPauseCustom':'1 1 * * *'})
+        self.host.command('config',expected_status=1)
+        self.assertEqual(self.marker('cron').read_bytes(),prior)
+        self.assertTrue(self.marker('increment').exists())
+        self.assertIn('Native cron update failed (47)',self.marker('log').read_text())
+        native.write_text(accepted)
+        self.host.command('config')
+        self.assertNotEqual(self.marker('cron').read_bytes(),prior)
+        self.assertFalse(self.marker('increment').exists())
+
+    def test_apply_and_defaults_commit_only_after_cron_activation(self):
+        self.configure({'parityTuningPlusFrequency':'2','parityTuningPlusResumeDay':'2'})
+        self.host.command('config')
+        prior = self.marker('cron').read_bytes()
+        saved = self.host.cfg.read_bytes()
+        native = self.root/'usr/local/sbin/update_cron'
+        accepted = native.read_text()
+        native.write_text(accepted + 'if [ ! -f "$PCT_PLUS_FIXTURE/rejected" ]; then\n'
+                          '  touch "$PCT_PLUS_FIXTURE/rejected"\n  exit 47\nfi\n')
+        request = (json.dumps({'parityTuningPlusResumeDay':'4'}),)
+        self.host.command('apply-settings', expected_status=1, arguments=request)
+        self.assertEqual(self.host.cfg.read_bytes(), saved)
+        self.assertEqual(self.marker('cron').read_bytes(), prior)
+        (self.root/'rejected').unlink()
+        self.host.command('defaults', expected_status=1)
+        self.assertEqual(self.host.cfg.read_bytes(), saved)
+        self.assertEqual(self.marker('cron').read_bytes(), prior)
+        self.assertEqual((self.root/'cron-calls').read_text().splitlines(), ['called'] * 5)
+        self.host.command('apply-settings', arguments=request)
+        self.assertEqual(self.host.helper('$parityTuningPlusCfg["parityTuningPlusResumeDay"]'), '4')
+        self.assertIn('15 0 * * 4 ', self.marker('cron').read_text())
+        before = self.host.cfg.read_bytes()
+        invalid = (json.dumps({'parityTuningPlusResumeHour':'25'}),)
+        self.host.command('apply-settings', expected_status=1, arguments=invalid)
+        self.assertEqual(self.host.cfg.read_bytes(), before)
+        self.host.command('defaults')
+        self.assertEqual(self.host.cfg.read_bytes(), (self.host.plugin/'default.cfg').read_bytes())
+
+    def test_interrupted_schedule_commit_recovers_from_saved_settings(self):
+        self.native_state(mdState='STARTED')
+        self.configure({'parityTuningPlusFrequency':'1'})
+        self.host.command('config')
+        previous = self.marker('cron').read_text()
+        saved = self.host.cfg.read_bytes()
+        next_settings = saved + b'parityTuningPlusResumeCustom="7 * * * *"\n'
+        next_cron = previous.replace('5,15,25,35,45,55 * * * *', '7 * * * *')
+        pending = {'previous': previous, 'settings': hashlib.sha256(next_settings).hexdigest(),
+                   'cron': hashlib.sha256(next_cron.encode()).hexdigest(), 'windowChanged': True}
+        self.marker('settings-pending').write_text(json.dumps(pending))
+        self.marker('cron').write_text(next_cron)
+        self.command_hook('resume')
+        self.assertEqual(self.marker('cron').read_text(), previous)
+        self.assertEqual(self.host.cfg.read_bytes(), saved)
+        self.assertFalse(self.marker('settings-pending').exists())
+        self.marker('settings-pending').write_text(json.dumps(pending))
+        self.marker('cron').write_text(next_cron)
+        self.host.cfg.write_bytes(next_settings)
+        self.command_hook('pause')
+        self.assertEqual(self.marker('cron').read_text(), next_cron)
+        self.assertEqual(self.host.cfg.read_bytes(), next_settings)
+        self.assertFalse(self.marker('settings-pending').exists())
+
+    def test_status_export_reports_overlap_hook_health_and_unknown_state(self):
+        self.active(running=False)
+        self.disk(50)
+        self.configure({'parityTuningPlusHeat':'1','parityTuningPlusFrequency':'1','parityTuningPlusManual':'1'})
+        self.host.write(self.root/'tmp/appdata.backup/running','fixture')
+        self.record_pause('manual-pause')
+        self.marker('restart-result').write_text(json.dumps({'outcome':'restarted','time':1793700000,'path':'private-fixture'}))
+        before = {path.name:path.read_bytes() for path in self.config.iterdir() if path.is_file()}
+        output = self.host.command('status', arguments=('--json',))
+        snapshot = json.loads(output)
+        self.assertEqual(snapshot['state'], 'paused')
+        self.assertEqual(snapshot['pause_owner'], 'manual')
+        self.assertEqual(set(snapshot['blockers']), {'manual','backup','heat','window'})
+        self.assertEqual(snapshot['hooks']['mdcmd'], 'native')
+        self.assertEqual(snapshot['last_restart'], {'outcome':'restarted','time':1793700000})
+        self.assertNotIn('private-fixture', output)
+        self.assertNotIn('fixture-disk', output)
+        self.assertNotIn(str(self.root), output)
+        self.assertEqual(before, {path.name:path.read_bytes() for path in self.config.iterdir() if path.is_file()})
+        (self.root/'var/local/emhttp/var.ini').unlink()
+        self.assertIn('Native array state unavailable', self.host.command('status'))
+
+    def test_schedule_preview_endpoint_uses_draft_without_saving(self):
+        self.host.write(self.root/'boot/config/plugins/dynamix/parity-check.cron',
+                        '# Native Scheduler\n0 0 * * * /usr/local/sbin/mdcmd check NOCORRECT\n')
+        source = json.dumps(str(self.host.plugin/f'{PLUGIN}.preview.php'))
+        draft = {'parityTuningPlusFrequency':'1','parityTuningPlusResumeCustom':'1 * * * *',
+                 'parityTuningPlusPauseCustom':'2 * * * *'}
+        body = ('(function(){global $parityTuningPlusCfg,$parityTuningPlusCumulative; $_GET["settings"]='
+                +json.dumps(json.dumps(draft))+';ob_start();require '+source+';return json_decode(ob_get_clean(),true);})()')
+        saved = self.host.cfg.read_bytes()
+        response = self.host.helper(body)
+        self.assertEqual(response['state'], 'enabled')
+        self.assertEqual(response['types'], ['Scheduled'])
+        self.assertIsNotNone(response['native_start'])
+        self.assertEqual({event['display'].split(':')[1][:2] for event in response['events']}, {'01','02'})
+        self.assertEqual(self.host.cfg.read_bytes(), saved)
+        self.assertFalse(self.marker('cron').exists())
+
+    def test_observed_waits_attach_to_matching_history_run(self):
+        self.active()
+        self.disk(30)
+        self.enable_history_scaling()
+        self.host.simulate_kernel()
+        self.host.command('pause')
+        wait_state = json.loads(self.marker('waits').read_text())
+        self.assertEqual(wait_state['blockers'], ['manual'])
+        self.host.write(self.root/'tmp/appdata.backup/running','fixture')
+        wait_state['at'] -= 45
+        self.marker('waits').write_text(json.dumps(wait_state))
+        self.host.command('monitor')
+        wait_state = json.loads(self.marker('waits').read_text())
+        self.assertEqual(set(wait_state['blockers']), {'manual','backup'})
+        self.assertGreaterEqual(wait_state['totals']['manual'], 45)
+        self.native_state(mdResync=0, mdResyncPos=0, sbSynced2=wait_state['at']+60, sbSyncExit=0)
+        self.host.command('analyze')
+        annotation = next(item for item in json.loads(self.marker('history.overlay').read_text()).values() if 'row' in item)
+        self.assertEqual(annotation['waits']['backup'], 60)
+        self.assertGreaterEqual(annotation['waits']['manual'], 105)
 
     def test_confirmed_pause_resume_full_start_and_cancel(self):
         self.active();self.disk(30);self.host.simulate_kernel()
@@ -435,7 +1091,7 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
 
     def test_progress_writer_compares_transition_identity_not_prefix(self):
         self.active(running=False);self.disk(30)
-        code='(function(){define("PARITY_TUNING_PLUS_PROGRESS_FILE",'+json.dumps(str(self.config/f'{PLUGIN}.progress'))+');define("PARITY_TUNING_PLUS_DISKS_FILE",'+json.dumps(str(self.config/f'{PLUGIN}.disks'))+');require '+json.dumps(str(ROOT/'scripts/php_functions.php'))+';eval(pctFixtureFunctions('+json.dumps(str(self.main))+',["parityTuningPlusProgressWrite"]));return [parityTuningPlusProgressWrite("PAUSE (HOT)"),parityTuningPlusProgressWrite("PAUSE"),parityTuningPlusProgressWrite("PAUSE (MANUAL)")];})()'
+        code='(function(){define("PARITY_TUNING_PLUS_DISKS_FILE",'+json.dumps(str(self.config/f'{PLUGIN}.disks'))+');require '+json.dumps(str(ROOT/'scripts/php_functions.php'))+';require PARITY_TUNING_PLUS_EMHTTP_DIR . "/parity.check.tuning.plus.completion.php";eval(pctFixtureFunctions('+json.dumps(str(self.main))+',["parityTuningPlusProgressWrite","pctProgressWriteLocked"]));return [parityTuningPlusProgressWrite("PAUSE (HOT)"),parityTuningPlusProgressWrite("PAUSE"),parityTuningPlusProgressWrite("PAUSE (MANUAL)")];})()'
         self.assertEqual(self.host.helper(code),[1,0,0])
 
 
@@ -497,5 +1153,5 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         self.assertIn('scheduled and automatic check P', (self.config/f'{PLUGIN}.log').read_text())
 
     def test_unknown_trigger_diagnostic_does_not_read_an_undefined_variable(self):
-        code='(function(){require '+json.dumps(str(ROOT/'scripts/php_functions.php'))+';eval(pctFixtureFunctions('+json.dumps(str(self.main))+',["configuredAction"]));return configuredAction();})()'
+        code='(function(){require '+json.dumps(str(ROOT/'scripts/php_functions.php'))+';eval(pctFixtureFunctions('+json.dumps(str(self.main))+',["configuredAction","isRunInIncrements"]));return configuredAction();})()'
         self.assertFalse(self.host.helper(code))

@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 ## Locations
 
@@ -11,6 +11,7 @@
 | Configuration | State-directory `parity.check.tuning.plus.cfg` |
 | Displayed version | Runtime-directory `parity.check.tuning.plus.version` |
 | Shared history | `/boot/config/parity-checks.log` |
+| Plus history | `parity.check.tuning.plus.history.overlay` in the plugin state directory. |
 | Native catalogs | `/usr/local/emhttp/languages/<locale>/paritychecktuningplus.txt` |
 | Bundled catalog data | Runtime `locales/` directory |
 
@@ -26,14 +27,18 @@ These use the `parity.check.tuning.plus.` prefix in the state directory.
 | `restart`, `disks` | Restart information and disk-identity snapshot. |
 | `scheduled`, `manual`, `automatic` | Trigger classification. |
 | `increment` | Increment-window state. |
+| `manual-pause`, `window-pause` | Explicit and window pause ownership tied to the observed native operation. |
+| `settings-pending` | Schedule recovery receipt for an interrupted Apply or Defaults. |
 | `mover`, `backup` | Background observation/pause-ownership JSON. |
 | `background.lock` | Serializes background-state handling. |
 | `completion.lock` | Serializes history/notification analysis and matching native finish requests. |
 | `completion.json` | Delivered-summary receipt: kernel start/end/status, category, reported errors, and creation time. New identities do not reuse it. |
 | `partial` | Validated running partial range. |
-| `hot`, `critical` | Temperature state. |
+| `partial-result` | Latest Assistant result and last observed sector. |
+| `restart-result`, `waits` | Latest restart outcome and observed wait times for the matching journal. |
+| `hot`, `critical` | Temperature state. The heat pause records its kernel identity. |
 | `stopping`, `tidy` | Lifecycle observations. |
-| `shutdown` | Completion shutdown policy marker. |
+| `shutdown` | Completion shutdown policy marker. Dev binds it to the first progress record of the operation. |
 | `log` | Flash-target log when configured. |
 | `history` and diagnostic suffixes | Copies/evidence around history processing. |
 
@@ -51,7 +56,7 @@ Keys, state identity, filenames, and protocol values are stable. Locale changes 
 
 ## Validation and ownership
 
-Kernel numeric fields must fit the host integer range; unavailable, incomplete, or corrupt state cannot create an active-operation claim. Reloading state refreshes displayed descriptions. Explicit scheduled/manual/automatic trigger markers are mutually exclusive. Restart state validates action, bounds, integer overflow, and correction flag; removed, added, or replaced array assignments prevent offset restart. Pool-only assignment changes do not invalidate the array snapshot. Canceled-history cleanup must match the saved operation, never just the latest canceled row.
+Kernel numeric fields must fit the host integer range; unavailable, incomplete, or corrupt state cannot create an active-operation claim. Reloading state refreshes displayed descriptions. Explicit scheduled/manual/automatic trigger markers are mutually exclusive. Restart state validates action, bounds, integer overflow, and correction flag; removed, added, or replaced array assignments prevent offset restart. Pool-only assignment changes do not invalidate the array snapshot. Partial checks, rebuilds, and clears are ineligible for Plus offset restart. Legacy pause markers without kernel identity cannot authorize automatic resume. A saved automatic owner can follow a verified restart and confirmed pause to its new kernel identity. A manual pause stays paused until an explicit action. Canceled-history cleanup must match the saved operation, never just the latest canceled row.
 
 ## Progress record protocol
 

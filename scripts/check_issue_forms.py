@@ -128,7 +128,7 @@ def validate(root=ROOT):
         source = (templates/filename).read_text(encoding='utf-8')
         require('public' in source and 'private' in source,filename+': missing public/privacy guidance')
         for page in re.findall(re.escape(WIKI)+r'([A-Za-z-]+)',source):
-            require((ROOT/'docs/wiki'/f'{page}.md').is_file(),filename+': unknown wiki reference')
+            require((root/'docs/wiki'/f'{page}.md').is_file(),filename+': unknown wiki reference '+page)
     config = load_yaml(templates/'config.yml')
     require(isinstance(config,dict) and set(config)=={'blank_issues_enabled','contact_links'} and
             config['blank_issues_enabled'] is False,'Blank-issue configuration must be disabled')
@@ -138,6 +138,8 @@ def validate(root=ROOT):
     require({link.get('url') for link in links}=={WIKI+p for p in expected_pages},'Incorrect contact-link destinations')
     for link in links:
         require(set(link)=={'name','url','about'} and all(text(v) for v in link.values()),'Invalid contact link')
+    for page in sorted(expected_pages):
+        require((root/'docs/wiki'/f'{page}.md').is_file(),'Unknown contact-link documentation '+page)
     return len(FORMS),len(labels)
 
 

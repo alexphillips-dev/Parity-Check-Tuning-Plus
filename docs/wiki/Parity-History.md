@@ -1,12 +1,14 @@
 # Parity history
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
-Plus works with `/boot/config/parity-checks.log` and can add incremented-operation information. The renderer exposes operation, date, size, runtime, speed, status, and errors, with elapsed-time/increment columns when extended layouts are handled.
+The History view merges native `/boot/config/parity-checks.log` records with Plus completion annotations kept in the plugin state directory. Unraid retains ownership of its log and can append to it independently. The view incorporates prior extended history layouts and hides a precisely matched restart cancellation. The renderer exposes operation, date, size, runtime, speed, status, and errors, with elapsed-time/increment columns when extended layouts are handled.
 
 ## Runtime and elapsed time
 
 Runtime is time actually running. Elapsed time includes pauses between increments. Thirty hours of work spread across days should not be interpreted as continuous running for the full calendar duration.
+
+Use **Outcome** to show all rows, successful checks without errors, rows with errors, or canceled operations. For a newer row with recorded waits, open **Observed wait times** under elapsed time. Wait estimates are based on observations and can overlap when several blockers are active. Older history rows retain their original timing detail.
 
 ## Stable storage
 

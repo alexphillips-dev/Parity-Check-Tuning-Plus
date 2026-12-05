@@ -1,6 +1,40 @@
 # Release notes
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+
+## 2026.12.05.04 stable
+
+- Recheck critical temperatures before shutdown and preserve explicit pauses across Plus windows and restarts.
+- Apply and recover Scheduler settings together with cron. Preview draft windows and see the native check schedule when available.
+- Inspect blockers, hook health, and the last restart through Scheduler status and the CLI. Review the Assistant's effective range and observed result.
+- Filter History by outcome and inspect sampled waits. Preserve notification fallback and native hook ownership during updates.
+
+See the [complete stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.05.04.md).
+
+## 2026.12.05.03 development
+
+- Recheck available temperatures, limits, and policy after a critical shutdown warning.
+- Retain explicit pauses across automatic resume attempts and verified restarts. Commit Scheduler settings and cron together and recover interrupted activation.
+- Inspect blockers, hook health, and the last restart through Scheduler status and the CLI. Preview draft increment schedules and the native check schedule.
+- Review the effective Assistant range and recorded result. Filter History by outcome and inspect observed wait times.
+
+## 2026.12.05.02 development
+
+- Serialize Assistant starts and validate the observed correction mode, size, and offset before claiming a bounded check. Retain stop ownership while native state is unavailable.
+- Keep Assistant diagnostics separate from later full checks. Reject reversed or equal percentage endpoints and disable Check on stopped arrays.
+- Save Plus history in private annotations merged into the History view. Preserve concurrent native records and suppress duplicate notices after verified delivery.
+- Keep Custom schedule state under cron control and restore the previous schedule if activation fails. Restore verified automatic pause ownership after an offset restart.
+- Handle unavailable temperature readings in Celsius and Fahrenheit. Render localized read-check labels once.
+- Validate native backup executability before removal. Stage and validate the complete package output set before replacement and check issue links in the selected candidate.
+
+## 2026.12.05.01 development
+
+- Limit offset restart to cleanly interrupted full parity/read checks. Match the saved operation and leave active native operations alone. Interrupted Assistant checks keep their diagnostics and end with the array stop.
+- Request completion shutdown only after a verified successful run has been saved to history. Recheck the same completion and saved policy before powering off.
+- Match mover, backup, and heat pause ownership to the kernel run. Keep scheduled resume blocked when a background pause transfers to heat.
+- Preserve native completion alerts until Plus confirms delivery. Keep duplicate suppression for matching delivered summaries and confirmed paused increments.
+- Keep Plus increment jobs inactive with native cumulative mode. Recover Apply when switching away from an invalid Custom schedule.
+- Label saved temperature offsets in Celsius on every host. Validate native command availability before installing.
 
 ## 2026.11.04.05
 

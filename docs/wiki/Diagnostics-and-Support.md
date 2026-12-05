@@ -1,6 +1,6 @@
 # Diagnostics and support
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 Use the [Unraid support thread](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/) for discussion and troubleshooting. The plugin manager's **Support Thread** link opens that topic. Use the [Plus issue tracker](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues) for structured bug reports and feature requests. Support replies and host diagnostics are not uploaded automatically.
 
@@ -37,6 +37,10 @@ Review new reports, apply relevant components, and remove `needs-triage` after c
 Local synthetic success and physical host acceptance are separate evidence. A fix can remain `needs-testing` after local checks pass; link its development version/commit and record the reporter's actual result before closing it as resolved.
 
 ## Report contents
+
+Expand **Parity Check Tuning Plus status** in **Settings > Scheduler** to see the current state, pause owner, blockers, next scheduled window, and last verified restart result. Open **Preview support data** to inspect the JSON before downloading it. The snapshot includes hook ownership and backup health. It uses a fixed set of fields that excludes hostnames, serial numbers, raw logs, and filesystem paths.
+
+The CLI can generate the same snapshot with `parity.check.plus status --json`. Capture it while the symptom is present. Native data that cannot be read appears as unavailable.
 
 - Plus and Unraid versions.
 - Mover/backup integration version when relevant.

@@ -64,16 +64,20 @@ class Regressions(unittest.TestCase):
         set_error_handler(function($n,$s){throw new Exception($s);});
         define('PARITY_TUNING_PLUS_HOT_FILE',$fixture.'/hot');
         define('PARITY_TUNING_PLUS_RESTART_FILE',$fixture.'/restart');
+        define('PARITY_TUNING_PLUS_MANUAL_PAUSE',$fixture.'/manual-pause');
+        require HARNESS;
+        eval(pctFixtureFunctions($base.'/parity.check.tuning.plus.helpers.php',['pctAtomicStateWrite']));
         $calls=[];$notices=[];
         function parityTuningPlusDeleteFile($p){if(is_file($p))unlink($p);}
         function parityTuningPlusPartial(){return $GLOBALS['partial'];}
         function isIncrementActive($a){return $GLOBALS['window'];}
         function sendNotification($s){$GLOBALS['notices'][]=$s;}
         function sendNotificationWithCompletion($s){$GLOBALS['notices'][]=$s;}
-        function parityTuningPlusPause($s,$notify){$GLOBALS['calls'][]=['pause',$notify];$GLOBALS['parityTuningPlusPaused']=true;}
-        function parityTuningPlusResume($notify){$GLOBALS['calls'][]=['resume',$notify];$GLOBALS['parityTuningPlusPaused']=false;}
+        function parityTuningPlusPause($s,$notify){$GLOBALS['calls'][]=['pause',$notify];$GLOBALS['parityTuningPlusPaused']=true;return true;}
+        function parityTuningPlusResume($notify){$GLOBALS['calls'][]=['resume',$notify];$GLOBALS['parityTuningPlusPaused']=false;return true;}
         $input=json_decode(stream_get_contents(STDIN),true);
         $parityTuningPlusCfg=$input['config'];$parityTuningPlusAction='check P';
+        $var=['sbSynced'=>'100','sbSynced2'=>'101','mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
         $parityTuningPlusActive=true;$parityTuningPlusPaused=false;
         $results=[];
         foreach($input['steps'] as $step){
@@ -91,6 +95,7 @@ class Regressions(unittest.TestCase):
         }
         echo json_encode(['calls'=>$calls,'notices'=>$notices,'results'=>$results,'paused'=>$parityTuningPlusPaused]);
         '''
+        code = code.replace('HARNESS', json.dumps((ROOT/'scripts/php_functions.php').as_posix()))
         return self.php(code, {'steps':steps,'config':{'parityTuningPlusBackground':notify,
                           'parityTuningPlusMover':mover,'parityTuningPlusBackup':backup}})
 
@@ -130,13 +135,20 @@ class Regressions(unittest.TestCase):
         code=r'''
         require $base.'/parity.check.tuning.plus.background.php';
         define('PARITY_TUNING_PLUS_HOT_FILE',$fixture.'/hot');
+        require HARNESS;
+        eval(pctFixtureFunctions($base.'/parity.check.tuning.plus.helpers.php',['pctAtomicStateWrite']));
         $parityTuningPlusCfg=['parityTuningPlusHeat'=>'1','parityTuningPlusHeatHigh'=>'3'];
         $dynamixCfg=['display'=>['hot'=>45]];
         $disks=['parity'=>['temp'=>44],'disk1'=>['temp'=>30],'cache'=>['temp'=>99]];
-        $blocked=pctBackgroundHeatBlock();
-        echo json_encode([$blocked,file_get_contents(PARITY_TUNING_PLUS_HOT_FILE)]);
+        $var=['sbSynced'=>'100','sbSynced2'=>'101','mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
+        $hot=pctHotArrayDrives();
+        $recorded=pctRecordHeatPause(implode(' ',$hot));
+        $owned=pctOwnsHeatPause();
+        $var['sbSynced']='200';
+        echo json_encode([$hot,$recorded,$owned,pctOwnsHeatPause()]);
         '''
-        self.assertEqual(self.php(code),[True,'parity'])
+        code = code.replace('HARNESS', json.dumps((ROOT/'scripts/php_functions.php').as_posix()))
+        self.assertEqual(self.php(code),[['parity'],True,True,False])
 
     def test_real_pause_resume_functions_keep_commands_and_notification_protocol(self):
         harness=(ROOT/'scripts/php_functions.php').as_posix()
@@ -145,17 +157,23 @@ class Regressions(unittest.TestCase):
         require HARNESS;
         define('PARITY_TUNING_PLUS_MOVER_FILE',$fixture.'/mover');
         define('PARITY_TUNING_PLUS_BACKUP_FILE',$fixture.'/backup');
+        define('PARITY_TUNING_PLUS_HOT_FILE',$fixture.'/hot');
+        define('PARITY_TUNING_PLUS_MANUAL_PAUSE',$fixture.'/manual-pause');
+        define('PARITY_TUNING_PLUS_WINDOW_PAUSE',$fixture.'/window-pause');
+        define('PARITY_TUNING_PLUS_SETTINGS_PENDING',$fixture.'/settings-pending');
         function pctT($s){return $s;}
         function exec($s,&$output=null,&$status=null){$GLOBALS['commands'][]=$s;$status=0;$GLOBALS['desiredPaused']=strpos($s,'nocheck')!==false;}
-        function loadVars($delay){$GLOBALS['parityTuningPlusPaused']=$GLOBALS['desiredPaused'];}
+        function loadVars($delay=0){$GLOBALS['parityTuningPlusPaused']=$GLOBALS['desiredPaused'];}
         function parityTuningPlusProgressWrite($type){}
         function parityTuningPlusLoggerTesting($s){}
         function parityTuningPlusDeleteFile($p){}
         function sendArrayNotification($s,$type){$GLOBALS['notifications'][]=$type;}
         function suppressMonitorNotification(){$GLOBALS['suppressed']++;}
         $commands=[];$notifications=[];$suppressed=0;$parityTuningPlusErrors=0;
+        $var=['sbSynced'=>'100','sbSynced2'=>'101','mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
         $parityTuningPlusActive=true;$parityTuningPlusPaused=false;
-        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.php',['parityTuningPlusPause','parityTuningPlusResume']));
+        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.php',['parityTuningPlusPause','parityTuningPlusResume','pctClearPauseMarkers']));
+        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.background.php',['pctPauseOperation','pctOwnsPauseMarker']));
         parityTuningPlusPause('mover',false);parityTuningPlusResume(false);
         parityTuningPlusPause('mover',true);parityTuningPlusResume(true);
         echo json_encode([$commands,$notifications,$suppressed]);
@@ -183,10 +201,13 @@ class Regressions(unittest.TestCase):
         invalid += [dict(cfg,parityProblemPlusCorrect='true'),dict(cfg,parityProblemPlusType='bad')]
         percent = dict(cfg,parityProblemPlusType='percent',parityProblemPlusStartPercent='10',parityProblemPlusEndPercent='20')
         invalid += [dict(percent,parityProblemPlusEndPercent=value) for value in ['101','nan','10','20abc']]
-        result = self.php(code,[cfg,percent]+invalid)
+        narrow = dict(percent,parityProblemPlusStartPercent='10.04',parityProblemPlusEndPercent='10.05')
+        invalid += [dict(narrow,parityProblemPlusEndPercent=value) for value in ['10.02','10.04']]
+        result = self.php(code,[cfg,percent,narrow]+invalid)
         self.assertEqual(result[0], {'startSector':8,'endSector':100,'correct':False})
         self.assertEqual(result[1], {'startSector':96,'endSector':200,'correct':False})
-        self.assertEqual(result[2:], [False]*len(invalid))
+        self.assertEqual(result[2], {'startSector':96,'endSector':101,'correct':False})
+        self.assertEqual(result[3:], [False]*len(invalid))
 
     def test_version_missing_empty_invalid_and_normal(self):
         code = '''require $base.'/parity.check.tuning.plus.i18n.php';$r=[];$p=$fixture.'/version';

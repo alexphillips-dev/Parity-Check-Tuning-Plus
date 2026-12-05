@@ -1,5 +1,39 @@
 # Parity Check Tuning Plus validation
 
+## Stable release 2026.12.05.04
+
+The main candidate integrates dev commit `567550040e88a19bfa8f9fa2de625819187db389` and uses its exact installed source. All 186 Linux/WSL tests passed, including synthetic install, upgrade, channel switching, removal, pause ownership, shutdown, and settings recovery. Chromium passed 226 page cases and 945 native-grid layouts. The 602 pinned upstream comparisons, 42 offline catalogs, 19 PHP/page syntax checks, package/source parity, issue forms, and documentation checks also passed.
+
+Windows and Linux produced identical archives, root and snapshot manifests, and checksum files. The 119-file archive also matches the reviewed 2026.12.05.03 dev archive byte for byte. The stable archive SHA256 is `c6244f5a1146788b2cf3d8ed0927f01c58244f8b7b40c8660e35075f8ad218ac`. Both stable manifest URLs select `main`.
+
+Physical array transitions, hardware temperature behavior, the power command, live native package installation, and cron behavior across DST remain live Unraid acceptance for this version. The November 2026 owner report applies to the earlier runtime.
+
+## Development release 2026.12.05.03
+
+All 186 Linux/WSL tests passed. The regressions replay cooling or lost sensor data during the shutdown warning, explicit pauses across schedule and restart events, overlapping thermal and manual holds, failed and interrupted settings activation, and observation of Assistant stop and History wait results. Synthetic install, upgrade, removal, channel, native notification fallback, and legacy progress cases also passed.
+
+Chromium passed 226 page cases and 945 native-grid layouts. Coverage includes draft schedule preview, support snapshot, Assistant preview and result, History outcome filtering, native controls, locale aliases and RTL. The 602 original-plugin comparisons, 42 offline catalog checks, 19 PHP/page syntax checks, source/package parity, issue forms, and documentation checks passed.
+
+Windows and Linux builds matched for all five release artifacts, including the 119-file archive. Its SHA256 is `c6244f5a1146788b2cf3d8ed0927f01c58244f8b7b40c8660e35075f8ad218ac`.
+
+The fixture commands simulate the array, sensors, notifications, cron activation and restart. Physical Unraid installation, real reboot and thermal shutdown, hardware behavior, and native cron behavior across DST remain live-host acceptance.
+
+## Development release 2026.12.05.02
+
+The second repository-wide audit found 18 defects. Its regression checks exercise competing Assistant submissions, rejected or delayed native starts, lost markers, unavailable terminal state, cleared native action fields, fractional ranges, and a following full-array completion. The suite also covers native appends during completion and restart cleanup, disappearing progress journals, cron window and activation rollback, pause ownership across restart, missing temperature readings, removal preflight, package rollback, and candidate-relative issue links.
+
+Local qualification ran 175 Linux/WSL tests, 226 Chromium page cases, 945 native-grid layouts, and 602 comparisons against the pinned original plugin. It also checked 42 offline catalogs, 15 PHP/page entry points for syntax, publication inputs, and the package's 115 installed files. The Windows and Linux builds matched across the archive, root and snapshot manifests, and both checksum files. The archive SHA256 is `cf4d63cd381bb5ac5972c5e8ee98393845c48f7d936dcff3712756d6b6e28f6f`.
+
+Array commands, notification delivery, sensor readings, and restart/power behavior used isolated fixtures. Physical array, reboot, sensor, and native Unraid installation checks remain separate.
+
+## Development release 2026.12.05.01
+
+The repo-wide audit repairs passed 160 tests on Linux/WSL with no skips. The regressions replay all ten reported defects. They also verify matching full-check restart, preserved native rebuild state, completion shutdown after a successful history write, shutdown cancellation if a new run appears, thermal handoff followed by cooling, stale pause rejection, native notification fallback after failed Plus delivery, and installer preflight before configuration or links are created.
+
+Chromium passed 225 browser page cases and 945 native-grid layouts, including recovery when switching from invalid Custom scheduling to valid Daily or Weekly scheduling. The 602 original-plugin comparisons, offline catalog checks, documentation checks, issue-form checks, and package/source parity also passed. The 114-file archive and its manifests and checksums matched byte for byte between Windows and Linux. The archive SHA256 is `abc7e358595cc052d75a40ef7706feb66058c0cfab1ec7e44d22dcf4cb784566`.
+
+The tests use synthetic native commands and state. Physical array operations, sensors, power commands, and native Unraid installation still need host qualification.
+
 ## Support-link metadata update: 2026.11.04.05
 
 The manifest's support target now points to the dedicated Unraid forum topic. All 21 focused channel/installer regressions passed on Linux, along with the support-target, channel, package/source/checksum, documentation/wiki, and 42-catalog checks. Runtime source, installed package bytes, settings, native hook scripts, and language catalogs are unchanged. The complete runtime qualification below remains the evidence for the unchanged runtime.

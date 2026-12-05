@@ -1,6 +1,6 @@
 # Architecture
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 ## Runtime responsibilities
 
@@ -12,7 +12,8 @@
 | `parity.check.tuning.plus.notify.php` | Narrow native notification guard with pass-through. |
 | `parity.check.tuning.plus.temperature.php` | Shared native-compatible temperature inheritance and critical classification. |
 | `parity.check.tuning.plus.background.php` | PID detection and coordinated background pause ownership. |
-| `parity.check.tuning.plus.assistant.php` | Partial-range validation and stored monitor bounds. |
+| `parity.check.tuning.plus.assistant.php` | Serialized Assistant starts and endpoint monitoring against observed native state. |
+| `parity.check.tuning.plus.history.store.php` | Private history annotations merged with the native log for the History view. |
 | `parity.check.tuning.plus.i18n.php` | Offline locale lookup, encoding, help, and version validation. |
 | `Legacy.php` | Conditional native parser/Markdown compatibility when native translation support is unavailable. |
 | `Parity.check.tuning.plus.page` | Settings. |
@@ -45,11 +46,11 @@ State/protocol identity is not translated. Display descriptions can change langu
 
 ## Packaging
 
-The builder reads installed source, catalogs, and notices; applies deterministic metadata; validates the staged archive; and replaces the final artifact only after completion. Source parity and root/snapshot manifest checksums are checked separately.
+The builder reads installed source, catalogs, and notices; applies deterministic metadata; validates the staged archive and metadata; and replaces the complete output set with rollback on a write failure. Source parity and root/snapshot manifest checksums are checked separately.
 
 ## Native command sequencing
 
-The Bash wrapper preserves argument quoting and returns native write failures. A preparation callback reconciles old inactive progress before a new check; a separate callback observes state after the native write. Pause/resume/full/partial/cancel/restart paths verify command status and observed native state. Restart polling is bounded to six five-second observations per wait. Native Unraid owns button updates; the inert refresh integration has been removed.
+The Bash wrapper preserves argument quoting and returns native write failures. A preparation callback reconciles old inactive progress before a new check; a separate callback observes state after the native write. Pause/resume/full/partial/cancel/restart paths verify command status and observed native state. Restart polling is bounded to six five-second observations. It requires the saved full-check action, correction policy, size, and offset to match the observed restart. Existing native work keeps control of the array. Native Unraid owns button updates; the inert refresh integration has been removed.
 
 ## Lifecycle entry points
 

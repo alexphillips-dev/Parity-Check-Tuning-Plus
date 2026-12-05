@@ -1,6 +1,6 @@
 # Development and testing
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 Inspect intended files, callers, state owners, and tests before editing. Work/publish on `dev` unless another action is explicitly authorized. Local agent instructions and workspace configuration are not public repository inputs.
 
@@ -40,7 +40,7 @@ Run on Linux/WSL:
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-The suite has 143 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, all-language Testing-mode CLI help, publication boundaries, runtime references, compatibility, and cleanup behavior. One completion test includes 48 legacy-input subcases; a comparison negative control detects a deliberately changed setting binding.
+The synthetic suite covers package and hook ownership, interrupted settings and schedule activation, explicit pause and restart ownership, changing sensor readings, bounded Assistant checks, concurrent history and delivery, locale rendering, and publication boundaries. See the [release-specific validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) for test counts, results, and host acceptance.
 
 Completion tests execute the parity section of the verbatim, blob-verified `tests/fixtures/unraid/monitor`. A temporary notifier captures delivery without contacting external services. A barrier holds the real analyzer during delivery while a native snapshot attempts to emit: it must wait and then suppress its duplicate. Other cases preserve cancellation/errors, resolve stale terminal progress, retain native fallback on failure, preserve unrelated history, and check notifier install/update/removal and pass-through behavior.
 

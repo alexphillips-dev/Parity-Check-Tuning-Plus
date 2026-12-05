@@ -69,10 +69,51 @@ async function main() {
           });
           assert.deepEqual(submissions,[
             {blocked:false,command:'defaults'},
-            {blocked:true,command:'config'},
+            {blocked:true,command:'apply-settings'},
             {blocked:false,command:'defaults'},
-            {blocked:false,command:'config'},
+            {blocked:false,command:'apply-settings'},
           ],'Defaults must recover invalid settings and canceled resets must not change Apply');
+          const form = page.locator('#parityTuningPlusPage');
+          assert.equal(await form.locator('[name="#file"]').count(),0,'Scheduler must delegate persistence to its backend command');
+          await page.getByText('Parity Check Tuning Plus status',{exact:true}).click();
+          await page.getByText('Preview support data',{exact:true}).click();
+          const support = JSON.parse(await page.locator('.pct-support-preview').inputValue());
+          assert.equal(support.state,'idle');
+          assert.deepEqual(Object.keys(support.hooks),['mdcmd','history','notify']);
+          await page.evaluate(()=>{
+            window.fetch = async (url) => {
+              window.previewDraft = JSON.parse(new URL(url, 'http://fixture.invalid').searchParams.get('settings'));
+              return {ok:true,json:async() => ({state:'enabled',timezone:'America/New_York',native_start:'2026-12-06 00:00 EST',
+                types:['Scheduled'],events:[{edge:'resume',display:'2026-12-06 01:00 EST'}]})};
+            };
+          });
+          await form.getByRole('button',{name:'Preview schedule'}).click();
+          assert.equal(await page.evaluate(()=>window.previewDraft.parityTuningPlusResumeCustom),'0 1 * * *');
+          assert.match(await form.locator('.pct-schedule-result').innerText(),/2026-12-06 00:00 EST/);
+          assert.match(await form.locator('.pct-schedule-result').innerText(),/2026-12-06 01:00 EST/);
+          const frequency = form.locator('[name="parityTuningPlusFrequency"]');
+          const customResume = form.locator('[name="parityTuningPlusResumeCustom"]');
+          const customPause = form.locator('[name="parityTuningPlusPauseCustom"]');
+          const apply = form.getByRole('button',{name:'Apply',exact:true});
+          await frequency.selectOption('1');
+          await customPause.fill('61 * * * *');
+          await customResume.fill('60 * * * *');
+          await customResume.press('Tab');
+          assert.equal(await apply.isDisabled(),true);
+          await customResume.fill('0 1 * * *');
+          await customResume.press('Tab');
+          assert.equal(await apply.isDisabled(),true,'Fixing one field must not hide an invalid second field');
+          for (const mode of ['0','2']) {
+            await frequency.selectOption(mode);
+            assert.equal(await customPause.isHidden(),true);
+            assert.equal(await apply.isEnabled(),true,'A valid non-Custom mode must recover Apply without resetting');
+            await frequency.selectOption('1');
+            assert.equal(await apply.isDisabled(),true,'Returning to invalid Custom mode must block Apply');
+          }
+          const scheduled = form.locator('[name="parityTuningPlusScheduled"]');
+          await scheduled.selectOption('0');
+          assert.equal(await apply.isEnabled(),true,'Disabling increments must recover Apply');
+          await scheduled.selectOption('1');
         }
         await page.evaluate(()=>{form=document.getElementById('parityTuningPlusPage');form.parityTuningPlusFrequency.value='1';form.parityTuningPlusPauseCustom.value='0 1 * * *';form.parityTuningPlusResumeCustom.value='0 1 * * *';window.pctCustomResult=checkCustomOptions(form);});
         assert.equal(await page.evaluate(()=>pctCustomResult),false,`${item.locale}: identical custom schedules must block Apply`);
@@ -105,6 +146,30 @@ async function main() {
         await page.locator('[name="parityProblemPlusEndPercent"]').fill('20');
         await page.locator('[name="parityProblemPlusEndPercent"]').dispatchEvent('change');
         assert.equal(await page.locator('#Apply').isEnabled(),true);
+        if (item.locale==='en_US') {
+          assert.match(await page.locator('.pct-range-preview').innerText(),/Aligned start sector: 200/);
+          await page.getByText('Last Assistant result',{exact:true}).click();
+          assert.match(await page.locator('details[open]').innerText(),/Last observed sector:\s*104/);
+          assert.match(await page.locator('details[open]').innerText(),/Plus stop confirmed/);
+          const request = await page.evaluate(() => {
+            const form = document.getElementById('parityProblemPlusPage');
+            let request;
+            form.addEventListener('submit', event => {
+              assertSubmitState(event);
+              request = JSON.parse(form.elements['#arg[2]'].value);
+              event.preventDefault();
+            }, {once:true});
+            function assertSubmitState(event) {
+              if (event.defaultPrevented) throw Error('Valid Assistant submission was blocked');
+            }
+            form.requestSubmit();
+            return request;
+          });
+          assert.equal(request.parityProblemPlusType,'percent');
+          assert.equal(request.parityProblemPlusStartPercent,'10');
+          assert.equal(request.parityProblemPlusEndPercent,'20');
+          assert.equal(request.parityProblemPlusCorrect,'0');
+        }
         await page.locator('[name="parityProblemPlusEndPercent"]').fill('101');
         assert.equal(await page.evaluate(()=>checkStartEnd(document.getElementById('parityProblemPlusPage'),true)),false);
         assert.equal(await page.locator('#Apply').isDisabled(),true);
@@ -131,6 +196,21 @@ async function main() {
           assert.deepEqual(popupCalls[1],['focus']);
           await page.evaluate(()=>{window.setTimeout=window.pctNativeTimeout;delete window.pctNativeTimeout;});
         }
+      } else if (item.kind==='assistant-stopped') {
+        assert.ok(await page.evaluate(()=>totalSectors>0));
+        assert.equal(await page.locator('#Apply').isDisabled(),true);
+        const attempts=await page.evaluate(()=>{
+          const form=document.getElementById('parityProblemPlusPage');
+          const attempts=[];
+          form.addEventListener('submit',event=>{
+            attempts.push(event.defaultPrevented);
+            event.preventDefault();
+          });
+          form.elements['#apply'].click();
+          form.requestSubmit();
+          return attempts;
+        });
+        assert.deepEqual(attempts,[true],'A stopped array blocks both the button and a direct form submission');
       } else if (item.kind==='popup') {
         assert.equal(await page.locator('html').getAttribute('dir'),item.rtl?'rtl':'ltr');
         assert.ok((await page.locator('body').innerText()).includes('<script>bad()</script>'));
@@ -140,6 +220,21 @@ async function main() {
         assert.ok(body.includes(item.expected.Action));
         assert.ok(body.includes(item.expected.Scheduled));
         assert.ok(body.includes(item.expected['Non-Correcting']));
+        if (['en_US','ja_JA'].includes(item.locale)) {
+          const action = await page.locator('tr').filter({hasText:item.expected['Read-Check']}).innerText();
+          assert.equal(action.split(item.expected['Read-Check']).length-1,1);
+        }
+        if (item.locale==='en_US') {
+          const filter = page.locator('[data-pct-history-filter]');
+          await filter.selectOption('errors');
+          assert.equal(await page.locator('[data-pct-outcome]:visible').count(),1);
+          await filter.selectOption('canceled');
+          assert.equal(await page.locator('[data-pct-outcome]:visible').count(),1);
+          await filter.selectOption('success');
+          assert.equal(await page.locator('[data-pct-outcome]:visible').count(),2);
+          await page.getByText('Observed wait times',{exact:true}).click();
+          assert.match(await page.locator('details[open]').innerText(),/mover: 30 sec/);
+        }
       }
       assert.deepEqual(failures, [], `${item.locale}/${item.kind}: interaction JS errors`);
       if (['settings','assistant'].includes(item.kind)) {

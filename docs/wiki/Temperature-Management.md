@@ -1,6 +1,6 @@
 # Temperature management
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 ## Relative thresholds
 
@@ -11,7 +11,7 @@ Settings are offsets from Unraid warning/critical limits, not absolute temperatu
 | Pause | 3 | `42°C` |
 | Resume | 8 | `37°C` |
 
-The resume offset should exceed the pause offset so its resulting temperature is lower. This hysteresis avoids repeatedly switching near one threshold.
+Plus labels all three offsets in Celsius, including on Fahrenheit hosts. The resume offset should exceed the pause offset so its resulting temperature is lower. This hysteresis avoids repeatedly switching near one threshold.
 
 Explicit nonnegative per-drive limits take precedence; zero disables that limit. Negative per-drive values inherit native NVMe-reported limits, SSD overrides, or general Unraid limits. Malformed or negative Plus offsets use shipped defaults in memory without rewriting saved settings. The implementation uses Celsius internally and converts display values where required.
 
@@ -23,7 +23,7 @@ Spun-down disks may lack readable current temperatures. The inherited handling i
 
 ## Critical shutdown
 
-This is separate and disabled by default. It does not require completion shutdown or enable heat pausing. Critical monitoring covers available array and pool disks even while idle, stopped, restarting, or running an assistant check. Unknown/spun-down temperatures cannot be evaluated. The saved shutdown policy is reread before the power command, including after the notification delay. The default offset is 2 below the configured critical limit: a `55°C` limit gives `53°C`.
+This is separate and disabled by default. Critical monitoring covers available array and pool disks even while idle, stopped, restarting, or running an Assistant check. After the notification delay, Plus rereads the saved policy, native temperature readings, and effective limits. Shutdown is aborted when the policy is disabled or no available disk reading still confirms the critical condition. The default offset of 2 yields a shutdown threshold of `53°C` for a `55°C` critical limit.
 
 Shutdown affects more than parity performance. Review built-in help and validate the intended policy on a test host before enabling it.
 

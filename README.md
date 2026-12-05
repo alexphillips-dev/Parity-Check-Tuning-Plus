@@ -3,7 +3,8 @@
 ![Parity Check Tuning Plus](parity.check.tuning.plus.svg)
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
-**Stable release:** `2026.11.04.05`
+**Stable release:** `2026.12.05.04`
+**Development release:** `2026.12.05.03`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -11,11 +12,13 @@ Parity Check Tuning Plus adjusts when long-running Unraid array operations run. 
 
 The normal scheduled workflow starts with an array operation initiated by Unraid. The plugin manages its execution after it starts. Explicit CLI and assistant commands can initiate operations, so review those controls separately.
 
-The first stable Plus release is published on `main`. It consolidates the fixes and improvements made since the previous plugin; read the [complete release notes](docs/releases/2026.11.04.04.md) before migrating. The owner reports completing the discussed live Unraid acceptance checks for the tested runtime. Local checks and owner-reported acceptance are recorded separately in [validation](docs/VALIDATION.md).
+The [2026.12.05.04 stable release](docs/releases/2026.12.05.04.md) brings the reviewed dev runtime to `main`. It includes transactional Scheduler updates, explicit pause ownership, critical shutdown revalidation, safer restart and Assistant behavior, and expanded diagnostics and History. The [validation record](docs/VALIDATION.md) describes the checks for this release and the earlier owner-reported host acceptance.
 
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.05.03 development release](docs/releases/2026.12.05.03.md) rechecks the critical shutdown condition, preserves explicit pauses, and activates settings and cron together. It adds Scheduler status, support export and schedule preview, plus more detailed Assistant and History results.
 
 ## Documentation and support
 
@@ -27,6 +30,7 @@ The cumulative notes cover all five reviewed original issue reports (#16, #17, #
 - [Troubleshooting](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Troubleshooting)
 - [Report a Plus issue](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues)
 - [Local validation details](docs/VALIDATION.md)
+- [Current stable release notes](docs/releases/2026.12.05.04.md)
 - [First stable release notes](docs/releases/2026.11.04.04.md)
 - [Stable/development channels and promotion workflow](docs/STABLE-CHANNEL.md)
 - [Comprehensive source audit and regression evidence](docs/AUDIT-2026.11.03.md)
@@ -47,12 +51,12 @@ The `2026.11.04.02` [original-plugin comparison](docs/UPSTREAM-COMPATIBILITY.md)
 | Increment scheduling | Select scheduled, manual, and automatic checks independently; configure daily, weekly, or custom pause/resume schedules. |
 | Other array operations | Optional increment handling for parity sync/data rebuild and disk clear. These options are disabled by default. |
 | Background activity | Pause around native/tuned mover and recognized appdata backup/restore activity. |
-| Pause ownership | Resume background pauses only when the plugin owned the pause and other blocking conditions permit it. |
+| Pause ownership | Preserve explicit pauses across Plus windows and eligible restarts. Automated resume verifies ownership and blockers. |
 | Temperature handling | Optional pause/resume thresholds relative to Unraid warning temperatures, plus a separately controlled critical-temperature shutdown option. |
 | Restart attempts | Optional inherited support for resuming eligible operations after an array stop/start or reboot, subject to saved state and disk-identity checks. Owner-reported host acceptance is recorded separately from synthetic evidence. |
-| Parity history | Additional elapsed-time and increment information, with translated presentation and stable stored protocol fields. |
-| Assistant | Sector/percentage range selection, server-side validation, and a popup showing matching kernel parity messages. |
-| CLI | `parity.check.plus` exposes status and operation controls. |
+| Parity history | Filter outcomes and inspect elapsed time, increments, and recorded blocker waits. Native history and Plus annotations remain separate. |
+| Assistant | Preview the effective range and correction mode, run the validated check, and review the last observed result and matching kernel messages. |
+| Scheduler and CLI status | See pause ownership, blockers, upcoming windows, and the latest restart. Preview settings and export a sanitized support snapshot. |
 | Languages | 42 bundled offline catalogs, three native locale aliases, and RTL presentation for Arabic, Persian, and Hebrew. |
 
 ## Installation and update channels
@@ -87,7 +91,7 @@ Plus has its own plugin ID, files, configuration keys, state markers, language c
 
 Recreate desired settings through the Plus UI. Copying the previous configuration verbatim does not convert its keys. Do not copy old progress, restart, temperature, or pause-ownership markers into Plus.
 
-The installer rejects the previous plugin and foreign symlink ownership of the native command/history hooks. Those hooks cannot be shared safely by two tuning integrations. Unraid's shared `/boot/config/parity-checks.log` remains the system history file.
+The installer rejects the previous plugin and foreign symlink ownership of the native command/history hooks. Those hooks cannot be shared safely by two tuning integrations. Unraid owns `/boot/config/parity-checks.log`. Dev stores Plus completion details in a private file and merges them with the shared records in the History view.
 
 ## Initial defaults and first configuration
 
@@ -108,7 +112,7 @@ The installer rejects the previous plugin and foreign symlink ownership of the n
 | Shutdown after completion | Disabled |
 | Logging level | Basic |
 
-Unraid's native cumulative parity-check option and the plugin's increment scheduling should not both manage the same operation. The UI disables incompatible increment choices when cumulative mode is enabled.
+With native cumulative parity checking enabled, Plus skips scheduled increment commands and omits the pause/resume jobs when regenerating cron. Manual CLI controls and separately enabled background and thermal policies remain available.
 
 The [complete settings reference](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Settings-Reference) includes raw configuration defaults, monitor intervals, and the distinction between UI-enforced logging targets and the raw default file.
 
@@ -118,7 +122,7 @@ Suppose a complete parity check needs about 30 hours and you want it to run for 
 
 The plugin does not itself create the normal monthly parity-check start schedule. Configure that in Unraid's Scheduler. Background tasks, temperature conditions, interruptions, and monitoring intervals can extend the calendar time further.
 
-Custom schedules use five cron fields. The UI rejects missing fields and identical custom pause/resume entries. Complex cron boundary behavior, time-zone/DST changes, and physical host timing require test-host qualification; local tests do not certify every possible cron expression.
+Custom schedules use five cron fields. The UI rejects missing fields and identical custom pause/resume entries. Cron owns the Custom window marker and manual CLI actions preserve its schedule. Failed activation preserves the saved settings and restores the prior job file. Complex cron boundary behavior, time-zone/DST changes, and physical host timing require test-host qualification; local tests do not certify every possible cron expression.
 
 ## Background tasks and notifications
 
@@ -126,7 +130,7 @@ The plugin validates `/var/run/mover.pid` against the process command line inste
 
 Mover/backup activity is sampled by the monitor. A short task that starts and ends between polls may not be observed.
 
-Background markers record whether Plus owned the pause and whether it sent the start notification. Overlapping mover and backup activity is evaluated together. Finishing one task cannot resume an operation while another blocking task remains active. A manually paused operation is not automatically resumed merely because a background task finishes.
+Background markers record the kernel identity of the Plus-owned pause and whether Plus sent the start notification. Overlapping mover and backup activity is evaluated together. Finishing one task cannot resume an operation while another blocking task remains active. A manually paused operation is not automatically resumed merely because a background task finishes.
 
 Informational background notifications are opt-in on fresh installations. Changing that notification preference does not disable pause/resume handling. Existing saved preferences survive updates. Unraid's own system-notification configuration must also allow delivery.
 
@@ -173,7 +177,7 @@ These entry points share reconciliation code. Treat commands as operational inte
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-There are 42 canonical catalogs with 336 messages each, plus native exported aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian/European Portuguese and Simplified/Traditional Chinese. Labels, dialogs, help, CLI descriptions, history presentation, and notification templates are covered.
+There are 42 canonical catalogs with 333 messages each, plus native exported aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian/European Portuguese and Simplified/Traditional Chinese. Labels, dialogs, help, CLI descriptions, history presentation, and notification templates are covered.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 
@@ -181,7 +185,7 @@ Paths, IDs, command names, severity codes, configuration keys, and history proto
 
 A successful operation keeps its final status in history even if an earlier increment left a canceled entry. Plus saves history and merges errors before sending its summary. Genuine cancellations and errors remain alerts.
 
-A narrow wrapper around Unraid's native `notify` entry point suppresses matching parity-finish duplicates for a tracked run or a delivered Plus summary. New/unowned runs, changed errors, unknown state, unrelated alerts, and management commands pass through. The native monitor retains ownership of its own state. The installer preserves the original notifier and restores it on removal.
+The native monitor retains its pending finish state. Plus suppresses matching duplicates after confirmed delivery and suppresses a canceled-increment notice only while the same verified increment is still paused. Terminal events can reach the native notifier before or after a failed Plus delivery. The installer preserves the original notifier and restores it on removal.
 
 See [notification coordination](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Background-Tasks-and-Notifications).
 
@@ -225,7 +229,7 @@ python -B tests/render_fixtures.py
 npm run test:ui
 ```
 
-The current validation suite contains 143 synthetic tests, including 48 legacy-progress subcases, 225 browser page/route cases, and 945 native-grid layout cases. Install development dependencies with `python -m pip install -r requirements-dev.txt` before discovering the suite; PyYAML is used only for repository issue-form checks. The optional offline upstream checker adds 602 executable comparisons. The browser renderer uses official Unraid Markdown/translation parser fixtures. Checks for the 114-file package cover source parity, checksums, ownership/modes, dangerous paths, root-preserving extraction, and failure-safe archive replacement. Reproducibility checks compare Windows/Linux package bytes. See [validation evidence and limits](docs/VALIDATION.md).
+Install development dependencies with `python -m pip install -r requirements-dev.txt` before discovering the suite. PyYAML is used only for repository issue-form checks. The browser renderer uses official Unraid Markdown and translation parser fixtures. Package checks cover source parity, checksums, ownership and modes, safe extraction, and failure-safe replacement. See [validation evidence and limits](docs/VALIDATION.md) for release-specific counts, package verification, compatibility comparisons, and physical-host acceptance.
 
 The runtime reference check tokenizes owned PHP functions and follows entry-point/callback references, with native parser compatibility functions declared as external roots. It also checks named page JavaScript references. These checks help catch unused functions and complement real-browser/runtime tests; they do not prove every dynamic host path or branch is reachable.
 

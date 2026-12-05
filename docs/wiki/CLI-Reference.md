@@ -1,6 +1,6 @@
 # CLI reference
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
 
 The installer creates `/usr/local/bin/parity.check.plus` as a symlink to the Plus PHP entry point. That command name participates in CLI-mode detection; invoking the PHP file directly is not identical.
 
@@ -12,8 +12,8 @@ parity.check.plus status
 | Action | Behavior |
 | --- | --- |
 | `help`, `--help` | Show usage without an unrecognized-option error. |
-| `status` | Report state through shared reconciliation helpers. |
-| `pause` | Request pause; explicit CLI pause releases background resume ownership. |
+| `status` | Report state, pause ownership, blockers, next window, and last restart. Add `--json` for the same sanitized support snapshot shown in Scheduler. |
+| `pause` | Request and preserve an explicit pause across Plus schedule windows. |
 | `resume` | Request resume through plugin checks. |
 | `analyze` | Analyze eligible progress and update history. |
 | `check` | Use the inherited scheduler-mode-selection path. |

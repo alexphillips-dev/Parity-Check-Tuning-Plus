@@ -1,10 +1,10 @@
 # Stable and development update channels
 
-Stable version `2026.11.04.05` is published on `main`, with its matching manifest
+Stable version `2026.12.05.04` is published on `main`, with its matching manifest
 and package. Development builds are published separately on `dev`. Both channels
 retain their own update and download URLs. Version `2026.11.04.03` introduced the
 channel-preparation tooling; the first stable release, `2026.11.04.04`, includes all earlier Plus fixes. The subsequent `2026.11.04.05` metadata update sets the dedicated Unraid support thread without changing installed runtime files.
-Read the [complete release notes](releases/2026.11.04.04.md) before migrating.
+See the [current stable release notes](releases/2026.12.05.04.md) and the [first stable migration notes](releases/2026.11.04.04.md).
 
 ## Channel contract
 
@@ -104,6 +104,8 @@ from the original plugin or allow both implementations to own the hooks.
 
 ## Acceptance evidence
 
+See the [release-specific validation record](VALIDATION.md) for the current stable candidate, exact package, and physical-host acceptance. The following evidence documents the original channel tooling and the November 2026 release.
+
 The combined local suite passed **134 Python tests**. Four channel methods cover
 dev/main/dev package identity, canonical XML-expanded URLs, immutable installed
 scripts/version fields, no-write previews, historical snapshots, mixed/foreign
@@ -117,6 +119,6 @@ the same archive SHA256,
 On November 4, 2026, the owner reported completing the live Unraid acceptance
 checks discussed before stable preparation. This records owner-reported acceptance
 of the previously tested runtime; no host/version/log details were supplied, and
-the development agent did not run those physical-host checks. This update changes
-channel/build metadata and documentation, not installed runtime behavior. It does
+the development agent did not run those physical-host checks. The original channel-preparation update changed
+channel/build metadata and documentation while keeping the then-reviewed runtime source. It does
 not imply acceptance on every supported Unraid version or third-party integration.

@@ -90,11 +90,11 @@ var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
 ''')
         command.chmod(0o755)
 
-    def command(self, action):
+    def command(self, action, expected_status=0, arguments=()):
         env = dict(os.environ, PCT_PLUS_FIXTURE=str(self.root), PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
-        result = subprocess.run(["php", "-d", "short_open_tag=1", str(self.cli), action],
+        result = subprocess.run(["php", "-d", "short_open_tag=1", str(self.cli), action, *arguments],
                                 text=True, capture_output=True, timeout=15, env=env)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.returncode, expected_status, result.stdout + result.stderr)
         self.assertEqual(result.stderr, "", result.stderr)
         return result.stdout
 
@@ -148,6 +148,10 @@ var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
         self.assertEqual(result.stderr,'',result.stderr)
         return json.loads(result.stdout)
 
+    def history_rows(self):
+        return self.helper(f'(function(){{require PARITY_TUNING_PLUS_EMHTTP_DIR . "/{PLUGIN}.history.store.php";'
+                           'return pctHistoryRows(CONFIG_DIR . "/parity-checks.log");})()')
+
     def test_both_parity_slots_are_detected_correctly(self):
         disks=self.root/'var/local/emhttp/disks.ini'
         for first,second,missing in [('DISK_OK','DISK_OK',False),('DISK_NP_DSBL','DISK_NP_DSBL',True),('DISK_OK','DISK_NP_DSBL',False)]:
@@ -171,9 +175,9 @@ var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
         self.command('partial')
         import json
         state=json.loads((self.config/f'{PLUGIN}.partial').read_text())
-        self.assertEqual(state,{'startSector':200,'endSector':400,'correct':False,'kernelStart':1793700000,'size':1000})
+        self.assertEqual(state,{'startSector':200,'endSector':400,'correct':False,'kernelStart':1793700000,'size':1000,'lastSector':200})
         self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 200\n')
-        self.assertEqual(self.helper('pctPartialEndSector()'),400)
+        self.assertEqual(self.helper("pctPartialState()['endSector']"),400)
 
     def test_backend_invalid_range_never_invokes_mdcmd(self):
         var=self.root/'var/local/emhttp/var.ini'
@@ -190,6 +194,7 @@ var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
         marker.write_text('{"paused":true,"notified":false}')
         self.command('pause')
         self.assertFalse(marker.exists())
+        self.assertTrue((self.config/f'{PLUGIN}.manual-pause').exists())
 
     def test_completed_history_keeps_english_protocol_under_japanese_locale(self):
         import calendar
@@ -208,7 +213,7 @@ var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
         history=self.root/'boot/config/parity-checks.log'
         history.write_text('2026 Nov 03 11:00:00|3600|1000000|0|0|check P|1000\n')
         self.command('analyze')
-        fields=history.read_text().strip().split('|')
+        fields=self.history_rows()[0].split('|')
         self.assertEqual(len(fields),10)
         self.assertEqual(fields[-1],'Scheduled Non-Correcting Parity-Check')
         self.assertEqual(fields[5],'check P')

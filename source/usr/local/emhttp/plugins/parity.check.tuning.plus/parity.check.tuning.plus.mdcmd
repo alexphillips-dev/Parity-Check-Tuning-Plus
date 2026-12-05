@@ -28,6 +28,9 @@ if [ "$1" = "status" ]; then
 fi
 read -r pct_parent_pid < <(ps h -o ppid= "$PPID" 2>/dev/null)
 read -r pct_caller < <(ps h -o %c "$pct_parent_pid" 2>/dev/null)
+if [ "${PCT_PLUS_INTERNAL_TRANSITION:-0}" = 1 ]; then
+  pct_caller=plus_internal
+fi
 pct_runtime=/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.php
 # Analyze a previous inactive run before a new kernel command can replace its state.
 if [ "$1" = "check" ] && [ "${2:-}" != "resume" ]; then
