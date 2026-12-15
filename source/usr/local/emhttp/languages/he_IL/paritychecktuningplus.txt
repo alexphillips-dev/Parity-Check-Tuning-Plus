@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$s בוטלה
-%s cancel request sent %s=%1$s בקשה לביטול נשלחה %2$s
 %s no longer running=%1$s כבר לא פועל
 %s running=%1$s ריצה
 %s started=%1$s התחיל
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=פעולה
 Aligned start sector=מגזר התחלה מיושר
 All=הכל
-All array drives below temperature threshold for a Pause=כל כונני המערך מתחת לסף הטמפרטורה עבור הפסקה
 Analyze results from an array operation=נתח תוצאות מפעולת מערך
 Appears to be a %s array operation=נראה כפעולת מערך %1$s
 Apply=החל
@@ -27,9 +25,6 @@ Array must be started to use this assistant=יש להפעיל מערך כדי ל
 Array not yet started=המערך עדיין לא התחיל
 Array operation completed=פעולת המערך הושלמה
 Array operation not resumed - outside increment window=פעולת המערך לא חודשה - מחוץ לחלון ההגדלה
-Array operation paused but drives not cooled enough to resume=פעולת המערך הושהתה אך הכוננים לא מקוררים מספיק כדי לחדש
-Array operation paused but not for temperature related reason=פעולת המערך הושהתה אך לא מסיבה הקשורה לטמפרטורה
-Array operation paused with some drives still too hot to resume=פעולת המערך הושהתה כשכמה כוננים עדיין חמים מכדי לחדש
 Array operation restarted=פעולת המערך הופעלה מחדש
 Array operation will not be restarted=פעולת המערך לא תופעל מחדש
 Array shutdown=כיבוי מערך
@@ -56,10 +51,8 @@ Command Line was=שורת הפקודה הייתה
 Completed partial check %s=בדיקה חלקית הושלמה (%1$s)
 Configuration=תצורה
 Correcting=מתקן
-Created cron entry for %s interval monitoring=נוצר ערך cron עבור ניטור מרווחי %1$s
-Created cron entry for scheduled pause and resume=נוצר רשומת cron עבור הפסקה והמשך מתוזמנים
-Critical=קריטי
 Custom=מותאם אישית
+Custom Pause and Resume schedules must never occur in the same minute=לוחות זמנים מותאמים אישית של השהייה והמשך לא חייבים להתרחש באותה דקה.
 Daily=יומי
 Data-Rebuild=בנייה מחדש של נתונים
 Date=תאריך
@@ -89,6 +82,7 @@ End point for check=נקודת סיום לבדיקה
 Error=שגיאה
 Error in custom entry=שגיאה בהזנה מותאמת אישית
 Errors=שגיאות
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=רישום פלאש מגדיל את הכתיבה לכונן ההבזק. פלוס שומרת את היומן הנוכחי ויומן אחד מסובב. השתמש ברישום פלאש רק בזמן איסוף אבחון.
 Flash only=פלאש בלבד
 Following drives overheated=הכוננים הבאים התחממו יתר על המידה
 Friday=יום שישי
@@ -108,7 +102,6 @@ Last Assistant result=תוצאת Assistant אחרונה
 Last observed sector=מגזר שנצפה אחרון
 Last restart=הפעלה מחדש אחרונה
 Loading schedule preview=טוען תצוגה מקדימה של לוח הזמנים
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=רישום לכונן הבזק עלול לגרום להרבה כתיבה נוספות ובכך עלול לקצר את חייו. אל תשאיר את זה פעיל אם אינך מעוניין במידע זה. זהירות: כרגע אין מנגנון שיעצור את גדילת הקובץ הזה לנצח ולכן זה תלוי בך לנהל את זה באופן ידני.
 Manual=ידני
 Manual pause=הפסקה ידנית
 Manually paused=מושהה ידנית
@@ -116,6 +109,8 @@ Manually resumed=התחדש באופן ידני
 Method used to specify start and stop points=שיטה המשמשת לציון נקודות התחלה ועצירה
 Monday=יום שני
 Native array state unavailable=מצב המערך המקורי אינו זמין
+Native command did not reach the requested state=פיקוד הילידים לא הגיע למצב המבוקש
+Native start accepted, awaiting confirmation=התחלה מקומית התקבלה, ממתינה לאישור
 Next scheduled window=החלון המתוזמן הבא
 No.=לא
 No Parity disk present=אין דיסק זוגיות
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=ניתן להפעיל
 Only able to start a Read-Check due to number of disabled drives=ניתן להפעיל בדיקת קריאה רק בגלל מספר הכוננים המושבתים
 Option not currently recognized=אפשרות לא מזוהה כרגע
 Outcome=תוצאה
-Outside increment scheguled time=תוספת זמן מתוכננת בחוץ
 Outside the increment window=מחוץ לחלון המצטבר
 Outside time slot for running operation type=משבצת זמן חיצונית לסוג פעולת ריצה
-Outside times for increments so not resuming=זמני חוץ עבור עליות ולכן לא מתחדש
 PAUSED=מושהה
 Parity Check=בדיקת זוגיות
 Parity Check Tuning Plus logging=Parity Check Tuning Plus רישום
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=השהה את פ�
 Pause array operations while mover running=השהה את פעולות המערך בזמן הפעלת המניע
 Pause owner=השהה בעלים
 Pause owner unavailable=השהה הבעלים אינו זמין
-Pause request=השהה בקשה
 Paused=מושהה
 Pausing Automatic parity check configured=השהיית בדיקת זוגיות אוטומטית הוגדרה
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=השהיית בדיקת זוגיות אוטומטית לאחר כיבוי לא נקי מאריכה את הזמן לפני שאתה יכול להיות בטוח שהשוויון עדיין תקף כך שסביר להניח שהשחזור מדיסק מושבת יעבוד ללא השחתת נתונים או אובדן נתונים.  השתמש באפשרות זו רק אם אינך יכול להרשות לעצמך את עונש הביצוע של בדיקות כאלה המתרחשות במהלך הפריים טיים.
@@ -198,8 +190,6 @@ Resume %s=קורות חיים %1$s
 Resume a paused array operation=המשך פעולת מערך מושהית
 Resume an array operation at=המשך פעולת מערך ב-
 Resume array operations on next array start=המשך את פעולות המערך בהתחלה הבאה של המערך
-Resume ignored as paused because background task running=התעלמו מ'התחדשות' כשהיא מושהית בגלל שפעילות ברקע פועלת
-Resume request=בקשת קורות חיים
 Resumed=התחדש
 Runtime=זמן ריצה
 Saturday=שבת
@@ -220,7 +210,6 @@ Settings reset to default values=ההגדרות אופסו לערכי ברירת
 Settings saved and schedule activated=ההגדרות נשמרו ותזמון הופעל
 Show Sector Numbers=הצג מספרי מגזר
 Show the status of a running parity check=הצג את המצב של בדיקת זוגיות פועלת
-Shutdown=כיבוי
 Shutdown aborted=הכיבוי הופסק
 Shutdown server at=כיבוי שרת ב
 Shutdown server when array operation completes=כיבוי שרת עם סיום פעולת המערך
@@ -232,25 +221,20 @@ Start a correcting parity check=התחל בדיקת זוגיות מתקנת
 Start a non-correcting parity check=התחל בדיקת זוגיות שאינה מתקנת
 Start a parity check with scheduled settings=התחל בדיקת זוגיות עם הגדרות מתוזמנות
 Start a partial parity check=התחל בדיקת זוגיות חלקית
-Start array issued via Command Line=מערך התחל שהופק באמצעות שורת הפקודה
 Start point for check=נקודת התחלה לבדיקה
 Start the array=הפעל את המערך
 Start the array and wait for other array operations to finish=הפעל את המערך והמתן לסיום פעולות המערך האחרות
 Starting Shutdown=מתחיל כיבוי
 Status=סטטוס
-Stop array issued via Command Line=מערך עצירה שהופק באמצעות שורת הפקודה
 Stop the array=עצור את המערך
 Sunday=יום ראשון
-Suppressed built-in %s started notification=הודעת %1$s מובנית מדוכאת התחילה
 Syslog and Flash=Syslog ו-Flash
 Syslog only=Syslog בלבד
 System crashed=המערכת קרסה
 Temperature=טמפרטורה
 Temperature Pause and Resume=להשהות ולחדש את הטמפרטורה?
-Temperature monitoring switched off=ניטור הטמפרטורה כבוי
 Testing=בדיקה
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=מצב בדיקה משמש בדרך כלל רק על ידי מחבר הפלאגין או בעת איסוף ראיות לבאג חשוד בתוסף. מצב הבדיקה הוא מאוד מילולי ומייצר הרבה כניסות יומן נוספות כך שאינך רוצה שהוא יופעל אלא אם כן זה באמת הכרחי.
-The Pause and Resume custom times cannot be identical=הזמנים המותאמים אישית להשהה וחידוש אינם יכולים להיות זהים.
 The Pause and Resume times cannot be identical=זמני ההשהיה והחידוש אינם יכולים להיות זהים.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=זמני ההשהיה והחידוש יתנו אורך תוספת של יותר מ-12 שעות וזה יוצא דופן.  האם אתה בטוח שאתה זה בדרך הנכונה?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=ערך ה-Resume חייב להיות גדול מה-Pause כדי שה-Pause ו-Resume הקשורים לחום יפעלו כהלכה שכן שניהם מופחתים מערך האזהרה של טמפרטורת הדיסק בעת חישוב הטמפרטורה הרצויה
@@ -280,17 +264,15 @@ Version=גרסה
 Versions Unraid %s, Plugin %s=גרסאות: Unraid %1$s, תוסף %2$s
 Waiting=מחכה
 Waiting for=מחכה ל
-Warning=אזהרה
 Wednesday=יום רביעי
 Weekly=שבועי
 Write Corrections to Parity=כתוב תיקונים לשוויון
 Write current settings to syslog=כתוב את ההגדרות הנוכחיות ל-syslog
 Yes.=כן
 :parityProblemsPlus_check_plug:
-> כאשר אתה לוחץ על **בדוק** אז מתחילה בדיקה חלקית
-> יכסה לפחות את נקודות ההתחלה והסיום שציינת. זה יהיה בדיקה מתקנת
-> אם האפשרות **תיקוני כתיבה** מוגדרת ל-**כן**, ובדיקת קריאה אחרת.
-> שים לב שבדיקה זו תפעל למשך דקה אחת לפחות גם אם תציין מספר קטן מאוד של סקטורים לבדיקה.
+> **Check** מבקש בדיקה חלקית ממגזר ההתחלה המיושר דרך נקודת הקצה שצוינה. הגדר את **תיקוני כתיבה** ל-**כן** כדי לכתוב תיקוני זוגיות.
+>
+> פלוס מאמת את ההתחלה המקורית לפני לקיחת בעלות ובודקת התקדמות במרווח המוניטור החלקי. בדיקה מאושרת עשויה לעבור את הסוף המבוקש לפני פלוס תוכל לעצור אותו.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Yes.=כן
 :end
 
 :parity_tuning_plus_complete_plug:
-> אם מוגדר ל-**כן**, התחל אוטומטית כיבוי מסודר של השרת עם סיום פעולת המערך הנוכחית.
+> הגדר אפשרות זו ל-**כן** כדי לבקש כיבוי חינני לאחר סיום פעולת המערך המעקב בהצלחה. פלוס מחכה לתוצאה המקורית התואמת ושומר את ההיסטוריה לפני שהיא מזהירה על כיבוי.
 >
-> אפשרות זו עשויה להיות שימושית רק בשרת כבוי רוב הזמן מכיוון שהיא משמשת למטרות גיבוי. הרעיון הוא שאתה יכול להתחיל את פעולת המערך (בין אם ידנית או באמצעות לוח זמנים) ולאחר מכן להשאיר את השרת לכבות את עצמו מבלי לדעת כמה זמן ייקח פעולת המערך להשלמתו.
+> פלוס בודק שוב את ההגדרה והפעולה המקורית לאחר האזהרה. פעולה חדשה, ביטול או שגיאה מונעים כיבוי השלמה.
 >
-> כאשר מזוהה שהאפשרות הזו מוגדרת ומבצעת מערך מתבצעת, מועלית הודעה שהכיבוי יקרה. כאמצעי בטיחות אם אפשרות זו מוגדרת בתחילה בתחילת פעולת המערך, אך לא מוגדרת לפני שהיא מסתיימת אז הכיבוי תבוטל.
->
->**זהירות:** לא מתבצעת בדיקה כדי לראות אם יש פעילות אחרת שפועלת בשרת בזמן שבו פעולת המערך מסתיימת לפני תחילת הכיבוי
+> **זהירות:** אפשרות זו אינה בודקת עומסי עבודה אחרים של השרת.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Yes.=כן
 >
 > בפעולה רגילה צפוי שהאופציה **יומי** תהיה זו שרוב המשתמשים ירצו להשתמש בה ולכן זוהי ברירת המחדל. ישנה גם אפשרות **שבועית** למי שעושה בדיקות נדירות.
 >
-> כדי לתמוך במשתמשים המחפשים תדרים אחרים ישנה אפשרות להגדיר לוחות זמנים **מותאם אישית** שיאפשרו לוחות זמנים מסובכים יותר לזמני ההשהיה והחידוש. כאשר אתה משתמש באפשרות זו ניתנת לך האפשרות לציין את הזמן כפי שנעשה בו שימוש על ידי לינוקס<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>שירות.
+> כדי לתמוך במשתמשים המחפשים תדרים אחרים ישנה אפשרות להגדיר לוחות זמנים **מותאם אישית** שיאפשרו לוחות זמנים מסובכים יותר לזמני ההשהיה והחידוש. כאשר אתה משתמש באפשרות זו ניתנת לך האפשרות לציין את הזמן כפי שנעשה בו שימוש על ידי לינוקס <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> שירות.
+>
+> אסור להופיע בביטויים מותאמים אישית של השהייה וקורות חיים באותה דקה.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Yes.=כן
 :end
 
 :parity_tuning_plus_logging_plug:
-> שלוט ברמת הפירוט בערכים. ניתן להגביר את רמת הפירוט כדי לעזור בניפוי באגים בכל בעיה שהשימוש בתוסף זה עשוי להיתקל בהן.
+> **בסיסי** מדווח על פעולות ושגיאות. **Debug** מוסיף החלטות פנימיות. **בדיקה** מוסיפה אבחון מפורט ויכולה ליצור הודעות תכופות.
 >
->הודעות על ידי תוסף זה מזוהות על ידי העובדה שהן מוצגות כמגיעות
->* **Parity Check Tuning Plus**
->* **Parity Check Tuning Plus Assistant**
->תלוי באיזה חלק של הפלאגין יצר את ההודעות
->
->עם הגדרת האפשרות **Basic** אלו יהיו רק מספר קטן של הודעות המצביעות על כך שהתוסף הזה ביצע פעולה כלשהי או שזוהה מצב שגיאה אפשרי.  זה יהיה מה שרוב המשתמשים רוצים בפעולה רגילה.
->
->הגדרת אפשרות זו ל-**Debug** תגרום לכך שיכתבו ערכים נוספים ל-syslog המספקים מידע נוסף על מה שקורה כאשר הפלאגין הזה פועל. הם מראים כיצד חלק מהפעולה הפנימית של אופן הפעולה של התוסף פועל. ערכים נוספים אלו מזוהים על ידי העובדה שהמילה **DEBUG** תתווסף בתחילת ההודעות. חלק מהמשתמשים (במיוחד אלה שלא השתמשו בתוסף זה בעבר) עשויים לרצות להשתמש בו כדי לראות פרטים נוספים על אופן הפעולה של התוסף הזה, אך לא צפוי שאופציה זו תישאר מופעלת בהפעלה רגילה.
->
->לבסוף יש הגדרה נוספת של **בדיקה** המיועדת רק לשימוש על ידי המפתח אך נשארת כאן לנוחות. זה יכתוב עוד יותר הודעות מילוליות ל-syslog, אבל סביר להניח שאלו לא יהיו מעניינות (או אפילו משמעותיות) למשתמש הממוצע.  להודעות אלו תתווסף המילה **TESTING** בתחילת ההודעות. עליך להפעיל רמת רישום זו רק אם התבקשת לעשות זאת, מכיוון שהיא יכולה למלא במהירות את ה-syslog שלך אם אינך זהיר.
->
->משוב יתקבל בברכה האם כדאי להציג אפשרות ביניים כלשהי המפיקה הודעות מסוג מידע על פעילות התוספים, תוך השמטת חלק מהפרטים ברמה הנמוכה יותר שמטרתה לאבחן כל בעיה שעלולה להיתקל בזמן שהתוסף פועל.
->
->אם הגדרת מצב בדיקה לרישום, תוכל לבחור היכן תרצה שהודעות יומן יוקלטו. ברירת המחדל היא syslog המערכת הרגילה וזו האפשרות היחידה המותרת במצב בסיסי. ה-syslog מוחזק ב-RAM ולכן אינו גורם לכתיבה מוגזמת לכונן ההבזק.
->כדי להקל על בעיות איתור באגים, במצב בדיקה תוכל לרשום את ההודעות לכונן הבזק במקום ה-syslog או בנוסף ל-syslog. קובץ parity.check.tuning.plus.log שיתקבל יישמר בתיקיית התוסף בכונן ההבזק ומסירת קובץ זה למפתח יעזור באבחון כל התנהגות בלתי צפויה שתיתקל בה.
+> יומן המערכת מוחזק ב-RAM. בדיקה יכולה גם לכתוב יומן פלאש בספריית התוספים. פלוס מסובב את היומן הזה ב-4 MiB ושומר יומן קודם אחד. השתמש ברישום פלאש רק בזמן איסוף אבחון.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Yes.=כן
 :end
 
 :parity_tuning_plus_manual_plug:
-> בדיקות ידניות הן אלה שיזמת דרך הלחצן **בדוק** בכרטיסייה הראשית.
+> בדיקות ידניות מתחילות כאשר אתה לוחץ על **בדוק** בכרטיסייה ראשי. הגדר אפשרות זו ל-**כן** כדי לאפשר ל-Plus להשהות ולחדש בדיקות ידניות בגבולות התוספת המוגדרים.
 >
-> להגדיר זאת ל-**כן** אם אתה רוצה שבדיקות שמתחילות ידנית יופעלו גם במרווחים?
->
-> סביר להניח שתרצו שבדיקה כזו תפעל עד לסיומו ללא הפרעה ואם כן תשאירו אפשרות זו כ-**לא**.
-> כאשר אפשרות זו מוגדרת ל-**כן**, אז אם תתחיל ידנית בדיקה מהדף הראשי ולאחר מכן השהה ידנית את הבדיקה, הדבר יגרום לכך שהצ'ק יופעל במרווחים בין הזמנים המתוכננים עד לסיום הבדיקה.
+> אם תשהה את הבדיקה בעצמך, היא תישאר מושהית עד שתחדש אותה במפורש. שינוי לוח זמנים, כוננים קרירים יותר או סיום משימת רקע אינם יכולים לשחרר את ההשהיה הידנית שלך.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Yes.=כן
 
 aborted=הופסק
 action=פעולה
-already paused=כבר מושהה
-already running=כבר פועל
 appears there is a running array operation but no Progress file yet created=נראה שיש פעולת מערך פועלת אך עדיין לא נוצר קובץ Progress
 appears to be a regular scheduled check=נראה כי מדובר בבדיקה קבועה
 appears to be an unclean shutdown=נראה כיבוי לא נקי
@@ -596,48 +559,35 @@ appears to be manual parity check=נראה כבדיקת זוגיות ידנית
 appears to be marked as automatic parity check=נראה מסומן כבדיקת זוגיות אוטומטית
 appears to be marked as scheduled parity check=נראה מסומן כבדיקת זוגיות מתוזמנת
 appears to be partial parity check=נראה כבדיקת זוגיות חלקית
-array drives=כונני מערך
 automatic=אוטומטי
 backup=גיבוי
 below critical disk temperature threshold=מתחת לסף טמפרטורת דיסק קריטי
 below warning disk temperature threshold=מתחת לסף טמפרטורת דיסק אזהרה
 canceled=בוטלה
 completed=הושלם
-cool=מגניב
-critical=קריטי
 day=יום
 detected=זוהה
 detected that mdcmd had been called from %s with command %s=זיהה ש-mdcmd נקרא מ%1$s עם הפקודה %2$s
-disabled=נכים
 does not appear to be an unclean shutdown=לא נראה כיבוי לא נקי
-drive temperature limits=מגבלות טמפרטורת הכונן
 entry in %s format=ערך בפורמט %1$s
 errors=שגיאות
 exit code=קוד יציאה
 finished=סיים
-global temperature limits=מגבלות טמפרטורה גלובליות
-hot=חם
 hr=שעה
-idle=בטלה
 manual=ידני
 min=דקה
-minute=דקה
 mover=מעביר
 no action taken as appears restart outstanding=לא ננקטה כל פעולה כפי שנראה שההפעלה מחדש מתקיימת
 no array operation in progress=לא מתבצעת פעולת מערך
 not a parity check so always treat it as an automatic operation=לא בדיקת זוגיות אז התייחסו אליו תמיד כאל פעולה אוטומטית
 operation was paused when reboot initiated so pause it immediately=הפעולה הושהתה כאשר הופעל מחדש אז השהה אותה מיד
-past size=גודל עבר
 paused=הושהה
 percent=אחוזים
-plugin temperature settings=הגדרות טמפרטורת התוסף
 running=ריצה
 scheduled=מתוזמן
 sec=שניות
 sector=מגזר
-spundown=הסתחררות
 trigger unknown - assume manual=טריגר לא ידוע - נניח ידנית
 unknown=לא ידוע
 using scheduled mode of %s=משתמש במצב מתוזמן של %1$s
-warm=חם
 where action is one of=שבו פעולה היא אחת מהן

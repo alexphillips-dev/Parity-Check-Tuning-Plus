@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import argparse
 import hashlib
 import io
+import json
 import os
 import re
 import shutil
@@ -17,15 +18,55 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = "parity.check.tuning.plus"
 REPOSITORY = 'alexphillips-dev/Parity-Check-Tuning-Plus'
 CHANNELS = ('dev', 'main')
+PLUGIN_PATH = f'usr/local/emhttp/plugins/{PLUGIN}'
+RUNTIME_FILES = {
+    'Legacy.php', 'Parity.check.tuning.plus.page', 'Parity.check.tuning.plus.problems.page',
+    'ParityCheckTuningPlusUtilities.page', 'README.md', 'default.cfg',
+    *(f'event/{event}' for event in ('array_started', 'started', 'starting', 'stopped', 'stopping', 'stopping_array')),
+    *(f'{PLUGIN}.{suffix}' for suffix in (
+        'assistant.php', 'background.php', 'completion.php', 'entries.php', 'helpers.php', 'history.php',
+        'history.store.php', 'i18n.php', 'mdcmd', 'notify.php', 'php', 'preview.php', 'schedule.php',
+        'status.php', 'svg', 'temperature.php', 'wait.php',
+    )),
+}
+
+
+def checked_package_input(root, relative):
+    path = root / relative
+    for part in (path, *path.parents):
+        if part == root:
+            break
+        if part.is_symlink() or part.resolve() != part:
+            raise ValueError(f'Package input is a link: {relative}')
+    if not path.is_file():
+        raise ValueError(f'Missing regular package input: {relative}')
+    return path
 
 
 def package_files(root=None):
-    root = Path(ROOT if root is None else root)
-    files = {p.relative_to(root / "source").as_posix(): p
-             for p in sorted((root / "source").rglob("*")) if p.is_file()}
-    files["usr/local/emhttp/languages/en_US/paritychecktuningplus.txt"] = root / "paritychecktuningplus.txt"
+    root = Path(ROOT if root is None else root).resolve()
+    registry = f'{PLUGIN_PATH}/locales/locales.json'
+    metadata = json.loads(checked_package_input(root, f'source/{registry}').read_text(encoding='utf-8'))
+    catalogs, aliases = metadata['locales'], metadata['aliases']
+    if ('en_US' not in catalogs or set(aliases) & catalogs.keys()
+            or any(not re.fullmatch(r'[a-z]{2}_[A-Z]{2}', code) for code in (*catalogs, *aliases))
+            or any(code not in catalogs for code in aliases.values())):
+        raise ValueError('Invalid package locale inventory')
+    source_names = {f'{PLUGIN_PATH}/{name}' for name in RUNTIME_FILES} | {registry}
+    source_names.update(f'{PLUGIN_PATH}/locales/{code}.json' for code in catalogs)
+    source_names.update(f'usr/local/emhttp/languages/{code}/paritychecktuningplus.txt' for code in (*catalogs, *aliases))
+    files = {name: checked_package_input(root, f'source/{name}') for name in sorted(source_names)}
+    present = {p.relative_to(root / 'source').as_posix() for p in (root / 'source').rglob('*')
+               if p.is_file() or p.is_symlink() or p.resolve() != p}
+    if present != source_names:
+        raise ValueError('Installed source contains paths outside the package inventory')
+    english = 'usr/local/emhttp/languages/en_US/paritychecktuningplus.txt'
+    root_catalog = checked_package_input(root, 'paritychecktuningplus.txt')
+    if root_catalog.read_bytes() != files[english].read_bytes():
+        raise ValueError('Root and installed English catalogs differ')
+    files[english] = root_catalog
     for installed, source in (("COPYING", "LICENSE"), ("NOTICE", "NOTICE")):
-        files[f"usr/local/emhttp/plugins/{PLUGIN}/{installed}"] = root / source
+        files[f'{PLUGIN_PATH}/{installed}'] = checked_package_input(root, source)
     return files
 
 

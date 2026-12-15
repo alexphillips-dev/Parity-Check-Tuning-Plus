@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
 
 ## Locations
 
@@ -23,23 +23,26 @@ These use the `parity.check.tuning.plus.` prefix in the state directory.
 | --- | --- |
 | `cfg` | Saved settings. |
 | `cron` | Generated schedules. |
-| `progress`, `progress.save` | Observations and saved analysis input. |
+| `progress`, `progress.save` | Active observations and the most recently archived analysis input. |
+| `progress.pending.*` | Confirmed terminal journals waiting for History persistence after a newer run begins. |
+| `progress.damaged` | The last unreadable progress journal retained when a verified new run starts. |
 | `restart`, `disks` | Restart information and disk-identity snapshot. |
 | `scheduled`, `manual`, `automatic` | Trigger classification. |
-| `increment` | Increment-window state. |
+| `increment`, `window-edge` | Custom window state and the most recently applied schedule edge. |
 | `manual-pause`, `window-pause` | Explicit and window pause ownership tied to the observed native operation. |
 | `settings-pending` | Schedule recovery receipt for an interrupted Apply or Defaults. |
+| `settings-damaged` | Last invalid journal retained after schedule recovery. |
 | `mover`, `backup` | Background observation/pause-ownership JSON. |
 | `background.lock` | Serializes background-state handling. |
 | `completion.lock` | Serializes history/notification analysis and matching native finish requests. |
-| `completion.json` | Delivered-summary receipt: kernel start/end/status, category, reported errors, and creation time. New identities do not reuse it. |
+| `completion.json` | Confirmed browser-summary receipt with native start, end, status, category, reported errors, and creation time. |
 | `partial` | Validated running partial range. |
 | `partial-result` | Latest Assistant result and last observed sector. |
 | `restart-result`, `waits` | Latest restart outcome and observed wait times for the matching journal. |
 | `hot`, `critical` | Temperature state. In dev, the heat pause records its kernel identity. |
 | `stopping`, `tidy` | Lifecycle observations. |
 | `shutdown` | Completion shutdown policy marker. Dev binds it to the first progress record of the operation. |
-| `log` | Flash-target log when configured. |
+| `log`, `log.1` | Flash-target log and its previous generation, rotated at 4 MiB. |
 | `history` and diagnostic suffixes | Copies/evidence around history processing. |
 
 ## Preserve relationships

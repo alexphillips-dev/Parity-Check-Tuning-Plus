@@ -28,7 +28,7 @@ Parity.check.tuning.plus.page
 if (!defined('PCT_PLUS_READ_ONLY')) define('PCT_PLUS_READ_ONLY', true);
 require_once "/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php";
 require_once PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.status.php';
-$pctSnapshot = pctStatusSnapshot(new DateTimeImmutable());
+$pctSnapshot = pctStatusSnapshot(pctScheduleNow());
 $pctSupport = json_encode($pctSnapshot, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
 $days   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
@@ -165,14 +165,14 @@ $(document).ready(function(){
 
 function normalizedCron(value) {
     if (/[\r\n\x00]/.test(value)) return false;
-    const fields = value.trim().toLowerCase().split(/[ \t]+/);
-    if (fields.length !== 5) return false;
-    const bounds = [[0,59],[0,23],[1,31],[1,12],[0,7]];
-    for (let index=0; index<5; index++) {
-        const names = index===3 ? ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'] : index===4 ? ['sun','mon','tue','wed','thu','fri','sat'] : [];
-        names.forEach((name,number)=>{fields[index]=fields[index].replaceAll(name,String(number+(index===3?1:0)));});
+    const {bounds, names, part: pattern} = <?=json_encode(pctCronGrammar(), JSON_HEX_TAG)?>;
+    const fields = value.replace(/^[ \t]+|[ \t]+$/g, '').toLowerCase().split(/[ \t]+/);
+    if (fields.length !== bounds.length) return false;
+    const partPattern = new RegExp('^' + pattern + '$(?![\\s\\S])');
+    for (let index=0; index<fields.length; index++) {
+        for (const [name, number] of Object.entries(names[index])) fields[index] = fields[index].split(name).join(number);
         for (const part of fields[index].split(',')) {
-            const match = part.match(/^(\*|[0-9]+(?:-[0-9]+)?)(?:\/([0-9]+))?$/);
+            const match = part.match(partPattern);
             if (!match || (match[2] && (+match[2]<1 || +match[2]>bounds[index][1]))) return false;
             if (match[2] && match[1]!=='*' && !match[1].includes('-')) return false;
             if (match[1]==='*') continue;
@@ -201,7 +201,7 @@ function checkCustomOptions(form, showDialog = true) {
               icon:"error"});
     } else if (showDialog && !valid) {
         swal({title: <?=pctJ('Pause and Resume times?')?>,
-              text: <?=pctJ('The Pause and Resume custom times cannot be identical.')?>, icon: 'error'});
+              text: <?=pctJ('Custom Pause and Resume schedules must never occur in the same minute.')?>, icon: 'error'});
     }
     return valid;
 }
@@ -298,7 +298,7 @@ function checkLoggingTarget (form) {
     case "1":
 	case "2":
             swal({title: <?=pctJ('Do you really want to log to the flash drive?')?>,
-            text:<?=pctJ('Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime . Do not leave this active if you are not interested in this information. CAUTION: At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually.')?>,
+            text:<?=pctJ('Flash logging increases writes to the flash drive. Plus keeps the current log and one rotated log. Use flash logging only while collecting diagnostics.')?>,
             icon:"warning"});
             break;
     } // end switch

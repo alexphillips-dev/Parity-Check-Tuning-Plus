@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sDibatalkan
-%s cancel request sent %s=%1$sbatalkan permintaan yang dikirim%2$s
 %s no longer running=%1$stidak lagi berjalan
 %s running=%1$sberlari
 %s started=%1$s dimulai
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Tindakan
 Aligned start sector=Sektor awal yang selaras
 All=Semua
-All array drives below temperature threshold for a Pause=Semua array menggerakkan di bawah ambang batas suhu untuk Jeda
 Analyze results from an array operation=Analisis hasil dari operasi array
 Appears to be a %s array operation=Tampaknya a%1$soperasi susunan
 Apply=Terapkan
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Array harus dimulai untuk menggunaka
 Array not yet started=Array belum dimulai
 Array operation completed=Operasi susunan selesai
 Array operation not resumed - outside increment window=Operasi array tidak dilanjutkan - di luar jendela kenaikan
-Array operation paused but drives not cooled enough to resume=Operasi susunan dijeda tetapi drive tidak cukup dingin untuk dilanjutkan
-Array operation paused but not for temperature related reason=Operasi array dijeda tetapi bukan karena alasan terkait suhu
-Array operation paused with some drives still too hot to resume=Operasi array dijeda karena beberapa drive masih terlalu panas untuk dilanjutkan
 Array operation restarted=Operasi array dimulai kembali
 Array operation will not be restarted=Operasi array tidak akan dimulai ulang
 Array shutdown=Penutupan susunan
@@ -56,10 +51,8 @@ Command Line was=Baris Perintah tadinya
 Completed partial check %s=Menyelesaikan pemeriksaan sebagian (%1$s)
 Configuration=Konfigurasi
 Correcting=Memperbaiki
-Created cron entry for %s interval monitoring=Entri cron yang dibuat untuk%1$spemantauan interval
-Created cron entry for scheduled pause and resume=Membuat entri cron untuk jeda dan melanjutkan terjadwal
-Critical=Kritis
 Custom=Adat
+Custom Pause and Resume schedules must never occur in the same minute=Jadwal Jeda dan Lanjutkan Khusus tidak boleh terjadi pada menit yang sama.
 Daily=Setiap hari
 Data-Rebuild=Pembangunan Kembali Data
 Date=Tanggal
@@ -89,6 +82,7 @@ End point for check=Titik akhir untuk pemeriksaan
 Error=Kesalahan
 Error in custom entry=Kesalahan dalam entri khusus
 Errors=Kesalahan
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Flash logging meningkatkan penulisan ke flash drive. Plus menyimpan log saat ini dan satu log yang diputar. Gunakan flash logging hanya saat mengumpulkan diagnostik.
 Flash only=Hanya lampu kilat
 Following drives overheated=Drive berikut terlalu panas
 Friday=Jumat
@@ -108,7 +102,6 @@ Last Assistant result=Hasil Asisten terakhir
 Last observed sector=Sektor yang terakhir diamati
 Last restart=Terakhir dimulai ulang
 Loading schedule preview=Memuat pratinjau jadwal
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Masuk ke flash drive dapat menyebabkan banyak penulisan tambahan sehingga berpotensi memperpendek masa pakainya. Jangan biarkan ini aktif jika Anda tidak tertarik dengan informasi ini. PERHATIAN: Saat ini tidak ada mekanisme untuk menghentikan pertumbuhan file ini selamanya, jadi Anda bebas mengelolanya secara manual.
 Manual=petunjuk
 Manual pause=Jeda manual
 Manually paused=Dijeda secara manual
@@ -116,6 +109,8 @@ Manually resumed=Dilanjutkan secara manual
 Method used to specify start and stop points=Metode yang digunakan untuk menentukan titik awal dan akhir
 Monday=Senin
 Native array state unavailable=Status array asli tidak tersedia
+Native command did not reach the requested state=Perintah asli tidak mencapai keadaan yang diminta
+Native start accepted, awaiting confirmation=Awal asli diterima, menunggu konfirmasi
 Next scheduled window=Jendela terjadwal berikutnya
 No.=Tidak
 No Parity disk present=Tidak ada disk Paritas
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Hanya dapat memulai B
 Only able to start a Read-Check due to number of disabled drives=Hanya dapat memulai Baca-Periksa karena jumlah drive yang dinonaktifkan
 Option not currently recognized=Opsi saat ini tidak dikenali
 Outcome=Hasil
-Outside increment scheguled time=Kenaikan waktu yang dijadwalkan di luar
 Outside the increment window=Di luar jendela kenaikan
 Outside time slot for running operation type=Slot waktu luar untuk jenis operasi yang berjalan
-Outside times for increments so not resuming=Di luar waktu untuk penambahan jadi tidak dilanjutkan
 PAUSED=DIJEDA
 Parity Check=Pemeriksaan Paritas
 Parity Check Tuning Plus logging=Parity Check Tuning Pluspencatatan
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Jeda operasi arra
 Pause array operations while mover running=Jeda operasi array saat penggerak berjalan
 Pause owner=Jeda pemilik
 Pause owner unavailable=Jeda pemilik tidak tersedia
-Pause request=Jeda permintaan
 Paused=Dijeda
 Pausing Automatic parity check configured=Menjeda Pemeriksaan paritas otomatis dikonfigurasi
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Menjeda pemeriksaan paritas otomatis setelah pematian yang tidak bersih akan memperpanjang waktu sebelum Anda dapat yakin bahwa paritas masih valid sehingga pemulihan dari disk yang dinonaktifkan kemungkinan besar akan berhasil tanpa kerusakan data atau kehilangan data.  Hanya gunakan opsi ini jika Anda tidak mampu menanggung denda kinerja dari pemeriksaan tersebut yang dilakukan pada jam tayang utama.
@@ -198,8 +190,6 @@ Resume %s=Lanjutkan%1$s
 Resume a paused array operation=Melanjutkan operasi array yang dijeda
 Resume an array operation at=Lanjutkan operasi array di
 Resume array operations on next array start=Lanjutkan operasi array pada awal array berikutnya
-Resume ignored as paused because background task running=Lanjutkan diabaikan karena dijeda karena tugas latar belakang sedang berjalan
-Resume request=Lanjutkan permintaan
 Resumed=Dilanjutkan
 Runtime=Waktu proses
 Saturday=Sabtu
@@ -220,7 +210,6 @@ Settings reset to default values=Pengaturan diatur ulang ke nilai default
 Settings saved and schedule activated=Pengaturan disimpan dan jadwal diaktifkan
 Show Sector Numbers=Tampilkan Nomor Sektor
 Show the status of a running parity check=Tampilkan status pemeriksaan paritas yang sedang berjalan
-Shutdown=Matikan
 Shutdown aborted=Pematian dibatalkan
 Shutdown server at=Matikan server di
 Shutdown server when array operation completes=Matikan server ketika operasi array selesai
@@ -232,25 +221,20 @@ Start a correcting parity check=Mulai pemeriksaan paritas yang mengoreksi
 Start a non-correcting parity check=Mulai pemeriksaan paritas yang tidak mengoreksi
 Start a parity check with scheduled settings=Mulai pemeriksaan paritas dengan pengaturan terjadwal
 Start a partial parity check=Mulai pemeriksaan paritas parsial
-Start array issued via Command Line=Mulai array dikeluarkan melalui Command Line
 Start point for check=Titik awal untuk pemeriksaan
 Start the array=Mulai susunannya
 Start the array and wait for other array operations to finish=Mulai array dan tunggu hingga operasi array lainnya selesai
 Starting Shutdown=Memulai Shutdown
 Status=Status
-Stop array issued via Command Line=Hentikan array yang dikeluarkan melalui Command Line
 Stop the array=Hentikan susunannya
 Sunday=Minggu
-Suppressed built-in %s started notification=Tertekan di dalamnya%1$spemberitahuan dimulai
 Syslog and Flash=Syslog dan Flash
 Syslog only=Hanya syslog
 System crashed=Sistem mogok
 Temperature=Suhu
 Temperature Pause and Resume=Jeda Suhu dan Lanjutkan?
-Temperature monitoring switched off=Pemantauan suhu dimatikan
 Testing=Pengujian
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Mode pengujian biasanya hanya digunakan oleh pembuat plugin atau ketika mengumpulkan bukti adanya dugaan bug pada plugin. Mode pengujian sangat bertele-tele dan menghasilkan banyak entri log tambahan sehingga Anda tidak ingin mengaktifkannya kecuali benar-benar diperlukan.
-The Pause and Resume custom times cannot be identical=Waktu khusus Jeda dan Lanjutkan tidak boleh sama.
 The Pause and Resume times cannot be identical=Waktu Jeda dan Lanjutkan tidak boleh sama.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Waktu Jeda dan Lanjutkan akan memberikan penambahan durasi lebih dari 12 jam dan hal ini tidak biasa.  Apakah Anda yakin ini adalah cara yang benar?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Nilai Lanjutkan harus lebih besar daripada nilai Jeda agar Jeda dan Lanjutkan terkait panas dapat berfungsi dengan benar karena keduanya dikurangi dari nilai peringatan suhu disk saat menghitung suhu yang diinginkan
@@ -280,17 +264,15 @@ Version=Versi
 Versions Unraid %s, Plugin %s=Versi:Unraid %1$s, Pengaya%2$s
 Waiting=Menunggu
 Waiting for=Menunggu
-Warning=Peringatan
 Wednesday=Rabu
 Weekly=Mingguan
 Write Corrections to Parity=Tulis Koreksi Paritas
 Write current settings to syslog=Tulis pengaturan saat ini ke syslog
 Yes.=Ya
 :parityProblemsPlus_check_plug:
-> Ketika Anda mengklik **Periksa** maka pemeriksaan sebagian akan dimulai
-> akan mencakup setidaknya titik awal dan akhir yang telah Anda tentukan. Ini akan menjadi pemeriksaan koreksi
-> jika opsi **Koreksi Tulis** diatur ke **Ya**, dan periksa baca sebaliknya.
-> Perhatikan bahwa pemeriksaan ini akan berjalan minimal 1 menit meskipun Anda menentukan sejumlah kecil sektor yang akan diperiksa.
+> **Check** meminta pemeriksaan sebagian dari sektor awal yang selaras melalui titik akhir yang ditentukan. Atur **Koreksi Tulis** ke **Ya** untuk menulis koreksi paritas.
+>
+> Plus memverifikasi awal asli sebelum mengambil kepemilikan dan memeriksa kemajuan pada interval Monitor parsial. Cek yang dikonfirmasi mungkin melewati batas yang diminta sebelum Plus dapat menghentikannya.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Ini bisa jauh lebih cepat daripada harus menjalankan pemeriksaan paritas penuh a
 :end
 
 :parity_tuning_plus_complete_plug:
-> Jika diatur ke **Ya** maka secara otomatis memulai penutupan server secara rapi ketika operasi array saat ini selesai.
+> Setel opsi ini ke **Ya** untuk meminta pematian yang baik setelah operasi array yang dilacak berhasil diselesaikan. Plus menunggu hasil asli yang cocok dan menyimpan Riwayat sebelum memperingatkan penutupan.
 >
-> Opsi ini kemungkinan besar hanya dapat digunakan pada server yang sering kali dimatikan karena digunakan untuk tujuan pencadangan. Idenya adalah Anda dapat memulai operasi array (baik secara manual atau melalui jadwal) dan kemudian membiarkan server mati sendiri tanpa harus mengetahui berapa lama waktu yang dibutuhkan untuk menyelesaikan operasi array.
+> Plus memeriksa kembali pengaturan dan operasi asli setelah peringatan. Operasi baru, pembatalan, atau kesalahan mencegah penghentian penyelesaian.
 >
-> Ketika terdeteksi bahwa Anda telah mengatur opsi ini dan operasi array sedang berlangsung, maka pemberitahuan akan muncul bahwa pematian akan terjadi. Sebagai tindakan pengamanan, jika opsi ini awalnya disetel pada awal operasi array, namun tidak disetel sebelum selesai, maka pematian akan dibatalkan.
->
->**PERHATIAN:** Tidak ada pemeriksaan yang dilakukan untuk melihat apakah ada aktivitas lain yang berjalan di server pada saat operasi array selesai sebelum pematian dimulai
+> **PERHATIAN:** ​​Opsi ini tidak memeriksa beban kerja server lainnya.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Ini bisa jauh lebih cepat daripada harus menjalankan pemeriksaan paritas penuh a
 >
 > Dalam pengoperasian normal, opsi **Harian** diharapkan menjadi opsi yang paling ingin digunakan oleh sebagian besar pengguna, jadi ini adalah opsi default. Ada juga opsi **Mingguan** bagi mereka yang jarang melakukan pemeriksaan.
 >
-> Untuk mendukung pengguna yang mencari frekuensi lain, terdapat opsi untuk mengatur jadwal **Kustom** yang memungkinkan jadwal yang lebih rumit untuk waktu Jeda dan Lanjutkan. Saat Anda menggunakan opsi ini, Anda diberikan opsi untuk menentukan waktu seperti yang digunakan oleh Linux<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>utilitas.
+> Untuk mendukung pengguna yang mencari frekuensi lain, terdapat opsi untuk mengatur jadwal **Kustom** yang memungkinkan jadwal yang lebih rumit untuk waktu Jeda dan Lanjutkan. Saat Anda menggunakan opsi ini, Anda diberikan opsi untuk menentukan waktu seperti yang digunakan oleh Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> utilitas.
+>
+> Ekspresi Jeda dan Lanjutkan khusus tidak boleh muncul pada menit yang sama.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Ini bisa jauh lebih cepat daripada harus menjalankan pemeriksaan paritas penuh a
 :end
 
 :parity_tuning_plus_logging_plug:
-> Kontrol tingkat detail dalam entri. Tingkat detail dapat ditingkatkan untuk membantu men-debug masalah apa pun yang mungkin dihadapi saat menggunakan plugin ini.
+> **Dasar** melaporkan operasi dan kesalahan. **Debug** menambahkan keputusan internal. **Pengujian** menambahkan diagnostik mendetail dan dapat menghasilkan pesan yang sering muncul.
 >
->Pesan-pesan dari plugin ini diidentifikasi berdasarkan fakta bahwa pesan-pesan tersebut ditampilkan berasal
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->tergantung pada bagian plugin mana yang menghasilkan pesan
->
->Jika opsi **Basic** disetel, ini hanya akan berupa sejumlah kecil pesan yang menunjukkan bahwa plugin ini telah mengambil tindakan atau kemungkinan kondisi kesalahan telah terdeteksi.  Ini akan menjadi apa yang diinginkan sebagian besar pengguna dalam pengoperasian normal.
->
->Menyetel opsi ini ke **Debug** akan menghasilkan entri tambahan yang ditulis ke syslog yang memberikan informasi lebih lanjut tentang apa yang terjadi saat plugin ini berjalan. Mereka menunjukkan bagaimana beberapa operasi internal dan bagaimana plugin berfungsi. Entri tambahan ini diidentifikasi oleh fakta bahwa kata **DEBUG** akan ditambahkan ke awal pesan. Beberapa pengguna (terutama mereka yang belum pernah menggunakan plugin ini sebelumnya) mungkin ingin menggunakannya untuk melihat lebih detail tentang cara kerja plugin ini, namun opsi ini diperkirakan tidak akan dibiarkan aktif saat berjalan normal.
->
->Terakhir, ada pengaturan tambahan **Pengujian** yang hanya dimaksudkan untuk digunakan oleh pengembang tetapi dibiarkan di sini demi kenyamanan. Ini akan menulis pesan yang lebih panjang ke syslog tetapi ini mungkin tidak menarik (atau bahkan bermakna) bagi rata-rata pengguna.  Pesan-pesan ini akan memiliki kata **TESTING** yang ditambahkan ke awal pesan. Anda sebaiknya hanya menjalankan level logging ini jika diminta karena ini dapat mengisi syslog Anda dengan cepat jika Anda tidak hati-hati.
->
->Umpan balik diterima mengenai apakah perlu memperkenalkan opsi perantara apa pun yang menampilkan pesan tipe informasi pada aktivitas plugin, sambil menghilangkan beberapa detail tingkat rendah yang ditujukan untuk mendiagnosis masalah apa pun yang mungkin ditemui saat plugin sedang berjalan.
->
->Jika Anda telah mengatur mode Pengujian untuk pencatatan, maka Anda dapat memilih di mana Anda ingin pesan log direkam. Standarnya adalah syslog sistem standar dan ini adalah satu-satunya pilihan yang diperbolehkan dalam mode Dasar. Syslog disimpan di RAM sehingga tidak menyebabkan penulisan berlebihan ke flash drive.
->Untuk memfasilitasi masalah debugging maka dalam mode Pengujian Anda dapat mencatat pesan ke flash drive sebagai ganti syslog atau sebagai tambahan ke syslog. File parity.check.tuning.plus.log yang dihasilkan akan disimpan dalam folder plugin di flash drive dan memberikan file ini kepada pengembang akan membantu mendiagnosis perilaku tak terduga yang Anda temui.
+> Log sistem disimpan di RAM. Pengujian juga dapat menulis flash log di direktori plugin. Plus memutar log itu pada 4 MiB dan menyimpan satu log sebelumnya. Gunakan flash logging hanya saat mengumpulkan diagnostik.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Ini bisa jauh lebih cepat daripada harus menjalankan pemeriksaan paritas penuh a
 :end
 
 :parity_tuning_plus_manual_plug:
-> Pemeriksaan Manual adalah pemeriksaan yang Anda mulai melalui tombol **Periksa** di tab Utama.
+> Pemeriksaan manual dimulai ketika Anda mengklik **Periksa** pada tab Utama. Setel opsi ini ke **Ya** agar Plus dapat menjeda dan melanjutkan pemeriksaan manual pada batas kenaikan yang dikonfigurasi.
 >
-> Setel ini ke **Ya** jika Anda ingin pemeriksaan yang dimulai secara manual juga dijalankan secara bertahap?
->
-> Kemungkinan besar Anda ingin pemeriksaan tersebut dijalankan hingga selesai tanpa gangguan dan jika demikian biarkan opsi ini disetel ke **Tidak**.
-> Dengan opsi ini disetel ke **Ya** maka jika Anda memulai pemeriksaan secara manual dari halaman Utama dan kemudian secara manual Menjeda pemeriksaan, hal ini akan mengakibatkan pemeriksaan dijalankan secara bertahap di antara waktu yang dijadwalkan hingga pemeriksaan selesai.
+> Jika Anda sendiri yang menjeda pemeriksaan, pemeriksaan akan tetap dijeda hingga Anda melanjutkannya secara eksplisit. Perubahan jadwal, perjalanan yang lebih dingin, atau akhir tugas di latar belakang tidak dapat menghilangkan jeda manual Anda.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Ini bisa jauh lebih cepat daripada harus menjalankan pemeriksaan paritas penuh a
 
 aborted=dibatalkan
 action=tindakan
-already paused=sudah dijeda
-already running=sudah berjalan
 appears there is a running array operation but no Progress file yet created=tampaknya ada operasi array yang berjalan tetapi belum ada file Kemajuan yang dibuat
 appears to be a regular scheduled check=tampaknya merupakan pemeriksaan terjadwal rutin
 appears to be an unclean shutdown=tampaknya merupakan penutupan yang tidak bersih
@@ -596,48 +559,35 @@ appears to be manual parity check=tampaknya merupakan pemeriksaan paritas manual
 appears to be marked as automatic parity check=tampaknya ditandai sebagai pemeriksaan paritas otomatis
 appears to be marked as scheduled parity check=tampaknya ditandai sebagai pemeriksaan paritas terjadwal
 appears to be partial parity check=tampaknya merupakan pemeriksaan paritas parsial
-array drives=drive array
 automatic=otomatis
 backup=cadangan
 below critical disk temperature threshold=di bawah ambang batas suhu disk kritis
 below warning disk temperature threshold=di bawah ambang batas suhu disk peringatan
 canceled=dibatalkan
 completed=selesai
-cool=keren
-critical=kritis
 day=hari
 detected=terdeteksi
 detected that mdcmd had been called from %s with command %s=mendeteksi bahwa mdcmd telah dipanggil%1$sdengan perintah%2$s
-disabled=dinonaktifkan
 does not appear to be an unclean shutdown=tampaknya bukan penutupan yang tidak bersih
-drive temperature limits=batas suhu berkendara
 entry in %s format=masuk%1$smemformat
 errors=kesalahan
 exit code=kode keluar
 finished=selesai
-global temperature limits=batas suhu global
-hot=panas
 hr=jam
-idle=menganggur
 manual=panduan
 min=menit
-minute=menit
 mover=penggerak
 no action taken as appears restart outstanding=tidak ada tindakan yang diambil karena tampaknya restart luar biasa
 no array operation in progress=tidak ada operasi array yang sedang berlangsung
 not a parity check so always treat it as an automatic operation=bukan pemeriksaan paritas jadi selalu perlakukan ini sebagai operasi otomatis
 operation was paused when reboot initiated so pause it immediately=operasi dijeda saat reboot dimulai, jadi segera jeda
-past size=ukuran masa lalu
 paused=dijeda
 percent=persen
-plugin temperature settings=pengaturan suhu plugin
 running=berlari
 scheduled=dijadwalkan
 sec=detik
 sector=sektor
-spundown=berputar ke bawah
 trigger unknown - assume manual=pemicu tidak diketahui - anggap manual
 unknown=tidak diketahui
 using scheduled mode of %s=menggunakan mode terjadwal%1$s
-warm=hangat
 where action is one of=di mana tindakan adalah salah satunya

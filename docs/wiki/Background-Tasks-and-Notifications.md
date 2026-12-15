@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
 
 ## Detection
 
@@ -8,7 +8,7 @@ Mover detection validates `/var/run/mover.pid`, reads `/proc/<pid>/cmdline`, che
 
 An unrelated grep, editor, Python command, or shell command string mentioning mover is insufficient. Missing, malformed, overflowing, stale, or unrelated PIDs are rejected.
 
-Backup/restore detection uses the supported appdata backup marker paths in the current implementation. Other backup applications are not automatically supported because their names contain “backup”.
+Dev checks the installed integration, its task marker, and the process command line for supported Appdata Backup and CA Backup workers. The legacy plugin may report its archive-copy child PID, so Plus also checks for the corresponding PHP worker. The sanitized support snapshot reports `backup_task` as `running`, `idle`, `stale`, `unavailable`, or `not_installed`.
 
 ## Polling
 
@@ -20,12 +20,13 @@ Background markers store JSON:
 
 | Field | Meaning |
 | --- | --- |
-| `paused` | In dev, the kernel start, action, size, and correction mode of a Plus-owned pause, or false. |
+| `paused` | The kernel start, action, size, and correction mode of a Plus-owned pause, or false. |
+| `pausedAt` | The native pause timestamp when available. |
 | `notified` | Plus sent the start notification. |
 
 Mover and backup are observed together under a background-state lock. Ownership can transfer through overlapping tasks. Finishing mover while backup remains active cannot cause an early resume.
 
-A pre-existing manual pause is not acquired as a background pause. An explicit CLI pause retains priority while mover, backup, and heat conditions are tracked. Temperature, partial-check, restart, and increment-window restrictions are checked before resume. Hot disks can transfer a Plus-owned pause to temperature handling.
+Manual pauses retain priority while mover, backup, and heat conditions are tracked. Before resuming, Plus checks the same pause identity, live background tasks, temperature, partial-check or restart ownership, and the increment window. Hot disks can transfer a Plus-owned pause to temperature handling.
 
 ## Notifications
 
@@ -37,15 +38,11 @@ Increment, heat, and informational background notifications are separate control
 
 ## Completion coordination
 
-Final progress status is reconciled with the kernel only for the same completed increment. An older history cancellation cannot replace that result. The latest matching native history entry is updated; missing/unmatched history receives a new record, preserving unrelated rows. Errors are merged before the message and severity are selected.
+Plus uses a terminal result only when it matches the last tracked native segment. It saves the corresponding History annotation and merges errors before delivering the summary. If the write fails, it retains progress for retry. Unraid owns the shared history and monitor state.
 
-A successful operation keeps its final status in history even if an earlier increment left a canceled entry. Plus saves history and merges errors before sending its summary. Genuine cancellations and errors remain alerts.
+Only recognized native array **finished** messages enter coordination. A shared completion lock serializes analysis and matching native notices. Paused-increment suppression requires proof the same increment remains paused. Completion suppression requires a new matching browser-only notice in Unraid's unread queue. The resulting `completion.json` records the operation and terminal status, reported errors, and creation time.
 
-In dev, the native monitor retains its pending finish state. Plus suppresses matching duplicates after confirmed delivery and suppresses a canceled-increment notice only while the same verified increment is still paused. Terminal events can reach the native notifier before or after a failed Plus delivery. The installer preserves the original notifier and restores it on removal.
-
-Only native parity/read-check/sync/rebuild/clear **finished** protocol messages enter coordination. Other arguments, output, and exit status pass to the saved native notifier. A shared completion lock serializes Plus analyzers and matching native finish requests. In dev, progress can prove a canceled increment is still paused. Genuine terminal events are eligible for native delivery while Plus has no delivery receipt. After Plus delivery succeeds, an atomic `completion.json` receipt records kernel start/end/status, category, reported errors, and creation time. A delayed snapshot is suppressed only when its identity still matches and its errors do not exceed the delivered summary.
-
-A new run, changed kernel status, higher error count, invalid receipt, unknown state, or lock failure passes through. There is no arbitrary timeout that lets a delayed monitor revive the same duplicate. Failure to save history or deliver the Plus notification does not create a delivered-summary receipt. Existing notifications are historical; this affects subsequent processing. Live Unraid acceptance remains separate.
+A new run, changed kernel result, higher error count, invalid receipt, unknown state, lock failure, or unverified delivery leaves native fallback available. Mail and notification agents lack equivalent delivery evidence, so their native alerts remain eligible. The installer restores the original notifier on removal.
 
 ## Diagnose a mismatch
 

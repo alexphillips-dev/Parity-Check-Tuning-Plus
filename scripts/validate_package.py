@@ -7,10 +7,14 @@ PLUGIN = 'parity.check.tuning.plus'
 def validate_members(members):
     roots = (f'usr/local/emhttp/plugins/{PLUGIN}', 'usr/local/emhttp/languages')
     ancestors = {'usr','usr/local','usr/local/emhttp','usr/local/emhttp/plugins'}
+    seen = set()
     for member in members:
         path = PurePosixPath(member.name)
-        if member.name in ('.','./','/') or path.is_absolute() or '..' in path.parts:
+        if member.name in ('.','./','/') or path.is_absolute() or '..' in path.parts or path.as_posix() != member.name:
             raise ValueError(f'Unsafe archive path: {member.name}')
+        if member.name in seen:
+            raise ValueError(f'Duplicate archive entry: {member.name}')
+        seen.add(member.name)
         if member.name not in ancestors and not any(member.name == root or member.name.startswith(root+'/') for root in roots):
             raise ValueError(f'Archive changes an unrelated host path: {member.name}')
         if not (member.isfile() or member.isdir()):

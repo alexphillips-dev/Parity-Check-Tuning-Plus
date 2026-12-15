@@ -1,5 +1,15 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.15.01
+
+All 211 Linux/WSL tests passed without skips. The tests cover delayed and unrelated terminal results, completion shutdown identity, History retries across later starts, and stale pause ownership. They also cover Assistant start capture and stops, malformed temperature records, live backup-worker checks, missed Custom edges, time-zone alignment, monitor cadence, damaged settings recovery, failed CLI transitions, and native fallback when browser delivery is unverified. Installer fixtures cover foreign CLI and orphaned backups, partial rollback, updates, channel switches, and restoration. Packaging tests reject unexpected or linked inputs and duplicate archive entries. Direct HTTP requests to CLI endpoints return HTTP 404 in the PHP web fixture.
+
+Chromium passed 226 page and route cases and 945 native-grid layouts, including shared PHP and browser validation cases, translated help, native controls, locale aliases, RTL, and mobile layouts. The 602 original-plugin comparisons, 42 offline catalogs with 341 messages each, 19 PHP and page syntax checks, runtime references, issue forms, and documentation checks passed.
+
+Windows and Linux builds matched for all five distribution files. The 119-file development archive has SHA256 `adaaa2688c60697690e74a97a666d0c17787e3974fa0e05da9bad2f68b1d649e`.
+
+Physical Unraid installation and removal, native driver timing, actual backup and notification delivery, sensor and power behavior, reboots, and cron behavior across DST still need live-host acceptance. The fixture suite uses isolated native-file substitutes and synthetic commands.
+
 ## Development release 2026.12.05.03
 
 All 186 Linux/WSL tests passed. The regressions replay cooling or lost sensor data during the shutdown warning, explicit pauses across schedule and restart events, overlapping thermal and manual holds, failed and interrupted settings activation, and observation of Assistant stop and History wait results. Synthetic install, upgrade, removal, channel, native notification fallback, and legacy progress cases also passed.

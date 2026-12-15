@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$s বাতিল
-%s cancel request sent %s=%1$s বাতিলের অনুরোধ পাঠানো হয়েছে %2$s
 %s no longer running=%1$s আর চলছে না
 %s running=%1$s চলমান
 %s started=%1$s শুরু
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=অ্যাকশন
 Aligned start sector=প্রান্তিককৃত স্টার্ট সেক্টর
 All=সব
-All array drives below temperature threshold for a Pause=একটি বিরতির জন্য তাপমাত্রা থ্রেশহোল্ডের নিচে সমস্ত অ্যারে ড্রাইভ
 Analyze results from an array operation=একটি অ্যারে অপারেশন থেকে ফলাফল বিশ্লেষণ
 Appears to be a %s array operation=একটি %1$s অ্যারে অপারেশন বলে মনে হচ্ছে৷
 Apply=আবেদন করুন
@@ -27,9 +25,6 @@ Array must be started to use this assistant=এই সহকারী ব্য�
 Array not yet started=অ্যারে এখনও শুরু হয়নি
 Array operation completed=অ্যারে অপারেশন সম্পন্ন হয়েছে
 Array operation not resumed - outside increment window=অ্যারে অপারেশন পুনরায় শুরু হয়নি - বৃদ্ধি উইন্ডোর বাইরে
-Array operation paused but drives not cooled enough to resume=অ্যারে অপারেশন বিরাম দেওয়া হয়েছে কিন্তু ড্রাইভগুলি পুনরায় শুরু করার জন্য যথেষ্ট ঠান্ডা হয়নি৷
-Array operation paused but not for temperature related reason=অ্যারে অপারেশন থামানো হয়েছে কিন্তু তাপমাত্রা সম্পর্কিত কারণে নয়
-Array operation paused with some drives still too hot to resume=কিছু ড্রাইভের সাথে অ্যারে অপারেশন বিরাম দেওয়া হয়েছে এখনও আবার শুরু করার জন্য খুব গরম৷
 Array operation restarted=অ্যারে অপারেশন পুনরায় আরম্ভ করা হয়েছে
 Array operation will not be restarted=অ্যারে অপারেশন পুনরায় আরম্ভ করা হবে না
 Array shutdown=অ্যারে শাটডাউন
@@ -56,10 +51,8 @@ Command Line was=কমান্ড লাইন ছিল
 Completed partial check %s=সম্পূর্ণ আংশিক চেক (%1$s)
 Configuration=কনফিগারেশন
 Correcting=সংশোধন করছে
-Created cron entry for %s interval monitoring=%1$s ব্যবধান পর্যবেক্ষণের জন্য ক্রোন এন্ট্রি তৈরি করা হয়েছে
-Created cron entry for scheduled pause and resume=নির্ধারিত বিরতি এবং জীবনবৃত্তান্তের জন্য ক্রন এন্ট্রি তৈরি করা হয়েছে
-Critical=সমালোচনামূলক
 Custom=কাস্টম
+Custom Pause and Resume schedules must never occur in the same minute=কাস্টম বিরতি এবং পুনরায় শুরু করার সময়সূচী একই মিনিটে কখনই ঘটতে হবে না।
 Daily=দৈনিক
 Data-Rebuild=ডেটা-পুনঃনির্মাণ
 Date=তারিখ
@@ -89,6 +82,7 @@ End point for check=চেকের জন্য শেষ পয়েন্ট
 Error=ত্রুটি
 Error in custom entry=কাস্টম এন্ট্রিতে ত্রুটি
 Errors=ত্রুটি
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=ফ্ল্যাশ লগিং বৃদ্ধি ফ্ল্যাশ ড্রাইভে লিখিত. প্লাস বর্তমান লগ এবং একটি ঘোরানো লগ রাখে। ডায়াগনস্টিকস সংগ্রহ করার সময় শুধুমাত্র ফ্ল্যাশ লগিং ব্যবহার করুন।
 Flash only=শুধুমাত্র ফ্ল্যাশ
 Following drives overheated=নিম্নলিখিত ড্রাইভ অতিরিক্ত উত্তপ্ত
 Friday=শুক্রবার
@@ -108,7 +102,6 @@ Last Assistant result=সর্বশেষ সহকারী ফলাফল
 Last observed sector=সর্বশেষ পর্যবেক্ষিত সেক্টর
 Last restart=শেষ রিস্টার্ট
 Loading schedule preview=সময়সূচীর পূর্বরূপ লোড হচ্ছে
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=ফ্ল্যাশ ড্রাইভে লগিং করার ফলে প্রচুর অতিরিক্ত লেখা হতে পারে যার ফলে এর জীবনকাল সংক্ষিপ্ত হতে পারে। আপনি যদি এই তথ্যে আগ্রহী না হন তবে এটি সক্রিয় ত্যাগ করবেন না। সতর্কতা: এই মুহুর্তে এই ফাইলটিকে চিরতরে বাড়তে বাধা দেওয়ার কোনও ব্যবস্থা নেই তাই এটি ম্যানুয়ালি পরিচালনা করা আপনার উপর নির্ভর করে।
 Manual=ম্যানুয়াল
 Manual pause=ম্যানুয়াল বিরতি
 Manually paused=ম্যানুয়ালি পজ করা হয়েছে
@@ -116,6 +109,8 @@ Manually resumed=ম্যানুয়ালি আবার শুরু হ
 Method used to specify start and stop points=স্টার্ট এবং স্টপ পয়েন্ট নির্দিষ্ট করতে ব্যবহৃত পদ্ধতি
 Monday=সোমবার
 Native array state unavailable=নেটিভ অ্যারে অবস্থা অনুপলব্ধ৷
+Native command did not reach the requested state=নেটিভ কমান্ড অনুরোধ করা অবস্থায় পৌঁছায়নি
+Native start accepted, awaiting confirmation=নেটিভ শুরু গৃহীত, নিশ্চিতকরণের অপেক্ষায়
 Next scheduled window=পরবর্তী নির্ধারিত উইন্ডো
 No.=না
 No Parity disk present=প্যারিটি ডিস্ক নেই
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=প্যারিট
 Only able to start a Read-Check due to number of disabled drives=অক্ষম ড্রাইভের সংখ্যার কারণে শুধুমাত্র একটি রিড-চেক শুরু করতে সক্ষম
 Option not currently recognized=বিকল্পটি বর্তমানে স্বীকৃত নয়
 Outcome=ফলাফল
-Outside increment scheguled time=নির্ধারিত সময়ের বাইরে বৃদ্ধি
 Outside the increment window=ইনক্রিমেন্ট উইন্ডোর বাইরে
 Outside time slot for running operation type=অপারেশন টাইপ চালানোর জন্য বাইরের সময় স্লট
-Outside times for increments so not resuming=ইনক্রিমেন্টের জন্য বাইরের সময় তাই পুনরায় শুরু করা হচ্ছে না
 PAUSED=বিরাম দেওয়া হয়েছে
 Parity Check=প্যারিটি চেক
 Parity Check Tuning Plus logging=Parity Check Tuning Plus লগিং
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=অ্যাপ�
 Pause array operations while mover running=মুভার চলাকালীন অ্যারে অপারেশনগুলিকে বিরতি দিন
 Pause owner=বিরাম মালিক
 Pause owner unavailable=পজ মালিক অনুপলব্ধ
-Pause request=অনুরোধ বিরতি
 Paused=বিরতি দেওয়া হয়েছে
 Pausing Automatic parity check configured=পজ করা স্বয়ংক্রিয় প্যারিটি চেক কনফিগার করা হয়েছে৷
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=একটি অপরিষ্কার শাটডাউনের পরে একটি স্বয়ংক্রিয় প্যারিটি চেক পজ করা সময় বৃদ্ধি করার আগে আপনি নিশ্চিত হতে পারেন যে প্যারিটি এখনও বৈধ যাতে একটি অক্ষম ডিস্ক থেকে পুনরুদ্ধার করা ডেটা দুর্নীতি বা ডেটা ক্ষতি ছাড়াই কাজ করতে পারে৷  শুধুমাত্র এই বিকল্পটি ব্যবহার করুন যদি আপনি প্রাইম টাইম চলাকালীন এই ধরনের চেকের কার্যকারিতা পেনাল্টি বহন করতে না পারেন।
@@ -198,8 +190,6 @@ Resume %s=পুনঃসূচনা %1$s
 Resume a paused array operation=একটি বিরাম দেওয়া অ্যারে অপারেশন পুনরায় শুরু করুন৷
 Resume an array operation at=এ একটি অ্যারে অপারেশন পুনরায় শুরু করুন
 Resume array operations on next array start=পরবর্তী অ্যারে শুরুতে অ্যারে অপারেশন পুনরায় শুরু করুন
-Resume ignored as paused because background task running=ব্যাকগ্রাউন্ড টাস্ক চলমান থাকার কারণে পুনঃসূচনা বিরাম দেওয়া হিসাবে উপেক্ষা করা হয়েছে
-Resume request=অনুরোধ পুনরায় শুরু করুন
 Resumed=আবার শুরু হয়েছে
 Runtime=রানটাইম
 Saturday=শনিবার
@@ -220,7 +210,6 @@ Settings reset to default values=সেটিংস ডিফল্ট মান
 Settings saved and schedule activated=সেটিংস সংরক্ষিত এবং সময়সূচী সক্রিয়
 Show Sector Numbers=সেক্টর নম্বর দেখান
 Show the status of a running parity check=চলমান সমতা চেকের অবস্থা দেখান
-Shutdown=শাটডাউন
 Shutdown aborted=শাটডাউন বাতিল করা হয়েছে
 Shutdown server at=শাটডাউন সার্ভার এ
 Shutdown server when array operation completes=অ্যারে অপারেশন সম্পূর্ণ হলে সার্ভার বন্ধ করুন
@@ -232,25 +221,20 @@ Start a correcting parity check=একটি সংশোধন সমতা চ
 Start a non-correcting parity check=একটি অ-সংশোধিত সমতা চেক শুরু করুন
 Start a parity check with scheduled settings=নির্ধারিত সেটিংস সহ একটি সমতা পরীক্ষা শুরু করুন
 Start a partial parity check=একটি আংশিক সমতা পরীক্ষা শুরু করুন
-Start array issued via Command Line=কমান্ড লাইনের মাধ্যমে জারি করা স্টার্ট অ্যারে
 Start point for check=চেকের জন্য স্টার্ট পয়েন্ট
 Start the array=অ্যারে শুরু করুন
 Start the array and wait for other array operations to finish=অ্যারে শুরু করুন এবং অন্যান্য অ্যারে অপারেশন শেষ হওয়ার জন্য অপেক্ষা করুন
 Starting Shutdown=শাটডাউন শুরু হচ্ছে
 Status=স্ট্যাটাস
-Stop array issued via Command Line=কমান্ড লাইনের মাধ্যমে জারি করা স্টপ অ্যারে
 Stop the array=অ্যারে বন্ধ করুন
 Sunday=রবিবার
-Suppressed built-in %s started notification=চাপা বিল্ট-ইন %1$s শুরু করা বিজ্ঞপ্তি
 Syslog and Flash=Syslog এবং Flash
 Syslog only=শুধুমাত্র Syslog
 System crashed=সিস্টেম ক্র্যাশ হয়েছে
 Temperature=তাপমাত্রা
 Temperature Pause and Resume=তাপমাত্রা বিরতি এবং পুনরায় শুরু?
-Temperature monitoring switched off=তাপমাত্রা পর্যবেক্ষণ বন্ধ করা হয়েছে
 Testing=টেস্টিং
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=টেস্টিং মোড সাধারণত প্লাগইন লেখক দ্বারা বা প্লাগইনে একটি সন্দেহজনক বাগ প্রমাণ সংগ্রহ করার সময় ব্যবহার করা হয়। টেস্টিং মোডটি খুব ভার্বোস এবং প্রচুর অতিরিক্ত লগ এন্ট্রি তৈরি করে তাই আপনি এটি সক্রিয় করতে চান না যদি না এটি সত্যিই প্রয়োজনীয় হয়৷
-The Pause and Resume custom times cannot be identical=বিরতি এবং পুনরায় শুরু কাস্টম সময় অভিন্ন হতে পারে না.
 The Pause and Resume times cannot be identical=বিরতি এবং পুনরায় শুরু করার সময়গুলি অভিন্ন হতে পারে না।
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=বিরতি এবং পুনরায় শুরু করার সময়গুলি 12 ঘন্টার বেশি সময় বৃদ্ধি করবে যা অস্বাভাবিক।  আপনি কি নিশ্চিত যে আপনি এই সঠিক পথ কাছাকাছি?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=তাপ সম্পর্কিত বিরতি এবং পুনঃসূচনা সঠিকভাবে কাজ করার জন্য পুনঃসূচনা মান অবশ্যই বিরতি একের চেয়ে বেশি হতে হবে কারণ পছন্দসই তাপমাত্রা গণনা করার সময় উভয়ই ডিস্ক তাপমাত্রা সতর্কতা মান থেকে বিয়োগ করা হয়।
@@ -280,17 +264,15 @@ Version=সংস্করণ
 Versions Unraid %s, Plugin %s=সংস্করণ: Unraid %1$s, প্লাগইন %2$s
 Waiting=অপেক্ষা করছে
 Waiting for=অপেক্ষা করছে
-Warning=সতর্কতা
 Wednesday=বুধবার
 Weekly=সাপ্তাহিক
 Write Corrections to Parity=প্যারিটিতে সংশোধন লিখুন
 Write current settings to syslog=syslog এ বর্তমান সেটিংস লিখুন
 Yes.=হ্যাঁ
 :parityProblemsPlus_check_plug:
-> আপনি যখন **চেক** ক্লিক করেন তখন একটি আংশিক চেক শুরু হয়
-> অন্তত আপনার নির্দিষ্ট করা শুরু এবং শেষ পয়েন্টগুলি কভার করবে। এটি একটি সংশোধন চেক হবে
-> যদি **সংশোধন লিখতে** বিকল্পটি **হ্যাঁ** সেট করা থাকে, এবং অন্যথায় একটি পঠন-নিরীক্ষা করুন।
-> মনে রাখবেন যে এই চেকটি ন্যূনতম 1 মিনিটের জন্য চলবে, এমনকি যদি আপনি খুব কম সংখ্যক সেক্টর চেক করতে চান তা উল্লেখ করেন।
+> **চেক** নির্দিষ্ট এন্ডপয়েন্টের মাধ্যমে সারিবদ্ধ স্টার্ট সেক্টর থেকে একটি আংশিক চেকের অনুরোধ করে। সমতা সংশোধন লিখতে **সংশোধন লিখুন** কে **হ্যাঁ** সেট করুন।
+>
+> প্লাস মালিকানা নেওয়ার আগে নেটিভ স্টার্ট যাচাই করে এবং আংশিক মনিটর ব্যবধানে অগ্রগতি পরীক্ষা করে। প্লাস এটি বন্ধ করার আগে একটি নিশ্চিত চেক অনুরোধ করা শেষ পাস করতে পারে।
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Yes.=হ্যাঁ
 :end
 
 :parity_tuning_plus_complete_plug:
-> যদি **হ্যাঁ** সেট করা থাকে তাহলে বর্তমান অ্যারে অপারেশন সম্পূর্ণ হলে স্বয়ংক্রিয়ভাবে সার্ভারের একটি পরিপাটি শাটডাউন শুরু হবে।
+> ট্র্যাক করা অ্যারে অপারেশন সফলভাবে শেষ হওয়ার পরে একটি আকর্ষণীয় শাটডাউন অনুরোধ করতে এই বিকল্পটিকে **হ্যাঁ** এ সেট করুন৷ প্লাস সামঞ্জস্যপূর্ণ নেটিভ ফলাফলের জন্য অপেক্ষা করে এবং এটি বন্ধ হওয়ার সতর্ক করার আগে ইতিহাস সংরক্ষণ করে।
 >
-> এই বিকল্পটি শুধুমাত্র এমন একটি সার্ভারে ব্যবহারের সম্ভাবনা রয়েছে যা বেশিরভাগ সময় বন্ধ থাকে কারণ এটি ব্যাকআপের উদ্দেশ্যে ব্যবহার করা হয়। ধারণাটি হল যে আপনি অ্যারে অপারেশন শুরু করতে পারেন (হয় ম্যানুয়ালি বা একটি সময়সূচীর মাধ্যমে) এবং তারপর অ্যারে অপারেশনটি সম্পূর্ণ হতে কতক্ষণ সময় লাগবে তা না জেনেই সার্ভারটিকে নিজেই পাওয়ার ডাউন করতে ছেড়ে দিন।
+> প্লাস সতর্কতার পরে আবার সেটিং এবং নেটিভ অপারেশন চেক করে। একটি নতুন ক্রিয়াকলাপ, একটি বাতিলকরণ, বা একটি ত্রুটি সমাপ্তি শাটডাউন প্রতিরোধ করে৷
 >
-> যখন এটি সনাক্ত করা হয় যে আপনি এই বিকল্পটি সেট করেছেন এবং একটি অ্যারে অপারেশন চলছে তখন একটি বিজ্ঞপ্তি উত্থাপিত হয় যে শাটডাউন ঘটবে। একটি নিরাপত্তা পরিমাপ হিসাবে যদি এই বিকল্পটি প্রাথমিকভাবে অ্যারে অপারেশনের শুরুতে সেট করা হয়, কিন্তু শেষ হওয়ার আগে সেট না করা হয় তাহলে শাটডাউনটি বাতিল করা হবে।
->
->**সতর্কতা:** শাটডাউন শুরু হওয়ার আগে অ্যারে অপারেশন শেষ হওয়ার সময় সার্ভারে অন্য কোনো কার্যকলাপ চলছে কিনা তা দেখার জন্য কোনো চেক করা হয়নি
+> **সতর্কতা:** এই বিকল্পটি অন্যান্য সার্ভার কাজের চাপের জন্য পরীক্ষা করে না।
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Yes.=হ্যাঁ
 >
 > স্বাভাবিক ক্রিয়াকলাপে এটি প্রত্যাশিত যে **দৈনিক** বিকল্পটি এমন একটি হবে যা বেশিরভাগ ব্যবহারকারী ব্যবহার করতে চাইবে তাই এটি ডিফল্ট। যারা কদাচিৎ চেক করেন তাদের জন্য একটি **সাপ্তাহিক** বিকল্পও রয়েছে।
 >
-> অন্যান্য ফ্রিকোয়েন্সি খুঁজছেন ব্যবহারকারীদের সমর্থন করার জন্য **কাস্টম** সময়সূচী সেট আপ করার বিকল্প রয়েছে যা বিরতি এবং পুনরায় শুরু করার সময়গুলির জন্য আরও জটিল সময়সূচীর অনুমতি দেবে। আপনি যখন এই বিকল্পটি ব্যবহার করেন তখন আপনাকে Linux দ্বারা ব্যবহৃত সময় নির্দিষ্ট করার বিকল্প দেওয়া হয়<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">ক্রন্টাব</a>উপযোগিতা
+> অন্যান্য ফ্রিকোয়েন্সি খুঁজছেন ব্যবহারকারীদের সমর্থন করার জন্য **কাস্টম** সময়সূচী সেট আপ করার বিকল্প রয়েছে যা বিরতি এবং পুনরায় শুরু করার সময়গুলির জন্য আরও জটিল সময়সূচীর অনুমতি দেবে। আপনি যখন এই বিকল্পটি ব্যবহার করেন তখন আপনাকে Linux দ্বারা ব্যবহৃত সময় নির্দিষ্ট করার বিকল্প দেওয়া হয় <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">ক্রন্টাব</a> ইউটিলিটি
+>
+> কাস্টম পজ এবং রিজিউম এক্সপ্রেশন একই মিনিটে কখনই ঘটবে না।
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Yes.=হ্যাঁ
 :end
 
 :parity_tuning_plus_logging_plug:
-> এন্ট্রিতে বিস্তারিত স্তর নিয়ন্ত্রণ করুন। এই প্লাগইন ব্যবহার করে যেকোন সমস্যা দেখা দিতে পারে ডিবাগ করার জন্য বিস্তারিত মাত্রা বাড়ানো যেতে পারে।
+> **মৌলিক** অপারেশন এবং ত্রুটি রিপোর্ট করে। **ডিবাগ** অভ্যন্তরীণ সিদ্ধান্ত যোগ করে। **পরীক্ষা** বিস্তারিত ডায়াগনস্টিক যোগ করে এবং ঘন ঘন বার্তা তৈরি করতে পারে।
 >
->এই প্লাগইন দ্বারা বার্তাগুলিকে চিহ্নিত করা হয় যে সেগুলি থেকে আসছে বলে দেখানো হয়েছে৷
->* **Parity Check Tuning Plus_**
->* **Parity Check Tuning Plus Assistant_**
->প্লাগইনের কোন অংশ বার্তাগুলি তৈরি করেছে তার উপর নির্ভর করে
->
->**মৌলিক** বিকল্প সেটের সাথে এগুলি শুধুমাত্র অল্প সংখ্যক বার্তা হবে যা নির্দেশ করে যে এই প্লাগইন কিছু পদক্ষেপ নিয়েছে বা একটি সম্ভাব্য ত্রুটির অবস্থা সনাক্ত করা হয়েছে।  সাধারণ ক্রিয়াকলাপে বেশিরভাগ ব্যবহারকারী এটাই চান।
->
->এই বিকল্পটিকে **ডিবাগ** এ সেট করার ফলে সিসলগে অতিরিক্ত এন্ট্রি লেখা হবে যা এই প্লাগইনটি চলাকালীন কী ঘটছে সে সম্পর্কে আরও তথ্য দেয়। তারা দেখায় কিভাবে প্লাগইন কাজ করছে অভ্যন্তরীণ অপারেশন কিছু. এই অতিরিক্ত এন্ট্রিগুলি এই সত্য দ্বারা চিহ্নিত করা হয় যে তাদের বার্তার শুরুতে **DEBUG** শব্দটি যুক্ত করা হবে। কিছু ব্যবহারকারী (বিশেষ করে যারা আগে এই প্লাগইনটি ব্যবহার করেননি) এই প্লাগইনটি কীভাবে কাজ করে সে সম্পর্কে আরও বিশদ দেখতে এটি ব্যবহার করতে পছন্দ করতে পারেন, তবে এটি আশা করা যায় না যে এই বিকল্পটি স্বাভাবিক চলমান অবস্থায় সক্রিয় থাকবে।
->
->অবশেষে **পরীক্ষা** এর একটি অতিরিক্ত সেটিং রয়েছে যা শুধুমাত্র বিকাশকারীর দ্বারা ব্যবহারের উদ্দেশ্যে কিন্তু সুবিধার জন্য এখানে রেখে দেওয়া হয়েছে। এটি syslog-এ আরও বেশি শব্দযুক্ত বার্তা লিখবে তবে এগুলি গড় ব্যবহারকারীর কাছে আকর্ষণীয় (বা এমনকি অর্থপূর্ণ) হওয়ার সম্ভাবনা নেই।  এই বার্তাগুলিতে বার্তার শুরুতে **TESTING** শব্দটি যোগ করা হবে। আপনাকে শুধুমাত্র এই স্তরের লগিং চালানো উচিত যদি আপনাকে বলা হয় কারণ আপনি সতর্ক না হলে এটি আপনার syslog দ্রুত পূরণ করতে পারে।
->
->প্লাগইন চলাকালীন যে কোনো সমস্যার সম্মুখীন হতে পারে তা নির্ণয়ের লক্ষ্যে নিম্ন স্তরের কিছু বিশদ বাদ দিয়ে প্লাগইন কার্যকলাপে তথ্য টাইপ বার্তা আউটপুট করে এমন কোনো মধ্যবর্তী বিকল্প চালু করা মূল্যবান কিনা সে বিষয়ে প্রতিক্রিয়া স্বাগত জানাই।
->
->আপনি যদি লগিংয়ের জন্য টেস্টিং মোড সেট করে থাকেন তাহলে আপনি কোথায় লগ বার্তা রেকর্ড করতে চান তা চয়ন করতে পারেন৷ ডিফল্ট হল স্ট্যান্ডার্ড সিস্টেম সিসলগ এবং এটি মৌলিক মোডে অনুমোদিত একমাত্র বিকল্প। সিসলগটি RAM এ রাখা হয় তাই ফ্ল্যাশ ড্রাইভে অতিরিক্ত লেখার কারণ হয় না।
->ডিবাগিং সমস্যাগুলিকে সহজতর করার জন্য তারপরে টেস্টিং মোডে আপনি syslog এর পরিবর্তে বা syslog ছাড়াও ফ্ল্যাশ ড্রাইভে বার্তাগুলি লগ করতে পারেন৷ ফলস্বরূপ parity.check.tuning.plus.log ফাইলটি ফ্ল্যাশ ড্রাইভে প্লাগইন ফোল্ডারে সংরক্ষণ করা হবে এবং বিকাশকারীকে এই ফাইলটি প্রদান করা আপনার সম্মুখীন হওয়া কোনো অপ্রত্যাশিত আচরণ নির্ণয় করতে সহায়তা করবে৷
+> সিস্টেম লগটি RAM এ রাখা হয়। টেস্টিং প্লাগইন ডিরেক্টরিতে একটি ফ্ল্যাশ লগ লিখতে পারে। প্লাস সেই লগটিকে 4 MiB এ ঘোরায় এবং একটি পূর্ববর্তী লগ রাখে। ডায়াগনস্টিকস সংগ্রহ করার সময় শুধুমাত্র ফ্ল্যাশ লগিং ব্যবহার করুন।
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Yes.=হ্যাঁ
 :end
 
 :parity_tuning_plus_manual_plug:
-> ম্যানুয়াল চেকগুলি হল যেগুলি আপনি মূল ট্যাবের **চেক** বোতামের মাধ্যমে শুরু করেছেন৷
+> আপনি যখন প্রধান ট্যাবে **চেক** ক্লিক করেন তখন ম্যানুয়াল পরীক্ষা শুরু হয়। প্লাসকে বিরতি দিতে এবং কনফিগার করা বৃদ্ধির সীমানায় ম্যানুয়াল চেক পুনরায় শুরু করতে এই বিকল্পটিকে **হ্যাঁ** এ সেট করুন।
 >
-> এটিকে **হ্যাঁ** এ সেট করুন যদি আপনি চান যে ম্যানুয়ালি শুরু করা চেকগুলিও ইনক্রিমেন্টে চালানো হোক?
->
-> এটা খুবই সম্ভব যে আপনি এই ধরনের একটি চেক কোনো বাধা ছাড়াই সম্পূর্ণ করতে চান এবং যদি তাই হয় তাহলে এই বিকল্পটিকে **না** এ সেট করে রাখুন।
-> এই বিকল্পটির সাথে **হ্যাঁ** সেট করা হলে আপনি যদি ম্যানুয়ালি মূল পৃষ্ঠা থেকে একটি চেক শুরু করেন এবং তারপরে ম্যানুয়ালি চেকটিকে বিরতি দেন, এর ফলে চেক সম্পূর্ণ না হওয়া পর্যন্ত নির্ধারিত সময়ের মধ্যে চেকটি বৃদ্ধি পাবে।
+> যদি আপনি নিজে চেকটি বিরতি দেন, আপনি স্পষ্টভাবে এটি পুনরায় শুরু না করা পর্যন্ত এটি বিরতি থাকবে। একটি সময়সূচী পরিবর্তন, কুলার ড্রাইভ, বা একটি ব্যাকগ্রাউন্ড টাস্কের সমাপ্তি আপনার ম্যানুয়াল বিরতি প্রকাশ করতে পারে না।
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Yes.=হ্যাঁ
 
 aborted=বাতিল
 action=কর্ম
-already paused=ইতিমধ্যে বিরতি দেওয়া হয়েছে
-already running=ইতিমধ্যে চলমান
 appears there is a running array operation but no Progress file yet created=দেখা যাচ্ছে একটি চলমান অ্যারে অপারেশন আছে কিন্তু কোন অগ্রগতি ফাইল এখনও তৈরি করা হয়নি
 appears to be a regular scheduled check=একটি নিয়মিত নির্ধারিত চেক বলে মনে হচ্ছে
 appears to be an unclean shutdown=একটি অপরিষ্কার শাটডাউন বলে মনে হচ্ছে
@@ -596,48 +559,35 @@ appears to be manual parity check=ম্যানুয়াল প্যার
 appears to be marked as automatic parity check=স্বয়ংক্রিয় সমতা চেক হিসাবে চিহ্নিত করা হয়েছে বলে মনে হচ্ছে
 appears to be marked as scheduled parity check=নির্ধারিত সমতা চেক হিসাবে চিহ্নিত করা হয়েছে বলে মনে হচ্ছে
 appears to be partial parity check=আংশিক সমতা চেক বলে মনে হচ্ছে
-array drives=অ্যারে ড্রাইভ
 automatic=স্বয়ংক্রিয়
 backup=ব্যাকআপ
 below critical disk temperature threshold=গুরুত্বপূর্ণ ডিস্ক তাপমাত্রা থ্রেশহোল্ডের নিচে
 below warning disk temperature threshold=সতর্কতা ডিস্ক তাপমাত্রা থ্রেশহোল্ডের নিচে
 canceled=বাতিল
 completed=সম্পন্ন
-cool=শীতল
-critical=সমালোচনামূলক
 day=দিন
 detected=সনাক্ত করা হয়েছে
 detected that mdcmd had been called from %s with command %s=সনাক্ত করা হয়েছে যে mdcmd কে %1$s থেকে %2$s কমান্ড সহ কল করা হয়েছে
-disabled=অক্ষম
 does not appear to be an unclean shutdown=একটি অপরিষ্কার শাটডাউন বলে মনে হচ্ছে না
-drive temperature limits=ড্রাইভ তাপমাত্রা সীমা
 entry in %s format=%1$s বিন্যাসে প্রবেশ
 errors=ত্রুটি
 exit code=প্রস্থান কোড
 finished=সমাপ্ত
-global temperature limits=বিশ্বব্যাপী তাপমাত্রা সীমা
-hot=গরম
 hr=ঘন্টা
-idle=নিষ্ক্রিয়
 manual=ম্যানুয়াল
 min=মিনিট
-minute=মিনিট
 mover=মুভার
 no action taken as appears restart outstanding=অসামান্য পুনঃসূচনা হিসাবে কোন পদক্ষেপ নেওয়া হয়নি
 no array operation in progress=কোনো অ্যারে অপারেশন চলছে
 not a parity check so always treat it as an automatic operation=প্যারিটি চেক নয় তাই সর্বদা এটিকে একটি স্বয়ংক্রিয় অপারেশন হিসাবে বিবেচনা করুন
 operation was paused when reboot initiated so pause it immediately=রিবুট শুরু করার সময় অপারেশন বিরাম দেওয়া হয়েছিল তাই অবিলম্বে এটি বিরাম দিন
-past size=অতীত আকার
 paused=বিরতি দেওয়া
 percent=শতাংশ
-plugin temperature settings=প্লাগইন তাপমাত্রা সেটিংস
 running=চলমান
 scheduled=নির্ধারিত
 sec=সেকেন্ড
 sector=সেক্টর
-spundown=spundown
 trigger unknown - assume manual=ট্রিগার অজানা - ম্যানুয়াল অনুমান
 unknown=অজানা
 using scheduled mode of %s=%1$s এর নির্ধারিত মোড ব্যবহার করে
-warm=উষ্ণ
 where action is one of=যেখানে কর্ম একটি

@@ -1,5 +1,6 @@
 """Channel isolation, immutable package identity, and failure-before-write checks."""
 import hashlib
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -18,12 +19,10 @@ class Channels(unittest.TestCase):
         self.manifest.write_bytes((packaging.ROOT/self.manifest.name).read_bytes())
         for name in ['LICENSE','NOTICE','paritychecktuningplus.txt']:
             shutil.copyfile(packaging.ROOT/name,self.root/name)
-        source = self.root/'source/usr/local/emhttp/plugins'/packaging.PLUGIN
-        source.mkdir(parents=True)
-        (source/'default.cfg').write_text('fixture="unchanged"\n')
+        shutil.copytree(packaging.ROOT/'source',self.root/'source')
 
     def snapshot(self):
-        return {p.relative_to(self.root).as_posix():p.read_bytes() if p.is_file() else None
+        return {p.relative_to(self.root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
                 for p in self.root.rglob('*')}
 
     def test_channel_build_matrix_preserves_package_scripts_version_and_history(self):
@@ -88,4 +87,29 @@ class Channels(unittest.TestCase):
         before = self.snapshot()
         with self.assertRaises(ValueError):
             packaging.build('preview',root=self.root)
+        self.assertEqual(self.snapshot(),before)
+
+    def test_unapproved_source_file_cannot_become_a_package_member(self):
+        extra = self.root/'source'/packaging.PLUGIN_PATH/'local-notes.txt'
+        extra.write_text('synthetic unpublished input\n')
+        (self.root/'build').mkdir()
+        (self.root/'build/package.lock').touch()
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError,'outside the package inventory'):
+            packaging.build('dev',root=self.root)
+        self.assertEqual(self.snapshot(),before)
+
+    @unittest.skipUnless(os.name=='posix','Requires symlinks')
+    def test_allowed_source_path_cannot_link_to_bytes_outside_candidate(self):
+        target = self.root/'source'/packaging.PLUGIN_PATH/'default.cfg'
+        external = self.root/'host-file'
+        external.write_bytes(target.read_bytes())
+        target.unlink()
+        target.symlink_to(external)
+        (self.root/'build').mkdir()
+        (self.root/'build/package.lock').touch()
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError,'Package input is a link'):
+            packaging.build('dev',root=self.root)
+        self.assertTrue(target.is_symlink())
         self.assertEqual(self.snapshot(),before)

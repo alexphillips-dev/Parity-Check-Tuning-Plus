@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sरद्द कर दिया गया
-%s cancel request sent %s=%1$sरद्द अनुरोध भेजा गया%2$s
 %s no longer running=%1$sअब नहीं चल रहा
 %s running=%1$sचल रहा है
 %s started=%1$s शुरू हुआ
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=कार्रवाई
 Aligned start sector=संरेखित प्रारंभ क्षेत्र
 All=सब
-All array drives below temperature threshold for a Pause=सभी ऐरे एक ठहराव के लिए तापमान सीमा से नीचे ड्राइव करते हैं
 Analyze results from an array operation=किसी सरणी ऑपरेशन से परिणामों का विश्लेषण करें
 Appears to be a %s array operation=ऐसा प्रतीत होता है कि ए%1$sसरणी संचालन
 Apply=आवेदन करें
@@ -27,9 +25,6 @@ Array must be started to use this assistant=इस सहायक का उप
 Array not yet started=सरणी अभी तक शुरू नहीं हुई है
 Array operation completed=सारणी संचालन पूरा हुआ
 Array operation not resumed - outside increment window=ऐरे ऑपरेशन फिर से शुरू नहीं हुआ - वेतन वृद्धि विंडो के बाहर
-Array operation paused but drives not cooled enough to resume=ऐरे ऑपरेशन रुका हुआ है लेकिन ड्राइव फिर से शुरू करने के लिए पर्याप्त रूप से ठंडा नहीं हुआ है
-Array operation paused but not for temperature related reason=ऐरे ऑपरेशन रुका हुआ है लेकिन तापमान संबंधी कारण से नहीं
-Array operation paused with some drives still too hot to resume=ऐरे ऑपरेशन रुका हुआ है क्योंकि कुछ ड्राइव अभी भी फिर से शुरू करने के लिए बहुत गर्म हैं
 Array operation restarted=सारणी संचालन पुनः प्रारंभ हुआ
 Array operation will not be restarted=ऐरे ऑपरेशन पुनः आरंभ नहीं किया जाएगा
 Array shutdown=ऐरे शटडाउन
@@ -56,10 +51,8 @@ Command Line was=कमांड लाइन थी
 Completed partial check %s=पूर्ण आंशिक जाँच (%1$s)
 Configuration=विन्यास
 Correcting=सुधारना
-Created cron entry for %s interval monitoring=के लिए क्रॉन प्रविष्टि बनाई गई%1$sअंतराल निगरानी
-Created cron entry for scheduled pause and resume=निर्धारित विराम और बायोडाटा के लिए क्रॉन प्रविष्टि बनाई गई
-Critical=गंभीर
 Custom=कस्टम
+Custom Pause and Resume schedules must never occur in the same minute=कस्टम पॉज़ और रेज़्युमे शेड्यूल कभी भी एक ही मिनट में नहीं होने चाहिए।
 Daily=दैनिक
 Data-Rebuild=डेटा-पुनर्निर्माण
 Date=दिनांक
@@ -89,6 +82,7 @@ End point for check=जाँच के लिए अंतिम बिंद�
 Error=त्रुटि
 Error in custom entry=कस्टम प्रविष्टि में त्रुटि
 Errors=त्रुटियाँ
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=फ़्लैश लॉगिंग से फ़्लैश ड्राइव पर लेखन बढ़ता है। साथ ही वर्तमान लॉग और एक घुमाया गया लॉग रखता है। डायग्नोस्टिक्स एकत्र करते समय केवल फ़्लैश लॉगिंग का उपयोग करें।
 Flash only=केवल फ्लैश
 Following drives overheated=निम्नलिखित ड्राइव ज़्यादा गरम हो गईं
 Friday=शुक्रवार
@@ -108,7 +102,6 @@ Last Assistant result=अंतिम सहायक परिणाम
 Last observed sector=अंतिम बार देखा गया सेक्टर
 Last restart=अंतिम पुनरारंभ
 Loading schedule preview=शेड्यूल पूर्वावलोकन लोड हो रहा है
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=फ्लैश ड्राइव में लॉगिंग करने से बहुत अधिक अतिरिक्त लेखन हो सकता है जिससे संभावित रूप से इसका जीवनकाल छोटा हो सकता है। यदि आपको इस जानकारी में रुचि नहीं है तो इसे सक्रिय न छोड़ें। सावधानी: फिलहाल इस फ़ाइल को हमेशा के लिए बढ़ने से रोकने की कोई व्यवस्था नहीं है, इसलिए इसे मैन्युअल रूप से प्रबंधित करना आपके ऊपर है।
 Manual=मैनुअल
 Manual pause=मैन्युअल विराम
 Manually paused=मैन्युअल रूप से रोका गया
@@ -116,6 +109,8 @@ Manually resumed=मैन्युअल रूप से फिर से श�
 Method used to specify start and stop points=प्रारंभ और समाप्ति बिंदु निर्दिष्ट करने के लिए उपयोग की जाने वाली विधि
 Monday=सोमवार
 Native array state unavailable=मूल सरणी स्थिति अनुपलब्ध
+Native command did not reach the requested state=मूल आदेश अनुरोधित स्थिति तक नहीं पहुंचा
+Native start accepted, awaiting confirmation=मूल प्रारंभ स्वीकार किया गया, पुष्टि की प्रतीक्षा है
 Next scheduled window=अगली शेड्यूल विंडो
 No.=नहीं
 No Parity disk present=कोई पैरिटी डिस्क मौजूद नहीं है
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=केवल री�
 Only able to start a Read-Check due to number of disabled drives=केवल अक्षम ड्राइव की संख्या के कारण रीड-चेक प्रारंभ करने में सक्षम
 Option not currently recognized=विकल्प फिलहाल पहचाना नहीं गया
 Outcome=परिणाम
-Outside increment scheguled time=बाहर वेतन वृद्धि निर्धारित समय
 Outside the increment window=वेतन वृद्धि विंडो के बाहर
 Outside time slot for running operation type=ऑपरेशन प्रकार चलाने के लिए बाहरी समय स्लॉट
-Outside times for increments so not resuming=वेतन वृद्धि के लिए बाहर का समय है इसलिए फिर से शुरू नहीं कर रहा हूं
 PAUSED=रोका गया
 Parity Check=समता जाँच
 Parity Check Tuning Plus logging=Parity Check Tuning Plusलॉगिंग
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=ऐपडेट�
 Pause array operations while mover running=मूवर चलने के दौरान सरणी संचालन रोकें
 Pause owner=स्वामी को रोकें
 Pause owner unavailable=रोकें स्वामी अनुपलब्ध
-Pause request=अनुरोध रोकें
 Paused=रुका हुआ
 Pausing Automatic parity check configured=स्वचालित समता जाँच को रोकना कॉन्फ़िगर किया गया
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=अशुद्ध शटडाउन के बाद स्वचालित समता जांच को रोकने से समय बढ़ जाता है, इससे पहले कि आप आश्वस्त हो सकें कि समता अभी भी वैध है, ताकि अक्षम डिस्क से पुनर्प्राप्ति डेटा भ्रष्टाचार या डेटा हानि के बिना काम करने की संभावना हो।  इस विकल्प का उपयोग केवल तभी करें जब आप प्राइम टाइम के दौरान होने वाले ऐसे चेकों के निष्पादन दंड का भुगतान नहीं कर सकते।
@@ -198,8 +190,6 @@ Resume %s=बायोडाटा%1$s
 Resume a paused array operation=रुके हुए ऐरे ऑपरेशन को फिर से शुरू करें
 Resume an array operation at=पर एक सरणी ऑपरेशन फिर से शुरू करें
 Resume array operations on next array start=अगली सरणी प्रारंभ पर सरणी संचालन फिर से शुरू करें
-Resume ignored as paused because background task running=पृष्ठभूमि कार्य चलने के कारण रोके गए के रूप में फिर से शुरू को नजरअंदाज कर दिया गया
-Resume request=अनुरोध फिर से शुरू करें
 Resumed=फिर से शुरू किया गया
 Runtime=रनटाइम
 Saturday=शनिवार
@@ -220,7 +210,6 @@ Settings reset to default values=सेटिंग्स डिफ़ॉल्�
 Settings saved and schedule activated=सेटिंग्स सहेजी गईं और शेड्यूल सक्रिय किया गया
 Show Sector Numbers=सेक्टर नंबर दिखाएँ
 Show the status of a running parity check=चालू समता जाँच की स्थिति दिखाएँ
-Shutdown=बंद
 Shutdown aborted=शटडाउन निरस्त किया गया
 Shutdown server at=पर सर्वर बंद करें
 Shutdown server when array operation completes=ऐरे ऑपरेशन पूरा होने पर सर्वर बंद करें
@@ -232,25 +221,20 @@ Start a correcting parity check=एक सुधारात्मक समत�
 Start a non-correcting parity check=एक गैर-सुधारात्मक समता जाँच प्रारंभ करें
 Start a parity check with scheduled settings=निर्धारित सेटिंग्स के साथ समता जांच प्रारंभ करें
 Start a partial parity check=आंशिक समता जाँच प्रारंभ करें
-Start array issued via Command Line=कमांड लाइन के माध्यम से जारी स्टार्ट ऐरे
 Start point for check=जांच के लिए प्रारंभ बिंदु
 Start the array=सरणी प्रारंभ करें
 Start the array and wait for other array operations to finish=सरणी प्रारंभ करें और अन्य सरणी परिचालन समाप्त होने तक प्रतीक्षा करें
 Starting Shutdown=शटडाउन प्रारंभ करना
 Status=स्थिति
-Stop array issued via Command Line=कमांड लाइन के माध्यम से स्टॉप ऐरे जारी किया गया
 Stop the array=सरणी बंद करो
 Sunday=रविवार
-Suppressed built-in %s started notification=अंतर्निहित दबा हुआ%1$sअधिसूचना शुरू की
 Syslog and Flash=सिसलॉग और फ़्लैश
 Syslog only=केवल सिसलॉग
 System crashed=सिस्टम क्रैश हो गया
 Temperature=तापमान
 Temperature Pause and Resume=तापमान रोकें और फिर से शुरू करें?
-Temperature monitoring switched off=तापमान की निगरानी बंद कर दी गई
 Testing=परीक्षण
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=परीक्षण मोड का उपयोग आम तौर पर केवल प्लगइन लेखक द्वारा या प्लगइन में किसी संदिग्ध बग के सबूत इकट्ठा करते समय किया जाता है। परीक्षण मोड बहुत क्रियात्मक है और बहुत सारी अतिरिक्त लॉग प्रविष्टियाँ उत्पन्न करता है इसलिए आप इसे तब तक सक्षम नहीं करना चाहेंगे जब तक यह वास्तव में आवश्यक न हो।
-The Pause and Resume custom times cannot be identical=रोकें और फिर से शुरू करें कस्टम समय समान नहीं हो सकते।
 The Pause and Resume times cannot be identical=रुकने और फिर से शुरू करने का समय समान नहीं हो सकता।
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=रुकने और फिर से शुरू करने का समय 12 घंटे से अधिक की वृद्धि अवधि देगा जो असामान्य है।  क्या आप आश्वस्त हैं कि आप ये सही तरीके से कर रहे हैं?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=गर्मी से संबंधित पॉज़ और रेज़्युमे के सही ढंग से काम करने के लिए रेज़्युमे का मूल्य पॉज़ वाले से अधिक होना चाहिए क्योंकि वांछित तापमान की गणना करते समय वे दोनों डिस्क तापमान चेतावनी मूल्य से घटा दिए जाते हैं।
@@ -280,17 +264,15 @@ Version=संस्करण
 Versions Unraid %s, Plugin %s=संस्करण:Unraid %1$s, प्लगइन%2$s
 Waiting=इंतज़ार कर रहा हूँ
 Waiting for=इंतज़ार कर रहा हूँ
-Warning=चेतावनी
 Wednesday=बुधवार
 Weekly=साप्ताहिक
 Write Corrections to Parity=समता में सुधार लिखें
 Write current settings to syslog=syslog में वर्तमान सेटिंग्स लिखें
 Yes.=हाँ
 :parityProblemsPlus_check_plug:
-> जब आप **चेक** पर क्लिक करते हैं तो आंशिक जांच शुरू हो जाती है
-> आपके द्वारा निर्दिष्ट कम से कम प्रारंभ और अंत बिंदुओं को कवर किया जाएगा। यह एक सुधारात्मक जांच होगी
-> यदि **सुधार लिखें** का विकल्प **हां** पर सेट है, और अन्यथा रीड-चेक करें।
-> ध्यान दें कि यह जांच कम से कम 1 मिनट तक चलेगी, भले ही आप जांच के लिए बहुत कम संख्या में सेक्टर निर्दिष्ट करें।
+> **चेक** निर्दिष्ट समापन बिंदु के माध्यम से संरेखित प्रारंभ क्षेत्र से आंशिक जांच का अनुरोध करता है। समता सुधार लिखने के लिए **सुधार लिखें** को **हां** पर सेट करें।
+>
+> प्लस स्वामित्व लेने से पहले मूल शुरुआत की पुष्टि करता है और आंशिक मॉनिटर अंतराल पर प्रगति की जांच करता है। प्लस द्वारा इसे रोकने से पहले एक पुष्टिकृत चेक अनुरोधित अंत को पार कर सकता है।
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Yes.=हाँ
 :end
 
 :parity_tuning_plus_complete_plug:
-> यदि **हाँ** पर सेट किया जाता है तो वर्तमान सरणी ऑपरेशन पूरा होने पर स्वचालित रूप से सर्वर का सुव्यवस्थित शटडाउन शुरू हो जाता है।
+> ट्रैक किए गए ऐरे ऑपरेशन के सफलतापूर्वक समाप्त होने के बाद एक शानदार शटडाउन का अनुरोध करने के लिए इस विकल्प को **हां** पर सेट करें। प्लस मिलान वाले मूल परिणाम की प्रतीक्षा करता है और बंद होने की चेतावनी देने से पहले इतिहास को सहेजता है।
 >
-> इस विकल्प का उपयोग केवल उस सर्वर पर होने की संभावना है जो अधिकांश समय बंद रहता है क्योंकि इसका उपयोग बैकअप उद्देश्यों जैसे कुछ के लिए किया जाता है। विचार यह है कि आप ऐरे ऑपरेशन शुरू कर सकते हैं (या तो मैन्युअल रूप से या एक शेड्यूल के माध्यम से) और फिर सर्वर को बंद करने के लिए छोड़ दें, बिना यह जाने कि ऐरे ऑपरेशन को पूरा होने में कितना समय लगेगा।
+> प्लस चेतावनी के बाद फिर से सेटिंग और मूल ऑपरेशन की जाँच करता है। एक नया ऑपरेशन, रद्दीकरण, या कोई त्रुटि पूर्णता बंद होने से रोकती है।
 >
-> जब यह पता चलता है कि आपके पास यह विकल्प सेट है और एक ऐरे ऑपरेशन प्रगति पर है तो एक अधिसूचना जारी की जाती है कि शटडाउन होगा। सुरक्षा उपाय के रूप में यदि यह विकल्प प्रारंभ में सरणी ऑपरेशन की शुरुआत में सेट किया गया है, लेकिन समाप्त होने से पहले अनसेट किया गया है तो शटडाउन निरस्त कर दिया जाएगा।
->
->**सावधानी:** यह देखने के लिए कोई जांच नहीं की जाती है कि शटडाउन शुरू होने से पहले एरे ऑपरेशन पूरा होने के समय सर्वर पर कोई अन्य गतिविधि चल रही है या नहीं
+> **सावधानी:** यह विकल्प अन्य सर्वर वर्कलोड की जाँच नहीं करता है।
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Yes.=हाँ
 >
 > सामान्य ऑपरेशन में यह उम्मीद की जाती है कि **दैनिक** विकल्प वह होगा जिसे अधिकांश उपयोगकर्ता उपयोग करना चाहेंगे, इसलिए यह डिफ़ॉल्ट है। जो लोग कम जांच कराते हैं उनके लिए **साप्ताहिक** विकल्प भी है।
 >
-> अन्य आवृत्तियों की तलाश करने वाले उपयोगकर्ताओं का समर्थन करने के लिए **कस्टम** शेड्यूल सेट करने का विकल्प है जो रुकने और फिर से शुरू करने के समय के लिए अधिक जटिल शेड्यूल की अनुमति देगा। जब आप इस विकल्प का उपयोग करते हैं तो आपको लिनक्स द्वारा उपयोग किए गए समय को निर्दिष्ट करने का विकल्प दिया जाता है<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>उपयोगिता.
+> अन्य आवृत्तियों की तलाश करने वाले उपयोगकर्ताओं की सहायता के लिए **कस्टम** शेड्यूल सेट करने का विकल्प है जो रुकने और फिर से शुरू करने के समय के लिए अधिक जटिल शेड्यूल की अनुमति देगा। जब आप इस विकल्प का उपयोग करते हैं तो आपको लिनक्स द्वारा उपयोग किए गए समय को निर्दिष्ट करने का विकल्प दिया जाता है <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> उपयोगिता.
+>
+> कस्टम पॉज़ और रेज़्युमे अभिव्यक्तियाँ कभी भी एक ही मिनट में नहीं होनी चाहिए।
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Yes.=हाँ
 :end
 
 :parity_tuning_plus_logging_plug:
-> प्रविष्टियों में विवरण के स्तर को नियंत्रित करें। इस प्लगइन का उपयोग करके आने वाली किसी भी समस्या को डीबग करने में सहायता के लिए विवरण के स्तर को बढ़ाया जा सकता है।
+> **बुनियादी** संचालन और त्रुटियों की रिपोर्ट करता है। **डीबग** आंतरिक निर्णय जोड़ता है। **परीक्षण** विस्तृत निदान जोड़ता है और लगातार संदेश उत्पन्न कर सकता है।
 >
->इस प्लगइन द्वारा संदेशों की पहचान इस तथ्य से की जाती है कि उन्हें कहां से आते हुए दिखाया गया है
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->यह इस पर निर्भर करता है कि प्लगइन के किस भाग ने संदेश उत्पन्न किए
->
->**बेसिक** विकल्प सेट के साथ ये केवल कुछ ही संदेश होंगे जो दर्शाते हैं कि इस प्लगइन ने कुछ कार्रवाई की है या संभावित त्रुटि स्थिति का पता चला है।  यह वही होगा जो अधिकांश उपयोगकर्ता सामान्य ऑपरेशन में चाहते हैं।
->
->इस विकल्प को **डीबग** पर सेट करने से syslog में अतिरिक्त प्रविष्टियाँ लिखी जाएंगी जो इस प्लगइन के चलने पर क्या हो रहा है, इसके बारे में अधिक जानकारी देंगी। वे दिखाते हैं कि प्लगइन कैसे काम कर रहा है, इसके कुछ आंतरिक संचालन कैसे होते हैं। इन अतिरिक्त प्रविष्टियों की पहचान इस तथ्य से की जाती है कि उनमें संदेशों की शुरुआत में **DEBUG** शब्द जोड़ा जाएगा। कुछ उपयोगकर्ता (विशेष रूप से जिन्होंने पहले इस प्लगइन का उपयोग नहीं किया है) यह प्लगइन कैसे संचालित होता है इसके बारे में अधिक विवरण देखने के लिए इसका उपयोग करना पसंद कर सकते हैं, लेकिन यह उम्मीद नहीं है कि यह विकल्प सामान्य रूप से चालू रहने पर सक्षम रहेगा।
->
->अंत में **परीक्षण** की एक अतिरिक्त सेटिंग है जो केवल डेवलपर द्वारा उपयोग के लिए है लेकिन सुविधा के लिए यहां छोड़ दी गई है। यह syslog पर और भी अधिक विस्तृत संदेश लिखेगा लेकिन ये औसत उपयोगकर्ता के लिए दिलचस्प (या सार्थक) होने की संभावना नहीं है।  इन संदेशों में संदेशों की शुरुआत में **TESTING** शब्द जोड़ा जाएगा। आपको इस स्तर की लॉगिंग केवल तभी चलानी चाहिए जब आपसे कहा गया हो क्योंकि यदि आप सावधान नहीं हैं तो यह आपके सिसलॉग को जल्दी से भर सकता है।
->
->फीडबैक का स्वागत है कि क्या किसी मध्यवर्ती विकल्प को पेश करना उचित है जो प्लगइन गतिविधि पर सूचना प्रकार के संदेशों को आउटपुट करता है, जबकि निचले स्तर के कुछ विवरणों को छोड़ दिया जाता है जिसका उद्देश्य प्लगइन चलने के दौरान आने वाली किसी भी समस्या का निदान करना है।
->
->यदि आपने लॉगिंग के लिए परीक्षण मोड सेट किया है तो आप चुन सकते हैं कि आप लॉग संदेशों को कहाँ रिकॉर्ड करना चाहते हैं। डिफ़ॉल्ट मानक सिस्टम syslog है और यह बेसिक मोड में अनुमत एकमात्र विकल्प है। सिसलॉग को रैम में रखा जाता है, इसलिए फ्लैश ड्राइव पर अत्यधिक लिखने का कारण नहीं बनता है।
->डिबगिंग समस्याओं को सुविधाजनक बनाने के लिए परीक्षण मोड में आप संदेशों को या तो syslog के बजाय या syslog के अतिरिक्त फ़्लैश ड्राइव पर लॉग कर सकते हैं। परिणामी parity.check.tuning.plus.log फ़ाइल फ़्लैश ड्राइव पर प्लगइन के फ़ोल्डर में संग्रहीत की जाएगी और डेवलपर को यह फ़ाइल प्रदान करने से आपके सामने आने वाले किसी भी अप्रत्याशित व्यवहार का निदान करने में मदद मिलेगी।
+> सिस्टम लॉग RAM में रखा जाता है। परीक्षण प्लगइन निर्देशिका में एक फ्लैश लॉग भी लिख सकता है। प्लस उस लॉग को 4 MiB पर घुमाता है और एक पिछला लॉग रखता है। डायग्नोस्टिक्स एकत्र करते समय केवल फ़्लैश लॉगिंग का उपयोग करें।
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Yes.=हाँ
 :end
 
 :parity_tuning_plus_manual_plug:
-> मैन्युअल जाँच वे हैं जिन्हें आपने मुख्य टैब पर **चेक** बटन के माध्यम से शुरू किया है।
+> जब आप मुख्य टैब पर **चेक** पर क्लिक करते हैं तो मैन्युअल जांच शुरू हो जाती है। प्लस को रुकने और कॉन्फ़िगर की गई वेतन वृद्धि सीमाओं पर मैन्युअल जांच फिर से शुरू करने के लिए इस विकल्प को **हां** पर सेट करें।
 >
-> यदि आप चाहते हैं कि मैन्युअल रूप से शुरू किए गए चेक भी वेतन वृद्धि में चलाए जाएं तो इसे **हां** पर सेट करें?
->
-> इसकी पूरी संभावना है कि आप चाहेंगे कि ऐसा चेक बिना किसी रुकावट के पूरा हो जाए और यदि ऐसा है तो इस विकल्प को **नहीं** पर सेट छोड़ दें।
-> इस विकल्प को **हां** पर सेट करने के बाद यदि आप मैन्युअल रूप से मुख्य पृष्ठ से चेक शुरू करते हैं और फिर मैन्युअल रूप से चेक को रोकते हैं, तो इसके परिणामस्वरूप चेक पूरा होने तक निर्धारित समय के बीच वृद्धि में चेक चलाया जाएगा।
+> यदि आप चेक को स्वयं रोकते हैं, तो यह तब तक रुका रहता है जब तक आप इसे स्पष्ट रूप से फिर से शुरू नहीं करते। शेड्यूल में बदलाव, कूलर ड्राइव, या पृष्ठभूमि कार्य का अंत आपके मैन्युअल विराम को जारी नहीं कर सकता है।
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Yes.=हाँ
 
 aborted=निरस्त किया गया
 action=कार्रवाई
-already paused=पहले ही रोक दिया गया है
-already running=पहले से ही चल रहा है
 appears there is a running array operation but no Progress file yet created=ऐसा प्रतीत होता है कि एक रनिंग ऐरे ऑपरेशन है लेकिन अभी तक कोई प्रोग्रेस फ़ाइल नहीं बनाई गई है
 appears to be a regular scheduled check=ऐसा प्रतीत होता है कि यह एक नियमित निर्धारित जाँच है
 appears to be an unclean shutdown=ऐसा प्रतीत होता है कि यह एक अशुद्ध शटडाउन है
@@ -596,48 +559,35 @@ appears to be manual parity check=ऐसा प्रतीत होता ह�
 appears to be marked as automatic parity check=ऐसा प्रतीत होता है कि इसे स्वचालित समता जाँच के रूप में चिह्नित किया गया है
 appears to be marked as scheduled parity check=ऐसा प्रतीत होता है कि इसे अनुसूचित समता जाँच के रूप में चिह्नित किया गया है
 appears to be partial parity check=आंशिक समता जाँच प्रतीत होती है
-array drives=सरणी ड्राइव
 automatic=स्वचालित
 backup=बैकअप
 below critical disk temperature threshold=महत्वपूर्ण डिस्क तापमान सीमा से नीचे
 below warning disk temperature threshold=चेतावनी डिस्क तापमान सीमा के नीचे
 canceled=रद्द कर दिया गया
 completed=पूरा हुआ
-cool=मस्त
-critical=आलोचनात्मक
 day=दिन
 detected=पता चला
 detected that mdcmd had been called from %s with command %s=पता चला कि mdcmd से कॉल किया गया था%1$sआदेश के साथ%2$s
-disabled=अक्षम
 does not appear to be an unclean shutdown=ऐसा प्रतीत नहीं होता कि यह कोई अशुद्ध शटडाउन है
-drive temperature limits=ड्राइव तापमान सीमा
 entry in %s format=में प्रवेश%1$sप्रारूप
 errors=त्रुटियाँ
 exit code=निकास कोड
 finished=समाप्त
-global temperature limits=वैश्विक तापमान सीमा
-hot=गरम
 hr=घंटा
-idle=निष्क्रिय
 manual=मैनुअल
 min=मि
-minute=मिनट
 mover=प्रस्तावक
 no action taken as appears restart outstanding=पुनरारंभ बकाया प्रतीत होने पर कोई कार्रवाई नहीं की गई
 no array operation in progress=कोई सरणी संचालन प्रगति पर नहीं है
 not a parity check so always treat it as an automatic operation=यह समता जाँच नहीं है इसलिए इसे हमेशा एक स्वचालित ऑपरेशन के रूप में मानें
 operation was paused when reboot initiated so pause it immediately=रिबूट शुरू होने पर ऑपरेशन रोक दिया गया था इसलिए इसे तुरंत रोकें
-past size=पिछला आकार
 paused=रुका हुआ
 percent=प्रतिशत
-plugin temperature settings=प्लगइन तापमान सेटिंग्स
 running=चल रहा है
 scheduled=अनुसूचित
 sec=सेकंड
 sector=क्षेत्र
-spundown=घूमना
 trigger unknown - assume manual=ट्रिगर अज्ञात - मैनुअल मान लें
 unknown=अज्ञात
 using scheduled mode of %s=के निर्धारित मोड का उपयोग करना%1$s
-warm=गर्म
 where action is one of=जहां कार्रवाई एक है

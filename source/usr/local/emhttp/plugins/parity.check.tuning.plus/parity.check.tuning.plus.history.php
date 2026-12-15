@@ -21,6 +21,7 @@
  */
 ?>
 <?
+if (!defined('PCT_PLUS_READ_ONLY')) define('PCT_PLUS_READ_ONLY', true);
 require_once  '/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php';
 require_once PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.history.store.php';
 require_once PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.status.php';
@@ -36,20 +37,6 @@ require_once "$docroot/webGui/include/Translations.php";
 $month = [' Jan '=>'-01-',' Feb '=>'-02-',' Mar '=>'-03-',' Apr '=>'-04-',' May '=>'-05-',' Jun '=>'-06-',' Jul '=>'-07-',' Aug '=>'-08-',' Sep '=>'-09-',' Oct '=>'-10-',' Nov '=>'-11-',' Dec '=>'-12-'];
 $log   = "/boot/config/parity-checks.log";
 $list  = [];
-
-function this_plus($val, $word, $last) {
-  return $val>0 ? $val.' '.$word.($last?'':', ') : '';
-}
-function this_duration($time) {
-  if (!is_numeric($time) || $time <= 0 || !is_finite((float)$time)) return pctT('Unavailable');
-  $time = (int)$time;
-  $days = floor($time/86400);
-  $hmss = $time-$days*86400;
-  $hour = floor($hmss/3600);
-  $mins = floor($hmss/60)%60;
-  $secs = $hmss%60;
-  return this_plus($days,pctT('day'),($hour|$mins|$secs)==0).this_plus($hour,pctT('hr'),($mins|$secs)==0).this_plus($mins,pctT('min'),$secs==0).this_plus($secs,pctT('sec'),true);
-}
 
 parityTuningPlusLoggerTesting("Parity History: Checking for records in extended format");
 $annotations = pctHistoryAnnotations();

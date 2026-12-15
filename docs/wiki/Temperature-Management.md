@@ -1,6 +1,6 @@
 # Temperature management
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
 
 ## Relative thresholds
 
@@ -11,15 +11,15 @@ Settings are offsets from Unraid warning/critical limits, not absolute temperatu
 | Pause | 3 | `42°C` |
 | Resume | 8 | `37°C` |
 
-Dev labels all three offsets in Celsius, including on Fahrenheit hosts. The resume offset should exceed the pause offset so its resulting temperature is lower. This hysteresis avoids repeatedly switching near one threshold.
+Dev labels all three offsets in Celsius, including on Fahrenheit hosts. With heat pausing enabled, Apply requires the resume offset to be at least one degree Celsius greater than the pause offset. The resulting gap prevents repeated transitions near one threshold.
 
-Explicit nonnegative per-drive limits take precedence; zero disables that limit. Negative per-drive values inherit native NVMe-reported limits, SSD overrides, or general Unraid limits. Malformed or negative Plus offsets use shipped defaults in memory without rewriting saved settings. The implementation uses Celsius internally and converts display values where required.
+Explicit nonnegative per-drive limits take precedence. Zero disables that limit. Negative per-drive values inherit native NVMe-reported limits, SSD overrides, or general Unraid limits. Malformed offsets use shipped defaults in memory, and overlapping saved offsets use a safer resume threshold. Valid drive entries remain eligible for critical checks when another record is malformed.
 
 ## Pause/resume
 
 Monitoring is disabled by default. When enabled, the heat marker identifies a temperature pause. Cooling must satisfy configured resume conditions and the relevant operation increment window. Native command status and observed state must confirm pause/resume before success notices or marker removal. Failed eligible resumes retain the heat marker for retry. Background handling cannot override an existing heat pause, and cooling cannot resume while a background blocker remains active.
 
-Spun-down disks may lack readable current temperatures. The inherited handling includes assumptions for that case and has not been qualified on every physical disk/controller combination.
+Plus allows the inherited spun-down reading. Missing readings for an otherwise eligible array disk defer automatic heat resume. Disabling heat pausing allows Plus to release its own heat pause when the remaining blockers clear.
 
 ## Critical shutdown
 

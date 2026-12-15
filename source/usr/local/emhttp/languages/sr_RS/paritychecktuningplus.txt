@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sОтказано
-%s cancel request sent %s=%1$sзахтев за отказивање послат%2$s
 %s no longer running=%1$sвише не трчи
 %s running=%1$sтрчање
 %s started=%1$s започео
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Акција
 Aligned start sector=Поравнан почетни сектор
 All=Све
-All array drives below temperature threshold for a Pause=Сви дискови низа испод температурног прага за паузу
 Analyze results from an array operation=Анализирајте резултате из операције низа
 Appears to be a %s array operation=Чини се да је а%1$sоперација низа
 Apply=Пријавите се
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Низ се мора покрену�
 Array not yet started=Низ још није започео
 Array operation completed=Операција низа је завршена
 Array operation not resumed - outside increment window=Рад низа није настављен - изван прозора за повећање
-Array operation paused but drives not cooled enough to resume=Рад низа је паузиран, али дискови нису довољно хлађени да би се могли наставити
-Array operation paused but not for temperature related reason=Рад низа је паузиран, али не из разлога везаних за температуру
-Array operation paused with some drives still too hot to resume=Рад низа је паузиран, а неки дискови су још увек преврући за наставак
 Array operation restarted=Операција низа је поново покренута
 Array operation will not be restarted=Рад низа се неће поново покренути
 Array shutdown=Искључивање низа
@@ -56,10 +51,8 @@ Command Line was=Командна линија је била
 Completed partial check %s=Завршена делимична провера (%1$s)
 Configuration=Конфигурација
 Correcting=Исправљам
-Created cron entry for %s interval monitoring=Креиран црон унос за%1$sинтервално праћење
-Created cron entry for scheduled pause and resume=Креиран црон унос за заказану паузу и наставак
-Critical=Критички
 Custom=Цустом
+Custom Pause and Resume schedules must never occur in the same minute=Прилагођени распореди паузе и настављања никада не смеју да се појављују у истом минуту.
 Daily=Даили
 Data-Rebuild=Дата-Ребуилд
 Date=Датум
@@ -89,6 +82,7 @@ End point for check=Крајња тачка за проверу
 Error=Грешка
 Error in custom entry=Грешка у прилагођеном уносу
 Errors=Грешке
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Флеш евиденција повећава број уписа на флеш диск. Плус чува тренутни дневник и један ротирани дневник. Користите флеш евиденцију само док прикупљате дијагностику.
 Flash only=Само блиц
 Following drives overheated=Следећи погони су се прегрејали
 Friday=петак
@@ -108,7 +102,6 @@ Last Assistant result=Последњи резултат асистента
 Last observed sector=Последњи посматрани сектор
 Last restart=Последњи рестарт
 Loading schedule preview=Учитавање прегледа распореда
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Евидентирање на флеш диск може да изазове много додатних записа, што потенцијално скраћује његов животни век. Не остављајте ово активним ако вас ове информације не занимају. ОПРЕЗ: Тренутно не постоји механизам који би спречио заувек раст ове датотеке, тако да је на вама да управљате овим ручно.
 Manual=Мануал
 Manual pause=Ручна пауза
 Manually paused=Ручно паузирано
@@ -116,6 +109,8 @@ Manually resumed=Ручно настављено
 Method used to specify start and stop points=Метода која се користи за одређивање тачака почетка и заустављања
 Monday=понедељак
 Native array state unavailable=Стање матичног низа није доступно
+Native command did not reach the requested state=Нативе команда није достигла тражено стање
+Native start accepted, awaiting confirmation=Изворни почетак је прихваћен, чека се потврда
 Next scheduled window=Следећи заказани прозор
 No.=бр
 No Parity disk present=Није присутан паритетни диск
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Може се пок�
 Only able to start a Read-Check due to number of disabled drives=Може се покренути само провера читања због броја онемогућених дискова
 Option not currently recognized=Опција тренутно није препозната
 Outcome=Исход
-Outside increment scheguled time=Спољно повећање планираног времена
 Outside the increment window=Изван прозора за повећање
 Outside time slot for running operation type=Спољни временски слот за тип операције
-Outside times for increments so not resuming=Вањска времена за повећање тако да се не наставља
 PAUSED=ПАУСЕД
 Parity Check=Провера паритета
 Parity Check Tuning Plus logging=Parity Check Tuning Plusсече
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Паузирај�
 Pause array operations while mover running=Паузирајте операције низа док покретач ради
 Pause owner=Паузирај власника
 Pause owner unavailable=Власник паузирања није доступан
-Pause request=Захтев за паузу
 Paused=Паузирано
 Pausing Automatic parity check configured=Паузирање Аутоматска провера паритета је конфигурисана
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Паузирање аутоматске провере паритета након неочишћеног искључивања продужава време пре него што можете да будете сигурни да је паритет и даље важећи, тако да ће опоравак са онемогућеног диска вероватно функционисати без оштећења података или губитка података.  Користите ову опцију само ако не можете да приуштите казну за перформансе таквих провера које се дешавају у ударном термину.
@@ -198,8 +190,6 @@ Resume %s=Настави%1$s
 Resume a paused array operation=Наставите паузирану операцију низа
 Resume an array operation at=Наставите операцију низа на
 Resume array operations on next array start=Наставите операције низа на следећем почетку низа
-Resume ignored as paused because background task running=Наставак се игнорише као паузиран јер је задатак у позадини покренут
-Resume request=Захтев за наставак
 Resumed=Настављено
 Runtime=Рунтиме
 Saturday=Субота
@@ -220,7 +210,6 @@ Settings reset to default values=Подешавања се враћају на �
 Settings saved and schedule activated=Подешавања су сачувана и распоред активиран
 Show Sector Numbers=Прикажи бројеве сектора
 Show the status of a running parity check=Прикажи статус текуће провере паритета
-Shutdown=Схутдовн
 Shutdown aborted=Искључивање је прекинуто
 Shutdown server at=Искључите сервер на
 Shutdown server when array operation completes=Искључите сервер када се операција низа заврши
@@ -232,25 +221,20 @@ Start a correcting parity check=Започните проверу исправљ
 Start a non-correcting parity check=Започните проверу парности која не исправља
 Start a parity check with scheduled settings=Започните проверу паритета са заказаним подешавањима
 Start a partial parity check=Започните делимичну проверу паритета
-Start array issued via Command Line=Стартни низ издат преко командне линије
 Start point for check=Почетна тачка за проверу
 Start the array=Покрените низ
 Start the array and wait for other array operations to finish=Покрените низ и сачекајте да се заврше друге операције низа
 Starting Shutdown=Покретање искључивања
 Status=Статус
-Stop array issued via Command Line=Стоп низ издат преко командне линије
 Stop the array=Зауставите низ
 Sunday=недеља
-Suppressed built-in %s started notification=Потиснуто уграђено%1$sзапочето обавештење
 Syslog and Flash=Сислог и Фласх
 Syslog only=Само системски дневник
 System crashed=Систем је пао
 Temperature=Температура
 Temperature Pause and Resume=Температурна пауза и наставак?
-Temperature monitoring switched off=Надзор температуре је искључен
 Testing=Тестирање
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Режим тестирања обично користи само аутор додатка или када прикупља доказе о сумњивој грешци у додатку. Режим тестирања је веома опсежан и генерише много додатних уноса у дневник, тако да не желите да буде омогућен осим ако није заиста неопходно.
-The Pause and Resume custom times cannot be identical=Прилагођена времена за паузу и наставак не могу бити идентична.
 The Pause and Resume times cannot be identical=Времена паузе и наставка не могу бити идентична.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Времена паузе и наставка би дала дужину повећања од више од 12 сати, што је необично.  Јесте ли сигурни да сте ово прави пут?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Вредност Ресуме мора бити већа од оне Паусе да би Пауза и Наставак у вези са топлотом радили исправно јер се обе одузимају од вредности упозорења о температури диска када се израчунава жељена температура
@@ -280,17 +264,15 @@ Version=Версион
 Versions Unraid %s, Plugin %s=Верзије:Unraid %1$s, Плугин%2$s
 Waiting=Чекам
 Waiting for=Чекајући
-Warning=Упозорење
 Wednesday=среда
 Weekly=Недељно
 Write Corrections to Parity=Напишите исправке на паритет
 Write current settings to syslog=Упишите тренутна подешавања у системски дневник
 Yes.=Да
 :parityProblemsPlus_check_plug:
-> Када кликнете на **Провери**, покреће се делимична провера
-> покрива барем почетну и крајњу тачку које сте навели. То ће бити исправна провера
-> ако је опција **Исправке писања** постављена на **Да**, а у супротном провера читања.
-> Имајте на уму да ће ова провера трајати најмање 1 минут чак и ако наведете веома мали број сектора за проверу.
+> **Провера** захтева делимичну проверу од поравнатог почетног сектора кроз наведену крајњу тачку. Подесите **Врите Цоррецтионс** на **Да** да бисте уписали исправке паритета.
+>
+> Плус верификује изворни почетак пре преузимања власништва и проверава напредак у интервалу делимичног надгледања. Потврђена провера може проћи тражени крај пре него што Плус може да је заустави.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Yes.=Да
 :end
 
 :parity_tuning_plus_complete_plug:
-> Ако је подешено на **Да**, онда аутоматски започните уредно гашење сервера када се заврши тренутна операција низа.
+> Подесите ову опцију на **Да** да бисте захтевали грациозно искључивање након што се операција праћеног низа успешно заврши. Плус чека одговарајући изворни резултат и чува историју пре него што упозори на искључење.
 >
-> Ова опција ће вероватно бити од користи само на серверу који је већину времена искључен јер се користи за нешто попут резервних копија. Идеја је да можете покренути операцију низа (било ручно или путем распореда), а затим оставити сервер да се искључи без потребе да знате колико дуго ће операција низа трајати.
+> Плус поново проверава подешавања и изворни рад након упозорења. Нова операција, отказивање или грешка спречавају довршено гашење.
 >
-> Када се открије да сте поставили ову опцију и да је операција низа у току, онда се појављује обавештење да ће се искључити. Као безбедносна мера, ако је ова опција првобитно постављена на почетку операције низа, али је поништена пре него што се заврши, искључивање ће бити прекинуто.
->
->**УПОЗОРЕЊЕ:** Не врши се провера да би се видело да ли на серверу постоји нека друга активност у време када се операција низа заврши пре него што се започне искључивање
+> **УПОЗОРЕЊЕ:** Ова опција не проверава друга оптерећења сервера.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Yes.=Да
 >
 > У нормалном раду очекује се да ће опција **Дневно** бити она коју ће већина корисника желети да користи, тако да је ово подразумевана. Постоји и опција **Недељно** за оне који ретко врше провере.
 >
-> Да бисте подржали кориснике који траже друге фреквенције, постоји опција за подешавање **Прилагођених** распореда који ће омогућити компликованије распореде за времена паузе и наставка. Када користите ову опцију, даје вам се могућност да одредите време које користи Линук<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">цронтаб</a>корисност.
+> Да бисте подржали кориснике који траже друге фреквенције, постоји опција за подешавање **Прилагођених** распореда који ће омогућити компликованије распореде за времена паузе и наставка. Када користите ову опцију, даје вам се могућност да одредите време које користи Линук <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">цронтаб</a> корисност.
+>
+> Прилагођени изрази Пауза и Настави се никада не смеју појавити у истом минуту.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Yes.=Да
 :end
 
 :parity_tuning_plus_logging_plug:
-> Контролишите ниво детаља у уносима. Ниво детаља се може повећати како би се помогло у отклањању грешака на које би овај додатак могао наићи.
+> **Основни** извештаји о операцијама и грешкама. **Дебуг** додаје интерне одлуке. **Тестирање** додаје детаљну дијагностику и може да генерише честе поруке.
 >
->Поруке овог додатка се идентификују по томе што су приказане као да долазе од
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->у зависности од тога који део додатка је генерисао поруке
->
->Са подешеном опцијом **Основно**, то ће бити само мали број порука које указују да је овај додатак предузео неку радњу или да је откривен могући услов грешке.  То ће бити оно што већина корисника жели у нормалном раду.
->
->Подешавање ове опције на **Дебуг** ће резултирати додатним уносима који ће бити уписани у системски дневник који дају више информација о томе шта се дешава када је овај додатак покренут. Они показују како неки од интерних операција како додатак функционише. Ови додатни уноси су идентификовани чињеницом да ће имати реч **ДЕБУГ** додану на почетак порука. Неки корисници (посебно они који раније нису користили овај додатак) можда желе да га користе да би видели више детаља о томе како овај додатак функционише, али се не очекује да ће ова опција остати омогућена у нормалном раду.
->
->Коначно, постоји додатна поставка **Тестирање** која је намењена само програмеру, али је остављена овде ради погодности. Он ће писати још опширније поруке у системски дневник, али оне вероватно неће бити занимљиве (или чак смислене) просечном кориснику.  Ове поруке ће имати реч **ТЕСТИРАЊЕ** додату на почетак порука. Требало би да покренете овај ниво евидентирања само ако је од вас затражено јер може брзо да попуни ваш системски дневник ако нисте пажљиви.
->
->Повратне информације су добродошле да ли је вредно увести било какву средњу опцију која емитује поруке о типу информација о активностима додатака, док се изостављају неки детаљи нижег нивоа који имају за циљ дијагностиковање проблема на које се може наићи док је додатак покренут.
->
->Ако имате режим тестирања подешен за евидентирање, можете одабрати где желите да се записују поруке дневника. Подразумевано је стандардни системски системски дневник и ово је једина опција дозвољена у основном режиму. Системски дневник се чува у РАМ-у тако да не изазива претерано уписивање на флеш диск.
->Да бисте олакшали проблеме са отклањањем грешака, онда у режиму тестирања можете да евидентирате поруке на флеш диск уместо у системски дневник или као додатак сислогу. Резултирајућа датотека парити.цхецк.тунинг.плус.лог биће ускладиштена у фасцикли додатка на флеш диску и достављање ове датотеке програмеру ће помоћи у дијагностицирању било каквог неочекиваног понашања на које наиђете.
+> Системски дневник се чува у РАМ-у. Тестирање такође може написати флеш дневник у директоријум додатака. Плус ротира тај дневник на 4 МиБ и чува један претходни дневник. Користите флеш евиденцију само док прикупљате дијагностику.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Yes.=Да
 :end
 
 :parity_tuning_plus_manual_plug:
-> Ручне провере су оне које сте покренули преко дугмета **Провери** на картици Главна.
+> Ручне провере почињу када кликнете на **Провери** на картици Главна. Подесите ову опцију на **Да** да бисте омогућили Плус да паузира и настави ручне провере на конфигурисаним границама повећања.
 >
-> Подесите ово на **Да** ако желите да се провере које се покрећу ручно такође извршавају у корацима?
->
-> Врло је вероватно да ћете желети да се таква провера заврши до краја без прекида и ако јесте, оставите ову опцију подешену на **Не**.
-> Ако је ова опција подешена на **Да**, онда ако ручно покренете проверу са главне странице, а затим ручно паузирате проверу, то ће резултирати да се провера изводи у корацима између заказаних времена док се провера не заврши.
+> Ако сами паузирате проверу, она остаје паузирана док је изричито не наставите. Промена распореда, хладнији дискови или завршетак позадинског задатка не могу ослободити вашу ручну паузу.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Yes.=Да
 
 aborted=прекинут
 action=акција
-already paused=већ заустављен
-already running=већ трчи
 appears there is a running array operation but no Progress file yet created=Чини се да је покренута операција низа, али још увек није креирана датотека Прогреса
 appears to be a regular scheduled check=изгледа као редовна заказана провера
 appears to be an unclean shutdown=изгледа као нечисто гашење
@@ -596,48 +559,35 @@ appears to be manual parity check=изгледа као ручна провер�
 appears to be marked as automatic parity check=изгледа да је означено као аутоматска провера паритета
 appears to be marked as scheduled parity check=изгледа да је означено као заказана провера паритета
 appears to be partial parity check=изгледа као делимична провера паритета
-array drives=низ дискова
 automatic=аутоматски
 backup=резервна копија
 below critical disk temperature threshold=испод критичног прага температуре диска
 below warning disk temperature threshold=испод прага температуре диска упозорења
 canceled=отказан
 completed=завршено
-cool=цоол
-critical=критичан
 day=дан
 detected=откривено
 detected that mdcmd had been called from %s with command %s=открио да је мдцмд позван са%1$sса командом%2$s
-disabled=онеспособљени
 does not appear to be an unclean shutdown=не изгледа као нечисто затварање
-drive temperature limits=ограничења температуре погона
 entry in %s format=улазак у%1$sформату
 errors=грешке
 exit code=излазни код
 finished=завршио
-global temperature limits=глобалне температурне границе
-hot=вруће
 hr=хр
-idle=идле
 manual=приручник
 min=мин
-minute=минут
 mover=покретач
 no action taken as appears restart outstanding=није предузета ниједна радња као што се чини да је рестарт неизвршен
 no array operation in progress=нема операције низа у току
 not a parity check so always treat it as an automatic operation=није провера парности, тако да је увек третирајте као аутоматску операцију
 operation was paused when reboot initiated so pause it immediately=операција је паузирана када је поновно покретање покренуто па је одмах паузирајте
-past size=прошла величина
 paused=паузирао
 percent=процената
-plugin temperature settings=подешавања температуре додатка
 running=трчање
 scheduled=заказана
 sec=сец
 sector=сектору
-spundown=спиндовн
 trigger unknown - assume manual=окидач непознат - претпоставити приручник
 unknown=непознато
 using scheduled mode of %s=коришћењем планираног режима%1$s
-warm=топло
 where action is one of=где је акција једна од

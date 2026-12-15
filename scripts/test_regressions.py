@@ -65,6 +65,7 @@ class Regressions(unittest.TestCase):
         define('PARITY_TUNING_PLUS_HOT_FILE',$fixture.'/hot');
         define('PARITY_TUNING_PLUS_RESTART_FILE',$fixture.'/restart');
         define('PARITY_TUNING_PLUS_MANUAL_PAUSE',$fixture.'/manual-pause');
+        define('PARITY_TUNING_PLUS_BACKUP_FILE',$fixture.'/backup');
         require HARNESS;
         eval(pctFixtureFunctions($base.'/parity.check.tuning.plus.helpers.php',['pctAtomicStateWrite']));
         $calls=[];$notices=[];
@@ -137,7 +138,7 @@ class Regressions(unittest.TestCase):
         define('PARITY_TUNING_PLUS_HOT_FILE',$fixture.'/hot');
         require HARNESS;
         eval(pctFixtureFunctions($base.'/parity.check.tuning.plus.helpers.php',['pctAtomicStateWrite']));
-        $parityTuningPlusCfg=['parityTuningPlusHeat'=>'1','parityTuningPlusHeatHigh'=>'3'];
+        $parityTuningPlusCfg=['parityTuningPlusHeat'=>'1','parityTuningPlusHeatHigh'=>'3','parityTuningPlusHeatLow'=>'8'];
         $dynamixCfg=['display'=>['hot'=>45]];
         $disks=['parity'=>['temp'=>44],'disk1'=>['temp'=>30],'cache'=>['temp'=>99]];
         $var=['sbSynced'=>'100','sbSynced2'=>'101','mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
@@ -160,34 +161,46 @@ class Regressions(unittest.TestCase):
         define('PARITY_TUNING_PLUS_HOT_FILE',$fixture.'/hot');
         define('PARITY_TUNING_PLUS_MANUAL_PAUSE',$fixture.'/manual-pause');
         define('PARITY_TUNING_PLUS_WINDOW_PAUSE',$fixture.'/window-pause');
+        define('PARITY_TUNING_PLUS_FILE_PREFIX',$fixture.'/');
+        define('PARITY_TUNING_PLUS_PROGRESS_FILE',$fixture.'/progress');
+        define('PARITY_TUNING_PLUS_STOPPING_FILE',$fixture.'/stopping');
         define('PARITY_TUNING_PLUS_SETTINGS_PENDING',$fixture.'/settings-pending');
         function pctT($s){return $s;}
         function exec($s,&$output=null,&$status=null){$GLOBALS['commands'][]=$s;$status=0;$GLOBALS['desiredPaused']=strpos($s,'nocheck')!==false;}
-        function loadVars($delay=0){$GLOBALS['parityTuningPlusPaused']=$GLOBALS['desiredPaused'];}
+        function loadVars($delay=0){
+            $GLOBALS['parityTuningPlusPaused']=$GLOBALS['desiredPaused'];
+            $GLOBALS['var']['mdResync']=$GLOBALS['desiredPaused'] ? '0' : '1';
+        }
+        function pctWithStateLock($file,$run){return $run();}
+        function pctLoadConfig(){return [];}
+        function pctResumeAllowed($explicit,$owner){return $explicit;}
+        function parityTuningPlusPartial(){return false;}
         function parityTuningPlusProgressWrite($type){}
         function parityTuningPlusLoggerTesting($s){}
         function parityTuningPlusDeleteFile($p){}
         function sendArrayNotification($s,$type){$GLOBALS['notifications'][]=$type;}
-        function suppressMonitorNotification(){$GLOBALS['suppressed']++;}
-        $commands=[];$notifications=[];$suppressed=0;$parityTuningPlusErrors=0;
-        $var=['sbSynced'=>'100','sbSynced2'=>'101','mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
+        $commands=[];$notifications=[];$desiredPaused=false;$parityTuningPlusErrors=0;
+        $var=['mdState'=>'STARTED','mdResync'=>'1','mdResyncPos'=>'100','sbSynced'=>'100','sbSynced2'=>'101',
+              'mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
         $parityTuningPlusActive=true;$parityTuningPlusPaused=false;
-        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.php',['parityTuningPlusPause','parityTuningPlusResume','pctClearPauseMarkers']));
-        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.background.php',['pctPauseOperation','pctOwnsPauseMarker']));
-        parityTuningPlusPause('mover',false);parityTuningPlusResume(false);
-        parityTuningPlusPause('mover',true);parityTuningPlusResume(true);
-        echo json_encode([$commands,$notifications,$suppressed]);
+        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.php',['parityTuningPlusPause','parityTuningPlusResume','pctObservedResume','pctClearPauseMarkers']));
+        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.background.php',['pctPauseOperation','pctPauseIdentity']));
+        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.helpers.php',['pctMdCommand']));
+        parityTuningPlusPause('mover',false);parityTuningPlusResume(false,true,pctPauseIdentity($var));
+        parityTuningPlusPause('mover',true);parityTuningPlusResume(true,true,pctPauseIdentity($var));
+        echo json_encode([$commands,$notifications]);
         '''
         code=code.replace('BASE',json.dumps(BASE.as_posix())).replace('FIXTURE',json.dumps(self.fixture.as_posix())).replace('HARNESS',json.dumps(harness))
         # Namespace declarations must be the first statement, before the normal test prelude.
         result=subprocess.run(['php','-r',code],capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
-        commands,notifications,suppressed=json.loads(result.stdout)
+        commands,notifications=json.loads(result.stdout)
         self.assertEqual(len(commands),4)
         self.assertIn('"PAUSE"',commands[0])
         self.assertIn('"resume"',commands[1])
+        self.assertIn('STARTED|running|100|101|check P|1000|0',commands[0])
+        self.assertIn('STARTED|paused|100|101|check P|1000|0',commands[1])
         self.assertEqual(notifications,['normal','normal'])
-        self.assertEqual(suppressed,4)
 
     def test_partial_range_rejects_invalid_and_injected_values(self):
         code = '''require $base.'/parity.check.tuning.plus.assistant.php';$results=[];

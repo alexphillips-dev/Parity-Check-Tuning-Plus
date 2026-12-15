@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$s取消
-%s cancel request sent %s=%1$s取消已发送的请求%2$s
 %s no longer running=%1$s不再运行
 %s running=%1$s跑步
 %s started=%1$s 开始了
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=行动
 Aligned start sector=对齐起始扇区
 All=全部
-All array drives below temperature threshold for a Pause=所有阵列驱动器温度低于暂停阈值
 Analyze results from an array operation=分析数组操作的结果
 Appears to be a %s array operation=似乎是一个%1$s数组操作
 Apply=申请
@@ -27,9 +25,6 @@ Array must be started to use this assistant=必须启动数组才能使用此助
 Array not yet started=阵列尚未启动
 Array operation completed=数组操作完成
 Array operation not resumed - outside increment window=数组操作未恢复 - 在增量窗口之外
-Array operation paused but drives not cooled enough to resume=阵列操作已暂停，但驱动器未冷却到足以恢复
-Array operation paused but not for temperature related reason=阵列操作已暂停，但不是由于与温度相关的原因
-Array operation paused with some drives still too hot to resume=阵列操作暂停，某些驱动器仍然太热而无法恢复
 Array operation restarted=数组操作重新启动
 Array operation will not be restarted=数组操作不会重新启动
 Array shutdown=阵列关闭
@@ -56,10 +51,8 @@ Command Line was=命令行是
 Completed partial check %s=已完成部分检查（%1$s)
 Configuration=配置
 Correcting=纠正
-Created cron entry for %s interval monitoring=创建了 cron 条目%1$s间隔监测
-Created cron entry for scheduled pause and resume=为计划的暂停和恢复创建了 cron 条目
-Critical=关键
 Custom=定制
+Custom Pause and Resume schedules must never occur in the same minute=自定义暂停和恢复计划绝不能在同一分钟内发生。
 Daily=每日
 Data-Rebuild=数据重建
 Date=日期
@@ -89,6 +82,7 @@ End point for check=检查终点
 Error=错误
 Error in custom entry=自定义输入错误
 Errors=错误
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=闪存日志记录会增加对闪存驱动器的写入。 Plus 保留当前日志和一份轮换日志。仅在收集诊断信息时使用闪存日志记录。
 Flash only=仅闪光灯
 Following drives overheated=跟随驱动器过热
 Friday=周五
@@ -108,7 +102,6 @@ Last Assistant result=最后的助理结果
 Last observed sector=最后观察到的扇区
 Last restart=上次重启
 Loading schedule preview=加载时间表预览
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=记录到闪存驱动器可能会导致大量额外写入，从而可能缩短其使用寿命。如果您对此信息不感兴趣，请不要将此保持活动状态。注意：目前没有机制可以阻止此文件永远增长，因此您需要手动管理此文件。
 Manual=手册
 Manual pause=手动暂停
 Manually paused=手动暂停
@@ -116,6 +109,8 @@ Manually resumed=手动恢复
 Method used to specify start and stop points=用于指定起点和终点的方法
 Monday=星期一
 Native array state unavailable=本机阵列状态不可用
+Native command did not reach the requested state=本机命令未达到请求的状态
+Native start accepted, awaiting confirmation=本机启动已接受，正在等待确认
 Next scheduled window=下一个预定窗口
 No.=否
 No Parity disk present=不存在奇偶校验磁盘
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=由于不存在奇偶
 Only able to start a Read-Check due to number of disabled drives=由于禁用驱动器的数量，只能启动读取检查
 Option not currently recognized=目前无法识别选项
 Outcome=结果
-Outside increment scheguled time=超出预定时间的增量
 Outside the increment window=在增量窗口之外
 Outside time slot for running operation type=运行操作类型的外部时段
-Outside times for increments so not resuming=增量时间以外，因此不会恢复
 PAUSED=暂停
 Parity Check=奇偶校验
 Parity Check Tuning Plus logging=Parity Check Tuning Plus记录
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=在应用程序�
 Pause array operations while mover running=移动器运行时暂停阵列操作
 Pause owner=暂停所有者
 Pause owner unavailable=暂停所有者不可用
-Pause request=暂停请求
 Paused=已暂停
 Pausing Automatic parity check configured=暂停已配置的自动奇偶校验
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=在非正常关机后暂停自动奇偶校验检查可以延长您确信奇偶校验仍然有效的时间，以便从禁用的磁盘进行恢复可能不会出现数据损坏或数据丢失的情况。  仅当您无法承受黄金时段发生的此类检查的性能损失时才使用此选项。
@@ -198,8 +190,6 @@ Resume %s=简历%1$s
 Resume a paused array operation=恢复暂停的数组操作
 Resume an array operation at=恢复数组操作
 Resume array operations on next array start=在下一个数组开始时恢复数组操作
-Resume ignored as paused because background task running=由于后台任务正在运行，恢复被忽略为暂停
-Resume request=恢复请求
 Resumed=恢复
 Runtime=运行时
 Saturday=星期六
@@ -220,7 +210,6 @@ Settings reset to default values=设置重置为默认值
 Settings saved and schedule activated=保存设置并激活计划
 Show Sector Numbers=显示扇区号
 Show the status of a running parity check=显示正在运行的奇偶校验的状态
-Shutdown=关机
 Shutdown aborted=关机中止
 Shutdown server at=关闭服务器
 Shutdown server when array operation completes=阵列操作完成后关闭服务器
@@ -232,25 +221,20 @@ Start a correcting parity check=开始纠正奇偶校验
 Start a non-correcting parity check=启动非纠正奇偶校验
 Start a parity check with scheduled settings=使用预定设置启动奇偶校验
 Start a partial parity check=启动部分奇偶校验
-Start array issued via Command Line=通过命令行发出启动数组
 Start point for check=检查起点
 Start the array=启动阵列
 Start the array and wait for other array operations to finish=启动数组并等待其他数组操作完成
 Starting Shutdown=开始关机
 Status=状态
-Stop array issued via Command Line=通过命令行发出停止数组
 Stop the array=停止阵列
 Sunday=周日
-Suppressed built-in %s started notification=抑制内置%1$s开始通知
 Syslog and Flash=系统日志和闪存
 Syslog only=仅系统日志
 System crashed=系统崩溃
 Temperature=温度
 Temperature Pause and Resume=温度暂停和恢复？
-Temperature monitoring switched off=温度监测已关闭
 Testing=测试
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=测试模式通常仅由插件作者使用或在收集插件中可疑错误的证据时使用。测试模式非常冗长，并会生成大量额外的日志条目，因此除非确实有必要，否则您不希望启用它。
-The Pause and Resume custom times cannot be identical=暂停和恢复自定义时间不能相同。
 The Pause and Resume times cannot be identical=暂停和恢复时间不能相同。
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=暂停和恢复时间的增量长度将超过 12 小时，这是不寻常的。  您确定这些方法是正确的吗？
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=恢复值必须大于暂停值，以便与热量相关的暂停和恢复正常工作，因为在计算所需温度时，它们都会从磁盘温度警告值中减去
@@ -280,17 +264,15 @@ Version=版本
 Versions Unraid %s, Plugin %s=版本：Unraid %1$s, 插件%2$s
 Waiting=等待
 Waiting for=等待
-Warning=警告
 Wednesday=星期三
 Weekly=每周
 Write Corrections to Parity=写入奇偶校验更正
 Write current settings to syslog=将当前设置写入系统日志
 Yes.=是的
 :parityProblemsPlus_check_plug:
-> 当您单击 **检查** 时，将启动部分检查
-> 将至少覆盖您指定的起点和终点。这将是一个纠正检查
-> 如果“写入更正”选项设置为“是”，否则进行读取检查。
-> 请注意，即使您指定要检查的扇区数量非常少，此检查也将运行至少 1 分钟。
+> **Check** 请求从对齐的起始扇区到指定端点进行部分检查。将 **Write Corrections** 设置为 **Yes** 以写入奇偶校验更正。
+>
+> Plus 在取得所有权之前验证本机启动，并以部分监视间隔检查进度。已确认的检查可能会在 Plus 停止之前通过所请求的结束。
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Yes.=是的
 :end
 
 :parity_tuning_plus_complete_plug:
-> 如果设置为**是**，则在当前阵列操作完成时自动启动服务器的整齐关闭。
+> 将此选项设置为**是**，以在跟踪的阵列操作成功完成后请求正常关闭。 Plus 等待匹配的本机结果并在警告关闭之前保存历史记录。
 >
-> 此选项仅可能在大部分时间处于关闭状态的服务器上使用，因为它用于备份等目的。这个想法是，您可以启动阵列操作（手动或通过计划），然后让服务器自行关闭电源，而无需知道阵列操作需要多长时间才能完成。
+> Plus 在警告后再次检查设置和本机操作。新操作、取消或错误会阻止完成关闭。
 >
-> 当检测到您设置了此选项并且正在进行阵列操作时，则会发出一条通知，表明将发生关闭。作为一项安全措施，如果此选项最初在阵列操作开始时设置，但在完成之前取消设置，则关闭将中止。
->
->**注意：** 在启动关闭之前，不会检查阵列操作完成时服务器上是否有任何其他活动正在运行
+> **注意：** 此选项不会检查其他服务器工作负载。
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Yes.=是的
 >
 > 在正常操作中，预计“每日”选项将是大多数用户想要使用的选项，因此这是默认选项。对于那些不经常检查的人来说，还有一个“每周”选项。
 >
-> 为了支持用户寻找其他频率，可以选择设置**自定义**时间表，这将允许更复杂的暂停和恢复时间时间表。当您使用此选项时，您可以选择指定 Linux 使用的时间<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">定时任务</a>实用性。
+> 为了支持用户寻找其他频率，可以选择设置**自定义**时间表，这将允许更复杂的暂停和恢复时间时间表。当您使用此选项时，您可以选择指定 Linux 使用的时间 <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">定时任务</a> 实用性。
+>
+> 自定义暂停和恢复表达式绝不能在同一分钟内发生。
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Yes.=是的
 :end
 
 :parity_tuning_plus_logging_plug:
-> 控制条目的详细程度。可以增加详细程度，以帮助调试使用此插件可能遇到的任何问题。
+> **基本**报告操作和错误。 **调试**添加内部决策。 **测试**添加了详细的诊断并可以生成频繁的消息。
 >
->该插件发出的消息通过以下事实来识别：它们显示为来自
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->取决于插件的哪个部分生成消息
->
->设置 **Basic** 选项后，这些将只是少量消息，表明该插件已采取某些操作或已检测到可能的错误情况。  这将是大多数用户在正常操作中所希望的。
->
->将此选项设置为**调试**将导致额外的条目写入系统日志，以提供有关此插件运行时发生的情况的更多信息。它们展示了插件如何运作的一些内部操作。这些附加条目通过以下事实来识别：它们将在消息开头添加单词 **DEBUG**。一些用户（特别是以前没有使用过该插件的用户）可能喜欢使用它来查看有关该插件如何运行的更多详细信息，但预计该选项在正常运行时不会保持启用状态。
->
->最后还有一个额外的 **Testing** 设置，该设置仅供开发人员使用，但为了方便起见保留在此处。它会向系统日志写入更详细的消息，但这些消息对于普通用户来说不太可能感兴趣（甚至没有意义）。  这些消息将在消息开头添加“**测试**”一词。您应该只在被要求时运行此级别的日志记录，因为如果您不小心，它会很快填满您的系统日志。
->
->欢迎反馈关于是否值得引入任何在插件活动上输出信息类型消息的中间选项，同时省略一些旨在诊断插件运行时可能遇到的任何问题的较低级别细节。
->
->如果您为日志记录设置了测试模式，那么您可以选择要记录日志消息的位置。默认值是标准系统系统日志，这是基本模式下允许的唯一选项。系统日志保存在 RAM 中，因此不会导致对闪存驱动器进行过多写入。
->为了方便调试问题，在测试模式下，您可以将消息记录到闪存驱动器，而不是系统日志或除了系统日志之外。生成的 parity.check.tuning.plus.log 文件将存储在闪存驱动器上的插件文件夹中，向开发人员提供此文件将有助于诊断您遇到的任何意外行为。
+> 系统日志保存在 RAM 中。测试也可以在插件目录下写入flash日志。 Plus 以 4 MiB 的速度轮换该日志并保留一份先前的日志。仅在收集诊断信息时使用闪存日志记录。
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Yes.=是的
 :end
 
 :parity_tuning_plus_manual_plug:
-> 手动检查是您通过主选项卡上的 **检查** 按钮启动的检查。
+> 当您单击“主要”选项卡上的“**检查**”时，就会开始手动检查。将此选项设置为**是**，让 Plus 在配置的增量边界处暂停和恢复手动检查。
 >
-> 如果您希望手动启动的检查也能增量运行，请将其设置为**是**？
->
-> 您很可能希望这样的检查不间断地运行完成，如果是这样，请将此选项设置为**否**。
-> 将此选项设置为**是**，然后如果您从主页手动启动检查，然后手动暂停检查，这将导致检查在计划时间之间增量运行，直到检查完成。
+> 如果您自己暂停检查，它将保持暂停状态，直到您明确恢复它为止。计划更改、驱动器冷却或后台任务结束都无法释放您的手动暂停。
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Yes.=是的
 
 aborted=中止的
 action=行动
-already paused=已经暂停了
-already running=已经运行
 appears there is a running array operation but no Progress file yet created=似乎有一个正在运行的数组操作，但尚未创建进度文件
 appears to be a regular scheduled check=似乎是定期检查
 appears to be an unclean shutdown=似乎是不干净的关闭
@@ -596,48 +559,35 @@ appears to be manual parity check=似乎是手动奇偶校验
 appears to be marked as automatic parity check=似乎被标记为自动奇偶校验
 appears to be marked as scheduled parity check=似乎被标记为计划奇偶校验
 appears to be partial parity check=似乎是部分奇偶校验
-array drives=阵列驱动器
 automatic=自动
 backup=备份
 below critical disk temperature threshold=低于临界磁盘温度阈值
 below warning disk temperature threshold=低于警告磁盘温度阈值
 canceled=取消
 completed=已完成
-cool=酷
-critical=批评的
 day=日
 detected=检测到
 detected that mdcmd had been called from %s with command %s=检测到 mdcmd 已被调用%1$s用命令%2$s
-disabled=残疾人
 does not appear to be an unclean shutdown=看来不是不干净的关闭
-drive temperature limits=驱动器温度限制
 entry in %s format=进入%1$s格式
 errors=错误
 exit code=退出代码
 finished=完成
-global temperature limits=全球温度限制
-hot=热
 hr=小时
-idle=空闲
 manual=手册
 min=分钟
-minute=分钟
 mover=搬运工
 no action taken as appears restart outstanding=未采取任何行动，看来重启未完成
 no array operation in progress=没有正在进行的数组操作
 not a parity check so always treat it as an automatic operation=不是奇偶校验，因此始终将其视为自动操作
 operation was paused when reboot initiated so pause it immediately=重新启动时操作已暂停，因此请立即暂停
-past size=过去的尺寸
 paused=暂停
 percent=百分比
-plugin temperature settings=插件温度设置
 running=跑步
 scheduled=预定的
 sec=秒
 sector=部门
-spundown=停转
 trigger unknown - assume manual=触发未知 - 假设手动
 unknown=未知
 using scheduled mode of %s=使用预定模式%1$s
-warm=温暖
 where action is one of=其中行动是其中之一

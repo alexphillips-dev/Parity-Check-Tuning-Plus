@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sAnulat
-%s cancel request sent %s=%1$sanularea cererii trimise%2$s
 %s no longer running=%1$snu mai alerga
 %s running=%1$salergând
 %s started=%1$s a început
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Acțiune
 Aligned start sector=Sector de pornire aliniat
 All=Toate
-All array drives below temperature threshold for a Pause=Toate unitățile matricei sub pragul de temperatură pentru o pauză
 Analyze results from an array operation=Analizați rezultatele unei operații cu matrice
 Appears to be a %s array operation=Pare a fi un%1$soperare matrice
 Apply=Aplicați
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Array trebuie pornit pentru a utiliz
 Array not yet started=Matricea nu a început încă
 Array operation completed=Operațiunea matricei s-a încheiat
 Array operation not resumed - outside increment window=Operațiunea matricei nu a fost reluată - în afara ferestrei de incrementare
-Array operation paused but drives not cooled enough to resume=Funcționarea matricei a fost întreruptă, dar unitățile nu s-au răcit suficient pentru a fi reluate
-Array operation paused but not for temperature related reason=Funcționarea matricei a fost întreruptă, dar nu din motive legate de temperatură
-Array operation paused with some drives still too hot to resume=Funcționarea matricei a fost întreruptă cu unele unități încă prea fierbinți pentru a fi reluate
 Array operation restarted=Operațiunea matricei a fost repornită
 Array operation will not be restarted=Operarea matricei nu va fi repornită
 Array shutdown=Închiderea matricei
@@ -56,10 +51,8 @@ Command Line was=Linia de comandă a fost
 Completed partial check %s=Verificare parțială finalizată (%1$s)
 Configuration=Configurare
 Correcting=Corectarea
-Created cron entry for %s interval monitoring=S-a creat intrarea cron pentru%1$smonitorizarea intervalului
-Created cron entry for scheduled pause and resume=S-a creat o intrare cron pentru pauză și reluare programată
-Critical=Critic
 Custom=Personalizat
+Custom Pause and Resume schedules must never occur in the same minute=Programele personalizate de pauză și reluare nu trebuie să apară niciodată în același minut.
 Daily=Zilnic
 Data-Rebuild=Reconstrucție de date
 Date=Data
@@ -89,6 +82,7 @@ End point for check=Punct final pentru verificare
 Error=Eroare
 Error in custom entry=Eroare la intrarea personalizată
 Errors=Erori
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Înregistrarea flash crește numărul de scrieri pe unitatea flash. Plus păstrează jurnalul curent și unul rotit. Utilizați înregistrarea flash numai în timp ce colectați diagnostice.
 Flash only=Doar flash
 Following drives overheated=Unitățile următoare s-au supraîncălzit
 Friday=vineri
@@ -108,7 +102,6 @@ Last Assistant result=Ultimul rezultat asistent
 Last observed sector=Ultimul sector observat
 Last restart=Ultima repornire
 Loading schedule preview=Se încarcă previzualizarea programului
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Conectarea la unitatea flash poate provoca multe scrieri suplimentare, astfel încât durata de viață a acestuia poate fi scurtată. Nu lăsați acest lucru activ dacă nu sunteți interesat de aceste informații. ATENȚIE: Momentan, nu există niciun mecanism care să oprească acest fișier să crească pentru totdeauna, așa că depinde de dvs. să gestionați acest lucru manual.
 Manual=Manual
 Manual pause=Pauza manuala
 Manually paused=Întrerupt manual
@@ -116,6 +109,8 @@ Manually resumed=Reluat manual
 Method used to specify start and stop points=Metodă utilizată pentru a specifica punctele de pornire și oprire
 Monday=luni
 Native array state unavailable=Starea matricei native nu este disponibilă
+Native command did not reach the requested state=Comanda nativă nu a ajuns în starea solicitată
+Native start accepted, awaiting confirmation=Început nativ acceptat, așteaptă confirmarea
 Next scheduled window=Următoarea fereastră programată
 No.=Nu
 No Parity disk present=Nu există disc de paritate
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Poate porni o verific
 Only able to start a Read-Check due to number of disabled drives=Poate porni o verificare de citire numai din cauza numărului de unități dezactivate
 Option not currently recognized=Opțiune nu este recunoscută în prezent
 Outcome=Rezultatul
-Outside increment scheguled time=În afara orelor de creștere programate
 Outside the increment window=În afara ferestrei de creștere
 Outside time slot for running operation type=Interval orar exterior pentru tipul de operare de rulare
-Outside times for increments so not resuming=În afara orelor pentru creșteri, deci nu se reia
 PAUSED=PAUZĂ
 Parity Check=Verificarea parității
 Parity Check Tuning Plus logging=Parity Check Tuning Plusexploatare forestieră
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Întrerupeți ope
 Pause array operations while mover running=Întrerupeți operațiunile matricei în timp ce mutatorul rulează
 Pause owner=Întrerupeți proprietarul
 Pause owner unavailable=Proprietarul de pauză nu este disponibil
-Pause request=Solicitarea de pauză
 Paused=Întrerupt
 Pausing Automatic parity check configured=Întreruperea Verificarea automată a parității a fost configurată
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Întreruperea unei verificări automate a parității după o oprire necurată prelungește timpul înainte de a putea fi sigur că paritatea este încă valabilă, astfel încât recuperarea de pe un disc dezactivat este probabil să funcționeze fără coruperea sau pierderea datelor.  Utilizați această opțiune numai dacă nu vă permiteți penalizarea de performanță a unor astfel de verificări care au loc în timpul prime-time.
@@ -198,8 +190,6 @@ Resume %s=Reluați%1$s
 Resume a paused array operation=Reluați o operație de matrice întreruptă
 Resume an array operation at=Reluați o operație de matrice la
 Resume array operations on next array start=Reluați operațiunile cu matrice la următoarea pornire a matricei
-Resume ignored as paused because background task running=Reluarea a fost ignorată ca fiind întreruptă deoarece se execută sarcina de fundal
-Resume request=Reluați cererea
 Resumed=Reluat
 Runtime=Timp de rulare
 Saturday=Sambata
@@ -220,7 +210,6 @@ Settings reset to default values=Setările revin la valorile implicite
 Settings saved and schedule activated=Setări salvate și programare activată
 Show Sector Numbers=Afișați numerele de sector
 Show the status of a running parity check=Afișați starea unei verificări de paritate în curs de desfășurare
-Shutdown=Închidere
 Shutdown aborted=Oprirea a fost anulată
 Shutdown server at=Închideți serverul la
 Shutdown server when array operation completes=Închideți serverul când operațiunea matricei se încheie
@@ -232,25 +221,20 @@ Start a correcting parity check=Începeți o verificare a parității corectoare
 Start a non-correcting parity check=Începeți o verificare de paritate fără corecție
 Start a parity check with scheduled settings=Începeți o verificare de paritate cu setările programate
 Start a partial parity check=Începeți o verificare parțială a parității
-Start array issued via Command Line=Porniți matricea emisă prin linia de comandă
 Start point for check=Punctul de pornire pentru verificare
 Start the array=Porniți matricea
 Start the array and wait for other array operations to finish=Porniți matricea și așteptați ca celelalte operațiuni ale matricei să se termine
 Starting Shutdown=Începeți oprirea
 Status=Stare
-Stop array issued via Command Line=Opriți matricea emisă prin linia de comandă
 Stop the array=Opriți matricea
 Sunday=duminica
-Suppressed built-in %s started notification=Încorporat suprimat%1$sa început notificarea
 Syslog and Flash=Syslog și Flash
 Syslog only=Doar Syslog
 System crashed=Sistemul s-a prăbușit
 Temperature=Temperatura
 Temperature Pause and Resume=Pauza și reluarea temperaturii?
-Temperature monitoring switched off=Monitorizarea temperaturii este dezactivată
 Testing=Testare
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Modul de testare este utilizat în mod normal numai de către autorul pluginului sau atunci când se adună dovezi ale unei erori suspectate în plugin. Modul de testare este foarte pronunțat și generează o mulțime de intrări suplimentare de jurnal, așa că nu doriți să fie activat decât dacă este cu adevărat necesar.
-The Pause and Resume custom times cannot be identical=Orele personalizate de pauză și reluare nu pot fi identice.
 The Pause and Resume times cannot be identical=Timpul de pauză și de reluare nu poate fi identic.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Timpul de pauză și de reluare ar da o durată de creștere de mai mult de 12 ore, ceea ce este neobișnuit.  Ești sigur că acestea sunt drumul corect?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Valoarea Reluare trebuie să fie mai mare decât cea Pauză pentru ca Pauză și Reluare legate de căldură să funcționeze corect, deoarece ambele sunt scăzute din valoarea de avertizare a temperaturii discului atunci când se calculează temperatura dorită.
@@ -280,17 +264,15 @@ Version=Versiune
 Versions Unraid %s, Plugin %s=Versiuni:Unraid %1$s, Plugin%2$s
 Waiting=în aşteptare
 Waiting for=Așteptând
-Warning=Avertisment
 Wednesday=miercuri
 Weekly=Săptămânal
 Write Corrections to Parity=Scrieți corecții la paritate
 Write current settings to syslog=Scrieți setările curente în syslog
 Yes.=Da
 :parityProblemsPlus_check_plug:
-> Când faceți clic pe **Verificare**, atunci se inițiază o verificare parțială
-> va acoperi cel puțin punctele de început și de sfârșit pe care le-ați specificat. Va fi o verificare corectivă
-> dacă opțiunea pentru **Scrie corecții** este setată la **Da**, iar în caz contrar o verificare de citire.
-> Rețineți că această verificare va rula timp de minim 1 minut chiar dacă specificați un număr foarte mic de sectoare de verificat.
+> **Verificare** solicită o verificare parțială de la sectorul de început aliniat prin punctul final specificat. Setați **Write Corrections** la **Yes** pentru a scrie corecții de paritate.
+>
+> Plus verifică pornirea nativă înainte de a prelua proprietatea și verifică progresul la intervalul de monitorizare parțială. O verificare confirmată poate trece de finalul solicitat înainte ca Plus să o poată opri.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 :end
 
 :parity_tuning_plus_complete_plug:
-> Dacă este setată la **Da**, atunci pornește automat o închidere ordonată a serverului când se finalizează operațiunea curentă a matricei.
+> Setați această opțiune la **Da** pentru a solicita o închidere grațioasă după ce operațiunea matricei urmărite se termină cu succes. În plus, așteaptă rezultatul nativ potrivit și salvează Istoricul înainte de a avertiza de oprire.
 >
-> Este posibil ca această opțiune să fie utilizată numai pe un server care este oprit de cele mai multe ori, deoarece este folosită în scopuri precum backup. Ideea este că puteți iniția operația matricei (fie manual, fie printr-un program) și apoi lăsați serverul să se oprească fără a fi nevoie să știți cât timp va dura operațiunea matricei.
+> Plus verifică din nou setarea și funcționarea nativă după avertisment. O nouă operațiune, o anulare sau o eroare împiedică închiderea finalizării.
 >
-> Când se detectează că aveți această opțiune setată și o operație de matrice este în desfășurare, se afișează o notificare că închiderea va avea loc. Ca măsură de siguranță, dacă această opțiune este setată inițial la începutul operațiunii matricei, dar este dezactivată înainte de a se termina, atunci oprirea va fi anulată.
->
->**ATENȚIE:** Nu se verifică dacă există vreo altă activitate care rulează pe server la momentul finalizării operațiunii matricei înainte de inițierea opririi
+> **ATENȚIE:** Această opțiune nu verifică alte sarcini de lucru ale serverului.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 >
 > În funcționarea normală, este de așteptat ca opțiunea **Daily** să fie cea pe care majoritatea utilizatorilor vor dori să o folosească, așa că aceasta este cea implicită. Există, de asemenea, o opțiune **Săptămânală** pentru cei care fac verificări rare.
 >
-> Pentru a sprijini utilizatorii care caută alte frecvențe, există opțiunea de a configura programe **personalizate**, care vor permite programe mai complicate pentru orele de pauză și reluare. Când utilizați această opțiune, vi se oferă opțiunea de a specifica ora așa cum este utilizată de Linux<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>utilitate.
+> Pentru a sprijini utilizatorii care caută alte frecvențe, există opțiunea de a configura programe **personalizate**, care vor permite programe mai complicate pentru orele de pauză și reluare. Când utilizați această opțiune, vi se oferă opțiunea de a specifica ora așa cum este utilizată de Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> utilitate.
+>
+> Expresiile personalizate de pauză și reluare nu trebuie să apară niciodată în același minut.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 :end
 
 :parity_tuning_plus_logging_plug:
-> Controlați nivelul de detaliu al intrărilor. Nivelul de detaliu poate fi crescut pentru a ajuta la depanarea oricăror probleme pe care le-ar putea întâlni folosind acest plugin.
+> **De bază** raportează operațiuni și erori. **Depanare** adaugă decizii interne. **Testarea** adaugă diagnostice detaliate și poate genera mesaje frecvente.
 >
->Mesajele acestui plugin sunt identificate prin faptul că sunt afișate ca provenind de la
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->în funcție de ce parte a pluginului a generat mesajele
->
->Cu opțiunea **De bază** setată, acestea vor fi doar un număr mic de mesaje care indică faptul că acest plugin a întreprins anumite măsuri sau că a fost detectată o posibilă condiție de eroare.  Acesta va fi ceea ce doresc majoritatea utilizatorilor în funcționarea normală.
->
->Setarea acestei opțiuni la **Debug** va duce la scrierea unor intrări suplimentare în syslog care oferă mai multe informații despre ce se întâmplă atunci când acest plugin rulează. Acestea arată cum funcționează o parte din funcționarea internă a pluginului. Aceste intrări suplimentare sunt identificate prin faptul că vor avea cuvântul **DEBUG** adăugat la începutul mesajelor. Unii utilizatori (în special cei care nu au folosit acest plugin înainte) ar dori să îl folosească pentru a vedea mai multe detalii despre modul în care funcționează acest plugin, dar nu este de așteptat ca această opțiune să fie lăsată activată în funcționarea normală.
->
->În cele din urmă, există o setare suplimentară de **Testare** care este destinată doar utilizării de către dezvoltator, dar este lăsată aici pentru comoditate. Va scrie mesaje și mai detaliate în syslog, dar acestea nu sunt susceptibile de a fi interesante (sau chiar semnificative) pentru utilizatorul obișnuit.  Aceste mesaje vor avea cuvântul **TESTARE** adăugat la începutul mesajelor. Ar trebui să rulați acest nivel de înregistrare numai dacă vi s-a cerut, deoarece vă poate umple rapid syslog-ul dacă nu sunteți atent.
->
->Feedback-ul este binevenit cu privire la dacă merită să introduceți vreo opțiune intermediară care scoate mesaje de tip informații despre activitatea pluginurilor, omițând în același timp unele dintre detaliile de nivel inferior, care vizează diagnosticarea oricăror probleme care ar putea fi întâlnite în timpul rulării pluginului.
->
->Dacă ați setat modul de testare pentru înregistrare, atunci puteți alege unde doriți să fie înregistrate mesajele de jurnal. Implicit este syslog-ul standard al sistemului și aceasta este singura opțiune permisă în modul Basic. Syslog-ul este păstrat în RAM, așa că nu provoacă scrieri excesive pe unitatea flash.
->Pentru a facilita problemele de depanare, atunci în modul de testare puteți înregistra mesajele pe unitatea flash fie în loc de syslog, fie în plus față de syslog. Fișierul parity.check.tuning.plus.log rezultat va fi stocat în folderul pluginului de pe unitatea flash și furnizarea acestui fișier dezvoltatorului va ajuta la diagnosticarea oricărui comportament neașteptat pe care îl întâlniți.
+> Jurnalul de sistem este păstrat în RAM. Testarea poate scrie, de asemenea, un jurnal flash în directorul pluginului. Plus rotește acel jurnal la 4 MiB și păstrează un jurnal anterior. Utilizați înregistrarea flash numai în timp ce colectați diagnostice.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 :end
 
 :parity_tuning_plus_manual_plug:
-> Verificările manuale sunt cele pe care le-ați inițiat prin intermediul butonului **Verificare** din fila Principală.
+> Verificările manuale încep când dați clic pe **Verificare** în fila Principală. Setați această opțiune la **Da** pentru a permite Plus să întrerupă și să reia verificările manuale la limitele de increment configurate.
 >
-> Setați această opțiune la **Da** dacă doriți ca verificările care sunt pornite manual să fie executate și în trepte?
->
-> Este foarte probabil ca veți dori ca o astfel de verificare să fie finalizată fără întrerupere și, dacă da, lăsați această opțiune setată la **Nu**.
-> Cu această opțiune setată la **Da**, atunci dacă începeți manual o verificare de pe pagina principală și apoi întrerupeți manual verificarea, aceasta va duce la executarea verificării în trepte între orele programate până la finalizarea verificării.
+> Dacă întrerupeți singur verificarea, aceasta rămâne întreruptă până când o reluați în mod explicit. O modificare a programului, unități mai reci sau sfârșitul unei sarcini de fundal nu pot elibera pauza manuală.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 
 aborted=avortat
 action=acțiune
-already paused=deja întreruptă
-already running=rulează deja
 appears there is a running array operation but no Progress file yet created=pare că există o operație de matrice care rulează, dar nu a fost încă creat niciun fișier Progress
 appears to be a regular scheduled check=pare a fi un control regulat programat
 appears to be an unclean shutdown=pare a fi o oprire necurată
@@ -596,48 +559,35 @@ appears to be manual parity check=pare a fi verificare manuală a parității
 appears to be marked as automatic parity check=pare a fi marcat ca verificare automată a parității
 appears to be marked as scheduled parity check=pare să fie marcat ca verificare de paritate programată
 appears to be partial parity check=pare a fi o verificare parțială a parității
-array drives=unități de matrice
 automatic=automată
 backup=backup
 below critical disk temperature threshold=sub pragul critic de temperatură a discului
 below warning disk temperature threshold=sub pragul de temperatură a discului de avertizare
 canceled=anulat
 completed=finalizat
-cool=misto
-critical=critică
 day=zi
 detected=detectat
 detected that mdcmd had been called from %s with command %s=a detectat că mdcmd a fost apelat de la%1$scu comanda%2$s
-disabled=dezactivat
 does not appear to be an unclean shutdown=nu pare a fi o oprire necurată
-drive temperature limits=limitele de temperatură ale conducerii
 entry in %s format=intrare in%1$sformat
 errors=erori
 exit code=cod de ieșire
 finished=terminat
-global temperature limits=limitele globale de temperatură
-hot=fierbinte
 hr=hr
-idle=inactiv
 manual=manual
 min=min
-minute=minut
 mover=mutator
 no action taken as appears restart outstanding=nu a fost luată nicio măsură, așa cum pare să reporniți
 no array operation in progress=nicio operațiune de matrice în curs
 not a parity check so always treat it as an automatic operation=nu este o verificare de paritate, așa că tratați-o întotdeauna ca pe o operațiune automată
 operation was paused when reboot initiated so pause it immediately=operațiunea a fost întreruptă când a fost inițiată repornirea, așa că întrerupeți-o imediat
-past size=dimensiunea trecută
 paused=oprit
 percent=la sută
-plugin temperature settings=setările de temperatură ale pluginului
 running=alergând
 scheduled=programat
 sec=sec
 sector=sector
-spundown=spindown
 trigger unknown - assume manual=declanșare necunoscut - presupuneți manual
 unknown=necunoscut
 using scheduled mode of %s=folosind modul programat de%1$s
-warm=cald
 where action is one of=unde acţiunea este una dintre

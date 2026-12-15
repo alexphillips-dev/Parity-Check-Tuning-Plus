@@ -1,6 +1,6 @@
 # CLI reference
 
-> Stable release: **2026.11.04.05** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
 
 The installer creates `/usr/local/bin/parity.check.plus` as a symlink to the Plus PHP entry point. That command name participates in CLI-mode detection; invoking the PHP file directly is not identical.
 
@@ -28,7 +28,7 @@ parity.check.plus status
 
 ## Operational effects
 
-These entry points share lifecycle/history reconciliation. They are not a guarantee of side-effect-free inspection. Start, stop, cancel, and correcting commands have operational effects. Use explicit `correct`/`nocorrect` when reviewing the requested mode directly rather than inferring the inherited `check` selection.
+Both forms of Status leave plugin state untouched. Start, stop, cancel, and correcting commands have operational effects. Use `correct` or `nocorrect` to select a specific mode.
 
 View history through the GUI History control. The former unimplemented `history` CLI placeholder was removed from the command handler and help.
 
@@ -42,4 +42,11 @@ Inspect the CLI symlink and runtime entry point after installation. Do not point
 
 ## Confirmed native transitions
 
-`check` maps native `write=NOCORRECT` to a non-correcting request and an empty native write option to a correcting request; missing preference defaults to non-correcting. Full and partial starts require a started array and observed active operation. Failed pause/resume/cancel requests do not announce success. Successful CLI cancellation retains the original operation description.
+`check` maps native `write=NOCORRECT` to a non-correcting request and an empty native write option to a correcting request. A missing preference defaults to non-correcting. Full and partial starts require a started array and a matching active operation. Successful CLI cancellation retains the original operation description.
+
+| Exit status | Meaning in dev |
+| --- | --- |
+| `0` | Successful command. For native transitions, Plus observed the requested state. |
+| `1` | The request was blocked, invalid, failed, or could not be verified. |
+| `2` | Unknown command. |
+| `3` | The native wrapper accepted the Assistant start and Plus is awaiting confirmation. Check the Assistant page for the result. |

@@ -126,9 +126,10 @@ def check_policies(old):
 
 def check_formatting(old):
     stubs = 'function _($s){return $s;} function pctT($s){return $s;}'
-    names = ['this_plus','this_duration','tempInDisplayUnit','listDrives','opWithErrorCount']
-    code = ''.join(definitions(path,names,ns,stubs) for ns,path in
-                   [('Original',old/f'{ORIGINAL}.php'),('Current',CURRENT/f'{PLUGIN}.php')])
+    names = ['tempInDisplayUnit','listDrives','opWithErrorCount']
+    code = definitions(old/f'{ORIGINAL}.php',['this_plus','this_duration',*names],'Original',stubs)
+    code += definitions(CURRENT/f'{PLUGIN}.php',names,'Current',stubs)
+    code += definitions(CURRENT/f'{PLUGIN}.helpers.php',['this_duration','pctDurationPart'],'Current')
     code += r'''
     $count=0;
     foreach([0,1,59,60,61,3599,3600,86399,86400,172800,194352] as $value){
@@ -199,17 +200,19 @@ def check_cron(old, scratch):
     code += 'define("PARITY_TUNING_PLUS_CRON_FILE",'+json.dumps(cron.as_posix())+');'
     code += 'define("PARITY_TUNING_PLUS_SETTINGS_PENDING",'+json.dumps((scratch/'settings-pending').as_posix())+');'
     code += 'define("PARITY_TUNING_PLUS_INCREMENT_FILE",'+json.dumps((scratch/'increment').as_posix())+');'
+    code += 'define("PARITY_TUNING_PLUS_FILE_PREFIX",'+json.dumps((scratch/'fixture').as_posix()+'.')+');'
     stubs = '''function _($s){return $s;} function pctT($s){return $s;}
     function parityTuningPlusLoggerTesting($s){} function parityTuningPlusLoggerDebug($s){} function parityTuningPlusLogger($s){}
     function parityTuningPlusPartial(){return $GLOBALS['partial'];}
     function parse_plugin_cfg($plugin){return $GLOBALS['parityTuningPlusCfg'];}
-    function pctNormalizeConfig($config){return $config;}
+    function pctLoadConfig(){return $GLOBALS['parityTuningPlusCfg'];}
+    function pctSavedConfig(){return $GLOBALS['parityTuningPlusCfg'];}
     function parityTuningPlusDeleteFile($p){if(is_file($p))unlink($p);}
     function exec($s,&$output=null,&$status=null){$status=0;if($s!=='/usr/local/sbin/update_cron')throw new \\Exception('Unexpected command');$GLOBALS['cronCalls']++;}'''
     code += definitions(old/f'{ORIGINAL}.php',['updateCronEntries'],'Original',stubs)
-    code += definitions(CURRENT/f'{PLUGIN}.php',['updateCronEntries','pctUpdateCronEntriesLocked','pctRecoverSchedule','pctRestoreCron'],'Current',stubs)
-    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.helpers.php').as_posix())+',["pctCronExpression","pctWithStateLock","pctAtomicStateWrite"]));'
-    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.schedule.php').as_posix())+',["pctScheduleTypes","pctScheduleEdges"]));'
+    code += definitions(CURRENT/f'{PLUGIN}.php',['updateCronEntries','pctUpdateCronEntriesLocked','pctRecoverSchedule','pctRestoreCron','pctClearWindowObservation','pctCronText'],'Current',stubs)
+    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.helpers.php').as_posix())+',["pctCronGrammar","pctCronExpression","pctWithStateLock","pctAtomicStateWrite"]));'
+    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.schedule.php').as_posix())+',["pctScheduleTypes","pctScheduleEdges","pctCronJobExpressions","pctCronFields","pctCronValues"]));'
     code += '$defaults=parse_ini_file('+json.dumps((CURRENT/'default.cfg').as_posix())+');'
     code += r'''
     $count=0;
@@ -259,6 +262,10 @@ def check_notifications(old):
         call_user_func($ns.'\\sendNotificationWithCompletion','paused','overheated','alert');
         call_user_func($ns.'\\sendArrayNotification','resumed','normal');
         call_user_func($ns.'\\sendTempNotification','cool','drive','normal');
+        // The current notifier quotes its executable path. The argument protocol remains identical.
+        $calls=array_map(static function($command) use($docroot){
+          return str_replace(escapeshellarg($docroot.'/webGui/scripts/notify'),$docroot.'/webGui/scripts/notify',$command);
+        },$calls);
         $results[]=[$calls,call_user_func($ns.'\\opWithErrorCount','paused')];
       }
       if($results[0]!==$results[1])throw new Exception(json_encode([$system,$notify,$heatNotify,$partial,$errors,$results]));$count++;

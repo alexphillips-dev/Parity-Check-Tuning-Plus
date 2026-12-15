@@ -23,12 +23,69 @@ function pctDiskTemperature(array $disk) {
     return is_numeric($reading) && is_finite((float)$reading) ? (float)$reading : null;
 }
 
+function pctDiskEntries(array $disks) {
+    $entries = [];
+    foreach ($disks as $key => $disk) {
+        if (!is_array($disk)) continue;
+        $name = $disk['name'] ?? $key;
+        $status = $disk['status'] ?? '';
+        if (!is_string($name) || !is_string($status) || $name === 'flash' || strpos($status, 'DISK_NP') === 0) continue;
+        $entries[$name] = $disk;
+    }
+    return $entries;
+}
+
+function pctArrayTemperatures($disks, array $display, array $config) {
+    $result = ['hot' => [], 'warm' => [], 'unknown' => false];
+    $arrayName = '/^(?:parity[0-9]*|disk[0-9]+)$/D';
+    $seen = false;
+    foreach (is_array($disks) ? $disks : [] as $name => $disk) {
+        if (preg_match($arrayName, (string)$name) && (!is_array($disk) || !is_string($disk['status'] ?? ''))) {
+            $result['unknown'] = true;
+        }
+    }
+    foreach (pctDiskEntries(is_array($disks) ? $disks : []) as $name => $disk) {
+        if (!preg_match($arrayName, (string)$name)) continue;
+        $seen = true;
+        if (($disk['temp'] ?? null) === '*') continue;
+        $limit = pctDiskTemperatureLimit($disk, $display, 'hotTemp');
+        if ($limit <= 0) continue;
+        $temperature = pctDiskTemperature($disk);
+        if ($temperature === null) {
+            $result['unknown'] = true;
+        } elseif ($temperature >= $limit - (float)($config['parityTuningPlusHeatHigh'] ?? 3)) {
+            $result['hot'][$name] = $temperature;
+        } elseif ($temperature > $limit - (float)($config['parityTuningPlusHeatLow'] ?? 8)) {
+            $result['warm'][$name] = $temperature;
+        }
+    }
+    $result['unknown'] = $result['unknown'] || !$seen;
+    return $result;
+}
+
+function pctTemperatureInputs() {
+    global $docroot;
+    $merge = "$docroot/webGui/include/CustomMerge.php";
+    if (is_file($merge)) require_once $merge;
+    $nativePath = '/boot/config/plugins/dynamix/dynamix.cfg';
+    $native = @parse_ini_file($nativePath, true);
+    $display = $native === false && is_file($nativePath) ? null : ($native['display'] ?? []);
+    $disks = @parse_ini_file(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE, true);
+    return [$disks, $display];
+}
+
+function pctReadArrayTemperatures(array $config) {
+    [$disks, $display] = pctTemperatureInputs();
+    $result = pctArrayTemperatures($disks, $display ?? [], $config);
+    if ($display === null) $result['unknown'] = true;
+    return $result;
+}
+
 function pctCriticalTemperatureDrives(array $disks, array $display, $offset) {
     $critical = [];
-    foreach ($disks as $key => $disk) {
-        $name = $disk['name'] ?? $key;
+    foreach (pctDiskEntries($disks) as $name => $disk) {
         $temperature = pctDiskTemperature($disk);
-        if ($name === 'flash' || strpos($disk['status'] ?? '', 'DISK_NP') === 0 || $temperature === null) continue;
+        if ($temperature === null) continue;
         $limit = pctDiskTemperatureLimit($disk, $display, 'maxTemp');
         if ($limit > 0 && $temperature >= $limit - (float)$offset) $critical[$name] = $temperature;
     }
@@ -36,9 +93,7 @@ function pctCriticalTemperatureDrives(array $disks, array $display, $offset) {
 }
 
 function pctReadCriticalDrives(array $config) {
-    $disks = @parse_ini_file(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE, true);
-    if (!is_array($disks)) return [];
-    $native = @parse_ini_file('/boot/config/plugins/dynamix/dynamix.cfg', true);
-    if ($native === false && is_file('/boot/config/plugins/dynamix/dynamix.cfg')) return [];
-    return pctCriticalTemperatureDrives($disks, $native['display'] ?? [], $config['parityTuningPlusHeatCritical']);
+    [$disks, $display] = pctTemperatureInputs();
+    return is_array($disks) && is_array($display)
+        ? pctCriticalTemperatureDrives($disks, $display, $config['parityTuningPlusHeatCritical']) : [];
 }

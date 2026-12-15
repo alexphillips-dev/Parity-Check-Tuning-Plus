@@ -7,7 +7,7 @@ require_once __DIR__ . '/parity.check.tuning.plus.helpers.php';
 
 header('Cache-Control: no-store');
 header('Content-Type: application/json; charset=utf-8');
-$now = new DateTimeImmutable();
+$now = pctScheduleNow();
 $request = $_GET['settings'] ?? null;
 $candidate = $parityTuningPlusCfg;
 if ($request !== null) {

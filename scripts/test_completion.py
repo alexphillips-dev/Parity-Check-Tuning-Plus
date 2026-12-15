@@ -34,7 +34,7 @@ class Completion(unittest.TestCase):
         with (self.root/'usr/local/emhttp/webGui/include/Helpers.php').open('a') as file:
             file.write("\nfunction my_scale($value,&$unit,$precision){$unit='B';return (string)$value;}\n")
         with (self.root/'boot/config/plugins/dynamix/dynamix.cfg').open('a') as file:
-            file.write('\n[notify]\nsystem="1"\n')
+            file.write(f'\n[notify]\nsystem="1"\nnormal="1"\nalert="1"\npath="{self.root}/notifications"\n')
         self.host.write(self.notify.with_name(self.notify.name+f'.{PLUGIN}.orig'), '''#!/usr/bin/python3
 import json,os,sys,time
 from pathlib import Path
@@ -51,6 +51,16 @@ if (root/'native-exit').exists():
     print('native stdout')
     print('native stderr',file=sys.stderr)
     sys.exit(int((root/'native-exit').read_text()))
+if 'Parity Check Tuning Plus' in sys.argv and not (root/'skip-notice-file').exists():
+    args=sys.argv[1:]
+    options={flag: args[args.index(flag)+1] for flag in ('-e','-s','-i','-d') if flag in args}
+    stamp=int(time.time())
+    unread=root/'notifications/unread'
+    unread.mkdir(parents=True,exist_ok=True)
+    path=unread/(options['-e'].replace(' ','_')+f'_{stamp}.notify')
+    record={'timestamp':stamp,'event':options['-e'],'subject':options['-s'],
+            'importance':options['-i'],'description':options.get('-d','')}
+    path.write_text(''.join(f'{key}={json.dumps(str(value),ensure_ascii=False)}\\n' for key,value in record.items()))
 ''')
         self.notify.with_name(self.notify.name+f'.{PLUGIN}.orig').chmod(0o755)
         self.notify.symlink_to(self.wrapper)
@@ -59,6 +69,8 @@ if (root/'native-exit').exists():
         return datetime.datetime.fromtimestamp(timestamp, datetime.timezone.utc).strftime('%Y %b %d %H:%M:%S')
 
     def prepare(self, status=0, old_status=-4, errors=0, old_errors=0, paused=False):
+        for notice in (self.root/'notifications/unread').glob('*.notify'):
+            notice.unlink()
         header='type|date|time|sbSynced|sbSynced2|sbSyncErrs|sbSyncExit|mdState|mdResync|mdResyncPos|mdResyncSize|mdResyncCorr|mdResyncAction|Description\n'
         records=[('SCHEDULED',self.begin,self.begin,0,0,1),('STARTED',self.begin,self.begin,0,0,1)]
         if paused:
@@ -410,12 +422,68 @@ if (root/'native-exit').exists():
 
     def test_failed_history_write_does_not_claim_completion(self):
         self.prepare()
-        (self.config/f'{PLUGIN}.history.overlay').mkdir()
+        overlay = self.config/f'{PLUGIN}.history.overlay'
+        overlay.mkdir()
         # Suppress only the expected filesystem warning in this fault-injection process.
         result=subprocess.run(['php','-d','short_open_tag=1','-d','display_errors=0','-d','log_errors=0',str(self.host.cli),'analyze'],env=self.env,capture_output=True,text=True,timeout=10)
         self.assertEqual(result.returncode,0)
         self.assertFalse(self.receipt.exists())
         self.assertEqual(self.messages(),[])
+        self.assertTrue(self.progress.exists())
+        overlay.rmdir()
+        self.analyze()
+        self.analyze()
+        self.assertFalse(self.progress.exists())
+        self.assertIn('|0|0|check P|',self.host.history_rows()[0])
+        self.assertEqual(len(self.messages()),1)
+        self.assertTrue(self.receipt.exists())
+
+    def test_failed_history_replays_after_next_native_start(self):
+        self.prepare()
+        overlay = self.config/f'{PLUGIN}.history.overlay'
+        overlay.mkdir()
+        self.analyze()
+        self.assertTrue(self.progress.exists())
+        self.host.simulate_kernel()
+        self.host.command('nocorrect')
+        retired = list(self.config.glob(f'{PLUGIN}.progress.pending.*'))
+        self.assertEqual(len(retired),1)
+        self.assertIn('COMPLETED|',retired[0].read_text())
+        self.assertIn('MANUAL|',self.progress.read_text())
+        overlay.rmdir()
+        self.host.command('monitor')
+        self.assertFalse(retired[0].exists())
+        self.assertIn('MANUAL|',self.progress.read_text())
+        self.assertIn('|0|0|check P|',self.host.history_rows()[0])
+        self.assertFalse(self.receipt.exists())
+
+    def test_new_run_replaces_corrupt_live_progress_without_claiming_its_result(self):
+        self.prepare()
+        self.progress.write_text('truncated operation data\n')
+        self.host.simulate_kernel()
+        self.host.command('nocorrect')
+        self.assertEqual((self.config/f'{PLUGIN}.progress.damaged').read_text(),'truncated operation data\n')
+        self.assertIn('MANUAL|',self.progress.read_text())
+        self.assertFalse(self.receipt.exists())
+        self.assertEqual(self.messages(),[])
+
+    def test_zero_without_browser_record_and_external_channels_keep_fallback(self):
+        cfg=self.root/'boot/config/plugins/dynamix/dynamix.cfg'
+        base=cfg.read_text()
+        for external_mask in (False,True):
+            with self.subTest(external_mask=external_mask):
+                self.prepare()
+                self.calls.unlink(missing_ok=True)
+                skip = self.root/'skip-notice-file'
+                if external_mask:
+                    skip.unlink(missing_ok=True)
+                    cfg.write_text(base.replace('normal="1"', 'normal="3"'))
+                else:
+                    skip.touch()
+                self.analyze()
+                self.assertFalse(self.receipt.exists())
+                self.run_native()
+                self.assertEqual(self.option(self.messages()[-1],'-e'),'Unraid Parity-Check')
 
     def test_failed_plus_delivery_keeps_native_fallback_available(self):
         self.prepare()

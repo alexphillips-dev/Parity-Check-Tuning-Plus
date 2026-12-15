@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sKansellert
-%s cancel request sent %s=%1$savbryt forespørsel sendt%2$s
 %s no longer running=%1$skjører ikke lenger
 %s running=%1$sløping
 %s started=%1$s startet
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Handling
 Aligned start sector=Justert startsektor
 All=Alle
-All array drives below temperature threshold for a Pause=Alle array-stasjoner under temperaturterskel for en pause
 Analyze results from an array operation=Analyser resultater fra en matriseoperasjon
 Appears to be a %s array operation=Ser ut til å være en%1$sarray-operasjon
 Apply=Søk
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Array må startes for å bruke denne
 Array not yet started=Array ennå ikke startet
 Array operation completed=Matriseoperasjon fullført
 Array operation not resumed - outside increment window=Array-operasjonen ble ikke gjenopptatt - utenfor inkrementvinduet
-Array operation paused but drives not cooled enough to resume=Array-driften er satt på pause, men stasjonene er ikke avkjølt nok til å gjenopptas
-Array operation paused but not for temperature related reason=Matriseoperasjonen er satt på pause, men ikke av temperaturrelaterte årsaker
-Array operation paused with some drives still too hot to resume=Array-driften ble satt på pause med noen stasjoner som fortsatt er for varme til å gjenopptas
 Array operation restarted=Array-operasjonen startet på nytt
 Array operation will not be restarted=Array-operasjon vil ikke startes på nytt
 Array shutdown=Avslutning av array
@@ -56,10 +51,8 @@ Command Line was=Kommandolinjen var
 Completed partial check %s=Fullført delvis sjekk (%1$s)
 Configuration=Konfigurasjon
 Correcting=Korrigerer
-Created cron entry for %s interval monitoring=Opprettet cron-oppføring for%1$sintervallovervåking
-Created cron entry for scheduled pause and resume=Opprettet cron-oppføring for planlagt pause og CV
-Critical=Kritisk
 Custom=Egendefinert
+Custom Pause and Resume schedules must never occur in the same minute=Egendefinerte pause- og gjenopptaplaner må aldri skje i samme minutt.
 Daily=Daglig
 Data-Rebuild=Data-Rebuild
 Date=Dato
@@ -89,6 +82,7 @@ End point for check=Sluttpunkt for sjekk
 Error=Feil
 Error in custom entry=Feil i egendefinert oppføring
 Errors=Feil
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Flash-logging øker skrivingen til flash-stasjonen. Plus beholder gjeldende logg og én rotert logg. Bruk kun flash-logging mens du samler inn diagnostikk.
 Flash only=Kun blits
 Following drives overheated=Følgende stasjoner overopphetet
 Friday=fredag
@@ -108,7 +102,6 @@ Last Assistant result=Siste assistentresultat
 Last observed sector=Sist observerte sektor
 Last restart=Siste omstart
 Loading schedule preview=Laster forhåndsvisning av tidsplan
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Logging til flash-stasjonen kan føre til mye ekstra skriving og dermed potensielt forkorte levetiden. Ikke la dette være aktivt hvis du ikke er interessert i denne informasjonen. FORSIKTIG: For øyeblikket er det ingen mekanisme for å stoppe denne filen fra å vokse for alltid, så det er opp til deg å administrere denne manuelt.
 Manual=Manuell
 Manual pause=Manuell pause
 Manually paused=Stans manuelt
@@ -116,6 +109,8 @@ Manually resumed=Manuelt gjenopptatt
 Method used to specify start and stop points=Metode som brukes til å angi start- og stopppunkter
 Monday=mandag
 Native array state unavailable=Innebygd matrisetilstand er utilgjengelig
+Native command did not reach the requested state=Innfødt kommando nådde ikke den forespurte tilstanden
+Native start accepted, awaiting confirmation=Innfødt start akseptert, venter på bekreftelse
 Next scheduled window=Neste planlagte vindu
 No.=Nei
 No Parity disk present=Ingen paritetsdisk til stede
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Kun i stand til å st
 Only able to start a Read-Check due to number of disabled drives=Kunne kun starte en lesesjekk på grunn av antall deaktiverte stasjoner
 Option not currently recognized=Alternativet ikke gjenkjent for øyeblikket
 Outcome=Utfall
-Outside increment scheguled time=Utenfor inkrement planlagt tid
 Outside the increment window=Utenfor inkrementvinduet
 Outside time slot for running operation type=Utenfor tidsluke for driftstype
-Outside times for increments so not resuming=Utetider for økninger, så gjenopptas ikke
 PAUSED=PAUSE
 Parity Check=Paritetssjekk
 Parity Check Tuning Plus logging=Parity Check Tuning Pluslogging
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Sett matriseopera
 Pause array operations while mover running=Sett matriseoperasjoner på pause mens mover kjører
 Pause owner=Sett eieren på pause
 Pause owner unavailable=Pause eier er ikke tilgjengelig
-Pause request=Sett forespørsel på pause
 Paused=Pause
 Pausing Automatic parity check configured=Setter på pause Automatisk paritetskontroll konfigurert
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Å sette en automatisk paritetssjekk på pause etter en urent nedleggelse forlenger tiden før du kan være sikker på at paritet fortsatt er gyldig, slik at gjenoppretting fra en deaktivert disk sannsynligvis vil fungere uten datakorrupsjon eller tap av data.  Bruk kun dette alternativet hvis du ikke har råd til ytelsesstraffen for slike kontroller som skjer i beste sendetid.
@@ -198,8 +190,6 @@ Resume %s=Fortsett%1$s
 Resume a paused array operation=Gjenoppta en midlertidig stoppet array-operasjon
 Resume an array operation at=Gjenoppta en array-operasjon kl
 Resume array operations on next array start=Gjenoppta array-operasjoner ved neste array-start
-Resume ignored as paused because background task running=Fortsett ignorert som midlertidig stoppet fordi bakgrunnsoppgaven kjører
-Resume request=Gjenoppta forespørsel
 Resumed=Gjenopptatt
 Runtime=Kjøretid
 Saturday=lørdag
@@ -220,7 +210,6 @@ Settings reset to default values=Innstillinger tilbakestilt til standardverdier
 Settings saved and schedule activated=Innstillinger lagret og tidsplan aktivert
 Show Sector Numbers=Vis sektornummer
 Show the status of a running parity check=Vis status for en løpende paritetssjekk
-Shutdown=Avslutning
 Shutdown aborted=Avstengning avbrutt
 Shutdown server at=Slå av server kl
 Shutdown server when array operation completes=Slå av serveren når array-operasjonen er fullført
@@ -232,25 +221,20 @@ Start a correcting parity check=Start en korrigerende paritetssjekk
 Start a non-correcting parity check=Start en ikke-korrigerende paritetssjekk
 Start a parity check with scheduled settings=Start en paritetssjekk med planlagte innstillinger
 Start a partial parity check=Start en delvis paritetssjekk
-Start array issued via Command Line=Start array utstedt via kommandolinje
 Start point for check=Startpunkt for sjekk
 Start the array=Start matrisen
 Start the array and wait for other array operations to finish=Start matrisen og vent til andre matriseoperasjoner er ferdige
 Starting Shutdown=Starter avslutning
 Status=Status
-Stop array issued via Command Line=Stopp array utstedt via kommandolinje
 Stop the array=Stopp matrisen
 Sunday=søndag
-Suppressed built-in %s started notification=Undertrykt innebygd%1$sstartet varsling
 Syslog and Flash=Syslog og Flash
 Syslog only=Kun syslog
 System crashed=Systemet krasjet
 Temperature=Temperatur
 Temperature Pause and Resume=Temperatur pause og gjenoppta?
-Temperature monitoring switched off=Temperaturovervåking slått av
 Testing=Testing
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Testmodus brukes normalt bare av plugin-forfatteren eller når man samler bevis på en mistenkt feil i plugin-en. Testmodus er veldig detaljert og genererer mange ekstra loggoppføringer, slik at du ikke vil ha den aktivert med mindre det virkelig er nødvendig.
-The Pause and Resume custom times cannot be identical=De egendefinerte pausene og gjenoppta tidene kan ikke være identiske.
 The Pause and Resume times cannot be identical=Pause- og gjenoppta-tidene kan ikke være identiske.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Pause- og gjenoppta-tidene vil gi en økt lengde på mer enn 12 timer, noe som er uvanlig.  Er du sikker på at du er den rette veien rundt?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Gjenoppta-verdien må være større enn Pause-verdien for at den varmerelaterte pausen og gjenoppta skal fungere riktig, da de begge trekkes fra disktemperaturvarslingsverdien ved beregning av ønsket temperatur
@@ -280,17 +264,15 @@ Version=Versjon
 Versions Unraid %s, Plugin %s=Versjoner:Unraid %1$s, Plugin%2$s
 Waiting=Venter
 Waiting for=Venter på
-Warning=Advarsel
 Wednesday=onsdag
 Weekly=Ukentlig
 Write Corrections to Parity=Skriv rettelser til paritet
 Write current settings to syslog=Skriv gjeldende innstillinger til syslog
 Yes.=Ja
 :parityProblemsPlus_check_plug:
-> Når du klikker på **Sjekk**, startes en delvis sjekk som
-> vil dekke minst start- og sluttpunktene du har spesifisert. Det vil være en korrigerende sjekk
-> hvis alternativet til **Skrivekorrigeringer** er satt til **Ja**, og en lesesjekk ellers.
-> Merk at denne kontrollen vil kjøre i minimum 1 minutt selv om du spesifiserer et svært lite antall sektorer som skal sjekkes.
+> **Sjekk** ber om en delvis sjekk fra den justerte startsektoren gjennom det angitte endepunktet. Sett **Skrivekorrigeringer** til **Ja** for å skrive paritetskorreksjoner.
+>
+> Plus verifiserer den opprinnelige starten før du tar eierskap og sjekker fremdriften ved intervallet for delvis overvåking. En bekreftet sjekk kan passere den forespurte slutten før Plus kan stoppe den.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Dette kan være mye raskere enn å måtte kjøre en full paritetssjekk eller les
 :end
 
 :parity_tuning_plus_complete_plug:
-> Hvis satt til **Ja**, start automatisk en ryddig avslutning av serveren når den gjeldende array-operasjonen er fullført.
+> Sett dette alternativet til **Ja** for å be om en grasiøs avslutning etter at den sporede array-operasjonen er fullført. Plus venter på det matchende opprinnelige resultatet og lagrer historikken før den advarer om nedleggelse.
 >
-> Dette alternativet vil sannsynligvis bare være til nytte på en server som er slått av mesteparten av tiden da den brukes til noe som for eksempel sikkerhetskopiering. Tanken er at du kan starte array-operasjonen (enten manuelt eller via en tidsplan) og deretter la serveren slå seg av uten å måtte vite hvor lang tid array-operasjonen vil ta å fullføre.
+> Plus sjekker innstillingen og den opprinnelige driften igjen etter advarselen. En ny operasjon, en kansellering eller en feil forhindrer fullføringsavslutning.
 >
-> Når det oppdages at du har angitt dette alternativet og en array-operasjon pågår, sendes det et varsel om at avslutningen vil skje. Som et sikkerhetstiltak hvis dette alternativet først er satt ved starten av array-operasjonen, men er deaktivert før den er ferdig, vil avstengningen bli avbrutt.
->
->** FORSIKTIG:** Ingen sjekk er foretatt for å se om det er noen annen aktivitet som kjører på serveren på det tidspunktet array-operasjonen fullføres før avslutningen startes
+> **FORSIKTIG:** Dette alternativet sjekker ikke for andre serverarbeidsbelastninger.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Dette kan være mye raskere enn å måtte kjøre en full paritetssjekk eller les
 >
 > Ved normal drift forventes det at alternativet **Daglig** vil være det de fleste brukere vil bruke, så dette er standard. Det er også et **Ukentlig**-alternativ for de som gjør sjeldne kontroller.
 >
-> For å støtte brukere som leter etter andre frekvenser, er det muligheten til å sette opp **Egendefinerte** tidsplaner som vil tillate mer kompliserte tidsplaner for pause og gjenoppta tider. Når du bruker dette alternativet, får du muligheten til å spesifisere tiden som brukes av Linux<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>nytte.
+> For å støtte brukere som leter etter andre frekvenser, er det muligheten til å sette opp **Egendefinerte** tidsplaner som vil tillate mer kompliserte tidsplaner for pause og gjenoppta tider. Når du bruker dette alternativet, får du muligheten til å spesifisere tiden som brukes av Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> nytte.
+>
+> Egendefinerte Pause- og Fortsett-uttrykk må aldri forekomme i samme minutt.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Dette kan være mye raskere enn å måtte kjøre en full paritetssjekk eller les
 :end
 
 :parity_tuning_plus_logging_plug:
-> Kontroller detaljnivået i oppføringer. Detaljnivået kan økes for å hjelpe til med å feilsøke eventuelle problemer som kan oppstå ved bruk av denne plugin.
+> **Grunnleggende** rapporterer operasjoner og feil. **Debug** legger til interne beslutninger. **Testing** legger til detaljert diagnostikk og kan generere hyppige meldinger.
 >
->Meldinger fra denne plugin-en identifiseres ved at de vises som kommer fra
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->avhengig av hvilken del av plugin-en som genererte meldingene
->
->Med **Basic**-alternativet satt vil dette bare være et lite antall meldinger som indikerer at denne plugin-en har tatt en handling eller en mulig feiltilstand er oppdaget.  Dette vil være det de fleste brukere vil ha i normal drift.
->
->Å sette dette alternativet til **Debug** vil resultere i at flere oppføringer blir skrevet til syslogen som gir mer informasjon om hva som skjer når denne plugin kjører. De viser hvordan noe av den interne driften av hvordan plugin-en fungerer. Disse tilleggsoppføringene identifiseres ved at de vil ha ordet **DEBUG** lagt til i starten av meldingene. Noen brukere (spesielt de som ikke har brukt denne plugin-modulen før) kan like å bruke den for å se mer detaljer om hvordan denne plugin-en fungerer, men det forventes ikke at dette alternativet vil være aktivert i normal drift.
->
->Til slutt er det en ekstra innstilling for **Testing** som kun er beregnet for bruk av utvikleren, men som er lagt igjen her for enkelhets skyld. Det vil skrive enda mer detaljerte meldinger til syslogen, men disse vil sannsynligvis ikke være interessante (eller til og med meningsfulle) for den gjennomsnittlige brukeren.  Disse meldingene vil ha ordet **TESTING** lagt til i starten av meldingene. Du bør bare kjøre dette nivået av logging hvis du har blitt bedt om det, da det raskt kan fylle opp sysloggen din hvis du ikke er forsiktig.
->
->Tilbakemelding er velkommen på om det er verdt å introdusere et mellomalternativ som sender ut informasjonsmeldinger på plugin-aktiviteten, mens man utelater noen av detaljene på lavere nivå som er rettet mot å diagnostisere eventuelle problemer som kan oppstå mens plugin-en kjører.
->
->Hvis du har satt inn testmodus for loggingen, kan du velge hvor du vil at loggmeldinger skal registreres. Standard er standard systemsyslog, og dette er det eneste alternativet som er tillatt i grunnleggende modus. Sysloggen holdes i RAM, så den forårsaker ikke overdreven skriving til flash-stasjonen.
->For å lette med feilsøkingsproblemer kan du i testmodus logge meldingene til flash-stasjonen enten i stedet for syslog eller i tillegg til syslog. Den resulterende parity.check.tuning.plus.log-filen vil bli lagret i plugin-mappen på flash-stasjonen, og å gi denne filen til utvikleren vil hjelpe deg med å diagnostisere enhver uventet atferd du møter.
+> Systemloggen holdes i RAM. Testing kan også skrive en flash-logg i plugin-katalogen. Plus roterer den loggen med 4 MiB og beholder en tidligere logg. Bruk kun flash-logging mens du samler inn diagnostikk.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Dette kan være mye raskere enn å måtte kjøre en full paritetssjekk eller les
 :end
 
 :parity_tuning_plus_manual_plug:
-> Manuelle kontroller er de du har startet via **Sjekk**-knappen Hoved-fanen.
+> Manuelle kontroller starter når du klikker på **Sjekk** på hovedfanen. Sett dette alternativet til **Ja** for å la Plus sette på pause og gjenoppta manuelle kontroller ved de konfigurerte inkrementgrensene.
 >
-> Sett dette til **Ja** hvis du vil at kontroller som startes manuelt også skal kjøres i trinn?
->
-> Det er ganske sannsynlig at du vil at en slik sjekk skal fullføres uten avbrudd, og la i så fall dette alternativet stå på **Nei**.
-> Med dette alternativet satt til **Ja**, så hvis du starter en sjekk manuelt fra hovedsiden og deretter manuelt setter kontrollen på pause, vil dette føre til at kontrollen kjøres i trinn mellom de planlagte tidene til kontrollen fullføres.
+> Hvis du selv setter sjekken på pause, forblir den satt på pause til du eksplisitt gjenopptar den. En tidsplanendring, kjøligere stasjoner eller slutten av en bakgrunnsoppgave kan ikke frigi den manuelle pausen.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Dette kan være mye raskere enn å måtte kjøre en full paritetssjekk eller les
 
 aborted=avbrutt
 action=handling
-already paused=allerede satt på pause
-already running=kjører allerede
 appears there is a running array operation but no Progress file yet created=ser ut til at det er en array-operasjon som kjører, men ingen fremdriftsfil er opprettet ennå
 appears to be a regular scheduled check=ser ut til å være en vanlig planlagt sjekk
 appears to be an unclean shutdown=ser ut til å være en uren nedleggelse
@@ -596,48 +559,35 @@ appears to be manual parity check=ser ut til å være manuell paritetskontroll
 appears to be marked as automatic parity check=ser ut til å være merket som automatisk paritetssjekk
 appears to be marked as scheduled parity check=ser ut til å være merket som planlagt paritetssjekk
 appears to be partial parity check=ser ut til å være delvis paritetssjekk
-array drives=array-stasjoner
 automatic=automatisk
 backup=backup
 below critical disk temperature threshold=under kritisk disktemperaturterskel
 below warning disk temperature threshold=under advarselsdiskens temperaturterskel
 canceled=kansellert
 completed=fullført
-cool=kult
-critical=kritisk
 day=dag
 detected=oppdaget
 detected that mdcmd had been called from %s with command %s=oppdaget at mdcmd var blitt oppringt fra%1$smed kommando%2$s
-disabled=deaktivert
 does not appear to be an unclean shutdown=ser ikke ut til å være en uren nedleggelse
-drive temperature limits=drivtemperaturgrenser
 entry in %s format=inntreden%1$sformat
 errors=feil
 exit code=utgangskode
 finished=ferdig
-global temperature limits=globale temperaturgrenser
-hot=varmt
 hr=hr
-idle=inaktiv
 manual=manuell
 min=min
-minute=minutt
 mover=flytter
 no action taken as appears restart outstanding=ingen tiltak iverksatt som ser ut til å gjenstarte utestående
 no array operation in progress=ingen array-operasjon pågår
 not a parity check so always treat it as an automatic operation=ikke en paritetssjekk, så behandle det alltid som en automatisk operasjon
 operation was paused when reboot initiated so pause it immediately=operasjonen ble satt på pause da omstart startet, så sett den på pause umiddelbart
-past size=tidligere størrelse
 paused=satt på pause
 percent=prosent
-plugin temperature settings=plugin temperaturinnstillinger
 running=løping
 scheduled=planlagt
 sec=sek
 sector=sektor
-spundown=spunnet ned
 trigger unknown - assume manual=utløser ukjent - anta manuell
 unknown=ukjent
 using scheduled mode of %s=ved å bruke planlagt modus av%1$s
-warm=varm
 where action is one of=hvor handling er en av

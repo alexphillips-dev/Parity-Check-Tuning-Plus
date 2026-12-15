@@ -40,6 +40,51 @@ function pctPartialProgress(array $records) {
     return false;
 }
 
+function pctLastActiveProgress(array $records) {
+    for ($index = count($records) - 1; $index >= 0; $index--) {
+        $row = $records[$index];
+        if ($row[7] === 'STARTED' && (int)$row[9] > 0 && (int)$row[3] > 0) return $row;
+    }
+    return null;
+}
+
+function pctNativeTerminalMatches(array $var, array $active) {
+    $start = (int)$active[3];
+    return $start > 0 && in_array($var['mdState'], ['STARTED', 'STOPPED'], true)
+        && (int)$var['mdResyncPos'] === 0 && (int)$var['mdResync'] === 0
+        && (int)$var['sbSynced'] === $start && (int)$var['sbSynced2'] > max($start, (int)$active[4])
+        && ($var['mdResyncAction'] === '' || $var['mdResyncAction'] === $active[12])
+        && ((int)$var['mdResyncSize'] === 0 || (int)$var['mdResyncSize'] === (int)$active[10]);
+}
+
+function pctRecordedTerminalMatches(array $row, array $active) {
+    return in_array($row[0], ['COMPLETED', 'CANCELLED'], true)
+        && (int)$row[3] === (int)$active[3] && (int)$row[4] > (int)$row[3];
+}
+
+function pctBrowserNoticePath(array $notify, $event, $timestamp) {
+    $directory = $notify['path'] ?? '/tmp/notifications';
+    return rtrim($directory, '/') . '/unread/' . str_replace(' ', '_', $event) . '_' . $timestamp . '.notify';
+}
+
+function pctBrowserNoticeRecorded(array $notify, array $expected, $since, $existing) {
+    if ((string)($notify[$expected['importance']] ?? '') !== '1') return false;
+    for ($stamp = $since; $stamp <= min(time(), $since + 5); $stamp++) {
+        $path = pctBrowserNoticePath($notify, $expected['event'], $stamp);
+        if ($path === $existing || !is_file($path) || is_link($path)) continue;
+        $record = [];
+        foreach (@file($path, FILE_IGNORE_NEW_LINES) ?: [] as $line) {
+            [$key, $value] = array_pad(explode('=', $line, 2), 2, '');
+            if ($value !== '' && $value[0] === '"' && substr($value, -1) === '"') {
+                $value = strtr(substr($value, 1, -1), ['\\"' => '"', '\\\\' => '\\']);
+            }
+            $record[$key] = $value;
+        }
+        if (($record['timestamp'] ?? '') === (string)$stamp && array_intersect_key($record, $expected) == $expected) return true;
+    }
+    return false;
+}
+
 function pctParityKind($action) {
     $parts = preg_split('/\s+/', trim((string)$action));
     switch ($parts[0]) {

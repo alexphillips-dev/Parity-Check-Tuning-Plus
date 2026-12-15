@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sZrušené
-%s cancel request sent %s=%1$szrušenie odoslanej žiadosti%2$s
 %s no longer running=%1$suž nebeží
 %s running=%1$sbeh
 %s started=%1$s začala
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Akcia
 Aligned start sector=Zarovnaný štartovací sektor
 All=Všetky
-All array drives below temperature threshold for a Pause=Všetky jednotky poľa sú počas pauzy pod prahom teploty
 Analyze results from an array operation=Analyzujte výsledky operácie poľa
 Appears to be a %s array operation=Zdá sa, že je a%1$sprevádzka poľa
 Apply=Použiť
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Ak chcete používať tohto asistent
 Array not yet started=Pole ešte nie je spustené
 Array operation completed=Operácia poľa dokončená
 Array operation not resumed - outside increment window=Prevádzka poľa sa neobnovila - mimo okna prírastku
-Array operation paused but drives not cooled enough to resume=Prevádzka poľa bola pozastavená, ale disky nie sú dostatočne vychladené, aby sa mohli obnoviť
-Array operation paused but not for temperature related reason=Prevádzka poľa bola pozastavená, ale nie z dôvodu teploty
-Array operation paused with some drives still too hot to resume=Prevádzka poľa bola pozastavená, pričom niektoré jednotky sú stále príliš horúce na to, aby sa mohli obnoviť
 Array operation restarted=Operácia poľa bola reštartovaná
 Array operation will not be restarted=Operácia poľa nebude reštartovaná
 Array shutdown=Vypnutie poľa
@@ -56,10 +51,8 @@ Command Line was=Príkazový riadok bol
 Completed partial check %s=Dokončená čiastočná kontrola (%1$s)
 Configuration=Konfigurácia
 Correcting=Oprava
-Created cron entry for %s interval monitoring=Vytvorený záznam cron pre%1$sintervalové sledovanie
-Created cron entry for scheduled pause and resume=Vytvorený záznam cronu pre plánovanú pauzu a pokračovanie
-Critical=Kritické
 Custom=Vlastné
+Custom Pause and Resume schedules must never occur in the same minute=Vlastné plány pozastavenia a obnovenia sa nikdy nesmú vyskytnúť v rovnakej minúte.
 Daily=Denne
 Data-Rebuild=Data-Rebuild
 Date=Dátum
@@ -89,6 +82,7 @@ End point for check=Koncový bod na kontrolu
 Error=Chyba
 Error in custom entry=Chyba vo vlastnom zadaní
 Errors=Chyby
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Protokolovanie flash zvyšuje počet zápisov na flash disk. Plus uchováva aktuálny denník a jeden otočený denník. Flash logovanie používajte iba počas zhromažďovania diagnostiky.
 Flash only=Len blesk
 Following drives overheated=Nasledujúce disky sa prehrievajú
 Friday=piatok
@@ -108,7 +102,6 @@ Last Assistant result=Posledný výsledok asistenta
 Last observed sector=Posledný sledovaný sektor
 Last restart=Posledný reštart
 Loading schedule preview=Načítava sa náhľad plánu
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Prihlásenie na flash disk môže spôsobiť veľa ďalších zápisov, čím sa môže skrátiť jeho životnosť. Nenechávajte toto aktívne, ak vás tieto informácie nezaujímajú. UPOZORNENIE: V súčasnosti neexistuje žiadny mechanizmus, ktorý by navždy zastavil rast tohto súboru, takže je na vás, aby ste to spravovali manuálne.
 Manual=manuál
 Manual pause=Manuálna pauza
 Manually paused=Manuálne pozastavené
@@ -116,6 +109,8 @@ Manually resumed=Manuálne obnovené
 Method used to specify start and stop points=Metóda používaná na určenie počiatočných a koncových bodov
 Monday=pondelok
 Native array state unavailable=Stav natívneho poľa nie je k dispozícii
+Native command did not reach the requested state=Natívny príkaz nedosiahol požadovaný stav
+Native start accepted, awaiting confirmation=Natívny štart bol prijatý, čaká sa na potvrdenie
 Next scheduled window=Ďalšie naplánované okno
 No.=Nie
 No Parity disk present=Nie je prítomný žiadny paritný disk
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Je možné spustiť k
 Only able to start a Read-Check due to number of disabled drives=Spustenie kontroly čítania je možné len kvôli počtu zakázaných jednotiek
 Option not currently recognized=Možnosť momentálne nie je rozpoznaná
 Outcome=Výsledok
-Outside increment scheguled time=Mimo plánovaného času prírastku
 Outside the increment window=Mimo prírastkového okna
 Outside time slot for running operation type=Vonkajší časový úsek pre spustený typ operácie
-Outside times for increments so not resuming=Vonkajšie časy pre prírastky, takže sa nepokračuje
 PAUSED=POZASTAVENÉ
 Parity Check=Kontrola parity
 Parity Check Tuning Plus logging=Parity Check Tuning Plusťažba dreva
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Pozastavte operá
 Pause array operations while mover running=Pozastaviť operácie poľa počas spustenia presunu
 Pause owner=Pozastaviť vlastníka
 Pause owner unavailable=Vlastník pozastavenia je nedostupný
-Pause request=Pozastaviť žiadosť
 Paused=Pozastavené
 Pausing Automatic parity check configured=Pozastavenie Automatická kontrola parity je nakonfigurovaná
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Pozastavenie automatickej kontroly parity po nečistom vypnutí predlžuje čas, kým si môžete byť istí, že parita je stále platná, takže obnova z vypnutého disku bude pravdepodobne fungovať bez poškodenia alebo straty údajov.  Túto možnosť použite len vtedy, ak si nemôžete dovoliť trest za výkon takýchto kontrol počas hlavného vysielacieho času.
@@ -198,8 +190,6 @@ Resume %s=Obnoviť%1$s
 Resume a paused array operation=Obnovte pozastavenú operáciu poľa
 Resume an array operation at=Obnovte operáciu poľa o
 Resume array operations on next array start=Obnovte operácie poľa pri ďalšom spustení poľa
-Resume ignored as paused because background task running=Pokračovať ignorované ako pozastavené, pretože na pozadí beží úloha
-Resume request=Obnoviť žiadosť
 Resumed=Obnovené
 Runtime=Runtime
 Saturday=sobota
@@ -220,7 +210,6 @@ Settings reset to default values=Nastavenia sa obnovia na predvolené hodnoty
 Settings saved and schedule activated=Nastavenia sú uložené a plán aktivovaný
 Show Sector Numbers=Zobraziť čísla sektorov
 Show the status of a running parity check=Zobraziť stav prebiehajúcej kontroly parity
-Shutdown=Vypnutie
 Shutdown aborted=Vypnutie bolo prerušené
 Shutdown server at=Vypnúť server o
 Shutdown server when array operation completes=Vypnite server po dokončení operácie poľa
@@ -232,25 +221,20 @@ Start a correcting parity check=Spustite korekčnú kontrolu parity
 Start a non-correcting parity check=Spustite kontrolu parity bez opravy
 Start a parity check with scheduled settings=Spustite kontrolu parity s naplánovanými nastaveniami
 Start a partial parity check=Spustite kontrolu čiastočnej parity
-Start array issued via Command Line=Spustite pole vydané cez príkazový riadok
 Start point for check=Východiskový bod pre kontrolu
 Start the array=Spustite pole
 Start the array and wait for other array operations to finish=Spustite pole a počkajte na dokončenie ostatných operácií poľa
 Starting Shutdown=Spúšťa sa vypnutie
 Status=Stav
-Stop array issued via Command Line=Zastaviť pole vydané cez príkazový riadok
 Stop the array=Zastavte pole
 Sunday=nedeľu
-Suppressed built-in %s started notification=Potlačený vstavaný%1$szačala notifikácia
 Syslog and Flash=Syslog a Flash
 Syslog only=Iba syslog
 System crashed=Systém zlyhal
 Temperature=Teplota
 Temperature Pause and Resume=Pozastaviť a obnoviť teplotu?
-Temperature monitoring switched off=Monitorovanie teploty je vypnuté
 Testing=Testovanie
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Testovací režim zvyčajne používa iba autor doplnku alebo pri zhromažďovaní dôkazov o podozrení na chybu v doplnku. Testovací režim je veľmi podrobný a generuje množstvo dodatočných záznamov denníka, takže ho nechcete aktivovať, pokiaľ to nie je skutočne nevyhnutné.
-The Pause and Resume custom times cannot be identical=Vlastné časy pozastavenia a obnovenia nemôžu byť rovnaké.
 The Pause and Resume times cannot be identical=Časy pozastavenia a obnovenia nemôžu byť rovnaké.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Časy Pause a Resume by zvýšili dĺžku o viac ako 12 hodín, čo je nezvyčajné.  Si si istý, že toto je tá správna cesta?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Hodnota Pokračovať musí byť väčšia ako Pozastaviť, aby Pozastavenie a Pokračovanie súvisiace s teplom fungovali správne, pretože obe sa pri výpočte požadovanej teploty odpočítavajú od varovnej hodnoty teploty disku.
@@ -280,17 +264,15 @@ Version=Verzia
 Versions Unraid %s, Plugin %s=Verzie:Unraid %1$s, Plugin%2$s
 Waiting=Čakanie
 Waiting for=Čakanie na
-Warning=Upozornenie
 Wednesday=streda
 Weekly=Týždenne
 Write Corrections to Parity=Napíšte opravy do Parity
 Write current settings to syslog=Zapíšte aktuálne nastavenia do syslog
 Yes.=áno
 :parityProblemsPlus_check_plug:
-> Keď kliknete na **Skontrolovať**, spustí sa čiastočná kontrola
-> bude pokrývať aspoň začiatočný a koncový bod, ktorý ste určili. Bude to opravná kontrola
-> ak je možnosť **Opravy zápisu** nastavená na **Áno** a v opačnom prípade skontrolujte čítanie.
-> Upozorňujeme, že táto kontrola bude prebiehať minimálne 1 minútu, aj keď zadáte veľmi malý počet kontrolovaných sektorov.
+> **Kontrola** vyžaduje čiastočnú kontrolu od zarovnaného počiatočného sektora cez zadaný koncový bod. Ak chcete zapisovať opravy parity, nastavte **Opravy zápisu** na **Áno**.
+>
+> Plus overuje natívny začiatok pred prevzatím vlastníctva a kontroluje priebeh v intervale čiastočného monitorovania. Potvrdená kontrola môže prejsť požadovaným koncom skôr, ako ju Plus môže zastaviť.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Môže to byť oveľa rýchlejšie ako spustenie úplnej kontroly parity alebo k
 :end
 
 :parity_tuning_plus_complete_plug:
-> Ak je nastavená na **Áno**, po dokončení aktuálnej operácie poľa sa automaticky spustí upratané vypnutie servera.
+> Nastavte túto možnosť na **Áno**, ak chcete požiadať o bezproblémové vypnutie po úspešnom dokončení operácie sledovaného poľa. Plus čaká na zodpovedajúci natívny výsledok a uloží históriu predtým, ako upozorní na vypnutie.
 >
-> Táto možnosť sa pravdepodobne použije iba na serveri, ktorý je väčšinu času vypnutý, pretože sa používa na niečo ako zálohovanie. Myšlienka je, že môžete spustiť operáciu poľa (buď manuálne alebo prostredníctvom plánu) a potom nechať server, aby sa sám vypol bez toho, aby ste museli vedieť, ako dlho bude operácia poľa trvať.
+> Plus po upozornení znova skontroluje nastavenie a natívnu prevádzku. Nová operácia, zrušenie alebo chyba zabráni dokončeniu vypnutia.
 >
-> Keď sa zistí, že máte nastavenú túto možnosť a prebieha operácia poľa, zobrazí sa upozornenie, že dôjde k vypnutiu. Ako bezpečnostné opatrenie, ak je táto možnosť pôvodne nastavená na začiatku operácie poľa, ale nie je nastavená pred jej dokončením, vypnutie sa preruší.
->
->**UPOZORNENIE:** V čase dokončenia operácie poľa pred spustením vypnutia sa na serveri nekontroluje žiadna iná aktivita.
+> **UPOZORNENIE:** Táto možnosť nekontroluje iné pracovné zaťaženie servera.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Môže to byť oveľa rýchlejšie ako spustenie úplnej kontroly parity alebo k
 >
 > Pri bežnej prevádzke sa očakáva, že väčšina používateľov bude chcieť použiť možnosť **Daily**, takže toto je predvolené nastavenie. K dispozícii je aj možnosť **Týždenne** pre tých, ktorí vykonávajú občasné kontroly.
 >
-> Na podporu používateľov, ktorí hľadajú iné frekvencie, existuje možnosť nastaviť **Vlastné** plány, ktoré umožnia komplikovanejšie rozvrhy pre časy pozastavenia a obnovenia. Keď použijete túto voľbu, dostanete možnosť zadať čas, ktorý používa Linux<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>užitočnosť.
+> Na podporu používateľov, ktorí hľadajú iné frekvencie, existuje možnosť nastaviť **Vlastné** plány, ktoré umožnia komplikovanejšie rozvrhy pre časy pozastavenia a obnovenia. Keď použijete túto voľbu, dostanete možnosť zadať čas, ktorý používa Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> užitočnosť.
+>
+> Vlastné výrazy pozastavenia a obnovenia sa nikdy nesmú vyskytnúť v rovnakej minúte.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Môže to byť oveľa rýchlejšie ako spustenie úplnej kontroly parity alebo k
 :end
 
 :parity_tuning_plus_logging_plug:
-> Ovládajte úroveň podrobností v záznamoch. Úroveň podrobností je možné zvýšiť, aby ste pomohli pri ladení akýchkoľvek problémov, s ktorými sa môže tento doplnok stretnúť.
+> **Základné** hlási operácie a chyby. **Debug** pridáva interné rozhodnutia. **Testovanie** pridáva podrobnú diagnostiku a môže generovať časté správy.
 >
->Správy tohto doplnku sú identifikované podľa toho, že sú zobrazené ako prichádzajúce z
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->v závislosti od toho, ktorá časť pluginu generovala správy
->
->Ak je nastavená možnosť **Základné**, bude to len malý počet správ indikujúcich, že tento doplnok vykonal nejakú akciu alebo bol zistený možný chybový stav.  To bude väčšina používateľov pri bežnej prevádzke chcieť.
->
->Nastavenie tejto možnosti na **Debug** bude mať za následok zapísanie ďalších záznamov do syslog, ktoré poskytujú viac informácií o tom, čo sa deje, keď je tento plugin spustený. Ukazujú, ako fungujú niektoré vnútorné operácie doplnku. Tieto dodatočné položky sú identifikované tým, že budú mať na začiatok správy pridané slovo **DEBUG**. Niektorí používatelia (najmä tí, ktorí tento doplnok ešte nepoužívali) ho možno budú chcieť použiť na zobrazenie podrobnejších informácií o tom, ako tento doplnok funguje, ale neočakáva sa, že táto možnosť zostane povolená pri normálnej prevádzke.
->
->Nakoniec je tu ďalšie nastavenie **Testovanie**, ktoré je určené iba na použitie vývojárom, ale je tu ponechané pre pohodlie. Zapíše do syslogu ešte podrobnejšie správy, ale tieto pravdepodobne nebudú zaujímavé (alebo dokonca zmysluplné) pre priemerného používateľa.  Tieto správy budú mať na začiatok správy pridané slovo **TESTOVANIE**. Túto úroveň protokolovania by ste mali spustiť iba vtedy, ak ste boli požiadaní, pretože môže rýchlo zaplniť váš syslog, ak si nedáte pozor.
->
->Vítame spätnú väzbu, či stojí za to zaviesť akúkoľvek prechodnú možnosť, ktorá vydáva správy o type informácií o aktivite doplnkov, pričom sa vynechajú niektoré podrobnosti nižšej úrovne, ktoré sú zamerané na diagnostikovanie akýchkoľvek problémov, ktoré sa môžu vyskytnúť počas spustenia doplnku.
->
->Ak máte pre protokolovanie nastavený testovací režim, môžete si vybrať, kam chcete zaznamenávať protokolové správy. Predvolený je štandardný systémový syslog a toto je jediná možnosť povolená v základnom režime. Systémový protokol je uložený v pamäti RAM, takže nespôsobuje nadmerné zápisy na flash disk.
->Na uľahčenie problémov s ladením môžete v testovacom režime zaznamenať správy na flash disk buď namiesto syslogu alebo navyše k syslogu. Výsledný súbor parity.check.tuning.plus.log bude uložený v priečinku doplnku na flash disku a poskytnutie tohto súboru vývojárovi pomôže pri diagnostike akéhokoľvek neočakávaného správania, s ktorým sa stretnete.
+> Systémový denník je uložený v pamäti RAM. Testovanie môže tiež zapísať flash log do adresára pluginu. Plus otáča záznam rýchlosťou 4 MiB a uchováva jeden predchádzajúci záznam. Flash logovanie používajte iba počas zhromažďovania diagnostiky.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Môže to byť oveľa rýchlejšie ako spustenie úplnej kontroly parity alebo k
 :end
 
 :parity_tuning_plus_manual_plug:
-> Manuálne kontroly sú tie, ktoré ste spustili pomocou tlačidla **Kontrola** na karte Hlavné.
+> Manuálne kontroly sa začnú po kliknutí na **Skontrolovať** na karte Hlavné. Nastavte túto možnosť na **Áno**, aby Plus pozastavil a obnovil manuálne kontroly na nakonfigurovaných hraniciach prírastku.
 >
-> Nastavte toto na **Áno**, ak chcete, aby sa manuálne spúšťané kontroly tiež spúšťali v prírastkoch?
->
-> Je dosť pravdepodobné, že budete chcieť, aby takáto kontrola prebehla do konca bez prerušenia, a ak áno, ponechajte túto možnosť nastavenú na **Nie**.
-> Ak je táto možnosť nastavená na **Áno**, ak manuálne spustíte kontrolu z hlavnej stránky a potom manuálne pozastavíte kontrolu, bude to mať za následok, že kontrola sa bude spúšťať v prírastkoch medzi naplánovanými časmi, kým sa kontrola nedokončí.
+> Ak kontrolu sami pozastavíte, zostane pozastavená, kým ju výslovne neobnovíte. Zmena plánu, chladnejšie disky alebo koniec úlohy na pozadí nemôžu uvoľniť vašu manuálnu pauzu.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Môže to byť oveľa rýchlejšie ako spustenie úplnej kontroly parity alebo k
 
 aborted=prerušený
 action=akcie
-already paused=už pozastavené
-already running=už beží
 appears there is a running array operation but no Progress file yet created=Zdá sa, že prebieha operácia poľa, ale zatiaľ nie je vytvorený žiadny súbor Progress
 appears to be a regular scheduled check=Zdá sa, že ide o pravidelnú plánovanú kontrolu
 appears to be an unclean shutdown=Zdá sa, že ide o nečisté vypnutie
@@ -596,48 +559,35 @@ appears to be manual parity check=Zdá sa, že ide o manuálnu kontrolu parity
 appears to be marked as automatic parity check=Zdá sa, že je označený ako automatická kontrola parity
 appears to be marked as scheduled parity check=Zdá sa, že je označený ako plánovaná kontrola parity
 appears to be partial parity check=Zdá sa, že ide o čiastočnú kontrolu parity
-array drives=diskové jednotky
 automatic=automatické
 backup=zálohovanie
 below critical disk temperature threshold=pod kritickým prahom teploty disku
 below warning disk temperature threshold=pod prahom teploty varovného disku
 canceled=zrušené
 completed=dokončené
-cool=v pohode
-critical=kritický
 day=deň
 detected=zistené
 detected that mdcmd had been called from %s with command %s=zistilo sa, že bolo zavolané mdcmd%1$ss príkazom%2$s
-disabled=zdravotne postihnutých
 does not appear to be an unclean shutdown=nezdá sa, že by išlo o nečisté vypnutie
-drive temperature limits=teplotné limity pohonu
 entry in %s format=vstup do%1$sformát
 errors=chyby
 exit code=výstupný kód
 finished=hotový
-global temperature limits=globálne teplotné limity
-hot=horúce
 hr=hr
-idle=nečinný
 manual=manuál
 min=min
-minute=minútu
 mover=hýbateľ
 no action taken as appears restart outstanding=nevykonala sa žiadna akcia, zdá sa, že reštart nebol dokončený
 no array operation in progress=neprebieha žiadna operácia poľa
 not a parity check so always treat it as an automatic operation=nejde o kontrolu parity, takže to vždy berte ako automatickú operáciu
 operation was paused when reboot initiated so pause it immediately=operácia bola pozastavená pri spustení reštartu, takže ju okamžite pozastavte
-past size=minulú veľkosť
 paused=pozastavené
 percent=percent
-plugin temperature settings=nastavenie teploty pluginu
 running=beh
 scheduled=naplánované
 sec=sek
 sector=sektore
-spundown=spundown
 trigger unknown - assume manual=spúšť neznáma - predpokladajte manuál
 unknown=neznámy
 using scheduled mode of %s=pomocou plánovaného režimu%1$s
-warm=teplý
 where action is one of=kde akcia je jednou z

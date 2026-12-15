@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sPeruutettu
-%s cancel request sent %s=%1$speruutuspyyntö lähetetty%2$s
 %s no longer running=%1$sei enää juokse
 %s running=%1$skäynnissä
 %s started=%1$s alkoi
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Toiminta
 Aligned start sector=Tasattu aloitussektori
 All=Kaikki
-All array drives below temperature threshold for a Pause=Kaikki ryhmäasemat alittavat keskeytyksen lämpötilakynnyksen
 Analyze results from an array operation=Analysoi taulukkooperaation tulokset
 Appears to be a %s array operation=Näyttää olevan a%1$smatriisin toiminta
 Apply=Käytä
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Array on käynnistettävä, jotta vo
 Array not yet started=Joukko ei ole vielä alkanut
 Array operation completed=Taulukkotoiminto valmis
 Array operation not resumed - outside increment window=Ryhmän toimintaa ei jatkettu – lisäysikkunan ulkopuolella
-Array operation paused but drives not cooled enough to resume=Ryhmän toiminta keskeytetty, mutta asemat eivät jäähtyneet tarpeeksi jatkaakseen
-Array operation paused but not for temperature related reason=Ryhmän toiminta keskeytetty, mutta ei lämpötilaan liittyvästä syystä
-Array operation paused with some drives still too hot to resume=Ryhmän toiminta keskeytetty, koska jotkut asemat ovat edelleen liian kuumia jatkaakseen
 Array operation restarted=Taulukon toiminta aloitettiin uudelleen
 Array operation will not be restarted=Ryhmätoimintoa ei käynnistetä uudelleen
 Array shutdown=Array sammutus
@@ -56,10 +51,8 @@ Command Line was=Komentorivi oli
 Completed partial check %s=Osittainen tarkistus suoritettu (%1$s)
 Configuration=Kokoonpano
 Correcting=Korjataan
-Created cron entry for %s interval monitoring=Luotu cron-merkintä kohteelle%1$sintervallin seuranta
-Created cron entry for scheduled pause and resume=Luotu cron-merkintä ajoitettua taukoa ja jatkamista varten
-Critical=Kriittinen
 Custom=Mukautettu
+Custom Pause and Resume schedules must never occur in the same minute=Mukautetut tauko- ja jatkamisaikataulut eivät saa koskaan tapahtua saman minuutin aikana.
 Daily=Päivittäin
 Data-Rebuild=Tietojen uudelleenrakentaminen
 Date=Päivämäärä
@@ -89,6 +82,7 @@ End point for check=Tarkistuksen päätepiste
 Error=Virhe
 Error in custom entry=Virhe mukautetussa merkinnässä
 Errors=Virheet
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Flash-loki lisää kirjoitusten määrää flash-asemaan. Plus säilyttää nykyisen lokin ja yhden pyöritetyn lokin. Käytä flash-lokia vain diagnostiikkatietojen keräämisen aikana.
 Flash only=Vain salama
 Following drives overheated=Seuraavat ajot ylikuumenivat
 Friday=Perjantai
@@ -108,7 +102,6 @@ Last Assistant result=Viimeinen avustaja tulos
 Last observed sector=Viimeksi havaittu sektori
 Last restart=Viimeinen uudelleenkäynnistys
 Loading schedule preview=Ladataan aikataulun esikatselua
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Flash-asemaan kirjautuminen voi aiheuttaa paljon lisäkirjoituksia, mikä saattaa lyhentää sen käyttöikää. Älä jätä tätä aktiiviseksi, jos et ole kiinnostunut näistä tiedoista. VAROITUS: Tällä hetkellä ei ole mekanismia, joka estää tämän tiedoston kasvun ikuisesti, joten voit hallita sitä manuaalisesti.
 Manual=Manuaalinen
 Manual pause=Manuaalinen tauko
 Manually paused=Keskeytetty manuaalisesti
@@ -116,6 +109,8 @@ Manually resumed=Jatkettu manuaalisesti
 Method used to specify start and stop points=Aloitus- ja lopetuspisteiden määrittämiseen käytetty menetelmä
 Monday=maanantai
 Native array state unavailable=Natiivitaulukon tila ei ole käytettävissä
+Native command did not reach the requested state=Alkuperäinen komento ei saavuttanut pyydettyä tilaa
+Native start accepted, awaiting confirmation=Alkuperäinen aloitus hyväksytty, odottaa vahvistusta
 Next scheduled window=Seuraava ajoitettu ikkuna
 No.=Ei
 No Parity disk present=Ei pariteettilevyä
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Lukutarkistuksen voi 
 Only able to start a Read-Check due to number of disabled drives=Pystyy käynnistämään vain lukutarkistuksen käytöstä poistettujen asemien määrän vuoksi
 Option not currently recognized=Vaihtoehtoa ei tällä hetkellä tunnisteta
 Outcome=Tulos
-Outside increment scheguled time=Ulkopuolinen lisäys suunniteltua aikaa
 Outside the increment window=Lisäysikkunan ulkopuolella
 Outside time slot for running operation type=Ulkopuolinen aikaväli juoksutoimintatyypille
-Outside times for increments so not resuming=Aikojen ulkopuolella lisäystä varten, joten ei jatkamista
 PAUSED=KESKEYTETTY
 Parity Check=Pariteetin tarkistus
 Parity Check Tuning Plus logging=Parity Check Tuning Pluspuunkorjuu
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Keskeytä tauluko
 Pause array operations while mover running=Keskeytä matriisitoiminnot siirtäjän ollessa käynnissä
 Pause owner=Keskeytä omistaja
 Pause owner unavailable=Keskeytä omistaja ei saatavilla
-Pause request=Keskeytä pyyntö
 Paused=Keskeytetty
 Pausing Automatic parity check configured=Keskeytetään Automaattinen pariteettitarkistus määritetty
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Automaattisen pariteettitarkistuksen keskeyttäminen epäpuhtaan sammutuksen jälkeen pidentää aikaa, ennen kuin pariteetti on edelleen voimassa, joten palautus käytöstä poistetulta levyltä toimii todennäköisesti ilman tietojen vioittumista tai tietojen menetystä.  Käytä tätä vaihtoehtoa vain, jos sinulla ei ole varaa tällaisten parhaaseen katseluaikaan tapahtuvien tarkastusten suoritussakkoon.
@@ -198,8 +190,6 @@ Resume %s=Jatka%1$s
 Resume a paused array operation=Jatka keskeytettyä taulukkotoimintoa
 Resume an array operation at=Jatka taulukkotoimintoa osoitteessa
 Resume array operations on next array start=Jatka taulukkotoimintoja seuraavan taulukon alkaessa
-Resume ignored as paused because background task running=Jatka ohitettu keskeytettynä, koska taustatehtävä on käynnissä
-Resume request=Jatka pyyntö
 Resumed=Jatkettiin
 Runtime=Suoritusaika
 Saturday=lauantai
@@ -220,7 +210,6 @@ Settings reset to default values=Asetukset palautetaan oletusarvoihin
 Settings saved and schedule activated=Asetukset tallennettu ja aikataulu aktivoitu
 Show Sector Numbers=Näytä sektorinumerot
 Show the status of a running parity check=Näytä käynnissä olevan pariteettitarkistuksen tila
-Shutdown=Sammutus
 Shutdown aborted=Sammutus keskeytetty
 Shutdown server at=Sulje palvelin klo
 Shutdown server when array operation completes=Sammuta palvelin, kun ryhmätoiminto on valmis
@@ -232,25 +221,20 @@ Start a correcting parity check=Aloita korjaava pariteetin tarkistus
 Start a non-correcting parity check=Aloita korjaamaton pariteetin tarkistus
 Start a parity check with scheduled settings=Aloita pariteetin tarkistus ajoitetuilla asetuksilla
 Start a partial parity check=Aloita osittainen pariteettitarkistus
-Start array issued via Command Line=Käynnistä array, joka on annettu komentorivin kautta
 Start point for check=Tarkastuksen aloituspiste
 Start the array=Aloita joukko
 Start the array and wait for other array operations to finish=Käynnistä taulukko ja odota, että muut taulukkotoiminnot päättyvät
 Starting Shutdown=Käynnistetään sammutus
 Status=Tila
-Stop array issued via Command Line=Lopeta komentorivin kautta annettu joukko
 Stop the array=Pysäytä joukko
 Sunday=sunnuntai
-Suppressed built-in %s started notification=Tukahdutettu sisäänrakennettu%1$saloitti ilmoituksen
 Syslog and Flash=Syslog ja Flash
 Syslog only=Vain syslog
 System crashed=Järjestelmä kaatui
 Temperature=Lämpötila
 Temperature Pause and Resume=Lämpötila tauko ja jatkaminen?
-Temperature monitoring switched off=Lämpötilan valvonta kytketty pois päältä
 Testing=Testaus
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Testaustilaa käyttää tavallisesti vain laajennuksen tekijä tai kun se kerää todisteita laajennuksen epäillyistä virheistä. Testaustila on hyvin monisanainen ja luo paljon ylimääräisiä lokimerkintöjä, joten et halua sen olevan käytössä, ellei se ole todella välttämätöntä.
-The Pause and Resume custom times cannot be identical=Keskeytä- ja Jatka-ajat eivät voi olla identtisiä.
 The Pause and Resume times cannot be identical=Tauko- ja jatkamisajat eivät voi olla identtisiä.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Tauko- ja jatkamisajat antaisivat yli 12 tunnin lisäyksen, mikä on epätavallista.  Oletko varma, että nämä ovat oikea tapa?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Jatka-arvon on oltava suurempi kuin Tauko-arvon, jotta lämpöön liittyvät tauko- ja jatkamistoiminnot toimivat oikein, koska ne molemmat vähennetään levyn lämpötilan varoitusarvosta haluttua lämpötilaa laskettaessa.
@@ -280,17 +264,15 @@ Version=Versio
 Versions Unraid %s, Plugin %s=Versiot:Unraid %1$s, Plugin%2$s
 Waiting=Odottaa
 Waiting for=Odotetaan
-Warning=Varoitus
 Wednesday=keskiviikkona
 Weekly=viikoittain
 Write Corrections to Parity=Kirjoita korjaukset pariteettiin
 Write current settings to syslog=Kirjoita nykyiset asetukset syslogiin
 Yes.=Kyllä
 :parityProblemsPlus_check_plug:
-> Kun napsautat **Tarkista**, aloitetaan osittainen tarkistus
-> kattaa ainakin määrittämäsi aloitus- ja loppupisteet. Se tulee olemaan korjaava tarkistus
-> jos **Kirjoituskorjaukset**-asetuksena on **Kyllä** ja muussa tapauksessa lukutarkistus.
-> Huomaa, että tämä tarkistus kestää vähintään 1 minuutin, vaikka määrität hyvin pienen määrän tarkistettavia sektoreita.
+> **Check** pyytää osittaista tarkistusta kohdistetusta aloitussektorista määritetyn päätepisteen kautta. Aseta **Write Corrections** -asetukseksi **Kyllä** kirjoittaaksesi pariteettikorjauksia.
+>
+> Plus varmistaa alkuperäisen alun ennen omistajuuden ottamista ja tarkistaa edistymisen osittaisen monitoroinnin välein. Vahvistettu tarkistus voi läpäistä pyydetyn lopun ennen kuin Plus voi pysäyttää sen.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Tämä voi olla paljon nopeampaa kuin suorittaa täysi pariteettitarkistus tai l
 :end
 
 :parity_tuning_plus_complete_plug:
-> Jos asetukseksi on asetettu **Kyllä**, käynnistä palvelimen siisti sammutus automaattisesti, kun nykyinen taulukkotoiminto on valmis.
+> Aseta tämän vaihtoehdon arvoksi **Kyllä**, jos haluat pyytää siroa sammutusta sen jälkeen, kun jäljitetty taulukko on suoritettu onnistuneesti. Plus odottaa vastaavaa alkuperäistä tulosta ja tallentaa historian ennen kuin se varoittaa sammuttamisesta.
 >
-> Tämä vaihtoehto on todennäköisesti käyttökelpoinen vain palvelimella, joka on sammutettu suurimman osan ajasta, koska sitä käytetään esimerkiksi varmuuskopiointitarkoituksiin. Ajatuksena on, että voit aloittaa taulukon toiminnon (joko manuaalisesti tai aikataulun mukaan) ja jättää sitten palvelimen sammumaan ilman, että sinun tarvitsee tietää, kuinka kauan taulukkotoiminnon suorittaminen kestää.
+> Plus tarkistaa asetuksen ja alkuperäisen toiminnan uudelleen varoituksen jälkeen. Uusi toiminto, peruutus tai virhe estää lopettamisen.
 >
-> Kun havaitaan, että tämä vaihtoehto on asetettu ja taulukkotoiminto on käynnissä, lähetetään ilmoitus sammutuksesta. Jos tämä vaihtoehto on asetettu alun perin taulukon toiminnan alussa, mutta se poistetaan ennen sen päättymistä, sammutus keskeytyy.
->
->**VAROITUS:** Ei tarkisteta, onko palvelimella käynnissä muita toimintoja, kun ryhmätoiminto päättyy ennen sammutuksen aloittamista
+> **VAROITUS:** Tämä vaihtoehto ei tarkista muita palvelimen työkuormia.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Tämä voi olla paljon nopeampaa kuin suorittaa täysi pariteettitarkistus tai l
 >
 > Normaalissa käytössä useimmat käyttäjät haluavat käyttää **Daily**-vaihtoehtoa, joten tämä on oletusasetus. Niille, jotka tekevät harvoin tarkastuksia, on myös **Viikoittainen** -vaihtoehto.
 >
-> Muita taajuuksia etsivien käyttäjien tukemiseksi on mahdollisuus määrittää **Mukautetut** aikataulut, jotka mahdollistavat monimutkaisemmat aikataulut tauko- ja jatkamisajoille. Kun käytät tätä vaihtoehtoa, sinulle annetaan mahdollisuus määrittää Linuxin käyttämä aika<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>hyödyllisyys.
+> Muita taajuuksia etsivien käyttäjien tukemiseksi on mahdollisuus määrittää **Mukautetut** aikataulut, jotka mahdollistavat monimutkaisemmat aikataulut tauko- ja jatkamisajoille. Kun käytät tätä vaihtoehtoa, sinulle annetaan mahdollisuus määrittää Linuxin käyttämä aika <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> hyödyllisyys.
+>
+> Mukautetut tauko- ja jatka-lausekkeet eivät saa koskaan tapahtua saman minuutin aikana.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Tämä voi olla paljon nopeampaa kuin suorittaa täysi pariteettitarkistus tai l
 :end
 
 :parity_tuning_plus_logging_plug:
-> Hallitse merkintöjen yksityiskohtaisuutta. Yksityiskohtien tasoa voidaan lisätä auttamaan virheenkorjauksessa tämän laajennuksen kanssa mahdollisesti ilmenevien ongelmien korjaamisessa.
+> **Perus** raportoi toiminnoista ja virheistä. **Debug** lisää sisäiset päätökset. **Testaus** lisää yksityiskohtaista diagnostiikkaa ja voi luoda usein viestejä.
 >
->Tämän laajennuksen viestit tunnistetaan siitä, että ne näkyvät lähettäjältä
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->riippuen siitä, mikä laajennuksen osa loi viestit
->
->**Perus**-vaihtoehdolla nämä ovat vain pieni määrä viestejä, jotka osoittavat, että tämä laajennus on ryhtynyt toimiin tai että mahdollinen virhetila on havaittu.  Tämä on mitä useimmat käyttäjät haluavat normaalissa käytössä.
->
->Tämän valinnan asettaminen arvoon **Debug** johtaa siihen, että syslogiin kirjoitetaan lisämerkintöjä, jotka antavat lisätietoja siitä, mitä tapahtuu tämän laajennuksen ollessa käynnissä. Ne osoittavat, miten osa sisäisestä toiminnasta, miten laajennus toimii. Nämä lisämerkinnät tunnistetaan siitä, että niissä on sana **DEBUG** lisätty viestien alkuun. Jotkut käyttäjät (etenkin ne, jotka eivät ole käyttäneet tätä laajennusta aiemmin) saattavat haluta käyttää sitä nähdäkseen lisätietoja tämän laajennuksen toiminnasta, mutta tämän vaihtoehdon ei odoteta jäävän käyttöön normaalissa käytössä.
->
->Lopuksi on lisäasetus **Testaus**, joka on tarkoitettu vain kehittäjän käyttöön, mutta joka on jätetty tähän mukavuuden vuoksi. Se kirjoittaa vielä monisanaisempia viestejä syslogiin, mutta ne eivät todennäköisesti ole kiinnostavia (tai edes merkityksellisiä) keskivertokäyttäjälle.  Näiden viestien alkuun lisätään sana **TESTAUS**. Sinun tulisi suorittaa tämän tason kirjaus vain, jos sinua on pyydetty, koska se voi nopeasti täyttää syslogisi, jos et ole varovainen.
->
->Palaute on tervetullutta siitä, kannattaako ottaa käyttöön jokin välivaihtoehto, joka lähettää lisäosien toiminnasta tietotyyppisiä viestejä, mutta jättää pois joitakin alemman tason yksityiskohtia, joiden tarkoituksena on diagnosoida mahdolliset ongelmat, joita voi kohdata laajennuksen aikana.
->
->Jos olet asettanut kirjaamiseen Testaustilan, voit valita, mihin lokiviestit tallennetaan. Oletuksena on tavallinen järjestelmän syslog, ja tämä on ainoa perustilassa sallittu vaihtoehto. Syslog säilytetään RAM-muistissa, joten se ei aiheuta liiallisia kirjoituksia flash-asemaan.
->Virheenkorjausongelmien helpottamiseksi voit testaustilassa kirjata viestit muistitikulle joko syslogin sijasta tai syslogin lisäksi. Tuloksena oleva parity.check.tuning.plus.log-tiedosto tallennetaan flash-aseman laajennuksen kansioon, ja tämän tiedoston toimittaminen kehittäjälle auttaa sinua havaitsemasi odottamattoman toiminnan diagnosoinnissa.
+> Järjestelmäloki säilytetään RAM-muistissa. Testaus voi myös kirjoittaa flash-lokin laajennushakemistoon. Plus kiertää lokia 4 MiB:llä ja säilyttää yhden edellisen lokin. Käytä flash-lokia vain diagnostiikkatietojen keräämisen aikana.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Tämä voi olla paljon nopeampaa kuin suorittaa täysi pariteettitarkistus tai l
 :end
 
 :parity_tuning_plus_manual_plug:
-> Manuaaliset tarkistukset ovat niitä, jotka olet käynnistänyt Pää-välilehden **Tarkista**-painikkeella.
+> Manuaaliset tarkistukset alkavat, kun napsautat Pää-välilehdellä **Tarkista**. Aseta tämän vaihtoehdon arvoksi **Kyllä**, jos haluat antaa Plus-ohjelman keskeyttää ja jatkaa manuaalisia tarkistuksia määritettyjen lisäysrajojen kohdalla.
 >
-> Aseta tämä arvoon **Kyllä**, jos haluat, että myös manuaalisesti käynnistetyt tarkistukset suoritetaan portaittain?
->
-> On melko todennäköistä, että haluat tällaisen tarkistuksen valmistuvan keskeytyksettä, ja jos näin on, jätä tämän asetuksen arvoksi **Ei**.
-> Kun tämä vaihtoehto on asetettu arvoon **Kyllä**, jos käynnistät tarkistuksen manuaalisesti pääsivulta ja keskeytät tarkistuksen manuaalisesti, tämä johtaa siihen, että tarkistus suoritetaan portaittain ajoitettujen aikojen välillä, kunnes tarkistus on valmis.
+> Jos keskeytät tarkistuksen itse, se pysyy keskeytettynä, kunnes jatkat sitä erikseen. Aikataulun muutos, viileämmät asemat tai taustatehtävän päättyminen ei voi vapauttaa manuaalista keskeytystä.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Tämä voi olla paljon nopeampaa kuin suorittaa täysi pariteettitarkistus tai l
 
 aborted=keskeytetty
 action=toimintaa
-already paused=jo keskeytetty
-already running=jo käynnissä
 appears there is a running array operation but no Progress file yet created=näyttää olevan käynnissä oleva taulukkotoiminto, mutta etenemistiedostoa ei ole vielä luotu
 appears to be a regular scheduled check=näyttää olevan säännöllinen aikataulutettu tarkastus
 appears to be an unclean shutdown=näyttää olevan epäpuhdas sammutus
@@ -596,48 +559,35 @@ appears to be manual parity check=näyttää olevan manuaalinen pariteetin tarki
 appears to be marked as automatic parity check=näyttää olevan merkitty automaattiseksi pariteettitarkistukseksi
 appears to be marked as scheduled parity check=näyttää olevan merkitty ajoitetuksi pariteettitarkistukseksi
 appears to be partial parity check=näyttää olevan osittainen pariteettitarkistus
-array drives=taulukkoasemat
 automatic=automaattinen
 backup=varmuuskopio
 below critical disk temperature threshold=alle kriittisen levyn lämpötilarajan
 below warning disk temperature threshold=varoituslevyn lämpötilarajan alapuolella
 canceled=peruutettu
 completed=valmiiksi
-cool=siistiä
-critical=kriittinen
 day=päivä
 detected=havaittu
 detected that mdcmd had been called from %s with command %s=havaitsi, että mdcmd:lle oli soitettu%1$skomennolla%2$s
-disabled=pois käytöstä
 does not appear to be an unclean shutdown=ei näytä olevan epäpuhdas sammutus
-drive temperature limits=ajolämpötilan rajat
 entry in %s format=sisäänpääsy%1$smuodossa
 errors=virheitä
 exit code=poistumiskoodi
 finished=valmis
-global temperature limits=globaaleja lämpötilarajoja
-hot=kuuma
 hr=hr
-idle=tyhjäkäynnillä
 manual=manuaalinen
 min=min
-minute=minuutti
 mover=liikkuja
 no action taken as appears restart outstanding=mitään toimenpiteitä ei ole tehty, koska uudelleenkäynnistys näyttää odottavalta
 no array operation in progress=ei taulukkotoimintoa käynnissä
 not a parity check so always treat it as an automatic operation=ei pariteettitarkistus, joten käsittele sitä aina automaattisena toimintona
 operation was paused when reboot initiated so pause it immediately=toiminto keskeytettiin uudelleenkäynnistyksen alkaessa, joten keskeytä se välittömästi
-past size=aiempaa kokoa
 paused=keskeytetty
 percent=prosenttia
-plugin temperature settings=pluginin lämpötila-asetukset
 running=käynnissä
 scheduled=ajoitettu
 sec=sek
 sector=alalla
-spundown=kehrätty alas
 trigger unknown - assume manual=liipaisin tuntematon - oletetaan manuaalinen
 unknown=tuntematon
 using scheduled mode of %s=käyttämällä ajastettua tilaa%1$s
-warm=lämmin
 where action is one of=jossa toiminta on yksi

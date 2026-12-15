@@ -21,35 +21,71 @@ function pctMoverCommand(array $args) {
     return false;
 }
 
-function isMoverRunning($pidFile = '/var/run/mover.pid', $procRoot = '/proc') {
+function pctTaskPid($pidFile) {
+    if (!is_file($pidFile) || is_link($pidFile)) return null;
     $pid = trim((string)@file_get_contents($pidFile));
-    if (!preg_match('/^[1-9][0-9]*$/D', $pid) || (string)(int)$pid !== $pid) return false;
-    $command = @file_get_contents($procRoot . '/' . $pid . '/cmdline');
-    if ($command === false || $command === '') return false;
-    $args = explode("\0", rtrim($command, "\0"));
+    return preg_match('/^[1-9][0-9]*$/D', $pid) && (string)(int)$pid === $pid ? $pid : null;
+}
+
+function pctProcessArguments($path) {
+    $command = @file_get_contents($path);
+    return $command === false || $command === '' ? [] : explode("\0", rtrim($command, "\0"));
+}
+
+function isMoverRunning($pidFile = '/var/run/mover.pid', $procRoot = '/proc') {
+    $pid = pctTaskPid($pidFile);
+    if ($pid === null) return false;
+    $args = pctProcessArguments("$procRoot/$pid/cmdline");
     // Recheck ownership of the PID file if mover exited/restarted while reading procfs.
-    return pctMoverCommand($args) && trim((string)@file_get_contents($pidFile)) === $pid;
+    return pctMoverCommand($args) && pctTaskPid($pidFile) === $pid;
+}
+
+function pctBackupWorker(array $args, array $scripts) {
+    if (!$args) return false;
+    if (basename($args[0]) !== 'php') return in_array($args[0], $scripts, true);
+    $script = $args[1] ?? '';
+    if ($script === '-f') $script = $args[2] ?? '';
+    return in_array($script, $scripts, true);
+}
+
+function pctBackupStatus($procRoot = '/proc') {
+    $modern = is_file(PARITY_TUNING_PLUS_APPBACKUP_FILE);
+    $legacy = is_file(PARITY_TUNING_PLUS_CABACKUP2_FILE);
+    if (!$modern && !$legacy) return 'not_installed';
+    $markerPresent = false;
+    if ($modern) {
+        $marker = '/tmp/appdata.backup/running';
+        $markerPresent = is_file($marker);
+        $pid = pctTaskPid($marker);
+        $scripts = array_map(static function ($name) {
+            return EMHTTP_DIR . '/plugins/appdata.backup/scripts/' . $name . '.php';
+        }, ['backup', 'restore', 'verify']);
+        if ($pid !== null && pctBackupWorker(pctProcessArguments("$procRoot/$pid/cmdline"), $scripts)
+            && pctTaskPid($marker) === $pid) return 'running';
+    }
+    $scripts = [EMHTTP_DIR . '/plugins/ca.backup2/scripts/backup.php'];
+    $markers = $legacy ? ['/tmp/ca.backup2/tempFiles/backupInProgress', '/tmp/ca.backup2/tempFiles/restoreInProgress'] : [];
+    foreach ($markers as $marker) {
+        $markerPresent = $markerPresent || is_file($marker);
+        $pid = pctTaskPid($marker);
+        if ($pid === null) continue;
+        if (pctBackupWorker(pctProcessArguments("$procRoot/$pid/cmdline"), $scripts) && pctTaskPid($marker) === $pid) return 'running';
+        // Legacy CA writes the tar child's PID once it begins copying. Verify the PHP worker too.
+        foreach (glob("$procRoot/[0-9]*/cmdline", GLOB_NOSORT) ?: [] as $path) {
+            if (pctBackupWorker(pctProcessArguments($path), $scripts) && pctTaskPid($marker) === $pid) return 'running';
+        }
+    }
+    return $markerPresent ? (is_readable($procRoot) ? 'stale' : 'unavailable') : 'idle';
 }
 
 function isBackupRunning() {
-    return file_exists('/tmp/appdata.backup/running')
-        || file_exists('/tmp/ca.backup2/tempFiles/backupInProgress')
-        || file_exists('/tmp/ca.backup2/tempFiles/restoreInProgress');
+    return pctBackupStatus() === 'running';
 }
 
 function pctHotArrayDrives() {
     global $parityTuningPlusCfg, $dynamixCfg, $disks;
     if (($parityTuningPlusCfg['parityTuningPlusHeat'] ?? '0') !== '1') return [];
-    $hot = [];
-    foreach (($disks ?? []) as $name => $disk) {
-        $temperature = pctDiskTemperature($disk);
-        if (!preg_match('/^(parity\d*|disk\d+)$/D', $name) || $temperature === null
-            || strpos($disk['status'] ?? '', 'DISK_NP') === 0) continue;
-        $warning = pctDiskTemperatureLimit($disk, $dynamixCfg['display'] ?? [], 'hotTemp');
-        $threshold = $warning - (float)$parityTuningPlusCfg['parityTuningPlusHeatHigh'];
-        if ($warning > 0 && $temperature >= $threshold) $hot[] = $name;
-    }
-    return $hot;
+    return array_keys(pctArrayTemperatures($disks, $dynamixCfg['display'] ?? [], $parityTuningPlusCfg)['hot']);
 }
 
 function pctPauseOperation(array $var) {
@@ -59,11 +95,21 @@ function pctPauseOperation(array $var) {
             'size' => (int)$var['mdResyncSize'], 'correct' => (int)$var['mdResyncCorr']];
 }
 
+function pctPauseIdentity(array $var) {
+    return ['paused' => pctPauseOperation($var), 'pausedAt' => (int)($var['sbSynced2'] ?? 0)];
+}
+
+function pctPauseStateMatches($state, array $var) {
+    $expected = pctPauseIdentity($var);
+    return $expected['paused'] && ($state['paused'] ?? null) === $expected['paused']
+        && (!isset($state['pausedAt']) || $state['pausedAt'] === $expected['pausedAt']);
+}
+
 function pctRecordHeatPause($drives) {
     global $var;
-    $operation = pctPauseOperation($var);
-    if (!$operation) return false;
-    $state = json_encode(['paused' => $operation, 'pausedAt' => (int)$var['sbSynced2'], 'drives' => $drives]);
+    $identity = pctPauseIdentity($var);
+    if (!$identity['paused']) return false;
+    $state = json_encode($identity + ['drives' => $drives]);
     return $state !== false && pctAtomicStateWrite(PARITY_TUNING_PLUS_HOT_FILE, $state);
 }
 
@@ -74,32 +120,13 @@ function pctOwnsHeatPause() {
 
 function pctOwnsPauseMarker($path, array $var) {
     if (!is_file($path)) return false;
-    $operation = pctPauseOperation($var);
     $state = json_decode((string)@file_get_contents($path), true);
-    return $operation && ($state['paused'] ?? null) === $operation
-        && (!isset($state['pausedAt']) || $state['pausedAt'] === (int)($var['sbSynced2'] ?? 0));
-}
-
-function pctHeatBlocksExplicitResume() {
-    global $parityTuningPlusCfg, $dynamixCfg;
-    $disks = @parse_ini_file(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE, true);
-    if (!is_array($disks) || !$disks) return true;
-    foreach ($disks as $key => $disk) {
-        $name = $disk['name'] ?? $key;
-        if (!preg_match('/^(?:parity[0-9]*|disk[0-9]+)$/D', $name)
-            || strpos($disk['status'] ?? '', 'DISK_NP') === 0 || ($disk['temp'] ?? null) === '*') continue;
-        $limit = pctDiskTemperatureLimit($disk, $dynamixCfg['display'] ?? [], 'hotTemp');
-        $temperature = pctDiskTemperature($disk);
-        if ($limit > 0 && ($temperature === null || $temperature > $limit - (float)$parityTuningPlusCfg['parityTuningPlusHeatLow'])) {
-            return true;
-        }
-    }
-    return false;
+    return pctPauseStateMatches($state, $var);
 }
 
 function pctRecordPauseOwner($path, array $var) {
-    $operation = pctPauseOperation($var);
-    if (!$operation || !pctAtomicStateWrite($path, json_encode(['paused' => $operation, 'pausedAt' => (int)$var['sbSynced2']]))) {
+    $identity = pctPauseIdentity($var);
+    if (!$identity['paused'] || !pctAtomicStateWrite($path, json_encode($identity))) {
         parityTuningPlusLogger('Unable to persist pause ownership');
         return false;
     }
@@ -161,8 +188,7 @@ function pctHandleBackgroundTasks(array $tasks) {
     foreach ($tasks as &$task) {
         $task['prior'] = is_file($task['marker'])
             ? json_decode((string)@file_get_contents($task['marker']), true) : null;
-        if ($parityTuningPlusPaused && $operation && ($task['prior']['paused'] ?? null) === $operation
-            && (!isset($task['prior']['pausedAt']) || $task['prior']['pausedAt'] === (int)$var['sbSynced2'])) {
+        if ($parityTuningPlusPaused && pctPauseStateMatches($task['prior'], $var)) {
             $ownerMarker = $task['marker'];
         }
         $task['enabled'] = ($parityTuningPlusCfg[$task['config']] ?? '0') === '1';
@@ -177,6 +203,7 @@ function pctHandleBackgroundTasks(array $tasks) {
     $canResume = !$blocking && $owned && !pctOwnsPauseMarker(PARITY_TUNING_PLUS_MANUAL_PAUSE, $var)
         && !file_exists(PARITY_TUNING_PLUS_HOT_FILE)
         && !file_exists(PARITY_TUNING_PLUS_RESTART_FILE) && !parityTuningPlusPartial();
+    $expected = $canResume ? pctPauseIdentity($var) : null;
     if ($canResume && ($hot = pctHotArrayDrives())) {
         if (pctRecordHeatPause(implode(' ', $hot))) $ownerMarker = null;
         $canResume = false;
@@ -208,7 +235,9 @@ function pctHandleBackgroundTasks(array $tasks) {
             parityTuningPlusDeleteFile($task['marker']);
         }
     }
-    if ($canResume && isIncrementActive($parityTuningPlusAction)) parityTuningPlusResume($notify);
+    if ($canResume && isIncrementActive($parityTuningPlusAction)) {
+        parityTuningPlusResume($notify, false, $expected, $ownerMarker === PARITY_TUNING_PLUS_BACKUP_FILE ? 'backup' : 'mover');
+    }
     return (bool)$blocking;
 }
 

@@ -3,8 +3,8 @@
 ![Parity Check Tuning Plus](parity.check.tuning.plus.svg)
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
-**Stable release:** `2026.11.04.05`
-**Development release:** `2026.12.05.03`
+**Stable release:** `2026.12.05.04`
+**Development release:** `2026.12.15.01`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -12,13 +12,13 @@ Parity Check Tuning Plus adjusts when long-running Unraid array operations run. 
 
 The normal scheduled workflow starts with an array operation initiated by Unraid. The plugin manages its execution after it starts. Explicit CLI and assistant commands can initiate operations, so review those controls separately.
 
-The first stable Plus release is published on `main`. It consolidates the fixes and improvements made since the previous plugin; read the [complete release notes](docs/releases/2026.11.04.04.md) before migrating. The owner reports completing the discussed live Unraid acceptance checks for the tested runtime. Local checks and owner-reported acceptance are recorded separately in [validation](docs/VALIDATION.md).
+Stable releases are published on `main`. Read the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.05.04.md) and the [first stable release notes](docs/releases/2026.11.04.04.md) before migrating.
 
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
 
-The [2026.12.05.03 development release](docs/releases/2026.12.05.03.md) rechecks the critical shutdown condition, preserves explicit pauses, and activates settings and cron together. It adds Scheduler status, support export and schedule preview, plus more detailed Assistant and History results.
+The [2026.12.15.01 development release](docs/releases/2026.12.15.01.md) verifies native operation ownership at command dispatch, makes completion history retryable, and improves schedule recovery, installation checks, and CLI reliability.
 
 ## Documentation and support
 
@@ -121,13 +121,13 @@ Suppose a complete parity check needs about 30 hours and you want it to run for 
 
 The plugin does not itself create the normal monthly parity-check start schedule. Configure that in Unraid's Scheduler. Background tasks, temperature conditions, interruptions, and monitoring intervals can extend the calendar time further.
 
-Custom schedules use five cron fields. The UI rejects missing fields and identical custom pause/resume entries. In dev, cron owns the Custom window marker and manual CLI actions preserve its schedule. Failed cron activation restores the prior job file. Complex cron boundary behavior, time-zone/DST changes, and physical host timing require test-host qualification; local tests do not certify every possible cron expression.
+Custom schedules use five cron fields. Dev rejects pause and resume schedules that occur in the same minute. Monitoring reconciles missed edges and retries eligible Plus-owned pauses and resumes. Manual CLI actions preserve the Custom window. Failed cron activation restores the prior job file. Complex time-zone and DST behavior still needs live-host testing.
 
 ## Background tasks and notifications
 
 The plugin validates `/var/run/mover.pid` against the process command line instead of counting `grep` matches. Native mover and the known `age_mover`/`share_mover` script identities are recognized. Missing, malformed, stale, and unrelated PIDs do not count as an active mover.
 
-Mover/backup activity is sampled by the monitor. A short task that starts and ends between polls may not be observed.
+Backup detection requires the supported integration and a live worker. Stale markers and reused PIDs alone do not block the array. The monitor can miss short tasks that start and end between polls.
 
 Background markers record the kernel identity of the Plus-owned pause and whether Plus sent the start notification. Overlapping mover and backup activity is evaluated together. Finishing one task cannot resume an operation while another blocking task remains active. A manually paused operation is not automatically resumed merely because a background task finishes.
 
@@ -135,7 +135,7 @@ Informational background notifications are opt-in on fresh installations. Changi
 
 ## Temperature behavior
 
-Temperature thresholds are offsets from Unraid's warning/critical limits, not absolute temperature values. With a warning temperature of `45°C`, pause offset `3`, and resume offset `8`, the corresponding thresholds are `42°C` and `37°C`. Per-drive overrides and disabled native thresholds affect the result.
+Temperature thresholds are offsets from Unraid's warning and critical limits. With a warning temperature of `45°C`, pause offset `3`, and resume offset `8`, the corresponding thresholds are `42°C` and `37°C`. Per-drive overrides and disabled native limits affect the result. Heat pausing requires a resume offset at least one degree Celsius greater than the pause offset.
 
 Critical-temperature shutdown is a separate option and is disabled by default. Completion shutdown is also disabled by default and does not check whether unrelated server work is running. Read the built-in help before enabling either option.
 
@@ -143,7 +143,7 @@ Critical-temperature shutdown is a separate option and is disabled by default. C
 
 The assistant accepts sector numbers or percentages. The backend independently validates the selected method, numeric bounds, ordering, array size/state, and correction option before issuing `mdcmd`.
 
-Each running marker includes the observed kernel start time and array size. A failed start leaves no partial owner; stale or legacy unbound markers are discarded without canceling an operation. A failed stop remains eligible for retry. Start/completion notifications use the stored range and correction policy.
+Each running marker records the native start captured by the command wrapper and the array size. A start without a matching native observation leaves no partial owner or automatic stop. A failed stop remains eligible for retry. Start and completion notifications use the stored range and correction policy.
 
 Starting sectors are aligned down to a multiple of eight 512-byte sectors. The validated end sector is stored with the running partial check. Changing configuration later does not move that stored stop boundary.
 
@@ -170,21 +170,21 @@ parity.check.plus status
 | `defaults` | Replace Plus settings with defaults and regenerate schedules. |
 | `partial` | Start a validated partial check from saved assistant settings. |
 
-These entry points share reconciliation code. Treat commands as operational interfaces, not as a guarantee of side-effect-free inspection. Use the GUI History control to view operation history. See the [CLI reference](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/CLI-Reference).
+Status is read-only. Operation commands verify the expected native outcome before reporting success. Exit status `0` indicates success, `1` a blocked or failed request, `2` an unknown command, and `3` an accepted Assistant start awaiting native confirmation. See the [CLI reference](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/CLI-Reference).
 
 ## Languages
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-There are 42 canonical catalogs with 333 messages each, plus native exported aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian/European Portuguese and Simplified/Traditional Chinese. Labels, dialogs, help, CLI descriptions, history presentation, and notification templates are covered.
+Dev includes 42 canonical catalogs with 341 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 
 ## Completion notifications
 
-A successful operation keeps its final status in history even if an earlier increment left a canceled entry. Plus saves history and merges errors before sending its summary. Genuine cancellations and errors remain alerts.
+Plus waits for the terminal result from the last tracked native segment before saving completion History, merging errors, or requesting completion shutdown. A failed History write leaves progress available for a later retry. Cancellations and errors remain alerts.
 
-The native monitor retains its pending finish state. Plus suppresses matching duplicates after confirmed delivery and suppresses a canceled-increment notice only while the same verified increment is still paused. Terminal events can reach the native notifier before or after a failed Plus delivery. The installer preserves the original notifier and restores it on removal.
+The native monitor retains its pending finish state. Plus suppresses matching duplicates after confirming a new matching browser-only notice in the native queue. Canceled-increment suppression applies only while the same verified increment remains paused. Terminal events can reach the native notifier when delivery is unverified.
 
 See [notification coordination](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Background-Tasks-and-Notifications).
 
@@ -201,7 +201,7 @@ See [notification coordination](https://github.com/alexphillips-dev/Parity-Check
 | Shared Unraid history | `/boot/config/parity-checks.log` |
 | Native-hook backups | Original hook path plus `.parity.check.tuning.plus.orig` |
 
-The installer saves native hooks once and preserves those backups through updates. Removal restores a hook only if it still points to Plus, preserves foreign hook ownership, removes Plus configuration/state, and updates cron. A missing required backup stops removal. Back up desired configuration before uninstalling; removal deletes that directory.
+The installer rejects an unrelated CLI path or orphaned native backup. It preserves native backups across updates and restores newly replaced hooks if installation fails. Removal restores Plus-owned hooks, removes Plus configuration and state, and updates cron. A missing required backup stops removal. Save desired configuration before uninstalling.
 
 ## Validation and development
 

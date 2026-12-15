@@ -71,7 +71,17 @@ define('PARITY_TUNING_PLUS_LOGGING_FLASH' ,'2');
 
 // Configuration information
 // (automatically merge defauls with current settings)
-$parityTuningPlusCfg = pctNormalizeConfig(parse_plugin_cfg($plugin));
+$parityTuningPlusCfg = pctLoadConfig();
+
+function pctLoadConfig() {
+    $defaults = @parse_ini_file(PARITY_TUNING_PLUS_DEFAULTS_FILE);
+    return pctNormalizeConfig(array_replace($defaults ?: [], pctSavedConfig() ?: []));
+}
+
+function pctSavedConfig() {
+    return is_file(PARITY_TUNING_PLUS_CFG_FILE)
+        ? @parse_ini_file(PARITY_TUNING_PLUS_CFG_FILE) : [];
+}
 
 function pctNormalizeConfig(array $config) {
     // Hand-edited or damaged offsets must not stop the monitor with PHP arithmetic errors.
@@ -83,7 +93,18 @@ function pctNormalizeConfig(array $config) {
             $config[$key] = $fallback;
         }
     }
+    if (!pctHeatOffsetsValid($config)) {
+        $config['parityTuningPlusHeatLow'] = (string)max(8, (float)$config['parityTuningPlusHeatHigh'] + 1);
+        if (!pctHeatOffsetsValid($config)) {
+            $config['parityTuningPlusHeatHigh'] = $offsetDefaults['parityTuningPlusHeatHigh'];
+            $config['parityTuningPlusHeatLow'] = $offsetDefaults['parityTuningPlusHeatLow'];
+        }
+    }
     return $config;
+}
+
+function pctHeatOffsetsValid(array $config) {
+    return (float)($config['parityTuningPlusHeatLow'] ?? 8) - (float)($config['parityTuningPlusHeatHigh'] ?? 3) >= 1;
 }
 
 // Only want this line active while debugging to help clear up all PHP errors.
@@ -185,6 +206,16 @@ function loadVars($delay = 0) {
 
 loadVars();
 
+function pctMdCommand($arguments, array $expected, $captureStart = false) {
+    $position = (int)$expected['mdResyncPos'];
+    $running = (int)$expected['mdResync'] > 0;
+    $phase = $position > 0 ? ($running ? 'running' : 'paused') : ($running ? 'starting' : 'idle');
+    $state = implode('|', [$expected['mdState'], $phase, $expected['sbSynced'], $expected['sbSynced2'],
+                          $expected['mdResyncAction'], $expected['mdResyncSize'], $expected['mdResyncCorr']]);
+    return 'PCT_PLUS_INTERNAL_TRANSITION=1 PCT_PLUS_EXPECTED_NATIVE=' . escapeshellarg($state)
+        . ($captureStart ? ' PCT_PLUS_CAPTURE_START=1' : '') . ' /usr/local/sbin/mdcmd ' . $arguments;
+}
+
 
 // Establish fallback trigger markers for an operation detected during initial loading.
 if ($parityTuningPlusActive && !defined('PCT_PLUS_READ_ONLY')) {
@@ -240,19 +271,26 @@ function pctAtomicStateWrite($path, $text) {
     }
 }
 
+function pctCronGrammar() {
+    return [
+        'bounds' => [[0,59],[0,23],[1,31],[1,12],[0,7]],
+        'names' => [[], [], [],
+            ['jan'=>1,'feb'=>2,'mar'=>3,'apr'=>4,'may'=>5,'jun'=>6,'jul'=>7,'aug'=>8,'sep'=>9,'oct'=>10,'nov'=>11,'dec'=>12],
+            ['sun'=>0,'mon'=>1,'tue'=>2,'wed'=>3,'thu'=>4,'fri'=>5,'sat'=>6]],
+        'part' => '(\\*|[0-9]+(?:-[0-9]+)?)(?:\\/([0-9]+))?',
+    ];
+}
+
 /** Return a normalized five-field cron expression, or false without accepting commands. */
 function pctCronExpression($expression) {
     if (!is_string($expression) || preg_match('/[\r\n\x00]/', $expression)) return false;
-    $fields = preg_split('/[ \t]+/', trim($expression));
-    if (count($fields) !== 5) return false;
-    $bounds = [[0,59],[0,23],[1,31],[1,12],[0,7]];
+    ['bounds' => $bounds, 'names' => $names, 'part' => $partPattern] = pctCronGrammar();
+    $fields = preg_split('/[ \t]+/', trim($expression, " \t"));
+    if (count($fields) !== count($bounds)) return false;
     foreach ($fields as $index => &$field) {
-        $field = strtolower($field);
-        $names = $index === 3 ? ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec']
-               : ($index === 4 ? ['sun','mon','tue','wed','thu','fri','sat'] : []);
-        foreach ($names as $number => $name) $field = str_replace($name, (string)($number + ($index === 3 ? 1 : 0)), $field);
+        $field = strtr(strtolower($field), $names[$index]);
         foreach (explode(',', $field) as $part) {
-            if (!preg_match('/^(\*|[0-9]+(?:-[0-9]+)?)(?:\/([0-9]+))?$/D', $part, $match)) return false;
+            if (!preg_match('~^' . $partPattern . '$~D', $part, $match)) return false;
             if (isset($match[2]) && ((int)$match[2] < 1 || (int)$match[2] > $bounds[$index][1])) return false;
             if (isset($match[2]) && $match[1] !== '*' && strpos($match[1], '-') === false) return false;
             if ($match[1] === '*') continue;
@@ -299,8 +337,11 @@ function createMarkerFile ($filename) {
 //       ~~~~~~~~~~~~~~~~~~~~~~
 function parityTuningPlusDeleteFile($name) {
 //       ~~~~~~~~~~~~~~~~~~~~~~
- 	if (file_exists($name)) {
-		@unlink($name);
+  if (file_exists($name) || is_link($name)) {
+        if (!@unlink($name)) {
+            parityTuningPlusLogger('Unable to remove ' . basename($name));
+            return false;
+        }
 		parityTuningPlusLoggerTesting('Deleted ' . parityTuningPlusMarkerTidy($name));
 		return true;
 	}
@@ -417,17 +458,43 @@ function parityTuningPlusPartial() {
 //       ~~~~~~~~~~~~~~~~
 function parityTuningPlusLogger($string) {  
 //       ~~~~~~~~~~~~~~~~
+  if (defined('PCT_PLUS_READ_ONLY')) return;
   global $parityTuningPlusCfg, $parityTuningPlusServer;	
   $logTarget = $parityTuningPlusCfg['parityTuningPlusLogTarget'];
   $logName = parityTuningPlusPartial() ? "Parity Check Tuning Plus Assistant" : "Parity Check Tuning Plus";
   if ($logTarget > 0) {
 	 $line = date(PARITY_TUNING_PLUS_DATE_FORMAT) . ' ' . $parityTuningPlusServer . " $logName: $string\n";
-	 file_put_contents(PARITY_TUNING_PLUS_LOG_FILE, $line, FILE_APPEND | LOCK_EX);
+     pctWithStateLock(PARITY_TUNING_PLUS_LOG_FILE . '.lock', static function () use ($line) {
+         clearstatcache(true, PARITY_TUNING_PLUS_LOG_FILE);
+         $size = @filesize(PARITY_TUNING_PLUS_LOG_FILE) ?: 0;
+         if ($size && $size + strlen($line) > 4 * 1024 * 1024
+             && !@rename(PARITY_TUNING_PLUS_LOG_FILE, PARITY_TUNING_PLUS_LOG_FILE . '.1')) return false;
+         return @file_put_contents(PARITY_TUNING_PLUS_LOG_FILE, $line, FILE_APPEND) === strlen($line);
+     });
   }
   if ($logTarget < 2)  {
 	$cmd = 'logger -t ' . escapeshellarg($logName) . ' -- ' . escapeshellarg($string);
 	shell_exec($cmd);
   }
+}
+
+function pctDurationPart($value, $label, $last) {
+    return $value > 0 ? $value . ' ' . $label . ($last ? '' : ', ') : '';
+}
+
+function this_duration($time) {
+    if (!is_numeric($time) || !is_finite((float)$time) || $time < 1 || $time > PHP_INT_MAX) return pctT('Unavailable');
+    $remaining = (int)$time;
+    $days = intdiv($remaining, 86400);
+    $remaining %= 86400;
+    $hours = intdiv($remaining, 3600);
+    $remaining %= 3600;
+    $minutes = intdiv($remaining, 60);
+    $seconds = $remaining % 60;
+    return pctDurationPart($days, pctT('day'), ($hours | $minutes | $seconds) === 0)
+        . pctDurationPart($hours, pctT('hr'), ($minutes | $seconds) === 0)
+        . pctDurationPart($minutes, pctT('min'), $seconds === 0)
+        . pctDurationPart($seconds, pctT('sec'), true);
 }
 
 // Write message to syslog if debug or testing logging active
