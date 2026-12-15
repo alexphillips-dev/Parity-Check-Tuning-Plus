@@ -34,6 +34,7 @@ class Installation(unittest.TestCase):
         self.write(self.history, "#!/bin/sh\necho native-history\n", executable=True)
         self.write(self.notify, "#!/bin/sh\necho native-notify\n", executable=True)
         self.cli.parent.mkdir(parents=True, exist_ok=True)
+        (self.root / 'var/run').mkdir(parents=True, exist_ok=True)
         # Stub only the application command; manifest hook and removal logic run unchanged.
         self.write(self.plugin / f"{PLUGIN}.php", "#!/bin/sh\nprintf '%s\\n' \"$*\" >> " + shlex.quote(str(self.root / "config-calls")) + "\n", executable=True)
         self.write(self.root / "usr/local/sbin/update_cron", "#!/bin/sh\nexit 0\n", executable=True)
@@ -50,7 +51,7 @@ class Installation(unittest.TestCase):
 
     def run_script(self, index, success=True):
         script = self.scripts[index]
-        for prefix in ("/usr/local/", "/boot/"):
+        for prefix in ("/usr/local/", "/boot/", "/var/run/"):
             script = script.replace(prefix, str(self.root) + prefix)
         environment = dict(os.environ, PATH=str(self.root / "bin") + os.pathsep + os.environ["PATH"])
         result = subprocess.run(["bash", "-eu"], input=script, text=True, capture_output=True, env=environment)
@@ -108,6 +109,35 @@ class Installation(unittest.TestCase):
             self.assertFalse(hook.is_symlink())
             self.assertFalse(self.backup(hook).exists())
             self.assertEqual(hook.read_bytes(),original[hook])
+
+    def test_orphaned_backups_and_foreign_cli_stop_before_install(self):
+        native = {p:(p.read_bytes(),p.stat().st_mode) for p in (self.mdcmd,self.history,self.notify)}
+        for executable in (False, True):
+            with self.subTest(orphan_executable=executable):
+                orphan = self.backup(self.notify)
+                self.write(orphan,'unknown previous installation\n',executable=executable)
+                result = self.run_script(0,success=False)
+                self.assertIn('Unowned native backup exists',result.stdout)
+                self.assertEqual(orphan.read_text(),'unknown previous installation\n')
+                self.assertFalse(self.config.exists())
+                orphan.unlink()
+        self.write(self.cli,'foreign CLI\n',executable=True)
+        result = self.run_script(0,success=False)
+        self.assertIn('Another integration owns',result.stdout)
+        self.assertEqual(self.cli.read_text(),'foreign CLI\n')
+        self.assertEqual({p:(p.read_bytes(),p.stat().st_mode) for p in native},native)
+
+    def test_mid_install_link_failure_restores_newly_owned_hooks(self):
+        paths = (self.mdcmd,self.history,self.notify)
+        native = {p:(p.read_bytes(),p.stat().st_mode) for p in paths}
+        self.write(self.root/'bin/ln', '#!/bin/sh\ncase "$*" in *scripts/notify) exit 1 ;; esac\nexec /bin/ln "$@"\n',executable=True)
+        self.run_script(0)
+        self.run_script(1,success=False)
+        self.assertFalse(self.cli.is_symlink())
+        for path in paths:
+            self.assertFalse(path.is_symlink())
+            self.assertFalse(self.backup(path).exists())
+            self.assertEqual((path.read_bytes(),path.stat().st_mode),native[path])
 
     def test_explicit_channel_switch_preserves_settings_and_native_backups(self):
         native = {p:p.read_bytes() for p in (self.mdcmd,self.history,self.notify)}

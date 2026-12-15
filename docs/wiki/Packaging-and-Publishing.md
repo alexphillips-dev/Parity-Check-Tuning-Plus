@@ -1,6 +1,6 @@
 # Packaging and publishing
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
 
 ## Development policy
 
@@ -22,6 +22,8 @@ Use `-u` when establishing upstream tracking. `--no-verify` is the maintainer's 
 6. Stage only explicit reviewed paths. Run `python -B scripts/check_publish_files.py` against the exact Git index, then review the staged diff for credentials, host data, editor sessions, and fixture output.
 
 ## Files that belong in Git
+
+The builder uses an explicit installed runtime inventory and the locale registry for catalog paths. It rejects unexpected installed source, symlinks, and linked parent directories. Validate the archive against the candidate sources and the declared dev or stable channel.
 
 Keep product source and defaults, language catalogs and their authoring inputs, licenses/notices, public documentation/wiki sources, build/validation scripts, dependency manifests/lockfiles, and synthetic test sources with their upstream fixtures. Keep published install archives and matching manifests/checksums: they are distribution inputs and support previously published version URLs.
 

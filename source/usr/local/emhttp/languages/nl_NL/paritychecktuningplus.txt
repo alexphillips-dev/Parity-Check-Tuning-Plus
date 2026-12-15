@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sGeannuleerd
-%s cancel request sent %s=%1$sAnnuleringsverzoek verzonden%2$s
 %s no longer running=%1$sloopt niet meer
 %s running=%1$srennen
 %s started=%1$s begonnen
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Actie
 Aligned start sector=Uitgelijnde startsector
 All=Allemaal
-All array drives below temperature threshold for a Pause=Alle array-schijven zijn onder de temperatuurdrempel voor een pauze
 Analyze results from an array operation=Analyseer de resultaten van een arraybewerking
 Appears to be a %s array operation=Blijkt een%1$sarray-bewerking
 Apply=Toepassen
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Array moet worden gestart om deze as
 Array not yet started=Array nog niet gestart
 Array operation completed=Arraybewerking voltooid
 Array operation not resumed - outside increment window=Arraybewerking niet hervat - buiten verhogingsvenster
-Array operation paused but drives not cooled enough to resume=De werking van de array is onderbroken, maar de schijven zijn niet voldoende gekoeld om te hervatten
-Array operation paused but not for temperature related reason=De werking van de array is onderbroken, maar niet vanwege temperatuurgerelateerde redenen
-Array operation paused with some drives still too hot to resume=De werking van de array is onderbroken omdat sommige schijven nog steeds te warm zijn om te hervatten
 Array operation restarted=De arraybewerking is opnieuw gestart
 Array operation will not be restarted=De arraybewerking wordt niet opnieuw gestart
 Array shutdown=Array afsluiten
@@ -56,10 +51,8 @@ Command Line was=Commandolijn was
 Completed partial check %s=Gedeeltelijke controle voltooid (%1$s)
 Configuration=Configuratie
 Correcting=Corrigeren
-Created cron entry for %s interval monitoring=Cron-invoer gemaakt voor%1$sintervalbewaking
-Created cron entry for scheduled pause and resume=Cron-invoer gemaakt voor gepland pauzeren en hervatten
-Critical=Kritisch
 Custom=Aangepast
+Custom Pause and Resume schedules must never occur in the same minute=Aangepaste pauze- en hervattingsschema's mogen nooit in dezelfde minuut plaatsvinden.
 Daily=Dagelijks
 Data-Rebuild=Gegevens opnieuw opbouwen
 Date=Datum
@@ -89,6 +82,7 @@ End point for check=Eindpunt voor controle
 Error=Fout
 Error in custom entry=Fout in aangepaste invoer
 Errors=Fouten
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Flash-logboekregistratie verhoogt het aantal schrijfbewerkingen naar de flashdrive. Plus bewaart het huidige logboek en één geroteerd logboek. Gebruik flash-logboekregistratie alleen tijdens het verzamelen van diagnostische gegevens.
 Flash only=Alleen flits
 Following drives overheated=De volgende schijven zijn oververhit
 Friday=Vrijdag
@@ -108,7 +102,6 @@ Last Assistant result=Laatste Assistent-resultaat
 Last observed sector=Laatst waargenomen sector
 Last restart=Laatste herstart
 Loading schedule preview=Schemavoorbeeld laden
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Loggen op de flashdrive kan veel extra schrijfbewerkingen veroorzaken, waardoor de levensduur ervan mogelijk wordt verkort. Laat dit niet actief als u niet geïnteresseerd bent in deze informatie. LET OP: Op dit moment is er geen mechanisme om te voorkomen dat dit bestand voor altijd blijft groeien, dus het is aan jou om dit handmatig te beheren.
 Manual=Handmatig
 Manual pause=Handmatige pauze
 Manually paused=Handmatig gepauzeerd
@@ -116,6 +109,8 @@ Manually resumed=Handmatig hervat
 Method used to specify start and stop points=Methode die wordt gebruikt om start- en stoppunten te specificeren
 Monday=Maandag
 Native array state unavailable=Native arraystatus niet beschikbaar
+Native command did not reach the requested state=Native commando heeft de gevraagde status niet bereikt
+Native start accepted, awaiting confirmation=Native start geaccepteerd, in afwachting van bevestiging
 Next scheduled window=Volgende geplande venster
 No.=Nee
 No Parity disk present=Geen pariteitsschijf aanwezig
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Kan alleen een Read-C
 Only able to start a Read-Check due to number of disabled drives=Kan alleen een Read-Check starten vanwege het aantal uitgeschakelde schijven
 Option not currently recognized=Optie momenteel niet herkend
 Outcome=Resultaat
-Outside increment scheguled time=Buiten geplande tijd voor verhoging
 Outside the increment window=Buiten het verhogingsvenster
 Outside time slot for running operation type=Buiten tijdslot voor type lopende bewerking
-Outside times for increments so not resuming=Buiten tijden voor ophogingen dus niet hervatten
 PAUSED=GESLOTEN
 Parity Check=Pariteitscontrole
 Parity Check Tuning Plus logging=Parity Check Tuning Plusloggen
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Pauzeer arraybewe
 Pause array operations while mover running=Pauzeer arraybewerkingen terwijl de mover actief is
 Pause owner=Pauzeer eigenaar
 Pause owner unavailable=Pauze-eigenaar niet beschikbaar
-Pause request=Pauzeer verzoek
 Paused=Gepauzeerd
 Pausing Automatic parity check configured=Pauzeren Automatische pariteitscontrole geconfigureerd
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Het onderbreken van een automatische pariteitscontrole na een onreine afsluiting verlengt de tijd voordat u er zeker van kunt zijn dat de pariteit nog steeds geldig is, zodat het herstellen van een uitgeschakelde schijf waarschijnlijk zal werken zonder gegevensbeschadiging of gegevensverlies.  Gebruik deze optie alleen als u zich de prestatievermindering van dergelijke controles tijdens prime time niet kunt veroorloven.
@@ -198,8 +190,6 @@ Resume %s=Hervatten%1$s
 Resume a paused array operation=Een onderbroken arraybewerking hervatten
 Resume an array operation at=Hervat een arraybewerking op
 Resume array operations on next array start=Hervat de arraybewerkingen bij de volgende start van de array
-Resume ignored as paused because background task running=Hervatten genegeerd als onderbroken omdat achtergrondtaak actief is
-Resume request=CV-verzoek
 Resumed=Hervat
 Runtime=Looptijd
 Saturday=Zaterdag
@@ -220,7 +210,6 @@ Settings reset to default values=Instellingen worden gereset naar standaardwaard
 Settings saved and schedule activated=Instellingen opgeslagen en schema geactiveerd
 Show Sector Numbers=Toon sectornummers
 Show the status of a running parity check=Toon de status van een lopende pariteitscontrole
-Shutdown=Afsluiten
 Shutdown aborted=Afsluiten afgebroken
 Shutdown server at=Server afsluiten om
 Shutdown server when array operation completes=Sluit de server af wanneer de arraybewerking is voltooid
@@ -232,25 +221,20 @@ Start a correcting parity check=Start een corrigerende pariteitscontrole
 Start a non-correcting parity check=Start een niet-corrigerende pariteitscontrole
 Start a parity check with scheduled settings=Start een pariteitscontrole met geplande instellingen
 Start a partial parity check=Start een gedeeltelijke pariteitscontrole
-Start array issued via Command Line=Startarray uitgegeven via de opdrachtregel
 Start point for check=Startpunt voor controle
 Start the array=Start de array
 Start the array and wait for other array operations to finish=Start de array en wacht tot andere arraybewerkingen zijn voltooid
 Starting Shutdown=Afsluiten starten
 Status=Status
-Stop array issued via Command Line=Stoparray uitgegeven via de opdrachtregel
 Stop the array=Stop de array
 Sunday=Zondag
-Suppressed built-in %s started notification=Onderdrukt ingebouwd%1$smelding gestart
 Syslog and Flash=Syslog en Flash
 Syslog only=Alleen Syslog
 System crashed=Systeem gecrasht
 Temperature=Temperatuur
 Temperature Pause and Resume=Temperatuur pauzeren en hervatten?
-Temperature monitoring switched off=Temperatuurbewaking uitgeschakeld
 Testing=Testen
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=De testmodus wordt normaal gesproken alleen gebruikt door de auteur van de plug-in of bij het verzamelen van bewijs van een vermoedelijke bug in de plug-in. De testmodus is zeer uitgebreid en genereert veel extra logboekvermeldingen, dus u wilt deze niet ingeschakeld hebben, tenzij het echt nodig is.
-The Pause and Resume custom times cannot be identical=De aangepaste tijden voor pauzeren en hervatten kunnen niet identiek zijn.
 The Pause and Resume times cannot be identical=De tijden voor pauzeren en hervatten kunnen niet identiek zijn.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=De pauze- en hervattingstijden zouden een toenameduur van meer dan 12 uur opleveren, wat ongebruikelijk is.  Weet je zeker dat dit de goede kant op gaat?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=De Hervattingswaarde moet groter zijn dan de Pauzewaarde om de warmtegerelateerde Pauze en Hervatting correct te laten werken, aangezien ze beide worden afgetrokken van de waarschuwingswaarde voor de schijftemperatuur bij het berekenen van de gewenste temperatuur
@@ -280,17 +264,15 @@ Version=Versie
 Versions Unraid %s, Plugin %s=Versies:Unraid %1$s, Plug-in%2$s
 Waiting=Wachten
 Waiting for=Wachten op
-Warning=Waarschuwing
 Wednesday=Woensdag
 Weekly=Wekelijks
 Write Corrections to Parity=Correcties naar pariteit schrijven
 Write current settings to syslog=Schrijf de huidige instellingen naar syslog
 Yes.=Ja
 :parityProblemsPlus_check_plug:
-> Wanneer u op **Controleren** klikt, wordt er een gedeeltelijke controle gestart
-> bestrijkt minimaal de begin- en eindpunten die u hebt opgegeven. Het zal een corrigerende controle zijn
-> als de optie **Schrijfcorrecties** is ingesteld op **Ja**, en anders een leescontrole.
-> Houd er rekening mee dat deze controle minimaal 1 minuut duurt, zelfs als u een zeer klein aantal te controleren sectoren opgeeft.
+> **Check** vraagt om een gedeeltelijke controle van de uitgelijnde startsector via het opgegeven eindpunt. Stel **Schrijfcorrecties** in op **Ja** om pariteitscorrecties te schrijven.
+>
+> Plus verifieert de oorspronkelijke start voordat het eigenaar wordt en controleert de voortgang met het gedeeltelijke monitorinterval. Een bevestigde cheque kan aan het gevraagde einde voldoen voordat Plus deze kan tegenhouden.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Dit kan veel sneller zijn dan dat u een volledige pariteitscontrole of leescontr
 :end
 
 :parity_tuning_plus_complete_plug:
-> Indien ingesteld op **Ja**, wordt de server automatisch netjes afgesloten wanneer de huidige arraybewerking is voltooid.
+> Stel deze optie in op **Ja** om een correcte afsluiting aan te vragen nadat de bijgehouden arraybewerking met succes is voltooid. Plus wacht op het overeenkomende oorspronkelijke resultaat en slaat de geschiedenis op voordat het waarschuwt voor afsluiten.
 >
-> Deze optie is waarschijnlijk alleen nuttig op een server die het grootste deel van de tijd is uitgeschakeld, omdat deze wordt gebruikt voor bijvoorbeeld back-updoeleinden. Het idee is dat u de array-bewerking kunt starten (handmatig of via een schema) en vervolgens de server zichzelf kunt laten uitschakelen zonder dat u hoeft te weten hoe lang de array-bewerking zal duren.
+> Plus controleert de instelling en de oorspronkelijke werking opnieuw na de waarschuwing. Een nieuwe bewerking, een annulering of een fout verhindert het afsluiten van de voltooiing.
 >
-> Wanneer wordt gedetecteerd dat u deze optie hebt ingesteld en er een arraybewerking bezig is, wordt er een melding weergegeven dat het afsluiten zal plaatsvinden. Als deze optie uit veiligheidsoverwegingen aanvankelijk wordt ingesteld aan het begin van de array-bewerking, maar wordt uitgeschakeld voordat deze is voltooid, wordt het afsluiten afgebroken.
->
->**LET OP:** Er wordt niet gecontroleerd of er andere activiteiten op de server plaatsvinden op het moment dat de arraybewerking is voltooid voordat het afsluiten wordt gestart
+> **LET OP:** Deze optie controleert niet op andere serverworkloads.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Dit kan veel sneller zijn dan dat u een volledige pariteitscontrole of leescontr
 >
 > Bij normaal gebruik wordt verwacht dat de optie **Dagelijks** degene zal zijn die de meeste gebruikers zullen willen gebruiken, dus dit is de standaardoptie. Er is ook een optie **Wekelijks** voor degenen die onregelmatige controles uitvoeren.
 >
-> Om gebruikers te ondersteunen die op zoek zijn naar andere frequenties, is er de mogelijkheid om **Aangepaste** schema's in te stellen, waardoor ingewikkeldere schema's voor de pauze- en hervattingstijden mogelijk zijn. Wanneer u deze optie gebruikt, krijgt u de mogelijkheid om de tijd op te geven zoals deze door Linux wordt gebruikt<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>nut.
+> Om gebruikers te ondersteunen die op zoek zijn naar andere frequenties, is er de mogelijkheid om **Aangepaste** schema's in te stellen, waardoor ingewikkeldere schema's voor de pauze- en hervattingstijden mogelijk zijn. Wanneer u deze optie gebruikt, krijgt u de mogelijkheid om de tijd op te geven zoals gebruikt door Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> nut.
+>
+> Aangepaste pauze- en hervattingsexpressies mogen nooit in dezelfde minuut voorkomen.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Dit kan veel sneller zijn dan dat u een volledige pariteitscontrole of leescontr
 :end
 
 :parity_tuning_plus_logging_plug:
-> Beheer het detailniveau van de inzendingen. Het detailniveau kan worden verhoogd om te helpen bij het opsporen van eventuele problemen bij het gebruik van deze plug-in.
+> **Basis** rapporteert bewerkingen en fouten. **Debug** voegt interne beslissingen toe. **Testen** voegt gedetailleerde diagnostische gegevens toe en kan frequente berichten genereren.
 >
->Berichten van deze plug-in worden geïdentificeerd doordat ze worden weergegeven als afkomstig van
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->afhankelijk van welk deel van de plug-in de berichten heeft gegenereerd
->
->Als de optie **Basis** is ingesteld, zijn dit slechts een klein aantal berichten die aangeven dat deze plug-in actie heeft ondernomen of dat er een mogelijke foutconditie is gedetecteerd.  Dit zal zijn wat de meeste gebruikers willen bij normaal gebruik.
->
->Als u deze optie instelt op **Debug**, worden er extra vermeldingen naar de syslog geschreven die meer informatie geven over wat er gebeurt als deze plug-in wordt uitgevoerd. Ze laten zien hoe een deel van de interne werking van de plug-in functioneert. Deze extra vermeldingen zijn te herkennen aan het feit dat het woord **DEBUG** aan het begin van berichten wordt toegevoegd. Sommige gebruikers (vooral degenen die deze plug-in nog niet eerder hebben gebruikt) willen deze misschien gebruiken om meer details te zien over hoe deze plug-in werkt, maar er wordt niet verwacht dat deze optie bij normaal gebruik ingeschakeld blijft.
->
->Ten slotte is er een extra instelling **Testen** die alleen bedoeld is voor gebruik door de ontwikkelaar, maar hier voor het gemak wordt gelaten. Het zal nog uitgebreidere berichten naar de syslog schrijven, maar deze zijn waarschijnlijk niet interessant (of zelfs maar betekenisvol) voor de gemiddelde gebruiker.  Bij deze berichten wordt het woord **TESTEN** toegevoegd aan het begin van de berichten. Voer dit niveau van loggen alleen uit als u daarom wordt gevraagd, omdat uw syslog snel vol kan raken als u niet oppast.
->
->Feedback is welkom over de vraag of het de moeite waard is om een ​​tussenoptie te introduceren die informatieve berichten over de activiteit van de plug-in uitvoert, terwijl een deel van de details op een lager niveau wordt weggelaten die gericht zijn op het diagnosticeren van eventuele problemen die kunnen optreden terwijl de plug-in actief is.
->
->Als u de testmodus hebt ingesteld voor het loggen, kunt u kiezen waar u de logberichten wilt opnemen. De standaardwaarde is het standaardsysteemsyslog en dit is de enige optie die is toegestaan in de Basismodus. De syslog wordt in het RAM bewaard en veroorzaakt dus geen overmatige schrijfbewerkingen naar de flashdrive.
->Om het opsporen van fouten te vergemakkelijken, kunt u in de testmodus de berichten naar de flashdrive loggen in plaats van de syslog of als aanvulling op de syslog. Het resulterende parity.check.tuning.plus.log-bestand wordt opgeslagen in de map van de plug-in op de flashdrive. Het verstrekken van dit bestand aan de ontwikkelaar zal helpen bij het diagnosticeren van eventueel onverwacht gedrag dat u tegenkomt.
+> Het systeemlogboek wordt bewaard in RAM. Testen kan ook een flashlogboek in de plug-inmap schrijven. Plus roteert dat logboek op 4 MiB en bewaart één eerder logboek. Gebruik flash-logboekregistratie alleen tijdens het verzamelen van diagnostische gegevens.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Dit kan veel sneller zijn dan dat u een volledige pariteitscontrole of leescontr
 :end
 
 :parity_tuning_plus_manual_plug:
-> Handmatige controles zijn controles die u heeft gestart via de knop **Controleren** op het tabblad Hoofdgroep.
+> Handmatige controles starten wanneer u op **Controleren** klikt op het tabblad Hoofdgroep. Stel deze optie in op **Ja** om Plus handmatige controles te laten pauzeren en hervatten bij de geconfigureerde verhogingsgrenzen.
 >
-> Zet u dit op **Ja** als u wilt dat handmatig gestarte controles ook stapsgewijs worden uitgevoerd?
->
-> Het is zeer waarschijnlijk dat u wilt dat een dergelijke controle zonder onderbreking wordt voltooid. Als dat zo is, laat u deze optie op **Nee** staan.
-> Als deze optie is ingesteld op **Ja** en u handmatig een controle start vanaf de hoofdpagina en de controle vervolgens handmatig onderbreekt, zal dit ertoe leiden dat de controle in stappen wordt uitgevoerd tussen de geplande tijden totdat de controle is voltooid.
+> Als u de controle zelf pauzeert, blijft deze gepauzeerd totdat u deze expliciet hervat. Een schemawijziging, koelere schijven of het einde van een achtergrondtaak kunnen uw handmatige pauze niet opheffen.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Dit kan veel sneller zijn dan dat u een volledige pariteitscontrole of leescontr
 
 aborted=afgebroken
 action=actie
-already paused=al gepauzeerd
-already running=loopt al
 appears there is a running array operation but no Progress file yet created=Het lijkt erop dat er een actieve arraybewerking is, maar dat er nog geen voortgangsbestand is gemaakt
 appears to be a regular scheduled check=lijkt een reguliere geplande controle te zijn
 appears to be an unclean shutdown=lijkt een onreine afsluiting te zijn
@@ -596,48 +559,35 @@ appears to be manual parity check=lijkt een handmatige pariteitscontrole te zijn
 appears to be marked as automatic parity check=lijkt te zijn gemarkeerd als automatische pariteitscontrole
 appears to be marked as scheduled parity check=lijkt te zijn gemarkeerd als geplande pariteitscontrole
 appears to be partial parity check=lijkt een gedeeltelijke pariteitscontrole te zijn
-array drives=array-schijven
 automatic=automatisch
 backup=back-up
 below critical disk temperature threshold=onder de kritische schijftemperatuurdrempel
 below warning disk temperature threshold=onder de waarschuwingsschijftemperatuurdrempel
 canceled=geannuleerd
 completed=voltooid
-cool=koel
-critical=kritisch
 day=dag
 detected=gedetecteerd
 detected that mdcmd had been called from %s with command %s=gedetecteerd dat mdcmd was aangeroepen%1$smet commando%2$s
-disabled=uitgeschakeld
 does not appear to be an unclean shutdown=lijkt geen onreine afsluiting te zijn
-drive temperature limits=temperatuurlimieten van de aandrijving
 entry in %s format=binnenkomst%1$sformaat
 errors=fouten
 exit code=uitgangscode
 finished=klaar
-global temperature limits=mondiale temperatuurgrenzen
-hot=heet
 hr=uur
-idle=inactief
 manual=handleiding
 min=min
-minute=minuut
 mover=verhuizer
 no action taken as appears restart outstanding=Er is geen actie ondernomen, omdat de herstart uitstaand lijkt
 no array operation in progress=er wordt geen arraybewerking uitgevoerd
 not a parity check so always treat it as an automatic operation=het is geen pariteitscontrole, dus behandel het altijd als een automatische bewerking
 operation was paused when reboot initiated so pause it immediately=De werking werd gepauzeerd toen het opnieuw opstarten werd gestart, dus pauzeer deze onmiddellijk
-past size=vroegere maat
 paused=gepauzeerd
 percent=procent
-plugin temperature settings=plug-in temperatuurinstellingen
 running=rennen
 scheduled=gepland
 sec=sec
 sector=sector
-spundown=afgedraaid
 trigger unknown - assume manual=trigger onbekend - neem aan dat dit handmatig is
 unknown=onbekend
 using scheduled mode of %s=met behulp van de geplande modus van%1$s
-warm=warm
 where action is one of=waar actie er één van is

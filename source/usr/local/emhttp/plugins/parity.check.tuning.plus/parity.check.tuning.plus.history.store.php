@@ -58,9 +58,9 @@ function pctHistoryRows($nativeFile, $annotations = null) {
             unset($replacements[$key]);
         }
     }
-    $rows = array_merge($rows, $replacements);
-    usort($rows, static function ($first, $second) {
-        return pctHistoryTimestamp(explode('|', $first, 2)[0]) <=> pctHistoryTimestamp(explode('|', $second, 2)[0]);
-    });
+    $rows = array_values(array_merge($rows, $replacements));
+    $dates = array_map(static function ($row) { return (int)pctHistoryTimestamp(explode('|', $row, 2)[0]); }, $rows);
+    $order = array_keys($rows);
+    array_multisort($dates, SORT_ASC, SORT_NUMERIC, $order, SORT_ASC, SORT_NUMERIC, $rows);
     return $rows;
 }

@@ -36,8 +36,43 @@ pct_runtime=/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuni
 if [ "$1" = "check" ] && [ "${2:-}" != "resume" ]; then
   php -f "$pct_runtime" mdcmd_prepare "$pct_caller" "$@"
 fi
-# Capture observed progress only after the native command has been accepted.
+# Serialize native writes and check the expected driver state immediately before a Plus transition.
+exec {pct_lock}>/var/run/parity.check.tuning.plus.mdcmd.lock || exit 1
+flock -x "$pct_lock" || exit 1
+if [ -n "${PCT_PLUS_EXPECTED_NATIVE:-}" ]; then
+  pct_state=$(awk -F= '
+    $1=="mdState" || $1=="mdResyncPos" || $1=="mdResyncSize" || $1=="mdResyncAction" ||
+    $1=="mdResyncCorr" || $1=="mdResync" || $1=="sbSynced" || $1=="sbSynced2" { state[$1]=$2 }
+    END {
+      if (state["mdResyncPos"] !~ /^[0-9]+$/ || state["mdResync"] !~ /^[0-9]+$/) exit 1
+      position=state["mdResyncPos"]+0; speed=state["mdResync"]+0
+      phase=position>0 ? (speed>0 ? "running" : "paused") : (speed==0 ? "idle" : "starting")
+      printf "%s|%s|%s|%s|%s|%s|%s", state["mdState"],phase,state["sbSynced"],state["sbSynced2"],state["mdResyncAction"],state["mdResyncSize"],state["mdResyncCorr"]
+    }
+  ' /proc/mdstat) || exit 1
+  [ "$pct_state" = "$PCT_PLUS_EXPECTED_NATIVE" ] || exit 1
+fi
 printf '%s\n' "$*" > /proc/mdcmd || exit "$?"
+if [ "${PCT_PLUS_CAPTURE_START:-0}" = 1 ]; then
+  # Driver startup can be visible before emhttp rereads var.ini. Capture under the same write lock.
+  for ((pct_attempt=0; pct_attempt<10; pct_attempt++)); do
+    if pct_started=$(awk -F= '
+      $1=="mdState" || $1=="mdResyncPos" || $1=="mdResyncSize" || $1=="mdResyncAction" ||
+      $1=="mdResyncCorr" || $1=="mdResync" || $1=="sbSynced" || $1=="sbSynced2" {state[$1]=$2}
+      END {
+        if (state["mdState"]!="STARTED" || state["mdResync"]+0<=0 || state["mdResyncPos"]+0<=0) exit 1
+        for (name in state) print name "=" state[name]
+      }
+    ' /proc/mdstat); then
+      printf '%s\n' "$pct_started"
+      break
+    fi
+    sleep 0.2
+  done
+fi
+flock -u "$pct_lock"
+exec {pct_lock}>&-
+# Call the observer outside the native write lock. Some callbacks perform reconciliation.
 php -f "$pct_runtime" mdcmd "$pct_caller" "$@"
 # A monitoring failure must not change the outcome of a successful native write.
 exit 0

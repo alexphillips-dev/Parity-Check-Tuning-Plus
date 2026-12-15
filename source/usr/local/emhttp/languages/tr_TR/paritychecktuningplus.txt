@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$s İptal edildi
-%s cancel request sent %s=%1$s gönderilen isteği iptal et %2$s
 %s no longer running=%1$s artık koşmuyor
 %s running=%1$s koşu
 %s started=%1$s başladı
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Eylem
 Aligned start sector=Hizalanmış başlangıç sektörü
 All=Hepsi
-All array drives below temperature threshold for a Pause=Tüm dizi sürücüleri bir Duraklatma için sıcaklık eşiğinin altına iniyor
 Analyze results from an array operation=Bir dizi işleminin sonuçlarını analiz edin
 Appears to be a %s array operation=Bir şey gibi görünüyor %1$s dizi işlemi
 Apply=Uygula
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Bu asistanı kullanabilmek için diz
 Array not yet started=Dizi henüz başlatılmadı
 Array operation completed=Dizi işlemi tamamlandı
 Array operation not resumed - outside increment window=Dizi işlemi sürdürülmüyor - artış penceresinin dışında
-Array operation paused but drives not cooled enough to resume=Dizi işlemi duraklatıldı ancak sürücüler devam edecek kadar soğumadı
-Array operation paused but not for temperature related reason=Dizi işlemi duraklatıldı ancak sıcaklıkla ilgili bir nedenden ötürü değil
-Array operation paused with some drives still too hot to resume=Bazı sürücüler devam ettirilemeyecek kadar sıcak olduğundan dizi işlemi duraklatıldı
 Array operation restarted=Dizi işlemi yeniden başlatıldı
 Array operation will not be restarted=Dizi işlemi yeniden başlatılmayacak
 Array shutdown=Dizi kapatma
@@ -56,10 +51,8 @@ Command Line was=Komut Satırı (önceki değeri)
 Completed partial check %s=Kısmi kontrol tamamlandı (%1$s)
 Configuration=Yapılandırma
 Correcting=Düzeltiliyor
-Created cron entry for %s interval monitoring=Şunun için cron girişi oluşturuldu: %1$s aralık izleme
-Created cron entry for scheduled pause and resume=Planlanmış duraklatma ve devam ettirme için cron girişi oluşturuldu
-Critical=Kritik
 Custom=Özel
+Custom Pause and Resume schedules must never occur in the same minute=Özel Duraklatma ve Devam Ettirme programları hiçbir zaman aynı dakika içinde gerçekleşmemelidir.
 Daily=Günlük
 Data-Rebuild=Veri Yeniden Oluşturma
 Date=Tarih
@@ -89,6 +82,7 @@ End point for check=Kontrol için son nokta
 Error=Hata
 Error in custom entry=Özel girişte hata
 Errors=Hatalar
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Flash günlüğü, flash sürücüye yazma işlemlerini artırır. Ayrıca mevcut günlüğü ve bir döndürülmüş günlüğü tutar. Flaş günlük kaydını yalnızca tanılama bilgilerini toplarken kullanın.
 Flash only=Yalnızca flaş
 Following drives overheated=Aşağıdaki sürücüler aşırı ısındı
 Friday=Cuma
@@ -108,7 +102,6 @@ Last Assistant result=Son Asistan sonucu
 Last observed sector=Son gözlemlenen sektör
 Last restart=Son yeniden başlatma
 Loading schedule preview=Program önizlemesi yükleniyor
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Flaş sürücüye oturum açmak çok sayıda ek yazma işlemine neden olabilir ve bu da potansiyel olarak ömrünün kısalmasına neden olabilir. Bu bilgilerle ilgilenmiyorsanız bunu aktif bırakmayın. DİKKAT: Şu anda bu dosyanın sonsuza kadar büyümesini durduracak bir mekanizma bulunmadığından, bunu manuel olarak yönetmek size kalmıştır.
 Manual=Manuel
 Manual pause=Manuel duraklatma
 Manually paused=Manuel olarak duraklatıldı
@@ -116,6 +109,8 @@ Manually resumed=Manuel olarak devam ettirildi
 Method used to specify start and stop points=Başlangıç ve bitiş noktalarını belirtmek için kullanılan yöntem
 Monday=Pazartesi
 Native array state unavailable=Yerel dizi durumu kullanılamıyor
+Native command did not reach the requested state=Yerel komut istenen duruma ulaşmadı
+Native start accepted, awaiting confirmation=Yerel başlangıç kabul edildi, onay bekleniyor
 Next scheduled window=Sonraki zamanlanmış pencere
 No.=Hayır
 No Parity disk present=Eşlik diski yok
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Eşlik sürücüsü m
 Only able to start a Read-Check due to number of disabled drives=Devre dışı bırakılan sürücülerin sayısı nedeniyle yalnızca Okuma Kontrolü başlatılabiliyor
 Option not currently recognized=Seçenek şu anda tanınmıyor
 Outcome=Sonuç
-Outside increment scheguled time=Planlanan zaman artışının dışında
 Outside the increment window=Artış penceresinin dışında
 Outside time slot for running operation type=Çalıştırma işlemi türü için dış zaman dilimi
-Outside times for increments so not resuming=Artışlar için dış zamanlar olduğundan devam edilmiyor
 PAUSED=DURAKLATILDI
 Parity Check=Parite Kontrolü
 Parity Check Tuning Plus logging=Parity Check Tuning Plus günlüğe kaydetme
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Uygulama verileri
 Pause array operations while mover running=Taşıyıcı çalışırken dizi işlemlerini duraklat
 Pause owner=Sahibi duraklat
 Pause owner unavailable=Duraklatma sahibi kullanılamıyor
-Pause request=İsteği duraklat
 Paused=Duraklatıldı
 Pausing Automatic parity check configured=Otomatik eşlik kontrolü yapılandırıldı
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Temiz olmayan bir kapatmanın ardından otomatik eşlik denetimini duraklatmak, eşliğin hala geçerli olduğundan emin olmanıza kadar geçen süreyi uzatır; böylece devre dışı bırakılmış bir diskten kurtarma işlemi muhtemelen veri bozulması veya veri kaybı olmadan çalışacaktır.  Bu seçeneği yalnızca, prime time sırasında meydana gelen bu tür kontrollerin performans cezasını karşılayamıyorsanız kullanın.
@@ -198,8 +190,6 @@ Resume %s=Devam et %1$s
 Resume a paused array operation=Duraklatılmış bir dizi işlemini sürdürme
 Resume an array operation at=Bir dizi işlemini şurada sürdürün:
 Resume array operations on next array start=Bir sonraki dizi başlangıcında dizi işlemlerini sürdür
-Resume ignored as paused because background task running=Arka planda çalışan görev nedeniyle devam ettirilme işlemi duraklatıldığı için yoksayıldı
-Resume request=İsteği devam ettir
 Resumed=Devam edildi
 Runtime=Çalışma zamanı
 Saturday=cumartesi
@@ -220,7 +210,6 @@ Settings reset to default values=Ayarlar varsayılan değerlere sıfırlandı
 Settings saved and schedule activated=Ayarlar kaydedildi ve program etkinleştirildi
 Show Sector Numbers=Sektör Numaralarını Göster
 Show the status of a running parity check=Çalışan bir eşlik kontrolünün durumunu göster
-Shutdown=Kapatma
 Shutdown aborted=Kapatma iptal edildi
 Shutdown server at=Sunucuyu şu saatte kapat:
 Shutdown server when array operation completes=Dizi işlemi tamamlandığında sunucuyu kapat
@@ -232,25 +221,20 @@ Start a correcting parity check=Düzeltici eşlik kontrolü başlatın
 Start a non-correcting parity check=Düzeltmeyen bir eşlik kontrolü başlatın
 Start a parity check with scheduled settings=Zamanlanmış ayarlarla eşlik kontrolü başlatın
 Start a partial parity check=Kısmi eşlik kontrolü başlat
-Start array issued via Command Line=Komut Satırı aracılığıyla verilen diziyi başlat
 Start point for check=Kontrol için başlangıç noktası
 Start the array=Diziyi başlat
 Start the array and wait for other array operations to finish=Diziyi başlatın ve diğer dizi işlemlerinin bitmesini bekleyin
 Starting Shutdown=Kapatmayı Başlatma
 Status=Durum
-Stop array issued via Command Line=Komut Satırı aracılığıyla verilen diziyi durdurma
 Stop the array=Diziyi durdur
 Sunday=Pazar
-Suppressed built-in %s started notification=Bastırılmış yerleşik %1$s bildirim başlatıldı
 Syslog and Flash=Sistem Günlüğü ve Flash
 Syslog only=Yalnızca sistem günlüğü
 System crashed=Sistem çöktü
 Temperature=Sıcaklık
 Temperature Pause and Resume=Sıcaklık Duraklatma ve Devam Etme?
-Temperature monitoring switched off=Sıcaklık izleme kapatıldı
 Testing=Test etme
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Test modu normalde yalnızca eklenti yazarı tarafından veya eklentide şüpheli bir hatanın kanıtını toplarken kullanılır. Test modu çok ayrıntılıdır ve çok sayıda ek günlük girişi oluşturur, bu nedenle gerçekten gerekli olmadıkça etkinleştirilmesini istemezsiniz.
-The Pause and Resume custom times cannot be identical=Duraklatma ve Devam Ettirme özel süreleri aynı olamaz.
 The Pause and Resume times cannot be identical=Duraklatma ve Sürdürme süreleri aynı olamaz.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Duraklatma ve Devam Etme süreleri, alışılmadık bir şekilde 12 saatten fazla bir artış süresi verecektir.  Bunların doğru yol olduğundan emin misin?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=İstenilen sıcaklık hesaplanırken her ikisi de disk sıcaklığı uyarı değerinden çıkarıldığından, ısıyla ilgili Duraklat ve Devam ettir işlemlerinin doğru çalışması için Sürdür değeri Duraklat değerinden büyük olmalıdır.
@@ -280,17 +264,15 @@ Version=Sürüm
 Versions Unraid %s, Plugin %s=Sürümler: Unraid %1$s, Eklenti %2$s
 Waiting=Bekliyor
 Waiting for=Bekleniyor
-Warning=Uyarı
 Wednesday=Çarşamba
 Weekly=Haftalık
 Write Corrections to Parity=Parite Düzeltmelerini Yaz
 Write current settings to syslog=Geçerli ayarları sistem günlüğüne yaz
 Yes.=Evet
 :parityProblemsPlus_check_plug:
-> **Kontrol Et**'e tıkladığınızda kısmi bir kontrol başlatılır.
-> en azından belirttiğiniz başlangıç ve bitiş noktalarını kapsayacaktır. Düzeltme kontrolü olacak 
-> **Düzeltme Yazma** seçeneği **Evet** olarak ayarlanmışsa ve aksi takdirde okuma kontrolü yapılır.
-> Kontrol edilecek çok az sayıda sektör belirtseniz bile bu kontrolün minimum 1 dakika süreceğini unutmayın.
+> **Kontrol**, hizalanmış başlangıç sektöründen belirtilen uç noktaya kadar kısmi bir kontrol ister. Eşlik düzeltmelerini yazmak için **Yazma Düzeltmeleri**'ni **Evet** olarak ayarlayın.
+>
+> Plus, sahipliği almadan önce yerel başlangıcı doğrular ve Kısmi izleme aralığında ilerlemeyi kontrol eder. Onaylanmış bir kontrol, Plus'ın durdurmasından önce istenen son aşamaya geçebilir.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 :end
 
 :parity_tuning_plus_complete_plug:
-> **Evet** olarak ayarlanırsa, geçerli dizi işlemi tamamlandığında sunucunun düzenli bir şekilde kapatılması otomatik olarak başlatılır.
+> İzlenen dizi işlemi başarıyla tamamlandıktan sonra düzgün bir kapatma isteğinde bulunmak için bu seçeneği **Evet** olarak ayarlayın. Plus, eşleşen yerel sonucu bekler ve kapanma uyarısı vermeden önce Geçmişi kaydeder.
 >
-> Bu seçenek, yedekleme gibi amaçlarla kullanıldığından yalnızca çoğu zaman kapalı olan bir sunucuda kullanılabilir. Buradaki fikir, dizi işlemini başlatabilmeniz (manüel olarak veya bir zamanlama yoluyla) ve ardından dizi işleminin ne kadar sürede tamamlanacağını bilmek zorunda kalmadan sunucunun kendi kendine kapanmasını sağlayabilirsiniz.
+> Plus, uyarıdan sonra ayarı ve yerel çalışmayı tekrar kontrol eder. Yeni bir işlem, iptal veya bir hata kapatmanın tamamlanmasını engeller.
 >
-> Bu seçeneği ayarladığınız ve bir dizi işleminin devam ettiği tespit edildiğinde kapatmanın gerçekleşeceğine dair bir bildirim oluşturulur. Bir güvenlik önlemi olarak, bu seçenek başlangıçta dizi işleminin başlangıcında ayarlanmışsa ancak bitmeden ayarlanmamışsa kapatma işlemi iptal edilecektir.
->
->**DİKKAT:** Kapatma başlatılmadan önce dizi işleminin tamamlandığı sırada sunucuda çalışan başka bir etkinliğin olup olmadığını görmek için herhangi bir kontrol yapılmaz.
+> **DİKKAT:** Bu seçenek diğer sunucu iş yüklerini kontrol etmez.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 >
 > Normal çalışmada **Günlük** seçeneğinin çoğu kullanıcının kullanmak isteyeceği seçenek olması beklenir, dolayısıyla bu varsayılan seçenektir. Ayrıca seyrek kontrol yapanlar için **Haftalık** seçeneği de bulunmaktadır.
 >
-> Başka frekanslar arayan kullanıcıları desteklemek amacıyla, Duraklatma ve Devam Ettirme süreleri için daha karmaşık programlara izin verecek **Özel** programlar ayarlama seçeneği bulunmaktadır. Bu seçeneği kullandığınızda size Linux tarafından kullanılan zamanı belirtme seçeneği sunulur. <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> yardımcı program.  
+> Başka frekanslar arayan kullanıcıları desteklemek amacıyla, Duraklatma ve Devam Ettirme süreleri için daha karmaşık programlara izin verecek **Özel** programlar ayarlama seçeneği bulunmaktadır. Bu seçeneği kullandığınızda size Linux tarafından kullanılan zamanı belirtme seçeneği sunulur. <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> yardımcı program.
+>
+> Özel Duraklatma ve Devam Ettirme ifadeleri hiçbir zaman aynı dakika içinde gerçekleşmemelidir.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 :end
 
 :parity_tuning_plus_logging_plug:
-> Girişlerdeki ayrıntı düzeyini kontrol edin. Bu eklentiyi kullanırken karşılaşabileceğiniz sorunların hata ayıklamasına yardımcı olmak için ayrıntı düzeyi artırılabilir.
+> **Temel** işlemleri ve hataları bildirir. **Hata ayıklama** dahili kararlar ekler. **Test etme** ayrıntılı teşhisler ekler ve sık sık mesaj oluşturulabilir.
 >
->Bu eklentinin mesajları, nereden geliyormuş gibi gösterilerek tanımlanır  
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->eklentinin hangi bölümünün mesajları oluşturduğuna bağlı olarak
->
->**Temel** seçeneği ayarlandığında bunlar, bu eklentinin bazı işlemler yaptığını veya olası bir hata durumunun tespit edildiğini belirten yalnızca az sayıda mesaj olacaktır.  Normal operasyonda çoğu kullanıcının istediği şey bu olacaktır.
->
->Bu seçeneği **Hata Ayıkla** olarak ayarlamak, sistem günlüğüne bu eklenti çalışırken neler olduğu hakkında daha fazla bilgi veren ek girişlerin yazılmasına neden olur. Eklentinin bazı dahili işlemlerinin nasıl çalıştığını gösterirler. Bu ek girişler, mesajların başına **DEBUG** sözcüğünün eklenmesiyle tanımlanır. Bazı kullanıcılar (özellikle bu eklentiyi daha önce kullanmamış olanlar), bu eklentinin nasıl çalıştığına dair daha fazla ayrıntı görmek için onu kullanmak isteyebilir ancak normal çalışma sırasında bu seçeneğin etkin bırakılması beklenmemektedir.
->
->Son olarak, yalnızca geliştirici tarafından kullanılması amaçlanan ancak kolaylık sağlamak amacıyla burada bırakılan ek bir **Test** ayarı bulunmaktadır. Sistem günlüğüne daha da ayrıntılı mesajlar yazacaktır ancak bunların ortalama bir kullanıcı için ilginç (hatta anlamlı) olması muhtemel değildir.  Bu mesajların başına **TESTING** kelimesi eklenecektir. Dikkatli olmazsanız sistem günlüğünüzü hızlı bir şekilde doldurabileceğinden, bu seviyedeki günlük kaydını yalnızca sizden istendiğinde çalıştırmalısınız.
->
->Eklenti çalışırken karşılaşılabilecek herhangi bir sorunu teşhis etmeyi amaçlayan daha düşük düzeydeki ayrıntıların bir kısmını atlarken, eklenti etkinliği hakkında bilgi türü mesajları veren herhangi bir ara seçeneğin tanıtılmaya değer olup olmadığı konusunda geri bildirim memnuniyetle karşılanacaktır. 
->
->Günlük kaydı için Test modunu ayarladıysanız günlük mesajlarının nereye kaydedilmesini istediğinizi seçebilirsiniz. Varsayılan, standart sistem sistem günlüğüdür ve Temel modda izin verilen tek seçenek budur. Sistem günlüğü RAM'de tutulur, böylece flash sürücüye aşırı yazma işlemine neden olmaz. 
->Hata ayıklama sorunlarını kolaylaştırmak için Test modunda mesajları sistem günlüğü yerine veya sistem günlüğüne ek olarak flash sürücüye kaydedebilirsiniz. Ortaya çıkan parity.check.tuning.plus.log dosyası, flash sürücüdeki eklentinin klasöründe saklanacak ve bu dosyayı geliştiriciye sağlamak, karşılaştığınız beklenmedik davranışları teşhis etmenize yardımcı olacaktır.
+> Sistem günlüğü RAM'de tutulur. Test ayrıca eklenti dizinine bir flash günlüğü yazabilir. Plus, bu günlüğü 4 MiB'de döndürür ve önceki bir günlüğü tutar. Flaş günlük kaydını yalnızca tanılama bilgilerini toplarken kullanın.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 :end
 
 :parity_tuning_plus_manual_plug:
-> Manuel Kontroller, Ana sekmedeki **Kontrol** düğmesi aracılığıyla başlattığınız kontrollerdir.
+> Ana sekmede **Kontrol Et** seçeneğini tıklattığınızda manuel kontroller başlar. Plus'ın yapılandırılmış artış sınırlarında manuel kontrolleri duraklatmasına ve devam ettirmesine izin vermek için bu seçeneği **Evet** olarak ayarlayın.
 >
-> Manüel olarak başlatılan kontrollerin de artımlı olarak çalıştırılmasını istiyorsanız bunu **Evet** olarak ayarlayın.
->
-> Büyük ihtimalle böyle bir kontrolün kesintisiz olarak tamamlanmasını isteyeceksiniz ve eğer öyleyse bu seçeneği **Hayır** olarak ayarlı olarak bırakın.
-> Bu seçenek **Evet** olarak ayarlandığında, Ana sayfadan manuel olarak bir kontrol başlatırsanız ve ardından kontrolü manuel olarak Duraklatırsanız, bu durum, kontrolün, kontrol tamamlanana kadar planlanan zamanlar arasında artışlarla çalıştırılmasına neden olacaktır.
+> Denetimi kendiniz duraklatırsanız, siz açıkça devam ettirene kadar duraklatılmış durumda kalır. Bir program değişikliği, daha soğuk sürücüler veya bir arka plan görevinin sonu, manuel duraklatmanızı kaldıramaz.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 
 aborted=iptal edildi
 action=eylem
-already paused=zaten duraklatıldı
-already running=zaten çalışıyor
 appears there is a running array operation but no Progress file yet created=Çalışan bir dizi işlemi var gibi görünüyor ancak henüz bir İlerleme dosyası oluşturulmadı
 appears to be a regular scheduled check=düzenli olarak planlanmış bir kontrol gibi görünüyor
 appears to be an unclean shutdown=kirli bir kapatma gibi görünüyor
@@ -596,48 +559,35 @@ appears to be manual parity check=manuel eşlik kontrolü gibi görünüyor
 appears to be marked as automatic parity check=otomatik eşlik kontrolü olarak işaretlenmiş görünüyor
 appears to be marked as scheduled parity check=planlanmış eşlik kontrolü olarak işaretlenmiş görünüyor
 appears to be partial parity check=kısmi parite kontrolü gibi görünüyor
-array drives=dizi sürücüleri
 automatic=otomatik
 backup=yedekleme
 below critical disk temperature threshold=kritik disk sıcaklığı eşiğinin altında
 below warning disk temperature threshold=uyarı diski sıcaklık eşiğinin altında
 canceled=iptal edildi
 completed=tamamlandı
-cool=harika
-critical=kritik
 day=gün
 detected=tespit edildi
 detected that mdcmd had been called from %s with command %s=mdcmd'nin çağrıldığını tespit etti %1$s komutla %2$s
-disabled=devre dışı
 does not appear to be an unclean shutdown=kirli bir kapatma gibi görünmüyor
-drive temperature limits=sürücü sıcaklık sınırları
 entry in %s format=giriş %1$s biçim
 errors=hatalar
 exit code=çıkış kodu
 finished=bitti
-global temperature limits=küresel sıcaklık sınırları
-hot=sıcak
 hr=saat
-idle=boşta
 manual=manuel
 min=dk.
-minute=dakika
 mover=taşıyıcı
 no action taken as appears restart outstanding=göründüğü gibi herhangi bir işlem yapılmadı yeniden başlatma olağanüstü
 no array operation in progress=devam eden dizi işlemi yok
 not a parity check so always treat it as an automatic operation=bir eşlik kontrolü değildir, bu nedenle bunu her zaman otomatik bir işlem olarak değerlendirin
 operation was paused when reboot initiated so pause it immediately=yeniden başlatma başlatıldığında işlem duraklatıldı, bu nedenle hemen duraklatın
-past size=geçmiş boyut
 paused=duraklatıldı
 percent=yüzde
-plugin temperature settings=eklenti sıcaklık ayarları
 running=koşu
 scheduled=planlanmış
 sec=saniye
 sector=sektör
-spundown=geri çekilme
 trigger unknown - assume manual=tetikleyici bilinmiyor - kılavuzu varsayalım
 unknown=bilinmiyor
 using scheduled mode of %s=zamanlanmış modunu kullanarak %1$s
-warm=sıcak
 where action is one of=eylemin aşağıdakilerden biri olduğu yer

@@ -23,7 +23,7 @@ class Runtime(unittest.TestCase):
         # Only fixture copies are rewritten; production source is never executed here.
         for path in list(self.plugin.glob("*.php")) + list(self.plugin.glob('*.page')):
             text = path.read_text()
-            for prefix in ("/usr/local/", "/boot/", "/var/local/", "/var/log/", "/etc/unraid-version"):
+            for prefix in ("/usr/local/", "/boot/", "/var/local/", "/var/log/", "/etc/unraid-version", "/etc/localtime"):
                 text = text.replace(prefix, self.root.as_posix() + prefix)
             path.write_text(text)
         self.config = self.root / "boot/config/plugins" / PLUGIN
@@ -78,15 +78,23 @@ var=root/'var/local/emhttp/var.ini'
 text=var.read_text()
 state=dict(re.findall(r'^(\\w+)="([^"]*)"',text,re.M))
 args=sys.argv[1:]
+position,speed=int(state['mdResyncPos']),int(state['mdResync'])
+phase=('running' if speed else 'paused') if position else ('starting' if speed else 'idle')
+expected='|'.join([state['mdState'],phase,*(state[key] for key in ('sbSynced','sbSynced2','mdResyncAction','mdResyncSize','mdResyncCorr'))])
+if os.environ.get('PCT_PLUS_EXPECTED_NATIVE', expected) != expected:
+    sys.exit(1)
 if args[0]=='check':
     if len(args)>1 and args[1]=='resume':
         state.update(mdResync='1',sbSynced=str(int(state['sbSynced'])+300),sbSynced2='0',sbSyncExit='0')
     else:
-        state.update(mdResync='1',mdResyncPos=str(max(1,int(args[2])//2) if len(args)>2 else 1),mdResyncAction='check P',mdResyncCorr='1' if args[1]=='correct' else '0',sbSynced='1793700000',sbSynced2='0',sbSyncExit='0')
+        next_start=str(max(1793700000,int(state['sbSynced2'])+1))
+        state.update(mdResync='1',mdResyncPos=str(max(1,int(args[2])//2) if len(args)>2 else 1),mdResyncAction='check P',mdResyncCorr='1' if args[1]=='correct' else '0',sbSynced=next_start,sbSynced2='0',sbSyncExit='0')
 elif args[0]=='nocheck':
-    state.update(mdResync='0',sbSynced2=str(int(state['sbSynced'])+600),sbSyncExit='-4')
+    state.update(mdResync='0',sbSynced2=str(max(int(state['sbSynced'])+600,int(state['sbSynced2'])+1)),sbSyncExit='-4')
     if len(args)<2 or args[1]!='PAUSE':state['mdResyncPos']='0'
 var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
+if os.environ.get('PCT_PLUS_CAPTURE_START') == '1':
+    print(var.read_text(), end='')
 ''')
         command.chmod(0o755)
 
@@ -183,7 +191,7 @@ var.write_text(''.join(key+'="'+value+'"\\n' for key,value in state.items()))
         var=self.root/'var/local/emhttp/var.ini'
         var.write_text(var.read_text().replace('mdState="STOPPED"','mdState="STARTED"'))
         with self.cfg.open('a') as cfg:cfg.write('parityProblemPlusStartSector="0; touch /tmp/bad"\n')
-        self.command('partial')
+        self.command('partial', expected_status=1)
         self.assertFalse((self.config/f'{PLUGIN}.partial').exists())
         self.assertFalse((self.root/'mdcmd-calls').exists())
 

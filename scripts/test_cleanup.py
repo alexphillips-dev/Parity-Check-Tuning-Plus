@@ -25,7 +25,7 @@ class Cleanup(unittest.TestCase):
         self.assertIn('"monitor"', (self.host.config/f'{PLUGIN}.cron').read_text())
 
     def test_retired_cli_placeholder_does_not_replace_gui_history(self):
-        output = self.host.command('history')
+        output = self.host.command('history', expected_status=2)
         self.assertIn('Unrecognized option', output)
         self.assertNotIn('history         ', self.host.command('help'))
         self.assertTrue((self.host.plugin/f'{PLUGIN}.history.php').is_file())

@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$s Gekanselleer
-%s cancel request sent %s=%1$s kanselleer versoek gestuur %2$s
 %s no longer running=%1$s loop nie meer nie
 %s running=%1$s hardloop
 %s started=%1$s begin
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Aksie
 Aligned start sector=Belynde beginsektor
 All=Almal
-All array drives below temperature threshold for a Pause=Alle skikking dryf onder temperatuurdrempel vir 'n pouse
 Analyze results from an array operation=Ontleed resultate van 'n skikkingsbewerking
 Appears to be a %s array operation=Dit blyk 'n %1$s skikking bewerking te wees
 Apply=Doen aansoek
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Skikking moet begin word om hierdie 
 Array not yet started=Skikking nog nie begin nie
 Array operation completed=Skikkingsbewerking voltooi
 Array operation not resumed - outside increment window=Skikking werking nie hervat nie - buite inkrement venster
-Array operation paused but drives not cooled enough to resume=Skikkingsbewerking is onderbreek, maar aandrywers is nie genoeg afgekoel om te hervat nie
-Array operation paused but not for temperature related reason=Skikkingsbewerking is onderbreek, maar nie vir temperatuurverwante redes nie
-Array operation paused with some drives still too hot to resume=Skikkingsbewerking is onderbreek met sommige aandrywers nog te warm om te hervat
 Array operation restarted=Skikkingsbewerking is herbegin
 Array operation will not be restarted=Skikkingsbewerking sal nie herbegin word nie
 Array shutdown=Skikking afskakel
@@ -56,10 +51,8 @@ Command Line was=Command Line was
 Completed partial check %s=Voltooide gedeeltelike kontrole (%1$s)
 Configuration=Konfigurasie
 Correcting=Regstel
-Created cron entry for %s interval monitoring=Geskep cron-inskrywing vir %1$s interval monitering
-Created cron entry for scheduled pause and resume=Geskep cron-inskrywing vir geskeduleerde pouse en hervat
-Critical=Kritiek
 Custom=Pasgemaak
+Custom Pause and Resume schedules must never occur in the same minute=Gepasmaakte pouse en hervat skedules moet nooit in dieselfde minuut plaasvind nie.
 Daily=Daagliks
 Data-Rebuild=Data-herbou
 Date=Datum
@@ -89,6 +82,7 @@ End point for check=Eindpunt vir kontrole
 Error=Fout
 Error in custom entry=Fout in gepasmaakte inskrywing
 Errors=Foute
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Flitsregistrasie verhoog skryfwerk na die flash drive. Plus hou die huidige log en een geroteerde log. Gebruik slegs flitsregistrasie terwyl u diagnostiek versamel.
 Flash only=Slegs flits
 Following drives overheated=Volgende aandrywers het oorverhit
 Friday=Vrydag
@@ -108,7 +102,6 @@ Last Assistant result=Laaste Assistent-resultaat
 Last observed sector=Laaste waargenome sektor
 Last restart=Laaste herbegin
 Loading schedule preview=Laai skedulevoorskou
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Om aan te meld by die flash drive kan baie bykomende skryfwerk veroorsaak, wat die leeftyd moontlik verkort. Moenie dit aktief laat as jy nie in hierdie inligting belangstel nie. WAARSKUWING: Op die oomblik is daar geen meganisme om te keer dat hierdie lêer vir ewig groei nie, so dit is aan jou om dit handmatig te bestuur.
 Manual=Handleiding
 Manual pause=Handmatige pouse
 Manually paused=Handmatig onderbreek
@@ -116,6 +109,8 @@ Manually resumed=Handmatig hervat
 Method used to specify start and stop points=Metode wat gebruik word om begin- en stoppunte te spesifiseer
 Monday=Maandag
 Native array state unavailable=Oorspronklike skikkingstaat nie beskikbaar nie
+Native command did not reach the requested state=Inheemse bevel het nie die gevraagde toestand bereik nie
+Native start accepted, awaiting confirmation=Inheemse begin aanvaar, wag op bevestiging
 Next scheduled window=Volgende geskeduleerde venster
 No.=Nee
 No Parity disk present=Geen pariteitskyf teenwoordig nie
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Kan slegs 'n leeskont
 Only able to start a Read-Check due to number of disabled drives=Kan slegs 'n leeskontrole begin as gevolg van die aantal gedeaktiveerde aandrywers
 Option not currently recognized=Opsie nie tans erken nie
 Outcome=Uitkoms
-Outside increment scheguled time=Buite verhoog geskeduleerde tyd
 Outside the increment window=Buite die inkrementvenster
 Outside time slot for running operation type=Buite tydgleuf vir lopende operasie tipe
-Outside times for increments so not resuming=Buite tye vir inkremente so nie hervat nie
 PAUSED=GEPUSEER
 Parity Check=Pariteitskontrole
 Parity Check Tuning Plus logging=Parity Check Tuning Plus aanteken
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Onderbreek skikki
 Pause array operations while mover running=Onderbreek skikkingsbewerkings terwyl die skuifmotor loop
 Pause owner=Pouse eienaar
 Pause owner unavailable=Onderbreek eienaar nie beskikbaar nie
-Pause request=Onderbreek versoek
 Paused=Onderbreek
 Pausing Automatic parity check configured=Onderbreek tans Outomatiese pariteitkontrole opgestel
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Deur 'n outomatiese pariteitskontrole te onderbreek na 'n onrein afsluiting, verleng die tyd voor die jy kan vol vertroue wees dat pariteit steeds geldig is, sodat herstel van 'n gedeaktiveerde skyf waarskynlik sal werk sonder datakorrupsie of dataverlies.  Gebruik hierdie opsie slegs as jy nie die prestasieboete van sulke tjeks wat tydens spitstyd plaasvind, kan bekostig nie.
@@ -198,8 +190,6 @@ Resume %s=Hervat %1$s
 Resume a paused array operation=Hervat 'n onderbreekde skikkingsbewerking
 Resume an array operation at=Hervat 'n skikkingsbewerking by
 Resume array operations on next array start=Hervat skikking bedrywighede met die volgende skikking begin
-Resume ignored as paused because background task running=Hervat geïgnoreer as onderbreek omdat agtergrondtaak loop
-Resume request=Hervat versoek
 Resumed=Hervat
 Runtime=Looptyd
 Saturday=Saterdag
@@ -220,7 +210,6 @@ Settings reset to default values=Instellings teruggestel na verstekwaardes
 Settings saved and schedule activated=Instellings gestoor en skedule geaktiveer
 Show Sector Numbers=Wys sektornommers
 Show the status of a running parity check=Wys die status van 'n lopende pariteitstoets
-Shutdown=Afskakeling
 Shutdown aborted=Afskakeling is afgebreek
 Shutdown server at=Afskakel bediener by
 Shutdown server when array operation completes=Skakel bediener af wanneer skikkingsbewerking voltooi is
@@ -232,25 +221,20 @@ Start a correcting parity check=Begin 'n regstellende pariteitstoets
 Start a non-correcting parity check=Begin 'n nie-korrigerende pariteitstoets
 Start a parity check with scheduled settings=Begin 'n pariteitskontrole met geskeduleerde instellings
 Start a partial parity check=Begin 'n gedeeltelike pariteitskontrole
-Start array issued via Command Line=Begin skikking uitgereik via Command Line
 Start point for check=Beginpunt vir kontrole
 Start the array=Begin die skikking
 Start the array and wait for other array operations to finish=Begin die skikking en wag vir ander skikkingsbewerkings om klaar te maak
 Starting Shutdown=Begin afskakeling
 Status=Status
-Stop array issued via Command Line=Stop skikking uitgereik via Command Line
 Stop the array=Stop die skikking
 Sunday=Sondag
-Suppressed built-in %s started notification=Onderdrukte ingeboude %1$s begin kennisgewing
 Syslog and Flash=Syslog en Flash
 Syslog only=Slegs Syslog
 System crashed=Stelsel het omgeval
 Temperature=Temperatuur
 Temperature Pause and Resume=Temperatuur pouse en hervat?
-Temperature monitoring switched off=Temperatuurmonitering afgeskakel
 Testing=Toets
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Toetsmodus word gewoonlik net deur die inprop-outeur gebruik of wanneer bewyse van 'n vermoedelike fout in die inprop versamel word. Toetsmodus is baie breedvoerig en genereer baie bykomende loginskrywings, sodat jy dit nie geaktiveer wil hê nie, tensy dit regtig nodig is.
-The Pause and Resume custom times cannot be identical=Die gepasmaakte pouse en hervat tye kan nie identies wees nie.
 The Pause and Resume times cannot be identical=Die pouse- en hervattye kan nie identies wees nie.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Die pouse- en hervattye sal 'n inkrementlengte van meer as 12 uur gee, wat ongewoon is.  Is jy seker jy dit is die regte manier om?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Die Hervat-waarde moet groter as die Pouse-een wees vir die hitteverwante Pouse en Hervat om korrek te werk, aangesien hulle albei van die skyftemperatuurwaarskuwingswaarde afgetrek word wanneer die verlangde temperatuur bereken word
@@ -280,17 +264,15 @@ Version=Weergawe
 Versions Unraid %s, Plugin %s=Weergawes: Unraid %1$s, Inprop %2$s
 Waiting=Wag
 Waiting for=Wag vir
-Warning=Waarskuwing
 Wednesday=Woensdag
 Weekly=Weekliks
 Write Corrections to Parity=Skryf korreksies vir pariteit
 Write current settings to syslog=Skryf huidige instellings na syslog
 Yes.=Ja
 :parityProblemsPlus_check_plug:
-> Wanneer jy op **Check** klik, word 'n gedeeltelike tjek geïnisieer
-> sal ten minste die begin- en eindpunte dek wat jy gespesifiseer het. Dit sal 'n regstellende tjek wees
-> as die opsie na **Skryfkorreksies** op **Ja** gestel is, en 'n leeskontrole anders.
-> Let daarop dat hierdie kontrole vir 'n minimum van 1 minuut sal loop, selfs al spesifiseer u 'n baie klein aantal sektore wat nagegaan moet word.
+> **Check** versoek 'n gedeeltelike tjek van die belynde beginsektor deur die gespesifiseerde eindpunt. Stel **Skryfkorreksies** na **Ja** om pariteitskorreksies te skryf.
+>
+> Plus verifieer die oorspronklike begin voordat eienaarskap geneem word en kontroleer vordering met die gedeeltelike monitor-interval. 'n Bevestigde tjek kan die gevraagde einde slaag voordat Plus dit kan stop.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Dit kan baie vinniger wees as om 'n volle pariteitskontrole of leeskontrole uit 
 :end
 
 :parity_tuning_plus_complete_plug:
-> As dit op **Ja** gestel is, begin dan outomaties 'n netjiese afsluiting van die bediener wanneer die huidige skikkingsbewerking voltooi is.
+> Stel hierdie opsie op **Ja** om 'n grasieuse afsluiting te versoek nadat die nagespoorde skikkingsbewerking suksesvol voltooi is. Plus wag vir die ooreenstemmende inheemse resultaat en stoor Geskiedenis voordat dit waarsku teen afsluiting.
 >
-> Hierdie opsie sal waarskynlik net van nut wees op 'n bediener wat die meeste van die tyd afgeskakel is, aangesien dit vir iets soos rugsteundoeleindes gebruik word. Die idee is dat jy die skikkingsbewerking kan begin (óf met die hand of via 'n skedule) en dan die bediener laat om homself af te skakel sonder om te weet hoe lank die skikkingsbewerking sal neem om te voltooi.
+> Plus kontroleer die instelling en inheemse werking weer na die waarskuwing. 'n Nuwe bewerking, 'n kansellasie of 'n fout verhoed voltooiing afskakel.
 >
-> Wanneer bespeur word dat u hierdie opsie gestel het en 'n skikkingsbewerking aan die gang is, word 'n kennisgewing gegee dat die afskakeling sal plaasvind. As 'n veiligheidsmaatreël as hierdie opsie aanvanklik gestel is aan die begin van die skikking-operasie, maar nie ingestel is voordat dit klaar is nie, sal die afskakeling gestaak word.
->
->**WAARSKUWING:** Geen kontrole word gedoen om te sien of daar enige ander aktiwiteit op die bediener is op die tydstip waarop die skikkingsbewerking voltooi word voordat die afskakeling begin word nie
+> **WAARSKUWING:** Hierdie opsie kyk nie vir ander bedienerwerkladings nie.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Dit kan baie vinniger wees as om 'n volle pariteitskontrole of leeskontrole uit 
 >
 > In normale werking word verwag dat die **Daagliks** opsie die een sal wees wat die meeste gebruikers sal wil gebruik, so dit is die verstek. Daar is ook 'n **Weeklikse** opsie vir diegene wat ongereelde kontrole doen.
 >
-> Om gebruikers te ondersteun wat op soek is na ander frekwensies is daar die opsie om **Custom** skedules op te stel wat vir meer ingewikkelde skedules vir die Pouse en Hervat tye sal toelaat. Wanneer jy hierdie opsie gebruik, kry jy die opsie om die tyd te spesifiseer soos gebruik deur die Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> nut.
+> Om gebruikers te ondersteun wat op soek is na ander frekwensies is daar die opsie om **Custom** skedules op te stel wat vir meer ingewikkelde skedules vir die Pouse en Hervat tye sal toelaat. Wanneer jy hierdie opsie gebruik, kry jy die opsie om die tyd soos gebruik deur die Linux te spesifiseer <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> nut.
+>
+> Gepasmaakte pouse en hervat uitdrukkings mag nooit in dieselfde minuut voorkom nie.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Dit kan baie vinniger wees as om 'n volle pariteitskontrole of leeskontrole uit 
 :end
 
 :parity_tuning_plus_logging_plug:
-> Beheer die vlak van detail in inskrywings. Die vlak van detail kan verhoog word om te help met die ontfouting van enige probleme wat hierdie inprop mag ondervind.
+> **Basies** rapporteer bedrywighede en foute. **Debug** voeg interne besluite by. **Toets** voeg gedetailleerde diagnostiek by en kan gereelde boodskappe genereer.
 >
->Boodskappe deur hierdie inprop word geïdentifiseer deur die feit dat dit gewys word as afkomstig van
->* **Parity Check Tuning Plus**
->* **Parity Check Tuning Plus Assistant**
->afhangende van watter deel van die inprop die boodskappe gegenereer het
->
->Met die **Basiese**-opsie gestel, sal dit slegs 'n klein aantal boodskappe wees wat aandui dat hierdie inprop 'n aksie geneem het of 'n moontlike fouttoestand opgespoor is.  Dit sal wees wat die meeste gebruikers wil hê in normale werking.
->
->Deur hierdie opsie op **Ontfout** te stel, sal bykomende inskrywings na die stelsellog geskryf word wat meer inligting gee oor wat gebeur wanneer hierdie inprop loop. Hulle wys hoe sommige van die interne werking van hoe die inprop funksioneer. Hierdie bykomende inskrywings word geïdentifiseer deur die feit dat die woord **DEBUG** aan die begin van boodskappe bygevoeg sal word. Sommige gebruikers (veral diegene wat nog nie hierdie inprop voorheen gebruik het nie) sal dit dalk wil gebruik om meer besonderhede te sien oor hoe hierdie inprop werk, maar daar word nie verwag dat hierdie opsie in normale werking geaktiveer sal gelaat word nie.
->
->Laastens is daar 'n bykomende instelling van **Toets** wat slegs bedoel is vir gebruik deur die ontwikkelaar, maar vir gerief hier gelaat word. Dit sal selfs meer verbose boodskappe na die syslog skryf, maar dit is waarskynlik nie interessant (of selfs betekenisvol) vir die gemiddelde gebruiker nie.  Hierdie boodskappe sal die woord **TOETS** aan die begin van boodskappe gevoeg hê. U moet hierdie vlak van aanteken slegs uitvoer as u gevra is om dit te doen, aangesien dit u stelsellog vinnig kan vul as u nie versigtig is nie.
->
->Terugvoer is welkom oor of dit die moeite werd is om enige intermediêre opsie bekend te stel wat inligtingtipe boodskappe op die inpropaktiwiteit uitstuur, terwyl sommige van die laer vlak detail wat daarop gemik is om enige probleme te diagnoseer wat teëgekom kan word terwyl die inprop loop, weggelaat word.
->
->As jy die toetsmodus vir die aanteken gestel het, kan jy kies waar jy wil hê dat logboodskappe opgeneem moet word. Die verstek is die standaard stelsel syslog en dit is die enigste opsie wat toegelaat word in Basiese modus. Die syslog word in RAM gehou, dus veroorsaak nie oormatige skryfwerk na die flash drive nie.
->Om ontfoutingsprobleme te vergemaklik, kan u in die toetsmodus die boodskappe aanteken op die flitsaandrywer óf in plaas van die syslog of bykomend tot die syslog. Die resulterende parity.check.tuning.plus.log-lêer sal in die inprop se gids op die flash drive gestoor word en die verskaffing van hierdie lêer aan die ontwikkelaar sal help met die diagnose van enige onverwagte gedrag wat jy teëkom.
+> Die stelsellogboek word in RAM gehou. Toetsing kan ook 'n flitslog in die inpropgids skryf. Plus roteer daardie log teen 4 MiB en hou een vorige log. Gebruik slegs flitsregistrasie terwyl u diagnostiek versamel.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Dit kan baie vinniger wees as om 'n volle pariteitskontrole of leeskontrole uit 
 :end
 
 :parity_tuning_plus_manual_plug:
-> Handmatige tjeks is dié wat jy geïnisieer het via die **Check**-knoppie die Hoofoortjie.
+> Handmatige kontrole begin wanneer jy **Kontroleer** op die Hoofoortjie klik. Stel hierdie opsie op **Ja** om Plus toe te laat om handkontroles by die gekonfigureerde inkrementgrense te onderbreek en te hervat.
 >
-> Stel dit op **Ja** as jy wil hê dat kontroles wat met die hand begin word ook in inkremente uitgevoer word?
->
-> Dit is heel waarskynlik dat jy wil hê dat so 'n tjek sonder onderbreking voltooi moet word en indien wel, laat hierdie opsie op **Nee** gestel word.
-> Met hierdie opsie ingestel op **Ja**, as jy dan met die hand 'n tjek vanaf die Hoofblad begin en dan die tjek handmatig laat wag, sal dit daartoe lei dat die tjek in inkremente uitgevoer word tussen die geskeduleerde tye totdat die tjek voltooi is.
+> As jy self die kontrole onderbreek, bly dit onderbreek totdat jy dit uitdruklik hervat. 'n Skeduleverandering, koeler aandrywers of die einde van 'n agtergrondtaak kan nie jou handmatige pouse vrystel nie.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Dit kan baie vinniger wees as om 'n volle pariteitskontrole of leeskontrole uit 
 
 aborted=geaborteer
 action=aksie
-already paused=reeds onderbreek
-already running=reeds aan die gang
 appears there is a running array operation but no Progress file yet created=blyk dat daar 'n lopende skikking-bewerking is, maar geen Progress-lêer is nog geskep nie
 appears to be a regular scheduled check=blyk 'n gereelde geskeduleerde tjek te wees
 appears to be an unclean shutdown=blyk 'n onrein afsluiting te wees
@@ -596,48 +559,35 @@ appears to be manual parity check=blyk handmatige pariteitskontrole te wees
 appears to be marked as automatic parity check=blyk gemerk te wees as outomatiese pariteitskontrole
 appears to be marked as scheduled parity check=blyk gemerk te wees as geskeduleerde pariteitskontrole
 appears to be partial parity check=blyk gedeeltelike pariteitskontrole te wees
-array drives=skikking aandrywers
 automatic=outomaties
 backup=rugsteun
 below critical disk temperature threshold=onder kritieke skyftemperatuurdrempel
 below warning disk temperature threshold=onder waarskuwing skyf temperatuur drempel
 canceled=gekanselleer
 completed=voltooi
-cool=koel
-critical=krities
 day=dag
 detected=bespeur
 detected that mdcmd had been called from %s with command %s=bespeur dat mdcmd vanaf %1$s geroep is met opdrag %2$s
-disabled=gestremd
 does not appear to be an unclean shutdown=blyk nie 'n onrein afsluiting te wees nie
-drive temperature limits=ry temperatuur limiete
 entry in %s format=inskrywing in %1$s-formaat
 errors=foute
 exit code=uitgang kode
 finished=klaar
-global temperature limits=globale temperatuur limiete
-hot=warm
 hr=hr
-idle=ledig
 manual=handleiding
 min=min
-minute=minuut
 mover=verhuiser
 no action taken as appears restart outstanding=geen aksie geneem nie aangesien herbegin uitstaande blyk te wees
 no array operation in progress=geen skikkingsbewerking aan die gang nie
 not a parity check so always treat it as an automatic operation=nie 'n pariteitskontrole nie, hanteer dit dus altyd as 'n outomatiese bewerking
 operation was paused when reboot initiated so pause it immediately=bewerking is onderbreek toe herlaai begin is, so onderbreek dit dadelik
-past size=vorige grootte
 paused=gestop
 percent=persent
-plugin temperature settings=inprop temperatuur instellings
 running=hardloop
 scheduled=geskeduleer
 sec=sek
 sector=sektor
-spundown=afswaai
 trigger unknown - assume manual=sneller onbekend - neem aan handleiding
 unknown=onbekend
 using scheduled mode of %s=gebruik geskeduleerde modus van %1$s
-warm=warm
 where action is one of=waar aksie een van is

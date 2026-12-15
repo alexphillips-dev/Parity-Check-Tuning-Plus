@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$s Abgesagt
-%s cancel request sent %s=%1$s Stornierungsanfrage gesendet %2$s
 %s no longer running=%1$s läuft nicht mehr
 %s running=%1$s läuft
 %s started=%1$s begonnen
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Aktion
 Aligned start sector=Ausgerichteter Startsektor
 All=Alle
-All array drives below temperature threshold for a Pause=Alle Array-Laufwerke unterschreiten den Temperaturschwellenwert für eine Pause
 Analyze results from an array operation=Analysieren Sie die Ergebnisse einer Array-Operation
 Appears to be a %s array operation=Scheint eine %1$s-Array-Operation zu sein
 Apply=Bewerben
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Um diesen Assistenten verwenden zu k
 Array not yet started=Array noch nicht gestartet
 Array operation completed=Array-Vorgang abgeschlossen
 Array operation not resumed - outside increment window=Der Array-Vorgang wurde nicht fortgesetzt – außerhalb des Inkrementierungsfensters
-Array operation paused but drives not cooled enough to resume=Der Array-Betrieb wurde angehalten, aber die Laufwerke sind nicht ausreichend abgekühlt, um fortzufahren
-Array operation paused but not for temperature related reason=Der Array-Betrieb wurde angehalten, jedoch nicht aus temperaturbedingten Gründen
-Array operation paused with some drives still too hot to resume=Der Array-Betrieb wurde angehalten, da einige Laufwerke noch zu heiß zum Fortsetzen waren
 Array operation restarted=Der Array-Vorgang wurde neu gestartet
 Array operation will not be restarted=Der Array-Betrieb wird nicht neu gestartet
 Array shutdown=Herunterfahren des Arrays
@@ -56,10 +51,8 @@ Command Line was=Befehlszeile war
 Completed partial check %s=Teilprüfung abgeschlossen (%1$s)
 Configuration=Konfiguration
 Correcting=Korrigieren
-Created cron entry for %s interval monitoring=Cron-Eintrag für %1$s-Intervallüberwachung erstellt
-Created cron entry for scheduled pause and resume=Cron-Eintrag für geplante Pause und Fortsetzung erstellt
-Critical=Kritisch
 Custom=Benutzerdefiniert
+Custom Pause and Resume schedules must never occur in the same minute=Benutzerdefinierte Zeitpläne zum Anhalten und Fortsetzen dürfen niemals in derselben Minute erfolgen.
 Daily=Täglich
 Data-Rebuild=Datenwiederherstellung
 Date=Datum
@@ -89,6 +82,7 @@ End point for check=Endpunkt zur Kontrolle
 Error=Fehler
 Error in custom entry=Fehler bei der benutzerdefinierten Eingabe
 Errors=Fehler
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Die Flash-Protokollierung erhöht die Anzahl der Schreibvorgänge auf dem Flash-Laufwerk. Außerdem werden das aktuelle Protokoll und ein rotiertes Protokoll beibehalten. Verwenden Sie die Flash-Protokollierung nur beim Erfassen von Diagnosen.
 Flash only=Nur Blitz
 Following drives overheated=Folgeantriebe überhitzt
 Friday=Freitag
@@ -108,7 +102,6 @@ Last Assistant result=Letztes Assistentenergebnis
 Last observed sector=Letzter beobachteter Sektor
 Last restart=Letzter Neustart
 Loading schedule preview=Zeitplanvorschau wird geladen
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Die Protokollierung auf dem Flash-Laufwerk kann viele zusätzliche Schreibvorgänge verursachen und somit möglicherweise dessen Lebensdauer verkürzen. Lassen Sie diese Option nicht aktiviert, wenn Sie an diesen Informationen nicht interessiert sind. ACHTUNG: Im Moment gibt es keinen Mechanismus, um zu verhindern, dass diese Datei ewig wächst. Es liegt also an Ihnen, dies manuell zu verwalten.
 Manual=Handbuch
 Manual pause=Manuelle Pause
 Manually paused=Manuell pausiert
@@ -116,6 +109,8 @@ Manually resumed=Manuell fortgesetzt
 Method used to specify start and stop points=Methode zur Angabe von Start- und Stopppunkten
 Monday=Montag
 Native array state unavailable=Nativer Array-Status nicht verfügbar
+Native command did not reach the requested state=Der native Befehl hat den angeforderten Status nicht erreicht
+Native start accepted, awaiting confirmation=Nativer Start akzeptiert und wartet auf Bestätigung
 Next scheduled window=Nächstes geplantes Fenster
 No.=Nein
 No Parity disk present=Keine Paritätsplatte vorhanden
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Es kann nur eine Lese
 Only able to start a Read-Check due to number of disabled drives=Aufgrund der Anzahl deaktivierter Laufwerke kann nur eine Leseprüfung gestartet werden
 Option not currently recognized=Option derzeit nicht erkannt
 Outcome=Ergebnis
-Outside increment scheguled time=Außerhalb der geplanten Inkrementzeit
 Outside the increment window=Außerhalb des Inkrementfensters
 Outside time slot for running operation type=Außerhalb des Zeitfensters für den laufenden Vorgangstyp
-Outside times for increments so not resuming=Außerhalb der Zeiten für Inkremente, daher keine Wiederaufnahme
 PAUSED=PAUSE
 Parity Check=Paritätsprüfung
 Parity Check Tuning Plus logging=Parity Check Tuning Plus Protokollierung
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Unterbrechen Sie 
 Pause array operations while mover running=Unterbrechen Sie den Array-Vorgang, während der Mover ausgeführt wird
 Pause owner=Besitzer pausieren
 Pause owner unavailable=Pausenbesitzer nicht verfügbar
-Pause request=Anforderung pausieren
 Paused=Angehalten
 Pausing Automatic parity check configured=Anhalten Automatische Paritätsprüfung konfiguriert
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Durch das Anhalten einer automatischen Paritätsprüfung nach einem unsauberen Herunterfahren wird die Zeit verlängert, bis Sie sicher sein können, dass die Parität noch gültig ist, sodass die Wiederherstellung von einer deaktivierten Festplatte wahrscheinlich ohne Datenbeschädigung oder Datenverlust funktioniert.  Verwenden Sie diese Option nur, wenn Sie sich die Leistungseinbußen solcher Prüfungen während der Hauptsendezeit nicht leisten können.
@@ -198,8 +190,6 @@ Resume %s=Lebenslauf %1$s
 Resume a paused array operation=Setzen Sie einen angehaltenen Array-Vorgang fort
 Resume an array operation at=Setzen Sie einen Array-Vorgang fort um
 Resume array operations on next array start=Setzen Sie die Array-Vorgänge beim nächsten Array-Start fort
-Resume ignored as paused because background task running=Fortsetzen wird als pausiert ignoriert, da eine Hintergrundaufgabe ausgeführt wird
-Resume request=Lebenslaufanfrage
 Resumed=Wieder aufgenommen
 Runtime=Laufzeit
 Saturday=Samstag
@@ -220,7 +210,6 @@ Settings reset to default values=Die Einstellungen wurden auf die Standardwerte 
 Settings saved and schedule activated=Einstellungen gespeichert und Zeitplan aktiviert
 Show Sector Numbers=Sektornummern anzeigen
 Show the status of a running parity check=Zeigt den Status einer laufenden Paritätsprüfung an
-Shutdown=Herunterfahren
 Shutdown aborted=Herunterfahren abgebrochen
 Shutdown server at=Server herunterfahren unter
 Shutdown server when array operation completes=Fahren Sie den Server herunter, wenn der Array-Vorgang abgeschlossen ist
@@ -232,25 +221,20 @@ Start a correcting parity check=Starten Sie eine korrigierende Paritätsprüfung
 Start a non-correcting parity check=Starten Sie eine nicht korrigierende Paritätsprüfung
 Start a parity check with scheduled settings=Starten Sie eine Paritätsprüfung mit geplanten Einstellungen
 Start a partial parity check=Starten Sie eine teilweise Paritätsprüfung
-Start array issued via Command Line=Über die Befehlszeile ausgegebenes Startarray
 Start point for check=Ausgangspunkt für die Kontrolle
 Start the array=Starten Sie das Array
 Start the array and wait for other array operations to finish=Starten Sie das Array und warten Sie, bis andere Array-Vorgänge abgeschlossen sind
 Starting Shutdown=Herunterfahren beginnt
 Status=Status
-Stop array issued via Command Line=Stopp-Array über die Befehlszeile ausgegeben
 Stop the array=Stoppen Sie das Array
 Sunday=Sonntag
-Suppressed built-in %s started notification=Unterdrückte integrierte %1$s-Startbenachrichtigung
 Syslog and Flash=Syslog und Flash
 Syslog only=Nur Syslog
 System crashed=System abgestürzt
 Temperature=Temperatur
 Temperature Pause and Resume=Temperaturpause und Wiederaufnahme?
-Temperature monitoring switched off=Temperaturüberwachung ausgeschaltet
 Testing=Testen
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Der Testmodus wird normalerweise nur vom Plugin-Autor verwendet oder wenn Beweise für einen vermuteten Fehler im Plugin gesammelt werden. Der Testmodus ist sehr ausführlich und generiert viele zusätzliche Protokolleinträge. Daher sollten Sie ihn nicht aktivieren, es sei denn, dies ist wirklich erforderlich.
-The Pause and Resume custom times cannot be identical=Die benutzerdefinierten Zeiten für „Pause“ und „Fortsetzen“ können nicht identisch sein.
 The Pause and Resume times cannot be identical=Die Pausen- und Fortsetzungszeiten können nicht identisch sein.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Die Pausen- und Wiederaufnahmezeiten würden eine unübliche Inkrementlänge von mehr als 12 Stunden ergeben.  Sind Sie sicher, dass dies der richtige Weg ist?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Der Resume-Wert muss größer sein als der Pause-Wert, damit die wärmebezogenen Pause- und Resume-Werte ordnungsgemäß funktionieren, da beide bei der Berechnung der gewünschten Temperatur vom Festplattentemperatur-Warnwert abgezogen werden
@@ -280,17 +264,15 @@ Version=Version
 Versions Unraid %s, Plugin %s=Versionen: Unraid %1$s, Plugin %2$s
 Waiting=Warten
 Waiting for=Warten auf
-Warning=Warnung
 Wednesday=Mittwoch
 Weekly=Wöchentlich
 Write Corrections to Parity=Schreiben Sie Korrekturen zur Parität
 Write current settings to syslog=Aktuelle Einstellungen in Syslog schreiben
 Yes.=Ja
 :parityProblemsPlus_check_plug:
-> Wenn Sie auf **Prüfen** klicken, wird eine Teilprüfung eingeleitet
-> deckt mindestens die von Ihnen angegebenen Start- und Endpunkte ab. Es wird eine Korrekturprüfung sein
-> wenn die Option **Korrekturen schreiben** auf **Ja** gesetzt ist, andernfalls eine Leseprüfung.
-> Beachten Sie, dass diese Prüfung mindestens 1 Minute dauert, auch wenn Sie nur eine sehr kleine Anzahl zu prüfender Sektoren angeben.
+> **Check** fordert eine Teilprüfung vom ausgerichteten Startsektor bis zum angegebenen Endpunkt an. Setzen Sie **Korrekturen schreiben** auf **Ja**, um Paritätskorrekturen zu schreiben.
+>
+> Plus überprüft den nativen Start vor der Besitzübernahme und prüft den Fortschritt im Teilüberwachungsintervall. Ein bestätigter Scheck kann das angeforderte Ende passieren, bevor Plus ihn stoppen kann.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Dies kann viel schneller gehen, als eine vollständige Paritätsprüfung oder Le
 :end
 
 :parity_tuning_plus_complete_plug:
-> Wenn auf **Ja** gesetzt, wird automatisch ein ordentliches Herunterfahren des Servers gestartet, wenn der aktuelle Array-Vorgang abgeschlossen ist.
+> Setzen Sie diese Option auf **Ja**, um ein ordnungsgemäßes Herunterfahren anzufordern, nachdem der verfolgte Array-Vorgang erfolgreich abgeschlossen wurde. Plus wartet auf das passende native Ergebnis und speichert den Verlauf, bevor eine Warnung vor dem Herunterfahren ausgegeben wird.
 >
-> Diese Option ist wahrscheinlich nur auf einem Server von Nutzen, der die meiste Zeit ausgeschaltet ist, da er beispielsweise für Sicherungszwecke verwendet wird. Die Idee besteht darin, dass Sie den Array-Vorgang starten können (entweder manuell oder über einen Zeitplan) und dann den Server sich selbst ausschalten lassen können, ohne wissen zu müssen, wie lange der Array-Vorgang bis zum Abschluss dauern wird.
+> Plus überprüft nach der Warnung erneut die Einstellung und den nativen Betrieb. Ein neuer Vorgang, ein Abbruch oder ein Fehler verhindert das vollständige Herunterfahren.
 >
-> Wenn festgestellt wird, dass diese Option aktiviert ist und ein Array-Vorgang ausgeführt wird, wird eine Benachrichtigung ausgegeben, dass das Herunterfahren erfolgen wird. Als Sicherheitsmaßnahme wird das Herunterfahren abgebrochen, wenn diese Option zunächst zu Beginn des Array-Vorgangs festgelegt ist, aber vor dem Abschluss wieder deaktiviert wird.
->
->**ACHTUNG:** Es wird nicht geprüft, ob zum Zeitpunkt des Abschlusses des Array-Vorgangs vor dem Einleiten des Herunterfahrens andere Aktivitäten auf dem Server ausgeführt werden
+> **ACHTUNG:** Diese Option prüft nicht auf andere Server-Workloads.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Dies kann viel schneller gehen, als eine vollständige Paritätsprüfung oder Le
 >
 > Im Normalbetrieb wird davon ausgegangen, dass die meisten Benutzer die Option **Täglich** verwenden möchten, daher ist dies die Standardeinstellung. Für diejenigen, die selten Kontrollen durchführen, gibt es auch die Option **Wöchentlich**.
 >
-> Um Benutzer bei der Suche nach anderen Frequenzen zu unterstützen, besteht die Möglichkeit, **benutzerdefinierte** Zeitpläne einzurichten, die kompliziertere Zeitpläne für die Pausen- und Wiederaufnahmezeiten ermöglichen. Wenn Sie diese Option verwenden, haben Sie die Möglichkeit, die Zeit anzugeben, die vom Linux-Dienstprogramm <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> verwendet wird.
+> Um Benutzer bei der Suche nach anderen Frequenzen zu unterstützen, besteht die Möglichkeit, **benutzerdefinierte** Zeitpläne einzurichten, die kompliziertere Zeitpläne für die Pausen- und Wiederaufnahmezeiten ermöglichen. Wenn Sie diese Option verwenden, haben Sie die Möglichkeit, die von Linux verwendete Zeit anzugeben <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> Dienstprogramm.
+>
+> Benutzerdefinierte Pause- und Resume-Ausdrücke dürfen niemals in derselben Minute auftreten.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Dies kann viel schneller gehen, als eine vollständige Paritätsprüfung oder Le
 :end
 
 :parity_tuning_plus_logging_plug:
-> Steuern Sie den Detaillierungsgrad der Einträge. Der Detaillierungsgrad kann erhöht werden, um das Debuggen von Problemen zu erleichtern, die bei der Verwendung dieses Plugins auftreten könnten.
+> **Basic** meldet Vorgänge und Fehler. **Debug** fügt interne Entscheidungen hinzu. **Testen** fügt detaillierte Diagnosen hinzu und kann häufige Meldungen generieren.
 >
->Nachrichten dieses Plugins werden dadurch identifiziert, dass sie als Absender angezeigt werden
->* **Parity Check Tuning Plus**
->* **Parity Check Tuning Plus Assistant**
->abhängig davon, welcher Teil des Plugins die Nachrichten generiert hat
->
->Wenn die Option **Basic** gesetzt ist, wird es nur eine kleine Anzahl von Meldungen geben, die darauf hinweisen, dass dieses Plugin Maßnahmen ergriffen hat oder ein möglicher Fehlerzustand erkannt wurde.  Dies wird im Normalbetrieb der Wunsch der meisten Nutzer sein.
->
->Wenn Sie diese Option auf **Debug** setzen, werden zusätzliche Einträge in das Syslog geschrieben, die weitere Informationen darüber liefern, was passiert, wenn dieses Plugin ausgeführt wird. Sie zeigen, wie einige der internen Abläufe des Plugins funktionieren. Diese zusätzlichen Einträge sind dadurch gekennzeichnet, dass ihnen am Anfang der Nachrichten das Wort **DEBUG** hinzugefügt wird. Einige Benutzer (insbesondere diejenigen, die dieses Plugin noch nie verwendet haben) möchten es möglicherweise verwenden, um mehr Details zur Funktionsweise dieses Plugins zu erfahren, es ist jedoch nicht zu erwarten, dass diese Option im normalen Betrieb aktiviert bleibt.
->
->Schließlich gibt es noch eine zusätzliche Einstellung von **Testen**, die nur für die Verwendung durch den Entwickler gedacht ist, aber der Einfachheit halber hier belassen wird. Es werden noch ausführlichere Meldungen in das Syslog geschrieben, diese sind jedoch für den durchschnittlichen Benutzer wahrscheinlich nicht interessant (oder sogar bedeutungsvoll).  Bei diesen Nachrichten wird am Anfang der Nachrichten das Wort **TESTING** hinzugefügt. Sie sollten diese Protokollierungsstufe nur ausführen, wenn Sie dazu aufgefordert werden, da sie Ihr Syslog schnell füllen kann, wenn Sie nicht vorsichtig sind.
->
->Feedback ist willkommen, ob es sich lohnt, eine Zwischenoption einzuführen, die Informationsmeldungen über die Plugin-Aktivität ausgibt und dabei einige der untergeordneten Details weglässt, die auf die Diagnose von Problemen abzielen, die während der Ausführung des Plugins auftreten könnten.
->
->Wenn Sie den Testmodus für die Protokollierung eingestellt haben, können Sie auswählen, wo Protokollmeldungen aufgezeichnet werden sollen. Der Standardwert ist das Standard-System-Syslog und dies ist die einzige Option, die im Basismodus zulässig ist. Das Syslog wird im RAM gespeichert und verursacht daher keine übermäßigen Schreibvorgänge auf dem Flash-Laufwerk.
->Um das Debuggen von Problemen zu erleichtern, können Sie im Testmodus die Meldungen entweder anstelle des Syslogs oder zusätzlich zum Syslog auf dem Flash-Laufwerk protokollieren. Die resultierende Datei parity.check.tuning.plus.log wird im Ordner des Plugins auf dem Flash-Laufwerk gespeichert. Wenn Sie diese Datei dem Entwickler zur Verfügung stellen, können Sie unerwartetes Verhalten diagnostizieren.
+> Das Systemprotokoll wird im RAM gespeichert. Beim Testen kann auch ein Flash-Protokoll in das Plugin-Verzeichnis geschrieben werden. Plus rotiert dieses Protokoll mit 4 MiB und behält ein vorheriges Protokoll bei. Verwenden Sie die Flash-Protokollierung nur beim Erfassen von Diagnosen.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Dies kann viel schneller gehen, als eine vollständige Paritätsprüfung oder Le
 :end
 
 :parity_tuning_plus_manual_plug:
-> Manuelle Prüfungen sind solche, die Sie über die Schaltfläche **Prüfen** auf der Registerkarte „Haupt“ initiiert haben.
+> Manuelle Prüfungen beginnen, wenn Sie auf der Registerkarte „Haupt“ auf **Prüfen** klicken. Setzen Sie diese Option auf **Ja**, damit Plus manuelle Prüfungen an den konfigurierten Inkrementgrenzen anhalten und fortsetzen kann.
 >
-> Setzen Sie dies auf **Ja**, wenn Sie möchten, dass manuell gestartete Prüfungen auch inkrementell ausgeführt werden.
->
-> Es ist sehr wahrscheinlich, dass Sie möchten, dass eine solche Prüfung ohne Unterbrechung vollständig ausgeführt wird. Belassen Sie diese Option in diesem Fall auf **Nein**.
-> Wenn diese Option auf **Ja** gesetzt ist und Sie eine Prüfung manuell auf der Hauptseite starten und die Prüfung dann manuell anhalten, führt dies dazu, dass die Prüfung schrittweise zwischen den geplanten Zeiten ausgeführt wird, bis die Prüfung abgeschlossen ist.
+> Wenn Sie die Prüfung selbst pausieren, bleibt sie pausiert, bis Sie sie explizit fortsetzen. Eine Zeitplanänderung, kühlere Laufwerke oder das Ende einer Hintergrundaufgabe können Ihre manuelle Pause nicht auslösen.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Dies kann viel schneller gehen, als eine vollständige Paritätsprüfung oder Le
 
 aborted=abgebrochen
 action=Aktion
-already paused=bereits pausiert
-already running=läuft schon
 appears there is a running array operation but no Progress file yet created=Es scheint, dass ein Array-Vorgang ausgeführt wird, aber noch keine Fortschrittsdatei erstellt wurde
 appears to be a regular scheduled check=Scheint eine regelmäßige geplante Überprüfung zu sein
 appears to be an unclean shutdown=Scheint ein unsauberer Shutdown zu sein
@@ -596,48 +559,35 @@ appears to be manual parity check=Scheint eine manuelle Paritätsprüfung zu sei
 appears to be marked as automatic parity check=scheint als automatische Paritätsprüfung markiert zu sein
 appears to be marked as scheduled parity check=Scheint als geplante Paritätsprüfung markiert zu sein
 appears to be partial parity check=Scheint eine teilweise Paritätsprüfung zu sein
-array drives=Array-Laufwerke
 automatic=automatisch
 backup=Sicherung
 below critical disk temperature threshold=unter dem kritischen Schwellenwert für die Festplattentemperatur
 below warning disk temperature threshold=unter dem Warnschwellenwert für die Plattentemperatur
 canceled=abgesagt
 completed=abgeschlossen
-cool=cool
-critical=kritisch
 day=Tag
 detected=erkannt
 detected that mdcmd had been called from %s with command %s=festgestellt, dass mdcmd von %1$s mit Befehl %2$s aufgerufen wurde
-disabled=deaktiviert
 does not appear to be an unclean shutdown=scheint kein unsauberes Herunterfahren zu sein
-drive temperature limits=Temperaturgrenzen des Laufwerks
 entry in %s format=Eintrag im %1$s-Format
 errors=Fehler
 exit code=Exit-Code
 finished=fertig
-global temperature limits=globale Temperaturgrenzen
-hot=heiß
 hr=Std
-idle=im Leerlauf
 manual=Handbuch
 min=min
-minute=Minute
 mover=Beweger
 no action taken as appears restart outstanding=Es wurden keine Maßnahmen ergriffen, da der Neustart offenbar noch aussteht
 no array operation in progress=Es wird kein Array-Vorgang ausgeführt
 not a parity check so always treat it as an automatic operation=Es handelt sich nicht um eine Paritätsprüfung. Behandeln Sie es daher immer als automatischen Vorgang
 operation was paused when reboot initiated so pause it immediately=Der Vorgang wurde angehalten, als der Neustart eingeleitet wurde. Halten Sie ihn daher sofort an
-past size=vergangene Größe
 paused=pausierte
 percent=Prozent
-plugin temperature settings=Plugin-Temperatureinstellungen
 running=laufen
 scheduled=geplant
 sec=Sek
 sector=Sektor
-spundown=heruntergefahren
 trigger unknown - assume manual=Auslöser unbekannt – vermutlich manuell
 unknown=unbekannt
 using scheduled mode of %s=Verwendung des geplanten Modus %1$s
-warm=warm
 where action is one of=wo Aktion eine davon ist

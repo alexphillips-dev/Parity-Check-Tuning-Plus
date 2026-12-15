@@ -3,6 +3,10 @@
 /* Narrow native parity-finish notification guard; all other requests pass through.
  * Copyright 2026 alexphillips-dev. Distributed under GPL version 2.
  */
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 require_once __DIR__ . '/parity.check.tuning.plus.completion.php';
 
 $arguments = array_slice($argv, 1);

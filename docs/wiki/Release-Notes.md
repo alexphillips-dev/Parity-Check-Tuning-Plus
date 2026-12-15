@@ -1,6 +1,23 @@
 # Release notes
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+
+## 2026.12.15.02 stable
+
+- Verify completion against the last tracked native segment. Retry failed History writes across later runs and base shutdown on the matching saved result.
+- Recheck ownership and blockers before resume. Use the Assistant's captured native start to verify stop ownership and report explicit CLI outcomes.
+- Detect overlapping Custom schedules, recover missed edges and settings transactions, keep monitoring cadence current, and verify temperature readings and live backup workers.
+- Harden native hook and package ownership, restrict dispatcher routes to CLI, verify browser notice acceptance, rotate the flash log, and refresh offline help.
+
+Read the [complete changes since stable 2026.12.05.04](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.15.02.md).
+
+## 2026.12.15.01 development
+
+- Verify the terminal result against the last tracked native segment. Keep progress available to retry History writes, including after another operation starts.
+- Fence Plus native transitions with current driver state and capture the Assistant's accepted start under the command lock.
+- Validate temperature thresholds and live backup signals, recover malformed settings transactions and missed schedule edges, and refresh monitoring cadence as activity changes.
+- Reject conflicting Custom edges, report CLI outcomes, verify browser summary acceptance, and keep read-only views free of state changes.
+- Protect native hook backups and CLI ownership during installation. Build packages from reviewed inputs and refresh offline help.
 
 ## 2026.12.05.04 stable
 

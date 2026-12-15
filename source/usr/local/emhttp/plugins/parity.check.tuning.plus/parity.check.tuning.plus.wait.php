@@ -46,7 +46,7 @@ function pctObserveWaits() {
         $last = end($records);
         // A pending restart keeps its existing journal across an array stop.
         if (!$pending && (int)$last[3] !== (int)$var['sbSynced']) return;
-        $now = new DateTimeImmutable();
+        $now = pctScheduleNow();
         $scheduled = pctOperationUsesSchedule($parityTuningPlusCfg, $var['mdResyncAction'], pctStatusTrigger($var), $parityTuningPlusCumulative);
         $owner = $parityTuningPlusPaused ? pctRestartPauseOwner() : null;
         if ($owner === 'manual' && !pctOwnsPauseMarker(PARITY_TUNING_PLUS_MANUAL_PAUSE, $var)) $owner = 'unowned';

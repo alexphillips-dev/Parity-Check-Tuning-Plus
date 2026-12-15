@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$s Cancelado
-%s cancel request sent %s=%1$s cancelar solicitud enviada %2$s
 %s no longer running=%1$s ya no funciona
 %s running=%1$s corriendo
 %s started=%1$s comenzó
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=acción
 Aligned start sector=Sector de inicio alineado
 All=Todos
-All array drives below temperature threshold for a Pause=Todas las unidades de matriz están por debajo del umbral de temperatura para una pausa
 Analyze results from an array operation=Analizar los resultados de una operación de matriz
 Appears to be a %s array operation=Parece ser una operación de matriz %1$s
 Apply=Aplicar
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Se debe iniciar la matriz para utili
 Array not yet started=Matriz aún no iniciada
 Array operation completed=Operación de matriz completada
 Array operation not resumed - outside increment window=La operación de matriz no se reanudó: fuera de la ventana de incremento
-Array operation paused but drives not cooled enough to resume=La operación de la matriz se detuvo pero las unidades no se enfriaron lo suficiente para reanudarlas
-Array operation paused but not for temperature related reason=La operación del conjunto está en pausa, pero no por motivos relacionados con la temperatura.
-Array operation paused with some drives still too hot to resume=La operación de matriz se detuvo y algunas unidades aún están demasiado calientes para reanudarlas
 Array operation restarted=Operación de matriz reiniciada
 Array operation will not be restarted=La operación de matriz no se reiniciará
 Array shutdown=Apagado de matriz
@@ -56,10 +51,8 @@ Command Line was=La línea de comando era
 Completed partial check %s=Verificación parcial completada (%1$s)
 Configuration=Configuración
 Correcting=Corrección
-Created cron entry for %s interval monitoring=Entrada cron creada para monitoreo de intervalo %1$s
-Created cron entry for scheduled pause and resume=Entrada cron creada para pausa y reanudación programadas
-Critical=Crítico
 Custom=personalizado
+Custom Pause and Resume schedules must never occur in the same minute=Los horarios personalizados de pausa y reanudación nunca deben ocurrir en el mismo minuto.
 Daily=Diariamente
 Data-Rebuild=Reconstrucción de datos
 Date=Fecha
@@ -89,6 +82,7 @@ End point for check=Punto final para el control
 Error=error
 Error in custom entry=Error en entrada personalizada
 Errors=Errores
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=El registro flash aumenta las escrituras en la unidad flash. Además, mantiene el registro actual y un registro rotado. Utilice el registro flash únicamente mientras recopila diagnósticos.
 Flash only=Sólo flash
 Following drives overheated=Los siguientes discos están sobrecalentados
 Friday=viernes
@@ -108,7 +102,6 @@ Last Assistant result=Último resultado del asistente
 Last observed sector=Último sector observado
 Last restart=Último reinicio
 Loading schedule preview=Cargando vista previa del programa
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=El inicio de sesión en la unidad flash puede provocar muchas escrituras adicionales, lo que podría acortar su vida útil. No dejes esto activo si no estás interesado en esta información. PRECAUCIÓN: Por el momento no existe ningún mecanismo para detener el crecimiento permanente de este archivo, por lo que depende de usted administrarlo manualmente.
 Manual=manuales
 Manual pause=pausa manual
 Manually paused=Pausado manualmente
@@ -116,6 +109,8 @@ Manually resumed=Reanudado manualmente
 Method used to specify start and stop points=Método utilizado para especificar los puntos de inicio y finalización.
 Monday=lunes
 Native array state unavailable=Estado de matriz nativa no disponible
+Native command did not reach the requested state=El comando nativo no alcanzó el estado solicitado
+Native start accepted, awaiting confirmation=Inicio nativo aceptado, pendiente de confirmación.
 Next scheduled window=Siguiente ventana programada
 No.=No
 No Parity disk present=No hay disco de paridad presente
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Solo se puede iniciar
 Only able to start a Read-Check due to number of disabled drives=Solo se puede iniciar una verificación de lectura debido a la cantidad de unidades deshabilitadas
 Option not currently recognized=Opción no reconocida actualmente
 Outcome=Resultado
-Outside increment scheguled time=Incremento fuera del tiempo programado
 Outside the increment window=Fuera de la ventana de incremento
 Outside time slot for running operation type=Intervalo de tiempo exterior para ejecutar el tipo de operación
-Outside times for increments so not resuming=Horarios fuera de los incrementos, por lo que no se reanudarán
 PAUSED=PAUSADO
 Parity Check=Verificación de paridad
 Parity Check Tuning Plus logging=Parity Check Tuning Plus registro
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Pausar las operac
 Pause array operations while mover running=Pausar las operaciones de la matriz mientras se ejecuta el motor
 Pause owner=Pausar propietario
 Pause owner unavailable=Pausa propietario no disponible
-Pause request=Solicitud de pausa
 Paused=En pausa
 Pausing Automatic parity check configured=Pausar la verificación de paridad automática configurada
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Pausar una verificación de paridad automática después de un apagado incorrecto extiende el tiempo antes de que pueda estar seguro de que la paridad aún es válida, de modo que la recuperación desde un disco deshabilitado probablemente funcione sin corrupción o pérdida de datos.  Utilice esta opción únicamente si no puede permitirse la penalización de rendimiento de dichas comprobaciones durante el horario de máxima audiencia.
@@ -198,8 +190,6 @@ Resume %s=Currículum %1$s
 Resume a paused array operation=Reanudar una operación de matriz pausada
 Resume an array operation at=Reanudar una operación de matriz en
 Resume array operations on next array start=Reanudar las operaciones de la matriz en el siguiente inicio de la matriz
-Resume ignored as paused because background task running=La reanudación se ignora como pausada porque se está ejecutando una tarea en segundo plano
-Resume request=Reanudar solicitud
 Resumed=Reanudado
 Runtime=Tiempo de ejecución
 Saturday=sábado
@@ -220,7 +210,6 @@ Settings reset to default values=La configuración se restablece a los valores p
 Settings saved and schedule activated=Configuración guardada y programación activada
 Show Sector Numbers=Mostrar números de sector
 Show the status of a running parity check=Mostrar el estado de una verificación de paridad en ejecución
-Shutdown=Apagar
 Shutdown aborted=Apagado cancelado
 Shutdown server at=Apagar el servidor en
 Shutdown server when array operation completes=Apague el servidor cuando se complete la operación de la matriz
@@ -232,25 +221,20 @@ Start a correcting parity check=Iniciar una verificación de paridad de correcci
 Start a non-correcting parity check=Iniciar una verificación de paridad sin corrección
 Start a parity check with scheduled settings=Iniciar una verificación de paridad con la configuración programada
 Start a partial parity check=Iniciar una verificación de paridad parcial
-Start array issued via Command Line=Iniciar matriz emitida a través de la línea de comando
 Start point for check=Punto de inicio para el control
 Start the array=Iniciar la matriz
 Start the array and wait for other array operations to finish=Inicie la matriz y espere a que finalicen otras operaciones de la matriz
 Starting Shutdown=Iniciando apagado
 Status=Estado
-Stop array issued via Command Line=Detener matriz emitida a través de la línea de comando
 Stop the array=detener la matriz
 Sunday=domingo
-Suppressed built-in %s started notification=Notificación iniciada %1$s integrada suprimida
 Syslog and Flash=Syslog y Flash
 Syslog only=Solo registro del sistema
 System crashed=El sistema falló
 Temperature=Temperatura
 Temperature Pause and Resume=¿Pausa y reanudación de temperatura?
-Temperature monitoring switched off=Vigilancia de temperatura desconectada
 Testing=Pruebas
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=El modo de prueba normalmente sólo lo utiliza el autor del complemento o cuando se recopila evidencia de un error sospechoso en el complemento. El modo de prueba es muy detallado y genera muchas entradas de registro adicionales, por lo que no desea habilitarlo a menos que sea realmente necesario.
-The Pause and Resume custom times cannot be identical=Los tiempos personalizados de pausa y reanudación no pueden ser idénticos.
 The Pause and Resume times cannot be identical=Los tiempos de pausa y reanudación no pueden ser idénticos.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Los tiempos de pausa y reanudación darían un incremento de más de 12 horas, lo cual es inusual.  ¿Estás seguro de que estos son los correctos?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=El valor de Reanudar debe ser mayor que el de Pausa para que la Pausa y la Reanudar relacionadas con el calor funcionen correctamente, ya que ambos se restan del valor de advertencia de temperatura del disco al calcular la temperatura deseada.
@@ -280,17 +264,15 @@ Version=Versión
 Versions Unraid %s, Plugin %s=Versiones: Unraid %1$s, complemento %2$s
 Waiting=esperando
 Waiting for=esperando
-Warning=Advertencia
 Wednesday=miércoles
 Weekly=Semanal
 Write Corrections to Parity=Escribir correcciones a la paridad
 Write current settings to syslog=Escribir la configuración actual en syslog
 Yes.=si
 :parityProblemsPlus_check_plug:
-> Cuando hace clic en **Verificar**, se inicia una verificación parcial que
-> cubrirá al menos los puntos inicial y final que haya especificado. Será un cheque corrector.
-> si la opción **Escribir correcciones** está configurada en **Sí**, y una verificación de lectura en caso contrario.
-> Tenga en cuenta que esta verificación se ejecutará durante un mínimo de 1 minuto incluso si especifica una cantidad muy pequeña de sectores a verificar.
+> **Check** solicita una verificación parcial desde el sector de inicio alineado hasta el punto final especificado. Establezca **Escribir correcciones** en **Sí** para escribir correcciones de paridad.
+>
+> Además, verifica el inicio nativo antes de tomar posesión y verifica el progreso en el intervalo de monitorización parcial. Un cheque confirmado puede pasar el final solicitado antes de que Plus pueda detenerlo.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Esto puede ser mucho más rápido que tener que ejecutar una verificación de pa
 :end
 
 :parity_tuning_plus_complete_plug:
-> Si se establece en **Sí**, iniciará automáticamente un apagado ordenado del servidor cuando se complete la operación de matriz actual.
+> Establezca esta opción en **Sí** para solicitar un apagado ordenado después de que la operación de matriz rastreada finalice exitosamente. Además, espera el resultado nativo coincidente y guarda el historial antes de advertir sobre el apagado.
 >
-> Es probable que esta opción sólo sea útil en un servidor que esté apagado la mayor parte del tiempo, ya que se utiliza para algo así como realizar copias de seguridad. La idea es que pueda iniciar la operación de la matriz (ya sea manualmente o mediante una programación) y luego dejar que el servidor se apague sin tener que saber cuánto tiempo tardará en completarse la operación de la matriz.
+> Además, vuelve a comprobar la configuración y el funcionamiento nativo después de la advertencia. Una nueva operación, una cancelación o un error impiden el cierre por finalización.
 >
-> Cuando se detecta que tiene esta opción configurada y hay una operación de matriz en progreso, se genera una notificación de que se producirá el apagado. Como medida de seguridad, si esta opción se configura inicialmente al inicio de la operación del arreglo, pero se desactiva antes de que finalice, se cancelará el apagado.
->
->**PRECAUCIÓN:** No se realiza ninguna verificación para ver si hay alguna otra actividad ejecutándose en el servidor en el momento en que se completa la operación del arreglo antes de que se inicie el apagado.
+> **PRECAUCIÓN:** Esta opción no busca otras cargas de trabajo del servidor.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Esto puede ser mucho más rápido que tener que ejecutar una verificación de pa
 >
 > En funcionamiento normal, se espera que la opción **Diario** sea la que la mayoría de los usuarios querrán usar, por lo que esta es la opción predeterminada. También hay una opción **Semanal** para quienes realizan controles poco frecuentes.
 >
-> Para ayudar a los usuarios que buscan otras frecuencias, existe la opción de configurar horarios **Personalizados** que permitirán horarios más complicados para los tiempos de pausa y reanudación. Cuando utiliza esta opción, se le ofrece la opción de especificar la hora utilizada por Linux.<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>utilidad.
+> Para ayudar a los usuarios que buscan otras frecuencias, existe la opción de configurar horarios **Personalizados** que permitirán horarios más complicados para los tiempos de pausa y reanudación. Cuando utiliza esta opción, se le ofrece la opción de especificar la hora utilizada por Linux. <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> utilidad.
+>
+> Las expresiones personalizadas de pausa y reanudación nunca deben aparecer en el mismo minuto.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Esto puede ser mucho más rápido que tener que ejecutar una verificación de pa
 :end
 
 :parity_tuning_plus_logging_plug:
-> Controlar el nivel de detalle en las entradas. El nivel de detalle se puede aumentar para ayudar a depurar cualquier problema que pueda surgir al utilizar este complemento.
+> **Básico** informa operaciones y errores. **Depurar** agrega decisiones internas. **Las pruebas** agregan diagnósticos detallados y pueden generar mensajes frecuentes.
 >
->Los mensajes de este complemento se identifican por el hecho de que se muestran como provenientes de
->* **Parity Check Tuning Plus**
->* **Parity Check Tuning Plus Assistant**
->dependiendo de qué parte del complemento generó los mensajes
->
->Con la opción **Básico** configurada, estos solo serán una pequeña cantidad de mensajes que indicarán que este complemento ha tomado alguna acción o que se ha detectado una posible condición de error.  Esto será lo que la mayoría de los usuarios querrán en funcionamiento normal.
->
->Configurar esta opción en **Depurar** dará como resultado que se escriban entradas adicionales en el syslog que brindan más información sobre lo que sucede cuando se ejecuta este complemento. Muestran algunas de las operaciones internas del complemento. Estas entradas adicionales se identifican por el hecho de que tendrán la palabra **DEBUG** agregada al inicio de los mensajes. Es posible que algunos usuarios (particularmente aquellos que no han usado este complemento antes) deseen usarlo para ver más detalles sobre cómo funciona, pero no se espera que esta opción quede habilitada durante el funcionamiento normal.
->
->Finalmente, hay una configuración adicional de **Pruebas** que solo está destinada al desarrollador, pero se deja aquí por conveniencia. Escribirá mensajes aún más detallados en el syslog, pero no es probable que sean interesantes (ni siquiera significativos) para el usuario promedio.  A estos mensajes se les agregará la palabra **PRUEBA** al inicio de los mensajes. Sólo debe ejecutar este nivel de registro si se lo solicitan, ya que puede llenar rápidamente su syslog si no tiene cuidado.
->
->Se agradecen los comentarios sobre si vale la pena introducir alguna opción intermedia que genere mensajes de tipo informativo sobre la actividad del complemento, mientras se omiten algunos de los detalles de nivel inferior que tienen como objetivo diagnosticar cualquier problema que pueda surgir mientras se ejecuta el complemento.
->
->Si tiene configurado el modo de prueba para el registro, puede elegir dónde desea que se registren los mensajes de registro. El valor predeterminado es el syslog estándar del sistema y esta es la única opción permitida en el modo Básico. El syslog se guarda en la RAM, por lo que no provoca escrituras excesivas en la unidad flash.
->Para facilitar la depuración de problemas, en el modo de prueba puede registrar los mensajes en la unidad flash, ya sea en lugar del syslog o además del syslog. El archivo parity.check.tuning.plus.log resultante se almacenará en la carpeta del complemento en la unidad flash y proporcionar este archivo al desarrollador ayudará a diagnosticar cualquier comportamiento inesperado que encuentre.
+> El registro del sistema se guarda en la RAM. Las pruebas también pueden escribir un registro flash en el directorio del complemento. Además, rota ese registro a 4 MiB y mantiene un registro anterior. Utilice el registro flash únicamente mientras recopila diagnósticos.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Esto puede ser mucho más rápido que tener que ejecutar una verificación de pa
 :end
 
 :parity_tuning_plus_manual_plug:
-> Las comprobaciones manuales son aquellas que ha iniciado mediante el botón **Verificar** en la pestaña Principal.
+> Las comprobaciones manuales comienzan cuando hace clic en **Verificar** en la pestaña Principal. Establezca esta opción en **Sí** para permitir que Plus haga una pausa y reanude las comprobaciones manuales en los límites de incremento configurados.
 >
-> Establezca esto en **Sí** si desea que las comprobaciones que se inician manualmente también se ejecuten en incrementos.
->
-> Es muy probable que desee que dicha verificación se ejecute hasta su finalización sin interrupción y, de ser así, deje esta opción configurada en **No**.
-> Con esta opción configurada en **Sí**, si inicia manualmente una verificación desde la página principal y luego pausa la verificación manualmente, esto dará como resultado que la verificación se ejecute en incrementos entre los tiempos programados hasta que se complete la verificación.
+> Si pausa la verificación usted mismo, permanecerá en pausa hasta que la reanude explícitamente. Un cambio de horario, unidades más frías o el final de una tarea en segundo plano no pueden liberar su pausa manual.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Esto puede ser mucho más rápido que tener que ejecutar una verificación de pa
 
 aborted=abortado
 action=acción
-already paused=ya en pausa
-already running=ya corriendo
 appears there is a running array operation but no Progress file yet created=Parece que hay una operación de matriz en ejecución pero aún no se ha creado ningún archivo de progreso.
 appears to be a regular scheduled check=parece ser un control programado regular
 appears to be an unclean shutdown=parece ser un cierre sucio
@@ -596,48 +559,35 @@ appears to be manual parity check=parece ser una verificación de paridad manual
 appears to be marked as automatic parity check=parece estar marcado como verificación de paridad automática
 appears to be marked as scheduled parity check=parece estar marcado como verificación de paridad programada
 appears to be partial parity check=parece ser una verificación de paridad parcial
-array drives=unidades de matriz
 automatic=automático
 backup=copia de seguridad
 below critical disk temperature threshold=por debajo del umbral crítico de temperatura del disco
 below warning disk temperature threshold=por debajo del umbral de temperatura del disco de advertencia
 canceled=cancelado
 completed=completado
-cool=genial
-critical=crítico
 day=dia
 detected=detectado
 detected that mdcmd had been called from %s with command %s=detectó que mdcmd había sido llamado desde %1$s con el comando %2$s
-disabled=discapacitado
 does not appear to be an unclean shutdown=no parece ser un cierre sucio
-drive temperature limits=límites de temperatura de la unidad
 entry in %s format=entrada en formato %1$s
 errors=errores
 exit code=código de salida
 finished=terminado
-global temperature limits=límites de temperatura global
-hot=caliente
 hr=hora
-idle=inactivo
 manual=manuales
 min=mín.
-minute=minuto
 mover=agente de mudanzas
 no action taken as appears restart outstanding=no se ha realizado ninguna acción, ya que parece reiniciar pendiente
 no array operation in progress=no hay operación de matriz en progreso
 not a parity check so always treat it as an automatic operation=no es una verificación de paridad, así que trátelo siempre como una operación automática
 operation was paused when reboot initiated so pause it immediately=La operación se pausó cuando se inició el reinicio, por lo que debe pausarla inmediatamente.
-past size=tamaño pasado
 paused=pausado
 percent=por ciento
-plugin temperature settings=configuración de temperatura del complemento
 running=corriendo
 scheduled=programado
 sec=segundo
 sector=sector
-spundown=desintegración
 trigger unknown - assume manual=disparador desconocido - asume manual
 unknown=desconocido
 using scheduled mode of %s=usando el modo programado de %1$s
-warm=cálido
 where action is one of=donde la acción es una de

@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$s Cancelled
-%s cancel request sent %s=%1$s cancel request sent %2$s
 %s no longer running=%1$s no longer running
 %s running=%1$s running
 %s started=%1$s started
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Action
 Aligned start sector=Aligned start sector
 All=All
-All array drives below temperature threshold for a Pause=All array drives below temperature threshold for a Pause
 Analyze results from an array operation=Analyze results from an array operation
 Appears to be a %s array operation=Appears to be a %1$s array operation
 Apply=Apply
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Array must be started to use this as
 Array not yet started=Array not yet started
 Array operation completed=Array operation completed
 Array operation not resumed - outside increment window=Array operation not resumed - outside increment window
-Array operation paused but drives not cooled enough to resume=Array operation paused but drives not cooled enough to resume
-Array operation paused but not for temperature related reason=Array operation paused but not for temperature related reason
-Array operation paused with some drives still too hot to resume=Array operation paused with some drives still too hot to resume
 Array operation restarted=Array operation restarted
 Array operation will not be restarted=Array operation will not be restarted
 Array shutdown=Array shutdown
@@ -56,10 +51,8 @@ Command Line was=Command Line was
 Completed partial check %s=Completed partial check (%1$s)
 Configuration=Configuration
 Correcting=Correcting
-Created cron entry for %s interval monitoring=Created cron entry for %1$s interval monitoring
-Created cron entry for scheduled pause and resume=Created cron entry for scheduled pause and resume
-Critical=Critical
 Custom=Custom
+Custom Pause and Resume schedules must never occur in the same minute=Custom Pause and Resume schedules must never occur in the same minute.
 Daily=Daily
 Data-Rebuild=Data-Rebuild
 Date=Date
@@ -89,6 +82,7 @@ End point for check=End point for check
 Error=Error
 Error in custom entry=Error in custom entry
 Errors=Errors
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Flash logging increases writes to the flash drive. Plus keeps the current log and one rotated log. Use flash logging only while collecting diagnostics.
 Flash only=Flash only
 Following drives overheated=Following drives overheated
 Friday=Friday
@@ -108,7 +102,6 @@ Last Assistant result=Last Assistant result
 Last observed sector=Last observed sector
 Last restart=Last restart
 Loading schedule preview=Loading schedule preview
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime . Do not leave this active if you are not interested in this information. CAUTION: At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually.
 Manual=Manual
 Manual pause=Manual pause
 Manually paused=Manually paused
@@ -116,6 +109,8 @@ Manually resumed=Manually resumed
 Method used to specify start and stop points=Method used to specify start and stop points
 Monday=Monday
 Native array state unavailable=Native array state unavailable
+Native command did not reach the requested state=Native command did not reach the requested state
+Native start accepted, awaiting confirmation=Native start accepted, awaiting confirmation
 Next scheduled window=Next scheduled window
 No.=No
 No Parity disk present=No Parity disk present
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Only able to start a 
 Only able to start a Read-Check due to number of disabled drives=Only able to start a Read-Check due to number of disabled drives
 Option not currently recognized=Option not currently recognized
 Outcome=Outcome
-Outside increment scheguled time=Outside increment scheguled time
 Outside the increment window=Outside the increment window
 Outside time slot for running operation type=Outside time slot for running operation type
-Outside times for increments so not resuming=Outside times for increments so not resuming
 PAUSED=PAUSED
 Parity Check=Parity Check
 Parity Check Tuning Plus logging=Parity Check Tuning Plus logging
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Pause array opera
 Pause array operations while mover running=Pause array operations while mover running
 Pause owner=Pause owner
 Pause owner unavailable=Pause owner unavailable
-Pause request=Pause request
 Paused=Paused
 Pausing Automatic parity check configured=Pausing Automatic parity check configured
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss.  Only use this option if you cannot afford the performance penalty of such checks occurring during prime time.
@@ -198,8 +190,6 @@ Resume %s=Resume %1$s
 Resume a paused array operation=Resume a paused array operation
 Resume an array operation at=Resume an array operation at
 Resume array operations on next array start=Resume array operations on next array start
-Resume ignored as paused because background task running=Resume ignored as paused because background task running
-Resume request=Resume request
 Resumed=Resumed
 Runtime=Runtime
 Saturday=Saturday
@@ -220,7 +210,6 @@ Settings reset to default values=Settings reset to default values
 Settings saved and schedule activated=Settings saved and schedule activated
 Show Sector Numbers=Show Sector Numbers
 Show the status of a running parity check=Show the status of a running parity check
-Shutdown=Shutdown
 Shutdown aborted=Shutdown aborted
 Shutdown server at=Shutdown server at
 Shutdown server when array operation completes=Shutdown server when array operation completes
@@ -232,25 +221,20 @@ Start a correcting parity check=Start a correcting parity check
 Start a non-correcting parity check=Start a non-correcting parity check
 Start a parity check with scheduled settings=Start a parity check with scheduled settings
 Start a partial parity check=Start a partial parity check
-Start array issued via Command Line=Start array issued via Command Line
 Start point for check=Start point for check
 Start the array=Start the array
 Start the array and wait for other array operations to finish=Start the array and wait for other array operations to finish
 Starting Shutdown=Starting Shutdown
 Status=Status
-Stop array issued via Command Line=Stop array issued via Command Line
 Stop the array=Stop the array
 Sunday=Sunday
-Suppressed built-in %s started notification=Suppressed built-in %1$s started notification
 Syslog and Flash=Syslog and Flash
 Syslog only=Syslog only
 System crashed=System crashed
 Temperature=Temperature
 Temperature Pause and Resume=Temperature Pause and Resume?
-Temperature monitoring switched off=Temperature monitoring switched off
 Testing=Testing
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin . Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary.
-The Pause and Resume custom times cannot be identical=The Pause and Resume custom times cannot be identical.
 The Pause and Resume times cannot be identical=The Pause and Resume times cannot be identical.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=The Pause and Resume times would give an increment length of more than 12 hours which is unusual.  Are you sure you these are the right way around?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature
@@ -280,17 +264,15 @@ Version=Version
 Versions Unraid %s, Plugin %s=Versions: Unraid %1$s, Plugin %2$s
 Waiting=Waiting
 Waiting for=Waiting for
-Warning=Warning
 Wednesday=Wednesday
 Weekly=Weekly
 Write Corrections to Parity=Write Corrections to Parity
 Write current settings to syslog=Write current settings to syslog
 Yes.=Yes
 :parityProblemsPlus_check_plug:
-> When you click on **Check** then a partial check is initiated that
-> will cover at least the start and end points that you have specified. It will be a correcting check 
-> if the option to **Write Corrections** is set to **Yes**, and a read-check otherwise.
-> Note that this check will run for a minimum of 1 minute even if you specify a very small number of sectors to be checked.
+> **Check** requests a partial check from the aligned start sector through the specified endpoint. Set **Write Corrections** to **Yes** to write parity corrections.
+>
+> Plus verifies the native start before taking ownership and checks progress at the Partial monitor interval. A confirmed check may pass the requested end before Plus can stop it.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ This can be much faster than having to run a full parity check or read check to 
 :end
 
 :parity_tuning_plus_complete_plug:
-> If set to **Yes** then automatically start a tidy shutdown of the server when the current array operation completes.
+> Set this option to **Yes** to request a graceful shutdown after the tracked array operation finishes successfully. Plus waits for the matching native result and saves History before it warns of shutdown.
 >
-> This option is only likely to be of use on a server that is powered off most of the time as it is used for something like backup purposes. The idea is that you can initiate the array operation (either manually or via a schedule) and then leave the server to power itself down without having to know how long the array operation will take to complete.
+> Plus checks the setting and native operation again after the warning. A new operation, a cancellation, or an error prevents completion shutdown.
 >
-> When it is detected that you have this option set and an array operation is in progress  then a notification is raised that the shutdown will happen. As a safety measure if this option is initially set at the start of the array operation, but is unset before it finishes then the shutdown will be aborted.
->
->**CAUTION:** No check is made to see if there is any other activity running on the server at the time the array operation completes before the shutdown is initiated
+> **CAUTION:** This option does not check for other server workloads.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ This can be much faster than having to run a full parity check or read check to 
 >
 > In normal operation it is expected that the **Daily** option will be the one that most users will want to use so this is the default. There is also a **Weekly** option for those who do infrequent checks.
 >
-> To support users looking for other frequencies there is the option to set up **Custom** schedules which will allow for more complicated schedules for the Pause and Resume times. When you use this option you are given the option to specify the time as used by the Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> utility.  
+> To support users looking for other frequencies there is the option to set up **Custom** schedules which will allow for more complicated schedules for the Pause and Resume times. When you use this option you are given the option to specify the time as used by the Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> utility.
+>
+> Custom Pause and Resume expressions must never occur in the same minute.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ This can be much faster than having to run a full parity check or read check to 
 :end
 
 :parity_tuning_plus_logging_plug:
-> Control the level of detail in entries. The level of detail can be increased to help with debugging any problems using this plugin might encounter.
+> **Basic** reports operations and errors. **Debug** adds internal decisions. **Testing** adds detailed diagnostics and can generate frequent messages.
 >
->Messages by this plugin are identified by the fact that they are shown as coming from  
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->depending on which part of the plugin generated the messages
->
->With the **Basic** option set these will only be a small number of messages indicating that this plugin has taken some action or an possible error condition has been detected.  This will be what most users want in normal operation.
->
->Setting this option to **Debug** will result in additional entries being written to the syslog that give more information on what is happening when this plugin is running. They show how some of the internal operation of how the plugin is functioning. These additional entries are identified by the fact that they will have the word **DEBUG** added to the start of messages. Some users (particularly those who have not used this plugin before) may like to use it to see more detail on how this plugin operates, but it is not expected that this option will be left enabled in normal running.
->
->Finally there is an additional setting of **Testing** that is only intended for use by the developer but is left here for convenience. It will write even more verbose messages to the syslog but these are not likely to be interesting (or even meaningful) to the average user.  These messages will have the word **TESTING** added to the start of messages. You should only run this level of logging if you have been asked to as it can quickly fill up your syslog if you are not careful.
->
->Feedback is welcome as to whether it is worth introducing any intermediate option that outputs information type messages on the plugins activity, while omitting some of the lower level detail that is aimed at diagnosing any problems that might be encountered while the plugin is running. 
->
->If you have Testing mode set for the logging then you can choose where you want log messages to be recorded. The default is the standard system syslog and this is the only option allowed in Basic mode. The syslog is held in RAM so does not cause excessive writes to the flash drive. 
->To facilitate with debugging problems then in Testing mode you can log the messages to the flash drive either instead of the syslog or in addition to the syslog. The resulting parity.check.tuning.plus.log file will be stored in the plugin's folder on the flash drive and providing this file to the developer will help with diagnosing any unexpected behaviour you encounter.
+> The system log is held in RAM. Testing can also write a flash log in the plugin directory. Plus rotates that log at 4 MiB and keeps one previous log. Use flash logging only while collecting diagnostics.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ This can be much faster than having to run a full parity check or read check to 
 :end
 
 :parity_tuning_plus_manual_plug:
-> Manual Checks are those that you have initiated via the **Check** button the Main tab.
+> Manual checks start when you click **Check** on the Main tab. Set this option to **Yes** to let Plus pause and resume manual checks at the configured increment boundaries.
 >
-> Set this to **Yes** if you want checks that are started manually also be run in increments?
->
-> It is quite likely that you will want such a check to run to completion without interruption and if so leave this option set to **No**.
-> With this option set to **Yes** then if you manually start a check from the Main page and then manually Pause the check, this will result in the check being run in increments between the scheduled times until the check completes.
+> If you pause the check yourself, it stays paused until you explicitly resume it. A schedule change, cooler drives, or the end of a background task cannot release your manual pause.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ This can be much faster than having to run a full parity check or read check to 
 
 aborted=aborted
 action=action
-already paused=already paused
-already running=already running
 appears there is a running array operation but no Progress file yet created=appears there is a running array operation but no Progress file yet created
 appears to be a regular scheduled check=appears to be a regular scheduled check
 appears to be an unclean shutdown=appears to be an unclean shutdown
@@ -596,48 +559,35 @@ appears to be manual parity check=appears to be manual parity check
 appears to be marked as automatic parity check=appears to be marked as automatic parity check
 appears to be marked as scheduled parity check=appears to be marked as scheduled parity check
 appears to be partial parity check=appears to be partial parity check
-array drives=array drives
 automatic=automatic
 backup=backup
 below critical disk temperature threshold=below critical disk temperature threshold
 below warning disk temperature threshold=below warning disk temperature threshold
 canceled=canceled
 completed=completed
-cool=cool
-critical=critical
 day=day
 detected=detected
 detected that mdcmd had been called from %s with command %s=detected that mdcmd had been called from %1$s with command %2$s
-disabled=disabled
 does not appear to be an unclean shutdown=does not appear to be an unclean shutdown
-drive temperature limits=drive temperature limits
 entry in %s format=entry in %1$s format
 errors=errors
 exit code=exit code
 finished=finished
-global temperature limits=global temperature limits
-hot=hot
 hr=hr
-idle=idle
 manual=manual
 min=min
-minute=minute
 mover=mover
 no action taken as appears restart outstanding=no action taken as appears restart outstanding
 no array operation in progress=no array operation in progress
 not a parity check so always treat it as an automatic operation=not a parity check so always treat it as an automatic operation
 operation was paused when reboot initiated so pause it immediately=operation was paused when reboot initiated so pause it immediately
-past size=past size
 paused=paused
 percent=percent
-plugin temperature settings=plugin temperature settings
 running=running
 scheduled=scheduled
 sec=sec
 sector=sector
-spundown=spundown
 trigger unknown - assume manual=trigger unknown - assume manual
 unknown=unknown
 using scheduled mode of %s=using scheduled mode of %1$s
-warm=warm
 where action is one of=where action is one of

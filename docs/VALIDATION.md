@@ -1,5 +1,25 @@
 # Parity Check Tuning Plus validation
 
+## Stable release 2026.12.15.02
+
+The stable candidate integrates dev commit `6ebb76e6508c9f08f65d21eb18a7fff944eee6b2` with its installed source intact. All 211 Linux/WSL fixture tests passed without skips, including install, update, channel switching, removal, hook rollback, pause and Assistant ownership, schedule recovery, and notification fallback.
+
+Chromium passed 226 page and route cases and 945 native-grid layouts. The 602 comparisons with the pinned original plugin, 42 offline catalogs and three native aliases, 19 PHP and page syntax checks, issue forms, runtime references, documentation, and package integrity checks also passed.
+
+The 119-file archive matches the development 2026.12.15.01 archive byte for byte. Windows and Linux produced the same archive, root and snapshot manifests, and both checksum files for stable. The stable archive SHA256 is `adaaa2688c60697690e74a97a666d0c17787e3974fa0e05da9bad2f68b1d649e`. Both URLs in the stable manifest select `main`.
+
+Native Unraid installation and removal, real array transitions and reboot, disk temperatures and power behavior, notification delivery, and cron behavior across DST remain live-host acceptance for this release. The owner-reported November 2026 host checks apply to the earlier runtime.
+
+## Development release 2026.12.15.01
+
+All 211 Linux/WSL tests passed without skips. The tests cover delayed and unrelated terminal results, completion shutdown identity, History retries across later starts, and stale pause ownership. They also cover Assistant start capture and stops, malformed temperature records, live backup-worker checks, missed Custom edges, time-zone alignment, monitor cadence, damaged settings recovery, failed CLI transitions, and native fallback when browser delivery is unverified. Installer fixtures cover foreign CLI and orphaned backups, partial rollback, updates, channel switches, and restoration. Packaging tests reject unexpected or linked inputs and duplicate archive entries. Direct HTTP requests to CLI endpoints return HTTP 404 in the PHP web fixture.
+
+Chromium passed 226 page and route cases and 945 native-grid layouts, including shared PHP and browser validation cases, translated help, native controls, locale aliases, RTL, and mobile layouts. The 602 original-plugin comparisons, 42 offline catalogs with 341 messages each, 19 PHP and page syntax checks, runtime references, issue forms, and documentation checks passed.
+
+Windows and Linux builds matched for all five distribution files. The 119-file development archive has SHA256 `adaaa2688c60697690e74a97a666d0c17787e3974fa0e05da9bad2f68b1d649e`.
+
+Physical Unraid installation and removal, native driver timing, actual backup and notification delivery, sensor and power behavior, reboots, and cron behavior across DST still need live-host acceptance. The fixture suite uses isolated native-file substitutes and synthetic commands.
+
 ## Stable release 2026.12.05.04
 
 The main candidate integrates dev commit `567550040e88a19bfa8f9fa2de625819187db389` and uses its exact installed source. All 186 Linux/WSL tests passed, including synthetic install, upgrade, channel switching, removal, pause ownership, shutdown, and settings recovery. Chromium passed 226 page cases and 945 native-grid layouts. The 602 pinned upstream comparisons, 42 offline catalogs, 19 PHP/page syntax checks, package/source parity, issue forms, and documentation checks also passed.

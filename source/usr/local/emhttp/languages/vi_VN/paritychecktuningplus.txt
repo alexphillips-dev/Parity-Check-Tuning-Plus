@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sĐã hủy
-%s cancel request sent %s=%1$shủy yêu cầu đã gửi%2$s
 %s no longer running=%1$skhông còn chạy nữa
 %s running=%1$sđang chạy
 %s started=%1$s bắt đầu
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=hành động
 Aligned start sector=Khu vực bắt đầu được căn chỉnh
 All=Tất cả
-All array drives below temperature threshold for a Pause=Tất cả các ổ đĩa mảng dưới ngưỡng nhiệt độ tạm dừng
 Analyze results from an array operation=Phân tích kết quả từ một hoạt động mảng
 Appears to be a %s array operation=Xuất hiện là một%1$shoạt động mảng
 Apply=Áp dụng
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Mảng phải được bắt đầu 
 Array not yet started=Mảng chưa bắt đầu
 Array operation completed=Thao tác mảng đã hoàn tất
 Array operation not resumed - outside increment window=Hoạt động mảng không được tiếp tục - cửa sổ tăng bên ngoài
-Array operation paused but drives not cooled enough to resume=Hoạt động mảng bị tạm dừng nhưng ổ đĩa không đủ nguội để tiếp tục
-Array operation paused but not for temperature related reason=Hoạt động mảng bị tạm dừng nhưng không vì lý do liên quan đến nhiệt độ
-Array operation paused with some drives still too hot to resume=Hoạt động mảng bị tạm dừng do một số ổ đĩa vẫn còn quá nóng để tiếp tục
 Array operation restarted=Hoạt động mảng đã được khởi động lại
 Array operation will not be restarted=Hoạt động mảng sẽ không được khởi động lại
 Array shutdown=Tắt mảng
@@ -56,10 +51,8 @@ Command Line was=Dòng Lệnh cũ là
 Completed partial check %s=Đã hoàn thành kiểm tra một phần (%1$s)
 Configuration=Cấu hình
 Correcting=Sửa chữa
-Created cron entry for %s interval monitoring=Đã tạo mục nhập cron cho%1$sgiám sát khoảng thời gian
-Created cron entry for scheduled pause and resume=Đã tạo mục nhập cron để tạm dừng và tiếp tục theo lịch trình
-Critical=Quan trọng
 Custom=tùy chỉnh
+Custom Pause and Resume schedules must never occur in the same minute=Lịch trình Tạm dừng và Tiếp tục tùy chỉnh không bao giờ được diễn ra trong cùng một phút.
 Daily=hàng ngày
 Data-Rebuild=Xây dựng lại dữ liệu
 Date=Ngày
@@ -89,6 +82,7 @@ End point for check=Điểm cuối để kiểm tra
 Error=Lỗi
 Error in custom entry=Lỗi trong mục nhập tùy chỉnh
 Errors=Lỗi
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Ghi nhật ký flash tăng khả năng ghi vào ổ đĩa flash. Plus giữ nhật ký hiện tại và một nhật ký xoay. Chỉ sử dụng ghi nhật ký flash trong khi thu thập chẩn đoán.
 Flash only=Chỉ flash
 Following drives overheated=Ổ đĩa sau quá nóng
 Friday=thứ sáu
@@ -108,7 +102,6 @@ Last Assistant result=Kết quả Trợ lý cuối cùng
 Last observed sector=Khu vực được quan sát lần cuối
 Last restart=Lần khởi động lại lần cuối
 Loading schedule preview=Đang tải bản xem trước lịch trình
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Việc đăng nhập vào ổ đĩa flash có thể gây ra nhiều thao tác ghi bổ sung, do đó có khả năng rút ngắn tuổi thọ của nó. Đừng để nó hoạt động nếu bạn không quan tâm đến thông tin này. THẬN TRỌNG: Hiện tại không có cơ chế nào ngăn chặn tệp này phát triển mãi mãi nên việc quản lý tệp này theo cách thủ công là tùy thuộc vào bạn.
 Manual=Hướng dẫn sử dụng
 Manual pause=Tạm dừng thủ công
 Manually paused=Tạm dừng thủ công
@@ -116,6 +109,8 @@ Manually resumed=Tiếp tục theo cách thủ công
 Method used to specify start and stop points=Phương pháp dùng để xác định điểm bắt đầu và điểm dừng
 Monday=thứ hai
 Native array state unavailable=Trạng thái mảng gốc không có sẵn
+Native command did not reach the requested state=Lệnh gốc không đạt đến trạng thái được yêu cầu
+Native start accepted, awaiting confirmation=Bắt đầu gốc được chấp nhận, đang chờ xác nhận
 Next scheduled window=Cửa sổ được lên lịch tiếp theo
 No.=Không
 No Parity disk present=Không có đĩa Parity
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Chỉ có thể bắt
 Only able to start a Read-Check due to number of disabled drives=Chỉ có thể bắt đầu Kiểm tra đọc do số lượng ổ đĩa bị vô hiệu hóa
 Option not currently recognized=Tùy chọn hiện không được công nhận
 Outcome=kết quả
-Outside increment scheguled time=Thời gian dự kiến tăng ngoài
 Outside the increment window=Bên ngoài cửa sổ tăng
 Outside time slot for running operation type=Khe thời gian bên ngoài cho loại hoạt động đang chạy
-Outside times for increments so not resuming=Ngoài thời gian tăng dần nên không tiếp tục
 PAUSED=ĐÃ TẠM DỪNG
 Parity Check=Kiểm tra chẵn lẻ
 Parity Check Tuning Plus logging=Parity Check Tuning Pluskhai thác gỗ
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Tạm dừng ho�
 Pause array operations while mover running=Tạm dừng hoạt động mảng trong khi máy động lực đang chạy
 Pause owner=Tạm dừng chủ sở hữu
 Pause owner unavailable=Tạm dừng chủ sở hữu không có sẵn
-Pause request=Tạm dừng yêu cầu
 Paused=Đã tạm dừng
 Pausing Automatic parity check configured=Đang tạm dừng cấu hình kiểm tra chẵn lẻ tự động
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Việc tạm dừng kiểm tra chẵn lẻ tự động sau khi tắt máy không sạch sẽ sẽ kéo dài thời gian trước khi bạn có thể tin tưởng rằng tính chẵn lẻ vẫn hợp lệ để việc khôi phục từ một đĩa bị vô hiệu hóa có thể hoạt động mà không bị hỏng hoặc mất dữ liệu.  Chỉ sử dụng tùy chọn này nếu bạn không đủ khả năng chịu hình phạt về hiệu suất của những lần kiểm tra như vậy xảy ra trong thời gian chính.
@@ -198,8 +190,6 @@ Resume %s=Tiếp tục%1$s
 Resume a paused array operation=Tiếp tục hoạt động mảng bị tạm dừng
 Resume an array operation at=Tiếp tục một hoạt động mảng tại
 Resume array operations on next array start=Tiếp tục hoạt động mảng khi bắt đầu mảng tiếp theo
-Resume ignored as paused because background task running=Tiếp tục bị bỏ qua do bị tạm dừng vì tác vụ nền đang chạy
-Resume request=Tiếp tục yêu cầu
 Resumed=Đã tiếp tục
 Runtime=Thời gian chạy
 Saturday=thứ bảy
@@ -220,7 +210,6 @@ Settings reset to default values=Cài đặt lại về giá trị mặc định
 Settings saved and schedule activated=Đã lưu cài đặt và lên lịch kích hoạt
 Show Sector Numbers=Hiển thị số ngành
 Show the status of a running parity check=Hiển thị trạng thái kiểm tra tính chẵn lẻ đang chạy
-Shutdown=Tắt máy
 Shutdown aborted=Tắt máy bị hủy bỏ
 Shutdown server at=Tắt máy chủ tại
 Shutdown server when array operation completes=Tắt máy chủ khi hoạt động mảng hoàn tất
@@ -232,25 +221,20 @@ Start a correcting parity check=Bắt đầu kiểm tra tính chẵn lẻ hiệu
 Start a non-correcting parity check=Bắt đầu kiểm tra tính chẵn lẻ không hiệu chỉnh
 Start a parity check with scheduled settings=Bắt đầu kiểm tra tính chẵn lẻ bằng các cài đặt đã lên lịch
 Start a partial parity check=Bắt đầu kiểm tra tính chẵn lẻ một phần
-Start array issued via Command Line=Mảng bắt đầu được phát hành thông qua Dòng lệnh
 Start point for check=Điểm bắt đầu kiểm tra
 Start the array=Bắt đầu mảng
 Start the array and wait for other array operations to finish=Bắt đầu mảng và đợi các thao tác mảng khác kết thúc
 Starting Shutdown=Bắt đầu tắt máy
 Status=Trạng thái
-Stop array issued via Command Line=Dừng mảng được phát hành thông qua Dòng lệnh
 Stop the array=Dừng mảng
 Sunday=chủ nhật
-Suppressed built-in %s started notification=Đã ngăn chặn tích hợp sẵn%1$sđã bắt đầu thông báo
 Syslog and Flash=Nhật ký hệ thống và Flash
 Syslog only=Chỉ nhật ký hệ thống
 System crashed=Hệ thống bị lỗi
 Temperature=Nhiệt độ
 Temperature Pause and Resume=Tạm dừng nhiệt độ và tiếp tục?
-Temperature monitoring switched off=Giám sát nhiệt độ đã tắt
 Testing=Kiểm tra
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Chế độ kiểm tra thường chỉ được tác giả plugin sử dụng hoặc khi thu thập bằng chứng về lỗi đáng ngờ trong plugin. Chế độ kiểm tra rất dài dòng và tạo ra nhiều mục nhật ký bổ sung nên bạn không muốn bật nó trừ khi thực sự cần thiết.
-The Pause and Resume custom times cannot be identical=Thời gian tùy chỉnh Tạm dừng và Tiếp tục không được giống nhau.
 The Pause and Resume times cannot be identical=Thời gian Tạm dừng và Tiếp tục không thể giống nhau.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Thời gian Tạm dừng và Tiếp tục sẽ tăng thêm hơn 12 giờ, điều này là bất thường.  Bạn có chắc chắn rằng đây là những cách đúng đắn?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Giá trị Tiếp tục phải lớn hơn giá trị Tạm dừng để Tạm dừng và Tiếp tục liên quan đến nhiệt hoạt động chính xác vì cả hai đều được trừ khỏi giá trị cảnh báo nhiệt độ đĩa khi tính toán nhiệt độ mong muốn
@@ -280,17 +264,15 @@ Version=Phiên bản
 Versions Unraid %s, Plugin %s=Phiên bản:Unraid %1$s, Trình cắm%2$s
 Waiting=Đang chờ
 Waiting for=Đang chờ đợi
-Warning=Cảnh báo
 Wednesday=thứ tư
 Weekly=hàng tuần
 Write Corrections to Parity=Viết các chỉnh sửa cho tính chẵn lẻ
 Write current settings to syslog=Ghi cài đặt hiện tại vào syslog
 Yes.=Có
 :parityProblemsPlus_check_plug:
-> Khi bạn nhấp vào **Kiểm tra** thì quá trình kiểm tra một phần sẽ được bắt đầu
-> sẽ bao gồm ít nhất điểm bắt đầu và điểm kết thúc mà bạn đã chỉ định. Đây sẽ là một cuộc kiểm tra sửa chữa
-> nếu tùy chọn **Viết sửa** được đặt thành **Có** và kiểm tra đọc nếu không.
-> Lưu ý rằng quá trình kiểm tra này sẽ diễn ra trong tối thiểu 1 phút ngay cả khi bạn chỉ định một số lượng rất nhỏ các lĩnh vực cần kiểm tra.
+> **Kiểm tra** yêu cầu kiểm tra một phần từ khu vực bắt đầu được căn chỉnh thông qua điểm cuối được chỉ định. Đặt **Write Corrections** thành **Yes** để ghi các chỉnh sửa chẵn lẻ.
+>
+> Plus xác minh khởi đầu gốc trước khi nắm quyền sở hữu và kiểm tra tiến trình trong khoảng thời gian giám sát một phần. Kiểm tra đã được xác nhận có thể vượt qua yêu cầu cuối cùng trước khi Plus có thể dừng nó.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Nếu bạn cho rằng mình đã khắc phục được bất kỳ nguyên nhâ
 :end
 
 :parity_tuning_plus_complete_plug:
-> Nếu được đặt thành **Có** thì sẽ tự động bắt đầu tắt máy chủ một cách gọn gàng khi thao tác mảng hiện tại hoàn tất.
+> Đặt tùy chọn này thành **Có** để yêu cầu tắt máy nhẹ nhàng sau khi thao tác mảng được theo dõi kết thúc thành công. Plus chờ kết quả gốc phù hợp và lưu Lịch sử trước khi cảnh báo tắt máy.
 >
-> Tùy chọn này chỉ có thể được sử dụng trên máy chủ thường xuyên tắt nguồn vì nó được sử dụng cho mục đích nào đó như mục đích sao lưu. Ý tưởng là bạn có thể bắt đầu thao tác mảng (theo cách thủ công hoặc thông qua lịch trình) và sau đó để máy chủ tự tắt nguồn mà không cần phải biết thao tác mảng sẽ mất bao lâu để hoàn thành.
+> Ngoài ra, hãy kiểm tra lại cài đặt và hoạt động gốc sau cảnh báo. Một thao tác mới, một thao tác hủy hoặc một lỗi sẽ ngăn cản quá trình tắt hoàn tất.
 >
-> Khi phát hiện thấy bạn đã đặt tùy chọn này và đang thực hiện thao tác mảng thì sẽ xuất hiện thông báo rằng việc tắt máy sẽ xảy ra. Như một biện pháp an toàn, nếu tùy chọn này ban đầu được đặt khi bắt đầu hoạt động mảng, nhưng không được đặt trước khi nó kết thúc thì quá trình tắt máy sẽ bị hủy bỏ.
->
->**THẬN TRỌNG:** Không có hoạt động kiểm tra nào được thực hiện để xem liệu có bất kỳ hoạt động nào khác đang chạy trên máy chủ tại thời điểm thao tác mảng hoàn tất trước khi bắt đầu tắt máy hay không
+> **THẬN TRỌNG:** Tùy chọn này không kiểm tra khối lượng công việc của máy chủ khác.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Nếu bạn cho rằng mình đã khắc phục được bất kỳ nguyên nhâ
 >
 > Trong hoạt động bình thường, tùy chọn **Daily** sẽ là tùy chọn mà hầu hết người dùng muốn sử dụng nên đây là tùy chọn mặc định. Ngoài ra còn có tùy chọn **Hàng tuần** dành cho những người kiểm tra không thường xuyên.
 >
-> Để hỗ trợ người dùng tìm kiếm các tần số khác, có tùy chọn thiết lập lịch trình **Tùy chỉnh** cho phép lập lịch trình phức tạp hơn cho thời gian Tạm dừng và Tiếp tục. Khi bạn sử dụng tùy chọn này, bạn được cung cấp tùy chọn chỉ định thời gian được Linux sử dụng<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>tiện ích.
+> Để hỗ trợ người dùng tìm kiếm các tần số khác, có tùy chọn thiết lập lịch trình **Tùy chỉnh** cho phép lập lịch trình phức tạp hơn cho thời gian Tạm dừng và Tiếp tục. Khi bạn sử dụng tùy chọn này, bạn được cung cấp tùy chọn chỉ định thời gian được Linux sử dụng <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> tiện ích.
+>
+> Các biểu thức Tạm dừng và Tiếp tục tùy chỉnh không bao giờ được xảy ra trong cùng một phút.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Nếu bạn cho rằng mình đã khắc phục được bất kỳ nguyên nhâ
 :end
 
 :parity_tuning_plus_logging_plug:
-> Kiểm soát mức độ chi tiết trong các mục. Mức độ chi tiết có thể được tăng lên để giúp gỡ lỗi mọi vấn đề khi sử dụng plugin này có thể gặp phải.
+> **Cơ bản** báo cáo hoạt động và lỗi. **Gỡ lỗi** thêm các quyết định nội bộ. **Thử nghiệm** thêm chẩn đoán chi tiết và có thể tạo ra các thông báo thường xuyên.
 >
->Tin nhắn của plugin này được xác định bởi thực tế là chúng được hiển thị là đến từ
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->tùy thuộc vào phần nào của plugin tạo ra thông báo
->
->Với tùy chọn **Cơ bản** được đặt, đây sẽ chỉ là một số lượng nhỏ thông báo cho biết plugin này đã thực hiện một số hành động hoặc tình trạng lỗi có thể xảy ra đã được phát hiện.  Đây sẽ là điều mà hầu hết người dùng đều mong muốn khi hoạt động bình thường.
->
->Đặt tùy chọn này thành **Gỡ lỗi** sẽ dẫn đến các mục bổ sung được ghi vào nhật ký hệ thống để cung cấp thêm thông tin về những gì đang xảy ra khi plugin này đang chạy. Chúng cho thấy một số hoạt động nội bộ về cách thức hoạt động của plugin. Những mục nhập bổ sung này được xác định bởi thực tế là chúng sẽ có từ **DEBUG** được thêm vào đầu tin nhắn. Một số người dùng (đặc biệt là những người chưa từng sử dụng plugin này trước đây) có thể muốn sử dụng nó để xem chi tiết hơn về cách plugin này hoạt động, nhưng không mong đợi rằng tùy chọn này sẽ được bật khi chạy bình thường.
->
->Cuối cùng, có một cài đặt bổ sung là **Thử nghiệm** chỉ dành cho nhà phát triển sử dụng nhưng được để lại ở đây để thuận tiện. Nó sẽ viết nhiều tin nhắn dài dòng hơn vào nhật ký hệ thống nhưng những tin nhắn này có thể không thú vị (hoặc thậm chí có ý nghĩa) đối với người dùng bình thường.  Những tin nhắn này sẽ có từ **TESTING** được thêm vào đầu tin nhắn. Bạn chỉ nên chạy mức ghi nhật ký này nếu được yêu cầu vì nó có thể nhanh chóng lấp đầy nhật ký hệ thống của bạn nếu bạn không cẩn thận.
->
->Chúng tôi hoan nghênh phản hồi về việc liệu có đáng để giới thiệu bất kỳ tùy chọn trung gian nào đưa ra thông báo loại thông tin về hoạt động của plugin hay không, đồng thời bỏ qua một số chi tiết cấp thấp hơn nhằm chẩn đoán bất kỳ sự cố nào có thể gặp phải khi plugin đang chạy.
->
->Nếu bạn đã đặt chế độ Kiểm tra để ghi nhật ký thì bạn có thể chọn nơi bạn muốn ghi thông điệp tường trình. Mặc định là nhật ký hệ thống tiêu chuẩn và đây là tùy chọn duy nhất được phép ở chế độ Cơ bản. Nhật ký hệ thống được giữ trong RAM nên không gây ra tình trạng ghi quá mức vào ổ đĩa flash.
->Để thuận tiện cho việc gỡ lỗi, trong chế độ Kiểm tra, bạn có thể ghi nhật ký các thông báo vào ổ đĩa flash thay vì nhật ký hệ thống hoặc ngoài nhật ký hệ thống. Tệp parity.check.tuning.plus.log thu được sẽ được lưu trữ trong thư mục của plugin trên ổ đĩa flash và việc cung cấp tệp này cho nhà phát triển sẽ giúp chẩn đoán mọi hành vi không mong muốn mà bạn gặp phải.
+> Nhật ký hệ thống được giữ trong RAM. Kiểm tra cũng có thể viết nhật ký flash trong thư mục plugin. Plus xoay nhật ký đó ở 4 MiB và giữ một nhật ký trước đó. Chỉ sử dụng ghi nhật ký flash trong khi thu thập chẩn đoán.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Nếu bạn cho rằng mình đã khắc phục được bất kỳ nguyên nhâ
 :end
 
 :parity_tuning_plus_manual_plug:
-> Kiểm tra thủ công là những kiểm tra bạn đã thực hiện thông qua nút **Kiểm tra** trên tab Chính.
+> Kiểm tra thủ công bắt đầu khi bạn nhấp vào **Kiểm tra** trên tab Chính. Đặt tùy chọn này thành **Có** để Plus tạm dừng và tiếp tục kiểm tra thủ công ở các ranh giới gia tăng đã định cấu hình.
 >
-> Đặt tùy chọn này thành **Có** nếu bạn muốn các hoạt động kiểm tra được bắt đầu theo cách thủ công cũng được chạy theo từng bước?
->
-> Rất có thể bạn sẽ muốn quá trình kiểm tra như vậy được thực hiện đến khi hoàn thành mà không bị gián đoạn và nếu vậy hãy để tùy chọn này được đặt thành **Không**.
-> Với tùy chọn này được đặt thành **Có** thì nếu bạn bắt đầu kiểm tra theo cách thủ công từ Trang chính rồi Tạm dừng kiểm tra theo cách thủ công, điều này sẽ dẫn đến việc kiểm tra được chạy tăng dần giữa các thời điểm đã lên lịch cho đến khi kiểm tra hoàn tất.
+> Nếu bạn tự tạm dừng kiểm tra, nó sẽ bị tạm dừng cho đến khi bạn tiếp tục kiểm tra một cách rõ ràng. Việc thay đổi lịch trình, ổ đĩa mát hơn hoặc kết thúc tác vụ nền không thể giải phóng việc tạm dừng thủ công của bạn.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Nếu bạn cho rằng mình đã khắc phục được bất kỳ nguyên nhâ
 
 aborted=bị hủy bỏ
 action=hành động
-already paused=đã tạm dừng rồi
-already running=đã chạy rồi
 appears there is a running array operation but no Progress file yet created=xuất hiện có một hoạt động mảng đang chạy nhưng chưa có tệp Tiến trình nào được tạo
 appears to be a regular scheduled check=có vẻ như là một cuộc kiểm tra theo lịch trình định kỳ
 appears to be an unclean shutdown=dường như là một sự tắt máy không sạch sẽ
@@ -596,48 +559,35 @@ appears to be manual parity check=có vẻ là kiểm tra tính chẵn lẻ th�
 appears to be marked as automatic parity check=dường như được đánh dấu là kiểm tra tính chẵn lẻ tự động
 appears to be marked as scheduled parity check=dường như được đánh dấu là kiểm tra tính chẵn lẻ theo lịch trình
 appears to be partial parity check=dường như đang kiểm tra tính chẵn lẻ một phần
-array drives=ổ đĩa mảng
 automatic=tự động
 backup=sao lưu
 below critical disk temperature threshold=dưới ngưỡng nhiệt độ đĩa quan trọng
 below warning disk temperature threshold=dưới ngưỡng nhiệt độ đĩa cảnh báo
 canceled=đã hủy bỏ
 completed=hoàn thành
-cool=mát mẻ
-critical=quan trọng
 day=ngày
 detected=phát hiện
 detected that mdcmd had been called from %s with command %s=phát hiện ra rằng mdcmd đã được gọi từ%1$sbằng lệnh%2$s
-disabled=bị vô hiệu hóa
 does not appear to be an unclean shutdown=dường như không phải là một sự tắt máy ô uế
-drive temperature limits=giới hạn nhiệt độ ổ đĩa
 entry in %s format=nhập vào%1$sđịnh dạng
 errors=lỗi
 exit code=mã thoát
 finished=đã hoàn thành
-global temperature limits=giới hạn nhiệt độ toàn cầu
-hot=nóng bức
 hr=giờ
-idle=nhàn rỗi
 manual=hướng dẫn sử dụng
 min=phút
-minute=phút
 mover=người vận chuyển
 no action taken as appears restart outstanding=không có hành động nào được thực hiện vì có vẻ như chưa khởi động lại được
 no array operation in progress=không có hoạt động mảng nào đang diễn ra
 not a parity check so always treat it as an automatic operation=không phải là kiểm tra tính chẵn lẻ nên hãy luôn coi nó như một thao tác tự động
 operation was paused when reboot initiated so pause it immediately=hoạt động đã bị tạm dừng khi khởi động lại nên hãy tạm dừng ngay lập tức
-past size=kích thước quá khứ
 paused=tạm dừng
 percent=phần trăm
-plugin temperature settings=cài đặt nhiệt độ plugin
 running=đang chạy
 scheduled=theo lịch trình
 sec=giây
 sector=lĩnh vực
-spundown=sự suy sụp
 trigger unknown - assume manual=kích hoạt không xác định - giả sử hướng dẫn sử dụng
 unknown=không rõ
 using scheduled mode of %s=sử dụng chế độ theo lịch trình của%1$s
-warm=ấm áp
 where action is one of=nơi hành động là một trong những

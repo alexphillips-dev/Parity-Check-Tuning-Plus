@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.05.04">
+<!ENTITY version "2026.12.15.02">
 <!ENTITY branch "main">
-<!ENTITY md5 "2bfdddfc5dabd963470f4069ef428842">
-<!ENTITY sha256 "c6244f5a1146788b2cf3d8ed0927f01c58244f8b7b40c8660e35075f8ad218ac">
+<!ENTITY md5 "1bbe3e11bd76d7256b1ca5b88e9643ce">
+<!ENTITY sha256 "adaaa2688c60697690e74a97a666d0c17787e3974fa0e05da9bad2f68b1d649e">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -17,6 +17,26 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.15.02
+
+- Verify the final kernel result belongs to the tracked run before recording History, sending completion summaries, or requesting completion shutdown. Retry History writes across later runs and retain damaged journals for diagnosis.
+- Recheck pause identity and live blockers before automatic resume. Confirm native writes and prevent background-task transitions from resuming unrelated checks.
+- Bind Assistant ownership and stops to the captured native start and saved range. Report confirmed CLI outcomes and distinguish pending Assistant starts from failed requests.
+- Reject overlapping Custom schedules, favor pause for legacy conflicts, recover missed edges, and keep the monitor cadence in step with array activity and the server's time zone.
+- Release eligible Plus-owned pauses when policy is disabled, enforce a safe temperature gap, tolerate malformed disk entries, and verify actual backup workers.
+- Recover invalid settings journals and keep the last valid cron configuration available. Keep CLI dispatch off web routes and make status and diagnostic views read-only.
+- Confirm browser-only completion delivery before suppressing duplicates. Preserve native fallbacks for unverified delivery and rotate the flash log at 4 MiB.
+- Reject foreign CLI paths and orphaned hook backups, restore newly replaced hooks if installation fails, and restrict archive inputs to reviewed paths and catalogs.
+- Share pause, temperature, cron, range, and duration logic. Reduce progress and History parsing work and refresh the bundled help and documentation.
+
+### 2026.12.15.01
+
+- Tie completion, History, and completion shutdown to the last tracked native operation. Keep pending progress available for automatic retry when saving History fails.
+- Revalidate Plus pause ownership before native commands, reconcile missed increment edges, and track live backup workers. Protect Assistant stops with the captured native start and immutable range.
+- Enforce thermal threshold ordering and Custom schedule conflicts. Update monitor cadence as the array changes and recover damaged settings transactions.
+- Confirm CLI outcomes, verify browser notification acceptance before suppressing native duplicates, and keep status and History views read-only.
+- Reject foreign CLI paths and orphaned native backups during installation. Restrict package inputs to reviewed files and refresh offline help.
+
 ### 2026.12.05.04
 
 - Preserve explicit pauses across Plus windows and restarts. Verify native ownership and wait for mover, backup, temperature, and schedule restrictions to clear before automated resume.
@@ -225,6 +245,13 @@ if [ -f "/boot/config/plugins/${previous_plugin}.plg" ] ||
   exit 1
 fi
 plugin_dir="&plugdir;"
+cli=/usr/local/bin/parity.check.plus
+if [ -e "$cli" ] || [ -L "$cli" ]; then
+  if [ ! -L "$cli" ] || [ "$(readlink "$cli")" != "$plugin_dir/&plugin;.php" ]; then
+    echo "Another integration owns $cli. Installation stopped."
+    exit 1
+  fi
+fi
 for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/parity_history /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php /usr/local/emhttp/webGui/scripts/notify; do
   case "$hook" in
     */mdcmd) target="$plugin_dir/&plugin;.mdcmd" ;;
@@ -232,16 +259,20 @@ for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/pari
     *) target="$plugin_dir/&plugin;.history.php" ;;
   esac
   native="$hook"
+  backup="$hook.&plugin;.orig"
   if [ -L "$hook" ]; then
     case "$(readlink "$hook")" in
       "$target")
-        native="$hook.&plugin;.orig"
-        if [ ! -f "$native" ]; then
+        native="$backup"
+        if [ ! -f "$native" ] || [ -L "$native" ]; then
           echo "Native backup missing for $hook; installation stopped."
           exit 1
         fi ;;
       *) echo "Another plugin owns $hook. Remove that integration before installing Parity Check Tuning Plus."; exit 1 ;;
     esac
+  elif [ -e "$backup" ] || [ -L "$backup" ]; then
+    echo "Unowned native backup exists for $hook. Installation stopped."
+    exit 1
   fi
   case "$hook" in
     */mdcmd|*/notify)
@@ -279,21 +310,42 @@ done
 if [ ! -f "$config_dir/&plugin;.cfg" ]; then
   cp "$plugin_dir/default.cfg" "$config_dir/&plugin;.cfg"
 fi
-echo "&version;" &gt; "$plugin_dir/&plugin;.version"
-"$plugin_dir/&plugin;.php" config
-ln -sfn "$plugin_dir/&plugin;.php" /usr/local/bin/parity.check.plus
+exec 9&gt;"/var/run/&plugin;.installer.lock"
+flock -x 9
+cli=/usr/local/bin/parity.check.plus
+cli_created=0
+new_hooks=()
+new_targets=()
+
+rollback_install() {
+  local result="$?" hook target backup index
+  if [ "$result" -eq 0 ]; then return; fi
+  if [ "$cli_created" -eq 1 ] &amp;&amp; [ -L "$cli" ] &amp;&amp; [ "$(readlink "$cli")" = "$plugin_dir/&plugin;.php" ]; then
+    rm -f -- "$cli"
+  fi
+  for ((index=${#new_hooks[@]}-1; index>=0; index--)); do
+    hook="${new_hooks[$index]}" target="${new_targets[$index]}" backup="${new_hooks[$index]}.&plugin;.orig"
+    if [ -L "$hook" ] &amp;&amp; [ "$(readlink "$hook")" = "$target" ]; then
+      mv -f -- "$backup" "$hook" || echo "Unable to roll back $hook."
+    elif [ ! -L "$hook" ] &amp;&amp; [ -f "$hook" ] &amp;&amp; cmp -s "$hook" "$backup"; then
+      rm -f -- "$backup"
+    fi
+  done
+}
+trap rollback_install EXIT
 
 # Save each native hook once; updating Plus must preserve the native backup.
 install_hook() {
-  local hook="$1" target="$2" backup="$1.&plugin;.orig"
+  local hook="$1" target="$2" backup="$1.&plugin;.orig" temporary
   if [ -L "$hook" ] &amp;&amp; [ "$(readlink "$hook")" = "$target" ]; then
-    if [ ! -f "$backup" ]; then
+    if [ ! -f "$backup" ] || [ -L "$backup" ]; then
       echo "Native backup missing for $hook; restore it before reinstalling."
       return 1
     fi
+    case "$hook" in */mdcmd|*/notify) [ -x "$backup" ] || return 1 ;; esac
     return 0
   fi
-  if [ -L "$hook" ]; then
+  if [ -L "$hook" ] || [ -e "$backup" ] || [ -L "$backup" ]; then
     echo "Another integration owns $hook; installation stopped."
     return 1
   fi
@@ -301,11 +353,27 @@ install_hook() {
     echo "Native hook missing: $hook"
     return 1
   fi
-  if [ ! -e "$backup" ]; then
-    cp -p "$hook" "$backup"
+  case "$hook" in */mdcmd|*/notify) [ -x "$hook" ] || return 1 ;; esac
+  temporary=$(mktemp "$backup.XXXXXX")
+  if ! cp -p -- "$hook" "$temporary" || ! ln -- "$temporary" "$backup"; then
+    rm -f -- "$temporary"
+    return 1
   fi
-  ln -sfn "$target" "$hook"
+  rm -f -- "$temporary"
+  new_hooks+=("$hook")
+  new_targets+=("$target")
+  if [ -L "$hook" ] || ! cmp -s "$hook" "$backup"; then return 1; fi
+  ln -sfnT "$target" "$hook"
 }
+if [ -e "$cli" ] || [ -L "$cli" ]; then
+  if [ ! -L "$cli" ] || [ "$(readlink "$cli")" != "$plugin_dir/&plugin;.php" ]; then
+    echo "Another integration owns $cli. Installation stopped."
+    exit 1
+  fi
+else
+  ln -s "$plugin_dir/&plugin;.php" "$cli"
+  cli_created=1
+fi
 install_hook /usr/local/sbin/mdcmd "$plugin_dir/&plugin;.mdcmd"
 install_hook /usr/local/emhttp/webGui/scripts/notify "$plugin_dir/&plugin;.notify.php"
 if [ -f /usr/local/emhttp/plugins/dynamix/scripts/parity_history ]; then
@@ -313,7 +381,10 @@ if [ -f /usr/local/emhttp/plugins/dynamix/scripts/parity_history ]; then
 elif [ -f /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php ]; then
   install_hook /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php "$plugin_dir/&plugin;.history.php"
 fi
+"$plugin_dir/&plugin;.php" config
+echo "&version;" &gt; "$plugin_dir/&plugin;.version"
 rm -f "$config_dir/&plugin;.stopping"
+trap - EXIT
 echo "Parity Check Tuning Plus &version; installed."
 </INLINE>
 </FILE>
@@ -322,12 +393,14 @@ echo "Parity Check Tuning Plus &version; installed."
 <INLINE>
 set -eu
 plugin_dir="&plugdir;"
+exec 9&gt;"/var/run/&plugin;.installer.lock"
+flock -x 9
 # Check all owned backups before restoring any hook.
 for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/parity_history /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php /usr/local/emhttp/webGui/scripts/notify; do
   if [ -L "$hook" ]; then
     case "$(readlink "$hook")" in
       "$plugin_dir"/*)
-        if [ ! -f "$hook.&plugin;.orig" ]; then
+        if [ ! -f "$hook.&plugin;.orig" ] || [ -L "$hook.&plugin;.orig" ]; then
           echo "Native backup missing for $hook; removal stopped."
           exit 1
         fi
@@ -345,10 +418,11 @@ done
 restore_hook() {
   local hook="$1" target="$2" backup="$1.&plugin;.orig"
   if [ -L "$hook" ] &amp;&amp; [ "$(readlink "$hook")" = "$target" ]; then
-    if [ ! -f "$backup" ]; then
+    if [ ! -f "$backup" ] || [ -L "$backup" ]; then
       echo "Native backup missing for $hook; removal stopped to preserve the active integration."
       return 1
     fi
+    case "$hook" in */mdcmd|*/notify) [ -x "$backup" ] || return 1 ;; esac
     mv -f "$backup" "$hook"
   fi
 }

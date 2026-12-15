@@ -1,6 +1,6 @@
 # Scheduling
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
 
 ## Two schedules with different jobs
 
@@ -30,7 +30,11 @@ minute hour day-of-month month day-of-week
 
 For example, `15 0 * * *` represents a daily `00:15` event. Pause/resume entries must not be identical. The UI and backend validate field bounds, lists, ascending ranges, positive steps on stars/ranges, and three-letter month/day names. Command text, newlines, zero steps, out-of-range values, and identical normalized schedules are rejected. Monitor minute intervals must be whole numbers from 1 through 59.
 
-Supported syntax follows the standard five-field subset described in [crontab(5)](https://www.man7.org/linux/man-pages/man5/crontab.5.html). Extensions such as `L`, `#`, `?`, and macros are not supported. Custom windows follow scheduled pause/resume events through an increment marker; idle monitoring preserves that marker. Only cron edges change the Custom window during operation. Manual CLI actions preserve it. A successfully activated pause/resume job change clears the marker, while a cadence-only change preserves it. Invalid configuration or failed activation preserves the last valid cron file and window state. Complex schedules and DST/time-zone changes still need focused host testing. Do not edit increment markers as a scheduling method.
+Custom schedules use a five-field subset of cron. Lists, ranges, steps, name aliases, and both Sunday numbers are supported. When both day fields are restricted, either field can match. Plus emits separate native jobs for those two date rules so the installed calendar matches the preview across cron implementations. Extensions such as `L`, `#`, `?`, and macros are unsupported. [crontab(5)](https://www.man7.org/linux/man-pages/man5/crontab.5.html)
+
+Settings reject pause and resume expressions that can occur in the same minute. For already-saved overlaps, pause wins the tie. Cron and monitoring record observed edges, and monitoring reconciles missed edges and retries failed native transitions. A normal check can begin its first increment before the first Plus closing edge. Once a pause is Plus-owned, turning off the associated policy releases it when the remaining blockers clear.
+
+Manual CLI actions preserve the Custom window. A successful change to the pause or resume jobs clears the recorded window, while a cadence-only change preserves it. A failed activation restores the previous job file. Preview, status, and recovery read the configured Unraid time zone from the system zone link when available. Custom time-zone files and DST behavior still need live-host testing.
 
 ## Other pause conditions
 

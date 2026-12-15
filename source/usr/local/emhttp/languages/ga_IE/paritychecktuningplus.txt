@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sAr ceal
-%s cancel request sent %s=%1$scuir an t-iarratas seolta ar ceal%2$s
 %s no longer running=%1$sa thuilleadh ag rith
 %s running=%1$sag rith
 %s started=%1$s thosaigh
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Gníomh
 Aligned start sector=Earnáil tosaithe ailínithe
 All=Gach
-All array drives below temperature threshold for a Pause=Tiomáineann gach eagar faoi thairseach teochta le haghaidh Sos
 Analyze results from an array operation=Déan anailís ar thorthaí oibríocht eagair
 Appears to be a %s array operation=Dealraíonn sé a%1$soibríocht eagar
 Apply=Cuir iarratas isteach
@@ -27,9 +25,6 @@ Array must be started to use this assistant=Ní mór Array a thosú chun an cún
 Array not yet started=Array gan tosaithe fós
 Array operation completed=Oibríocht eagar curtha i gcrích
 Array operation not resumed - outside increment window=Níor athchromadh ar oibriú eagar - lasmuigh den fhuinneog incriminte
-Array operation paused but drives not cooled enough to resume=Oibriú eagair ar sos ach ní raibh na tiomántáin fuaraithe go leor le go n-atosóidh
-Array operation paused but not for temperature related reason=Oibriú eagair ar sos ach ní ar chúis a bhaineann le teocht
-Array operation paused with some drives still too hot to resume=Oibriú eagair ar sos agus roinnt tiomántán fós ró-the le tosú arís
 Array operation restarted=Atosaíodh oibríocht eagar
 Array operation will not be restarted=Ní atosófar oibríocht eagar
 Array shutdown=múchadh eagar
@@ -56,10 +51,8 @@ Command Line was=Bhí Líne Ordú
 Completed partial check %s=Críochnaíodh páirtseiceáil (%1$s)
 Configuration=Cumraíocht
 Correcting=Ag ceartú
-Created cron entry for %s interval monitoring=Cruthaíodh iontráil cron le haghaidh%1$smonatóireacht eatramh
-Created cron entry for scheduled pause and resume=Cruthaíodh iontráil cron le haghaidh sos agus atosú sceidealaithe
-Critical=Criticiúil
 Custom=Saincheaptha
+Custom Pause and Resume schedules must never occur in the same minute=Níor cheart go dtarlódh sceidil Chustaim Sos agus Atosaithe sa nóiméad céanna choíche.
 Daily=laethúil
 Data-Rebuild=Sonraí-Athóg
 Date=Dáta
@@ -89,6 +82,7 @@ End point for check=Pointe deiridh le haghaidh seiceála
 Error=Earráid
 Error in custom entry=Earráid san iontráil saincheaptha
 Errors=Earráidí
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Scríobhann méaduithe ar an logáil isteach chuig an tiomáint flash. Coinníonn Plus an logáil reatha agus logáil rothlaithe amháin. Bain úsáid as splanc-logáil agus diagnóisic á bailiú agat.
 Flash only=Flash amháin
 Following drives overheated=Tar éis thiomáineann róthéite
 Friday=Dé hAoine
@@ -108,7 +102,6 @@ Last Assistant result=Toradh deireanach Assistant
 Last observed sector=An earnáil dheireanach a breathnaíodh
 Last restart=Atosú deireanach
 Loading schedule preview=Réamhamharc ar an sceideal á lódáil
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=Is féidir go leor scríobhann breise a bheith mar thoradh ar logáil isteach ar an tiomántán splanc, rud a d'fhéadfadh a shaolré a ghiorrú. Ná fág é seo gníomhach mura bhfuil suim agat san eolas seo. AIRE: Faoi láthair níl aon mheicníocht ann chun an comhad seo a stopadh ó fhás go deo agus mar sin is fútsa atá sé é seo a bhainistiú de láimh.
 Manual=Lámhleabhar
 Manual pause=Sos láimhe
 Manually paused=Ar sos de láimh
@@ -116,6 +109,8 @@ Manually resumed=Atosaithe de láimh
 Method used to specify start and stop points=Modh a úsáidtear chun pointí tosaithe agus stoptha a shonrú
 Monday=Dé Luain
 Native array state unavailable=Staid eagar dúchasach ar fáil
+Native command did not reach the requested state=Níor shroich ordú dúchasach an stát iarrtha
+Native start accepted, awaiting confirmation=Glacadh le tús dúchasach, ag fanacht le dearbhú
 Next scheduled window=An chéad fhuinneog sceidealta eile
 No.=Níl
 No Parity disk present=Níl diosca Parity i láthair
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Ní féidir ach Seice
 Only able to start a Read-Check due to number of disabled drives=Ní féidir Seiceáil Léigh a thosú ach amháin mar gheall ar líon na dtiomántán díchumasaithe
 Option not currently recognized=Níl an rogha aitheanta faoi láthair
 Outcome=Toradh
-Outside increment scheguled time=Lasmuigh de incrimint ama sceidealta
 Outside the increment window=Lasmuigh den fhuinneog incriminte
 Outside time slot for running operation type=Sliotán ama lasmuigh le haghaidh cineál oibríochta a rith
-Outside times for increments so not resuming=Amanna taobh amuigh le haghaidh incrimintí mar sin ní atosú
 PAUSED=AR sos
 Parity Check=Seiceáil Paireacht
 Parity Check Tuning Plus logging=Parity Check Tuning Pluslogáil
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Cuir oibríochta�
 Pause array operations while mover running=Cuir oibríochtaí eagair ar sos agus an bogadóir ag rith
 Pause owner=Cuir úinéir ar sos
 Pause owner unavailable=Níl an t-úinéir ar sos ar fáil
-Pause request=Iarratas ar sos
 Paused=Sos
 Pausing Automatic parity check configured=Ag cur seiceáil paireacht Uathoibríoch cumraithe
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Má chuirtear seiceáil paireacht uathoibríoch ar sos tar éis múchadh neamhghlan, leathnaíonn sé an t-am roimh an bpaireacht is féidir leat a bheith muiníneach go bhfuil an phaireacht fós bailí ionas gur dócha go n-oibreoidh aisghabháil ó dhiosca díchumasaithe gan éilliú sonraí nó caillteanas sonraí.  Ná húsáid an rogha seo ach amháin mura bhfuil tú in ann an pionós feidhmíochta a íoc as seiceálacha den sórt sin a tharlaíonn le linn príomh-ama.
@@ -198,8 +190,6 @@ Resume %s=Atosaigh%1$s
 Resume a paused array operation=Lean ar aghaidh le hoibríocht eagair ar sos
 Resume an array operation at=Atosaigh oibríocht eagar ag
 Resume array operations on next array start=Lean ar aghaidh le hoibríochtaí eagair ar an gcéad tosú eagair eile
-Resume ignored as paused because background task running=Lean ar aghaidh mar rud a cuireadh ar sos toisc go bhfuil an tasc cúlra ar siúl
-Resume request=Iarratas a atosú
 Resumed=Atosaithe
 Runtime=Am rite
 Saturday=Dé Sathairn
@@ -220,7 +210,6 @@ Settings reset to default values=Athshocraigh socruithe go luachanna réamhshocr
 Settings saved and schedule activated=Sábháladh na socruithe agus cuireadh an sceideal i ngníomh
 Show Sector Numbers=Taispeáin Uimhreacha Earnála
 Show the status of a running parity check=Taispeáin stádas seiceála paireacht reatha
-Shutdown=Múchadh
 Shutdown aborted=Cuireadh deireadh leis an múchadh
 Shutdown server at=Freastalaí múchadh ag
 Shutdown server when array operation completes=Múchadh an freastalaí nuair a chríochnaíonn oibríocht eagar
@@ -232,25 +221,20 @@ Start a correcting parity check=Cuir tús le seiceáil ceartúcháin paireacht
 Start a non-correcting parity check=Cuir tús le seiceáil paireacht neamhcheartúcháin
 Start a parity check with scheduled settings=Tosaigh seiceáil paireacht le socruithe sceidealta
 Start a partial parity check=Tosaigh seiceáil paireacht pháirteach
-Start array issued via Command Line=Eagar tosaithe eisithe tríd an Líne Ceannais
 Start point for check=Pointe tosaigh le haghaidh seiceála
 Start the array=Tosaigh an eagar
 Start the array and wait for other array operations to finish=Tosaigh an t-eagar agus fan go gcríochnóidh oibríochtaí eagar eile
 Starting Shutdown=Ag Tosú Shutdown
 Status=Stádas
-Stop array issued via Command Line=Eagar stadanna eisithe tríd an Líne Ceannais
 Stop the array=Stop an eagar
 Sunday=Domhnach
-Suppressed built-in %s started notification=Faoi chois ionsuite%1$sthosaigh fógra
 Syslog and Flash=Syslog agus Flash
 Syslog only=Syslog amháin
 System crashed=Córas tuairteála
 Temperature=Teocht
 Temperature Pause and Resume=Teocht Sos agus Lean ar aghaidh?
-Temperature monitoring switched off=Monatóireacht teochta múchta
 Testing=Tástáil
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=De ghnáth ní úsáideann údar an bhreiseáin an modh tástála ach amháin nó nuair a bhíonn fianaise á bhailiú go bhfuil fabht amhrasta sa bhreiseán . Tá an modh tástála an-bhriathartha agus gineann sé go leor iontrálacha logála breise ionas nach dteastaíonn uait é a chumasú mura bhfuil sé fíor-riachtanach.
-The Pause and Resume custom times cannot be identical=Ní féidir na hamanna saincheaptha ar Sos agus Atosú a bheith comhionann.
 The Pause and Resume times cannot be identical=Ní féidir na hamanna Sos agus Atosaithe a bheith comhionann.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Thabharfadh na hamanna Sos agus Atosaithe fad incriminte níos mó ná 12 uair an chloig, rud atá neamhghnách.  An bhfuil tú cinnte gurb iad seo an bealach ceart timpeall?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Caithfidh an luach Atosaithe a bheith níos mó ná an luach Sos don Sos teas-ghaolmhar agus Lean ar aghaidh chun oibriú i gceart mar go bhfuil siad araon dealaithe ó luach rabhaidh teocht an diosca agus an teocht atá ag teastáil á ríomh
@@ -280,17 +264,15 @@ Version=Leagan
 Versions Unraid %s, Plugin %s=Leaganacha:Unraid %1$s, Breiseán%2$s
 Waiting=Ag fanacht
 Waiting for=Ag feitheamh le
-Warning=Rabhadh
 Wednesday=Dé Céadaoin
 Weekly=Seachtainiúil
 Write Corrections to Parity=Scríobh Ceartúcháin chun Paireacht
 Write current settings to syslog=Scríobh socruithe reatha chuig syslog
 Yes.=Tá
 :parityProblemsPlus_check_plug:
-> Nuair a chliceálann tú ar **Seiceáil** cuirfear tús le páirtseiceáil sin
-> clúdóidh sé ar a laghad na pointí tosaigh agus deiridh atá sonraithe agat. Seiceáil ceartúcháin a bheidh ann
-> má tá an rogha ** Ceartúcháin a Scríobh** socraithe mar **Tá**, agus seiceáil léite ar shlí eile.
-> Tabhair faoi deara go mairfidh an tseiceáil seo ar feadh 1 nóiméad ar a laghad fiú má shonraíonn tú líon an-bheag earnálacha atá le seiceáil.
+> Iarrann **Seiceáil** seiceáil pháirteach ón earnáil tosaithe ailínithe tríd an gcríochphointe sonraithe. Socraigh **Scríobh Ceartúcháin** go **Tá** chun ceartúcháin chothroime a scríobh.
+>
+> Deimhníonn Plus an tús dúchais sula nglacann tú úinéireacht agus seiceann sé dul chun cinn ag an eatramh de mhonatóir Páirteach. Féadfaidh seiceáil deimhnithe an deireadh iarrtha a rith sula bhféadfaidh Plus stop a chur leis.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Is féidir leis seo bheith i bhfad níos tapúla ná seiceáil paireacht iomlán
 :end
 
 :parity_tuning_plus_complete_plug:
-> Má shocraítear go **Tá** ansin cuir tús go huathoibríoch le múchadh slachtmhar den fhreastalaí nuair a bheidh an oibríocht eagar reatha curtha i gcrích.
+> Socraigh an rogha seo go **Tá** chun múchadh galánta a iarraidh tar éis don oibríocht eagar rianaithe críochnú rathúil. Fanann Plus leis an toradh dúchasach meaitseála agus sábhálann sé an Stair sula dtugann sé rabhadh faoi múchadh.
 >
-> Ní dócha go mbeidh an rogha seo in úsáid ach ar fhreastalaí atá faoi thiomáint an chuid is mó den am mar go n-úsáidtear é chun críocha cúltaca. Is é an smaoineamh gur féidir leat an oibríocht eagair a thionscnamh (de láimh nó trí sceideal) agus ansin an freastalaí a fhágáil chun é féin a chumhachtú gan fios a bheith agat cá fhad a thógfaidh sé chun an oibríocht eagair a chríochnú.
+> Seiceann Plus an socrú agus an oibríocht dhúchasach arís tar éis an rabhaidh. Coisceann oibríocht nua, cealú nó earráid múchadh críochnaithe.
 >
-> Nuair a bhraitear go bhfuil an rogha seo socraithe agat agus go bhfuil oibríocht eagair ar siúl, ardaítear fógra go dtarlóidh an múchadh. Mar bheart sábháilteachta, má shocraítear an rogha seo ar dtús ag tús na hoibríochta eagair, ach nach bhfuil sé socraithe sula gcríochnófar é, cuirfear deireadh leis an múchadh.
->
->**AIRE:** Ní dhéantar aon seiceáil féachaint an bhfuil aon ghníomhaíocht eile ar siúl ar an bhfreastalaí ag an am a chríochnaíonn an oibríocht eagar sula gcuirtear tús leis an múchadh
+> **AIRE:** Ní dhéanann an rogha seo seiceáil le haghaidh ualaí oibre freastalaí eile.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Is féidir leis seo bheith i bhfad níos tapúla ná seiceáil paireacht iomlán
 >
 > I ngnáthoibríocht táthar ag súil gurb é an rogha **Daily** an ceann a mbeidh formhór na n-úsáideoirí ag iarraidh a úsáid mar sin is é seo an réamhshocrú. Tá rogha **Seachtainiúil** ann freisin dóibh siúd nach ndéanann seiceálacha go minic.
 >
-> Chun tacú le húsáideoirí atá ag lorg minicíochtaí eile tá an rogha ann sceidil **Custom** a shocrú a cheadóidh sceidil níos casta do na hamanna Sos agus Atosaithe. Nuair a úsáideann tú an rogha seo tugtar an rogha duit an t-am a shonrú mar a úsáideann an Linux<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>fóntais.
+> Chun tacú le húsáideoirí atá ag lorg minicíochtaí eile tá an rogha ann sceidil **Custom** a shocrú a cheadóidh sceidil níos casta do na hamanna Sos agus Atosaithe. Nuair a úsáideann tú an rogha seo tugtar an rogha duit an t-am a shonrú mar a úsáideann an Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> fóntais.
+>
+> Níor cheart go dtarlódh slonn Saincheaptha Sos agus Atosaigh sa nóiméad céanna.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Is féidir leis seo bheith i bhfad níos tapúla ná seiceáil paireacht iomlán
 :end
 
 :parity_tuning_plus_logging_plug:
-> Rialú ar an leibhéal mionsonraí sna hiontrálacha. Is féidir an leibhéal mionsonraí a mhéadú chun cabhrú le dífhabhtú a dhéanamh ar aon fhadhbanna a d’fhéadfadh teacht ar an mbreiseán seo.
+> Tuairiscíonn **Bunús** oibríochtaí agus earráidí. Cuireann **Dífhabhtú** cinntí inmheánacha leis. Cuireann **tástáil** diagnóisic mhionsonraithe leis agus féadann sé teachtaireachtaí minice a ghiniúint.
 >
->Aithnítear teachtaireachtaí ón mbreiseán seo toisc go léirítear gur as teacht iad
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->ag brath ar cén chuid den bhreiseán a ghin na teachtaireachtaí
->
->Leis an rogha **Bunúsach** socraithe ní bheidh iontu seo ach líon beag teachtaireachtaí a thabharfadh le fios go bhfuil gníomh éigin déanta ag an mbreiseán seo nó gur braitheadh riocht earráide féideartha.  Is é seo a bheidh an chuid is mó d'úsáideoirí ag iarraidh i ngnáthoibriú.
->
->Má shocraítear an rogha seo mar **Dífhabhtú**, scríobhfar iontrálacha breise chuig an syslog a thugann tuilleadh eolais faoina bhfuil ag tarlú agus an breiseán seo ar siúl. Léiríonn siad conas cuid den oibríocht inmheánach ar an gcaoi a bhfuil an breiseán ag feidhmiú. Aithnítear na hiontrálacha breise seo toisc go gcuirfear an focal **DEBUG** le tús na dteachtaireachtaí. Seans gur mhaith le roinnt úsáideoirí (go háirithe iad siúd nár bhain úsáid as an mbreiseán seo roimhe seo) é a úsáid chun níos mó sonraí a fheiceáil ar an gcaoi a n-oibríonn an breiseán seo, ach níltear ag súil go bhfágfar an rogha seo cumasaithe sa ghnáthchúrsa.
->
->Ar deireadh, tá socrú breise **Tástáil** ann nach bhfuil beartaithe ach le húsáid ag an bhforbróir ach atá fágtha anseo mar áis. Scríobhfaidh sé níos mó teachtaireachtaí briathra ar an syslog ach ní dócha go mbeidh siad seo suimiúil (nó fiú brí) don úsáideoir meánach.  Cuirfear an focal **TÁSTÁIL** leis na teachtaireachtaí seo le tús na dteachtaireachtaí. Níor cheart duit an leibhéal logála seo a rith ach amháin má iarradh ort é a dhéanamh mar is féidir leis do syslog a líonadh go tapa mura bhfuil tú cúramach.
->
->Fáiltítear roimh aiseolas maidir le cé acu ar fiú aon rogha idirmheánach a thabhairt isteach a aschuireann teachtaireachtaí cineál faisnéise ar ghníomhaíocht na mbreiseán, agus ag an am céanna fágtar ar lár cuid de na sonraí ar leibhéal níos ísle atá dírithe ar aon fhadhbanna a d’fhéadfadh teacht chun cinn a aithint agus an breiseán ar siúl.
->
->Má tá mód Tástála socraithe agat don logáil ansin is féidir leat a roghnú cén áit ar mhaith leat teachtaireachtaí logála a thaifeadadh. Is é an réamhshocrú an syslog córas caighdeánach agus is é seo an t-aon rogha a cheadaítear i mód Bunúsach. Coinnítear an syslog i RAM agus mar sin ní chuireann sé an iomarca scríobhann chuig an tiomántán splanc.
->Chun fadhbanna dífhabhtaithe a éascú ansin i mód Tástála is féidir leat na teachtaireachtaí a logáil chuig an tiomántán flash in ionad an syslog nó sa bhreis ar an syslog. Stórálfar an comhad parity.check.tuning.plus.log a bheidh mar thoradh air i bhfillteán an bhreiseáin ar an tiomáint flash agus cabhróidh soláthar an chomhaid seo don fhorbróir le diagnóis a dhéanamh ar aon iompar gan choinne a bhíonn agat.
+> Coinnítear loga an chórais i RAM. Is féidir le tástáil logáil splanc a scríobh freisin san eolaire breiseán. Plus rothlaíonn an logáil sin ag 4 MiB agus coimeádann logáil amháin roimhe sin. Bain úsáid as splanc-logáil agus diagnóisic á bailiú agat.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Is féidir leis seo bheith i bhfad níos tapúla ná seiceáil paireacht iomlán
 :end
 
 :parity_tuning_plus_manual_plug:
-> Is éard atá i gceist le Seiceálacha de Láimh na cinn a thionscain tú tríd an gcnaipe **Seiceáil** ar an bPríomhchluaisín.
+> Tosaíonn seiceálacha láimhe nuair a chliceálann tú **Seiceáil** ar an bPríomhchluaisín. Socraigh an rogha seo go **Tá** chun ligean do Plus seiceálacha láimhe a stopadh agus a atosú ag na teorainneacha incriminte cumraithe.
 >
-> Socraigh é seo go **Tá** más mian leat seiceálacha a thosaítear de láimh a rith in incrimintí freisin?
->
-> Is dócha go mbeidh tú ag iarraidh go rithfidh seic den sórt sin chun críche gan aon bhriseadh agus má tá fág an rogha seo socraithe go **Ní hea**.
-> Leis an rogha seo socraithe go **Tá**, mar sin má thosaíonn tú le seic de láimh ón bPríomhleathanach agus má chuireann tú an tseic ar sos de láimh, beidh an tseiceáil á rith in incrimintí idir na hamanna sceidealaithe go dtí go gcríochnóidh an tseiceáil.
+> Má chuireann tú an tseic ar sos tú féin, fanfaidh sé ar sos go dtí go n-atosóidh tú go sainráite é. Ní féidir do shos láimhe a scaoileadh le hathrú sceidil, tiomántáin níos fuaire, nó deireadh tasc cúlra.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Is féidir leis seo bheith i bhfad níos tapúla ná seiceáil paireacht iomlán
 
 aborted=ginte
 action=gníomh
-already paused=ar sos cheana féin
-already running=ag rith cheana féin
 appears there is a running array operation but no Progress file yet created=is cosúil go bhfuil oibríocht eagar reatha ann ach níl aon chomhad Dul Chun Cinn cruthaithe fós
 appears to be a regular scheduled check=is cosúil gur seiceáil rialta sceidealta é
 appears to be an unclean shutdown=dealraitheach gur múchadh neamhghlan é
@@ -596,48 +559,35 @@ appears to be manual parity check=is cosúil gur seiceáil paireacht láimhe é
 appears to be marked as automatic parity check=dealraitheach a bheith marcáilte mar sheiceáil paireacht uathoibríoch
 appears to be marked as scheduled parity check=dealraitheach a bheith marcáilte mar sheiceáil paireacht sceidealta
 appears to be partial parity check=is cosúil gur seiceáil paireacht pháirteach é
-array drives=thiomáineann eagar
 automatic=uathoibríoch
 backup=cúltaca
 below critical disk temperature threshold=faoi bhun na tairsí teochta diosca ríthábhachtach
 below warning disk temperature threshold=faoi bhun na tairsí teochta diosca rabhaidh
 canceled=ar ceal
 completed=críochnaithe
-cool=fionnuar
-critical=criticiúil
 day=lá
 detected=braite
 detected that mdcmd had been called from %s with command %s=braitheadh ​​go raibh mdcmd glaoite ó%1$sle hordú%2$s
-disabled=faoi mhíchumas
 does not appear to be an unclean shutdown=ní cosúil gur múchadh neamhghlan é
-drive temperature limits=teorainneacha teochta tiomáint
 entry in %s format=iontráil i%1$sformáid
 errors=earráidí
 exit code=cód scoir
 finished=chríochnaigh
-global temperature limits=teorainneacha teochta domhanda
-hot=te
 hr=uair
-idle=díomhaoin
 manual=lámhleabhar
 min=nóim
-minute=nóiméad
 mover=gluaiseoir
 no action taken as appears restart outstanding=níl aon ghníomh déanta mar is cosúil go bhfuil atosú fós le déanamh
 no array operation in progress=níl aon oibríocht eagair ar siúl
 not a parity check so always treat it as an automatic operation=ní seiceáil paireacht é mar sin déan é a chóireáil mar oibríocht uathoibríoch i gcónaí
 operation was paused when reboot initiated so pause it immediately=cuireadh an oibríocht ar sos nuair a tionscnaíodh an t-atosú mar sin sos láithreach
-past size=méid anuas
 paused=sos
 percent=faoin gcéad
-plugin temperature settings=socruithe teochta breiseán
 running=ag rith
 scheduled=sceidealta
 sec=soic
 sector=earnála
-spundown=sníomh
 trigger unknown - assume manual=truicear anaithnid - glac leis an lámhleabhar
 unknown=anaithnid
 using scheduled mode of %s=ag baint úsáide as modh sceidealta de%1$s
-warm=te
 where action is one of=áit a bhfuil gníomh ar cheann de

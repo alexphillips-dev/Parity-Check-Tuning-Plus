@@ -18,6 +18,7 @@
  */
 ?>
 <?
+if (!defined('PCT_PLUS_READ_ONLY')) define('PCT_PLUS_READ_ONLY', true);
 require_once '/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php';
 ?>
 <!DOCTYPE html>

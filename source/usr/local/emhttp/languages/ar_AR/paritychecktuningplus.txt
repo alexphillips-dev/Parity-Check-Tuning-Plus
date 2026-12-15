@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s، %3$s %4$s، %5$s %6$d، %7$s %8$s
 %s Cancelled=%1$s ملغى
-%s cancel request sent %s=%1$s إلغاء الطلب المرسل %2$s
 %s no longer running=%1$s لم يعد قيد التشغيل
 %s running=%1$s يجري
 %s started=%1$s بدأ
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=العمل
 Aligned start sector=قطاع البداية الانحياز
 All=الكل
-All array drives below temperature threshold for a Pause=جميع محركات الأقراص المصفوفة أقل من عتبة درجة الحرارة للإيقاف المؤقت
 Analyze results from an array operation=تحليل النتائج من عملية الصفيف
 Appears to be a %s array operation=يبدو أنها عملية صفيف %1$s
 Apply=تطبيق
@@ -27,9 +25,6 @@ Array must be started to use this assistant=يجب أن يبدأ المصفوف�
 Array not yet started=المصفوفة لم تبدأ بعد
 Array operation completed=اكتملت عملية المصفوفة
 Array operation not resumed - outside increment window=لم يتم استئناف عملية المصفوفة - نافذة الزيادة الخارجية
-Array operation paused but drives not cooled enough to resume=تم إيقاف عملية الصفيف مؤقتًا ولكن لم يتم تبريد محركات الأقراص بدرجة كافية لاستئنافها
-Array operation paused but not for temperature related reason=توقفت عملية الصفيف مؤقتًا ولكن ليس لسبب متعلق بدرجة الحرارة
-Array operation paused with some drives still too hot to resume=تم إيقاف عملية الصفيف مؤقتًا مع استمرار سخونة بعض محركات الأقراص بدرجة لا يمكن استئنافها
 Array operation restarted=تم إعادة تشغيل عملية المصفوفة
 Array operation will not be restarted=لن يتم إعادة تشغيل عملية الصفيف
 Array shutdown=إيقاف تشغيل المصفوفة
@@ -56,10 +51,8 @@ Command Line was=كان سطر الأوامر
 Completed partial check %s=تم الانتهاء من الفحص الجزئي (%1$s)
 Configuration=التكوين
 Correcting=تصحيح
-Created cron entry for %s interval monitoring=تم إنشاء إدخال cron لمراقبة الفاصل الزمني %1$s
-Created cron entry for scheduled pause and resume=تم إنشاء إدخال cron للإيقاف المؤقت والاستئناف المجدول
-Critical=حرجة
 Custom=مخصص
+Custom Pause and Resume schedules must never occur in the same minute=يجب ألا تحدث جداول الإيقاف المؤقت والاستئناف المخصصة أبدًا في نفس الدقيقة.
 Daily=يوميا
 Data-Rebuild=إعادة بناء البيانات
 Date=التاريخ
@@ -89,6 +82,7 @@ End point for check=نقطة النهاية للتحقق
 Error=خطأ
 Error in custom entry=خطأ في الإدخال المخصص
 Errors=أخطاء
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=يزيد تسجيل الفلاش من عمليات الكتابة إلى محرك الأقراص المحمول. بالإضافة إلى الاحتفاظ بالسجل الحالي وسجل واحد تم تدويره. استخدم تسجيل الفلاش فقط أثناء جمع التشخيصات.
 Flash only=فلاش فقط
 Following drives overheated=بعد محركات الأقراص محموما
 Friday=الجمعة
@@ -108,7 +102,6 @@ Last Assistant result=نتيجة المساعد الاخير
 Last observed sector=آخر قطاع تمت ملاحظته
 Last restart=إعادة التشغيل الأخيرة
 Loading schedule preview=جارٍ تحميل معاينة الجدول الزمني
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=يمكن أن يؤدي تسجيل الدخول إلى محرك الأقراص المحمول إلى حدوث الكثير من عمليات الكتابة الإضافية، مما قد يؤدي إلى تقصير عمره الافتراضي. لا تترك هذا نشطًا إذا لم تكن مهتمًا بهذه المعلومات. تنبيه: في الوقت الحالي لا توجد آلية لمنع هذا الملف من النمو إلى الأبد، لذا فإن الأمر متروك لك لإدارة هذا الملف يدويًا.
 Manual=دليل
 Manual pause=وقفة يدوية
 Manually paused=تم الإيقاف مؤقتًا يدويًا
@@ -116,6 +109,8 @@ Manually resumed=تم استئنافه يدويًا
 Method used to specify start and stop points=الطريقة المستخدمة لتحديد نقاط البداية والتوقف
 Monday=الاثنين
 Native array state unavailable=حالة الصفيف الأصلي غير متوفرة
+Native command did not reach the requested state=لم يصل الأمر الأصلي إلى الحالة المطلوبة
+Native start accepted, awaiting confirmation=تم قبول البداية الأصلية، في انتظار التأكيد
 Next scheduled window=النافذة المجدولة التالية
 No.=لا
 No Parity disk present=لا يوجد قرص تكافؤ موجود
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=قادر فقط عل�
 Only able to start a Read-Check due to number of disabled drives=لا يمكن بدء فحص القراءة إلا بسبب عدد محركات الأقراص المعطلة
 Option not currently recognized=الخيار غير معروف حاليًا
 Outcome=النتيجة
-Outside increment scheguled time=المدة المقررة للزيادة الخارجية
 Outside the increment window=خارج نافذة الزيادة
 Outside time slot for running operation type=فتحة زمنية خارجية لتشغيل نوع العملية
-Outside times for increments so not resuming=الأوقات الخارجية للزيادات حتى لا يتم استئنافها
 PAUSED=متوقف مؤقتًا
 Parity Check=التحقق من التكافؤ
 Parity Check Tuning Plus logging=Parity Check Tuning Plus التسجيل
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=إيقاف عمل
 Pause array operations while mover running=إيقاف عمليات المصفوفة مؤقتًا أثناء تشغيل المحرك
 Pause owner=وقفة مالك
 Pause owner unavailable=مالك الإيقاف المؤقت غير متاح
-Pause request=وقفة الطلب
 Paused=متوقف مؤقتًا
 Pausing Automatic parity check configured=تم الإيقاف المؤقت لتكوين التحقق من التكافؤ التلقائي
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=يؤدي الإيقاف المؤقت للتحقق من التكافؤ التلقائي بعد إيقاف التشغيل غير النظيف إلى تمديد الوقت قبل أن تكون واثقًا من أن التماثل لا يزال صالحًا بحيث من المحتمل أن تعمل عملية الاسترداد من قرص معطل دون تلف البيانات أو فقدانها.  استخدم هذا الخيار فقط إذا كنت لا تستطيع تحمل عقوبة الأداء لعمليات التحقق هذه التي تحدث أثناء وقت الذروة.
@@ -198,8 +190,6 @@ Resume %s=السيرة الذاتية %1$s
 Resume a paused array operation=استئناف عملية الصفيف المتوقفة مؤقتًا
 Resume an array operation at=استئناف عملية الصفيف في
 Resume array operations on next array start=استئناف عمليات الصفيف عند بدء الصفيف التالي
-Resume ignored as paused because background task running=تم تجاهل الاستئناف باعتباره متوقفًا مؤقتًا بسبب تشغيل مهمة في الخلفية
-Resume request=استئناف الطلب
 Resumed=مستأنفة
 Runtime=وقت التشغيل
 Saturday=السبت
@@ -220,7 +210,6 @@ Settings reset to default values=إعادة ضبط الإعدادات على ا�
 Settings saved and schedule activated=تم حفظ الإعدادات وتفعيل الجدول الزمني
 Show Sector Numbers=إظهار أرقام القطاع
 Show the status of a running parity check=إظهار حالة التحقق من التكافؤ قيد التشغيل
-Shutdown=إيقاف التشغيل
 Shutdown aborted=تم إحباط إيقاف التشغيل
 Shutdown server at=اغلاق الخادم في
 Shutdown server when array operation completes=إيقاف تشغيل الخادم عند اكتمال عملية الصفيف
@@ -232,25 +221,20 @@ Start a correcting parity check=البدء في تصحيح التحقق من ا�
 Start a non-correcting parity check=بدء فحص التكافؤ غير الصحيح
 Start a parity check with scheduled settings=ابدأ التحقق من التكافؤ باستخدام الإعدادات المجدولة
 Start a partial parity check=بدء التحقق من التكافؤ الجزئي
-Start array issued via Command Line=مجموعة البدء الصادرة عبر سطر الأوامر
 Start point for check=نقطة البداية للتحقق
 Start the array=ابدأ المصفوفة
 Start the array and wait for other array operations to finish=ابدأ المصفوفة وانتظر حتى تنتهي عمليات المصفوفة الأخرى
 Starting Shutdown=بدء إيقاف التشغيل
 Status=الحالة
-Stop array issued via Command Line=مجموعة الإيقاف الصادرة عبر سطر الأوامر
 Stop the array=أوقف المصفوفة
 Sunday=الأحد
-Suppressed built-in %s started notification=تم منع %1$s المدمج من بدء الإشعار
 Syslog and Flash=سجل النظام وفلاش
 Syslog only=سجل النظام فقط
 System crashed=تحطمت النظام
 Temperature=درجة الحرارة
 Temperature Pause and Resume=توقف درجة الحرارة واستئناف؟
-Temperature monitoring switched off=تم إيقاف مراقبة درجة الحرارة
 Testing=اختبار
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=عادةً ما يتم استخدام وضع الاختبار فقط بواسطة مؤلف البرنامج الإضافي أو عند جمع أدلة على وجود خطأ مشتبه به في البرنامج الإضافي. وضع الاختبار مطول للغاية وينشئ الكثير من إدخالات السجل الإضافية، لذا لا تريد تمكينه إلا إذا كان ذلك ضروريًا حقًا.
-The Pause and Resume custom times cannot be identical=لا يمكن أن تكون الأوقات المخصصة للإيقاف المؤقت والاستئناف متطابقة.
 The Pause and Resume times cannot be identical=لا يمكن أن تكون أوقات الإيقاف المؤقت والاستئناف متطابقة.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=ستوفر أوقات الإيقاف المؤقت والاستئناف طولًا إضافيًا يزيد عن 12 ساعة وهو أمر غير معتاد.  هل أنت متأكد من أن هذه هي الطريق الصحيح؟
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=يجب أن تكون قيمة الاستئناف أكبر من قيمة الإيقاف المؤقت لكي تعمل الإيقاف المؤقت والاستئناف المرتبطان بالحرارة بشكل صحيح حيث يتم طرحهما من قيمة تحذير درجة حرارة القرص عند حساب درجة الحرارة المطلوبة
@@ -280,17 +264,15 @@ Version=الإصدار
 Versions Unraid %s, Plugin %s=الإصدارات: Unraid %1$s، البرنامج المساعد %2$s
 Waiting=في انتظار
 Waiting for=في انتظار
-Warning=تحذير
 Wednesday=الأربعاء
 Weekly=أسبوعيا
 Write Corrections to Parity=كتابة التصحيحات على التكافؤ
 Write current settings to syslog=اكتب الإعدادات الحالية لسجل النظام
 Yes.=نعم
 :parityProblemsPlus_check_plug:
-> عندما تنقر على **فحص**، يتم بدء فحص جزئي لذلك
-> سيغطي على الأقل نقاط البداية والنهاية التي حددتها. سيكون بمثابة فحص تصحيحي
-> إذا تم ضبط خيار **كتابة التصحيحات** على **نعم**، وتحقق من القراءة بخلاف ذلك.
-> لاحظ أن هذا الفحص سيتم تشغيله لمدة لا تقل عن دقيقة واحدة حتى إذا قمت بتحديد عدد صغير جدًا من القطاعات المراد فحصها.
+> **الفحص** يطلب فحصًا جزئيًا من قطاع البداية المحاذي حتى نقطة النهاية المحددة. اضبط **كتابة التصحيحات** على **نعم** لكتابة تصحيحات التكافؤ.
+>
+> بالإضافة إلى التحقق من البداية الأصلية قبل الحصول على الملكية والتحقق من التقدم خلال فترة المراقبة الجزئية. قد يجتاز الشيك المؤكد النهاية المطلوبة قبل أن يتمكن Plus من إيقافه.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Yes.=نعم
 :end
 
 :parity_tuning_plus_complete_plug:
-> إذا تم التعيين على **Yes**، فسيتم تلقائيًا بدء إيقاف تشغيل الخادم بشكل مرتب عند اكتمال عملية المصفوفة الحالية.
+> اضبط هذا الخيار على **Yes** لطلب إيقاف تشغيل سلس بعد انتهاء عملية الصفيف المتعقبة بنجاح. بالإضافة إلى انتظار النتيجة الأصلية المطابقة وحفظ السجل قبل التحذير من إيقاف التشغيل.
 >
-> من المحتمل أن يكون هذا الخيار مفيدًا فقط على الخادم الذي يتم إيقاف تشغيله في معظم الأوقات حيث يتم استخدامه لشيء مثل أغراض النسخ الاحتياطي. الفكرة هي أنه يمكنك بدء عملية المصفوفة (إما يدويًا أو عبر جدول زمني) ثم ترك الخادم ليتوقف عن العمل دون الحاجة إلى معرفة المدة التي ستستغرقها عملية المصفوفة حتى تكتمل.
+> بالإضافة إلى التحقق من الإعداد والتشغيل الأصلي مرة أخرى بعد التحذير. تمنع عملية جديدة أو إلغاء أو خطأ إيقاف التشغيل بشكل كامل.
 >
-> عندما يتم اكتشاف أنه تم تعيين هذا الخيار لديك وأن عملية المصفوفة قيد التقدم، فسيتم رفع إشعار بحدوث إيقاف التشغيل. كإجراء أمان، إذا تم تعيين هذا الخيار مبدئيًا في بداية عملية المصفوفة، ولكن لم يتم ضبطه قبل انتهائه، فسيتم إحباط إيقاف التشغيل.
->
->**تنبيه:** لم يتم إجراء أي فحص لمعرفة ما إذا كان هناك أي نشاط آخر قيد التشغيل على الخادم في وقت اكتمال عملية المصفوفة قبل بدء إيقاف التشغيل
+> **تنبيه:** لا يتحقق هذا الخيار من أحمال عمل الخادم الأخرى.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Yes.=نعم
 >
 > في التشغيل العادي، من المتوقع أن يكون الخيار **يوميًا** هو الخيار الذي يرغب معظم المستخدمين في استخدامه، لذا فإن هذا هو الخيار الافتراضي. هناك أيضًا خيار **أسبوعيًا** لأولئك الذين يقومون بعمليات فحص غير متكررة.
 >
-> لدعم المستخدمين الذين يبحثون عن ترددات أخرى، هناك خيار إعداد جداول **مخصصة** والتي ستسمح بجداول زمنية أكثر تعقيدًا لأوقات الإيقاف المؤقت والاستئناف. عند استخدام هذا الخيار، يتم منحك خيار تحديد الوقت الذي تستخدمه الأداة المساعدة Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>.
+> لدعم المستخدمين الذين يبحثون عن ترددات أخرى، هناك خيار إعداد جداول **مخصصة** والتي ستسمح بجداول زمنية أكثر تعقيدًا لأوقات الإيقاف المؤقت والاستئناف. عند استخدام هذا الخيار، يتم منحك خيار تحديد الوقت الذي يستخدمه Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> فائدة.
+>
+> يجب ألا تحدث تعبيرات الإيقاف المؤقت والاستئناف المخصصة مطلقًا في نفس الدقيقة.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Yes.=نعم
 :end
 
 :parity_tuning_plus_logging_plug:
-> التحكم في مستوى التفاصيل في الإدخالات. يمكن زيادة مستوى التفاصيل للمساعدة في تصحيح أي مشاكل قد تواجهها عند استخدام هذا البرنامج الإضافي.
+> **الأساسية** تقارير العمليات والأخطاء. **تصحيح** يضيف قرارات داخلية. يضيف **الاختبار** تشخيصات تفصيلية ويمكنه إنشاء رسائل متكررة.
 >
->يتم التعرف على الرسائل بواسطة هذا البرنامج المساعد من خلال حقيقة أنها تظهر على أنها قادمة من
->* **Parity Check Tuning Plus**
->* **Parity Check Tuning Plus Assistant**
->اعتمادًا على أي جزء من البرنامج المساعد قام بإنشاء الرسائل
->
->مع تعيين الخيار **أساسي**، لن يكون هناك سوى عدد صغير من الرسائل التي تشير إلى أن هذا المكون الإضافي قد اتخذ بعض الإجراءات أو تم اكتشاف حالة خطأ محتملة.  سيكون هذا ما يريده معظم المستخدمين في التشغيل العادي.
->
->سيؤدي تعيين هذا الخيار على **Debug** إلى كتابة إدخالات إضافية في سجل النظام والتي توفر المزيد من المعلومات حول ما يحدث عند تشغيل هذا المكون الإضافي. أنها تظهر كيفية بعض العمليات الداخلية لكيفية عمل البرنامج المساعد. يتم تعريف هذه الإدخالات الإضافية من خلال إضافة الكلمة **DEBUG** إلى بداية الرسائل. قد يرغب بعض المستخدمين (خاصة أولئك الذين لم يستخدموا هذا المكون الإضافي من قبل) في استخدامه لمعرفة المزيد من التفاصيل حول كيفية عمل هذا المكون الإضافي، ولكن من غير المتوقع أن يتم ترك هذا الخيار ممكنًا في التشغيل العادي.
->
->وأخيرًا، هناك إعداد إضافي **الاختبار** مخصص للاستخدام من قبل المطور فقط ولكن تم تركه هنا للراحة. وسوف يكتب المزيد من الرسائل المطولة إلى سجل النظام ولكن من غير المرجح أن تكون مثيرة للاهتمام (أو حتى ذات معنى) للمستخدم العادي.  ستتم إضافة الكلمة **TESTING** إلى بداية الرسائل في هذه الرسائل. يجب عليك تشغيل هذا المستوى من التسجيل فقط إذا طُلب منك ذلك، لأنه يمكن أن يملأ سجل النظام الخاص بك بسرعة إذا لم تكن حذرًا.
->
->نرحب بالتعليقات حول ما إذا كان الأمر يستحق تقديم أي خيار وسيط يقوم بإخراج رسائل نوع المعلومات حول نشاط المكونات الإضافية، مع حذف بعض التفاصيل ذات المستوى الأدنى التي تهدف إلى تشخيص أي مشكلات قد تتم مواجهتها أثناء تشغيل المكون الإضافي.
->
->إذا قمت بتعيين وضع الاختبار للتسجيل، فيمكنك اختيار المكان الذي تريد تسجيل رسائل السجل فيه. الإعداد الافتراضي هو سجل النظام القياسي وهذا هو الخيار الوحيد المسموح به في الوضع الأساسي. يتم الاحتفاظ بسجل النظام في ذاكرة الوصول العشوائي (RAM) لذا لا يتسبب في عمليات الكتابة المفرطة على محرك الأقراص المحمول.
->لتسهيل تصحيح الأخطاء، يمكنك في وضع الاختبار تسجيل الرسائل على محرك الأقراص المحمول إما بدلاً من سجل النظام أو بالإضافة إلى سجل النظام. سيتم تخزين ملف parity.check.tuning.plus.log الناتج في مجلد البرنامج الإضافي على محرك الأقراص المحمول، وسيساعد توفير هذا الملف للمطور في تشخيص أي سلوك غير متوقع تواجهه.
+> يتم الاحتفاظ بسجل النظام في ذاكرة الوصول العشوائي (RAM). يمكن للاختبار أيضًا كتابة سجل فلاش في دليل البرنامج المساعد. بالإضافة إلى تدوير هذا السجل بسرعة 4 ميجابايت والاحتفاظ بسجل سابق واحد. استخدم تسجيل الفلاش فقط أثناء جمع التشخيصات.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Yes.=نعم
 :end
 
 :parity_tuning_plus_manual_plug:
-> عمليات التحقق اليدوية هي تلك التي بدأتها عبر زر **التحقق** في علامة التبويب الرئيسية.
+> تبدأ عمليات الفحص اليدوي عند النقر فوق **التحقق** في علامة التبويب الرئيسية. اضبط هذا الخيار على **Yes** للسماح لـ Plus بإيقاف عمليات التحقق اليدوية مؤقتًا واستئنافها عند حدود الزيادة التي تم تكوينها.
 >
-> اضبط هذا على **نعم** إذا كنت تريد أيضًا تشغيل عمليات التحقق التي بدأت يدويًا بزيادات؟
->
-> من المحتمل جدًا أنك تريد تشغيل هذا الفحص حتى اكتماله دون انقطاع، وإذا كان الأمر كذلك، فاترك هذا الخيار مضبوطًا على **لا**.
-> مع تعيين هذا الخيار على **نعم**، إذا قمت ببدء التحقق يدويًا من الصفحة الرئيسية ثم أوقفت الفحص مؤقتًا يدويًا، فسيؤدي ذلك إلى تشغيل الفحص بزيادات بين الأوقات المجدولة حتى اكتمال الفحص.
+> إذا قمت بإيقاف عملية التحقق مؤقتًا بنفسك، فستظل متوقفة مؤقتًا حتى تستأنفها بشكل صريح. لا يمكن لتغيير الجدول الزمني أو محركات الأقراص الأكثر برودة أو نهاية مهمة في الخلفية تحرير الإيقاف المؤقت اليدوي.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Yes.=نعم
 
 aborted=تم إحباطه
 action=عمل
-already paused=تم إيقافه مؤقتًا بالفعل
-already running=قيد التشغيل بالفعل
 appears there is a running array operation but no Progress file yet created=يبدو أن هناك عملية صفيف قيد التشغيل ولكن لم يتم إنشاء ملف تقدم بعد
 appears to be a regular scheduled check=يبدو أنه فحص مجدول منتظم
 appears to be an unclean shutdown=يبدو أن الاغلاق غير نظيف
@@ -596,48 +559,35 @@ appears to be manual parity check=يبدو أن التحقق من التكافؤ
 appears to be marked as automatic parity check=يبدو أنه تم وضع علامة عليه كفحص تكافؤ تلقائي
 appears to be marked as scheduled parity check=يبدو أنه تم وضع علامة عليه كفحص تكافؤ مجدول
 appears to be partial parity check=يبدو أن التحقق من التكافؤ جزئي
-array drives=محركات الصفيف
 automatic=تلقائي
 backup=نسخة احتياطية
 below critical disk temperature threshold=أقل من عتبة درجة حرارة القرص الحرجة
 below warning disk temperature threshold=أقل من عتبة درجة حرارة قرص التحذير
 canceled=تم الإلغاء
 completed=اكتمل
-cool=رائع
-critical=حرجة
 day=يوم
 detected=تم الكشف عنها
 detected that mdcmd had been called from %s with command %s=تم اكتشاف أنه تم استدعاء mdcmd من %1$s بالأمر %2$s
-disabled=معطل
 does not appear to be an unclean shutdown=لا يبدو أن الاغلاق غير نظيف
-drive temperature limits=حدود درجة حرارة القيادة
 entry in %s format=الإدخال بتنسيق %1$s
 errors=أخطاء
 exit code=رمز الخروج
 finished=انتهى
-global temperature limits=حدود درجات الحرارة العالمية
-hot=حار
 hr=ساعة
-idle=خامل
 manual=دليل
 min=دقيقة
-minute=دقيقة
 mover=المحرك
 no action taken as appears restart outstanding=لم يتم اتخاذ أي إجراء كما يبدو إعادة التشغيل معلقة
 no array operation in progress=لا توجد عملية صفيف قيد التقدم
 not a parity check so always treat it as an automatic operation=ليس فحصًا للتكافؤ، لذا تعامل معه دائمًا على أنه عملية تلقائية
 operation was paused when reboot initiated so pause it immediately=تم إيقاف العملية مؤقتًا عند بدء إعادة التشغيل، لذا قم بإيقافها مؤقتًا على الفور
-past size=الحجم الماضي
 paused=متوقف مؤقتا
 percent=بالمائة
-plugin temperature settings=إعدادات درجة الحرارة البرنامج المساعد
 running=تشغيل
 scheduled=المقرر
 sec=ثانية
 sector=القطاع
-spundown=spundown
 trigger unknown - assume manual=الزناد غير معروف - افترض يدويًا
 unknown=غير معروف
 using scheduled mode of %s=باستخدام الوضع المجدول لـ %1$s
-warm=دافئ
 where action is one of=حيث العمل هو واحد من

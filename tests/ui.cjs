@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
+const validation = require('./fixtures/validation-cases.json');
 
 async function main() {
   const root = path.resolve(__dirname, '..');
@@ -31,6 +32,8 @@ async function main() {
         assert.equal(await page.locator('[data-pct-help="parity_tuning_plus_docker_plug"],[data-pct-help="parity_tuning_plus_dockerlist_plug"]').count(),0,'Retired Docker help must not be rendered');
         assert.equal(await page.evaluate(()=>typeof DockerListSet),'undefined');
         if (item.locale==='en_US' && item.kind==='settings') {
+          const cronResults = await page.evaluate(values => values.map(value => normalizedCron(value)), validation.cron.map(row => row[0]));
+          assert.deepEqual(cronResults, validation.cron.map(row => row[1]), 'Browser cron syntax matches the server fixture');
           const historyCalls=await page.evaluate(()=>{
             const calls=[];
             window.openChanges=(...args)=>calls.push(['changes',...args]);
@@ -169,6 +172,20 @@ async function main() {
           assert.equal(request.parityProblemPlusStartPercent,'10');
           assert.equal(request.parityProblemPlusEndPercent,'20');
           assert.equal(request.parityProblemPlusCorrect,'0');
+          const rangeResults = await page.evaluate(cases => {
+            const form = document.getElementById('parityProblemPlusPage');
+            return cases.map(([type,first,last,correct]) => {
+              const suffix = type === 'sector' ? 'Sector' : 'Percent';
+              form.parityProblemPlusType.value = type;
+              form['parityProblemPlusStart' + suffix].value = first;
+              form['parityProblemPlusEnd' + suffix].value = last;
+              form.parityProblemPlusCorrect.value = correct;
+              if (!checkStartEnd(form)) return false;
+              return form.querySelector('.pct-range-preview').textContent.match(/\d+/g).map(Number);
+            });
+          }, validation.partial);
+          assert.deepEqual(rangeResults, validation.partial.map(row => row[4]), 'Browser Assistant bounds match the server fixture');
+          await page.locator('select[name="parityProblemPlusCorrect"]').selectOption('0');
         }
         await page.locator('[name="parityProblemPlusEndPercent"]').fill('101');
         assert.equal(await page.evaluate(()=>checkStartEnd(document.getElementById('parityProblemPlusPage'),true)),false);

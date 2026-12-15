@@ -2,6 +2,22 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright 2026 alexphillips-dev.
 
+function pctScheduleNow($timestamp = null) {
+    // Unraid points localtime to its configured zone. PHP CLI can have a different default.
+    $zoneDirectory = '/usr/share/zoneinfo/';
+    $localtime = realpath('/etc/localtime');
+    $zone = date_default_timezone_get();
+    if (is_string($localtime) && strpos($localtime, $zoneDirectory) === 0) {
+        $zone = substr($localtime, strlen($zoneDirectory));
+    }
+    try {
+        $timezone = new DateTimeZone($zone);
+    } catch (Exception $error) {
+        $timezone = new DateTimeZone(date_default_timezone_get());
+    }
+    return (new DateTimeImmutable('@' . ($timestamp ?? time())))->setTimezone($timezone);
+}
+
 function pctScheduleTypes(array $config) {
     $types = ['Scheduled', 'Manual', 'Automatic', 'Recon', 'Clear'];
     return array_values(array_filter($types, static function ($type) use ($config) {
@@ -9,7 +25,7 @@ function pctScheduleTypes(array $config) {
     }));
 }
 
-function pctScheduleEdges(array $config) {
+function pctScheduleEdges(array $config, $rejectOverlap = true) {
     $mode = $config['parityTuningPlusFrequency'] ?? '0';
     $result = [];
     foreach (['Resume', 'Pause'] as $edge) {
@@ -31,7 +47,7 @@ function pctScheduleEdges(array $config) {
         if ($normalized === false) return false;
         $result[strtolower($edge)] = $normalized;
     }
-    return $result['pause'] === $result['resume'] ? false : $result;
+    return $rejectOverlap && pctCronSchedulesOverlap($result['pause'], $result['resume']) ? false : $result;
 }
 
 function pctScheduleWindowOpen(array $config, $customOpen, $weekday, $hours, $minutes) {
@@ -62,37 +78,96 @@ function pctCronValues($field, $minimum, $maximum) {
     return $values;
 }
 
+function pctCronFields($expression) {
+    $fields = array_map(static function ($field, $bounds) {
+        return pctCronValues($field, $bounds[0], $bounds[1]);
+    }, explode(' ', $expression), pctCronGrammar()['bounds']);
+    if (isset($fields[4][7])) $fields[4][0] = true;
+    unset($fields[4][7]);
+    return $fields;
+}
+
+function pctCronMatchesDate(array $fields, $month, $day, $weekday) {
+    [, , $days, $months, $weekdays] = $fields;
+    if (!isset($months[$month])) return false;
+    $dom = isset($days[$day]);
+    $dow = isset($weekdays[$weekday]);
+    return count($days) === 31 || count($weekdays) === 7 ? $dom && $dow : $dom || $dow;
+}
+
+// Use the same date semantics in preview and on cron daemons that interpret mixed day fields differently.
+function pctCronJobExpressions($expression) {
+    $parts = explode(' ', $expression);
+    [, , $days, , $weekdays] = pctCronFields($expression);
+    $parts[2] = count($days) === 31 ? '*' : str_replace('*/', '1-31/', $parts[2]);
+    if (count($weekdays) === 7) {
+        $parts[4] = '*';
+    } else {
+        ksort($weekdays, SORT_NUMERIC);
+        $parts[4] = implode(',', array_keys($weekdays));
+    }
+    if ($parts[2] === '*' || $parts[4] === '*') return [implode(' ', $parts)];
+    $dayOfMonth = $parts;
+    $dayOfMonth[4] = '*';
+    $parts[2] = '*';
+    return [implode(' ', $dayOfMonth), implode(' ', $parts)];
+}
+
+function pctCronSchedulesOverlap($first, $second) {
+    $a = pctCronFields($first);
+    $b = pctCronFields($second);
+    if (!array_intersect_key($a[0], $b[0]) || !array_intersect_key($a[1], $b[1])) return false;
+    $monthLengths = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    // Every valid month/day can occur on every weekday over the Gregorian cycle.
+    foreach (array_keys(array_intersect_key($a[3], $b[3])) as $month) {
+        for ($day = 1; $day <= $monthLengths[$month - 1]; $day++) {
+            for ($weekday = 0; $weekday < 7; $weekday++) {
+                if (pctCronMatchesDate($a, $month, $day, $weekday) && pctCronMatchesDate($b, $month, $day, $weekday)) return true;
+            }
+        }
+    }
+    return false;
+}
+
 /** Expand normalized cron fields into upcoming server-local clock occurrences. */
-function pctCronOccurrences($expression, DateTimeImmutable $now, $limit) {
-    [$minute, $hour, $day, $month, $weekday] = explode(' ', $expression);
-    $minutes = pctCronValues($minute, 0, 59);
-    $hours = pctCronValues($hour, 0, 23);
-    $days = pctCronValues($day, 1, 31);
-    $months = pctCronValues($month, 1, 12);
-    $weekdays = pctCronValues($weekday, 0, 7);
-    if (isset($weekdays[7])) $weekdays[0] = true;
-    $allDays = count($days) === 31;
-    $allWeekdays = count(array_intersect_key($weekdays, array_fill(0, 7, true))) === 7;
+function pctCronOccurrences($expression, DateTimeImmutable $now, $limit, $past = false) {
+    $fields = pctCronFields($expression);
+    $hours = array_keys($fields[1]);
+    $minutes = array_keys($fields[0]);
+    $direction = $past ? '-' : '+';
+    if ($past) {
+        $hours = array_reverse($hours);
+        $minutes = array_reverse($minutes);
+    }
     $cursor = $now->setTime(12, 0);
-    $end = $cursor->modify('+5 years');
+    $end = $cursor->modify($direction.'8 years');
     $times = [];
     // A rare expression can skip years. The horizon includes a full ordinary leap-year cycle.
-    for (; $cursor < $end; $cursor = $cursor->modify('+1 day')) {
-        if (!isset($months[(int)$cursor->format('n')])) continue;
-        $dom = isset($days[(int)$cursor->format('j')]);
-        $dow = isset($weekdays[(int)$cursor->format('w')]);
-        if ($allDays || $allWeekdays ? (!$dom || !$dow) : (!$dom && !$dow)) continue;
-        foreach (array_keys($hours) as $h) {
-            foreach (array_keys($minutes) as $m) {
+    for (; $past ? $cursor > $end : $cursor < $end; $cursor = $cursor->modify($direction.'1 day')) {
+        if (!pctCronMatchesDate($fields, (int)$cursor->format('n'), (int)$cursor->format('j'), (int)$cursor->format('w'))) continue;
+        foreach ($hours as $h) {
+            foreach ($minutes as $m) {
                 $time = $cursor->setTime($h, $m);
                 // A skipped local clock time should not be displayed as a different time.
-                if ($time <= $now || (int)$time->format('G') !== $h || (int)$time->format('i') !== $m) continue;
+                if (($past ? $time > $now : $time <= $now) || (int)$time->format('G') !== $h || (int)$time->format('i') !== $m) continue;
                 $times[] = $time->getTimestamp();
                 if (count($times) >= $limit) return $times;
             }
         }
     }
     return $times;
+}
+
+function pctLatestScheduleEdge(array $config, DateTimeImmutable $now) {
+    $edges = pctScheduleEdges($config, false);
+    if ($edges === false) return null;
+    $last = null;
+    // An already-saved overlapping schedule closes the window on a tie.
+    foreach ($edges as $edge => $expression) {
+        $times = pctCronOccurrences($expression, $now, 1, true);
+        if ($times && (!$last || $times[0] >= $last['at'])) $last = ['edge' => $edge, 'at' => $times[0]];
+    }
+    return $last;
 }
 
 function pctSchedulePreview(array $config, $nativeCumulative, DateTimeImmutable $now) {
@@ -148,6 +223,8 @@ function pctSettingsInput(array $request, array $defaults, array $candidate) {
         }
         $settings[$key] = $value;
     }
+    $effective = array_replace($candidate, $settings);
+    if (($effective['parityTuningPlusHeat'] ?? '0') === '1' && !pctHeatOffsetsValid($effective)) return false;
     return $settings ?: false;
 }
 

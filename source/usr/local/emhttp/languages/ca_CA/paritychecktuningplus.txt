@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$s Cancel·lat
-%s cancel request sent %s=%1$s cancel·la la sol·licitud enviada %2$s
 %s no longer running=%1$s ja no funciona
 %s running=%1$s corrent
 %s started=%1$s va començar
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=Acció
 Aligned start sector=Sector inicial alineat
 All=Tots
-All array drives below temperature threshold for a Pause=Totes les unitats de matriu per sota del llindar de temperatura per a una pausa
 Analyze results from an array operation=Analitzar els resultats d'una operació de matriu
 Appears to be a %s array operation=Sembla ser una operació de matriu %1$s
 Apply=Aplicar
@@ -27,9 +25,6 @@ Array must be started to use this assistant=S'ha d'iniciar Array per utilitzar a
 Array not yet started=La matriu encara no s'ha iniciat
 Array operation completed=S'ha completat l'operació de matriu
 Array operation not resumed - outside increment window=L'operació de la matriu no es va reprendre - fora de la finestra d'increment
-Array operation paused but drives not cooled enough to resume=El funcionament de la matriu s'ha aturat, però les unitats no s'han refredat prou per reprendre
-Array operation paused but not for temperature related reason=El funcionament de la matriu s'ha aturat, però no per motius relacionats amb la temperatura
-Array operation paused with some drives still too hot to resume=L'operació de la matriu s'ha aturat amb algunes unitats encara massa calentes per reprendre
 Array operation restarted=S'ha reiniciat l'operació de la matriu
 Array operation will not be restarted=L'operació de la matriu no es reiniciarà
 Array shutdown=Tancament de la matriu
@@ -56,10 +51,8 @@ Command Line was=La línia d'ordres era
 Completed partial check %s=Comprovació parcial completada (%1$s)
 Configuration=Configuració
 Correcting=Correcció
-Created cron entry for %s interval monitoring=S'ha creat l'entrada cron per al control d'interval %1$s
-Created cron entry for scheduled pause and resume=S'ha creat l'entrada cron per a la pausa i el reinici programats
-Critical=Crític
 Custom=Personalitzat
+Custom Pause and Resume schedules must never occur in the same minute=Els programes de pausa i reinici personalitzats no s'han de produir mai en el mateix minut.
 Daily=Diàriament
 Data-Rebuild=Reconstrucció de dades
 Date=Data
@@ -89,6 +82,7 @@ End point for check=Punt final per a la comprovació
 Error=Error
 Error in custom entry=Error en l'entrada personalitzada
 Errors=Errors
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=El registre de flaix augmenta les escriptures a la unitat flaix. A més, manté el registre actual i un registre girat. Utilitzeu el registre flash només mentre reculleu diagnòstics.
 Flash only=Només flash
 Following drives overheated=Les unitats següents s'han sobreescalfat
 Friday=divendres
@@ -108,7 +102,6 @@ Last Assistant result=Últim resultat de l'Assistent
 Last observed sector=Últim sector observat
 Last restart=Últim reinici
 Loading schedule preview=S'està carregant la vista prèvia de la programació
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=El registre a la unitat flaix pot provocar moltes escriptures addicionals, per la qual cosa escurçarà la seva vida útil. No deixeu aquesta informació activa si no us interessa aquesta informació. ATENCIÓ: De moment no hi ha cap mecanisme per evitar que aquest fitxer creixi per sempre, de manera que depèn de vostè gestionar-lo manualment.
 Manual=Manual
 Manual pause=Pausa manual
 Manually paused=Pausa manualment
@@ -116,6 +109,8 @@ Manually resumed=Reprèn manualment
 Method used to specify start and stop points=Mètode utilitzat per especificar els punts d'inici i de parada
 Monday=dilluns
 Native array state unavailable=Estat de la matriu nativa no disponible
+Native command did not reach the requested state=La comanda nativa no ha arribat a l'estat sol·licitat
+Native start accepted, awaiting confirmation=S'ha acceptat l'inici natiu, a l'espera de confirmació
 Next scheduled window=Següent finestra programada
 No.=No
 No Parity disk present=No hi ha disc de paritat
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=Només es pot iniciar
 Only able to start a Read-Check due to number of disabled drives=Només es pot iniciar una comprovació de lectura a causa del nombre de unitats desactivades
 Option not currently recognized=Opció no reconeguda actualment
 Outcome=Resultat
-Outside increment scheguled time=Increment fora del temps programat
 Outside the increment window=Fora de la finestra d'increment
 Outside time slot for running operation type=Franja horària fora del tipus d'operació en execució
-Outside times for increments so not resuming=Fora d'horaris per increments així que no es reprèn
 PAUSED=EN PAUSA
 Parity Check=Comprovació de paritat
 Parity Check Tuning Plus logging=Parity Check Tuning Plus registre
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=Posa en pausa les
 Pause array operations while mover running=Posa en pausa les operacions de la matriu mentre s'executa el motor
 Pause owner=Posa en pausa el propietari
 Pause owner unavailable=Posa en pausa el propietari no disponible
-Pause request=Sol·licitud de pausa
 Paused=En pausa
 Pausing Automatic parity check configured=S'està posant en pausa la comprovació de paritat automàtica configurada
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=Posar en pausa una comprovació de paritat automàtica després d'un tancament no net s'allarga el temps abans que podeu estar segur que la paritat encara és vàlida, de manera que és probable que la recuperació d'un disc desactivat funcioni sense corrupció ni pèrdua de dades.  Utilitzeu aquesta opció només si no us podeu permetre la penalització de rendiment d'aquestes comprovacions durant l'hora de màxima audiència.
@@ -198,8 +190,6 @@ Resume %s=Currículum %1$s
 Resume a paused array operation=Reprèn una operació de matriu en pausa
 Resume an array operation at=Reprèn una operació de matriu a
 Resume array operations on next array start=Reprèn les operacions de la matriu al proper inici de la matriu
-Resume ignored as paused because background task running=Reprendre s'ha ignorat com a aturat perquè la tasca en segon pla s'està executant
-Resume request=Sol·licitud de currículum vitae
 Resumed=Es va reprendre
 Runtime=Temps d'execució
 Saturday=dissabte
@@ -220,7 +210,6 @@ Settings reset to default values=La configuració es restableix als valors prede
 Settings saved and schedule activated=Configuració desada i programació activada
 Show Sector Numbers=Mostra els números de sector
 Show the status of a running parity check=Mostra l'estat d'una comprovació de paritat en curs
-Shutdown=Tancament
 Shutdown aborted=L'apagament s'ha avortat
 Shutdown server at=Apagueu el servidor a
 Shutdown server when array operation completes=Tanqueu el servidor quan finalitzi l'operació de la matriu
@@ -232,25 +221,20 @@ Start a correcting parity check=Inicieu una comprovació de paritat de correcci�
 Start a non-correcting parity check=Inicieu una comprovació de paritat sense correcció
 Start a parity check with scheduled settings=Inicieu una comprovació de paritat amb la configuració programada
 Start a partial parity check=Inicieu una comprovació de paritat parcial
-Start array issued via Command Line=Array d'inici emès mitjançant la línia d'ordres
 Start point for check=Punt d'inici per a la comprovació
 Start the array=Inicieu la matriu
 Start the array and wait for other array operations to finish=Inicieu la matriu i espereu que finalitzin altres operacions de matriu
 Starting Shutdown=S'està iniciant l'apagada
 Status=Estat
-Stop array issued via Command Line=Atura la matriu emesa mitjançant la línia d'ordres
 Stop the array=Atura la matriu
 Sunday=diumenge
-Suppressed built-in %s started notification=S'ha suprimit la notificació d'inici %1$s integrada
 Syslog and Flash=Syslog i Flash
 Syslog only=Només Syslog
 System crashed=El sistema ha fallat
 Temperature=Temperatura
 Temperature Pause and Resume=Pausa i reinici de la temperatura?
-Temperature monitoring switched off=Control de temperatura desactivat
 Testing=Prova
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=El mode de prova normalment només l'utilitza l'autor del connector o quan recopila proves d'un error sospitós al connector. El mode de prova és molt detallat i genera moltes entrades de registre addicionals, de manera que no voleu que estigui activat tret que sigui realment necessari.
-The Pause and Resume custom times cannot be identical=Els temps personalitzats de Pausa i Reprèn no poden ser idèntics.
 The Pause and Resume times cannot be identical=Els temps de pausa i reinici no poden ser idèntics.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Els temps de pausa i reinici donarien una durada d'increment de més de 12 hores, cosa inusual.  Esteu segur que aquests són el camí correcte?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=El valor de resum ha de ser més gran que el de Pausa perquè la Pausa i la Reprendre relacionades amb la calor funcionin correctament, ja que totes dues es resten del valor d'avís de temperatura del disc quan es calcula la temperatura desitjada.
@@ -280,17 +264,15 @@ Version=Versió
 Versions Unraid %s, Plugin %s=Versions: Unraid %1$s, connector %2$s
 Waiting=Esperant
 Waiting for=Esperant
-Warning=Avís
 Wednesday=dimecres
 Weekly=Setmanalment
 Write Corrections to Parity=Escriu correccions a la paritat
 Write current settings to syslog=Escriu la configuració actual al syslog
 Yes.=Sí
 :parityProblemsPlus_check_plug:
-> Quan feu clic a **Comprova**, s'inicia una comprovació parcial
-> cobrirà almenys els punts inicial i final que hàgiu especificat. Serà un control de correcció
-> si l'opció per a **Escriure correccions** està establerta en **Sí**, i una comprovació de lectura en cas contrari.
-> Tingueu en compte que aquesta comprovació s'executarà durant un mínim d'1 minut, fins i tot si especifiqueu un nombre molt reduït de sectors a comprovar.
+> **Check** sol·licita una comprovació parcial des del sector inicial alineat fins al punt final especificat. Estableix **Escriure correccions** a **Sí** per escriure correccions de paritat.
+>
+> Plus verifica l'inici natiu abans de prendre'n possessió i comprova el progrés a l'interval del monitor parcial. Un xec confirmat pot passar el final sol·licitat abans que Plus pugui aturar-lo.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Això pot ser molt més ràpid que haver d'executar una comprovació de paritat 
 :end
 
 :parity_tuning_plus_complete_plug:
-> Si s'estableix a **Sí**, s'inicia automàticament un apagat ordenat del servidor quan finalitzi l'operació actual de la matriu.
+> Estableix aquesta opció a **Sí** per sol·licitar un tancament elegant després que l'operació de la matriu de seguiment finalitzi correctament. A més, espera el resultat natiu coincident i desa l'historial abans que avisi de l'aturada.
 >
-> És probable que aquesta opció només s'utilitzi en un servidor que estigui apagat la majoria del temps, ja que s'utilitza amb finalitats de còpia de seguretat. La idea és que podeu iniciar l'operació de la matriu (ja sigui manualment o mitjançant una programació) i després deixar que el servidor s'apaga sense haver de saber quant de temps trigarà a completar-se l'operació de la matriu.
+> A més, torna a comprovar la configuració i el funcionament natiu després de l'avís. Una nova operació, una cancel·lació o un error impedeixen l'aturada final.
 >
-> Quan es detecta que teniu aquesta opció configurada i hi ha una operació de matriu en curs, apareixerà una notificació que es produirà l'aturada. Com a mesura de seguretat, si aquesta opció s'estableix inicialment a l'inici de l'operació de la matriu, però està desactivada abans d'acabar, l'apagada s'avortarà.
->
->**ATENCIÓ:** No es fa cap comprovació per veure si hi ha cap altra activitat en execució al servidor en el moment en què es completa l'operació de la matriu abans que s'iniciï l'apagada
+> **ATENCIÓ:** Aquesta opció no comprova si hi ha altres càrregues de treball del servidor.
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Això pot ser molt més ràpid que haver d'executar una comprovació de paritat 
 >
 > En funcionament normal, s'espera que l'opció **Diari** sigui la que la majoria dels usuaris voldran utilitzar, de manera que aquesta és la predeterminada. També hi ha una opció **Semanal** per a aquells que fan controls poc freqüents.
 >
-> Per donar suport als usuaris que cerquin altres freqüències, hi ha l'opció de configurar programes **personalitzats** que permetran programes més complicats per als temps de pausa i reinici. Quan utilitzeu aquesta opció, teniu l'opció d'especificar l'hora utilitzada per la utilitat Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a>.
+> Per donar suport als usuaris que cerquin altres freqüències, hi ha l'opció de configurar programes **personalitzats** que permetran programes més complicats per als temps de pausa i reinici. Quan utilitzeu aquesta opció, teniu l'opció d'especificar l'hora utilitzada per Linux <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">crontab</a> utilitat.
+>
+> Les expressions de pausa i reprèn personalitzades no s'han de produir mai en el mateix minut.
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Això pot ser molt més ràpid que haver d'executar una comprovació de paritat 
 :end
 
 :parity_tuning_plus_logging_plug:
-> Controlar el nivell de detall de les entrades. El nivell de detall es pot augmentar per ajudar a depurar qualsevol problema que es pugui trobar amb aquest connector.
+> **Bàsic** informa d'operacions i errors. **Depuració** afegeix decisions internes. **Proves** afegeix diagnòstics detallats i pot generar missatges freqüents.
 >
->Els missatges d'aquest connector s'identifiquen pel fet que es mostren com a provinents
->* **Parity Check Tuning Plus**
->* **Parity Check Tuning Plus Assistant**
->depenent de quina part del connector ha generat els missatges
->
->Amb l'opció **Bàsica** establerta, només hi haurà un petit nombre de missatges que indiquen que aquest connector ha fet alguna acció o s'ha detectat una possible condició d'error.  Això serà el que volen la majoria dels usuaris en un funcionament normal.
->
->Si estableixes aquesta opció a **Debug**, s'escriuran entrades addicionals al syslog que proporcionen més informació sobre què passa quan s'executa aquest connector. Mostren com funciona part del funcionament intern del complement. Aquestes entrades addicionals s'identifiquen pel fet que tindran la paraula **DEBUG** afegit a l'inici dels missatges. Alguns usuaris (especialment aquells que no han fet servir aquest connector abans) poden voler utilitzar-lo per veure més detalls sobre com funciona aquest connector, però no s'espera que aquesta opció es deixi activada en funcionament normal.
->
->Finalment, hi ha una configuració addicional de **Proves** que només està pensada per a l'ús del desenvolupador, però que es deixa aquí per comoditat. Escriurà missatges encara més detallats al syslog, però és probable que no siguin interessants (o fins i tot significatius) per a l'usuari mitjà.  Aquests missatges tindran la paraula **PROVES** afegit a l'inici dels missatges. Només hauríeu d'executar aquest nivell de registre si us han demanat, ja que pot omplir ràpidament el vostre syslog si no aneu amb compte.
->
->Els comentaris són benvinguts sobre si val la pena introduir alguna opció intermèdia que entri missatges de tipus d'informació sobre l'activitat dels connectors, alhora que s'omet alguns dels detalls de nivell inferior que tenen com a objectiu diagnosticar qualsevol problema que es pugui trobar mentre s'executa el connector.
->
->Si teniu configurat el mode de prova per al registre, podeu triar on voleu que s'enregistrin els missatges de registre. El valor predeterminat és el syslog estàndard del sistema i aquesta és l'única opció permesa en el mode bàsic. El syslog es manté a la memòria RAM, de manera que no provoca escriptures excessives a la unitat flaix.
->Per facilitar els problemes de depuració, en mode de prova, podeu registrar els missatges a la unitat flaix en comptes del syslog o a més del syslog. El fitxer parity.check.tuning.plus.log resultant s'emmagatzemarà a la carpeta del connector a la unitat flaix i proporcionar aquest fitxer al desenvolupador us ajudarà a diagnosticar qualsevol comportament inesperat que trobeu.
+> El registre del sistema es manté a la memòria RAM. Les proves també poden escriure un registre flash al directori del connector. A més, gira aquest registre a 4 MiB i manté un registre anterior. Utilitzeu el registre flash només mentre reculleu diagnòstics.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Això pot ser molt més ràpid que haver d'executar una comprovació de paritat 
 :end
 
 :parity_tuning_plus_manual_plug:
-> Les comprovacions manuals són les que heu iniciat mitjançant el botó **Comprova** de la pestanya Principal.
+> Les comprovacions manuals comencen quan feu clic a **Comprova** a la pestanya Principal. Estableix aquesta opció a **Sí** per permetre que Plus faci una pausa i reprèn les comprovacions manuals als límits d'increment configurats.
 >
-> Definiu-ho a **Sí** si voleu que les comprovacions que s'inicien manualment també s'executin per increments?
->
-> És molt probable que vulgueu que aquesta comprovació es completi sense interrupcions i, si és així, deixeu aquesta opció establerta a **No**.
-> Amb aquesta opció establerta a **Sí**, aleshores, si inicieu manualment una comprovació des de la pàgina principal i, a continuació, poseu en pausa la comprovació manualment, això farà que la comprovació s'executi per increments entre les hores programades fins que finalitzi la comprovació.
+> Si poseu en pausa la comprovació, es mantindrà en pausa fins que la reinicieu explícitament. Un canvi de programació, unitats més fresques o el final d'una tasca en segon pla no poden alliberar la pausa manual.
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Això pot ser molt més ràpid que haver d'executar una comprovació de paritat 
 
 aborted=avortat
 action=acció
-already paused=ja en pausa
-already running=ja en marxa
 appears there is a running array operation but no Progress file yet created=sembla que hi ha una operació de matriu en execució, però encara no s'ha creat cap fitxer de progrés
 appears to be a regular scheduled check=sembla ser un control programat regular
 appears to be an unclean shutdown=sembla ser un tancament brut
@@ -596,48 +559,35 @@ appears to be manual parity check=sembla ser una comprovació de paritat manual
 appears to be marked as automatic parity check=sembla que està marcat com a comprovació automàtica de paritat
 appears to be marked as scheduled parity check=sembla que està marcat com a comprovació de paritat programada
 appears to be partial parity check=sembla ser una comprovació de paritat parcial
-array drives=unitats de matriu
 automatic=automàtic
 backup=còpia de seguretat
 below critical disk temperature threshold=per sota del llindar de temperatura crític del disc
 below warning disk temperature threshold=per sota del llindar de temperatura del disc d'avís
 canceled=cancel·lat
 completed=completat
-cool=fresc
-critical=crític
 day=dia
 detected=detectat
 detected that mdcmd had been called from %s with command %s=va detectar que mdcmd s'havia cridat des de %1$s amb l'ordre %2$s
-disabled=discapacitat
 does not appear to be an unclean shutdown=no sembla ser un tancament brut
-drive temperature limits=límits de temperatura de la unitat
 entry in %s format=entrada en format %1$s
 errors=errors
 exit code=codi de sortida
 finished=acabat
-global temperature limits=límits de temperatura global
-hot=calenta
 hr=h
-idle=inactiu
 manual=manual
 min=min
-minute=minut
 mover=mover
 no action taken as appears restart outstanding=no s'ha fet cap acció ja que sembla que el reinici està pendent
 no array operation in progress=no hi ha cap operació de matriu en curs
 not a parity check so always treat it as an automatic operation=no és una comprovació de paritat, així que sempre ho tracteu com una operació automàtica
 operation was paused when reboot initiated so pause it immediately=L'operació es va aturar quan es va iniciar el reinici, així que poseu-la en pausa immediatament
-past size=mida passada
 paused=en pausa
 percent=per cent
-plugin temperature settings=configuració de temperatura del connector
 running=corrent
 scheduled=programat
 sec=sec
 sector=sector
-spundown=filat
 trigger unknown - assume manual=activador desconegut: suposar manual
 unknown=desconegut
 using scheduled mode of %s=utilitzant el mode programat de %1$s
-warm=càlid
 where action is one of=on l'acció n'és una

@@ -1,6 +1,6 @@
 # Parity history
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.05.03**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
 
 The History view merges native `/boot/config/parity-checks.log` records with Plus completion annotations kept in the plugin state directory. Unraid retains ownership of its log and can append to it independently. The view incorporates prior extended history layouts and hides a precisely matched restart cancellation. The renderer exposes operation, date, size, runtime, speed, status, and errors, with elapsed-time/increment columns when extended layouts are handled.
 
@@ -26,10 +26,12 @@ The renderer is integrated through a native hook with a Plus-owned backup. See [
 
 Preserve relevant shared history rows and Plus progress information before refreshing, reinstalling, or removing files. Include starts, pauses, resumes, completion/cancellation, reboots, disk-assignment changes, and language changes.
 
-Analysis reconciles state and can update shared history or interact with completion policy. The `analyze` CLI command is not a read-only viewer.
+The `analyze` CLI command saves eligible completion annotations and can apply completion shutdown policy. The History page is read-only.
 
 ## Input and accounting safeguards
 
 Supported five- through ten-field rows remain readable together. Very old four-field rows are ignored. Malformed duration/size/date rows are skipped, and displayed text is escaped. Duplicate pause/stop/restart observations count each kernel segment only once; duplicate resume observations do not add increments. The initial correction policy is retained if terminal metadata clears its flag. Corrupt progress is preserved for diagnosis and cannot take ownership of native finish notifications.
 
 Valid older progress annotations remain compatible. Partial-check diagnostic records are kept separate from full-check history even if a running marker has been lost: analysis saves those records for diagnosis without claiming a full-array completion or invoking completion shutdown.
+
+If Plus cannot save a verified completion, it retains the journal for automatic retry. A later run can use its own journal while the earlier confirmed result waits for History persistence.

@@ -82,6 +82,14 @@ class Package(unittest.TestCase):
                 member.mode,member.uid,member.gid,member.type=mode,uid,gid,kind
                 with self.assertRaises(ValueError):validate_members([member])
 
+    def test_archive_member_names_have_one_canonical_entry_each(self):
+        name=f'usr/local/emhttp/plugins/{PLUGIN}/default.cfg'
+        file=tarfile.TarInfo(name)
+        with self.assertRaisesRegex(ValueError,'Duplicate archive entry'):
+            validate_members([file,tarfile.TarInfo(name)])
+        with self.assertRaisesRegex(ValueError,'Unsafe archive path'):
+            validate_members([tarfile.TarInfo(name.replace('/plugins/', '/plugins//'))])
+
     @unittest.skipUnless(os.name=='posix','Linux mode preservation check')
     def test_actual_package_preserves_extraction_root_permissions(self):
         xml=ET.fromstring((ROOT/f'{PLUGIN}.plg').read_text())

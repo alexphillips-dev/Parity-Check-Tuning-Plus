@@ -26,6 +26,7 @@ Parity.check.tuning.plus.problems.page
 ##################33######
 -->
 <?
+if (!defined('PCT_PLUS_READ_ONLY')) define('PCT_PLUS_READ_ONLY', true);
 require_once "/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php";
 
 
@@ -34,7 +35,7 @@ require_once "/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tu
 loadVars(0);
 $pctPartialResult = pctReadPartialResult();
 if ($parityTuningPlusNoParity)     echo "<p class='notice'>" . pctT('No Parity disk present') . ".</p>";
-if ($parityTuningPlusActive)   echo "<p class='notice'>" . $parityTuningPlusDescription . ' ' .  pctT('running') . "</p>"; 
+if ($parityTuningPlusActive)   echo "<p class='notice'>" . pctEscape($parityTuningPlusDescription . ' ' . pctT('running')) . "</p>";
 if ($var['mdState'] != 'STARTED') echo "<p class='notice'>" . pctT('Array must be started to use this assistant') . "</p>";
 
 ?>
@@ -85,13 +86,16 @@ function setProblemType(form) {
 	checkStartEnd(form);
 }
 function checkStartEnd(form, showError = false) {
-    const decimal = /^(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/;
-    const percent = form.parityProblemPlusType.value === 'percent';
+    const type = form.parityProblemPlusType.value;
+    const percent = type === 'percent';
     const first = percent ? form.parityProblemPlusStartPercent.value : form.parityProblemPlusStartSector.value;
     const last = percent ? form.parityProblemPlusEndPercent.value : form.parityProblemPlusEndSector.value;
-    const format = percent ? decimal : /^(0|[1-9][0-9]*)$/;
+    const pattern = percent ? <?=json_encode(PCT_PARTIAL_PERCENT_FORMAT)?> : <?=json_encode(PCT_PARTIAL_SECTOR_FORMAT)?>;
+    const format = new RegExp('^' + pattern + '$(?![\\s\\S])');
     const limit = percent ? 100 : totalSectors;
+    const correction = form.parityProblemPlusCorrect.value;
     const valid = pctProblemReady && !pctProblemActive && !noParity && totalSectors > 0
+        && Number.isSafeInteger(totalSectors) && (type === 'sector' || percent) && ['0', '1'].includes(correction)
         && format.test(first) && format.test(last)
         && Number.isFinite(Number(first)) && Number.isFinite(Number(last))
         && Number(first) >= 0 && Number(last) > Number(first) && Number(last) <= limit;
@@ -100,8 +104,8 @@ function checkStartEnd(form, showError = false) {
     if (valid) {
         const start = percent ? Math.floor(Number(first) / 100 * totalSectors) : Number(first);
         const end = percent ? Math.ceil(Number(last) / 100 * totalSectors) : Number(last);
-        const mode = form.parityProblemPlusCorrect.value === '1' ? <?=pctJ('Correcting')?> : <?=pctJ('Non-Correcting')?>;
-        preview.textContent = <?=pctJ('Aligned start sector')?> + ': ' + (start - start % 8) + ' · '
+        const mode = correction === '1' ? <?=pctJ('Correcting')?> : <?=pctJ('Non-Correcting')?>;
+        preview.textContent = <?=pctJ('Aligned start sector')?> + ': ' + (start - start % <?=PCT_PARTIAL_SECTOR_ALIGNMENT?>) + ' · '
             + <?=pctJ('Requested end sector')?> + ': ' + end + ' · ' + mode;
     } else {
         preview.textContent = '';

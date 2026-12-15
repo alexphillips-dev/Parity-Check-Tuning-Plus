@@ -3,7 +3,6 @@
 %s %s %d %s=%1$s %2$s (%3$d %4$s)
 %s %s, %s %s, %s %d, %s %s=%1$s %2$s, %3$s %4$s, %5$s %6$d, %7$s %8$s
 %s Cancelled=%1$sキャンセルされました
-%s cancel request sent %s=%1$sキャンセルリクエストを送信しました%2$s
 %s no longer running=%1$sもう走っていません
 %s running=%1$s走っている
 %s started=%1$s 始めました
@@ -17,7 +16,6 @@ A crontab entry should have 5 space-separated values defining the minutes, hour,
 Action=アクション
 Aligned start sector=整列された開始セクター
 All=すべて
-All array drives below temperature threshold for a Pause=すべてのアレイ ドライブが一時停止の温度しきい値を下回っている
 Analyze results from an array operation=配列演算の結果を分析する
 Appears to be a %s array operation=のように見えます%1$s配列演算
 Apply=申し込む
@@ -27,9 +25,6 @@ Array must be started to use this assistant=このアシスタントを使用す
 Array not yet started=アレイはまだ開始されていません
 Array operation completed=配列操作が完了しました
 Array operation not resumed - outside increment window=配列操作が再開されません - 増分ウィンドウの外にあります
-Array operation paused but drives not cooled enough to resume=アレイの操作は一時停止されましたが、ドライブが十分に冷却されていないため再開できませんでした
-Array operation paused but not for temperature related reason=アレイ操作は一時停止されましたが、温度関連の理由ではありません
-Array operation paused with some drives still too hot to resume=一部のドライブがまだ熱すぎて再開できないため、アレイ操作が一時停止されました
 Array operation restarted=アレイ操作が再開されました
 Array operation will not be restarted=アレイの操作は再開されません
 Array shutdown=アレイのシャットダウン
@@ -56,10 +51,8 @@ Command Line was=以前のコマンドラインは
 Completed partial check %s=部分チェック完了（%1$s)
 Configuration=構成
 Correcting=修正中
-Created cron entry for %s interval monitoring=の cron エントリを作成しました%1$s間隔監視
-Created cron entry for scheduled pause and resume=スケジュールされた一時停止と再開のための cron エントリを作成しました
-Critical=クリティカル
 Custom=カスタム
+Custom Pause and Resume schedules must never occur in the same minute=カスタムの一時停止と再開のスケジュールは、決して同じ分間に発生してはなりません。
 Daily=毎日
 Data-Rebuild=データ再構築
 Date=日付
@@ -89,6 +82,7 @@ End point for check=チェックの終点
 Error=エラー
 Error in custom entry=カスタムエントリのエラー
 Errors=エラー
+Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=フラッシュ ロギングにより、フラッシュ ドライブへの書き込みが増加します。 Plus は現在のログと 1 つのローテーションされたログを保持します。フラッシュ ロギングは、診断の収集中​​にのみ使用してください。
 Flash only=フラッシュのみ
 Following drives overheated=次のドライブが過熱しました
 Friday=金曜日
@@ -108,7 +102,6 @@ Last Assistant result=最終アシスタントの結果
 Last observed sector=最後に観察されたセクター
 Last restart=最後の再起動
 Loading schedule preview=スケジュールのプレビューを読み込み中
-Logging to the flash drive can cause a lot additional writes thus potentially shortening its lifetime Do not leave this active if you are not interested in this information CAUTION At the moment there is no mechanism to stop this file from growing forever so it is up to you to manage this manually=フラッシュ ドライブにログを記録すると、大量の追加書き込みが発生し、その寿命が短くなる可能性があります。この情報に興味がない場合は、アクティブのままにしないでください。注意: 現時点では、このファイルの永久的な増大を阻止するメカニズムはないため、これを手動で管理する必要があります。
 Manual=マニュアル
 Manual pause=手動一時停止
 Manually paused=手動で一時停止しました
@@ -116,6 +109,8 @@ Manually resumed=手動で再開
 Method used to specify start and stop points=開始点と終了点を指定する方法
 Monday=月曜日
 Native array state unavailable=ネイティブのアレイ状態が利用不可
+Native command did not reach the requested state=ネイティブ コマンドが要求された状態に達しませんでした
+Native start accepted, awaiting confirmation=ネイティブ開始が受け入れられ、確認を待っています
 Next scheduled window=次にスケジュールされたウィンドウ
 No.=いいえ
 No Parity disk present=パリティディスクが存在しません
@@ -143,10 +138,8 @@ Only able to start a Read-Check as no parity drive present=パリティドライ
 Only able to start a Read-Check due to number of disabled drives=無効なドライブの数により、読み取りチェックのみを開始できます
 Option not currently recognized=オプションは現在認識されていません
 Outcome=結果
-Outside increment scheguled time=増分予定時間外
 Outside the increment window=増分ウィンドウの外側
 Outside time slot for running operation type=実行中の操作タイプの時間帯外
-Outside times for increments so not resuming=増分時間外のため再開しません
 PAUSED=一時停止中
 Parity Check=パリティチェック
 Parity Check Tuning Plus logging=Parity Check Tuning Plusロギング
@@ -169,7 +162,6 @@ Pause array operations while appdata backup or restore running=appdata のバッ
 Pause array operations while mover running=ムーバーの実行中にアレイ操作を一時停止する
 Pause owner=所有者を一時停止する
 Pause owner unavailable=一時停止の所有者が不在です
-Pause request=一時停止リクエスト
 Paused=一時停止中
 Pausing Automatic parity check configured=一時停止中 自動パリティチェックが設定されています
 Pausing an automatic parity check after an unclean shutdown extends the time before the you can be confident that parity is still valid so that recovering from a disabled disk is likely to work without data corruption or data loss Only use this option if you cannot afford the performance penalty of such checks occurring during prime time=クリーン シャットダウン後に自動パリティ チェックを一時停止すると、パリティがまだ有効であると確信できるようになるまでの時間が延長され、無効になったディスクからの回復がデータの破損や損失なしに機能する可能性が高くなります。  このオプションは、ゴールデンタイム中に発生するこのようなチェックによるパフォーマンスの低下を許容できない場合にのみ使用してください。
@@ -198,8 +190,6 @@ Resume %s=再開%1$s
 Resume a paused array operation=一時停止したアレイ操作を再開する
 Resume an array operation at=で配列操作を再開します。
 Resume array operations on next array start=次回のアレイ開始時にアレイ操作を再開する
-Resume ignored as paused because background task running=バックグラウンドタスクが実行されているため、一時停止として再開は無視されます
-Resume request=再開リクエスト
 Resumed=再開しました
 Runtime=ランタイム
 Saturday=土曜日
@@ -220,7 +210,6 @@ Settings reset to default values=設定がデフォルト値にリセットさ�
 Settings saved and schedule activated=設定が保存され、スケジュールが有効化されました
 Show Sector Numbers=セクタ番号を表示
 Show the status of a running parity check=実行中のパリティ チェックのステータスを表示する
-Shutdown=シャットダウン
 Shutdown aborted=シャットダウンが中止されました
 Shutdown server at=サーバーをシャットダウンします
 Shutdown server when array operation completes=アレイ操作が完了したらサーバーをシャットダウンします
@@ -232,25 +221,20 @@ Start a correcting parity check=パリティチェックの修正を開始しま
 Start a non-correcting parity check=非訂正パリティチェックを開始します
 Start a parity check with scheduled settings=スケジュールされた設定でパリティ チェックを開始する
 Start a partial parity check=部分パリティチェックを開始する
-Start array issued via Command Line=コマンドライン経由で発行された配列の開始
 Start point for check=チェックの開始点
 Start the array=アレイを開始する
 Start the array and wait for other array operations to finish=アレイを開始し、他のアレイ操作が完了するまで待ちます
 Starting Shutdown=シャットダウンの開始
 Status=ステータス
-Stop array issued via Command Line=コマンドライン経由で発行された配列の停止
 Stop the array=アレイを停止する
 Sunday=日曜日
-Suppressed built-in %s started notification=抑制されたビルトイン%1$s通知を開始しました
 Syslog and Flash=Syslogとフラッシュ
 Syslog only=Syslogのみ
 System crashed=システムがクラッシュしました
 Temperature=温度
 Temperature Pause and Resume=温度の一時停止と再開?
-Temperature monitoring switched off=温度監視がオフになりました
 Testing=テスト
 Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=テスト モードは通常、プラグインの作成者によって、またはプラグインのバグの疑いの証拠を収集する場合にのみ使用されます。テスト モードは非常に冗長であり、大量の追加ログ エントリが生成されるため、本当に必要な場合を除き、有効にしないでください。
-The Pause and Resume custom times cannot be identical=一時停止と再開のカスタム時間を同じにすることはできません。
 The Pause and Resume times cannot be identical=一時停止時間と再開時間を同じにすることはできません。
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=一時停止時間と再開時間の増分の長さは 12 時間を超えますが、これは異例です。  これらが正しい方法だと確信していますか?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=熱関連の一時停止と再開が正しく機能するには、再開の値が一時停止の値より大きい必要があります。これは、希望の温度を計算するときに両方の一時停止と再開がディスク温度の警告値から差し引かれるためです。
@@ -280,17 +264,15 @@ Version=バージョン
 Versions Unraid %s, Plugin %s=バージョン:Unraid %1$s、プラグイン%2$s
 Waiting=待っています
 Waiting for=待っています
-Warning=警告
 Wednesday=水曜日
 Weekly=毎週
 Write Corrections to Parity=パリティへの書き込み修正
 Write current settings to syslog=現在の設定を syslog に書き込みます
 Yes.=はい
 :parityProblemsPlus_check_plug:
-> **Check** をクリックすると、部分的なチェックが開始されます。
-> 少なくとも指定した開始点と終了点をカバーします。修正チェックになります
-> **Write Corrections** のオプションが **Yes** に設定されている場合、そうでない場合は読み取りチェックが行われます。
-> このチェックは、チェック対象に指定したセクタ数が非常に少ない場合でも、最低 1 分間実行されることに注意してください。
+> **Check** は、整列された開始セクターから指定されたエンドポイントまでの部分的なチェックを要求します。パリティ訂正を書き込むには、**書き込み訂正**を**はい**に設定します。
+>
+> Plus は、所有権を取得する前にネイティブの開始を検証し、部分監視間隔で進行状況をチェックします。確認済みチェックは、Plus が停止する前に要求された終了を通過する可能性があります。
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -387,13 +369,11 @@ Yes.=はい
 :end
 
 :parity_tuning_plus_complete_plug:
-> **Yes** に設定すると、現在のアレイ操作が完了したときにサーバーの適切なシャットダウンが自動的に開始されます。
+> 追跡対象のアレイ操作が正常に終了した後に正常なシャットダウンを要求するには、このオプションを **Yes** に設定します。 Plus は一致するネイティブ結果を待ち、シャットダウンを警告する前に履歴を保存します。
 >
-> このオプションは、バックアップなどの目的で使用されるため、ほとんどの時間電源がオフになっているサーバーでのみ使用できる可能性があります。このアイデアは、アレイ操作が完了するまでにどれくらいの時間がかかるかを知らなくても、(手動またはスケジュールによって) アレイ操作を開始し、その後サーバーの電源を自動的にオフにすることができるということです。
+> Plus は、警告後に設定とネイティブ動作を再度チェックします。新しい操作、キャンセル、またはエラーにより、完了シャットダウンが妨げられます。
 >
-> このオプションが設定されており、アレイ操作が進行中であることが検出されると、シャットダウンが発生するという通知が生成されます。安全対策として、このオプションがアレイ操作の開始時に最初に設定され、終了する前に設定が解除された場合、シャットダウンは中止されます。
->
->**注意:** シャットダウンが開始される前のアレイ操作の完了時に、サーバー上で他のアクティビティが実行されているかどうかのチェックは行われません。
+> **注意:** このオプションは、他のサーバーのワークロードをチェックしません。
 :end
 
 :parity_tuning_plus_critical_plug:
@@ -440,7 +420,9 @@ Yes.=はい
 >
 > 通常の操作では、ほとんどのユーザーが **毎日** オプションを使用することが予想されるため、これがデフォルトになっています。チェックを頻繁に行わない人向けに、**毎週** オプションもあります。
 >
-> 他の周波数を探しているユーザーをサポートするために、一時停止時間と再開時間のより複雑なスケジュールを可能にする **カスタム** スケジュールを設定するオプションがあります。このオプションを使用すると、Linux で使用される時間を指定するオプションが提供されます。<a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">クロンタブ</a>ユーティリティ。
+> 他の周波数を探しているユーザーをサポートするために、一時停止時間と再開時間のより複雑なスケジュールを可能にする **カスタム** スケジュールを設定するオプションがあります。このオプションを使用すると、Linux で使用される時間を指定するオプションが提供されます。 <a href="https://en.wikipedia.org/wiki/Cron#Overview" target="_blank">クロンタブ</a> ユーティリティ。
+>
+> カスタムの一時停止と再開の式は、決して同じ分間に発生してはなりません。
 :end
 
 :parity_tuning_plus_history_plug:
@@ -467,23 +449,9 @@ Yes.=はい
 :end
 
 :parity_tuning_plus_logging_plug:
-> エントリの詳細レベルを制御します。詳細レベルを高めると、このプラグインを使用する際に発生する可能性のある問題のデバッグに役立ちます。
+> **基本** は操作とエラーを報告します。 **デバッグ** は内部決定を追加します。 **テスト** では詳細な診断が追加され、頻繁にメッセージが生成される場合があります。
 >
->このプラグインによるメッセージは、送信元として表示されることで識別されます。
->* **Parity Check Tuning Plus**  
->* **Parity Check Tuning Plus Assistant**  
->プラグインのどの部分がメッセージを生成したかに応じて
->
->**Basic** オプションを設定すると、このプラグインが何らかのアクションを実行したか、または考えられるエラー状態が検出されたことを示す少数のメッセージのみが表示されます。  これは、通常の操作でほとんどのユーザーが望んでいることです。
->
->このオプションを **デバッグ** に設定すると、このプラグインの実行中に何が起こっているかに関する詳細情報を提供する追加のエントリが syslog に書き込まれます。これらは、プラグインがどのように機能するかという内部動作の一部を示しています。これらの追加エントリは、メッセージの先頭に **DEBUG** という単語が追加されることで識別されます。一部のユーザー (特に、これまでこのプラグインを使用したことがないユーザー) は、このプラグインがどのように動作するかを詳細に確認するためにこのプラグインを使用したいと考えるかもしれませんが、通常の実行ではこのオプションが有効のままになることは期待されていません。
->
->最後に、**Testing** の追加設定があります。これは開発者による使用のみを目的としていますが、便宜上ここに残されています。さらに詳細なメッセージが syslog に書き込まれますが、これらは平均的なユーザーにとって興味深い (または意味のある) ものではない可能性があります。  これらのメッセージには、メッセージの先頭に **TESTING** という単語が追加されます。注意しないと syslog がすぐにいっぱいになる可能性があるため、このレベルのログ記録は、要求された場合にのみ実行してください。
->
->プラグインの実行中に発生する可能性のある問題を診断することを目的とした下位レベルの詳細の一部を省略しながら、プラグイン アクティビティに関する情報タイプのメッセージを出力する中間オプションを導入する価値があるかどうかについてのフィードバックを歓迎します。
->
->ログにテスト モードを設定している場合は、ログ メッセージを記録する場所を選択できます。デフォルトは標準システム syslog であり、これが基本モードで許可される唯一のオプションです。 syslog は RAM に保持されるため、フラッシュ ドライブへの過剰な書き込みは発生しません。
->問題のデバッグを容易にするために、テスト モードで、syslog の代わりに、または syslog に加えてメッセージをフラッシュ ドライブに記録できます。生成された parity.check.tuning.plus.log ファイルはフラッシュ ドライブ上のプラグインのフォルダーに保存され、このファイルを開発者に提供すると、発生した予期せぬ動作の診断に役立ちます。
+> システムログはRAMに保持されます。テストでは、プラグイン ディレクトリにフラッシュ ログを書き込むこともできます。 Plus はそのログを 4 MiB でローテーションし、前のログを 1 つ保持します。フラッシュ ロギングは、診断の収集中​​にのみ使用してください。
 :end
 
 :parity_tuning_plus_low_plug:
@@ -497,12 +465,9 @@ Yes.=はい
 :end
 
 :parity_tuning_plus_manual_plug:
-> 手動チェックは、[メイン] タブの [**チェック**] ボタンを使用して開始したチェックです。
+> [メイン] タブで [**チェック**] をクリックすると、手動チェックが開始されます。このオプションを **Yes** に設定すると、Plus は設定された増分境界で手動チェックを一時停止して再開できます。
 >
-> 手動で開始したチェックも段階的に実行したい場合は、これを **はい** に設定しますか?
->
-> このようなチェックを中断せずに最後まで実行する必要がある場合は、このオプションを **いいえ** に設定したままにしておきます。
-> このオプションを **Yes** に設定すると、メイン ページからチェックを手動で開始し、チェックを手動で一時停止すると、チェックが完了するまで、スケジュールされた時間の間にチェックが増分的に実行されます。
+> 自分でチェックを一時停止した場合、チェックは明示的に再開するまで一時停止されたままになります。スケジュールの変更、ドライブの冷却、またはバックグラウンド タスクの終了によっては、手動一時停止を解除できません。
 :end
 
 :parity_tuning_plus_mover_plug:
@@ -587,8 +552,6 @@ Yes.=はい
 
 aborted=中止された
 action=アクション
-already paused=すでに一時停止しています
-already running=すでに実行中
 appears there is a running array operation but no Progress file yet created=実行中の配列操作があるように見えますが、進行状況ファイルがまだ作成されていません
 appears to be a regular scheduled check=定期的なスケジュールされたチェックのようです
 appears to be an unclean shutdown=不正なシャットダウンのようです
@@ -596,48 +559,35 @@ appears to be manual parity check=手動パリティチェックのようです
 appears to be marked as automatic parity check=自動パリティチェックとしてマークされているようです
 appears to be marked as scheduled parity check=スケジュールされたパリティ チェックとしてマークされているようです
 appears to be partial parity check=部分的なパリティチェックのようです
-array drives=アレイドライブ
 automatic=自動
 backup=バックアップ
 below critical disk temperature threshold=重要なディスク温度しきい値を下回っている
 below warning disk temperature threshold=警告ディスク温度しきい値を下回っています
 canceled=キャンセルされました
 completed=完成した
-cool=クールな
-critical=クリティカル
 day=日
 detected=検出されました
 detected that mdcmd had been called from %s with command %s=mdcmd が呼び出されたことを検出しました%1$sコマンド付き%2$s
-disabled=無効化された
 does not appear to be an unclean shutdown=不潔なシャットダウンではないようです
-drive temperature limits=ドライブの温度制限
 entry in %s format=エントリー%1$sフォーマット
 errors=エラー
 exit code=終了コード
 finished=終わった
-global temperature limits=世界の気温限界
-hot=熱い
 hr=時
-idle=アイドル状態
 manual=マニュアル
 min=分
-minute=分
 mover=引っ越し業者
 no action taken as appears restart outstanding=再起動が保留中であるように見えるため、何もアクションは実行されません
 no array operation in progress=進行中の配列操作はありません
 not a parity check so always treat it as an automatic operation=パリティチェックではないため、常に自動操作として扱います
 operation was paused when reboot initiated so pause it immediately=再起動の開始時に操作が一時停止されたため、すぐに一時停止してください
-past size=過去のサイズ
 paused=一時停止した
 percent=パーセント
-plugin temperature settings=プラグインの温度設定
 running=走っている
 scheduled=予定されている
 sec=秒
 sector=セクター
-spundown=スピンダウン
 trigger unknown - assume manual=トリガーが不明 - 手動であると仮定します
 unknown=不明
 using scheduled mode of %s=のスケジュールされたモードを使用する%1$s
-warm=暖かい
 where action is one of=ここでアクションは次のいずれかです

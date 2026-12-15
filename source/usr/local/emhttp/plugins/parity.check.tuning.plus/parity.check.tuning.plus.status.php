@@ -15,7 +15,7 @@ function pctStatusTrigger(array $var) {
     return 'MANUAL';
 }
 
-function pctStatusBlockers(DateTimeImmutable $now, $scheduled, $owner) {
+function pctStatusBlockers(DateTimeImmutable $now, $scheduled, $owner, $backup = null) {
     global $var, $parityTuningPlusCfg, $parityTuningPlusPaused;
     $blockers = [];
     if (is_file(PARITY_TUNING_PLUS_RESTART_FILE)) $blockers[] = 'restart';
@@ -24,8 +24,8 @@ function pctStatusBlockers(DateTimeImmutable $now, $scheduled, $owner) {
     if ($owner === 'manual') $blockers[] = 'manual';
     if ($owner === 'unowned') $blockers[] = 'unowned';
     if ($parityTuningPlusCfg['parityTuningPlusMover'] === '1' && isMoverRunning()) $blockers[] = 'mover';
-    if ($parityTuningPlusCfg['parityTuningPlusBackup'] === '1' && isBackupRunning()) $blockers[] = 'backup';
-    if (pctOwnsHeatPause() || pctHotArrayDrives()) $blockers[] = 'heat';
+    if ($parityTuningPlusCfg['parityTuningPlusBackup'] === '1' && ($backup ?? pctBackupStatus()) === 'running') $blockers[] = 'backup';
+    if ($parityTuningPlusCfg['parityTuningPlusHeat'] && (pctOwnsHeatPause() || pctHotArrayDrives())) $blockers[] = 'heat';
     if ($scheduled && !pctScheduleWindowOpen($parityTuningPlusCfg, is_file(PARITY_TUNING_PLUS_INCREMENT_FILE),
         (int)$now->format('w'), (int)$now->format('G'), (int)$now->format('i'))) $blockers[] = 'window';
     return $blockers;
@@ -45,7 +45,7 @@ function pctHookHealth($path, $target, $executable) {
         if (readlink($path) !== PARITY_TUNING_PLUS_EMHTTP_DIR . '/' . PARITY_TUNING_PLUS_PLUGIN . $target) return 'conflict';
         if (!is_file($path) || ($executable && !is_executable($path))) return 'missing';
         $backup = $path . '.' . PARITY_TUNING_PLUS_PLUGIN . '.orig';
-        return is_file($backup) && (!$executable || is_executable($backup)) ? 'owned' : 'missing_backup';
+        return is_file($backup) && !is_link($backup) && (!$executable || is_executable($backup)) ? 'owned' : 'missing_backup';
     }
     return is_file($path) && (!$executable || is_executable($path)) ? 'native' : 'missing';
 }
@@ -82,13 +82,15 @@ function pctStatusSnapshot(DateTimeImmutable $now) {
     };
     $history = '/usr/local/emhttp/plugins/dynamix/scripts/parity_history';
     if (!file_exists($history) && !is_link($history)) $history = '/usr/local/emhttp/plugins/dynamix/include/ParityHistory.php';
+    $backup = pctBackupStatus();
     return [
         'schema' => 1, 'observed_at' => $now->getTimestamp(),
         'plugin_version' => $version(pctVersion(PARITY_TUNING_PLUS_VERSION_FILE)),
         'unraid_version' => $version($parityTuningPlusUnraidVersion),
         'state' => $state, 'operation' => $trigger ? (pctParityKind($var['mdResyncAction']) ?: 'unknown') : null,
         'trigger' => $trigger, 'pause_owner' => $owner,
-        'blockers' => pctStatusBlockers($now, $scheduled, $owner), 'next_window' => $next,
+        'blockers' => pctStatusBlockers($now, $scheduled, $owner, $backup), 'next_window' => $next,
+        'backup_task' => $backup,
         'native_cumulative' => (bool)$parityTuningPlusCumulative, 'last_restart' => $last,
         'hooks' => [
             'mdcmd' => pctHookHealth('/usr/local/sbin/mdcmd', '.mdcmd', true),
@@ -115,7 +117,7 @@ function pctStatusLines(array $snapshot) {
         $lines[] = pctT('Pause owner') . ': ' . $owner;
     }
     if ($snapshot['blockers']) $lines[] = pctT('Waiting for') . ': ' . implode(', ', array_map('pctBlockerLabel', $snapshot['blockers']));
-    if ($snapshot['next_window']) $lines[] = pctT('Next scheduled window') . ': ' . date('Y-m-d H:i T', $snapshot['next_window']);
+    if ($snapshot['next_window']) $lines[] = pctT('Next scheduled window') . ': ' . pctScheduleNow($snapshot['next_window'])->format('Y-m-d H:i T');
     if ($snapshot['last_restart']) {
         $restart = [
             'restarted' => pctT('Array operation restarted'),
