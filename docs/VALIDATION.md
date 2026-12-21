@@ -1,5 +1,11 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.21.03
+
+Chromium reproduced the 896-pixel History dialog at a 1280-pixel viewport using the native stylesheet. The updated dialog measured 1152 pixels there and 1440 pixels at a 1920-pixel viewport. The fixture also verified a saved width, full-width mobile layout and restoration of the original width when the same dialog shows unrelated content.
+
+All 16 History layouts, 226 page and route cases, 945 native-grid layouts and 217 Linux/WSL tests passed. Windows and Linux produced identical distribution files. Live Unraid installation and theme behavior remain unverified.
+
 ## Development release 2026.12.21.02
 
 All 217 Linux/WSL tests passed without skips. History cases cover the six supported record layouts, typed export data, missing measurements, numeric and formatted speeds, outcome classification, read-only rendering, the Unraid 7.4.1 dispatcher fixture, upgrades and removal.

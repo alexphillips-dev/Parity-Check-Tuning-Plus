@@ -90,7 +90,7 @@ manifest. Do not uninstall Plus merely to change channels: removal deletes its
 saved configuration/state. The installer preserves existing Plus configuration and
 native backups during a normal install/update.
 
-**Downgrade limit.** After dev `2026.12.21.01` or `2026.12.21.02` installs the modern history launcher, stable `2026.12.15.02` cannot recognize it and blocks an in-place downgrade. Wait for a stable version that supports the launcher. Keep the native backup intact.
+**Downgrade limit.** After dev `2026.12.21.01` or later installs the modern history launcher, stable `2026.12.15.02` cannot recognize it and blocks an in-place downgrade. Wait for a stable version that supports the launcher. Keep the native backup intact.
 
 Unraid can refuse reinstalling an equal or older version. Current native Unraid
 provides **Force Install** for that case; use it deliberately only after checking

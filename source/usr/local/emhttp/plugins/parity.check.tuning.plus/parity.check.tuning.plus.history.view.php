@@ -5,6 +5,12 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
 ?>
 <section class="pct-parity-history" dir="<?=$locale['rtl']?'rtl':'ltr'?>" lang="<?=pctEscape($locale['tag'])?>" aria-label="<?=pctH('Parity Operation History')?>">
 <style>
+/* Unraid reuses this dialog. Widen only History and honor the native resize grip. */
+@media (min-width:768px) {
+  .sweet-alert.nchan:has(#swalbody > .pct-parity-history) {
+    width:min(var(--nchan-sheet-width,1440px),90vw);
+  }
+}
 .pct-parity-history {
   --ph-rule:var(--border-color,#8886); --ph-tint:var(--shade-bg-color,#86868612);
   --ph-accent:var(--brand-orange,#eb681f);
@@ -53,6 +59,12 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
 .pct-parity-history th:nth-child(2) {width:22%}
 .pct-parity-history th:nth-child(6) {width:8%}
 .pct-parity-history th:last-child {width:16%}
+@container pcthistory (min-width: 1050px) {
+  .pct-parity-history th:first-child {width:12%}
+  .pct-parity-history th:nth-child(2) {width:21%}
+  .pct-parity-history th:nth-child(3) {width:15%}
+  .pct-parity-history th:nth-child(4) {width:18%}
+}
 .pct-parity-history :is([data-sort],.ph-open) {background:transparent; padding:6px 4px; border:none;
   text-align:start; font-weight:600; font-size:inherit; width:100%}
 .pct-parity-history [data-sort] {font-size:13px}

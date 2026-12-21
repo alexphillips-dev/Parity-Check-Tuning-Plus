@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.15.02`
-**Development release:** `2026.12.21.02`
+**Development release:** `2026.12.21.03`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -17,6 +17,8 @@ Stable releases are published on `main`. Read the [current stable release notes]
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.21.03 development release](docs/releases/2026.12.21.03.md) widens the desktop History window and gives long durations more room. Unraid still honors your saved dialog width.
 
 The [2026.12.21.02 development release](docs/releases/2026.12.21.02.md) adds a responsive [History viewer](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Parity-History) with outcome summaries, expandable details, filters, local CSV and JSON downloads, and parity check trends by array size.
 
@@ -84,7 +86,7 @@ The plugin is configured under **Settings > Scheduler**. Its assistant is under 
 
 An update from an existing Plus installation preserves the saved configuration. A fresh installation uses Plus defaults. Each installed manifest keeps both update and package-download URLs on its selected channel; a dev push does not move stable installations to dev. Switch channels by explicitly installing the target manifest, with native Force Install where needed for an equal/older version; do not uninstall merely to switch because removal deletes saved configuration. Verify the target exists and review any downgrade. See the [channel guide](docs/STABLE-CHANNEL.md). No Community Applications listing or stable-channel promotion is implied by a `dev` push.
 
-**Downgrade limit.** After dev `2026.12.21.01` or `2026.12.21.02` installs the modern history launcher, stable `2026.12.15.02` cannot recognize it and blocks an in-place downgrade. Wait for a stable version that supports the launcher. Keep the native backup intact.
+**Downgrade limit.** After dev `2026.12.21.01` or later installs the modern history launcher, stable `2026.12.15.02` cannot recognize it and blocks an in-place downgrade. Wait for a stable version that supports the launcher. Keep the native backup intact.
 
 The cleanup removes previously shipped inert files during upgrade: the button-refresh scaffold and nine event dispatchers with no operational handlers. Six lifecycle hooks remain. Retired Docker/container preference values may remain in an existing configuration, but are ignored; normal updates do not rewrite them. **Defaults** intentionally replaces saved configuration with the current defaults.
 

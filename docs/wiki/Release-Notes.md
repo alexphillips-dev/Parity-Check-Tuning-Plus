@@ -1,6 +1,10 @@
 # Release notes
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.02**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+
+## 2026.12.21.03 development
+
+[Parity History](Parity-History) opens wider on desktop and gives runtime and elapsed time more space. Mobile layout and saved dialog widths still apply.
 
 ## 2026.12.21.02 development
 

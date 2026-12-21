@@ -6,7 +6,7 @@ module.exports = async function historyDialog(page, dir, jquery) {
   const css = fs.readFileSync(path.join(__dirname, 'fixtures/unraid/default-base.css'), 'utf8');
   await page.setViewportSize({width:1280,height:900});
   await page.setContent('<!doctype html><head><style>'+css+
-    'html{font-size:10px;--background-color:white;--border-color:#ddd} .sweet-alert.nchan{width:1050px}</style>'+
+    'html{font-size:10px;--background-color:white;--border-color:#ddd}</style>'+
     '<script>'+jquery+'</script></head><body><button id="other">Native</button>'+
     '<div class="sweet-alert nchan"><h2>History</h2><p></p></div></body>');
   const nativeWidth = await page.locator('#other').evaluate(el=>el.offsetWidth);
@@ -45,6 +45,25 @@ module.exports = async function historyDialog(page, dir, jquery) {
   const stat = key=>page.locator('[data-stat="'+key+'"]').innerText();
   const visible = ()=>page.locator('[data-record]:visible').count();
   const pick = (key,value)=>page.selectOption('[data-filter="'+key+'"]',value);
+  const sheetWidth = ()=>page.locator('.sweet-alert.nchan').evaluate(el=>el.offsetWidth);
+  const originalWidth = await sheetWidth();
+  await open('en_US');
+  assert.equal(await sheetWidth(),1152);
+  assert.ok(await page.locator('.pct-parity-history').evaluate(el=>el.offsetWidth)>originalWidth);
+  const [runtime,elapsed,speed] = await page.locator('thead th').evaluateAll(
+    headers=>headers.slice(2,5).map(cell=>cell.offsetWidth));
+  assert.ok(elapsed>runtime && runtime>speed);
+  await page.setViewportSize({width:1920,height:900});
+  assert.equal(await sheetWidth(),1440);
+  await page.evaluate(()=>document.documentElement.style.setProperty('--nchan-sheet-width','970px'));
+  assert.equal(await sheetWidth(),970);
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await sheetWidth(),390);
+  await page.evaluate(()=>document.documentElement.style.removeProperty('--nchan-sheet-width'));
+  await page.setViewportSize({width:1280,height:900});
+  // Unraid reuses the same dialog for unrelated content.
+  await page.evaluate(()=>$('#swalbody').text('Native log'));
+  assert.equal(await sheetWidth(),originalWidth);
   await open('en_US',true);
   assert.equal(await visible(),10);
   assert.equal(await stat('total'),'16');
