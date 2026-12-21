@@ -1,6 +1,24 @@
 # Release notes
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+
+## 2026.12.21.04 stable
+
+Restore [Parity History](Parity-History) on Unraid 7.4.1 while preserving the original command backup, saved settings and existing history. The wider dialog includes expandable records, search, filters, local downloads and full-check trends. Review [channel switching](Installation-and-Migration#switching-plus-channels) before downgrading.
+
+## 2026.12.21.03 development
+
+[Parity History](Parity-History) opens wider on desktop and gives runtime and elapsed time more space. Mobile layout and saved dialog widths still apply.
+
+## 2026.12.21.02 development
+
+Browse [History](Parity-History) in a sortable table or compact cards. Expand records for increments and observed waits, filter by date or outcome, and download local CSV or JSON files. Compare full parity checks by size across five metrics. Checks that finish with errors now have a distinct result.
+
+Review the [downgrade limit](Installation-and-Migration#switching-plus-channels) before installing dev.
+
+## 2026.12.21.01 development
+
+Fix Parity Operation History showing only `0` on Unraid 7.4.1. The update preserves the native history log, original command backup and Plus settings. Review the [downgrade limit](Installation-and-Migration#switching-plus-channels) before switching to dev.
 
 ## 2026.12.15.02 stable
 

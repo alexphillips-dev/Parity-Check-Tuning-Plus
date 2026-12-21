@@ -25,7 +25,7 @@ RUNTIME_FILES = {
     *(f'event/{event}' for event in ('array_started', 'started', 'starting', 'stopped', 'stopping', 'stopping_array')),
     *(f'{PLUGIN}.{suffix}' for suffix in (
         'assistant.php', 'background.php', 'completion.php', 'entries.php', 'helpers.php', 'history.php',
-        'history.store.php', 'i18n.php', 'mdcmd', 'notify.php', 'php', 'preview.php', 'schedule.php',
+        'history.store.php', 'history.view.php', 'i18n.php', 'mdcmd', 'notify.php', 'php', 'preview.php', 'schedule.php',
         'status.php', 'svg', 'temperature.php', 'wait.php',
     )),
 }

@@ -1,5 +1,37 @@
 # Parity Check Tuning Plus validation
 
+## Stable release 2026.12.21.04
+
+The main candidate used the installed source from dev `b7761bb`. Windows and Linux produced identical manifests, checksums and a 120-file package with SHA256 `6819145fb0e260b59daf6d15e9d52f7446b253366eeb3292f287192b3e771c95`.
+
+All 217 Linux/WSL tests passed without skips, including the Unraid 7.4.1 command dispatcher fixture, upgrades from the previous link, rollback, backup checks, removal and channel switching. Chromium passed 226 page and route cases, 945 native-grid layouts and 16 History layouts. Checks covered all 42 catalogs, three locale aliases and 20 PHP/page syntax checks.
+
+Live installation, custom themes and the original reporter's system remain unverified. After an update, hard-refresh the webGUI and confirm that History on Main and Scheduler displays existing records or an empty-history message. Leave the native log intact.
+
+## Development release 2026.12.21.03
+
+Chromium reproduced the 896-pixel History dialog at a 1280-pixel viewport using the native stylesheet. The updated dialog measured 1152 pixels there and 1440 pixels at a 1920-pixel viewport. The fixture also verified a saved width, full-width mobile layout and restoration of the original width when the same dialog shows unrelated content.
+
+All 16 History layouts, 226 page and route cases, 945 native-grid layouts and 217 Linux/WSL tests passed. Windows and Linux produced identical distribution files. Live Unraid installation and theme behavior remain unverified.
+
+## Development release 2026.12.21.02
+
+All 217 Linux/WSL tests passed without skips. History cases cover the six supported record layouts, typed export data, missing measurements, numeric and formatted speeds, outcome classification, read-only rendering, the Unraid 7.4.1 dispatcher fixture, upgrades and removal.
+
+Chromium passed 226 page and route cases, 945 native-grid layouts and 16 History dialog layouts across four locales and four widths. Tests inject and reopen the viewer with jQuery, exercise keyboard expansion, filter and sort results, cross page boundaries, read downloaded CSV and JSON files, and switch all five trend metrics and size groups. The 42 offline catalogs each contain 387 messages. Automated checks do not establish native-speaker review.
+
+Windows and Linux produced identical distribution files. The 120-file archive has SHA256 `cec2c3b2bbed7aaed052f032f62ebd65d51b223c55a35cc204a0165cda4e1297`. Runtime references, package checks and 20 PHP/page syntax checks passed.
+
+These are isolated tests. Verify installation, native dialog controls, browser downloads, real historical records and older GUI integration on Unraid before stable promotion.
+
+## Development release 2026.12.21.01
+
+All 216 Linux/WSL tests passed without skips, including 27 installer tests. With the previous Plus symlink, the Unraid 7.4.1 `StartCommand.php` fixture returned `0`. After migration it returned the rendered history table with successful, canceled, errored and extended rows. A fresh install with no history returned the empty-history message. Repeated updates preserved the native log, settings and backup. The tests also covered failed migration, changed ownership, missing backups, legacy history and restoration on removal.
+
+Windows and Linux produced identical manifests, archive and checksums. The 119-file archive has SHA256 `d953ffe4ceb03e04ca43f2084b0e12d198cdba2a3abde0a413a1f2a25a31fe46`. Runtime references, 19 PHP/page syntax checks, 42 offline catalogs and 602 upstream comparisons passed.
+
+The dispatcher ran against a temporary filesystem with simulated native includes and commands. Live Unraid package installation, upgrade, removal and history dialogs on Main and Scheduler still need host confirmation.
+
 ## Stable release 2026.12.15.02
 
 The stable candidate integrates dev commit `6ebb76e6508c9f08f65d21eb18a7fff944eee6b2` with its installed source intact. All 211 Linux/WSL fixture tests passed without skips, including install, update, channel switching, removal, hook rollback, pause and Assistant ownership, schedule recovery, and notification fallback.

@@ -1,10 +1,10 @@
 # Stable and development update channels
 
-Stable version `2026.12.15.02` is published on `main`, with its matching manifest
+Stable version `2026.12.21.04` is published on `main`, with its matching manifest
 and package. Development builds are published separately on `dev`. Both channels
 retain their own update and download URLs. Version `2026.11.04.03` introduced the
 channel-preparation tooling; the first stable release, `2026.11.04.04`, includes all earlier Plus fixes. The subsequent `2026.11.04.05` metadata update sets the dedicated Unraid support thread without changing installed runtime files.
-See the [current stable release notes](releases/2026.12.15.02.md) and the [first stable migration notes](releases/2026.11.04.04.md).
+See the [current stable release notes](releases/2026.12.21.04.md) and the [first stable migration notes](releases/2026.11.04.04.md).
 
 ## Channel contract
 
@@ -89,6 +89,8 @@ manifest. Do not uninstall Plus merely to change channels: removal deletes its
 saved configuration/state. The installer preserves existing Plus configuration and
 native backups during a normal install/update.
 
+**Downgrade limit.** Stable `2026.12.21.04` and development builds from `2026.12.21.01` support the modern History launcher. Once installed, the launcher prevents an in-place downgrade to `2026.12.15.02`. Keep the original Unraid backup intact.
+
 Unraid can refuse reinstalling an equal or older version. Current native Unraid
 provides **Force Install** for that case; use it deliberately only after checking
 the target version and host compatibility. Installing an older target is a
@@ -102,7 +104,7 @@ preferences, and native hook ownership before starting new work. This channel
 switching policy applies to Plus-to-Plus installations. It does not import settings
 from the original plugin or allow both implementations to own the hooks.
 
-## Acceptance evidence
+## Historical acceptance evidence from November 2026
 
 See the [release-specific validation record](VALIDATION.md) for the current stable candidate, exact package, and physical-host acceptance. The following evidence documents the original channel tooling and the November 2026 release.
 

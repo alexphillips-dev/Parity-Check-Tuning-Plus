@@ -1,14 +1,36 @@
 # Parity history
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
 
-The History view merges native `/boot/config/parity-checks.log` records with Plus completion annotations kept in the plugin state directory. Unraid retains ownership of its log and can append to it independently. The view incorporates prior extended history layouts and hides a precisely matched restart cancellation. The renderer exposes operation, date, size, runtime, speed, status, and errors, with elapsed-time/increment columns when extended layouts are handled.
+Open History on Main or under **Settings > Scheduler**. Plus merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
 
-## Runtime and elapsed time
+On desktop, the modern History dialog defaults to 90% of the browser width, up to 1440 pixels. Unraid uses your saved width if you have resized a dialog. Drag the right edge to adjust it on versions with a resize handle. Unraid shares that preference with other resizable dialogs.
 
-Runtime is time actually running. Elapsed time includes pauses between increments. Thirty hours of work spread across days should not be interpreted as continuous running for the full calendar duration.
+## Find an operation
 
-Use **Outcome** to show all rows, successful checks without errors, rows with errors, or canceled operations. For a newer row with recorded waits, open **Observed wait times** under elapsed time. Wait estimates are based on observations and can overlap when several blockers are active. Older history rows retain their original timing detail.
+The latest entries appear first. Select a column heading to sort, then select it again to reverse the order. Narrow dialogs switch to cards with sorting under **Filters**. Choose 10, 25, 50 or 100 rows per page.
+
+Search the visible row fields, choose an outcome and date range, or open **Filters** for operation, trigger, correction mode and increment count. Custom dates include both endpoints in the server's calendar. **Reset filters** returns to all records, newest first. The summary covers all matching records across pages.
+
+- **Passed** means a parity or read check completed with zero recorded errors. **Completed** covers other successful operations. Both count as successful.
+- **Completed with errors** means status zero with a positive error count. Canceled and failed operations remain distinct even when errors were recorded.
+- A cancellation has native status `-4`. An aborted run with `-5` appears as failed. Unrecognized codes or incomplete results can appear as unknown. Expand a record to review its native status. Totals include all outcomes, including failed and unknown rows.
+
+## Read the timing details
+
+Select a row or focus the operation button and press Enter or Space. The details show available size, increments, correction mode, trigger and native result. Runtime counts active work. Elapsed time includes pauses. If both are available and consistent, the bar shows the active share and the rest of the elapsed time.
+
+**Observed wait times** compares the recorded reasons with the longest observed wait. These samples can overlap. Adding them together can overstate inactive time. A dash indicates an unavailable value.
+
+## Compare parity checks
+
+The average speed, last passed check and trends use completed, identifiable full parity checks in the filtered history with positive runtime. Full checks that completed with errors contribute to averages. Only passed checks count for the last pass. Read checks, partial operations, rebuilds, syncs, clears, cancellations and older entries without an action are excluded. Missing measurements are omitted from each average.
+
+Expand **Parity check trends** for average runtime and increments. The chart groups records by saved array size. Choose speed, runtime, elapsed time, errors or increments. Measurements run from oldest to newest at equal intervals. Select a point or use the measurements list for its exact value. The latest change compares the last two available measurements at that size. A percentage requires a nonzero previous value. Unknown sizes have individual points without a comparison. Speed changes alone do not diagnose disk health.
+
+## Download records
+
+Export all rows or all filtered matches as CSV, including matches beyond the current page. Expand one operation to download its JSON. The browser generates files locally with fixed English field names and values, server-local date and time, size in KiB, durations in seconds and speed in bytes per second. Missing values are blank in CSV or null in JSON. Raw log strings, identifiers, paths and hostnames are excluded. Review operation times and sizes before sharing.
 
 ## Stable storage
 
@@ -18,9 +40,13 @@ The completed-history regression creates actual synthetic progress under Japanes
 
 ## Older layouts
 
-Several historical Unraid/plugin field layouts are accepted. Missing extended values can show blank extra fields. Very old unsupported or malformed layouts may be skipped rather than guessed.
+Several historical Unraid/plugin field layouts are accepted. Missing extended values appear as unavailable. Very old unsupported or malformed layouts may be skipped rather than guessed.
 
 The renderer is integrated through a native hook with a Plus-owned backup. See [installation hooks](Installation-Hooks-and-Removal).
+
+## History displays only 0
+
+On Unraid 7.4.1, the previous Plus link can prevent the history command from running. Update to stable `2026.12.21.04` or later and hard-refresh the webGUI. Open History again from Main and Scheduler. Existing entries or the empty-history message should appear. Keep `/boot/config/parity-checks.log` intact. No new check is needed.
 
 ## Diagnose unexpected rows
 

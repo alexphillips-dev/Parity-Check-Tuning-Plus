@@ -1,6 +1,6 @@
 # Installation and migration
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
 
 ## Channel install URLs
 
@@ -16,7 +16,7 @@ Development (`dev`, for development updates):
 https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/dev/parity.check.tuning.plus.plg
 ```
 
-Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its branch keeps future update checks and matching archive downloads on the selected channel. Stable version 2026.12.15.02 is available through the `main` URL.
+Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its branch keeps future update checks and matching archive downloads on the selected channel. Stable version 2026.12.21.04 is available through the `main` URL.
 
 ## Before installation
 
@@ -38,7 +38,7 @@ Recreate settings through the UI. Do not copy old restart, progress, temperature
 1. Preflight checks inspect conflicts before changing hooks.
 2. The installer checks the downloaded archive against its pinned SHA256.
 3. The package installs Plus files and native catalogs.
-4. Post-install preserves native backups, installs Plus symlinks, and creates the CLI link.
+4. Post-install preserves native backups, installs the Plus hooks, and creates the CLI link.
 5. Fresh defaults are copied only if the Plus configuration does not exist.
 6. The runtime version is written and `config` generates cron state.
 
@@ -53,6 +53,8 @@ Use Unraid's normal plugin update mechanism for the installed channel, then veri
 ## Switching Plus channels
 
 Finish active array work, save relevant settings, check the target channel/version, and explicitly install its manifest. Do not uninstall just to switch: removal deletes configuration/state. Equal/older versions may require the native Force Install option; review any downgrade and the controls supported by the installed Unraid version. The plugin identity, preferences, CLI, and native hook backups remain shared. Verify the installed version/update URL and preferences afterward. See the [complete channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/STABLE-CHANNEL.md).
+
+**Downgrade limit.** Stable `2026.12.21.04` and development builds from `2026.12.21.01` support the modern History launcher. Once installed, the launcher prevents an in-place downgrade to `2026.12.15.02`. Keep the original Unraid backup intact.
 
 ## Removal
 

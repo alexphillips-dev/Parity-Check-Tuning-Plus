@@ -65,6 +65,130 @@ class Installation(unittest.TestCase):
         self.run_script(0)
         self.run_script(1)
 
+    def previous_history_install(self):
+        prior = ET.parse(ROOT / 'archives' / f'{PLUGIN}-2026.12.15.01.plg')
+        current = self.scripts
+        self.scripts = [node.text for node in prior.findall('FILE/INLINE')]
+        try:
+            self.install()
+        finally:
+            self.scripts = current
+        self.assertTrue(self.history.is_symlink())
+
+    def history_fixture(self):
+        # Redirect packaged PHP only in this temporary installation.
+        for path in self.plugin.glob('*.php'):
+            text = path.read_text()
+            for prefix in ('/usr/local/', '/boot/', '/var/local/', '/etc/unraid-version', '/var/log/'):
+                text = text.replace(prefix, str(self.root) + prefix)
+            path.write_text(text)
+        self.write(self.root/'etc/unraid-version', 'version="7.4.1"\n')
+        self.write(self.root/'php.ini', 'short_open_tag=On\n')
+        includes = self.root/'usr/local/emhttp/webGui/include'
+        self.write(includes/'Secure.php', '<?php function unscript($v){return $v;}')
+        self.write(includes/'Translations.php', '<?php function parse_plugin($name){}')
+        self.write(self.history.parent.parent/'include/Wrappers.php', '<?php')
+        self.write(includes/'Helpers.php', """<?php
+function parse_plugin_cfg($name){return ['display'=>['locale'=>'en_US']];}
+function _var($a,$k){return $a[$k]??'';}
+function my_explode($s,$v,$n){return array_pad(explode($s,trim($v)),$n,'');}
+function my_scale($v,&$u,$p){$u='B';return (string)$v;}
+""")
+
+    def history_request(self):
+        command = ROOT/'tests/fixtures/unraid/StartCommand.php'
+        result = subprocess.run(['php', '-r', '''
+            $docroot=$argv[1];
+            $_POST=['cmd'=>'parity_history','start'=>2];
+            require $argv[2];
+        ''', str(self.root/'usr/local/emhttp'), str(command)],
+            env=dict(os.environ, PHPRC=str(self.root/'php.ini')), timeout=10,
+            capture_output=True, text=True)
+        self.assertEqual((result.returncode, result.stderr), (0, ''), result.stdout + result.stderr)
+        return result.stdout
+
+    def test_history_dispatch_on_upgrade(self):
+        self.previous_history_install()
+        self.history_fixture()
+        saved = self.backup(self.history).read_bytes()
+        cfg = self.config/f'{PLUGIN}.cfg'
+        cfg.write_text('parityTuningPlusScheduled="1"\n')
+        log = self.root/'boot/config/parity-checks.log'
+        rows = ('2026 Dec 01 10:00:00|3600|1000|0|0|check P|1000\n'
+                '2026 Dec 02 10:00:00|300|1000|-4|0|check P|1000\n'
+                '2026 Dec 03 10:00:00|600|1000|0|2|check P|1000|900|3|MANUAL\n')
+        log.write_text(rows)
+        self.assertEqual(self.history_request(), '0')
+        for _ in range(2):
+            self.install()
+            html = self.history_request()
+            for outcome in ('passed', 'canceled', 'errors'):
+                self.assertIn(f"data-pct-outcome='{outcome}'", html)
+            self.assertIn('Increments', html)
+            self.assertIn('&quot;increments&quot;:3', html)
+            self.assertEqual(log.read_text(), rows)
+            self.assertEqual(cfg.read_text(), 'parityTuningPlusScheduled="1"\n')
+            self.assertEqual(self.backup(self.history).read_bytes(), saved)
+        self.run_script(2)
+        self.assertEqual(self.history.read_bytes(), saved)
+        self.assertEqual(self.history_request(), 'native-history\n')
+
+    def test_history_dispatch_without_records(self):
+        self.install()
+        self.history_fixture()
+        self.assertIn('No parity check history present', self.history_request())
+
+    def history_health(self):
+        return subprocess.check_output(['php', '-r', '''
+            define('PARITY_TUNING_PLUS_EMHTTP_DIR',$argv[1]);
+            define('PARITY_TUNING_PLUS_PLUGIN',basename($argv[1]));
+            require $argv[1].'/'.PARITY_TUNING_PLUS_PLUGIN.'.status.php';
+            echo pctHookHealth($argv[2],'.history.php',false);
+        ''', str(self.plugin), str(self.history)], text=True)
+
+    def test_history_migration_failure_restores_link_and_backup(self):
+        self.previous_history_install()
+        target = self.history.readlink()
+        backup = self.backup(self.history).read_bytes()
+        self.write(self.plugin/f'{PLUGIN}.php', '#!/bin/sh\nexit 1\n', executable=True)
+        self.run_script(0)
+        self.run_script(1, success=False)
+        self.assertEqual(self.history.readlink(), target)
+        self.assertEqual(self.backup(self.history).read_bytes(), backup)
+
+    def test_history_foreign_replacement_is_preserved(self):
+        self.assertEqual(self.history_health(), 'native')
+        self.install()
+        self.assertEqual(self.history_health(), 'owned')
+        backup = self.backup(self.history).read_bytes()
+        foreign = self.history.read_bytes() + b'# another owner\n'
+        self.history.write_bytes(foreign)
+        self.assertEqual(self.history_health(), 'conflict')
+        self.run_script(0, success=False)
+        self.run_script(1, success=False)
+        self.run_script(2)
+        self.assertEqual(self.history.read_bytes(), foreign)
+        self.assertEqual(self.backup(self.history).read_bytes(), backup)
+
+    def test_history_backup_required_for_update_and_removal(self):
+        self.install()
+        backup = self.backup(self.history)
+        backup.unlink()
+        self.assertEqual(self.history_health(), 'missing_backup')
+        self.run_script(0, success=False)
+        self.run_script(2, success=False)
+        self.assertTrue(self.mdcmd.is_symlink())
+        self.assertTrue(self.notify.is_symlink())
+        self.assertTrue(self.history.exists())
+
+    def assert_installed_hook(self, hook):
+        if hook == self.history:
+            self.assertFalse(hook.is_symlink())
+            self.assertTrue(os.access(hook, os.X_OK))
+            self.assertEqual(self.history_health(), 'owned')
+        else:
+            self.assertTrue(hook.is_symlink())
+
     def test_install_update_remove_preserves_native_hooks_and_settings(self):
         native = {p: p.read_bytes() for p in (self.mdcmd, self.history, self.notify)}
         self.install()
@@ -78,7 +202,7 @@ class Installation(unittest.TestCase):
         self.install()
         self.assertEqual(cfg.read_text(), 'parityTuningPlusScheduled="0"\nparityTuningPlusBackground="1"\n')
         for hook, data in native.items():
-            self.assertTrue(hook.is_symlink())
+            self.assert_installed_hook(hook)
             self.assertEqual(self.backup(hook).read_bytes(), data)
         self.run_script(2)
         for hook, data in native.items():
@@ -153,7 +277,7 @@ class Installation(unittest.TestCase):
             self.assertEqual(cfg.read_bytes(),saved)
             self.assertEqual((self.plugin/f'{PLUGIN}.version').read_text().strip(),self.xml.attrib['version'])
             for hook,data in native.items():
-                self.assertTrue(hook.is_symlink())
+                self.assert_installed_hook(hook)
                 self.assertEqual(self.backup(hook).read_bytes(),data)
         self.run_script(2)
         for hook,data in native.items():
@@ -247,7 +371,7 @@ class Installation(unittest.TestCase):
         self.backup(self.notify).unlink()
         self.run_script(2, success=False)
         self.assertTrue(self.mdcmd.is_symlink())
-        self.assertTrue(self.history.is_symlink())
+        self.assert_installed_hook(self.history)
         self.assertTrue(self.notify.is_symlink())
         self.assertTrue(self.plugin.exists())
 
@@ -263,12 +387,13 @@ class Installation(unittest.TestCase):
 
     def test_nonexecutable_native_backups_block_removal_before_any_restore(self):
         self.install()
-        for hook in (self.mdcmd,self.notify):
+        for hook in (self.mdcmd,self.history,self.notify):
             with self.subTest(hook=hook.name):
                 backup=self.backup(hook)
                 backup.chmod(0o644)
                 self.run_script(2,success=False)
-                self.assertTrue(all(path.is_symlink() for path in (self.mdcmd,self.history,self.notify)))
+                self.assertTrue(all(path.is_symlink() for path in (self.mdcmd,self.notify)))
+                self.assertEqual(self.history_health(), 'missing_backup' if hook == self.history else 'owned')
                 self.assertTrue(self.plugin.exists())
                 backup.chmod(0o755)
         self.run_script(2)

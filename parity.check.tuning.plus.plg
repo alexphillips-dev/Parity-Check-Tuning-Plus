@@ -2,13 +2,15 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.15.02">
+<!ENTITY version "2026.12.21.04">
 <!ENTITY branch "main">
-<!ENTITY md5 "1bbe3e11bd76d7256b1ca5b88e9643ce">
-<!ENTITY sha256 "adaaa2688c60697690e74a97a666d0c17787e3974fa0e05da9bad2f68b1d649e">
+<!ENTITY md5 "84e4d24a4679bfb108e04e67478ddaf6">
+<!ENTITY sha256 "6819145fb0e260b59daf6d15e9d52f7446b253366eeb3292f287192b3e771c95">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
+<!ENTITY historyPath "/usr/local/emhttp/plugins/dynamix/scripts/parity_history">
+<!ENTITY historyLauncher "#!/bin/sh\nexec &plugdir;/&plugin;.history.php\n">
 <!ENTITY github "alexphillips-dev/Parity-Check-Tuning-Plus">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/&github;/&branch;/&plugin;.plg">
 ]>
@@ -17,6 +19,12 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.21.04
+
+- Restore Parity Operation History on Unraid 7.4.1 when the dialog opens blank or displays only 0. The update preserves existing records, Plus settings and the original Unraid command backup.
+- Browse a wider desktop table or compact mobile cards. Expand operations for timing, increments and recorded waits. Checks that finish with errors have a distinct outcome.
+- Search, filter and sort saved operations. Download CSV or individual JSON records locally and compare trends for full parity checks by array size.
+
 ### 2026.12.15.02
 
 - Verify the final kernel result belongs to the tracked run before recording History, sending completion summaries, or requesting completion shutdown. Retry History writes across later runs and retain damaged journals for diagnosis.
@@ -252,7 +260,7 @@ if [ -e "$cli" ] || [ -L "$cli" ]; then
     exit 1
   fi
 fi
-for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/parity_history /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php /usr/local/emhttp/webGui/scripts/notify; do
+for hook in /usr/local/sbin/mdcmd "&historyPath;" /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php /usr/local/emhttp/webGui/scripts/notify; do
   case "$hook" in
     */mdcmd) target="$plugin_dir/&plugin;.mdcmd" ;;
     */notify) target="$plugin_dir/&plugin;.notify.php" ;;
@@ -261,21 +269,25 @@ for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/pari
   native="$hook"
   backup="$hook.&plugin;.orig"
   if [ -L "$hook" ]; then
-    case "$(readlink "$hook")" in
-      "$target")
-        native="$backup"
-        if [ ! -f "$native" ] || [ -L "$native" ]; then
-          echo "Native backup missing for $hook; installation stopped."
-          exit 1
-        fi ;;
-      *) echo "Another plugin owns $hook. Remove that integration before installing Parity Check Tuning Plus."; exit 1 ;;
-    esac
+    if [ "$(readlink "$hook")" != "$target" ]; then
+      echo "Another plugin owns $hook. Remove that integration before installing Parity Check Tuning Plus."
+      exit 1
+    fi
+    native="$backup"
+  elif [ "$hook" = "&historyPath;" ] &amp;&amp; [ -f "$hook" ] &amp;&amp; printf '%b' '&historyLauncher;' | cmp -s - "$hook"; then
+    native="$backup"
   elif [ -e "$backup" ] || [ -L "$backup" ]; then
     echo "Unowned native backup exists for $hook. Installation stopped."
     exit 1
+  elif [ "$hook" = "&historyPath;" ] &amp;&amp; [ ! -e "$hook" ]; then
+    continue
+  fi
+  if [ "$native" = "$backup" ] &amp;&amp; { [ ! -f "$native" ] || [ -L "$native" ]; }; then
+    echo "Native backup missing for $hook; installation stopped."
+    exit 1
   fi
   case "$hook" in
-    */mdcmd|*/notify)
+    */mdcmd|*/notify|*/parity_history)
       if [ ! -f "$native" ] || [ ! -x "$native" ]; then
         echo "Required native command unavailable: $native; installation stopped."
         exit 1
@@ -316,16 +328,41 @@ cli=/usr/local/bin/parity.check.plus
 cli_created=0
 new_hooks=()
 new_targets=()
+history_migrating=0
+
+history_owned() {
+  [ "$1" = "&historyPath;" ] &amp;&amp; [ ! -L "$1" ] &amp;&amp; [ -f "$1" ] &amp;&amp; printf '%b' '&historyLauncher;' | cmp -s - "$1"
+}
+
+# StartCommand resolves the command inside Dynamix's scripts directory.
+install_history_launcher() {
+  local hook="$1" temporary
+  temporary=$(mktemp "$hook.XXXXXX")
+  if ! printf '%b' '&historyLauncher;' &gt; "$temporary" || ! chmod 755 "$temporary"; then
+    rm -f -- "$temporary"
+    return 1
+  fi
+  if [ "$history_migrating" -eq 1 ]; then
+    if [ "$(readlink "$hook")" = "$plugin_dir/&plugin;.history.php" ] &amp;&amp; mv -fT -- "$temporary" "$hook"; then return; fi
+  elif [ ! -L "$hook" ] &amp;&amp; cmp -s "$hook" "$hook.&plugin;.orig" &amp;&amp; mv -fT -- "$temporary" "$hook"; then
+    return
+  fi
+  rm -f -- "$temporary"
+  return 1
+}
 
 rollback_install() {
   local result="$?" hook target backup index
   if [ "$result" -eq 0 ]; then return; fi
+  if [ "$history_migrating" -eq 1 ] &amp;&amp; history_owned "&historyPath;"; then
+    ln -sfnT "$plugin_dir/&plugin;.history.php" "&historyPath;" || echo "Unable to restore previous history link."
+  fi
   if [ "$cli_created" -eq 1 ] &amp;&amp; [ -L "$cli" ] &amp;&amp; [ "$(readlink "$cli")" = "$plugin_dir/&plugin;.php" ]; then
     rm -f -- "$cli"
   fi
   for ((index=${#new_hooks[@]}-1; index>=0; index--)); do
     hook="${new_hooks[$index]}" target="${new_targets[$index]}" backup="${new_hooks[$index]}.&plugin;.orig"
-    if [ -L "$hook" ] &amp;&amp; [ "$(readlink "$hook")" = "$target" ]; then
+    if history_owned "$hook" || { [ -L "$hook" ] &amp;&amp; [ "$(readlink "$hook")" = "$target" ]; }; then
       mv -f -- "$backup" "$hook" || echo "Unable to roll back $hook."
     elif [ ! -L "$hook" ] &amp;&amp; [ -f "$hook" ] &amp;&amp; cmp -s "$hook" "$backup"; then
       rm -f -- "$backup"
@@ -337,12 +374,21 @@ trap rollback_install EXIT
 # Save each native hook once; updating Plus must preserve the native backup.
 install_hook() {
   local hook="$1" target="$2" backup="$1.&plugin;.orig" temporary
-  if [ -L "$hook" ] &amp;&amp; [ "$(readlink "$hook")" = "$target" ]; then
+  if history_owned "$hook" || { [ -L "$hook" ] &amp;&amp; [ "$(readlink "$hook")" = "$target" ]; }; then
     if [ ! -f "$backup" ] || [ -L "$backup" ]; then
       echo "Native backup missing for $hook; restore it before reinstalling."
       return 1
     fi
-    case "$hook" in */mdcmd|*/notify) [ -x "$backup" ] || return 1 ;; esac
+    case "$hook" in */mdcmd|*/notify|*/parity_history) [ -x "$backup" ] || return 1 ;; esac
+    if [ "$hook" = "&historyPath;" ]; then
+      if [ -L "$hook" ]; then
+        history_migrating=1
+        install_history_launcher "$hook"
+      elif [ ! -x "$hook" ]; then
+        echo "History launcher is not executable; installation stopped."
+        return 1
+      fi
+    fi
     return 0
   fi
   if [ -L "$hook" ] || [ -e "$backup" ] || [ -L "$backup" ]; then
@@ -353,7 +399,7 @@ install_hook() {
     echo "Native hook missing: $hook"
     return 1
   fi
-  case "$hook" in */mdcmd|*/notify) [ -x "$hook" ] || return 1 ;; esac
+  case "$hook" in */mdcmd|*/notify|*/parity_history) [ -x "$hook" ] || return 1 ;; esac
   temporary=$(mktemp "$backup.XXXXXX")
   if ! cp -p -- "$hook" "$temporary" || ! ln -- "$temporary" "$backup"; then
     rm -f -- "$temporary"
@@ -363,7 +409,11 @@ install_hook() {
   new_hooks+=("$hook")
   new_targets+=("$target")
   if [ -L "$hook" ] || ! cmp -s "$hook" "$backup"; then return 1; fi
-  ln -sfnT "$target" "$hook"
+  if [ "$hook" = "&historyPath;" ]; then
+    install_history_launcher "$hook"
+  else
+    ln -sfnT "$target" "$hook"
+  fi
 }
 if [ -e "$cli" ] || [ -L "$cli" ]; then
   if [ ! -L "$cli" ] || [ "$(readlink "$cli")" != "$plugin_dir/&plugin;.php" ]; then
@@ -376,8 +426,8 @@ else
 fi
 install_hook /usr/local/sbin/mdcmd "$plugin_dir/&plugin;.mdcmd"
 install_hook /usr/local/emhttp/webGui/scripts/notify "$plugin_dir/&plugin;.notify.php"
-if [ -f /usr/local/emhttp/plugins/dynamix/scripts/parity_history ]; then
-  install_hook /usr/local/emhttp/plugins/dynamix/scripts/parity_history "$plugin_dir/&plugin;.history.php"
+if [ -f "&historyPath;" ]; then
+  install_hook "&historyPath;" "$plugin_dir/&plugin;.history.php"
 elif [ -f /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php ]; then
   install_hook /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php "$plugin_dir/&plugin;.history.php"
 fi
@@ -395,9 +445,17 @@ set -eu
 plugin_dir="&plugdir;"
 exec 9&gt;"/var/run/&plugin;.installer.lock"
 flock -x 9
+history_owned() {
+  [ "$1" = "&historyPath;" ] &amp;&amp; [ ! -L "$1" ] &amp;&amp; [ -f "$1" ] &amp;&amp; printf '%b' '&historyLauncher;' | cmp -s - "$1"
+}
 # Check all owned backups before restoring any hook.
-for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/parity_history /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php /usr/local/emhttp/webGui/scripts/notify; do
-  if [ -L "$hook" ]; then
+for hook in /usr/local/sbin/mdcmd "&historyPath;" /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php /usr/local/emhttp/webGui/scripts/notify; do
+  if history_owned "$hook"; then
+    if [ ! -f "$hook.&plugin;.orig" ] || [ -L "$hook.&plugin;.orig" ] || [ ! -x "$hook.&plugin;.orig" ]; then
+      echo "Native history backup unavailable; removal stopped."
+      exit 1
+    fi
+  elif [ -L "$hook" ]; then
     case "$(readlink "$hook")" in
       "$plugin_dir"/*)
         if [ ! -f "$hook.&plugin;.orig" ] || [ -L "$hook.&plugin;.orig" ]; then
@@ -405,7 +463,7 @@ for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/pari
           exit 1
         fi
         case "$hook" in
-          */mdcmd|*/notify)
+          */mdcmd|*/notify|*/parity_history)
             if [ ! -x "$hook.&plugin;.orig" ]; then
               echo "Native backup is not executable for $hook; removal stopped."
               exit 1
@@ -414,21 +472,21 @@ for hook in /usr/local/sbin/mdcmd /usr/local/emhttp/plugins/dynamix/scripts/pari
     esac
   fi
 done
-# Restore only hooks still pointing at Plus; preserve another owner's hooks.
+# Restore only hooks still owned by Plus.
 restore_hook() {
   local hook="$1" target="$2" backup="$1.&plugin;.orig"
-  if [ -L "$hook" ] &amp;&amp; [ "$(readlink "$hook")" = "$target" ]; then
+  if history_owned "$hook" || { [ -L "$hook" ] &amp;&amp; [ "$(readlink "$hook")" = "$target" ]; }; then
     if [ ! -f "$backup" ] || [ -L "$backup" ]; then
       echo "Native backup missing for $hook; removal stopped to preserve the active integration."
       return 1
     fi
-    case "$hook" in */mdcmd|*/notify) [ -x "$backup" ] || return 1 ;; esac
+    case "$hook" in */mdcmd|*/notify|*/parity_history) [ -x "$backup" ] || return 1 ;; esac
     mv -f "$backup" "$hook"
   fi
 }
 restore_hook /usr/local/sbin/mdcmd "$plugin_dir/&plugin;.mdcmd"
 restore_hook /usr/local/emhttp/webGui/scripts/notify "$plugin_dir/&plugin;.notify.php"
-restore_hook /usr/local/emhttp/plugins/dynamix/scripts/parity_history "$plugin_dir/&plugin;.history.php"
+restore_hook "&historyPath;" "$plugin_dir/&plugin;.history.php"
 restore_hook /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php "$plugin_dir/&plugin;.history.php"
 if [ -L /usr/local/bin/parity.check.plus ] &amp;&amp;
    [ "$(readlink /usr/local/bin/parity.check.plus)" = "$plugin_dir/&plugin;.php" ]; then

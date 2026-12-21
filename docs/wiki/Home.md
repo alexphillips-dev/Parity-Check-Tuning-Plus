@@ -1,12 +1,12 @@
 # Parity Check Tuning Plus
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01** · Maintainer: **alexphillips-dev**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03** · Maintainer: **alexphillips-dev**
 
 Parity Check Tuning Plus manages the execution of long-running Unraid array operations. It can apply scheduled increments, coordinate pauses around mover/backup activity, monitor temperature conditions, and extend operation history. The assistant can investigate a selected range after parity-error sectors have been identified.
 
 Support and troubleshooting: [Unraid forum thread](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). Structured bugs and feature requests: [GitHub Issues](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues).
 
-The [stable release summary](Release-Notes#2026121502-stable) covers the recent audit fixes.
+The [stable release](Release-Notes#2026122104-stable) restores [Parity History](Parity-History) on Unraid 7.4.1 and adds search, downloads and trends.
 
 ## Start here
 
@@ -38,7 +38,7 @@ The [stable release summary](Release-Notes#2026121502-stable) covers the recent 
 - [Release notes](Release-Notes)
 - [FAQ](FAQ)
 
-Stable installations follow `main` and development installations follow `dev`. Read the [full release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.15.02.md) for the changes since the previous stable version.
+Stable installations follow `main` and development installations follow `dev`. Read the [full release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.21.04.md) for the changes since the previous stable version.
 
 The [release validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) records fixture, browser, package, and live-host evidence by version.
 

@@ -247,20 +247,23 @@ async function main() {
           assert.equal(await page.locator('[data-pct-outcome]:visible').count(),1);
           await filter.selectOption('canceled');
           assert.equal(await page.locator('[data-pct-outcome]:visible').count(),1);
-          await filter.selectOption('success');
+          await filter.selectOption('passed');
           assert.equal(await page.locator('[data-pct-outcome]:visible').count(),2);
+          await page.locator('[data-pct-outcome]').filter({hasText:'Parity-Check'}).locator('.ph-open').click();
           await page.getByText('Observed wait times',{exact:true}).click();
           assert.match(await page.locator('details[open]').innerText(),/mover: 30 sec/);
         }
       }
       assert.deepEqual(failures, [], `${item.locale}/${item.kind}: interaction JS errors`);
-      if (['settings','assistant'].includes(item.kind)) {
+      if (['settings','assistant','history'].includes(item.kind)) {
         await page.setViewportSize({width:390,height:844});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth+2),`${item.locale}/${item.kind}: mobile horizontal overflow`);
         await page.setViewportSize({width:1280,height:900});
       }
       checked++;
     }
+    await require('./history.cjs')(page,dir,jquery);
+    assert.deepEqual(failures, [], 'History dialog JS errors');
     console.log(`PASS: ${checked} real-browser page/route cases, dialogs, help, controls, validation, aliases, RTL, and mobile layout.`);
   } finally {await browser.close();}
 }

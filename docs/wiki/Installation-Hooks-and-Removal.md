@@ -1,19 +1,21 @@
 # Installation hooks and removal
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
 
 ## Native integrations
 
-Ownership is recorded through symlinks and separate backups, not inferred from a native path's name alone.
+Plus verifies the exact link target or the complete contents of the modern history launcher and checks the original backup.
 
 | Native path | Plus target |
 | --- | --- |
 | `/usr/local/sbin/mdcmd` | Runtime `parity.check.tuning.plus.mdcmd` |
-| `/usr/local/emhttp/plugins/dynamix/scripts/parity_history` | Runtime `parity.check.tuning.plus.history.php` |
+| `/usr/local/emhttp/plugins/dynamix/scripts/parity_history` | An executable file launches `parity.check.tuning.plus.history.php` |
 | Legacy `/usr/local/emhttp/plugins/dynamix/include/ParityHistory.php` | Same renderer for the legacy hook |
 | `/usr/local/emhttp/webGui/scripts/notify` | `parity.check.tuning.plus.notify.php`, forwarding to the saved native notifier |
 
 The backup suffix `.parity.check.tuning.plus.orig` is appended to the native path. The original is saved once and preserved through Plus updates.
+
+Unraid 7.4.1 resolves commands inside the native scripts directory. A link to a renderer outside that directory can leave History displaying only `0`. Stable release `2026.12.21.04` replaces the old Plus link with a regular executable in that directory. A failed migration restores the previous link. The legacy PHP hook still uses a link.
 
 ## Lifecycle hooks and upgrade cleanup
 
@@ -29,7 +31,7 @@ Preflight rejects the previous tuning plugin, foreign native hooks or CLI paths,
 
 ## Removal sequence
 
-1. Restore hooks still pointing to Plus from saved backups.
+1. Restore hooks still owned by Plus from saved backups.
 2. Remove the CLI link only if it still targets Plus.
 3. Remove the package and invalidate Plus translation caches.
 4. Remove Plus runtime and configuration/state directories.

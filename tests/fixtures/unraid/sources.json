@@ -26,5 +26,9 @@
   "Translations.php": {
     "url": "https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix/include/Translations.php",
     "blob": "c3bd47382de092d94eff3eb2b4d92a9b200d64d9"
+  },
+  "StartCommand.php": {
+    "url": "https://github.com/unraid/webgui/blob/7.4.1/emhttp/plugins/dynamix/include/StartCommand.php",
+    "blob": "b63d3bfdfa826252dbbae8b411d6f29f9b063ef5"
   }
 }

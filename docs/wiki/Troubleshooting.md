@@ -1,6 +1,6 @@
 # Troubleshooting
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
 
 ## Version shows unknown
 
@@ -43,5 +43,7 @@ Allow the expected local popup and record its URL/error. The endpoint is Plus `p
 Record locale, entry route (Settings, Plugins, Tools, popup, CLI), exact phrase, and version. Missing translation and poor wording are separate problems. Include proposed wording where possible.
 
 ## Unexpected history
+
+If the dialog shows only `0`, see the [History display fix](Parity-History#history-displays-only-0). Preserve the native log and avoid starting another check for this symptom.
 
 Preserve relevant shared history and progress/progress-save records. Include event order, cancellations, restarts, disk-assignment changes, and language changes. Do not erase the evidence before reporting.
