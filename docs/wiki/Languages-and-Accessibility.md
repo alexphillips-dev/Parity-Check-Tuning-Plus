@@ -1,6 +1,6 @@
 # Languages and accessibility
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.02**
 
 
 ## Offline runtime
@@ -9,7 +9,7 @@ Plus follows Unraid's session locale and reads bundled JSON. It does not contact
 
 ## Coverage and aliases
 
-Stable 2026.12.15.02 and development 2026.12.21.01 both ship 42 canonical catalogs with 341 messages each. They cover labels, dialogs, help, CLI descriptions, History, and notification templates. Native exports include three published pack aliases.
+The 42 canonical catalogs contain 387 messages each in development 2026.12.21.02 and 341 each in stable 2026.12.15.02. They cover labels, dialogs, help, CLI descriptions, History, and notification templates. Native exports include three published pack aliases.
 
 | Alias | Canonical catalog |
 | --- | --- |

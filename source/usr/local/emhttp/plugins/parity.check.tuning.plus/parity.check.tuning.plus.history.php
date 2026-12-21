@@ -14,8 +14,8 @@
  *
  * This version extends the native history display with:
  * - Handling of extended information in parity history log file added by plugin
- * - Elapsed Time and Increments columns added to displayed information
- * - Extended Operation type information when aailable
+ * - Elapsed time, increments and observed wait details
+ * - Extended Operation type information when available
  *
  * Useful site for checking php sytax: https://phphub.net/linter/
  */
@@ -34,154 +34,121 @@ $_SERVER['REQUEST_URI'] = 'main';
 $login_locale = _var($display,'locale');
 require_once "$docroot/webGui/include/Translations.php";
 
-$month = [' Jan '=>'-01-',' Feb '=>'-02-',' Mar '=>'-03-',' Apr '=>'-04-',' May '=>'-05-',' Jun '=>'-06-',' Jul '=>'-07-',' Aug '=>'-08-',' Sep '=>'-09-',' Oct '=>'-10-',' Nov '=>'-11-',' Dec '=>'-12-'];
-$log   = "/boot/config/parity-checks.log";
-$list  = [];
+// Normalize only for presentation. Stored native and Plus records remain untouched.
+function pctHistorySpeedBytes($value) {
+    if (is_numeric($value)) {
+        $speed = (float)$value;
+    } elseif (preg_match('/^(\d+(?:[,.]\d{1,2})?)\s*([KMGTPE]?)(i?)B\/s$/iD', $value, $parts)) {
+        $power = $parts[2] === '' ? 0 : strpos(' KMGTPE', strtoupper($parts[2]));
+        $speed = (float)str_replace(',', '.', $parts[1]) * pow($parts[3] ? 1024 : 1000, $power);
+    } else {
+        return null;
+    }
+    return $speed > 0 && $speed <= PHP_INT_MAX ? $speed : null;
+}
 
-parityTuningPlusLoggerTesting("Parity History: Checking for records in extended format");
+function pctHistoryNumber($text) {
+    $text = trim($text);
+    if (!ctype_digit($text)) return null;
+    $digits = ltrim($text, '0') ?: '0';
+    return (string)(int)$digits === $digits ? (int)$digits : null;
+}
+
+function pctHistoryRecord($row, $waits) {
+    $fields = array_map('trim', explode('|', $row));
+    $count = count($fields);
+    if ($count < 5 || $count > 10) return null;
+    // Extended layouts append the same three fields to each native layout.
+    $elapsed = $increments = null;
+    $description = '';
+    if ($count >= 8) {
+        [$elapsed, $increments, $description] = array_splice($fields, -3);
+        $elapsed = pctHistoryNumber($elapsed) ?: null;
+        $increments = pctHistoryNumber($increments) ?: null;
+    }
+    [$date, $duration, $speed, $status, $error, $action, $size] = array_pad($fields, 7, '');
+    $stamp = pctHistoryTimestamp($date);
+    $runtime = pctHistoryNumber($duration);
+    if ($stamp === false || $runtime === null || ($size !== '' &&
+        (!is_numeric($size) || !is_finite((float)$size) || $size < 0 || $size > PHP_INT_MAX / 1024))) return null;
+    $size = (float)$size > 0 ? (float)$size : null;
+    $errors = pctHistoryNumber($error);
+    $code = filter_var($status, FILTER_VALIDATE_INT);
+    $code = $code === false ? null : $code;
+    $words = preg_split('/\s+/', strtoupper($description));
+    $trigger = in_array($words[0], ['MANUAL','AUTOMATIC','SCHEDULED','PARTIAL'], true) ? strtolower($words[0]) : 'unknown';
+    $mode = in_array('NON-CORRECTING', $words, true) ? 'noncorrecting'
+        : (in_array('CORRECTING', $words, true) ? 'correcting' : 'unknown');
+    // Retain the old five-field display convention but do not infer full-check statistics.
+    $kind = pctParityKind($action ?: 'check P') ?: 'unknown';
+    if (preg_match('/^recon\s+Q(?:\s|$)/', $action)) $kind = 'paritysync';
+    if (in_array('PARTIAL', $words, true)) $kind = 'partial';
+    $outcome = 'unknown';
+    if ($code === -4) $outcome = 'canceled';
+    elseif ($code === -5) $outcome = 'failed';
+    elseif ($code === 0 && $errors !== null) {
+        if ($errors > 0) $outcome = 'errors';
+        elseif ($kind !== 'unknown') $outcome = in_array($kind, ['paritycheck','readcheck'], true) ? 'passed' : 'completed';
+    }
+    // Only typed values and enumerated tokens are made available to downloads.
+    $data = [
+        'date'=>date('Y-m-d H:i:s', $stamp), 'operation'=>$kind, 'trigger'=>$trigger, 'mode'=>$mode,
+        'result'=>$outcome, 'status'=>$code, 'errors'=>$errors, 'sizeKiB'=>$size,
+        'runtimeSeconds'=>$runtime ?: null, 'elapsedSeconds'=>$elapsed,
+        'inactiveSeconds'=>$runtime && $elapsed >= $runtime ? $elapsed - $runtime : null,
+        'increments'=>$increments, 'bytesPerSecond'=>pctHistorySpeedBytes($speed),
+        'fullCheck'=>$kind === 'paritycheck' && $action !== '' && $code === 0 && $errors !== null && $runtime > 0,
+        'waitSeconds'=>(object)$waits,
+    ];
+    $unit = '';
+    return [
+        'data'=>$data, 'weekday'=>pctT(date('l', $stamp)), 'statusText'=>$status,
+        'sizeText'=>$size ? my_scale($size*1024, $unit, -1)." $unit" : '—',
+        'speedText'=>!$speed ? '—' : (is_numeric($speed)
+            ? ($data['bytesPerSecond'] ? my_scale($speed, $unit, 1)." $unit/s" : '—') : $speed),
+    ];
+}
+
+$locale = pctLocaleDefinition();
 $annotations = pctHistoryAnnotations();
-$lines = pctHistoryRows($log, $annotations);
+$lines = pctHistoryRows('/boot/config/parity-checks.log', $annotations);
 $waitsByRow = [];
 foreach ($annotations as $entry) {
     if (!is_string($entry['row'] ?? null) || !is_array($entry['waits'] ?? null)) continue;
-    $waitsByRow[hash('sha256', $entry['row'])] = array_intersect_key($entry['waits'], array_flip(pctWaitReasons()));
+    $waitsByRow[hash('sha256', $entry['row'])] = array_filter(
+        array_intersect_key($entry['waits'], array_flip(pctWaitReasons())),
+        static function ($value) { return is_int($value) && $value > 0; });
 }
-$extended = false;
-if ($lines != false) {
-  foreach ($lines as $row) {
-	if (count(explode('|',$row)) > 6) {
-      $extended = true;
-      break;
-    }
-  }
+$records = [];
+foreach (array_reverse($lines) as $row) {
+    $record = pctHistoryRecord($row, $waitsByRow[hash('sha256', $row)] ?? []);
+    if ($record) $records[] = $record;
 }
-parityTuningPlusLoggerTesting("Parity History: records with extended format present:$extended");
+$operations = ['paritycheck'=>pctT('Parity-Check'), 'readcheck'=>pctT('Read-Check'),
+    'paritysync'=>pctT('Parity-Sync'), 'datarebuild'=>pctT('Data-Rebuild'), 'diskclear'=>pctT('Disk-Clear'),
+    'partial'=>pctT('Partial check'), 'unknown'=>pctT('Unknown')];
+$triggers = ['scheduled'=>pctT('Scheduled'), 'manual'=>pctT('Manual'), 'automatic'=>pctT('Automatic'),
+    'partial'=>pctT('Partial'), 'unknown'=>pctT('Unknown')];
+$modes = ['correcting'=>pctT('Correcting'), 'noncorrecting'=>pctT('Non-Correcting'), 'unknown'=>pctT('Unknown')];
+$results = ['passed'=>pctT('Passed'), 'completed'=>pctT('Completed'), 'errors'=>pctT('Completed with errors'),
+    'canceled'=>pctT('Canceled'), 'failed'=>pctT('Failed'), 'unknown'=>pctT('Unknown')];
+$icons = ['passed'=>'✓','completed'=>'✓','errors'=>'!','canceled'=>'⊘','failed'=>'×','unknown'=>'?'];
+$metrics = ['bytesPerSecond'=>pctT('Speed'),'runtimeSeconds'=>pctT('Runtime'),'elapsedSeconds'=>pctT('Elapsed Time'),
+    'errors'=>pctT('Errors'),'increments'=>pctT('Increments')];
+$columns = ['date'=>pctT('Date'),'operation'=>pctT('Action'),'runtimeSeconds'=>pctT('Runtime'),
+    'elapsedSeconds'=>pctT('Elapsed Time'),'bytesPerSecond'=>pctT('Speed'),'errors'=>pctT('Errors'),'result'=>pctT('Outcome')];
+$periods = ['30'=>pctT('Last 30 days'),'90'=>pctT('Last 90 days'),'6'=>pctT('Last 6 months'),'12'=>pctT('Last 12 months'),'custom'=>pctT('Custom')];
+$today = new DateTimeImmutable('today');
+$cutoffs = [];
+foreach ([30,90] as $days) $cutoffs[$days] = $today->modify('-'.($days-1).' days')->format('Y-m-d');
+foreach ([6,12] as $months) {
+    $first = $today->modify('first day of this month')->modify("-$months months");
+    $cutoffs[$months] = $first->format('Y-m-').sprintf('%02d', min($today->format('j'),$first->format('t')));
+}
+
+function pctHistoryOptions($choices) {
+    foreach ($choices as $key=>$value) echo '<option value="'.pctEscape($key).'">'.pctEscape($value).'</option>';
+}
+
+require PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.history.view.php';
 ?>
-<div class="TableContainer pct-parity-history">
-<style>.pct-parity-history [hidden]{display:none}</style>
-<?php if ($lines): ?>
-<label><?=pctH('Outcome')?>
-  <select data-pct-history-filter onchange="const view = this.closest('.pct-parity-history'); for (const row of view.querySelectorAll('[data-pct-outcome]')) { row.hidden = this.value !== 'all' && this.value !== row.dataset.pctOutcome; } view.querySelector('[data-pct-history-no-results]').hidden = !!view.querySelector('[data-pct-outcome]:not([hidden])');">
-    <option value="all"><?=pctH('All')?></option>
-    <option value="success"><?=pctH('OK')?></option>
-    <option value="errors"><?=pctH('Errors')?></option>
-    <option value="canceled"><?=pctH('Canceled')?></option>
-  </select>
-</label>
-<p data-pct-history-no-results hidden role="status"><?=pctH('No matching history rows')?></p>
-<?php endif; ?>
-<table style='margin-top:10px;background-color:inherit'>
-<tr style='font-weight:bold'><td><?=pctH('Action')?></td><td><?=pctH('Date')?></td><td><?=pctH('Size')?></td><td><?=pctH('Duration')?></td><td><?=pctH('Speed')?></td><td><?=pctH('Status')?></td><td><?=pctH('Errors')?></td>
-<?=($extended?"<td>".pctH('Elapsed Time')."</td><td>".pctH('Increments')."</td>":'')?></tr>
-		
-<?
-
-
-if ($lines) {
-  $lineNumber = 0;
-  foreach (array_reverse($lines) as $row) {
-	$lineNumber ++;
-	// workout what format the record it in and handle accordingly
-	parityTuningPlusLoggerTesting("Parity History Record $lineNumber: $row");
-	$fieldCount = count(explode('|',$row));
-	// Preset fields only present in extended formats for backwards compatibility
-	$increments = $elapsed = $parityTuningPlusType = $size = "";
-	$action = 'check P';
-	switch ($fieldCount) {
-		case 4:	// very old Unraid format prior to 2018.
-				// Has no year in date field  so ignore
-			ParityTuningPlusLoggerTesting("Line $lineNumber: Old Unraid format from 2018 or earlier - record ignored");
-			continue 2;
-		case 5: // Unraid format prior to 6.10 
-			parityTuningPlusLoggerTesting("... Unraid format before 6.10");
-			[$date,$duration,$speed,$status,$error] = my_explode('|',$row,5);
-			break;
-		case 6: // Unraid format (adds operation type) from 6.10 onwards
-			parityTuningPlusLoggerTesting("... Unraid format from 6.10");
-			[$date,$duration,$speed,$status,$error,$action] = my_explode('|',$row,6);
-			break;
-		case 7:	// Unraid format (adds size) from 6.11 onwards
-			parityTuningPlusLoggerTesting("... Unraid format from Unraid 6.11");
-			[$date,$duration,$speed,$status,$error,$action,$size] = my_explode('|',$row,7);
-			break;
-		
-		case 8: // plugin extended format (adds elapsed time, increments and type to 6.10 format)
-			parityTuningPlusLoggerTesting("... plugin format for Unraid < 6.10");
-			[$date,$duration,$speed,$status,$error,$elapsed,$increments,$parityTuningPlusType] = my_explode('|',$row,8);
-			break;
-		case 9: // plugin extended format (adds elapsed time, increments and type to 6.10 format)
-			parityTuningPlusLoggerTesting("... plugin format for Unraid 6.10");
-			[$date,$duration,$speed,$status,$error,$action,$elapsed,$increments,$parityTuningPlusType] = my_explode('|',$row,9);
-			break;
-		case 10:// plugin extended format (adds elapsed time, increments and type to 6.11 format)
-			parityTuningPlusLoggerTesting("... plugin format for Unraid 6.11+");
-			[$date,$duration,$speed,$status,$error,$action,$size,$elapsed,$increments,$parityTuningPlusType] = my_explode('|',$row,10);
-			break;
-		default:
-			parityTuningPlusLoggerDebug("ERROR:  Unexpected number of fields ($fieldCount) in parity-check.log on line $lineNumber:");
-			continue 2;		// Ignore this record
-	}
-
-	// Workaround for earlier bug where $action field not populated in history file.
-	if (!ctype_digit(trim($duration)) || !is_finite((float)$duration)) continue;
-	if ($size !== '' && (!is_numeric($size) || !is_finite((float)$size) || $size < 0)) continue;
-	if ($action ==='') $action = 'check P';
-	
-    $action = preg_split('/\s+/',$action);
-    switch ($action[0]) {
-      case 'recon': $action = in_array($action[1] ?? '',['P','Q']) ? pctT('Parity-Sync') : pctT('Data-Rebuild'); break;
-      case 'check': $actionToken = count($action)>1 ? 'Parity-Check' : 'Read-Check';
-	  				$parityTuningPlusAction = preg_split('/\s+/',$parityTuningPlusType);
-					// Determine trigger type
-					switch (strtoupper($parityTuningPlusAction[0])) {
-						case 'MANUAL':     $parityTuningPlusType = pctT('Manual'); 
-									break;
-						case 'AUTOMATIC':  $parityTuningPlusType = pctT('Automatic');
-									break;
-						case 'SCHEDULED':   $parityTuningPlusType = pctT('Scheduled'); 
-									break;
-						default: $parityTuningPlusType = ''; 
-									break;
-					}
-					// Add in Correcting/Non-Correcting if known
-					if (count($parityTuningPlusAction) > 1) {
-						// Need to allow for cases before this was added to plugin extra info
-						if ($actionToken !== $parityTuningPlusAction[1]) {
-							$parityTuningPlusType .= ' ' . pctT($parityTuningPlusAction[1]);
-						}
-					}
-					// Build full expanded action
-					$action = $parityTuningPlusType.' '.pctT('Read-Check');
-                    if ($actionToken === 'Parity-Check') $action = $parityTuningPlusType.' '.pctT('Parity-Check');
-					break;
-      case 'clear': $action = pctT('Disk-Clear'); break;
-      default     : $action = '-';  break;
-    }
-	
-    $date = str_replace(' ',', ',strtr(str_replace('  ',' 0',$date),$month));
-    if (strtotime($date) === false) continue;
-    $date .= ' ('.pctT(date('l',strtotime($date))).')';
-    $size = $size ? my_scale($size*1024,$unit,-1)." $unit" : '-';
-    $duration = this_duration($duration);
-	$elapsed  = is_numeric($elapsed) ? this_duration($elapsed) : '';
-	$increments = ctype_digit(trim($increments)) ? trim($increments) : '';
-    // handle both old and new speed notation
-    $speed = $speed ? (is_numeric($speed) ? my_scale($speed,$unit,1)." $unit/s" : $speed) : pctT('Unavailable');
-    $outcome = $status == -4 ? 'canceled' : ($status == 0 && (int)$error === 0 ? 'success' : 'errors');
-    $status = $status==0 ? pctT('OK') : ($status==-4 ? pctT('Canceled') : $status);
-    foreach (['action','date','size','duration','speed','status','error','elapsed','increments'] as $field) $$field = pctEscape($$field);
-    $waits = [];
-    foreach ($waitsByRow[hash('sha256', $row)] ?? [] as $reason => $seconds) {
-        if (is_int($seconds) && $seconds > 0) $waits[] = pctEscape(pctBlockerLabel($reason) . ': ' . this_duration($seconds));
-    }
-    $waitDetails = $waits ? '<details><summary>' . pctH('Observed wait times') . '</summary>'
-        . implode('<br>', $waits) . '</details>' : '';
-    $list[] = "<tr data-pct-outcome='$outcome'><td>$action</td><td>$date</td><td>$size</td><td>&nbsp;$duration</td><td>&nbsp;$speed</td><td>&nbsp;$status</td><td>&nbsp;$error</td>"
-	.($extended?"<td>&nbsp;$elapsed$waitDetails</td><td>&nbsp;$increments</td>":'')."</tr>";
-
-  }
-}
-echo $list ? implode($list) : "<tr><td colspan='7' style='text-align:center;padding-top:12px'>".pctT('No parity check history present')."!</td></tr>";
-?>
-</table>
-</div>

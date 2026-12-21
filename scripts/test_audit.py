@@ -1395,7 +1395,42 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
             rows.append(prefix+suffix)
         self.host.write(self.root/'boot/config/parity-checks.log','\n'.join(rows)+'\n')
         html=self.render(f'{PLUGIN}.history.php')
-        self.assertEqual(html.count('<td>&nbsp;OK</td>'),6)
+        self.assertEqual(html.count("data-pct-outcome='passed'"),6)
+        self.assertEqual(html.count('&quot;increments&quot;:2'),3)
+        self.assertEqual(html.count('&quot;increments&quot;:null'),3)
+
+    def test_history_result_and_export_fields_are_typed_and_read_only(self):
+        import html as markup
+        import re
+        cases = [
+            ('188,5 MB/s|0|2|check P|1000|7200|2|Scheduled Non-Correcting Parity-Check','errors',True),
+            ('1000000|0|0|check P|1000','passed',True),
+            ('2 MiB/s|-4|5|check P|1000','canceled',False),
+            ('0|-5|0|check P|1000','failed',False),
+            ('0|-7|0|check P|1000','unknown',False),
+            ('0|0||check P|1000','unknown',False),
+            ('0|0|0|check P|1000|600|1|Partial Correcting Parity-Check','completed',False),
+            ('0|0|0|recon Q|1000','completed',False),
+            ('0|0|0|recon 1|1000','completed',False),
+            ('0|0|0|clear|1000','completed',False),
+            ('0|0|0|check|1000','passed',False),
+            ('=PRIVATE()|+PRIVATE|@PRIVATE|PRIVATE|1000|600|1|PRIVATE','unknown',False),
+        ]
+        log = self.root/'boot/config/parity-checks.log'
+        overlay = self.marker('history.overlay')
+        self.host.write(log, ''.join(f'2026 Dec {i:02d} 15:00:00|3600|{case[0]}\n'
+                                     for i,case in enumerate(cases,1)))
+        overlay.write_text('{}')
+        before = log.read_bytes(),overlay.read_bytes()
+        output = self.render(f'{PLUGIN}.history.php')
+        records = [json.loads(markup.unescape(s)) for s in re.findall(r'data-record="([^"]+)"', output)][::-1]
+        self.assertEqual([(r['result'],r['fullCheck']) for r in records], [c[1:] for c in cases])
+        self.assertEqual([r['bytesPerSecond'] for r in records[:3]], [188500000,1000000,2097152])
+        self.assertEqual([r['operation'] for r in records[6:11]], ['partial','paritysync','datarebuild','diskclear','readcheck'])
+        self.assertEqual(records[0]['inactiveSeconds'],3600)
+        self.assertIsNone(records[6]['inactiveSeconds'])
+        self.assertNotIn('PRIVATE', json.dumps(records))
+        self.assertEqual(before, (log.read_bytes(),overlay.read_bytes()))
 
     def native_callback(self, *arguments):
         result=subprocess.run(['php','-d','short_open_tag=1',str(self.main),'mdcmd','crond',*arguments],env=dict(os.environ,PCT_PLUS_FIXTURE=str(self.root)),text=True,capture_output=True)

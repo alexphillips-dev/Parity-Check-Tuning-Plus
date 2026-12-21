@@ -1,5 +1,15 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.21.02
+
+All 217 Linux/WSL tests passed without skips. History cases cover the six supported record layouts, typed export data, missing measurements, numeric and formatted speeds, outcome classification, read-only rendering, the Unraid 7.4.1 dispatcher fixture, upgrades and removal.
+
+Chromium passed 226 page and route cases, 945 native-grid layouts and 16 History dialog layouts across four locales and four widths. Tests inject and reopen the viewer with jQuery, exercise keyboard expansion, filter and sort results, cross page boundaries, read downloaded CSV and JSON files, and switch all five trend metrics and size groups. The 42 offline catalogs each contain 387 messages. Automated checks do not establish native-speaker review.
+
+Windows and Linux produced identical distribution files. The 120-file archive has SHA256 `cec2c3b2bbed7aaed052f032f62ebd65d51b223c55a35cc204a0165cda4e1297`. Runtime references, package checks and 20 PHP/page syntax checks passed.
+
+These are isolated tests. Verify installation, native dialog controls, browser downloads, real historical records and older GUI integration on Unraid before stable promotion.
+
 ## Development release 2026.12.21.01
 
 All 216 Linux/WSL tests passed without skips, including 27 installer tests. With the previous Plus symlink, the Unraid 7.4.1 `StartCommand.php` fixture returned `0`. After migration it returned the rendered history table with successful, canceled, errored and extended rows. A fresh install with no history returned the empty-history message. Repeated updates preserved the native log, settings and backup. The tests also covered failed migration, changed ownership, missing backups, legacy history and restoration on removal.

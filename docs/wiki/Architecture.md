@@ -1,6 +1,6 @@
 # Architecture
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.02**
 
 ## Runtime responsibilities
 
@@ -19,7 +19,8 @@
 | `Parity.check.tuning.plus.page` | Settings. |
 | `Parity.check.tuning.plus.problems.page` | Assistant. |
 | `parity.check.tuning.plus.entries.php` | Escaped kernel-entry popup. |
-| `parity.check.tuning.plus.history.php` | History presentation. |
+| `parity.check.tuning.plus.history.php` | Normalize supported history layouts, outcomes, numeric metrics and allowed export fields. |
+| `parity.check.tuning.plus.history.view.php` | Render the read-only History dialog, including browser-local filters, downloads and charts. |
 | `parity.check.tuning.plus.mdcmd` | Native command wrapper. |
 | `event/` | Unraid event dispatchers. |
 | `default.cfg` | Raw shipped defaults. |

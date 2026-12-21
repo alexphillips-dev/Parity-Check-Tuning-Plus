@@ -122,10 +122,10 @@ function my_scale($v,&$u,$p){$u='B';return (string)$v;}
         for _ in range(2):
             self.install()
             html = self.history_request()
-            for outcome in ('success', 'canceled', 'errors'):
+            for outcome in ('passed', 'canceled', 'errors'):
                 self.assertIn(f"data-pct-outcome='{outcome}'", html)
             self.assertIn('Increments', html)
-            self.assertIn('&nbsp;3</td>', html)
+            self.assertIn('&quot;increments&quot;:3', html)
             self.assertEqual(log.read_text(), rows)
             self.assertEqual(cfg.read_text(), 'parityTuningPlusScheduled="1"\n')
             self.assertEqual(self.backup(self.history).read_bytes(), saved)

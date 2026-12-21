@@ -1,5 +1,147 @@
 {
+  "af_ZA": {
+    "Search operations": "Soek bewerkings"
+  },
+  "ar_AR": {
+    "Search operations": "البحث في العمليات"
+  },
+  "bn_BN": {
+    "Search operations": "অপারেশন খুঁজুন"
+  },
+  "bs_BA": {
+    "Chart metric": "Mjera na grafikonu",
+    "Native status": "Izvorni status",
+    "Single run": "Jedno pokretanje",
+    "Trigger": "Okidač",
+    "Search operations": "Pretraži operacije"
+  },
+  "ca_CA": {
+    "Search operations": "Cerca operacions"
+  },
+  "cs_CZ": {
+    "Search operations": "Vyhledat operace"
+  },
+  "da_DK": {
+    "Search operations": "Søg i handlinger"
+  },
+  "de_DE": {
+    "Average increments": "Durchschnittliche Anzahl der Abschnitte",
+    "Completed full parity checks only. Missing values are excluded from averages.": "Nur abgeschlossene vollständige Paritätsprüfungen. Fehlende Werte werden bei der Mittelwertbildung ausgelassen.",
+    "Export matches as CSV": "Treffer als CSV exportieren",
+    "Chart metric": "Messwert",
+    "Next": "Weiter",
+    "No comparable checks": "Keine vergleichbaren Prüfungen",
+    "Search operations": "Vorgänge durchsuchen"
+  },
+  "el_GR": {
+    "Search operations": "Αναζήτηση στις λειτουργίες"
+  },
+  "es_ES": {
+    "Search operations": "Buscar operaciones"
+  },
+  "et_EE": {
+    "Search operations": "Otsi toiminguid"
+  },
+  "fa_FA": {
+    "Search operations": "جستجو در عملیات"
+  },
   "fi_FI": {
-    "Parity Sync / Data Rebuild": "Pariteettisynkronointi / tietojen rekonstruointi"
+    "Completed with errors": "Valmistui virheiden kanssa",
+    "Parity Sync / Data Rebuild": "Pariteettisynkronointi / tietojen rekonstruointi",
+    "Search operations": "Hae toimintoja"
+  },
+  "fr_FR": {
+    "Search operations": "Rechercher des opérations"
+  },
+  "ga_IE": {
+    "Search operations": "Cuardaigh oibríochtaí"
+  },
+  "he_IL": {
+    "Search operations": "חיפוש בפעולות"
+  },
+  "hi_IN": {
+    "Search operations": "कार्रवाइयाँ खोजें"
+  },
+  "hr_HR": {
+    "Search operations": "Pretraži operacije"
+  },
+  "hu_HU": {
+    "Completed with errors": "Hibákkal fejeződött be",
+    "Search operations": "Műveletek keresése"
+  },
+  "id_ID": {
+    "Search operations": "Cari operasi"
+  },
+  "it_IT": {
+    "Search operations": "Cerca operazioni"
+  },
+  "ja_JP": {
+    "Search operations": "操作を検索"
+  },
+  "ko_KR": {
+    "Search operations": "작업 검색"
+  },
+  "lv_LV": {
+    "Native status": "Sākotnējais statuss",
+    "Records skipped": "Izlaistie ieraksti",
+    "Rows per page": "Rindas lapā",
+    "Search operations": "Meklēt darbības",
+    "Sort by": "Kārtot pēc"
+  },
+  "nl_NL": {
+    "Search operations": "Bewerkingen zoeken"
+  },
+  "no_NO": {
+    "Search operations": "Søk i operasjoner"
+  },
+  "pl_PL": {
+    "Passed": "Zaliczono",
+    "Search operations": "Wyszukaj operacje"
+  },
+  "pt_BR": {
+    "Search operations": "Pesquisar operações"
+  },
+  "pt_PT": {
+    "Search operations": "Pesquisar operações"
+  },
+  "ro_RO": {
+    "Trigger": "Declanșator",
+    "Search operations": "Caută operațiuni"
+  },
+  "ru_RU": {
+    "Search operations": "Поиск по операциям"
+  },
+  "sk_SK": {
+    "Search operations": "Vyhľadať operácie"
+  },
+  "sl_SI": {
+    "Search operations": "Poišči opravila"
+  },
+  "sr_RS": {
+    "Search operations": "Претражи операције"
+  },
+  "sv_SE": {
+    "Search operations": "Sök bland åtgärder"
+  },
+  "th_TH": {
+    "Search operations": "ค้นหาการดำเนินการ",
+    "End date": "วันที่สิ้นสุด",
+    "Chart metric": "ตัวชี้วัดในกราฟ"
+  },
+  "tr_TR": {
+    "Search operations": "İşlemlerde ara"
+  },
+  "uk_UA": {
+    "Search operations": "Пошук за операціями"
+  },
+  "vi_VN": {
+    "Search operations": "Tìm thao tác"
+  },
+  "zh_CN": {
+    "Sort order": "排序顺序"
+  },
+  "zh_TW": {
+    "Passed": "通過",
+    "Search operations": "搜尋作業"
   }
 }

@@ -1,6 +1,12 @@
 # Release notes
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.02**
+
+## 2026.12.21.02 development
+
+Browse [History](Parity-History) in a sortable table or compact cards. Expand records for increments and observed waits, filter by date or outcome, and download local CSV or JSON files. Compare full parity checks by size across five metrics. Checks that finish with errors now have a distinct result.
+
+Review the [downgrade limit](Installation-and-Migration#switching-plus-channels) before installing dev.
 
 ## 2026.12.21.01 development
 

@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.21.01">
+<!ENTITY version "2026.12.21.02">
 <!ENTITY branch "dev">
-<!ENTITY md5 "867e37953791738956e609bb89dfbcc4">
-<!ENTITY sha256 "d953ffe4ceb03e04ca43f2084b0e12d198cdba2a3abde0a413a1f2a25a31fe46">
+<!ENTITY md5 "3944e11d928853ea52bfdd2bf72df579">
+<!ENTITY sha256 "cec2c3b2bbed7aaed052f032f62ebd65d51b223c55a35cc204a0165cda4e1297">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,12 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.21.02
+
+- Browse Parity Operation History in a sortable table or compact cards. See completed checks with errors clearly and expand operations for timing, increments and observed waits.
+- Search and filter saved records, page through matches, and download CSV or individual JSON records locally.
+- Review full parity check averages and compare speed, runtime, elapsed time, errors and increments by array size. History stays read-only.
+
 ### 2026.12.21.01
 
 - Fix Parity Operation History showing only 0 on Unraid 7.4.1. Updating replaces the previous Plus history link and keeps saved settings, native history, and the original Unraid script backup.
