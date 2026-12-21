@@ -1,6 +1,19 @@
 # Release notes
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01**
+
+## 2026.12.21.01 development
+
+Fix Parity Operation History showing only `0` on Unraid 7.4.1. The update preserves the native history log, original command backup and Plus settings. Review the [downgrade limit](Installation-and-Migration#switching-plus-channels) before switching to dev.
+
+## 2026.12.15.02 stable
+
+- Verify completion against the last tracked native segment. Retry failed History writes across later runs and base shutdown on the matching saved result.
+- Recheck ownership and blockers before resume. Use the Assistant's captured native start to verify stop ownership and report explicit CLI outcomes.
+- Detect overlapping Custom schedules, recover missed edges and settings transactions, keep monitoring cadence current, and verify temperature readings and live backup workers.
+- Harden native hook and package ownership, restrict dispatcher routes to CLI, verify browser notice acceptance, rotate the flash log, and refresh offline help.
+
+Read the [complete changes since stable 2026.12.05.04](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.15.02.md).
 
 ## 2026.12.15.01 development
 
@@ -12,7 +25,12 @@
 
 ## 2026.12.05.04 stable
 
-Stable promotes the reviewed December 5 development runtime. The [stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.05.04.md) describe the shipped behavior and verification.
+- Recheck critical temperatures before shutdown and preserve explicit pauses across Plus windows and restarts.
+- Apply and recover Scheduler settings together with cron. Preview draft windows and see the native check schedule when available.
+- Inspect blockers, hook health, and the last restart through Scheduler status and the CLI. Review the Assistant's effective range and observed result.
+- Filter History by outcome and inspect sampled waits. Preserve notification fallback and native hook ownership during updates.
+
+See the [complete stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.05.04.md).
 
 ## 2026.12.05.03 development
 

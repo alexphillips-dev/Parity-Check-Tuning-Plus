@@ -1,12 +1,12 @@
 # Parity Check Tuning Plus
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01** · Maintainer: **alexphillips-dev**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01** · Maintainer: **alexphillips-dev**
 
 Parity Check Tuning Plus manages the execution of long-running Unraid array operations. It can apply scheduled increments, coordinate pauses around mover/backup activity, monitor temperature conditions, and extend operation history. The assistant can investigate a selected range after parity-error sectors have been identified.
 
 Support and troubleshooting: [Unraid forum thread](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). Structured bugs and feature requests: [GitHub Issues](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues).
 
-The [development release notes](Release-Notes#2026121501-development) identify fixes available on dev.
+The [development update](Release-Notes#2026122101-development) fixes Parity Operation History displaying only `0` on Unraid 7.4.1. The [stable release summary](Release-Notes#2026121502-stable) covers the recent audit fixes.
 
 ## Start here
 
@@ -38,9 +38,9 @@ The [development release notes](Release-Notes#2026121501-development) identify f
 - [Release notes](Release-Notes)
 - [FAQ](FAQ)
 
-Stable installations follow `main` and development installations follow `dev`. Read the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.05.04.md).
+Stable installations follow `main` and development installations follow `dev`. Read the [full release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.15.02.md) for the changes since the previous stable version.
 
-The [release validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/VALIDATION.md) records fixture, browser, package, and live-host evidence by version.
+The [release validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) records fixture, browser, package, and live-host evidence by version.
 
 The `2026.11.04.01` [runtime cleanup](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/CLEANUP-2026.11.04.md) removes unimplemented controls and unused integration files while retaining native compatibility, operational lifecycle hooks, and language-neutral progress/history fields. See [release notes](Release-Notes) for upgrade behavior and retired preferences.
 

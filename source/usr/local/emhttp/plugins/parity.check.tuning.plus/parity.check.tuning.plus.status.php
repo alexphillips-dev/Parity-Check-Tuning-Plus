@@ -41,13 +41,20 @@ function pctBlockerLabel($key) {
 }
 
 function pctHookHealth($path, $target, $executable) {
+    $runtime = PARITY_TUNING_PLUS_EMHTTP_DIR . '/' . PARITY_TUNING_PLUS_PLUGIN . $target;
+    $backup = $path . '.' . PARITY_TUNING_PLUS_PLUGIN . '.orig';
+    $launcher = basename($path) === 'parity_history';
+    if ($launcher) $executable = true;
     if (is_link($path)) {
-        if (readlink($path) !== PARITY_TUNING_PLUS_EMHTTP_DIR . '/' . PARITY_TUNING_PLUS_PLUGIN . $target) return 'conflict';
-        if (!is_file($path) || ($executable && !is_executable($path))) return 'missing';
-        $backup = $path . '.' . PARITY_TUNING_PLUS_PLUGIN . '.orig';
-        return is_file($backup) && !is_link($backup) && (!$executable || is_executable($backup)) ? 'owned' : 'missing_backup';
+        if ($launcher || readlink($path) !== $runtime) return 'conflict';
+    } elseif ($launcher && is_file($path) && @file_get_contents($path, false, null, 0, 512) === "#!/bin/sh\nexec $runtime\n") {
+        if (!is_file($runtime) || !is_executable($runtime)) return 'missing';
+    } else {
+        if ($launcher && (file_exists($backup) || is_link($backup))) return 'conflict';
+        return is_file($path) && (!$executable || is_executable($path)) ? 'native' : 'missing';
     }
-    return is_file($path) && (!$executable || is_executable($path)) ? 'native' : 'missing';
+    if (!is_file($path) || ($executable && !is_executable($path))) return 'missing';
+    return is_file($backup) && !is_link($backup) && (!$executable || is_executable($backup)) ? 'owned' : 'missing_backup';
 }
 
 function pctRecordRestartResult($outcome) {

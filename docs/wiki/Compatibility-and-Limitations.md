@@ -1,6 +1,6 @@
 # Compatibility and limitations
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01**
 
 ## Declared platform
 
@@ -10,7 +10,7 @@ The manifest declares Unraid `6.9.2` or later and supports current/legacy histor
 
 Local source, synthetic filesystem/runtime, browser, catalog, package-integrity, and Windows/Linux reproducibility checks are available. Official parser fixtures include source blob identifiers.
 
-Automated tests do not execute real Unraid `upgradepkg`, reboot an array, exercise physical disk temperatures, or run mover against storage. On November 4, 2026, the owner reported completing the discussed live Unraid acceptance checks for the tested runtime. No host/version/log details were supplied, and the development agent did not execute those host checks. The stable promotion leaves installed runtime source unchanged from the reviewed dev build; owner-reported acceptance does not establish every host/version/integration combination.
+Stable 2026.12.15.02 uses the reviewed 2026.12.15.01 runtime source. Live qualification of Unraid package operations, array transitions, reboots, mover and backup activity, disk temperatures, and shutdown remains separate from fixture results. The November 4, 2026 owner-reported host checks applied to an earlier runtime. See the [validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) for release-specific results.
 
 ## Inherited areas needing focused qualification
 
@@ -35,7 +35,7 @@ All 42 catalogs are bundled and checked, with three aliases. Machine-authored wo
 
 ## Channels
 
-Stable version 2026.12.05.04 is published on `main`. Development updates publish on `dev`. Both update and archive URLs remain on the selected channel; future dev changes do not move stable installations to dev. A Community Applications listing is not implied by this release. See [installation and channel switching](Installation-and-Migration).
+Stable version 2026.12.15.02 is published on `main`. Development updates publish on `dev`. The installed manifest selects the channel for both future updates and package downloads. See [installation and channel switching](Installation-and-Migration).
 
 ## Original-plugin comparison
 

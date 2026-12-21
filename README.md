@@ -3,8 +3,8 @@
 ![Parity Check Tuning Plus](parity.check.tuning.plus.svg)
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
-**Stable release:** `2026.12.05.04`
-**Development release:** `2026.12.15.01`
+**Stable release:** `2026.12.15.02`
+**Development release:** `2026.12.21.01`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -12,13 +12,13 @@ Parity Check Tuning Plus adjusts when long-running Unraid array operations run. 
 
 The normal scheduled workflow starts with an array operation initiated by Unraid. The plugin manages its execution after it starts. Explicit CLI and assistant commands can initiate operations, so review those controls separately.
 
-Stable releases are published on `main`. Read the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.05.04.md) and the [first stable release notes](docs/releases/2026.11.04.04.md) before migrating.
+Stable releases are published on `main`. Read the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.15.02.md) and the [first stable release notes](docs/releases/2026.11.04.04.md) before migrating.
 
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
 
-The [2026.12.15.01 development release](docs/releases/2026.12.15.01.md) verifies native operation ownership at command dispatch, makes completion history retryable, and improves schedule recovery, installation checks, and CLI reliability.
+The [2026.12.21.01 development release](docs/releases/2026.12.21.01.md) fixes Parity Operation History displaying only `0` on Unraid 7.4.1. Existing history and Plus settings are preserved.
 
 ## Documentation and support
 
@@ -81,6 +81,8 @@ https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/dev/
 The plugin is configured under **Settings > Scheduler**. Its assistant is under **Tools > Parity Check Tuning Plus**.
 
 An update from an existing Plus installation preserves the saved configuration. A fresh installation uses Plus defaults. Each installed manifest keeps both update and package-download URLs on its selected channel; a dev push does not move stable installations to dev. Switch channels by explicitly installing the target manifest, with native Force Install where needed for an equal/older version; do not uninstall merely to switch because removal deletes saved configuration. Verify the target exists and review any downgrade. See the [channel guide](docs/STABLE-CHANNEL.md). No Community Applications listing or stable-channel promotion is implied by a `dev` push.
+
+**Downgrade limit.** After dev `2026.12.21.01` installs the modern history launcher, stable `2026.12.15.02` cannot recognize it and blocks an in-place downgrade. Wait for a stable version that supports the launcher. Keep the native backup intact.
 
 The cleanup removes previously shipped inert files during upgrade: the button-refresh scaffold and nine event dispatchers with no operational handlers. Six lifecycle hooks remain. Retired Docker/container preference values may remain in an existing configuration, but are ignored; normal updates do not rewrite them. **Defaults** intentionally replaces saved configuration with the current defaults.
 

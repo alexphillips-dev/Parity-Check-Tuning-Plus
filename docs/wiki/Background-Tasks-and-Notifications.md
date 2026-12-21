@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01**
 
 ## Detection
 
@@ -8,7 +8,7 @@ Mover detection validates `/var/run/mover.pid`, reads `/proc/<pid>/cmdline`, che
 
 An unrelated grep, editor, Python command, or shell command string mentioning mover is insufficient. Missing, malformed, overflowing, stale, or unrelated PIDs are rejected.
 
-Dev checks the installed integration, its task marker, and the process command line for supported Appdata Backup and CA Backup workers. The legacy plugin may report its archive-copy child PID, so Plus also checks for the corresponding PHP worker. The sanitized support snapshot reports `backup_task` as `running`, `idle`, `stale`, `unavailable`, or `not_installed`.
+Plus checks the installed integration, its task marker, and the process command line for supported Appdata Backup and CA Backup workers. The legacy plugin may report its archive-copy child PID, so Plus also checks for the corresponding PHP worker. The sanitized support snapshot reports `backup_task` as `running`, `idle`, `stale`, `unavailable`, or `not_installed`.
 
 ## Polling
 

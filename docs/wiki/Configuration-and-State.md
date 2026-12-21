@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01**
 
 ## Locations
 
@@ -39,7 +39,7 @@ These use the `parity.check.tuning.plus.` prefix in the state directory.
 | `partial` | Validated running partial range. |
 | `partial-result` | Latest Assistant result and last observed sector. |
 | `restart-result`, `waits` | Latest restart outcome and observed wait times for the matching journal. |
-| `hot`, `critical` | Temperature state. In dev, the heat pause records its kernel identity. |
+| `hot`, `critical` | Temperature state. The heat pause records its kernel identity. |
 | `stopping`, `tidy` | Lifecycle observations. |
 | `shutdown` | Completion shutdown policy marker. Dev binds it to the first progress record of the operation. |
 | `log`, `log.1` | Flash-target log and its previous generation, rotated at 4 MiB. |
@@ -59,7 +59,7 @@ Keys, state identity, filenames, and protocol values are stable. Locale changes 
 
 ## Validation and ownership
 
-Kernel numeric fields must fit the host integer range; unavailable, incomplete, or corrupt state cannot create an active-operation claim. Reloading state refreshes displayed descriptions. Explicit scheduled/manual/automatic trigger markers are mutually exclusive. Restart state validates action, bounds, integer overflow, and correction flag; removed, added, or replaced array assignments prevent offset restart. Pool-only assignment changes do not invalidate the array snapshot. In dev, partial checks, rebuilds, and clears are ineligible for Plus offset restart. Legacy pause markers without kernel identity cannot authorize automatic resume. A saved automatic owner can follow a verified restart and confirmed pause to its new kernel identity. A manual pause stays paused until an explicit action. Canceled-history cleanup must match the saved operation, never just the latest canceled row.
+Kernel numeric fields must fit the host integer range; unavailable, incomplete, or corrupt state cannot create an active-operation claim. Reloading state refreshes displayed descriptions. Explicit scheduled/manual/automatic trigger markers are mutually exclusive. Restart state validates action, bounds, integer overflow, and correction flag; removed, added, or replaced array assignments prevent offset restart. Pool-only assignment changes do not invalidate the array snapshot. Partial checks, rebuilds, and clears are ineligible for Plus offset restart. Legacy pause markers without kernel identity cannot authorize automatic resume. A saved automatic owner can follow a verified restart and confirmed pause to its new kernel identity. A manual pause stays paused until an explicit action. Canceled-history cleanup must match the saved operation, never just the latest canceled row.
 
 ## Progress record protocol
 

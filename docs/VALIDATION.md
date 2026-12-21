@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.21.01
+
+All 216 Linux/WSL tests passed without skips, including 27 installer tests. With the previous Plus symlink, the Unraid 7.4.1 `StartCommand.php` fixture returned `0`. After migration it returned the rendered history table with successful, canceled, errored and extended rows. A fresh install with no history returned the empty-history message. Repeated updates preserved the native log, settings and backup. The tests also covered failed migration, changed ownership, missing backups, legacy history and restoration on removal.
+
+Windows and Linux produced identical manifests, archive and checksums. The 119-file archive has SHA256 `d953ffe4ceb03e04ca43f2084b0e12d198cdba2a3abde0a413a1f2a25a31fe46`. Runtime references, 19 PHP/page syntax checks, 42 offline catalogs and 602 upstream comparisons passed.
+
+The dispatcher ran against a temporary filesystem with simulated native includes and commands. Live Unraid package installation, upgrade, removal and history dialogs on Main and Scheduler still need host confirmation.
+
 ## Development release 2026.12.15.01
 
 All 211 Linux/WSL tests passed without skips. The tests cover delayed and unrelated terminal results, completion shutdown identity, History retries across later starts, and stale pause ownership. They also cover Assistant start capture and stops, malformed temperature records, live backup-worker checks, missed Custom edges, time-zone alignment, monitor cadence, damaged settings recovery, failed CLI transitions, and native fallback when browser delivery is unverified. Installer fixtures cover foreign CLI and orphaned backups, partial rollback, updates, channel switches, and restoration. Packaging tests reject unexpected or linked inputs and duplicate archive entries. Direct HTTP requests to CLI endpoints return HTTP 404 in the PHP web fixture.

@@ -1,8 +1,8 @@
 # Parity history
 
-> Stable release: **2026.12.05.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01**
 
-The dev History view merges native `/boot/config/parity-checks.log` records with Plus completion annotations kept in the plugin state directory. Unraid retains ownership of its log and can append to it independently. The view incorporates prior extended history layouts and hides a precisely matched restart cancellation. The renderer exposes operation, date, size, runtime, speed, status, and errors, with elapsed-time/increment columns when extended layouts are handled.
+The History view merges native `/boot/config/parity-checks.log` records with Plus completion annotations kept in the plugin state directory. Unraid retains ownership of its log and can append to it independently. The view incorporates prior extended history layouts and hides a precisely matched restart cancellation. The renderer exposes operation, date, size, runtime, speed, status, and errors, with elapsed-time/increment columns when extended layouts are handled.
 
 ## Runtime and elapsed time
 
@@ -21,6 +21,10 @@ The completed-history regression creates actual synthetic progress under Japanes
 Several historical Unraid/plugin field layouts are accepted. Missing extended values can show blank extra fields. Very old unsupported or malformed layouts may be skipped rather than guessed.
 
 The renderer is integrated through a native hook with a Plus-owned backup. See [installation hooks](Installation-Hooks-and-Removal).
+
+## History displays only 0
+
+On Unraid 7.4.1, the previous Plus link can prevent the history command from running. Development release `2026.12.21.01` corrects the installation. Review [channel switching and downgrade limits](Installation-and-Migration) before testing. Open History again from Main and Scheduler. Existing entries or the empty-history message should appear. Keep `/boot/config/parity-checks.log` intact. No new check is needed.
 
 ## Diagnose unexpected rows
 
