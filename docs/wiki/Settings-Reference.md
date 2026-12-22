@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
 
 The table is derived from checked `default.cfg`. Raw values do not imply that every field is visible or fully host-qualified. Prefer the UI for normal configuration.
 
@@ -21,7 +21,7 @@ The table is derived from checked `default.cfg`. Raw values do not imply that ev
 | `parityTuningPlusNotify` | `1` | Increment pause/resume notification preference. |
 | `parityTuningPlusRecon` | `0` | Optional parity-sync/data-rebuild increment handling. |
 | `parityTuningPlusClear` | `0` | Optional disk-clear increment handling. |
-| `parityTuningPlusRestart` | `0` | Dev attempts a matching full parity/read check after a clean array stop. |
+| `parityTuningPlusRestart` | `0` | Plus attempts a matching full parity/read check after a clean array stop. |
 | `parityTuningPlusShutdown` | `0` | Request shutdown after the tracked operation succeeds and its history is saved. |
 | `parityTuningPlusMover` | `1` | Pause around recognized mover activity. |
 | `parityTuningPlusBackup` | `1` | Pause around supported backup/restore activity. |

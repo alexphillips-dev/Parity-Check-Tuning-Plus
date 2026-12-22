@@ -1,10 +1,10 @@
 # Stable and development update channels
 
-Stable version `2026.12.05.04` is published on `main`, with its matching manifest
+Stable version `2026.12.21.04` is published on `main`, with its matching manifest
 and package. Development builds are published separately on `dev`. Both channels
 retain their own update and download URLs. Version `2026.11.04.03` introduced the
 channel-preparation tooling; the first stable release, `2026.11.04.04`, includes all earlier Plus fixes. The subsequent `2026.11.04.05` metadata update sets the dedicated Unraid support thread without changing installed runtime files.
-See the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.05.04.md).
+See the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.21.04.md).
 Read the [complete release notes](releases/2026.11.04.04.md) before migrating.
 
 ## Channel contract
@@ -90,7 +90,7 @@ manifest. Do not uninstall Plus merely to change channels: removal deletes its
 saved configuration/state. The installer preserves existing Plus configuration and
 native backups during a normal install/update.
 
-**Downgrade limit.** After dev `2026.12.21.01` or later installs the modern history launcher, stable `2026.12.15.02` cannot recognize it and blocks an in-place downgrade. Wait for a stable version that supports the launcher. Keep the native backup intact.
+**Downgrade limit.** Stable `2026.12.21.04` and development builds from `2026.12.21.01` support the modern History launcher. Once installed, the launcher prevents an in-place downgrade to `2026.12.15.02`. Keep the original Unraid backup intact.
 
 Unraid can refuse reinstalling an equal or older version. Current native Unraid
 provides **Force Install** for that case; use it deliberately only after checking

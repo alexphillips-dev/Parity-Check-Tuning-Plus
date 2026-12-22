@@ -9,6 +9,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
 @media (min-width:768px) {
   .sweet-alert.nchan:has(#swalbody > .pct-parity-history) {
     width:min(var(--nchan-sheet-width,1440px),90vw);
+    max-width:90vw;
   }
 }
 .pct-parity-history {
@@ -75,6 +76,10 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
 .pct-parity-history[dir=rtl] .ph-open>span:first-child {transform:rotate(180deg)}
 .pct-parity-history .ph-open[aria-expanded=true]>span:first-child {transform:rotate(90deg)}
 .pct-parity-history small {display:block; font-size:12px; font-weight:400; opacity:.82}
+.pct-parity-history .ph-legacy {display:inline-block; border:1px solid var(--ph-rule); border-radius:4px;
+  background:var(--ph-tint); padding:1px 5px; font-size:12px; font-weight:400}
+.pct-parity-history .ph-import {font-size:13px; margin-block-end:8px}
+.pct-parity-history .ph-import summary {cursor:pointer}
 .pct-parity-history [data-record] {cursor:pointer; --result:#818896}
 .pct-parity-history [data-record]:hover,.pct-parity-history .ph-detail {background:var(--ph-tint)}
 .pct-parity-history :is([data-pct-outcome=passed],[data-pct-outcome=completed]) {--result:#228557}
@@ -117,8 +122,21 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
   .pct-parity-history .ph-toolbar label:first-child {flex-basis:100%}
 }
 </style>
-<?php if (count($lines) > count($records)): ?>
-<p><?=pctH('Records skipped')?> · <?=count($lines)-count($records)?></p>
+<?php if ($legacyCount || array_sum($skipped)): ?>
+<div class="ph-between ph-import">
+  <span><?=pctH('Records loaded')?> · <?=count($records)?>
+    <?php if ($legacyCount): ?> · <?=pctH('Legacy records included')?> · <?=$legacyCount?><?php endif; ?>
+  </span>
+  <?php if (array_sum($skipped)): ?>
+  <details>
+    <summary><?=pctH('Records skipped')?> · <?=array_sum($skipped)?></summary>
+    <?php foreach (['format'=>pctT('Unsupported format'), 'date'=>pctT('Invalid timestamp'),
+                    'malformed'=>pctT('Malformed record')] as $key=>$label): ?>
+      <?php if ($skipped[$key]): ?><div><?=pctEscape($label)?> · <?=$skipped[$key]?></div><?php endif; ?>
+    <?php endforeach; ?>
+  </details>
+  <?php endif; ?>
+</div>
 <?php endif; ?>
 <?php if (!$records): ?>
 <p role="status"><?=pctH('No parity check history present')?></p>
@@ -161,7 +179,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
   <div class="ph-flex" data-extra hidden>
   <?php foreach (['operation'=>[pctT('Action'),$operations],'trigger'=>[pctT('Trigger'),$triggers],
       'mode'=>[pctT('Correction mode'),$modes],'increments'=>[pctT('Increments'),
-          ['single'=>pctT('Single run'),'multiple'=>pctT('Multiple increments'),'unknown'=>pctT('Unknown')]]] as $key=>[$title,$choices]): ?>
+          ['single'=>pctT('Single run'),'multiple'=>pctT('Multiple increments'),'unknown'=>pctT('Not recorded')]]] as $key=>[$title,$choices]): ?>
     <label><?=pctEscape($title)?><select data-filter="<?=$key?>"><option value=""><?=pctH('All')?></option><?php pctHistoryOptions($choices); ?></select></label>
   <?php endforeach; ?>
   </div>
@@ -193,7 +211,9 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
     <tr data-pct-outcome='<?=$outcome?>' data-record="<?=pctEscape(json_encode($data))?>">
       <td><time dir="ltr"><?=substr($data['date'],0,10)?><small><?=substr($data['date'],11)?></small></time></td>
       <td><button type="button" class="ph-open" aria-expanded="false" aria-controls="<?=$detailId?>">
-        <span aria-hidden="true">›</span><span><?=pctEscape($title)?><small><?=pctEscape(implode(' · ', $sub))?></small></span>
+        <span aria-hidden="true">›</span><span><?=pctEscape($title)?>
+          <?php if ($record['legacy']): ?><span class="ph-legacy"><?=pctH('Legacy')?></span><?php endif; ?>
+          <small><?=pctEscape(implode(' · ', $sub))?></small></span>
       </button></td>
       <td data-label="<?=pctH('Runtime')?>"><?=$duration ? pctEscape(this_duration($duration)) : '—'?></td>
       <td data-label="<?=pctH('Elapsed Time')?>"><?=$elapsed ? pctEscape(this_duration($elapsed)) : '—'?></td>
@@ -202,6 +222,9 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
       <td><span class="ph-result"><b aria-hidden="true"><?=$icons[$outcome]?></b><?=pctEscape($results[$outcome])?></span></td>
     </tr>
     <tr class="ph-detail" id="<?=$detailId?>" hidden><td colspan="7">
+      <?php if ($data['trigger'] === 'unknown' || $data['mode'] === 'unknown'): ?>
+        <p><?=pctH('Only recorded details are shown. The current schedule cannot tell us how an earlier operation started.')?></p>
+      <?php endif; ?>
       <div class="ph-facts">
         <?php foreach ([
             [pctT('Date'),$data['date'].' · '.$record['weekday']],
@@ -263,6 +286,11 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
     const controls = {};
     for (const input of all('[data-filter]')) controls[input.dataset.filter] = input;
     const order = one('[data-order]'), direction = one('[data-direction]'), limit = one('[data-limit]');
+    const limitKey = 'parity.check.tuning.plus.history.rows';
+    try {
+      const saved = localStorage.getItem(limitKey);
+      if (Array.from(limit.options).some(option => option.value === saved)) limit.value = saved;
+    } catch (_) { /* Storage may be unavailable in embedded or private windows. */ }
     const periodStarts = <?=json_encode($cutoffs)?>;
     const today = '<?=$today->format("Y-m-d")?>';
     const locale = view.lang;
@@ -494,12 +522,22 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
     order.onchange = direction.onchange = sort;
     one('.ph-trends').ontoggle = event => {if (event.target.open) chart();};
     metric.onchange = sizes.onchange = chart;
-    limit.onchange = () => {page=0; paginate();};
+    limit.onchange = () => {
+      try { localStorage.setItem(limitKey,limit.value); } catch (_) { /* Keep the in-memory selection. */ }
+      page=0;
+      paginate();
+    };
     for (const [key,step] of [['prev',-1],['next',1]]) one('[data-'+key+']').onclick = () => {
       page+=step;
       paginate();
-      one('.ph-scroll').focus();
-      one('.ph-scroll').scrollIntoView({block:'start'});
+      const table = one('.ph-scroll');
+      table.focus({preventScroll:true});
+      // Scroll only the injected content. The native header and close control belong to the outer dialog.
+      const body = view.closest('#swalbody') || document.scrollingElement;
+      if (body) {
+        const top = body === document.scrollingElement ? 0 : body.getBoundingClientRect().top + body.clientTop;
+        body.scrollTop += table.getBoundingClientRect().top - top;
+      }
     };
     filter();
     one('.ph-tools').hidden = false;

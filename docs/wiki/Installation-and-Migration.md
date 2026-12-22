@@ -1,6 +1,6 @@
 # Installation and migration
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
 
 ## Channel install URLs
 
@@ -16,7 +16,7 @@ Development (`dev`, for development updates):
 https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/dev/parity.check.tuning.plus.plg
 ```
 
-Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its branch keeps future update checks and matching archive downloads on the selected channel. Stable version 2026.12.15.02 is available through the `main` URL.
+Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its branch keeps future update checks and matching archive downloads on the selected channel. Stable version 2026.12.21.04 is available through the `main` URL.
 
 ## Before installation
 
@@ -54,7 +54,7 @@ Use Unraid's normal plugin update mechanism for the installed channel, then veri
 
 Finish active array work, save relevant settings, check the target channel/version, and explicitly install its manifest. Do not uninstall just to switch: removal deletes configuration/state. Equal/older versions may require the native Force Install option; review any downgrade and the controls supported by the installed Unraid version. The plugin identity, preferences, CLI, and native hook backups remain shared. Verify the installed version/update URL and preferences afterward. See the [complete channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/STABLE-CHANNEL.md).
 
-**Downgrade limit.** After dev `2026.12.21.01` or later installs the modern history launcher, stable `2026.12.15.02` cannot recognize it and blocks an in-place downgrade. Wait for a stable version that supports the launcher. Keep the native backup intact.
+**Downgrade limit.** Stable `2026.12.21.04` and development builds from `2026.12.21.01` support the modern History launcher. Once installed, the launcher prevents an in-place downgrade to `2026.12.15.02`. Keep the original Unraid backup intact.
 
 ## Removal
 

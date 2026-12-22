@@ -1,6 +1,14 @@
 # Release notes
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+
+## 2026.12.22.01 development
+
+[Parity History](Parity-History) includes dated four-field entries from early Unraid releases. Expand **Records skipped** to see counts by reason. History remembers the page size in your browser and keeps paging inside the results area. Plus also detects checks launched directly by the cron daemon. Missing triggers stay unassigned.
+
+## 2026.12.21.04 stable
+
+Restore [Parity History](Parity-History) on Unraid 7.4.1 while preserving the original command backup, saved settings and existing history. The wider dialog includes expandable records, search, filters, local downloads and full-check trends. Review [channel switching](Installation-and-Migration#switching-plus-channels) before downgrading.
 
 ## 2026.12.21.03 development
 

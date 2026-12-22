@@ -1,6 +1,6 @@
 # Troubleshooting
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
 
 ## Version shows unknown
 
@@ -43,6 +43,8 @@ Allow the expected local popup and record its URL/error. The endpoint is Plus `p
 Record locale, entry route (Settings, Plugins, Tools, popup, CLI), exact phrase, and version. Missing translation and poor wording are separate problems. Include proposed wording where possible.
 
 ## Unexpected history
+
+For missing older entries, review [early records and missing details](Parity-History#early-records-and-missing-details). If the close control disappears after paging, capture a sanitized screenshot and note the browser, theme, zoom level and page size. Escape can close the dialog.
 
 If the dialog shows only `0`, see the [History display fix](Parity-History#history-displays-only-0). Preserve the native log and avoid starting another check for this symptom.
 

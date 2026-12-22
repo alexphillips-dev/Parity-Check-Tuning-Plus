@@ -1,5 +1,15 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.22.01
+
+All 219 Linux/WSL tests passed without skips. The new cases cover four-field timestamps, missing error counts, malformed rows, and the distinction between a direct cron launch, a shell-launched cron job and a manual start. A native completion reconciled with its scheduled annotation across repeated History reads. The shared log remained unchanged.
+
+Chromium passed 226 page and route cases, 945 native-grid layouts and 16 History layouts. The dialog checks include legacy search and export, invalid and unavailable browser storage, saved page size, keyboard focus and hit testing for the native close and Done controls. Separate checks with both Unraid 7.4.1 stylesheets measured a 1440-pixel dialog on a 1920-pixel viewport.
+
+Windows and Linux produced identical distribution files. Archive SHA256 is `d66256c65c2e0550e1df35e486b50b09e45602953b621b9d8fa18fe5432817d2`. Automated checks covered 42 offline catalogs with 395 messages each and three aliases. Translations have not received native-speaker review.
+
+The original disappearing close control could not be reproduced locally. Live verification still needs the affected browser and theme, actual legacy records and a naturally scheduled check on Unraid.
+
 ## Development release 2026.12.21.03
 
 Chromium reproduced the 896-pixel History dialog at a 1280-pixel viewport using the native stylesheet. The updated dialog measured 1152 pixels there and 1440 pixels at a 1920-pixel viewport. The fixture also verified a saved width, full-width mobile layout and restoration of the original width when the same dialog shows unrelated content.

@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
 
 ## Does Plus start the monthly check?
 
@@ -48,4 +48,4 @@ No. Removal deletes Plus configuration/state. Save desired settings first.
 
 ## Is dev stable-qualified?
 
-Stable version `2026.12.15.02` is available on `main`. Development installations follow `dev`. See [compatibility and limitations](Compatibility-and-Limitations) for release-specific test and live-host evidence.
+Stable version `2026.12.21.04` is available on `main`. Development installations follow `dev`. See [compatibility and limitations](Compatibility-and-Limitations) for release-specific test and live-host evidence.

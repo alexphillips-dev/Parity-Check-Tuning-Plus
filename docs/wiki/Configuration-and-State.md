@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
 
 ## Locations
 
@@ -41,7 +41,7 @@ These use the `parity.check.tuning.plus.` prefix in the state directory.
 | `restart-result`, `waits` | Latest restart outcome and observed wait times for the matching journal. |
 | `hot`, `critical` | Temperature state. The heat pause records its kernel identity. |
 | `stopping`, `tidy` | Lifecycle observations. |
-| `shutdown` | Completion shutdown policy marker. Dev binds it to the first progress record of the operation. |
+| `shutdown` | Completion shutdown policy marker. Plus binds it to the first progress record of the operation. |
 | `log`, `log.1` | Flash-target log and its previous generation, rotated at 4 MiB. |
 | `history` and diagnostic suffixes | Copies/evidence around history processing. |
 

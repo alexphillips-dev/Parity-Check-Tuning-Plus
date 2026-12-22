@@ -54,10 +54,12 @@ function pctHistoryNumber($text) {
     return (string)(int)$digits === $digits ? (int)$digits : null;
 }
 
-function pctHistoryRecord($row, $waits) {
+function pctHistoryRecord($row, $waits, &$reason) {
     $fields = array_map('trim', explode('|', $row));
     $count = count($fields);
-    if ($count < 5 || $count > 10) return null;
+    $reason = 'format';
+    if ($count < 4 || $count > 10) return null;
+    $legacy = $count === 4;
     // Extended layouts append the same three fields to each native layout.
     $elapsed = $increments = null;
     $description = '';
@@ -67,25 +69,36 @@ function pctHistoryRecord($row, $waits) {
         $increments = pctHistoryNumber($increments) ?: null;
     }
     [$date, $duration, $speed, $status, $error, $action, $size] = array_pad($fields, 7, '');
+    $reason = 'date';
+    // Early Unraid rows can have a space-padded day. Never supply a missing year.
+    if ($legacy) {
+        if (!preg_match('/^\d{4}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}$/D', $date)) return null;
+        $parsed = date_parse_from_format('Y M j H:i:s', preg_replace('/\s+/', ' ', $date));
+        if ($parsed['warning_count'] || $parsed['error_count']) return null;
+    }
     $stamp = pctHistoryTimestamp($date);
+    if ($stamp === false) return null;
+    $reason = 'malformed';
     $runtime = pctHistoryNumber($duration);
-    if ($stamp === false || $runtime === null || ($size !== '' &&
+    if ($runtime === null || ($size !== '' &&
         (!is_numeric($size) || !is_finite((float)$size) || $size < 0 || $size > PHP_INT_MAX / 1024))) return null;
     $size = (float)$size > 0 ? (float)$size : null;
     $errors = pctHistoryNumber($error);
     $code = filter_var($status, FILTER_VALIDATE_INT);
     $code = $code === false ? null : $code;
+    if ($legacy && $code === null) return null;
     $words = preg_split('/\s+/', strtoupper($description));
     $trigger = in_array($words[0], ['MANUAL','AUTOMATIC','SCHEDULED','PARTIAL'], true) ? strtolower($words[0]) : 'unknown';
     $mode = in_array('NON-CORRECTING', $words, true) ? 'noncorrecting'
         : (in_array('CORRECTING', $words, true) ? 'correcting' : 'unknown');
     // Retain the old five-field display convention but do not infer full-check statistics.
-    $kind = pctParityKind($action ?: 'check P') ?: 'unknown';
+    $kind = $legacy ? 'unknown' : (pctParityKind($action ?: 'check P') ?: 'unknown');
     if (preg_match('/^recon\s+Q(?:\s|$)/', $action)) $kind = 'paritysync';
     if (in_array('PARTIAL', $words, true)) $kind = 'partial';
     $outcome = 'unknown';
     if ($code === -4) $outcome = 'canceled';
     elseif ($code === -5) $outcome = 'failed';
+    elseif ($legacy && $code === 0) $outcome = 'completed';
     elseif ($code === 0 && $errors !== null) {
         if ($errors > 0) $outcome = 'errors';
         elseif ($kind !== 'unknown') $outcome = in_array($kind, ['paritycheck','readcheck'], true) ? 'passed' : 'completed';
@@ -102,7 +115,7 @@ function pctHistoryRecord($row, $waits) {
     ];
     $unit = '';
     return [
-        'data'=>$data, 'weekday'=>pctT(date('l', $stamp)), 'statusText'=>$status,
+        'data'=>$data, 'legacy'=>$legacy, 'weekday'=>pctT(date('l', $stamp)), 'statusText'=>$status,
         'sizeText'=>$size ? my_scale($size*1024, $unit, -1)." $unit" : '—',
         'speedText'=>!$speed ? '—' : (is_numeric($speed)
             ? ($data['bytesPerSecond'] ? my_scale($speed, $unit, 1)." $unit/s" : '—') : $speed),
@@ -120,16 +133,23 @@ foreach ($annotations as $entry) {
         static function ($value) { return is_int($value) && $value > 0; });
 }
 $records = [];
+$legacyCount = 0;
+$skipped = ['format'=>0, 'date'=>0, 'malformed'=>0];
 foreach (array_reverse($lines) as $row) {
-    $record = pctHistoryRecord($row, $waitsByRow[hash('sha256', $row)] ?? []);
-    if ($record) $records[] = $record;
+    $record = pctHistoryRecord($row, $waitsByRow[hash('sha256', $row)] ?? [], $reason);
+    if (!$record) {
+        $skipped[$reason]++;
+        continue;
+    }
+    if ($record['legacy']) $legacyCount++;
+    $records[] = $record;
 }
 $operations = ['paritycheck'=>pctT('Parity-Check'), 'readcheck'=>pctT('Read-Check'),
     'paritysync'=>pctT('Parity-Sync'), 'datarebuild'=>pctT('Data-Rebuild'), 'diskclear'=>pctT('Disk-Clear'),
     'partial'=>pctT('Partial check'), 'unknown'=>pctT('Unknown')];
 $triggers = ['scheduled'=>pctT('Scheduled'), 'manual'=>pctT('Manual'), 'automatic'=>pctT('Automatic'),
-    'partial'=>pctT('Partial'), 'unknown'=>pctT('Unknown')];
-$modes = ['correcting'=>pctT('Correcting'), 'noncorrecting'=>pctT('Non-Correcting'), 'unknown'=>pctT('Unknown')];
+    'partial'=>pctT('Partial'), 'unknown'=>pctT('Not recorded')];
+$modes = ['correcting'=>pctT('Correcting'), 'noncorrecting'=>pctT('Non-Correcting'), 'unknown'=>pctT('Not recorded')];
 $results = ['passed'=>pctT('Passed'), 'completed'=>pctT('Completed'), 'errors'=>pctT('Completed with errors'),
     'canceled'=>pctT('Canceled'), 'failed'=>pctT('Failed'), 'unknown'=>pctT('Unknown')];
 $icons = ['passed'=>'✓','completed'=>'✓','errors'=>'!','canceled'=>'⊘','failed'=>'×','unknown'=>'?'];

@@ -5,10 +5,18 @@ const assert = require('node:assert/strict');
 module.exports = async function historyDialog(page, dir, jquery) {
   const css = fs.readFileSync(path.join(__dirname, 'fixtures/unraid/default-base.css'), 'utf8');
   await page.setViewportSize({width:1280,height:900});
+  // A routed origin provides real browser storage without making a network request.
+  await page.route('https://history.test/', route=>route.fulfill({contentType:'text/html',body:'<!doctype html>'}));
+  await page.goto('https://history.test/');
+  const key='parity.check.tuning.plus.history.rows';
+  await page.evaluate(k=>localStorage.setItem(k,'5000'),key);
   await page.setContent('<!doctype html><head><style>'+css+
+    // Unraid 7.4.1 jquery.sweetalert.css adds this cap independently of default-base.css.
+    '.sweet-alert.nchan{position:fixed;top:0;max-width:1200px} pre#swalbody{overflow:auto;min-height:0;flex:1}'+
     'html{font-size:10px;--background-color:white;--border-color:#ddd}</style>'+
     '<script>'+jquery+'</script></head><body><button id="other">Native</button>'+
-    '<div class="sweet-alert nchan"><h2>History</h2><p></p></div></body>');
+    '<div class="sweet-alert nchan"><h2>History</h2><p></p><div class="sa-button-container">'+
+    '<button class="confirm">Done</button></div><a class="nchan-close" title="Close">X</a></div></body>');
   const nativeWidth = await page.locator('#other').evaluate(el=>el.offsetWidth);
   async function open(locale, extra=false) {
     const html = fs.readFileSync(path.join(dir,locale+'-history.html'),'utf8');
@@ -48,6 +56,19 @@ module.exports = async function historyDialog(page, dir, jquery) {
   const sheetWidth = ()=>page.locator('.sweet-alert.nchan').evaluate(el=>el.offsetWidth);
   const originalWidth = await sheetWidth();
   await open('en_US');
+  assert.equal(await page.inputValue('[data-limit]'),'10');
+  await page.click('.ph-import summary');
+  assert.match(await page.locator('.ph-import').innerText(),/Unsupported format · 1/);
+  await page.fill('[data-filter=search]','legacy');
+  assert.equal(await visible(),1);
+  assert.equal(await stat('average'),'—');
+  await page.click('.ph-open');
+  assert.match(await page.locator('.ph-detail:visible').innerText(),/Not recorded/);
+  const legacy=JSON.parse(await download('[data-json]:visible'));
+  assert.equal(legacy.result,'completed');
+  assert.equal(legacy.errors,null);
+  assert.equal(legacy.fullCheck,false);
+  assert.match(await download('[data-csv=matches]'),/2016-07-12 03:15:00/);
   assert.equal(await sheetWidth(),1152);
   assert.ok(await page.locator('.pct-parity-history').evaluate(el=>el.offsetWidth)>originalWidth);
   const [runtime,elapsed,speed] = await page.locator('thead th').evaluateAll(
@@ -66,15 +87,28 @@ module.exports = async function historyDialog(page, dir, jquery) {
   assert.equal(await sheetWidth(),originalWidth);
   await open('en_US',true);
   assert.equal(await visible(),10);
-  assert.equal(await stat('total'),'16');
-  assert.equal(await stat('success'),'2');
+  assert.equal(await stat('total'),'17');
+  assert.equal(await stat('success'),'3');
   assert.equal(await stat('average'),'1.86 MB/s');
   assert.equal(await page.locator('th').first().evaluate(el=>getComputedStyle(el).position),'sticky');
-  await page.click('[data-next]');
-  assert.equal(await visible(),6);
-  await page.click('[data-prev]');
+  for (const action of ['next','prev']) {
+    await page.locator('[data-'+action+']').press('Enter');
+    assert.equal(await visible(),action==='next'?7:10);
+    assert.ok(await page.locator('.ph-scroll').evaluate(el=>el===document.activeElement));
+    assert.ok(await page.locator('#swalbody').evaluate(el=>el.scrollTop>0));
+    assert.equal(await page.locator('.sweet-alert').evaluate(el=>el.scrollTop),0);
+    for (const selector of ['.nchan-close','button.confirm']) {
+      assert.ok(await page.locator(selector).evaluate(el=>{
+        const box=el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
+      }),selector+' inaccessible after '+action);
+    }
+  }
   await page.selectOption('[data-limit]','25');
-  assert.equal(await visible(),16);
+  await page.fill('[data-filter=search]','legacy');
+  await open('en_US',true);
+  assert.equal(await page.inputValue('[data-limit]'),'25');
+  assert.equal(await visible(),17);
   await page.click('[data-sort="errors"]');
   assert.equal(await page.locator('[data-record]').first().getAttribute('data-pct-outcome'),'canceled');
   await page.click('[data-sort="errors"]');
@@ -84,7 +118,7 @@ module.exports = async function historyDialog(page, dir, jquery) {
   assert.match(await page.locator('.ph-result').first().innerText(),/Completed with errors/);
   await page.selectOption('[data-limit]','10');
   assert.equal((await download('[data-csv=matches]')).trim().split('\n').length,14);
-  assert.equal((await download('[data-csv=all]')).trim().split('\n').length,17);
+  assert.equal((await download('[data-csv=all]')).trim().split('\n').length,18);
   await page.click('[data-reset]');
   await page.click('[data-filters]');
   await pick('operation','paritycheck');
@@ -127,11 +161,11 @@ module.exports = async function historyDialog(page, dir, jquery) {
     'inactiveSeconds','increments','mode','operation','result','runtimeSeconds','sizeKiB','status','trigger','waitSeconds']);
   for (const locale of ['en_US','de_DE','ar_AR','ja_JA']) {
     await open(locale);
-    assert.equal(await visible(),4);
+    assert.equal(await visible(),5);
     assert.equal(await page.locator('section').getAttribute('dir'),locale==='ar_AR'?'rtl':'ltr');
     await page.click('[data-filters]');
     await page.click('.ph-trends summary');
-    await page.locator('.ph-open').last().click();
+    await page.locator('[data-pct-outcome="passed"] .ph-open').last().click();
     await page.click('.ph-detail:visible summary');
     await pick('period','custom');
     for (const width of [1050,640,350,290]) {
@@ -152,5 +186,10 @@ module.exports = async function historyDialog(page, dir, jquery) {
     assert.equal(await page.locator('th[aria-sort=ascending] button').getAttribute('data-sort'),'errors');
   }
   assert.equal(await page.locator('#other').evaluate(el=>el.offsetWidth),nativeWidth);
+  await page.evaluate(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked');}}));
+  await open('en_US',true);
+  assert.equal(await visible(),10);
+  await page.selectOption('[data-limit]','50');
+  assert.equal(await visible(),17);
   console.log('PASS: History injection, reopen, 16 dialog layouts, keyboard, outcomes, filters, paging, charts and downloads.');
 };

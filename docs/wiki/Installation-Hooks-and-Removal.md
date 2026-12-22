@@ -1,6 +1,6 @@
 # Installation hooks and removal
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
 
 ## Native integrations
 
@@ -9,13 +9,13 @@ Plus verifies the exact link target or the complete contents of the modern histo
 | Native path | Plus target |
 | --- | --- |
 | `/usr/local/sbin/mdcmd` | Runtime `parity.check.tuning.plus.mdcmd` |
-| `/usr/local/emhttp/plugins/dynamix/scripts/parity_history` | On dev, an executable file launches `parity.check.tuning.plus.history.php` |
+| `/usr/local/emhttp/plugins/dynamix/scripts/parity_history` | An executable file launches `parity.check.tuning.plus.history.php` |
 | Legacy `/usr/local/emhttp/plugins/dynamix/include/ParityHistory.php` | Same renderer for the legacy hook |
 | `/usr/local/emhttp/webGui/scripts/notify` | `parity.check.tuning.plus.notify.php`, forwarding to the saved native notifier |
 
 The backup suffix `.parity.check.tuning.plus.orig` is appended to the native path. The original is saved once and preserved through Plus updates.
 
-Unraid 7.4.1 resolves commands inside the native scripts directory. A link to a renderer outside that directory can leave History displaying only `0`. Development release `2026.12.21.01` replaces the old Plus link with a regular executable in that directory. A failed migration restores the previous link. The legacy PHP hook still uses a link.
+Unraid 7.4.1 resolves commands inside the native scripts directory. A link to a renderer outside that directory can leave History displaying only `0`. Stable release `2026.12.21.04` replaces the old Plus link with a regular executable in that directory. A failed migration restores the previous link. The legacy PHP hook still uses a link.
 
 ## Lifecycle hooks and upgrade cleanup
 

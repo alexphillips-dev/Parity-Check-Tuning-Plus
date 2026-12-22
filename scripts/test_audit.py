@@ -295,13 +295,18 @@ sed -i 's/sbSynced="1793700000"/sbSynced="1793702000"/' "$PCT_PLUS_FIXTURE/var/l
         self.host.command('config')
         self.assertFalse(marker.exists())
 
-    def test_mdcmd_observer_reads_post_command_state_and_preserves_arguments(self):
+    def isolated_mdcmd(self):
         wrapper=self.root/'wrapper'
         kernel=self.root/'proc/mdcmd';kernel.parent.mkdir()
         lock=self.root/'var/run'/f'{PLUGIN}.mdcmd.lock';lock.parent.mkdir(parents=True, exist_ok=True)
         source=(self.host.plugin/f'{PLUGIN}.mdcmd').read_text()
         wrapper.write_text(source.replace('/proc/mdcmd',str(kernel)).replace('/proc/mdstat',str(kernel.with_name('mdstat')))
+                           .replace('/usr/local/emhttp/',str(self.root)+'/usr/local/emhttp/')
                            .replace(f'/var/run/{PLUGIN}.mdcmd.lock',str(lock)))
+        return wrapper,kernel
+
+    def test_mdcmd_observer_reads_post_command_state_and_preserves_arguments(self):
+        wrapper,kernel=self.isolated_mdcmd()
         self.host.write(self.root/'bin/ps','#!/bin/sh\ncase "$*" in *%c*) echo "   crond  ";; *) echo "   123  ";; esac\n')
         (self.root/'bin/ps').chmod(0o755)
         self.host.write(self.root/'bin/php','''#!/usr/bin/python3
@@ -331,6 +336,50 @@ r=Path(os.environ['PCT_PLUS_FIXTURE'])
             text=True, capture_output=True)
         self.assertEqual(accepted.returncode,0,accepted.stderr)
         self.assertEqual(kernel.read_text(),'check resume\n')
+
+    def test_native_schedule_survives_completion_and_history_reload(self):
+        wrapper,kernel=self.isolated_mdcmd()
+        self.host.write(self.root/'bin/ps', '''#!/bin/sh
+case "$*" in
+  *ppid=*) echo 123 ;;
+  *"%c 123") echo "$GRANDPARENT" ;;
+  *%c*) echo "$PARENT" ;;
+esac
+''')
+        (self.root/'bin/ps').chmod(0o755)
+        self.host.write(self.root/'bin/php',f'#!/bin/sh\nexec {shutil.which("php")} -d short_open_tag=1 "$@"\n')
+        (self.root/'bin/php').chmod(0o755)
+        self.active()
+        self.disk(30)
+        internal=dict(os.environ,PCT_PLUS_FIXTURE=str(self.root),PARENT='crond',GRANDPARENT='init',
+                      PCT_PLUS_INTERNAL_TRANSITION='1',PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
+        subprocess.run(['bash',str(wrapper),'check','nocorrect'],env=internal,timeout=10,check=True)
+        self.assertFalse(self.marker('scheduled').exists())
+        self.assertFalse(self.marker('progress').exists())
+        for parent,grandparent,trigger in [('sh','bash','manual'),('sh','crond','scheduled'),('crond','init','scheduled')]:
+            with self.subTest(parent=parent,grandparent=grandparent):
+                for name in ('scheduled','manual','progress'):
+                    self.marker(name).unlink(missing_ok=True)
+                env=dict(os.environ,PCT_PLUS_FIXTURE=str(self.root),PARENT=parent,GRANDPARENT=grandparent,
+                         PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
+                result=subprocess.run(['bash',str(wrapper),'check','nocorrect'],env=env,capture_output=True,text=True,timeout=10)
+                self.assertEqual((result.returncode,result.stderr,kernel.read_text()),(0,'','check nocorrect\n'))
+                self.assertTrue(self.marker(trigger).exists())
+                self.assertIn(trigger.upper()+'|',self.marker('progress').read_text())
+        # Complete the last observed start and reconcile it against Unraid's native record.
+        self.command_hook('monitor')
+        self.native_state(mdResyncPos=0,mdResync=0,sbSynced2=1793703600)
+        log=self.root/'boot/config/parity-checks.log'
+        raw='2026 Nov 03 11:00:00|3600|1000000|0|0|check P|1000\n'
+        self.host.write(log,raw)
+        self.assertIn('Not recorded',self.render(f'{PLUGIN}.history.php'))
+        self.command_hook('monitor')
+        self.assertIn('Scheduled Non-Correcting Parity-Check',self.marker('history.overlay').read_text())
+        self.assertEqual(log.read_text(),raw)
+        for _ in range(2):
+            output=self.render(f'{PLUGIN}.history.php')
+            self.assertEqual(output.count('data-record="'),1)
+            self.assertIn('&quot;trigger&quot;:&quot;scheduled&quot;',output)
 
     def prepare_restart(self, position='100'):
         self.disk(30)
@@ -1387,6 +1436,31 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
                 pctCriticalTemperatureDrives(['disk1'=>array_replace($base,['temp'=>53,'status'=>'DISK_OK'])],[],2),
                 pctCriticalTemperatureDrives(['disk1'=>array_replace($base,['temp'=>53,'maxTemp'=>0])],[],2)];})()'''
         self.assertEqual(self.host.helper(code),[45,0,60,80,{'disk1':53},[]])
+
+    def test_legacy_history_preserves_missing_values_and_counts_skips(self):
+        import html, re
+        log=self.root/'boot/config/parity-checks.log'
+        rows=['2016 Jul 12 03:15:00|14400|72.5 MB/s|0','2016 Aug  1 11:30:00|12|Unavailable|-4',
+              'Jul 12 03:15:00|14400|72.5 MB/s|0','2016 Feb 31 12:00:00|1|1|0',
+              '2016 Jul 12 03:15:00|bad|1|0','2016 Jul 12 03:15:00|1|1|SECRET','bad|row',
+              '2026 Dec 01 12:00:00|3600|1000000|0|0|check P|1000']
+        self.host.write(log,'\n'.join(rows))
+        output=self.render(f'{PLUGIN}.history.php')
+        records=[json.loads(html.unescape(s)) for s in re.findall(r'data-record="([^"]+)"',output)]
+        self.assertEqual([r['result'] for r in records],['passed','canceled','completed'])
+        legacy=records[-1]
+        self.assertEqual((legacy['date'],legacy['runtimeSeconds'],legacy['bytesPerSecond']),
+                         ('2016-07-12 03:15:00',14400,72500000))
+        self.assertTrue(all(legacy[key] is None for key in ['sizeKiB','errors','elapsedSeconds','increments']))
+        self.assertEqual((legacy['operation'],legacy['mode']),('unknown','unknown'))
+        self.assertTrue(all(row['trigger']=='unknown' for row in records))
+        self.assertFalse(any(row['fullCheck'] for row in records[1:]))
+        for label in ['Legacy records included · 2','Records skipped · 5','Invalid timestamp · 2',
+                      'Malformed record · 2','Unsupported format · 1','Not recorded']:
+            self.assertIn(label,output)
+        self.assertNotIn('SECRET',output)
+        self.assertEqual(log.read_text(),'\n'.join(rows))
+        self.assertFalse(self.marker('history.overlay').exists())
 
     def test_history_formats_five_through_ten_fields_are_renderable(self):
         rows=[]
