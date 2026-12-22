@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
 
 The table is derived from checked `default.cfg`. Raw values do not imply that every field is visible or fully host-qualified. Prefer the UI for normal configuration.
 

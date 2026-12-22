@@ -3,8 +3,8 @@
 ![Parity Check Tuning Plus](parity.check.tuning.plus.svg)
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
-**Stable release:** `2026.12.21.04`
-**Development release:** `2026.12.21.03`
+**Stable release:** `2026.12.22.02`
+**Development release:** `2026.12.22.01`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -12,9 +12,9 @@ Parity Check Tuning Plus adjusts when long-running Unraid array operations run. 
 
 The normal scheduled workflow starts with an array operation initiated by Unraid. The plugin manages its execution after it starts. Explicit CLI and assistant commands can initiate operations, so review those controls separately.
 
-The [2026.12.21.04 stable release](docs/releases/2026.12.21.04.md) restores [Parity Operation History](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Parity-History) on Unraid 7.4.1. Search and export saved records, expand details and compare full parity checks in a wider dialog.
+The [2026.12.22.02 stable release](docs/releases/2026.12.22.02.md) adds dated four-field entries to [Parity Operation History](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Parity-History), explains skipped records and remembers the page size in your browser. It also recognizes scheduled checks launched directly by the cron daemon.
 
-The [2026.12.21.03 development release](docs/releases/2026.12.21.03.md) contains the installed source promoted to stable.
+The [2026.12.22.01 development release](docs/releases/2026.12.22.01.md) contains the installed source promoted to stable.
 
 ## Documentation and support
 
@@ -26,7 +26,7 @@ The [2026.12.21.03 development release](docs/releases/2026.12.21.03.md) contains
 - [Troubleshooting](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Troubleshooting)
 - [Report a Plus issue](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues)
 - [Local validation details](docs/VALIDATION.md)
-- [Current stable release notes](docs/releases/2026.12.21.04.md)
+- [Current stable release notes](docs/releases/2026.12.22.02.md)
 - [First stable release notes](docs/releases/2026.11.04.04.md)
 - [Stable/development channels and promotion workflow](docs/STABLE-CHANNEL.md)
 - [Comprehensive source audit and regression evidence](docs/AUDIT-2026.11.03.md)
@@ -175,7 +175,7 @@ Status is read-only. Operation commands verify the expected native outcome befor
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-The plugin includes 42 canonical catalogs with 387 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
+The plugin includes 42 canonical catalogs with 395 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 

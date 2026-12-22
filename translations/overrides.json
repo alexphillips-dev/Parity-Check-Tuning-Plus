@@ -1,87 +1,144 @@
 {
   "af_ZA": {
+    "Legacy": "Ou formaat",
+    "Legacy records included": "Ouer rekords ingesluit",
     "Search operations": "Soek bewerkings"
   },
   "ar_AR": {
+    "Legacy": "تنسيق قديم",
+    "Legacy records included": "السجلات القديمة المضمّنة",
     "Search operations": "البحث في العمليات"
   },
   "bn_BN": {
+    "Legacy": "পুরোনো বিন্যাস",
+    "Legacy records included": "অন্তর্ভুক্ত পুরোনো রেকর্ড",
     "Search operations": "অপারেশন খুঁজুন"
   },
   "bs_BA": {
     "Chart metric": "Mjera na grafikonu",
+    "Legacy": "Stari format",
+    "Legacy records included": "Uključeni stariji zapisi",
     "Native status": "Izvorni status",
+    "Not recorded": "Nije zabilježeno",
+    "Search operations": "Pretraži operacije",
     "Single run": "Jedno pokretanje",
-    "Trigger": "Okidač",
-    "Search operations": "Pretraži operacije"
+    "Trigger": "Okidač"
   },
   "ca_CA": {
+    "Legacy": "Format antic",
+    "Legacy records included": "Registres antics inclosos",
+    "Not recorded": "No registrat",
     "Search operations": "Cerca operacions"
   },
   "cs_CZ": {
+    "Legacy": "Starší formát",
     "Search operations": "Vyhledat operace"
   },
   "da_DK": {
+    "Legacy": "Ældre format",
+    "Legacy records included": "Ældre poster inkluderet",
+    "Not recorded": "Ikke registreret",
     "Search operations": "Søg i handlinger"
   },
   "de_DE": {
     "Average increments": "Durchschnittliche Anzahl der Abschnitte",
+    "Chart metric": "Messwert",
     "Completed full parity checks only. Missing values are excluded from averages.": "Nur abgeschlossene vollständige Paritätsprüfungen. Fehlende Werte werden bei der Mittelwertbildung ausgelassen.",
     "Export matches as CSV": "Treffer als CSV exportieren",
-    "Chart metric": "Messwert",
+    "Legacy": "Altes Format",
+    "Legacy records included": "Enthaltene ältere Einträge",
     "Next": "Weiter",
     "No comparable checks": "Keine vergleichbaren Prüfungen",
     "Search operations": "Vorgänge durchsuchen"
   },
   "el_GR": {
+    "Legacy": "Παλιά μορφή",
+    "Legacy records included": "Παλαιότερες εγγραφές που περιλαμβάνονται",
     "Search operations": "Αναζήτηση στις λειτουργίες"
   },
   "es_ES": {
+    "Legacy": "Formato antiguo",
+    "Legacy records included": "Registros antiguos incluidos",
+    "Not recorded": "Sin registrar",
     "Search operations": "Buscar operaciones"
   },
   "et_EE": {
+    "Legacy": "Vana vorming",
+    "Legacy records included": "Kaasatud vanad kirjed",
     "Search operations": "Otsi toiminguid"
   },
   "fa_FA": {
+    "Legacy": "قالب قدیمی",
+    "Legacy records included": "سوابق قدیمی موجود",
     "Search operations": "جستجو در عملیات"
   },
   "fi_FI": {
     "Completed with errors": "Valmistui virheiden kanssa",
+    "Legacy": "Vanha muoto",
     "Parity Sync / Data Rebuild": "Pariteettisynkronointi / tietojen rekonstruointi",
     "Search operations": "Hae toimintoja"
   },
   "fr_FR": {
+    "Legacy": "Ancien format",
+    "Legacy records included": "Anciennes entrées incluses",
     "Search operations": "Rechercher des opérations"
   },
   "ga_IE": {
+    "Legacy": "Seanfhormáid",
+    "Legacy records included": "Seantaifid san áireamh",
     "Search operations": "Cuardaigh oibríochtaí"
   },
   "he_IL": {
+    "Legacy": "פורמט ישן",
+    "Legacy records included": "רשומות ישנות שנכללו",
+    "Not recorded": "לא נרשם",
     "Search operations": "חיפוש בפעולות"
   },
   "hi_IN": {
+    "Legacy": "पुराना प्रारूप",
+    "Legacy records included": "शामिल पुराने रिकॉर्ड",
+    "Not recorded": "दर्ज नहीं किया गया",
     "Search operations": "कार्रवाइयाँ खोजें"
   },
   "hr_HR": {
+    "Legacy": "Stari format",
+    "Legacy records included": "Uključeni stariji zapisi",
+    "Not recorded": "Nije zabilježeno",
     "Search operations": "Pretraži operacije"
   },
   "hu_HU": {
     "Completed with errors": "Hibákkal fejeződött be",
+    "Legacy": "Régi formátum",
+    "Legacy records included": "Betöltött régi bejegyzések",
+    "Not recorded": "Nincs rögzítve",
     "Search operations": "Műveletek keresése"
   },
   "id_ID": {
+    "Legacy": "Format lama",
+    "Legacy records included": "Catatan lama yang disertakan",
+    "Not recorded": "Tidak tercatat",
     "Search operations": "Cari operasi"
   },
   "it_IT": {
+    "Legacy": "Vecchio formato",
+    "Legacy records included": "Record precedenti inclusi",
     "Search operations": "Cerca operazioni"
   },
   "ja_JP": {
+    "Legacy": "旧形式",
+    "Legacy records included": "旧形式の記録数",
+    "Not recorded": "記録なし",
     "Search operations": "操作を検索"
   },
   "ko_KR": {
+    "Legacy": "이전 형식",
+    "Legacy records included": "포함된 이전 기록",
+    "Not recorded": "기록 없음",
     "Search operations": "작업 검색"
   },
   "lv_LV": {
+    "Legacy": "Vecais formāts",
+    "Legacy records included": "Iekļautie vecie ieraksti",
     "Native status": "Sākotnējais statuss",
     "Records skipped": "Izlaistie ieraksti",
     "Rows per page": "Rindas lapā",
@@ -89,58 +146,91 @@
     "Sort by": "Kārtot pēc"
   },
   "nl_NL": {
+    "Legacy": "Oud formaat",
+    "Legacy records included": "Oudere vermeldingen inbegrepen",
+    "Not recorded": "Niet vastgelegd",
     "Search operations": "Bewerkingen zoeken"
   },
   "no_NO": {
+    "Legacy": "Eldre format",
     "Search operations": "Søk i operasjoner"
   },
   "pl_PL": {
+    "Legacy": "Starszy format",
+    "Legacy records included": "Uwzględnione starsze wpisy",
+    "Not recorded": "Nie zarejestrowano",
     "Passed": "Zaliczono",
     "Search operations": "Wyszukaj operacje"
   },
   "pt_BR": {
+    "Legacy": "Formato antigo",
+    "Legacy records included": "Registros antigos incluídos",
     "Search operations": "Pesquisar operações"
   },
   "pt_PT": {
+    "Legacy": "Formato antigo",
+    "Legacy records included": "Registos antigos incluídos",
     "Search operations": "Pesquisar operações"
   },
   "ro_RO": {
-    "Trigger": "Declanșator",
-    "Search operations": "Caută operațiuni"
+    "Legacy": "Format vechi",
+    "Legacy records included": "Înregistrări vechi incluse",
+    "Search operations": "Caută operațiuni",
+    "Trigger": "Declanșator"
   },
   "ru_RU": {
+    "Legacy": "Старый формат",
+    "Legacy records included": "Включено старых записей",
     "Search operations": "Поиск по операциям"
   },
   "sk_SK": {
+    "Legacy": "Starší formát",
     "Search operations": "Vyhľadať operácie"
   },
   "sl_SI": {
+    "Legacy": "Stara oblika",
     "Search operations": "Poišči opravila"
   },
   "sr_RS": {
+    "Legacy": "Стари формат",
+    "Legacy records included": "Укључени старији записи",
     "Search operations": "Претражи операције"
   },
   "sv_SE": {
+    "Legacy": "Äldre format",
+    "Legacy records included": "Inkluderade äldre poster",
+    "Not recorded": "Ej registrerat",
     "Search operations": "Sök bland åtgärder"
   },
   "th_TH": {
-    "Search operations": "ค้นหาการดำเนินการ",
+    "Chart metric": "ตัวชี้วัดในกราฟ",
     "End date": "วันที่สิ้นสุด",
-    "Chart metric": "ตัวชี้วัดในกราฟ"
+    "Legacy": "รูปแบบเก่า",
+    "Legacy records included": "รายการเก่าที่รวมไว้",
+    "Search operations": "ค้นหาการดำเนินการ"
   },
   "tr_TR": {
+    "Legacy": "Eski biçim",
     "Search operations": "İşlemlerde ara"
   },
   "uk_UA": {
+    "Legacy": "Старий формат",
+    "Legacy records included": "Включено старих записів",
     "Search operations": "Пошук за операціями"
   },
   "vi_VN": {
+    "Legacy": "Định dạng cũ",
+    "Legacy records included": "Bản ghi cũ được đưa vào",
     "Search operations": "Tìm thao tác"
   },
   "zh_CN": {
+    "Legacy": "旧格式",
+    "Legacy records included": "已包含的旧记录",
     "Sort order": "排序顺序"
   },
   "zh_TW": {
+    "Legacy": "舊格式",
+    "Legacy records included": "已包含的舊記錄",
     "Passed": "通過",
     "Search operations": "搜尋作業"
   }

@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.21.04">
+<!ENTITY version "2026.12.22.02">
 <!ENTITY branch "main">
-<!ENTITY md5 "84e4d24a4679bfb108e04e67478ddaf6">
-<!ENTITY sha256 "6819145fb0e260b59daf6d15e9d52f7446b253366eeb3292f287192b3e771c95">
+<!ENTITY md5 "9eace99146f688f5168ef436066b51cf">
+<!ENTITY sha256 "d66256c65c2e0550e1df35e486b50b09e45602953b621b9d8fa18fe5432817d2">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,12 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.22.02
+
+- Show dated four-field Unraid History records with a Legacy badge. Explain skipped records and missing details. Keep entries without error counts out of full parity check trends.
+- Remember the History page size in this browser, keep pagination scrolling inside the dialog and allow up to 1440 pixels by default on wide screens.
+- Recognize scheduled checks launched directly by the cron daemon as well as through a shell. Preserve existing trigger information without guessing from the current schedule.
+
 ### 2026.12.21.04
 
 - Restore Parity Operation History on Unraid 7.4.1 when the dialog opens blank or displays only 0. The update preserves existing records, Plus settings and the original Unraid command backup.

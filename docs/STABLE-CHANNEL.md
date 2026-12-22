@@ -1,10 +1,10 @@
 # Stable and development update channels
 
-Stable version `2026.12.21.04` is published on `main`, with its matching manifest
+Stable version `2026.12.22.02` is published on `main`, with its matching manifest
 and package. Development builds are published separately on `dev`. Both channels
 retain their own update and download URLs. Version `2026.11.04.03` introduced the
 channel-preparation tooling; the first stable release, `2026.11.04.04`, includes all earlier Plus fixes. The subsequent `2026.11.04.05` metadata update sets the dedicated Unraid support thread without changing installed runtime files.
-See the [current stable release notes](releases/2026.12.21.04.md) and the [first stable migration notes](releases/2026.11.04.04.md).
+See the [current stable release notes](releases/2026.12.22.02.md) and the [first stable migration notes](releases/2026.11.04.04.md).
 
 ## Channel contract
 

@@ -1,6 +1,6 @@
 # Installation and migration
 
-> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
 
 ## Channel install URLs
 
@@ -16,7 +16,7 @@ Development (`dev`, for development updates):
 https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/dev/parity.check.tuning.plus.plg
 ```
 
-Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its branch keeps future update checks and matching archive downloads on the selected channel. Stable version 2026.12.21.04 is available through the `main` URL.
+Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its branch keeps future update checks and matching archive downloads on the selected channel. Stable version 2026.12.22.02 is available through the `main` URL.
 
 ## Before installation
 

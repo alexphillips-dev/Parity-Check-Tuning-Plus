@@ -1,5 +1,25 @@
 # Parity Check Tuning Plus validation
 
+## Stable release 2026.12.22.02
+
+The main candidate includes dev `b268892`. Windows and Linux produced matching manifests, checksums and a 120-file archive with SHA256 `d66256c65c2e0550e1df35e486b50b09e45602953b621b9d8fa18fe5432817d2`.
+
+The first Linux run exposed a timing conflict in the pause retry test. The fixture issued a pause in a default resume minute. An isolated comparison reproduced the failure only with a simultaneous resume. The test now sets its own pause and resume times and retains the original assertions. The final Linux/WSL run passed all 219 tests without skips, including install, upgrade, channel switching, hook restoration, removal and History reconciliation.
+
+Chromium passed 226 page and route cases, 945 native-grid layouts and 16 History layouts. The test-only correction left the browser inputs and installed files unchanged. All 42 offline catalogs and three aliases passed automated checks. Native-speaker review remains outstanding.
+
+A forum user confirmed the previous release restored History on both Main and Scheduler. The original disappearing close control could not be reproduced in the browser fixture. Live testing of this release with the affected browser, older records and a naturally scheduled run remains pending.
+
+## Development release 2026.12.22.01
+
+All 219 Linux/WSL tests passed without skips. The new cases cover four-field timestamps, missing error counts, malformed rows, and the distinction between a direct cron launch, a shell-launched cron job and a manual start. A native completion reconciled with its scheduled annotation across repeated History reads. The shared log remained unchanged.
+
+Chromium passed 226 page and route cases, 945 native-grid layouts and 16 History layouts. The dialog checks include legacy search and export, invalid and unavailable browser storage, saved page size, keyboard focus and hit testing for the native close and Done controls. Separate checks with both Unraid 7.4.1 stylesheets measured a 1440-pixel dialog on a 1920-pixel viewport.
+
+Windows and Linux produced identical distribution files. Archive SHA256 is `d66256c65c2e0550e1df35e486b50b09e45602953b621b9d8fa18fe5432817d2`. Automated checks covered 42 offline catalogs with 395 messages each and three aliases. Translations have not received native-speaker review.
+
+The original disappearing close control could not be reproduced locally. Live verification still needs the affected browser and theme, actual legacy records and a naturally scheduled check on Unraid.
+
 ## Stable release 2026.12.21.04
 
 The main candidate used the installed source from dev `b7761bb`. Windows and Linux produced identical manifests, checksums and a 120-file package with SHA256 `6819145fb0e260b59daf6d15e9d52f7446b253366eeb3292f287192b3e771c95`.
