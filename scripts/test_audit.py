@@ -1274,7 +1274,12 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
     def test_monitor_retries_window_close_and_releases_disabled_plus_pauses(self):
         self.active()
         self.disk(30)
-        self.configure({'parityTuningPlusFrequency':'1','parityTuningPlusManual':'1'})
+        # The explicit pause must not coincide with a default cron resume edge.
+        (self.root/'etc/localtime').symlink_to('/usr/share/zoneinfo/UTC')
+        minute = int(time.time()) // 60 % 60
+        self.configure({'parityTuningPlusFrequency':'1','parityTuningPlusManual':'1',
+                        'parityTuningPlusPauseCustom':f'{minute} * * * *',
+                        'parityTuningPlusResumeCustom':f'{(minute+30)%60} * * * *'})
         self.native_state(sbSynced=int(time.time())-120)
         self.host.command('config')
         self.command_hook('pause')
