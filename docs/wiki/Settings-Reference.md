@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.09**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.10**
 
 ## Email reports on dev
 

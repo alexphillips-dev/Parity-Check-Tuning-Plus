@@ -275,11 +275,12 @@ function pctSetTriggerLocked($trigger) {
     return true;
 }
 
-function pctWithStateLock($path, callable $callback, $nonblocking = false) {
+function pctWithStateLock($path, callable $callback, $nonblocking = false, &$wouldBlock = null) {
+    $wouldBlock = 0;
     $lock = @fopen($path, 'c');
     if ($lock === false) return false;
     try {
-        if (!flock($lock, LOCK_EX | ($nonblocking ? LOCK_NB : 0))) return false;
+        if (!@flock($lock, LOCK_EX | ($nonblocking ? LOCK_NB : 0), $wouldBlock)) return false;
         return $callback();
     } finally {
         fclose($lock);

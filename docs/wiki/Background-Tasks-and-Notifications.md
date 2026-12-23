@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.09**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.10**
 
 ## Email reports on dev
 
@@ -9,13 +9,15 @@
 3. Enter one sender and one recipient. The buttons and messages are centered below the recipient field. Select **Save email settings** and wait for confirmation. Saving sends no mail. Select **Send test email** once it becomes available. Check the inbox for a labeled sample with an English PDF. This test uses saved values and starts no array operation.
 4. Select a delivery schedule and save again. A blank password keeps the existing secret for the same server, port, security mode and username. **Off** retains the configuration. **Remove email settings** deletes it. The password is recoverable from the boot device. Keep flash backups private.
 
+If another tab saves or removes the settings, reload this page to review the current recipient before continuing. Each save creates a new revision. Plus skips reports waiting for dispatch if that revision changes. Delivery already in progress uses the original destination.
+
 **On completion** sends the result after Plus saves a tracked operation to History, including cancellations and recorded failures. **At each increment pause** sends cumulative progress when Plus observes a running segment become paused, including manual pauses. **Both** enables both events. Resume, restart bookkeeping and partial Assistant checks do not trigger separate reports. Native Unraid notifications remain independent and can arrive alongside these emails.
 
-On dev, verified native pauses and resumes are recorded regardless of the parent process. When the first observation is already paused, a coherent native start and pause contribute to the final duration and error count. An increment email still requires an observed running segment.
+On dev, verified native pauses and resumes are recorded regardless of the parent process. When the first observation is already paused, a coherent native start and pause contribute to the final duration and error count. An increment email requires an observed running segment and a native finish time later than its start. A later confirmed pause takes precedence over the initial observation time when calculating runtime.
 
 Plus records a running segment before a backup or mover can pause it on first detection. A verified native abort (exit code `-5`) qualifies for a failure report. Internal restart bookkeeping does not. Elapsed time spans the first segment start through the final finish. Errors show the highest count observed at a pause, stop or completion, including the matching native History result. Adding counts across segments could count the same errors twice.
 
-The HTML and plain-text versions use the configured language. The printable PDF uses English technical labels. Compare active and elapsed time to see time spent inactive. Average speed uses bytes processed per active second in decimal MB/s. Position and size are in KiB, with decimal TB for capacity. A dash means the value is unavailable. Canceled operations do not claim full coverage. Reports include operation timing, errors, native action, exit status and versions. No disk serials or raw logs are attached.
+The HTML and plain-text versions use the configured language. The printable A4 PDF uses English technical labels and a progress gauge. The time breakdown shows active time as a share of elapsed time. The details include the recorded trigger and native status. Compare active and elapsed time to see time spent inactive. Average speed uses bytes processed per active second in decimal MB/s. Position and size are in KiB, with decimal TB for capacity. A dash means the value is unavailable. Canceled operations do not claim full coverage. Reports include operation timing, errors, native action, exit status and versions. No disk serials or raw logs are attached.
 
 Delivery uses PHP process support and `/usr/bin/curl` with SMTP and TLS 1.2 or later. Each attempt has a 15-second limit. Failed messages are logged by category without automatic resend. See [troubleshooting](Troubleshooting#smtp-reports-on-dev).
 

@@ -1,6 +1,12 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.09**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.10**
+
+## 2026.12.23.10 development
+
+[Email reports](Background-Tasks-and-Notifications#email-reports-on-dev) and PDF attachments now show the outcome, progress and active share of elapsed time together with the technical measurements. Late native pause times correct runtime in History and reports.
+
+Hard-refresh after updating. An older settings page prompts you to reload if the saved configuration changed. Pending reports are skipped when their settings change. The form checks login field sizes and distinguishes busy settings, storage faults and unavailable mail transport.
 
 ## 2026.12.23.09 development
 

@@ -3,7 +3,7 @@
 // Copyright 2026 alexphillips-dev.
 if (!defined('PCT_PLUS_READ_ONLY') || !defined('PARITY_TUNING_PLUS_FILE_PREFIX')) exit;
 require_once __DIR__.'/parity.check.tuning.plus.mail.php';
-$pctMail = pctMailSettings();
+$pctMail = pctMailSettings($pctMailRevision);
 $pctConfigured = (bool)$pctMail;
 $pctHasSecret = ($pctMail['password'] ?? '') !== '';
 $pctMail = $pctMail ?: pctMailDefaults();
@@ -39,7 +39,7 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
 </style>
 <details id="pct-mail" class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
 <summary><?=pctH('Email reports')?> · SMTP <small><?=$pctConfigured ? pctH('Configured').' · '.pctEscape($pctMailEvents[$pctMail['events']]) : pctH('Off')?></small></summary>
-<form id="pct-mail-settings" method="post" action="/plugins/parity.check.tuning.plus/parity.check.tuning.plus.smtp.php" autocomplete="off">
+<form id="pct-mail-settings" data-revision="<?=pctEscape($pctMailRevision)?>" method="post" action="/plugins/parity.check.tuning.plus/parity.check.tuning.plus.smtp.php" autocomplete="off">
   <dl>
     <dt><label for="pct-mail-events"><?=pctH('Send reports')?>:</label></dt>
     <dd>
@@ -108,6 +108,9 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
     removed: <?=pctJ('Email settings removed.')?>,
     busy: <?=pctJ('Email settings are busy. Try again shortly.')?>,
     storage: <?=pctJ('Unable to save email settings. Check the boot device.')?>,
+    stale: <?=pctJ('Email settings changed. Reload the page before continuing.')?>,
+    transport: <?=pctJ('Mail delivery is unavailable. Check PHP and curl on the server.')?>,
+    tooLong: <?=pctJ('Each login field is limited to 512 UTF-8 bytes.')?>,
     auth: <?=pctJ('SMTP authentication failed. Check the username and app password.')?>,
     tls: <?=pctJ('TLS verification failed. Check the server name, certificate and port.')?>,
     invalid: <?=pctJ('Check the server, port, email addresses and login details.')?>,
@@ -126,8 +129,16 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
   async function submitMail(action) {
     if (busy) return;
     const token=window.csrf_token || '';
-    const data=new URLSearchParams({action,csrf_token:token});
+    const data=new URLSearchParams({action,csrf_token:token,revision:form.dataset.revision});
     if (action==='save') {
+      for (const field of [fields.username,fields.password]) {
+        if (new Blob([field.value]).size > 512) {
+          test.disabled=true;
+          status.textContent=messages.tooLong;
+          field.focus();
+          return;
+        }
+      }
       for (const key of ['host','port','security','username','password','from','to','events']) data.set(key,fields[key].value);
     }
     const controls=Array.from(fields);
@@ -139,13 +150,20 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
     try {
       const response=await fetch(form.getAttribute('action'),{method:'POST',body:data,headers:{'X-PCT-Token':token},
         credentials:'same-origin',cache:'no-store',redirect:'error'});
-      if (response.ok) result=(await response.json()).result;
-      else httpError=' (HTTP '+response.status+')';
+      if (response.ok) {
+        const reply=await response.json();
+        result=reply.result;
+        if (result==='saved' || result==='removed') form.dataset.revision=reply.revision;
+      } else httpError=' (HTTP '+response.status+')';
     } catch (_) {
       result='failed';
     } finally {
       controls.forEach((el,i)=>el.disabled=disabled[i]);
       busy=false;
+    }
+    if (result==='stale') {
+      controls.forEach(el=>el.disabled=true);
+      fields.password.value='';
     }
     if (result==='saved' || result==='removed') {
       const saved=result==='saved';

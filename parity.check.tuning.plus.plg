@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.09">
+<!ENTITY version "2026.12.23.10">
 <!ENTITY branch "dev">
-<!ENTITY md5 "7481142617c23b37ad6d4f7e8954ed9a">
-<!ENTITY sha256 "81e1e430c36730178cd401b533ea1a5867cac440edb784fbf12cd02acd53e81d">
+<!ENTITY md5 "3c1c4ea997d7561b4568cffad3bc4184">
+<!ENTITY sha256 "30b897e41fcde002fcb52e5dba36d27c1789dc6c1df9cfef1b2d1070060841aa">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,13 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.10
+
+- Read the outcome, progress and time breakdown in redesigned email reports and a printable A4 PDF. The test button sends the new design.
+- Wait for the native pause time before reporting an increment. Use a later confirmed time to correct the recorded duration in History.
+- Reject changes from outdated email settings pages. Skip queued reports when the saved settings change before dispatch.
+- Distinguish storage problems, busy settings and unavailable mail transport. Check the 512-byte login limits before saving. Hard-refresh the webGUI after updating.
+
 ### 2026.12.23.09
 
 - Center the email buttons and status messages under the recipient field. Keep wrapped rows centered on narrow screens.

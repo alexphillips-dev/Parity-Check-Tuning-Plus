@@ -44,6 +44,7 @@ function pctReportData($event,$action,$correct,$trigger,$exit,$errors,$size,$pos
         [pctT('Increments'),'Increments',(string)$increments],
         [pctT('Size'),'Operation size',$size > 0 ? $capacity.'  /  '.number_format($size).' KiB' : '-'],
         [pctT('Position'),'Position',$fraction !== null ? number_format($position).' KiB' : '-'],
+        [pctT('Trigger'),'Trigger',$trigger !== '' ? $trigger : '-'],
         [pctT('Action'),'Native action',$action],
         [pctT('Native status'),'Native exit code',$pause ? '-' : (string)$exit],
         [pctT('Unraid version'),'Unraid version',$version],
@@ -58,53 +59,100 @@ function pctReportData($event,$action,$correct,$trigger,$exit,$errors,$size,$pos
     elseif ($pause) $note = pctT('This increment has paused. The operation is incomplete.');
     elseif ($attention) $note = pctT('Review the result in Unraid Main and History.');
     else $note = pctT('The operation finished without reported errors.');
-    return compact('event','title','status','tone','label','technical','metrics','details','note','percent','fraction','end');
+    $share = $timed ? number_format($duration === $elapsed ? 100 : min(99.9,100*$duration/$elapsed),1,'.','').'%' : null;
+    $sections = [[pctT('Time breakdown'),array_slice($details,0,5)],
+                 [pctT('Operation details'),array_slice($details,5)]];
+    return compact('share','sections','event','title','status','tone','label','technical','metrics','note','percent','fraction','end');
 }
 
 function pctReportText(array $r) {
-    $text = [$r['title'],$r['label'],$r['note'],'',pctT('Progress').'  '.$r['percent']];
-    foreach (array_merge($r['metrics'],$r['details']) as $row) $text[] = $row[0].'  '.$row[2];
+    $text = ['Parity Check Tuning Plus', $r['title'], $r['label'], $r['note'], '',
+             pctT('Progress').'  '.$r['percent']];
+    foreach ($r['metrics'] as $row) $text[] = $row[0].'  '.$row[2];
+    foreach ($r['sections'] as [$title,$rows]) {
+        $text[] = '';
+        $text[] = $title;
+        $text[] = str_repeat('-',32);
+        foreach ($rows as $row) $text[] = $row[0].'  '.$row[2];
+    }
+    $text[] = '';
+    $text[] = pctT('The attached PDF contains the technical report.');
     return implode("\r\n",$text);
 }
 
+// Inline the essential styles. All measurements remain text when a mail client
+// drops media queries, background colors or the decorative bars.
 function pctReportHtml(array $r) {
     $locale = pctLocaleDefinition();
+    $rtl = $locale['rtl'];
+    $start = $rtl ? 'right' : 'left';
+    $end = $rtl ? 'left' : 'right';
     $tone = $r['tone'];
-    $cell = 'padding:10px 18px;border-bottom:1px solid #e1e8ef;vertical-align:top;';
-    $meter = $r['fraction'] === null ? '' : '<div style="height:7px;background:#35455a;border-radius:4px">'
-        .'<div style="height:7px;border-radius:4px;background:#5ee1c1;width:'.$r['percent'].'"></div></div>';
-    $html = '<!doctype html><html lang="'.pctEscape($locale['tag']).'" dir="'.($locale['rtl']?'rtl':'ltr').'">'
+    $table = 'role="presentation" width="100%" cellpadding="0" cellspacing="0"';
+    $bar = static function ($value,$fill,$track) {
+        if ($value === null) return '';
+        return '<div aria-hidden="true" style="height:9px;border-radius:5px;background:'.$track.'">'
+            .'<div style="height:9px;border-radius:5px;background:'.$fill.';width:'.$value.'"></div></div>';
+    };
+    $html = '<!doctype html><html lang="'.pctEscape($locale['tag']).'" dir="'.($rtl?'rtl':'ltr').'">'
         .'<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        .'<style>@media(max-width:520px){.metric{display:block!important;width:auto!important}.detail{padding:8px!important}}</style>'
-        .'</head><body style="margin:0;background:#eef3f7;color:#14243c;font:15px/1.45 Arial,sans-serif">'
-        .'<table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td style="padding:18px 8px">'
-        .'<table align="center" width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:640px;background:white;border-radius:14px;overflow:hidden">'
-        .'<tr><td style="padding:26px 24px;background:#10223b;color:white;border-top:5px solid #fb843f">'
-        .'<b style="font-size:13px;letter-spacing:1px;color:#ffab72">Parity Check Tuning Plus</b>'
-        .'<h1 style="margin:18px 0 4px;font-size:29px;line-height:1.2">'.pctEscape($r['title']).'</h1>'
-        .pctEscape($r['label']).'<p style="margin:22px 0 7px">'.pctH('Progress').' &nbsp; <b dir="ltr">'.$r['percent'].'</b></p>'.$meter
-        .'</td></tr><tr><td style="padding:14px 22px;background:'.$tone.';color:white">'.pctEscape($r['note']).'</td></tr>'
-        .'<tr><td style="padding:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="5"><tr>';
-    foreach ($r['metrics'] as $row) {
-        $html .= '<td class="metric" width="33%" style="padding:12px;background:#eff5fa;border-radius:7px;color:#435570;font-size:13px">'
-            .pctEscape($row[0]).'<br><b dir="ltr" style="font-size:19px;color:#10223b">'.pctEscape($row[2]).'</b></td>';
+        .'<style>@media(max-width:540px){.pad{padding:18px!important}.metric{display:block!important;width:auto!important;'
+        .'padding:8px 16px!important}.metric div{font-size:18px!important}.row th,.row td{display:block!important;width:auto!important;'
+        .'text-align:'.$start.'!important}.row th{padding:10px 0 0!important;border:0!important}.row td{padding:2px 0 10px!important}'
+        .'.title{font-size:28px!important}.date{display:none}}</style></head>'
+        .'<body style="margin:0;background:#edf1f6;color:#142137;font:15px/1.45 Arial,sans-serif">'
+        .'<table '.$table.'><tr><td style="padding:20px 8px">'
+        .'<table '.$table.' align="center" style="max-width:660px;table-layout:fixed;overflow-wrap:anywhere;'
+        .'background:#fff;border-radius:18px;overflow:hidden;text-align:'.$start.'">'
+        .'<tr><td class="pad" style="padding:24px 32px 28px;background:#101e32;color:#fff">'
+        .'<table '.$table.'><tr><td style="color:#fff;font-size:15px;font-weight:bold">'
+        .'<span style="color:#ff995b;letter-spacing:2px" dir="ltr">///</span>&nbsp; Parity Check Tuning Plus</td>'
+        .'<td class="date" align="'.$end.'" dir="ltr" style="color:#afc0d7;font:13px monospace">'.date('Y-m-d',$r['end']).'</td></tr></table>'
+        .'<h1 class="title" style="margin:28px 0 5px;font-size:35px;line-height:1.12;letter-spacing:-.6px">'.pctEscape($r['title']).'</h1>'
+        .'<div style="color:#c5d3e8;font-size:16px">'.pctEscape($r['label']).'</div>';
+    if ($r['fraction'] !== null) {
+        $html .= '<table '.$table.' style="margin:24px 0 7px;color:#ecf5ff"><tr><td style="font-size:14px">'.pctH('Progress')
+            .'</td><td dir="ltr" align="'.$end.'"><b>'.$r['percent'].'</b></td></tr></table>'
+            .$bar($r['percent'],'#56dec5','#364961');
     }
-    $html .= '</tr></table></td></tr><tr><td style="padding:0 10px 16px"><table width="100%" cellpadding="0" cellspacing="0">';
-    foreach ($r['details'] as $row) {
-        $html .= '<tr><th class="detail" scope="row" style="'.$cell.'text-align:start;font-size:14px;color:#4e627b">'
-            .pctEscape($row[0]).'</th><td class="detail" dir="ltr" style="'.$cell.'text-align:right;overflow-wrap:anywhere">'
-            .pctEscape($row[2]).'</td></tr>';
+    $html .= '</td></tr><tr><td style="background:'.$tone.';color:#fff;font-weight:bold;padding:13px 24px;font-size:14px">'
+        .pctEscape($r['note']).'</td></tr><tr><td style="padding:15px 10px;background:#f7f9fc">'
+        .'<table '.$table.' style="table-layout:fixed"><tr>';
+    foreach ($r['metrics'] as $i=>$row) {
+        $color = $i === 2 && (int)$row[2] ? '#b53c27' : '#101e32';
+        $html .= '<td class="metric" width="33%" valign="top" style="padding:9px 12px;font-size:13px;color:#52647b">'
+            .pctEscape($row[0]).'<div dir="ltr" style="text-align:'.$start.';font-size:21px;color:'.$color.'">'
+            .'<b>'.pctEscape($row[2]).'</b></div></td>';
     }
-    return $html.'</table></td></tr><tr><td style="padding:15px 24px;background:#e2ebf4;color:#354964;font-size:13px">'
+    $html .= '</tr></table></td></tr>';
+    foreach ($r['sections'] as $i=>[$title,$rows]) {
+        $html .= '<tr><td class="pad" style="padding:22px 32px 6px"><h2 style="margin:0 0 12px;font-size:19px">'
+            .'<span style="font:15px monospace;color:#ac470b" dir="ltr">0'.($i+1).'</span>&nbsp; '.pctEscape($title).'</h2>';
+        if ($i === 0 && $r['share'] !== null) {
+            $html .= '<div style="padding:10px 0 8px;font-size:13px;color:#46576e">'
+                .$bar($r['share'],'#087a70','#dce4ef').'<div style="margin-top:6px">'
+                .pctH('Runtime').' &nbsp;<b dir="ltr">'.$r['share'].'</b></div></div>';
+        }
+        $html .= '<table class="row" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed">';
+        foreach ($rows as $row) {
+            $cell = 'padding:10px 0;border-bottom:1px solid #e3e9f1;vertical-align:top;font-size:14px;';
+            $html .= '<tr><th scope="row" width="37%" style="'.$cell.'text-align:'.$start.';color:#51627a;font-weight:normal">'
+                .pctEscape($row[0]).'</th><td dir="ltr" style="'.$cell.'text-align:'.$end.';font-weight:bold;color:#162740">'
+                .pctEscape($row[2]).'</td></tr>';
+        }
+        $html .= '</table></td></tr>';
+    }
+    return $html.'<tr><td class="pad" style="padding:22px 32px 26px;color:#52647b;font-size:13px">'
+        .'<b style="border:1px solid #becbdc;padding:3px 5px;border-radius:4px;color:#293e57">PDF</b>&nbsp; '
         .pctH('The attached PDF contains the technical report.').'</td></tr></table></td></tr></table></body></html>';
 }
 
 // One self-contained A4 sheet. Use standard PDF fonts, fixed English technical labels and numeric units.
 function pctReportPdf(array $r) {
-    $ink = '#10223b';
+    $ink = '#101e32';
     $muted = '#516581';
     $paper = '#ffffff';
-    $accent = '#fa8642';
+    $accent = '#ff995b';
     $tone = $r['tone'];
     $stream = '';
     $color = static function ($hex) {
@@ -120,43 +168,83 @@ function pctReportPdf(array $r) {
         $value = strtr($value,['\\'=>'\\\\','('=>'\(',')'=>'\)']);
         $stream .= $color($fill)."BT /$font $size Tf $x ".(842-$y)." Td ($value) Tj ET\n";
     };
-    $box(0,0,595,842,'#f2f6fa');
-    $box(0,0,595,193,$ink);
-    $box(0,0,595,6,$accent);
-    foreach ([9,17,25] as $i=>$height) $box(35+8*$i,44-$height,5,$height,$accent);
-    $text(67,39,13,'B',$paper,'Parity Check Tuning Plus');
-    $text(431,38,9,'M','#bbcedf',date('Y-m-d  H:i:s',$r['end']));
-    $text(35,88,26,'B',$paper,$r['status']);
-    $text(35,113,14,'R','#cfdeef',$r['technical']);
-    $text(35,148,10,'B','#cfdeef','OPERATION PROGRESS');
-    $text(502,148,13,'M',$paper,$r['percent']);
-    $box(35,160,525,8,'#3c516d');
-    if ($r['fraction'] > 0) $box(35,160,(int)round(525*$r['fraction']),8,'#54dec1');
-    foreach ($r['metrics'] as $i=>$item) {
-        $x=35+179*$i;
-        $box($x,213,167,75,$paper);
-        $box($x,213,167,3,$i === 2 && (int)$item[2] > 0 ? '#b53c27' : $tone);
-        $text($x+13,239,10,'B',$muted,strtoupper($item[1]));
-        $text($x+13,269,strlen($item[2])>13 ? 12 : 17,'B',$ink,$item[2]);
+    // Courier has a fixed advance of 0.6 em. Keep technical values inside the
+    // printable gutter even for long version chains and large numeric values.
+    $mono = static function ($x,$y,$width,$size,$fill,$value) use ($text) {
+        $limit = (int)floor($width / (0.6 * $size));
+        if (strlen($value) > $limit) {
+            $half = intdiv($limit-5,2);
+            $value = substr($value,0,$half).' ... '.substr($value,-$half);
+        }
+        $text($x,$y,$size,'M',$fill,$value);
+    };
+    $box(0,0,595,842,$paper);
+    $box(0,0,595,182,$ink);
+    // Three diagonal strokes form the same mark as the email masthead.
+    foreach ([36,43,50] as $x) {
+        $stream .= $color($accent)."$x 804 m ".($x+6)." 818 l ".($x+10)." 818 l ".($x+4)." 804 l f\n";
     }
-    $text(35,324,15,'B',$ink,'Operation details');
-    $text(411,324,9,'M',$muted,'TIME FORMAT  HH:MM:SS');
-    foreach ($r['details'] as $i=>$item) {
-        $top = 339+$i*33;
-        $box(35,$top,525,33,$i%2 ? '#e8eff7' : $paper);
-        $text(48,$top+21,11,'B',$muted,$item[1]);
-        $value = strlen($item[2]) > 55 ? substr($item[2],0,24).' ... '.substr($item[2],-24) : $item[2];
-        $text(201,$top+21,strlen($value)>48 ? 10 : 11,'M',$ink,$value);
+    $text(68,36,13,'B',$paper,'Parity Check Tuning Plus');
+    $text(36,64,10,'M','#b3c6df',date('Y-m-d   H:i:s P',$r['end']));
+    $text(35,102,24,'B',$paper,$r['status']);
+    $mono(36,126,374,12,'#d1dff0',$r['technical']);
+    $text(36,157,10,'B',$accent,'UNRAID    /    ARRAY OPERATIONS');
+    // Use vector ticks instead of embedded images. Unknown coverage stays empty.
+    $ticks = $r['fraction'] === null ? 0 : (int)floor(60*$r['fraction']);
+    for ($i=0; $i<60; $i++) {
+        $angle = $i*M_PI/30;
+        $inner = $i % 5 === 0 ? 53 : 57;
+        $stream .= $color($i < $ticks ? '#56dec5' : '#435873');
+        foreach ([[$inner,-1.5],[65,-1.5],[65,1.5],[$inner,1.5]] as $j=>[$radius,$width]) {
+            $stream .= sprintf('%.2F %.2F ',490+$radius*sin($angle)+$width*cos($angle),
+                751+$radius*cos($angle)-$width*sin($angle)).($j ? 'l ' : 'm ');
+        }
+        $stream .= "f\n";
     }
-    $box(35,722,525,55,$paper);
-    $box(35,722,4,55,$tone);
+    $text(490-5.4*strlen($r['percent']),92,18,'M',$paper,$r['percent']);
+    $text(466,111,9,'B','#cad7eb','PROGRESS');
+    $box(0,182,595,32,$tone);
     $note = $r['event']==='test' ? 'Sample data only. No array operation was started.' :
-        ($r['event']==='increment' ? 'Paused at the end of an increment. This is not the final result.' :
+        ($r['event']==='increment' ? 'Paused at the end of an increment. The operation is incomplete.' :
         ($r['status']==='COMPLETED' ? 'The operation finished without reported errors.' : 'Review the result in Unraid Main and History.'));
-    $text(50,744,11,'B',$tone,$note);
-    $text(50,763,10,'R',$muted,'1 KiB = 1,024 bytes. Speed uses active time. A dash indicates an unavailable value.');
-    $text(35,810,10,'B',$muted,'UNRAID    /    ARRAY OPERATIONS');
-    $text(498,810,10,'M',$muted,'01 / 01');
+    $text(36,202,11,'B',$paper,$note);
+    $box(0,214,595,78,'#f1f5fa');
+    foreach ($r['metrics'] as $i=>$item) {
+        $x = 36+180*$i;
+        if ($i) $box($x-17,232,1,42,'#cedaea');
+        $text($x,241,9,'B',$muted,strtoupper($item[1]));
+        $size = min(19, floor(210/max(1,strlen($item[2]))));
+        $text($x,267,$size,'B',$i === 2 && (int)$item[2] > 0 ? '#b53c27' : $ink,$item[2]);
+    }
+    $text(36,328,12,'M','#ab460c','01');
+    $text(61,328,16,'B',$ink,'Time breakdown');
+    $text(433,328,9,'M',$muted,'TIME FORMAT   HH:MM:SS');
+    $time = $r['sections'][0][1];
+    $box(36,348,523,9,'#dce4ef');
+    if ($r['share'] !== null) $box(36,348,(int)round(523*(float)$r['share']/100),9,'#087a70');
+    $text(36,376,10,'B','#08675e','Active time   '.($r['share'] ?? '-'));
+    $text(226,376,10,'B',$muted,'Inactive time   '.$time[3][2]);
+    $text(428,376,10,'B',$muted,'Elapsed   '.$time[2][2]);
+    foreach (array_slice($time,0,2) as $i=>$row) {
+        $x = 36+270*$i;
+        $box($x,395,253,53,'#f1f5fa');
+        $text($x+12,414,9,'B',$muted,strtoupper($row[1]));
+        $text($x+12,434,12,'M',$ink,$row[2]);
+    }
+    $text(36,485,12,'M','#ab460c','02');
+    $text(61,485,16,'B',$ink,'Operation details');
+    $rows = array_merge([$time[4]],$r['sections'][1][1]);
+    foreach ($rows as $i=>$row) {
+        $top = 500+30*$i;
+        $box(36,$top,523,1,'#dee6ef');
+        $text(36,$top+19,11,'R',$muted,$row[1]);
+        $mono(184,$top+19,375,strlen($row[2])>52 ? 10 : 12,$ink,$row[2]);
+    }
+    $box(36,740,523,1,'#dee6ef');
+    $text(36,764,10,'R',$muted,'1 KiB = 1,024 bytes. Average speed uses active time only. A dash indicates an unavailable value.');
+    $box(36,790,523,2,$ink);
+    $text(36,811,10,'B',$ink,'PARITY CHECK TUNING PLUS');
+    $text(469,811,10,'M',$muted,'A4   /   1 OF 1');
 
     $objects = [
         '<< /Type /Catalog /Pages 2 0 R >>',

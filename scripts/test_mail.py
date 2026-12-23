@@ -98,6 +98,7 @@ class Mail(unittest.TestCase):
         a.disk(30)
         a.host.simulate_kernel()
         self.token = secrets.token_hex(16)
+        self.revision = 'none'
         a.native_state(mdState='STARTED', csrf_token=self.token)
         a.render('Parity.check.tuning.plus.page')
         cert, key = a.root/'ca.pem', a.root/'key.pem'
@@ -122,13 +123,15 @@ class Mail(unittest.TestCase):
                              **{'from': 'array@example.com', 'to': 'recipient@example.com'})
         self.start_endpoint()
 
-    def start_endpoint(self, prepend=None):
+    def start_endpoint(self, prepend=None, without_transport=False):
         a = self.a
         with socket.socket() as probe:
             probe.bind(('127.0.0.1', 0))
             address = '127.0.0.1:' + str(probe.getsockname()[1])
         self.url = f'http://{address}/plugins/{PLUGIN}/{PLUGIN}.smtp.php'
         options = ['-d', 'auto_prepend_file='+str(prepend)] if prepend else []
+        if without_transport:
+            options.extend(['-d','disable_functions=proc_open'])
         php = subprocess.Popen(['php', '-d', 'short_open_tag=1', *options, '-S', address, '-t',
                                 a.root/'usr/local/emhttp'], env=dict(os.environ, PCT_PLUS_FIXTURE=str(a.root)),
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -149,12 +152,26 @@ class Mail(unittest.TestCase):
 
     def post(self, action, expected, **fields):
         data = dict(self.settings) if action == 'save' else {}
-        data.update(action=action, csrf_token=self.token)
+        data.update(action=action, csrf_token=self.token, revision=self.revision)
         data.update(fields)
         request = urllib.request.Request(self.url, urllib.parse.urlencode(data).encode(),
                                          headers={'X-PCT-Token': self.token})
         with self.client.open(request, timeout=20) as response:
-            self.assertEqual(json.load(response), {'result': expected})
+            reply = json.load(response)
+            if expected in ('saved','removed'):
+                revision = reply.pop('revision', '')
+                if expected == 'saved':
+                    self.assertRegex(revision, r'^[0-9a-f]{64}$')
+                    self.assertNotEqual(revision,self.revision)
+                else:
+                    self.assertEqual(revision,'none')
+                self.revision = revision
+            self.assertEqual(reply, {'result': expected})
+
+    def stored(self, file):
+        data = json.loads(file.read_text())
+        self.assertRegex(data.pop('revision'), r'^[0-9a-f]{32}$')
+        return data
 
     def message(self, count, event, status):
         self.assertEqual(len(self.server.messages), count)
@@ -166,6 +183,11 @@ class Mail(unittest.TestCase):
         text = message.get_body(('plain',)).get_content()
         html = message.get_body(('html',)).get_content()
         self.assertIn('<table', html)
+        for heading in ['Time breakdown','Operation details']:
+            self.assertIn(heading,text)
+            self.assertIn(heading,html)
+        self.assertNotIn('<script',html)
+        self.assertNotIn('src=',html)
         self.assertNotIn(self.settings['password'], text + html)
         attachment, = message.iter_attachments()
         self.assertTrue(attachment.get_filename().startswith('parity-' + event + '-'))
@@ -173,6 +195,8 @@ class Mail(unittest.TestCase):
         pdf = attachment.get_payload(decode=True)
         self.assertTrue(pdf.startswith(b'%PDF-1.4') and pdf.endswith(b'%%EOF\n'))
         self.assertIn(status.encode(), pdf)
+        for heading in [b'Time breakdown',b'Operation details',b'PROGRESS',b'Native exit code']:
+            self.assertIn(heading,pdf)
         offset = int(pdf.split(b'startxref\n')[1].splitlines()[0])
         for i, line in enumerate(pdf[offset:].splitlines()[3:10], 1):
             self.assertTrue(pdf[int(line[:10]):].startswith(f'{i} 0 obj'.encode()))
@@ -238,7 +262,7 @@ $var = parse_ini_file(getenv('PCT_PLUS_FIXTURE').'/var/local/emhttp/var.ini');
         self.native_endpoint()
         file = self.a.marker('smtp.json')
         self.post('save', 'saved')
-        self.assertTrue(json.loads(file.read_text()) == self.settings)
+        self.assertTrue(self.stored(file) == self.settings)
         self.assertIn('Leave blank to keep', self.a.render('Parity.check.tuning.plus.page'))
         self.assertEqual(len(self.server.messages), 0)
         self.post('test', 'sent')
@@ -257,6 +281,107 @@ $var = parse_ini_file(getenv('PCT_PLUS_FIXTURE').'/var/local/emhttp/var.ini');
         self.post('remove', 'removed')
         self.assertFalse(file.exists())
 
+    def test_late_native_pause_corrects_increment_and_history(self):
+        a = self.a
+        self.post('save', 'saved')
+        a.configure({'parityTuningPlusScheduled':'0'})
+        start = int(time.time()) - 720
+        a.native_state(mdResyncAction='check P', mdResync=1, mdResyncPos=100, sbSynced=start, sbSynced2=0)
+        a.command_hook('mdcmd','crond','check','nocorrect')
+        a.native_state(mdResync=0, sbSynced2=0, sbSyncExit=-4, sbSyncErrs=7)
+        a.command_hook('mdcmd','emhttpd','nocheck','PAUSE')
+        self.assertFalse(self.server.messages, 'Do not mail a provisional duration')
+        a.native_state(sbSynced2=start+600, sbSyncErrs=0)
+        a.command_hook('mdcmd','other','nocheck','PAUSE')
+        a.host.command('monitor')
+        text, _, _ = self.message(1,'increment','INCREMENT PAUSED')
+        self.assertIn('Runtime  00:10:00', text)
+        self.assertIn('Errors  7', text)
+        a.native_state(mdResync=1, sbSynced=start+900, sbSynced2=0, sbSyncExit=0)
+        a.command_hook('mdcmd','emhttpd','check','resume')
+        a.native_state(mdResync=0, mdResyncPos=0, sbSynced2=start+1500)
+        a.host.command('monitor')
+        text, html, pdf = self.message(2,'completion','COMPLETED WITH ERRORS')
+        for value in ['00:20:00','00:25:00','00:05:00']:
+            self.assertIn(value, text)
+            self.assertIn(value, html)
+            self.assertIn(value.encode(), pdf)
+        row = a.host.history_rows()[0].split('|')
+        self.assertEqual((row[1],row[4],row[-2]), ('1200','7','2'))
+
+    def test_saved_revision_blocks_stale_actions_and_upgrades_legacy(self):
+        self.native_endpoint()
+        file = self.a.marker('smtp.json')
+        file.write_text(json.dumps(self.settings))
+        import re
+        def rendered_revision():
+            markup = self.a.render('Parity.check.tuning.plus.page')
+            return re.search(r'data-revision="([a-f0-9]{64})"', markup)[1]
+        self.revision = previous = rendered_revision()
+        self.post('save','saved',password='',to='changed@example.com')
+        self.assertEqual(rendered_revision(), self.revision)
+        saved = file.read_bytes()
+        for stale in [previous, 'none', '']:
+            for action in ['save','test','remove']:
+                self.post(action,'stale',revision=stale)
+                self.assertTrue(saved == file.read_bytes())
+        self.assertFalse(self.server.messages)
+        previous = self.revision
+        self.post('save','saved',password='',to='changed@example.com')
+        self.post('test','stale',revision=previous)
+        self.post('test','sent')
+        self.assertEqual(str(self.server.messages[0]['To']), 'changed@example.com')
+        self.post('remove','removed')
+        self.post('save','saved')
+
+    def test_queued_reports_cannot_follow_a_new_recipient(self):
+        a = self.a
+        self.post('save','saved')
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=500)
+        # Register before the real CLI callbacks. Replace the recipient once
+        # processing is complete but before the queued mail is dispatched.
+        change = a.root/'change-recipient.php'
+        change.write_text("""<?php
+register_shutdown_function(static function () {
+    $file = PARITY_TUNING_PLUS_FILE_PREFIX.'smtp.json';
+    $settings = json_decode(file_get_contents($file),true);
+    $settings['to'] = $settings['to'] === 'changed@example.com' ? 'next@example.com' : 'changed@example.com';
+    if (!pctAtomicStateWrite($file,json_encode($settings))) throw new Exception('Fixture write failed');
+});
+""")
+        env = dict(os.environ, PCT_PLUS_FIXTURE=str(a.root), PATH=str(a.root/'bin')+os.pathsep+os.environ['PATH'])
+        for command,event in [('pause','increment'),('analyze','completion')]:
+            if command == 'analyze':
+                a.host.command('resume')
+                a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=1793703600,sbSyncExit=0)
+            result = subprocess.run(['php','-d','short_open_tag=1','-d','auto_prepend_file='+str(change),
+                                     str(a.host.cli),command],env=env,capture_output=True,text=True,timeout=15)
+            self.assertEqual((result.returncode,result.stderr), (0,''))
+            self.assertFalse(self.server.messages)
+            self.assertIn('SMTP '+event+' report skipped after settings changed',a.marker('log').read_text())
+        self.assertEqual(len(a.host.history_rows()),1)
+
+    def test_storage_busy_transport_and_utf8_limits(self):
+        import fcntl
+        self.post('save','saved',username='\u00fc'*256,password='\u00fc'*256)
+        file = self.a.marker('smtp.json')
+        original = file.read_bytes()
+        for key in ['username','password']:
+            self.post('save','invalid',**{key:'\u00fc'*257})
+        lock = Path(str(file)+'.lock')
+        with lock.open('a') as handle:
+            fcntl.flock(handle,fcntl.LOCK_EX)
+            self.post('remove','busy')
+        lock.unlink()
+        lock.mkdir()
+        self.post('save','storage')
+        self.assertTrue(file.read_bytes() == original)
+        lock.rmdir()
+        self.start_endpoint(without_transport=True)
+        self.post('test','transport')
+        self.assertFalse(self.server.messages)
+
     def test_settings_storage_csrf_and_secret_isolation(self):
         a = self.a
         file = a.marker('smtp.json')
@@ -273,7 +398,7 @@ $var = parse_ini_file(getenv('PCT_PLUS_FIXTURE').'/var/local/emhttp/var.ini');
         self.post('save', 'saved', password='', events='off')
         for fields in [dict(port='1'), dict(username='other'), dict(host='localhost'), dict(security='tls')]:
             self.post('save', 'invalid', password='', **fields)
-        self.assertTrue(json.loads(file.read_text()) == dict(self.settings, events='off'))
+        self.assertTrue(self.stored(file) == dict(self.settings, events='off'))
         a.host.command('help')
         visible = a.render('Parity.check.tuning.plus.page') + a.host.command('status', arguments=('--json',))
         self.assertIn('Leave blank to keep', visible)
@@ -290,6 +415,8 @@ $var = parse_ini_file(getenv('PCT_PLUS_FIXTURE').'/var/local/emhttp/var.ini');
             self.assertIn(value, text)
             self.assertIn(value, html)
             self.assertIn(value.encode(), pdf)
+        self.assertIn('74.1%',html)
+        self.assertIn(b'74.1%',pdf)
         self.server.implicit = True
         self.post('save', 'saved', security='tls', username='', password='')
         self.post('test', 'sent')
@@ -325,6 +452,7 @@ $var = parse_ini_file(getenv('PCT_PLUS_FIXTURE').'/var/local/emhttp/var.ini');
         text, html, pdf = self.message(1, 'completion', 'CANCELED')
         self.assertNotIn('100.00%', html)
         self.assertIn('Average Speed  -', text)
+        self.assertNotIn('width:100.00%',html)
         self.post('save', 'saved', password=secrets.token_hex(12))
         a.host.command('nocorrect')
         a.native_state(mdResyncPos=0, mdResync=0, sbSynced2=1793702100, sbSyncExit=0)
@@ -347,8 +475,8 @@ $var = parse_ini_file(getenv('PCT_PLUS_FIXTURE').'/var/local/emhttp/var.ini');
         expression = ('(function(){foreach (["completion","mail","report"] as $module) require '
                       'PARITY_TUNING_PLUS_EMHTTP_DIR."/parity.check.tuning.plus.".$module.".php";'
                       '$rows=pctProgressRecords(file(PARITY_TUNING_PLUS_PROGRESS_FILE));'
-                      '$last=end($rows);$last[4]++;pctMailIncrement(array_merge($rows,[$last]));'
-                      '$rows[0][0]="PARTIAL";pctMailIncrement($rows);return true;})()')
+                      '$last=end($rows);$last[4]++;pctMailSettings($revision);pctMailIncrement(array_merge($rows,[$last]),$revision);'
+                      '$rows[0][0]="PARTIAL";pctMailIncrement($rows,$revision);return true;})()')
         self.assertTrue(a.host.helper(expression))
         a.native_state(mdResyncPos=0, mdResync=0, sbSynced2=1793700900, sbSyncExit=-4)
         a.host.command('analyze')

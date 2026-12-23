@@ -45,6 +45,20 @@ function pctPausedTrigger(array $row) {
         && (int)$row[8] === 0 && (int)$row[9] > 0 && (int)$row[3] > 0 && (int)$row[4] > (int)$row[3];
 }
 
+// A pause hook can run before the native finish is populated. Never let its later
+// observation time outweigh a measured finish for the same running segment.
+function pctProgressSegmentEnds(array $records) {
+    $ends = [];
+    foreach ($records as $row) {
+        if (!pctPausedTrigger($row) && !in_array($row[0],
+            ['PAUSE','PAUSE (MANUAL)','PAUSE (RESTART)','STOPPING','COMPLETED','CANCELLED'], true)) continue;
+        $start = (int)$row[3];
+        $end = (int)$row[4];
+        if ($start > 0 && $end > $start) $ends[$start] = max($ends[$start] ?? 0, $end);
+    }
+    return $ends;
+}
+
 // Counters may repeat across pauses or reset on a new segment. Preserve the
 // highest observed checkpoint without summing overlapping cumulative values.
 function pctProgressPeakErrors(array $records) {

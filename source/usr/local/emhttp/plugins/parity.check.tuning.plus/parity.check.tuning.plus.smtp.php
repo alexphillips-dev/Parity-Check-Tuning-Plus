@@ -28,21 +28,26 @@ if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
 $action = $_POST['action'] ?? '';
 $file = PARITY_TUNING_PLUS_FILE_PREFIX.'smtp.json';
 try {
-    $result = pctWithStateLock($file.'.lock', static function () use ($action,$file) {
+    $result = pctWithStateLock($file.'.lock', static function () use ($action,$file,&$nextRevision) {
+        $saved = pctMailSettings($revision);
+        if (($_POST['revision'] ?? null) !== $revision) return 'stale';
         if ($action === 'remove') return !file_exists($file) || @unlink($file) ? 'removed' : 'storage';
-        $saved = pctMailSettings();
         if ($action === 'test') {
             return $saved ? pctMailSend($saved,pctReportSample()) : 'invalid';
         }
         if ($action !== 'save') return 'invalid';
         $mail = pctMailValidate($_POST,$saved ?: []);
         if (!$mail) return 'invalid';
-        $data = json_encode($mail);
+        $data = json_encode($mail + ['revision'=>bin2hex(random_bytes(16))]);
         if ($data === false || !pctAtomicStateWrite($file,$data."\n")) return 'storage';
         @chmod($file,0600);
-        return pctMailSettings() === $mail ? 'saved' : 'storage';
-    }, true);
+        return pctMailSettings($nextRevision) === $mail && $nextRevision !== $revision ? 'saved' : 'storage';
+    }, true, $wouldBlock);
+    if ($result === false) $result = $wouldBlock ? 'busy' : 'storage';
 } catch (Throwable $error) {
     $result = 'failed';
 }
-echo json_encode(['result'=>$result ?: 'busy']);
+$response = ['result'=>$result];
+if ($result === 'saved') $response['revision'] = $nextRevision;
+if ($result === 'removed') $response['revision'] = 'none';
+echo json_encode($response);

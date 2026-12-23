@@ -35,13 +35,23 @@ function pctMailValidate(array $input, array $saved = []) {
     return $mail;
 }
 
-function pctMailSettings() {
+// Read the settings and revision together from one atomic file snapshot. Existing
+// configurations acquire a random save ID on their next edit. Never expose a
+// password-derived fingerprint in page markup or endpoint responses.
+function pctMailSettings(&$revision = null) {
     $file = PARITY_TUNING_PLUS_FILE_PREFIX . 'smtp.json';
+    $revision = 'none';
     if (!is_file($file)) return false;
+    $revision = 'invalid';
     $raw = @file_get_contents($file, false, null, 0, 8193);
     if (!$raw || strlen($raw) > 8192) return false;
     $input = json_decode($raw, true);
-    return is_array($input) ? pctMailValidate($input) : false;
+    $mail = is_array($input) ? pctMailValidate($input) : false;
+    if (!$mail) return false;
+    $visible = $mail;
+    unset($visible['password']);
+    $revision = hash('sha256', json_encode([$input['revision'] ?? '', $visible]));
+    return $mail;
 }
 
 function pctMailMessage(array $mail, array $report) {
@@ -101,17 +111,18 @@ function pctMailSend(array $mail, array $report) {
     }
 }
 
-function pctMailEnabled($event) {
-    $mail = pctMailSettings();
+function pctMailEnabled($event, &$revision) {
+    $mail = pctMailSettings($revision);
     return $mail && in_array($mail['events'],[$event,'both'],true);
 }
 
 // Only the journal writer that appended the confirmed pause can enqueue this segment.
-function pctMailIncrement(array $records) {
+function pctMailIncrement(array $records, $revision) {
     if (pctPartialProgress($records)) return;
     $last = end($records);
     if ((int)$last[8] !== 0 || $last[7] !== 'STARTED' || (int)$last[9] <= 0
-        || (int)$last[9] > (int)$last[10] || (int)$last[3] <= 0) return;
+        || (int)$last[9] > (int)$last[10] || (int)$last[3] <= 0 || (int)$last[4] <= (int)$last[3]) return;
+    $ends = pctProgressSegmentEnds($records);
     $segments = [];
     $trigger = '';
     $first = 0;
@@ -126,8 +137,8 @@ function pctMailIncrement(array $records) {
         if (!pctPausedTrigger($row) && strpos($row[0],'PAUSE') !== 0 && $row[0] !== 'STOPPING') continue;
         // Native hooks and the monitor can both observe a pause, with different finish timestamps.
         if ($index !== array_key_last($records) && $start === (int)$last[3]
-            && in_array($row[0],['PAUSE','PAUSE (MANUAL)'],true)) return;
-        $finish = (int)$row[4] ?: (int)$row[2];
+            && (int)$row[4] > $start && in_array($row[0],['PAUSE','PAUSE (MANUAL)'],true)) return;
+        $finish = (int)$row[4] ?: ($ends[$start] ?? (int)$row[2]);
         if ($finish < $start) return;
         $segments[$start] = max($segments[$start] ?? 0,$finish-$start);
     }
@@ -135,14 +146,18 @@ function pctMailIncrement(array $records) {
     $report = pctReportData('increment',$last[12],(int)$last[11],$trigger,null,pctProgressPeakErrors($records),
         (int)$last[10],(int)$last[9],$first,$finish,array_sum($segments),
         count($segments),pctProgressVersions($records));
+    $report['revision'] = $revision;
     // The caller may still hold the transition, background or completion lock.
     register_shutdown_function('pctMailDeliver',$report);
 }
 
 function pctMailDeliver(array $report) {
     try {
-        $mail = pctMailSettings();
-        if (!$mail || !in_array($mail['events'],[$report['event'],'both'],true)) return;
+        $mail = pctMailSettings($revision);
+        if (!$mail || $revision !== $report['revision']) {
+            parityTuningPlusLogger('SMTP '.$report['event'].' report skipped after settings changed');
+            return;
+        }
         $result = pctMailSend($mail,$report);
     } catch (Throwable $error) {
         $result = 'failed';

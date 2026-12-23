@@ -1123,10 +1123,10 @@ function parityTuningPlusProgressWrite($msg, $filename=PARITY_TUNING_PLUS_PROGRE
         $written = pctProgressWriteLocked($msg, $filename, $snapshot);
         if ($written === true && $filename === PARITY_TUNING_PLUS_PROGRESS_FILE
             && in_array($msg, ['PAUSE','PAUSE (MANUAL)'], true) && !parityTuningPlusPartial()
-            && pctMailEnabled('increment')) {
+            && pctMailEnabled('increment', $revision)) {
             try {
                 $records = pctProgressRecords(@file($filename));
-                if ($records) pctMailIncrement($records);
+                if ($records) pctMailIncrement($records, $revision);
             } catch (Throwable $error) {
                 parityTuningPlusLogger('SMTP increment report unavailable');
             }
@@ -1310,6 +1310,7 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
     $exitCode = $reachedSector = 0;
     $corrected = pctProgressPeakErrors($records);
     $operationStart = 0;
+    $segmentEnds = pctProgressSegmentEnds($records);
     $countedSegments = $resumedSegments = [];
 
 	$triggerType = '';
@@ -1387,7 +1388,7 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
                     if ($increments == 0) $increments = 1;			// can only happen if we did not see start so assume first increment
                     $thisStart = $sbSynced + $thisOffset;
                     if (!$operationStart) $operationStart = $thisStart;
-                    $thisFinish = (($sbSynced2 == 0) ? $timestamp : $sbSynced2) + $thisOffset;
+                    $thisFinish = ($sbSynced2 ?: ($segmentEnds[(int)$sbSynced] ?? $timestamp)) + $thisOffset;
                     $segmentDuration = max(0, $thisFinish - $thisStart);
                     $thisDuration = max(0, $segmentDuration - ($countedSegments[$sbSynced] ?? 0));
                     $countedSegments[$sbSynced] = max($segmentDuration, $countedSegments[$sbSynced] ?? 0);
@@ -1508,12 +1509,12 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
             pctCompletionReceipt(PARITY_TUNING_PLUS_BOOT_DIR, $var, $startAction, $exitCode, $corrected, $nativeSuccessStatus);
         }
         // Snapshot only persisted results. SMTP runs after releasing the completion lock.
-        if (pctMailEnabled('completion')) {
+        if (pctMailEnabled('completion', $revision)) {
             try {
                 $reports[] = pctReportData('completion', $startAction, (int)$correcting, $triggerType,
                     (int)$exitCode, (int)$corrected, (int)$size, (int)$exitCode === 0 ? (int)$reachedSector : null,
                     (int)$operationStart, (int)$thisFinish, (int)$duration,
-                    (int)$increments, pctProgressVersions($records));
+                    (int)$increments, pctProgressVersions($records)) + ['revision'=>$revision];
             } catch (Throwable $error) {
                 parityTuningPlusLogger('SMTP completion report unavailable');
             }

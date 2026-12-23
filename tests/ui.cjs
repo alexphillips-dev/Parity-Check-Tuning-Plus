@@ -88,7 +88,8 @@ async function main() {
             window.fetch=async (url,options)=>{
               const data=Object.fromEntries(options.body);
               window.requests.push({url,data,token:options.headers['X-PCT-Token'],method:options.method});
-              return {ok:true,json:async()=>({result:{save:'saved',test:'sent',remove:'removed'}[data.action]})};
+              return {ok:true,json:async()=>({result:{save:'saved',test:'sent',remove:'removed'}[data.action],
+                revision:data.action==='save'?'new-revision':'none'})};
             };
           });
           await mail.locator('[name=security]').selectOption('tls');
@@ -96,6 +97,16 @@ async function main() {
           await mail.locator('[name=events]').selectOption('both');
           for (const [key,value] of Object.entries({host:'smtp.example.com',username:'fixture',password:'sample',
             from:'array@example.com',to:'recipient@example.com'})) await mail.locator('[name='+key+']').fill(value);
+          for (const name of ['username','password']) {
+            const field=mail.locator('[name='+name+']');
+            const previous=await field.inputValue();
+            await field.fill('\u00fc'.repeat(257));
+            await mail.locator('[type=submit]').click();
+            assert.match(await mail.locator('[role=status]').innerText(),/512 UTF-8 bytes/);
+            assert.equal(await page.evaluate(()=>window.requests.length),0);
+            await field.fill(previous);
+          }
+          await mail.locator('[name=password]').fill('\u00fc'.repeat(256));
           await mail.locator('[type=submit]').click();
           assert.equal(await mail.locator('[name=password]').inputValue(),'');
           assert.ok(await testButton.isEnabled());
@@ -116,8 +127,10 @@ async function main() {
             assert.match(request.url,/parity\.check\.tuning\.plus\.smtp\.php$/);
           }
           assert.equal(requests[0].data.events,'both');
-          assert.deepEqual(requests[1].data,{action:'test',csrf_token:'fixture'});
-          assert.deepEqual(requests[2].data,{action:'remove',csrf_token:'fixture'});
+          assert.equal(requests[0].data.revision,'none');
+          assert.deepEqual(requests[1].data,{action:'test',csrf_token:'fixture',revision:'new-revision'});
+          assert.deepEqual(requests[2].data,{action:'remove',csrf_token:'fixture',revision:'new-revision'});
+          assert.equal(await mail.getAttribute('data-revision'),'none');
           await page.evaluate(()=>{window.fetch=async()=>({ok:false,status:403});});
           await mail.locator('[name=host]').fill('smtp.example.com');
           await mail.locator('[name=from]').fill('array@example.com');
@@ -126,6 +139,12 @@ async function main() {
           assert.match(await mail.locator('[role=status]').innerText(),/HTTP 403/);
           assert.ok(await testButton.isDisabled());
           assert.ok(await mail.locator('[type=submit]').isEnabled());
+          for (const [result,message] of [['transport',/PHP and curl/],['busy',/busy/],['storage',/boot device/],['stale',/Reload the page/]]) {
+            await page.evaluate(result=>{window.fetch=async()=>({ok:true,json:async()=>({result})});},result);
+            await mail.locator('[type=submit]').click();
+            assert.match(await mail.locator('[role=status]').innerText(),message);
+          }
+          assert.ok(await mail.locator('[type=submit]').isDisabled());
           await page.locator('#pct-mail summary').click();
           const form = page.locator('#parityTuningPlusPage');
           assert.equal(await form.locator('[name="#file"]').count(),0,'Scheduler must delegate persistence to its backend command');

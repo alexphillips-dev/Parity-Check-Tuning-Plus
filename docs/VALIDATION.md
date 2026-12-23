@@ -1,5 +1,15 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.10
+
+A synthetic pause first appeared with no native finish. The earlier build sent a 12-minute increment and recorded 22 minutes of active time for two 10-minute segments. The new build waited for the confirmed finish, sent one 10-minute increment and recorded 20 minutes of active time and 5 minutes of inactivity across the 25-minute run.
+
+Changing the recipient before CLI shutdown suppressed the pending increment and completion messages while preserving History. Tests rejected stale Save, Test and Remove requests and verified previously saved settings. Other cases distinguished lock contention, failed lock creation and missing transport. Login fields accepted 512 UTF-8 bytes and rejected longer values.
+
+The 281-test Linux suite passed with no skips. All 16 mail tests passed again after the transport fixture switched to a fresh PHP process with process execution disabled to avoid cached code. The separate browser and local TLS integration verified saving, reload, delivery, a stale tab, error messages and removal. Chromium passed 228 routes, 975 native grid layouts and 16 History layouts.
+
+HTML samples fit 320, 390 and 720 pixels in Chromium across 42 languages. An independent PDF reader checked single-page output, page bounds and text overlap for six outcomes. Windows and Linux builds were byte-identical. This evidence covers simulated Unraid state and local SMTP. Live Unraid, external delivery and individual email clients remain unverified.
+
 ## Development release 2026.12.23.09
 
 The earlier layout check used the center of the panel. Measuring from the recipient field exposed the offset in both the button row and the feedback. The revised check covers each wrapped row, the message and the neighboring sender field.
