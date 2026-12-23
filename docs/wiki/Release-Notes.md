@@ -1,6 +1,10 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.04**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.05**
+
+## 2026.12.23.05 development
+
+The **Email reports** arrow lines up with the **History** button when the section is open or closed. The SMTP fields keep their existing layout.
 
 ## 2026.12.23.04 development
 

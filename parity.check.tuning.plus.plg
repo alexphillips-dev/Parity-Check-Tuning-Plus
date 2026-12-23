@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.04">
+<!ENTITY version "2026.12.23.05">
 <!ENTITY branch "dev">
-<!ENTITY md5 "05ccf409df55c9079fe4f667575f7618">
-<!ENTITY sha256 "9610a99ab0d39a3e3d85477db89245b036bad3a54410ba541c6c7560fef14080">
+<!ENTITY md5 "d6b221cec665611acbf395492a4c9630">
+<!ENTITY sha256 "f8db933db2fd7853aab94409a6324c556a3c1a5318de18327de8fae07d9ffdac">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,10 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.05
+
+- Align the Email reports dropdown arrow with the History button on the Scheduler and Plugins pages.
+
 ### 2026.12.23.04
 
 - Find Email reports at the bottom of the plugin settings, below History. The centered dropdown opens into the same responsive rows and controls as the other settings.

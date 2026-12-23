@@ -13,7 +13,12 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
 ?>
 <style>
 #pct-mail {overflow-wrap:anywhere}
-#pct-mail summary {cursor:pointer; text-align:center; padding-block:1rem; font-weight:600}
+#pct-mail summary {cursor:pointer; text-align:start; list-style-position:inside; padding-block:1rem; font-weight:600}
+/* Match the native History row's label column and gap without indenting the expanded form. */
+@media (min-width:769px) {
+  #pct-mail summary {margin-inline-start:calc(35% + 2rem)}
+}
+.content--non-responsive #pct-mail summary {margin-inline-start:calc(35% + 2rem)}
 #pct-mail summary small {margin-inline-start:.5rem; font-weight:400}
 #pct-mail :is(dt,dd) {min-width:0}
 #pct-mail input {direction:ltr}

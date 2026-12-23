@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.04`
+**Development release:** `2026.12.23.05`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -17,6 +17,8 @@ Stable releases are published on `main`. Read the [current stable release notes]
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.05 development release](docs/releases/2026.12.23.05.md) lines up the Email reports dropdown arrow with the History button.
 
 The [2026.12.23.04 development release](docs/releases/2026.12.23.04.md) moves Email reports below History and aligns its controls with Scheduler.
 

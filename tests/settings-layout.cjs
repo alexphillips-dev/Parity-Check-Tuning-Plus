@@ -65,22 +65,32 @@ async function main() {
       assert.equal(await page.locator('[name="parityTuningPlusDocker"],[name="parityTuningPlusContainers"]').count(), 0, 'Retired Docker controls must not be rendered');
       const mail = page.locator('#pct-mail');
       const summary = mail.locator('summary');
-      await summary.focus();
-      await summary.press('Enter');
-      assert.ok(await mail.locator('form').isVisible(), 'Email settings open with the keyboard');
+      const checkHeading = async width => {
+        const aligned = await summary.evaluate(el => {
+          const button = document.getElementById('showHistory').getBoundingClientRect();
+          const heading = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          const start = style.direction === 'rtl' ? 'right' : 'left';
+          return style.textAlign === 'start' && style.listStylePosition === 'inside' &&
+            Math.abs(heading[start] - button[start]) <= 1;
+        });
+        assert.ok(aligned, item.locale+'/'+item.kind+' SMTP disclosure aligned with History at '+width);
+      };
       for (const width of [1920, 1280, 390]) {
         await page.setViewportSize({width, height:900});
+        await checkHeading(width);
+        await summary.focus();
+        await summary.press('Enter');
+        assert.ok(await mail.locator('form').isVisible(), 'Email settings open with the keyboard');
+        await checkHeading(width);
         const errors = await mail.evaluate(panel => {
           const errors = [];
           const settings = document.getElementById('parityTuningPlusPage');
           const history = settings.querySelector('#showHistory');
           const summary = panel.querySelector('summary');
           const heading = summary.getBoundingClientRect();
-          const bounds = settings.getBoundingClientRect();
           const column = history.closest('dd').getBoundingClientRect();
           if (heading.top < column.bottom || settings.contains(panel)) errors.push('Placement below History');
-          if (getComputedStyle(summary).textAlign !== 'center' ||
-              Math.abs(heading.left + heading.right - bounds.left - bounds.right) > 2) errors.push('Heading alignment');
           if (panel.scrollWidth > panel.clientWidth + 1) errors.push('Horizontal overflow');
           const select = settings.querySelector('[name=parityTuningPlusLogging]');
           if (getComputedStyle(panel.querySelector('select')).appearance !== getComputedStyle(select).appearance)
@@ -114,6 +124,8 @@ async function main() {
           assert.deepEqual(await inspect(page, width > 768), [], `${item.locale}/${item.kind}/${width}/${frequency}`);
           checked++;
         }
+        await summary.press('Enter');
+        assert.ok(await mail.locator('form').isHidden(), 'Email settings close with the keyboard');
       }
       assert.equal(await page.locator('#native-scheduler input').isDisabled(), true, 'Native Scheduler remains untouched');
       await page.evaluate(() => {

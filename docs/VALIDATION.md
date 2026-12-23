@@ -1,5 +1,11 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.05
+
+The new alignment test failed against the previous centered heading. Chromium then passed 226 route cases, 945 layout cases and 16 History layouts. The test compares the open and closed Email reports disclosure with the History button on Scheduler and Plugins at 1920, 1280 and 390 pixels in all 42 locales and three aliases. Additional checks at 769 and 768 pixels confirmed matching edges in English and Arabic.
+
+All 38 focused Linux installation, channel and SMTP tests passed without skips. Windows and Linux distribution files matched. Live Unraid rendering remains unverified.
+
 ## Development release 2026.12.23.04
 
 Chromium passed 226 page and route cases, 945 native grid layouts and 16 History layouts. The Scheduler and Plugins fixtures checked keyboard expansion below History, centered heading, aligned controls, dropdown appearance and label placement at 1920, 1280 and 390 pixels across 42 locales and three aliases. A separate synthetic render confirmed the email form remains available without a History button.
