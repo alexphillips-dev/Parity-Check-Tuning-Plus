@@ -70,7 +70,20 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
             cases.append({'locale':code,'canonical':canonical,'kind':kind,'file':name,
                           'rtl':metadata['locales'][canonical]['rtl'],
                           'expected':{key:catalog[key] for key in ['Check','Done','Do you really want Debug logging mode?','Increment frequency','Method used to specify start and stop points','sector','percent','Action','Scheduled','Non-Correcting','Read-Check']}})
-    var.write_text(var.read_text().replace('mdState="STARTED"','mdState="STOPPED"'))
+    # Render saved integration preferences while the corresponding controls are unavailable.
+    fixture.cfg.write_text('parityTuningPlusResumeMinute="17"\nparityTuningPlusBackup="1"\n'
+                           'parityTuningPlusScheduled="1"\nparityTuningPlusHeatShutdown="1"\n')
+    (fixture.root/'boot/config/plugins/appdata.backup.plg').unlink()
+    for cumulative in (0,1):
+        fixture.write(fixture.root/'boot/config/plugins/dynamix/dynamix.cfg',f'[parity]\ncumulative="{cumulative}"\n')
+        result=subprocess.run(['php','-d','short_open_tag=1',str(ROOT/'tests/render_page.php'),'en_US',
+                               'Parity.check.tuning.plus.page','/Settings/Scheduler'],
+                              env=dict(os.environ,PCT_PLUS_FIXTURE=str(fixture.root)),capture_output=True,text=True,encoding='utf-8')
+        if result.returncode or result.stderr:raise RuntimeError(result.stdout+result.stderr)
+        name=f'en_US-preferences-{cumulative}.html'
+        (output/name).write_text(result.stdout,encoding='utf-8',newline='\n')
+        cases.append({'locale':'en_US','kind':'preferences','file':name,'cumulative':bool(cumulative)})
+    var.write_text(var.read_text().replace('mdState="STARTED"', 'mdState="STOPPED"'))
     result=subprocess.run(['php','-d','short_open_tag=1',str(ROOT/'tests/render_page.php'),'en_US',
                            'Parity.check.tuning.plus.problems.page','/Tools/Parity.check.tuning.plus.problems'],
                           env=dict(os.environ,PCT_PLUS_FIXTURE=str(fixture.root)),capture_output=True,text=True,encoding='utf-8')

@@ -71,11 +71,6 @@ function pctHistoryRecord($row, $waits, &$reason) {
     [$date, $duration, $speed, $status, $error, $action, $size] = array_pad($fields, 7, '');
     $reason = 'date';
     // Early Unraid rows can have a space-padded day. Never supply a missing year.
-    if ($legacy) {
-        if (!preg_match('/^\d{4}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}$/D', $date)) return null;
-        $parsed = date_parse_from_format('Y M j H:i:s', preg_replace('/\s+/', ' ', $date));
-        if ($parsed['warning_count'] || $parsed['error_count']) return null;
-    }
     $stamp = pctHistoryTimestamp($date);
     if ($stamp === false) return null;
     $reason = 'malformed';
@@ -92,8 +87,7 @@ function pctHistoryRecord($row, $waits, &$reason) {
     $mode = in_array('NON-CORRECTING', $words, true) ? 'noncorrecting'
         : (in_array('CORRECTING', $words, true) ? 'correcting' : 'unknown');
     // Retain the old five-field display convention but do not infer full-check statistics.
-    $kind = $legacy ? 'unknown' : (pctParityKind($action ?: 'check P') ?: 'unknown');
-    if (preg_match('/^recon\s+Q(?:\s|$)/', $action)) $kind = 'paritysync';
+    $kind = $legacy ? 'unknown' : (pctDisplayKind($action ?: 'check P') ?: 'unknown');
     if (in_array('PARTIAL', $words, true)) $kind = 'partial';
     $outcome = 'unknown';
     if ($code === -4) $outcome = 'canceled';

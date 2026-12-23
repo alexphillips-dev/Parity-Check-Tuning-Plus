@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
 
 ## Locations
 
@@ -48,7 +48,9 @@ These use the `parity.check.tuning.plus.` prefix in the state directory.
 
 ## Preserve relationships
 
-On dev, Plus rejects saved restart positions beyond the last recorded active position or following a terminal journal entry. If the saved data conflicts, review the restart result and plan a fresh full check.
+On dev, Plus checks the recorded trigger, stopped phase and pause ownership before restarting. A saved automatic pause needs matching evidence. An older pause with no owner remains a manual hold. The array lifecycle owns the clean-start marker, so an idle monitor cannot erase it. When trigger markers conflict, a matching active journal takes precedence. Status reads leave markers untouched.
+
+Plus rejects saved restart positions beyond the last recorded active position or following a terminal journal entry. If the saved data conflicts, review the restart result and plan a fresh full check.
 
 Markers express decisions from different lifecycle stages. Removing one can discard ownership or evidence. Progress, restart information, and disk snapshots must describe the same operation. Do not copy markers from another installation or use deletion to force resume.
 

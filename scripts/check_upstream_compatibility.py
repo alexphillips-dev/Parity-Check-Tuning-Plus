@@ -212,7 +212,7 @@ def check_cron(old, scratch):
     code += definitions(old/f'{ORIGINAL}.php',['updateCronEntries'],'Original',stubs)
     code += definitions(CURRENT/f'{PLUGIN}.php',['updateCronEntries','pctUpdateCronEntriesLocked','pctRecoverSchedule','pctRestoreCron','pctClearWindowObservation','pctCronText'],'Current',stubs)
     code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.helpers.php').as_posix())+',["pctCronGrammar","pctCronExpression","pctWithStateLock","pctAtomicStateWrite"]));'
-    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.schedule.php').as_posix())+',["pctScheduleTypes","pctScheduleEdges","pctCronJobExpressions","pctCronFields","pctCronValues"]));'
+    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.schedule.php').as_posix())+',["pctScheduleTypes","pctScheduleEdges","pctCronSchedulesOverlap","pctCronMatchesDate","pctCronJobExpressions","pctCronFields","pctCronValues"]));'
     code += '$defaults=parse_ini_file('+json.dumps((CURRENT/'default.cfg').as_posix())+');'
     code += r'''
     $count=0;

@@ -174,11 +174,15 @@ async function main() {
         assert.equal(await page.locator('#native-scheduler input').isDisabled(),true,'Plugin validation must preserve native Scheduler controls');
         await page.evaluate(()=>{
           const form=document.getElementById('parityTuningPlusPage');
-          for (const bad of ['60 * * * *','*/0 * * * *','* * * * *\n* * * * * echo bad']) {
+          for (const bad of ['0 2 31 feb *','0,15 1 * * *','60 * * * *','*/0 * * * *','* * * * *\n* * * * * echo bad']) {
             form.parityTuningPlusResumeCustom.value=bad;
             if (checkCustomOptions(form)!==false) throw Error('Invalid cron accepted: '+bad);
           }
           if (normalizedCron('*/5 2-5 * JAN mon-fri')!=='*/5 2-5 * 1 1-5') throw Error('Valid cron rejected');
+          for (const good of ['0 2 29 feb *','0 2 31 feb mon']) {
+            form.parityTuningPlusResumeCustom.value=good;
+            if (!checkCustomOptions(form,false)) throw Error('Valid custom schedule rejected');
+          }
           form.parityTuningPlusFrequency.value='0';
           form.parityTuningPlusResumeHour.value=form.parityTuningPlusPauseHour.value='1';
           form.parityTuningPlusResumeMinute.value=form.parityTuningPlusPauseMinute.value='0';
@@ -188,6 +192,25 @@ async function main() {
           if (checkCustomOptions(form)!==true || form.elements['#apply'].disabled) throw Error('Valid weekly window blocked');
         });
         assert.equal(await page.locator('#native-scheduler input').isDisabled(),true);
+      } else if (item.kind==='preferences') {
+        const draft=await page.evaluate(()=>{
+          const form=document.getElementById('parityTuningPlusPage');
+          form.parityTuningPlusHeatCritical.value='';
+          form.parityTuningPlusHeatShutdown.value='0';
+          presetParityTuningPlus(form);
+          let submitted;
+          form.addEventListener('submit',event=>{
+            if (!event.defaultPrevented) submitted=JSON.parse(form.elements['#arg[2]'].value);
+            event.preventDefault();
+          });
+          form.elements['#apply'].click();
+          return submitted;
+        });
+        assert.equal(draft.parityTuningPlusResumeMinute,'17');
+        assert.equal(draft.parityTuningPlusHeatShutdown,'0');
+        assert.equal(draft.parityTuningPlusHeatCritical,undefined);
+        assert.equal(draft.parityTuningPlusBackup,undefined);
+        assert.equal(draft.parityTuningPlusScheduled,item.cumulative?undefined:'1');
       } else if (item.kind==='assistant') {
         assert.equal(await page.locator('form').getAttribute('dir'),item.rtl?'rtl':'ltr');
         assert.equal(await page.locator('[data-pct-help]').count(),7);

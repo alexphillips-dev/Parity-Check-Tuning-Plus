@@ -1,6 +1,6 @@
 # Parity history
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
 
 Open History on Main or under **Settings > Scheduler**. Plus merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
 
@@ -33,6 +33,8 @@ If rows are skipped, expand **Records skipped** for counts of unsupported layout
 Select a row or focus the operation button and press Enter or Space. The details show available size, increments, correction mode, trigger and native result. Runtime counts active work. Elapsed time includes pauses. If both are available and consistent, the bar shows the active share and the rest of the elapsed time.
 
 **Observed wait times** compares the recorded reasons with the longest observed wait. These samples can overlap. Adding them together can overstate inactive time. A dash indicates an unavailable value.
+
+On dev, all row formats require valid calendar dates. An unknown check suffix remains visible as an unknown operation. The Assistant records a private annotation for a matching native finish, action and compatible size. The native row can arrive later and still appear as partial. This leaves the original Unraid log intact.
 
 ## Compare parity checks
 

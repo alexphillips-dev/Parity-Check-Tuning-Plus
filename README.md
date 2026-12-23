@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.06`
+**Development release:** `2026.12.23.07`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -17,6 +17,8 @@ Stable releases are published on `main`. Read the [current stable release notes]
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.07 development release](docs/releases/2026.12.23.07.md) protects bounded Assistant checks after native resumes, verifies restart and shutdown decisions, and corrects increment timing, History, status and schedule validation.
 
 The [2026.12.23.06 development release](docs/releases/2026.12.23.06.md) protects scheduled pauses during email delivery, checks restart offsets against progress, and improves partial checks, scheduling and History reconciliation.
 
@@ -141,7 +143,7 @@ Suppose a complete parity check needs about 30 hours and you want it to run for 
 
 The plugin does not itself create the normal monthly parity-check start schedule. Configure that in Unraid's Scheduler. Background tasks, temperature conditions, interruptions, and monitoring intervals can extend the calendar time further.
 
-Custom schedules use five cron fields. Dev rejects pause and resume schedules that occur in the same minute. Monitoring reconciles missed edges and retries eligible Plus-owned pauses and resumes. Manual CLI actions preserve the Custom window. Failed cron activation restores the prior job file. Complex time-zone and DST behavior still needs live-host testing.
+Custom schedules use five cron fields. Dev rejects impossible dates and pause and resume schedules that can occur in the same minute. Daily and weekly selectors retain all 60 minute values. When native cumulative mode or a missing integration hides an option, Apply preserves its saved preference. Monitoring reconciles missed edges and retries eligible Plus-owned pauses and resumes. Manual CLI actions preserve the Custom window. Failed cron activation restores the prior job file. Complex time-zone and DST behavior still needs live-host testing.
 
 ## Background tasks and notifications
 
@@ -157,11 +159,15 @@ Informational background notifications are opt-in on fresh installations. Changi
 
 Temperature thresholds are offsets from Unraid's warning and critical limits. With a warning temperature of `45°C`, pause offset `3`, and resume offset `8`, the corresponding thresholds are `42°C` and `37°C`. Per-drive overrides and disabled native limits affect the result. Heat pausing requires a resume offset at least one degree Celsius greater than the pause offset.
 
+On dev, an enabled critical offset must leave every enabled disk threshold above zero. A previously saved offset that no longer fits a disk uses that disk's native critical limit. Completion shutdown requires a saved result with no recorded errors and another check of the policy, terminal state and matching native History after the warning.
+
 Critical-temperature shutdown is a separate option and is disabled by default. Completion shutdown is also disabled by default and does not check whether unrelated server work is running. Read the built-in help before enabling either option.
 
 ## Assistant and partial checks
 
 The assistant accepts sector numbers or percentages. The backend independently validates the selected method, numeric bounds, ordering, array size/state, and correction option before issuing `mdcmd`.
+
+On dev, a verified native resume carries the original range forward. If a paused check changes identity without enough evidence, inspect the native operation. Plus withholds automatic stopping and full-check reporting until it can distinguish the continuation from a replacement.
 
 Each running marker records the native start captured by the command wrapper and the array size. A start without a matching native observation leaves no partial owner or automatic stop. A failed stop remains eligible for retry. Start and completion notifications use the stored range and correction policy.
 

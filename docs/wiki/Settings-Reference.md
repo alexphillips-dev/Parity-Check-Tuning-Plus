@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
 
 ## Email reports on dev
 
@@ -65,5 +65,7 @@ The table is derived from checked `default.cfg`. Raw values do not imply that ev
 Read [scheduling](Scheduling), [background tasks](Background-Tasks-and-Notifications), [temperature management](Temperature-Management), and [assistant](Parity-Assistant) before changing policies.
 
 ## Apply and Defaults
+
+On dev, cumulative mode and unavailable integrations hide controls without resetting their saved preferences. Daily and weekly schedules offer minutes 00 through 59. Turning off either thermal policy ignores edits to its hidden offsets. Only a saved value of 1 enables shutdown. Completion shutdown requires a successful result with zero recorded errors, and Plus checks the policy, native state and matching History again after the warning.
 
 Apply validates enabled increment schedules before saving. Defaults restores the shipped configuration even when the edited schedule is invalid. Each submission derives its command from the button used; a canceled Defaults submission cannot leave a reset selected for a later Apply. Defaults deliberately replaces saved preferences, while ordinary updates preserve them.

@@ -45,7 +45,20 @@ pct_lock_path=/var/run/parity.check.tuning.plus.mdcmd.lock
 exec {pct_lock}>>"$pct_lock_path" || exit 1
 flock -x "$pct_lock" || exit 1
 # A second check against a running, paused or starting operation cannot claim a new start.
-unset PCT_PLUS_PREVIOUS_START
+unset PCT_PLUS_PREVIOUS_START PCT_PLUS_RESUME_FROM
+if [ "$pct_caller" != plus_internal ] && [ "$1" = check ] && [ "$2" = resume ]; then
+  # Capture the paused identity before the driver replaces its start timestamp.
+  PCT_PLUS_RESUME_FROM=$(awk -F= '
+    { state[$1]=$2 }
+    END {
+      if (state["mdState"]!="STARTED" || state["mdResync"]!~/^0+$/ ||
+          state["mdResyncPos"]+0<=0 || state["sbSynced"]+0<=0) exit 1
+      printf "%s|%s|%s|%s|%s|%s", state["sbSynced"],state["sbSynced2"],state["mdResyncAction"],
+        state["mdResyncSize"],state["mdResyncCorr"],state["mdResyncPos"]
+    }' /proc/mdstat 2>/dev/null) || PCT_PLUS_RESUME_FROM=
+  export PCT_PLUS_RESUME_FROM
+  exec {pct_observer}>>"$pct_lock_path.observing" && flock -s "$pct_observer"
+fi
 if [ "$pct_caller" != plus_internal ] && [ "$1" = check ] && [ "${2:-}" != resume ]; then
   PCT_PLUS_PREVIOUS_START=$(awk -F= '
     $1=="mdState" || $1=="mdResyncPos" || $1=="mdResync" || $1=="sbSynced" {state[$1]=$2}

@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.06">
+<!ENTITY version "2026.12.23.07">
 <!ENTITY branch "dev">
-<!ENTITY md5 "d1b7ecef807e1bb86b2096e31e26a9e9">
-<!ENTITY sha256 "0f979a194ccb9bcbdb9224778cd89c51867d3a4878474aa15461645798024c12">
+<!ENTITY md5 "17559820bed71dfc327fc69e27aa726c">
+<!ENTITY sha256 "7913df806dff3a13d58b6462c0a635bbe0031936920a9d4b0d3375cca02904f5">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,13 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.07
+
+- Keep Assistant bounds across verified native resumes. Identify matching partial results in History and exclude them from full checks and completion reports.
+- Require an error-free completion before shutdown. Recheck during the warning and reject critical offsets that would put a shutdown threshold at zero or below.
+- Preserve manual holds across restarts, reject inconsistent restart data and keep operation status consistent through startup and pauses.
+- Retain first paused segments and their errors in reports. Preserve hidden settings and all minute values. Reject impossible dates and overlapping custom schedules.
+
 ### 2026.12.23.06
 
 - Keep the next scheduled pause intact during email delivery and send a report when a backup pauses newly detected work.

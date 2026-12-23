@@ -8,11 +8,7 @@ require_once __DIR__ . '/parity.check.tuning.plus.completion.php';
 function pctStatusTrigger(array $var) {
     if (!startsWith($var['mdResyncAction'], 'check')) return 'AUTOMATIC';
     if (pctPartialOwner($var)) return 'PARTIAL';
-    foreach (['SCHEDULED' => PARITY_TUNING_PLUS_SCHEDULED_FILE, 'AUTOMATIC' => PARITY_TUNING_PLUS_AUTOMATIC_FILE,
-              'MANUAL' => PARITY_TUNING_PLUS_MANUAL_FILE] as $type => $path) {
-        if (is_file($path)) return $type;
-    }
-    return 'MANUAL';
+    return pctSelectTrigger($var['mdResyncAction'], $var);
 }
 
 function pctStatusBlockers(DateTimeImmutable $now, $scheduled, $owner, $backup = null) {
@@ -25,7 +21,11 @@ function pctStatusBlockers(DateTimeImmutable $now, $scheduled, $owner, $backup =
     if ($owner === 'unowned') $blockers[] = 'unowned';
     if ($parityTuningPlusCfg['parityTuningPlusMover'] === '1' && isMoverRunning()) $blockers[] = 'mover';
     if ($parityTuningPlusCfg['parityTuningPlusBackup'] === '1' && ($backup ?? pctBackupStatus()) === 'running') $blockers[] = 'backup';
-    if ($parityTuningPlusCfg['parityTuningPlusHeat'] && (pctOwnsHeatPause() || pctHotArrayDrives())) $blockers[] = 'heat';
+    if ($parityTuningPlusCfg['parityTuningPlusHeat']) {
+        $temperatures = pctReadArrayTemperatures($parityTuningPlusCfg);
+        if (pctOwnsHeatPause() || $temperatures['hot']
+            || ($temperatures['unknown'] && !in_array($owner, ['manual','unowned'], true))) $blockers[] = 'heat';
+    }
     if ($scheduled && !pctScheduleWindowOpen($parityTuningPlusCfg, is_file(PARITY_TUNING_PLUS_INCREMENT_FILE),
         (int)$now->format('w'), (int)$now->format('G'), (int)$now->format('i'))) $blockers[] = 'window';
     return $blockers;
@@ -65,7 +65,7 @@ function pctStatusSnapshot(DateTimeImmutable $now) {
     global $var, $parityTuningPlusStateValid, $parityTuningPlusStarted, $parityTuningPlusActive, $parityTuningPlusPaused;
     global $parityTuningPlusCfg, $parityTuningPlusCumulative, $parityTuningPlusUnraidVersion;
     $state = !$parityTuningPlusStateValid ? 'unknown' : ($parityTuningPlusStarted
-        ? (!$parityTuningPlusActive ? 'idle' : ($parityTuningPlusPaused ? 'paused' : 'running'))
+        ? (!$parityTuningPlusActive ? ((int)$var['mdResync'] > 0 ? 'unknown' : 'idle') : ($parityTuningPlusPaused ? 'paused' : 'running'))
         : ($var['mdState'] === 'STOPPED' ? 'stopped' : 'unknown'));
     $trigger = $parityTuningPlusActive ? pctStatusTrigger($var) : null;
     $scheduled = $trigger && pctOperationUsesSchedule($parityTuningPlusCfg, $var['mdResyncAction'], $trigger, $parityTuningPlusCumulative);
@@ -91,7 +91,7 @@ function pctStatusSnapshot(DateTimeImmutable $now) {
         'schema' => 1, 'observed_at' => $now->getTimestamp(),
         'plugin_version' => pctValidatedVersion(pctVersion(PARITY_TUNING_PLUS_VERSION_FILE)),
         'unraid_version' => pctValidatedVersion($parityTuningPlusUnraidVersion),
-        'state' => $state, 'operation' => $trigger ? (pctParityKind($var['mdResyncAction']) ?: 'unknown') : null,
+        'state' => $state, 'operation' => $trigger ? (pctDisplayKind($var['mdResyncAction']) ?: 'unknown') : null,
         'trigger' => $trigger, 'pause_owner' => $owner,
         'blockers' => pctStatusBlockers($now, $scheduled, $owner, $backup), 'next_window' => $next,
         'backup_task' => $backup,

@@ -5,6 +5,8 @@
 define('PCT_PLUS_READ_ONLY', true);
 require_once __DIR__ . '/parity.check.tuning.plus.helpers.php';
 
+require_once __DIR__ . '/parity.check.tuning.plus.temperature.php';
+
 header('Cache-Control: no-store');
 header('Content-Type: application/json; charset=utf-8');
 $now = pctScheduleNow();

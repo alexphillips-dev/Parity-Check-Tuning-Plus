@@ -79,11 +79,26 @@ function pctLoadConfig() {
 }
 
 function pctSavedConfig() {
-    return is_file(PARITY_TUNING_PLUS_CFG_FILE)
-        ? @parse_ini_file(PARITY_TUNING_PLUS_CFG_FILE) : [];
+    if (!is_file(PARITY_TUNING_PLUS_CFG_FILE)) return [];
+    $text = @file_get_contents(PARITY_TUNING_PLUS_CFG_FILE);
+    return $text === false ? false : pctParseSettings($text);
+}
+
+function pctParseSettings($text) {
+    $values = @parse_ini_string($text);
+    $literal = @parse_ini_string($text, false, INI_SCANNER_RAW);
+    if (!is_array($values) || !is_array($literal)) return false;
+    // PHP normally converts unquoted yes, on and true to "1". Require a literal opt-in.
+    foreach (['parityTuningPlusShutdown','parityTuningPlusHeatShutdown','parityTuningPlusRestart'] as $policy) {
+        if (isset($values[$policy])) $values[$policy] = $literal[$policy] ?? '0';
+    }
+    return $values;
 }
 
 function pctNormalizeConfig(array $config) {
+    foreach (['parityTuningPlusShutdown','parityTuningPlusHeatShutdown','parityTuningPlusRestart'] as $policy) {
+        $config[$policy] = ($config[$policy] ?? null) === '1' ? '1' : '0';
+    }
     // Hand-edited or damaged offsets must not stop the monitor with PHP arithmetic errors.
     $offsetDefaults = ['parityTuningPlusHeatHigh'=>'3','parityTuningPlusHeatLow'=>'8',
                        'parityTuningPlusHeatCritical'=>'2','parityTuningPlusHeatTooLong'=>'30'];
@@ -244,6 +259,12 @@ function parityTuningPlusMarkerTidy($name) {
 // (put date/time into file so can tie it back to syslog if needed)
 //       ~~~~~~~~~~~~~~~~
 function pctSetOperationTrigger($trigger) {
+    return pctWithStateLock(PARITY_TUNING_PLUS_FILE_PREFIX . 'trigger.lock', static function () use ($trigger) {
+        return pctSetTriggerLocked($trigger);
+    });
+}
+
+function pctSetTriggerLocked($trigger) {
     $markers = ['SCHEDULED'=>PARITY_TUNING_PLUS_SCHEDULED_FILE, 'MANUAL'=>PARITY_TUNING_PLUS_MANUAL_FILE,
                 'AUTOMATIC'=>PARITY_TUNING_PLUS_AUTOMATIC_FILE, 'PARTIAL'=>null];
     if (!array_key_exists($trigger, $markers)) return false;
@@ -360,66 +381,57 @@ function parityTuningPlusDeleteFile($name) {
 }
 
 
-// get the type of a check according to which marker files exist
-// (plus apply some consistency checks against scenarios that should not happen)
-//		 ~~~~~~~~~~~~~~~~~~~~
-function operationTriggerType($action = null, $active=null) {
-//		 ~~~~~~~~~~~~~~~~~~~~
-	global $parityTuningPlusAction, $parityTuningPlusActive;
-	
+// Status and runtime use the same selection. Only the runtime repairs conflicting markers.
+function pctSelectTrigger($action, array $var, $log = false) {
+    if (!startsWith($action, 'check')) return 'AUTOMATIC';
+    $scheduled = is_file(PARITY_TUNING_PLUS_SCHEDULED_FILE);
+    $automatic = is_file(PARITY_TUNING_PLUS_AUTOMATIC_FILE);
+    $manual = is_file(PARITY_TUNING_PLUS_MANUAL_FILE);
+    if ($scheduled + $automatic + $manual > 1) {
+        if ($log) {
+            $pair = $scheduled ? ($automatic ? 'scheduled and automatic' : 'scheduled and manual') : 'automatic and manual';
+            parityTuningPlusLogger("WARNING: marker file found for both $pair $action");
+        }
+        require_once __DIR__ . '/parity.check.tuning.plus.completion.php';
+        $records = pctProgressRecords(@file(PARITY_TUNING_PLUS_PROGRESS_FILE));
+        $last = $records ? pctLastActiveProgress($records) : null;
+        if ($last && !pctPartialProgress($records) && (int)$last[3] === (int)$var['sbSynced']
+            && $last[12] === $action && (int)$last[10] === (int)$var['mdResyncSize']
+            && (int)$last[11] === (int)$var['mdResyncCorr']) {
+            foreach (array_reverse($records) as $row) {
+                if (in_array($row[0], ['SCHEDULED','AUTOMATIC','MANUAL'], true)) return $row[0];
+            }
+        }
+    }
+    if ($automatic) return 'AUTOMATIC';
+    if ($scheduled) return 'SCHEDULED';
+    if ($manual) return 'MANUAL';
+    return is_file(PARITY_TUNING_PLUS_PARTIAL_FILE) ? 'PARTIAL' : 'MANUAL';
+}
 
-	if (is_null($action)) $action = $parityTuningPlusAction;
-	if (is_null($active)) $active = $parityTuningPlusActive;
-	if (! file_exists(PARITY_TUNING_PLUS_RESTART_FILE) ) {
-		if (!($active)) {
-			return '';
-		}
-	}
-	if (! startsWith($action, 'check')) {
-		parityTuningPlusLoggerTesting ('... ' . pctT('not a parity check so always treat it as an automatic operation'));
-		createMarkerFile (PARITY_TUNING_PLUS_AUTOMATIC_FILE);
-		if (file_exists(PARITY_TUNING_PLUS_SCHEDULED_FILE)) {
-			parityTuningPlusLogger("WARNING: scheduled marker file found for $parityTuningPlusAction");
-			parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_SCHEDULED_FILE);
-		}
-		if (file_exists(PARITY_TUNING_PLUS_MANUAL_FILE))	{
-			parityTuningPlusLogger("WARNING: manual marker file found for $parityTuningPlusAction");
-			parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_MANUAL_FILE);
-		}
-		return 'AUTOMATIC';
-	} else {
-		// If we have not caught the start then assume an automatic parity check
-		if (file_exists(PARITY_TUNING_PLUS_SCHEDULED_FILE)) {
-			parityTuningPlusLoggerTesting ('... ' . pctT('appears to be marked as scheduled parity check'));
-			if (file_exists(PARITY_TUNING_PLUS_MANUAL_FILE))	{
-				parityTuningPlusLogger("WARNING: marker file found for both scheduled and manual $parityTuningPlusAction");
-				parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_SCHEDULED_FILE);
-			}
-			if (file_exists(PARITY_TUNING_PLUS_AUTOMATIC_FILE)) {
-				parityTuningPlusLogger("WARNING: marker file found for both scheduled and automatic $parityTuningPlusAction");
-				parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_SCHEDULED_FILE);
-			}
-			return 'SCHEDULED';
-		} else if (file_exists(PARITY_TUNING_PLUS_AUTOMATIC_FILE)) {
-			parityTuningPlusLoggerTesting ('... ' . pctT('appears to be marked as automatic parity check'));
-			if (file_exists(PARITY_TUNING_PLUS_MANUAL_FILE))	{
-				parityTuningPlusLogger("WARNING: marker file found for both automatic and manual $parityTuningPlusAction");
-				parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_MANUAL_FILE);
-			}
-			return 'AUTOMATIC';
-		} else if (file_exists(PARITY_TUNING_PLUS_MANUAL_FILE)) {
-			parityTuningPlusLoggerTesting ('... ' . pctT('appears to be manual parity check'));
-			return 'MANUAL';
-		} else if (file_exists(PARITY_TUNING_PLUS_PARTIAL_FILE)) {
-			parityTuningPlusLoggerTesting ('... ' . pctT('appears to be partial parity check'));
-			return 'PARTIAL';			
-		} else {
-	
-			parityTuningPlusLoggerTesting ('... ' . pctT('trigger unknown - assume manual'));
-			createMarkerFile (PARITY_TUNING_PLUS_MANUAL_FILE);
-			return 'MANUAL';
-		}
-	}
+function operationTriggerType($action = null, $active = null) {
+    global $parityTuningPlusAction, $parityTuningPlusActive, $var;
+    $action = $action ?? $parityTuningPlusAction;
+    if (!($active ?? $parityTuningPlusActive) && !is_file(PARITY_TUNING_PLUS_RESTART_FILE)) return '';
+    if (defined('PCT_PLUS_READ_ONLY')) return pctSelectTrigger($action, $var);
+    $trigger = pctWithStateLock(PARITY_TUNING_PLUS_FILE_PREFIX . 'trigger.lock', static function () use ($action, $var) {
+        $type = pctSelectTrigger($action, $var, true);
+        switch ($type) {
+            case 'AUTOMATIC':
+                $reason = startsWith($action, 'check') ? pctT('appears to be marked as automatic parity check')
+                    : pctT('not a parity check so always treat it as an automatic operation');
+                break;
+            case 'SCHEDULED': $reason = pctT('appears to be marked as scheduled parity check'); break;
+            case 'PARTIAL': $reason = pctT('appears to be partial parity check'); break;
+            default:
+                $reason = is_file(PARITY_TUNING_PLUS_MANUAL_FILE)
+                    ? pctT('appears to be manual parity check') : pctT('trigger unknown - assume manual');
+        }
+        parityTuningPlusLoggerTesting('... ' . $reason);
+        pctSetTriggerLocked($type);
+        return $type;
+    });
+    return $trigger ?: pctSelectTrigger($action, $var);
 }
 
 // Get the long text description of an active array operation

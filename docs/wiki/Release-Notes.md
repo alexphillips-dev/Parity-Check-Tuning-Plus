@@ -1,6 +1,14 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
+
+## 2026.12.23.07 development
+
+The [Assistant](Parity-Assistant) keeps its original range after a verified native resume. [History](Parity-History) excludes matching partial results, unknown actions and invalid dates from full-check statistics. Reports retain active time and errors across external pauses and resumes.
+
+Completion shutdown requires an error-free result and a final check after the warning. [Critical temperature](Temperature-Management) offsets must leave a positive threshold. Plus rejects conflicting restart evidence and preserves startup classification across monitor calls.
+
+[Settings](Settings-Reference) preserve hidden preferences and exact minutes. [Custom schedules](Scheduling) reject impossible dates and overlapping times. Status reports pending native state as unknown, identifies Q parity syncs and lists temperature when missing readings block automatic resume.
 
 ## 2026.12.23.06 development
 

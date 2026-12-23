@@ -96,6 +96,256 @@ class Audit(unittest.TestCase):
         with (self.root/'usr/local/emhttp/webGui/include/Helpers.php').open('a') as file:
             file.write('\nfunction my_scale($value,&$unit,$precision){$unit="B";return (string)$value;}\n')
 
+    def test_review_shutdown_requires_explicit_policy(self):
+        self.disk(60)
+        self.active()
+        self.enable_history_scaling()
+        with self.host.cfg.open('a') as file:
+            file.write('parityTuningPlusHeatShutdown=yes\nparityTuningPlusShutdown=true\n')
+        self.host.command('monitor')
+        self.assertFalse((self.root/'shutdown-calls').exists())
+        self.assertFalse(self.marker('shutdown').exists())
+        for value in ['invalid','2']:
+            self.configure({'parityTuningPlusHeatShutdown':value, 'parityTuningPlusShutdown':value})
+            self.host.command('monitor')
+            self.assertFalse((self.root/'shutdown-calls').exists())
+            self.assertFalse(self.marker('shutdown').exists())
+
+    def test_review_completion_errors_veto_shutdown(self):
+        self.arm_completion_shutdown()
+        self.native_state(mdResync=0,mdResyncPos=0,sbSynced2=1793703600,sbSyncErrs=9)
+        self.host.command('monitor')
+        self.assertEqual(self.host.history_rows()[0].split('|')[4],'9')
+        self.assertFalse((self.root/'shutdown-calls').exists())
+
+    def test_review_late_native_evidence_vetoes_shutdown(self):
+        for change in [
+            """file_put_contents(PARITY_TUNING_PLUS_EMHTTP_VAR_FILE,str_replace('sbSyncErrs="0"','sbSyncErrs="5"',file_get_contents(PARITY_TUNING_PLUS_EMHTTP_VAR_FILE)));""",
+            """file_put_contents(UNRAID_PARITY_HISTORY_FILE,'2026 Nov 03 11:00:00|3600|1000000|-5|9|check P|1000');"""
+        ]:
+            with self.subTest(change=change):
+                a=Audit()
+                a.setUp()
+                try:
+                    a.arm_completion_shutdown()
+                    a.native_state(mdResync=0,mdResyncPos=0,sbSynced2=1793703600,sbSyncErrs=0)
+                    delay="sendNotification(pctT('Array shutdown'), $msg, 'alert');\n    usleep(1);"
+                    self.assertIn(delay,a.main.read_text())
+                    a.main.write_text(a.main.read_text().replace(delay,delay+change))
+                    a.host.command('analyze')
+                    self.assertFalse((a.root/'shutdown-calls').exists())
+                finally:
+                    a.doCleanups()
+
+    def test_review_critical_settings_and_failed_poweroff(self):
+        self.disk(30)
+        self.configure({'parityTuningPlusHeatShutdown':'1','parityTuningPlusHeatCritical':'3'})
+        request={'parityTuningPlusHeatShutdown':'0','parityTuningPlusHeatCritical':''}
+        self.host.command('apply-settings',arguments=(json.dumps(request),))
+        self.assertIn('parityTuningPlusHeatCritical="3"',self.host.cfg.read_text())
+        self.disk(60)
+        self.host.command('monitor')
+        self.assertFalse((self.root/'shutdown-calls').exists())
+        request.update(parityTuningPlusHeatShutdown='1',parityTuningPlusHeatCritical='55')
+        self.host.command('apply-settings',expected_status=1,arguments=(json.dumps(request),))
+        self.configure(request)
+        self.disk(30)
+        self.host.command('monitor')
+        self.assertFalse((self.root/'shutdown-calls').exists())
+        self.disk(55)
+        (self.root/'sbin/shutdown').write_text('#!/bin/sh\ntouch "$PCT_PLUS_FIXTURE/rejected"\nexit 1\n')
+        self.host.command('monitor')
+        self.assertTrue((self.root/'rejected').exists())
+        self.assertFalse(self.marker('critical').exists())
+
+    def test_review_partial_native_history_and_invalid_full_checks(self):
+        self.start_assistant()
+        self.native_state(mdResync=0,mdResyncPos=0,sbSynced2=1793703600,sbSyncExit=0)
+        self.host.command('monitor')
+        log=self.root/'boot/config/parity-checks.log'
+        data=('2026 Nov 03 11:00:00|3600|1000000|0|0|check P|1000\n'
+              '2026 Nov 03 11:00:00|3600|1000000|0|0|check P|2000\n'
+              '2026 Feb 31 12:00:00|60|1000000|0|0|check P|1000\n'
+              '2026 Feb 28 12:00:00|60|1000000|0|0|check unknown|1000\n')
+        log.write_text(data)
+        rows=[json.loads(html.unescape(v)) for v in re.findall(r'data-record="([^"]+)"',self.render(f'{PLUGIN}.history.php'))]
+        self.assertEqual(sorted((r['operation'],r['fullCheck']) for r in rows),
+                         [('paritycheck',True),('partial',False),('unknown',False)])
+        self.assertEqual(log.read_text(),data)
+
+    def test_review_uncertain_partial_resume_never_stops_replacement_or_arms_power(self):
+        self.configure({'parityTuningPlusShutdown':'1'})
+        self.start_assistant()
+        self.native_state(mdResync=0,mdResyncPos=50,sbSynced2=1793700600)
+        self.host.command('monitor')
+        self.native_state(mdResync=1,sbSynced=1793700900,sbSynced2=0,mdResyncPos=230)
+        self.host.command('monitor')
+        self.assertNotIn('nocheck',(self.root/'mdcmd-calls').read_text())
+        self.assertFalse(self.marker('shutdown').exists())
+        self.native_state(mdResync=0,mdResyncPos=0,sbSynced2=1793703600)
+        self.host.command('monitor')
+        self.assertFalse(self.host.history_rows())
+        self.assertFalse((self.root/'shutdown-calls').exists())
+
+    def test_review_first_paused_rebuild_retains_segment(self):
+        self.active(False)
+        self.enable_history_scaling()
+        self.disk(30)
+        self.native_state(mdResyncAction='recon D1',sbSynced2=1793700600,sbSyncExit=-4,sbSyncErrs=8)
+        for _ in range(2):
+            self.host.command('monitor')
+        self.native_state(mdResync=1,sbSynced=1793700900,sbSynced2=0,sbSyncExit=0,sbSyncErrs=0)
+        self.command_hook('mdcmd','emhttpd','check','resume')
+        self.native_state(mdResync=0,mdResyncPos=0,sbSynced2=1793703600)
+        self.host.command('monitor')
+        fields=self.host.history_rows()[0].split('|')
+        self.assertEqual((fields[1],fields[4],fields[-2]),('3300','8','2'))
+
+    def test_review_tidy_interleaved_monitor_and_trigger_conflict(self):
+        self.disk(30)
+        self.command_hook('starting')
+        self.native_state(mdState='STARTED')
+        self.host.command('monitor')
+        self.assertTrue(self.marker('tidy').exists())
+        self.command_hook('array_started')
+        self.active()
+        self.command_hook('started')
+        status=lambda: json.loads(self.host.command('status',arguments=('--json',)))['trigger']
+        self.assertEqual(status(),'MANUAL')
+        self.host.command('monitor')
+        self.marker('scheduled').touch()
+        self.assertEqual(status(),'MANUAL')
+        self.assertTrue(self.marker('scheduled').exists())
+        self.host.command('monitor')
+        self.assertFalse(self.marker('scheduled').exists())
+
+    def test_review_conflicting_triggers_agree_with_journal(self):
+        self.active()
+        self.disk(30)
+        self.configure({'parityTuningPlusScheduled':'0'})
+        for suffix in ('manual','scheduled'):
+            self.marker(suffix).touch()
+        self.host.command('monitor')
+        records=self.marker('progress').read_text().splitlines()[1:]
+        self.assertEqual([r.split('|')[0] for r in records],['SCHEDULED'])
+        self.assertEqual(json.loads(self.host.command('status',arguments=('--json',)))['trigger'],'SCHEDULED')
+
+    def test_review_restart_contradictions(self):
+        for old,new in [('mdResync=0','mdResync=45000'),('pauseOwner=manual','pauseOwner=window'),
+                        ('triggerType=MANUAL','triggerType=SCHEDULED'),('triggerType=MANUAL','triggerType=bad'),
+                        ('mdResyncPos=100','mdResyncPos=80')]:
+            with self.subTest(change=new):
+                a=Audit()
+                a.setUp()
+                self.addCleanup(a.doCleanups)
+                a.active()
+                a.disk(30)
+                a.host.simulate_kernel()
+                a.configure({'parityTuningPlusRestart':'1','parityTuningPlusManual':'0','parityTuningPlusScheduled':'0'})
+                a.host.command('pause')
+                a.command_hook('stopping')
+                restart=a.marker('restart')
+                self.assertIn(old,restart.read_text())
+                restart.write_text(restart.read_text().replace(old,new))
+                a.native_state(mdState='STOPPED',mdResync=0,mdResyncPos=0)
+                a.command_hook('stopped')
+                a.native_state(mdState='STARTED')
+                for event in ('starting','array_started','started','monitor'):
+                    a.command_hook(event)
+                state=json.loads(a.host.command('status',arguments=('--json',)))
+                if new=='mdResyncPos=80':
+                    self.assertEqual((state['state'],state['pause_owner']),('paused','manual'))
+                else:
+                    self.assertEqual(state['last_restart']['outcome'],'skipped')
+                    self.assertEqual((a.root/'mdcmd-calls').read_text().strip().lower(),'nocheck pause')
+
+    def test_review_pending_and_heat_blocker_status(self):
+        self.native_state(mdState='STARTED',mdResync=1)
+        status=lambda: json.loads(self.host.command('status',arguments=('--json',)))
+        self.assertEqual(status()['state'],'unknown')
+        self.configure({'parityTuningPlusHeat':'1'})
+        self.disk('unknown')
+        self.native_state(mdResync=0,mdResyncPos=100,mdResyncAction='check P')
+        self.record_pause('backup')
+        self.assertIn('heat',status()['blockers'])
+        self.native_state(mdResyncAction='recon Q')
+        self.assertEqual(status()['operation'],'paritysync')
+
+    def test_review_calendar_validation_and_saved_preferences(self):
+        self.disk(30)
+        self.configure({'parityTuningPlusBackup':'1','parityTuningPlusScheduled':'1','parityTuningPlusResumeMinute':'17'})
+        self.host.command('apply-settings',arguments=('{"parityTuningPlusMover":"1"}',))
+        for key,value in [('Backup',1),('Scheduled',1),('ResumeMinute',17)]:
+            self.assertIn(f'parityTuningPlus{key}="{value}"',self.host.cfg.read_text())
+        request={'parityTuningPlusFrequency':'1','parityTuningPlusPauseCustom':'15 2 * * *'}
+        for resume,valid in [('0 2 29 feb *',True),('0 2 30 feb *',False),('0 2 31 feb *',False),
+                             ('0,15 2 * * *',False),('0 2 31 feb mon',True)]:
+            request['parityTuningPlusResumeCustom']=resume
+            original=[p.read_bytes() for p in (self.host.cfg,self.marker('cron'))]
+            self.host.command('apply-settings',arguments=(json.dumps(request),),expected_status=0 if valid else 1)
+            if not valid:
+                self.assertEqual(original,[p.read_bytes() for p in (self.host.cfg,self.marker('cron'))])
+
+    def test_review_wrapper_correlates_paused_driver_before_resume(self):
+        self.start_assistant()
+        wrapper,kernel=self.isolated_mdcmd()
+        start=json.loads(self.marker('partial').read_text())['kernelStart']
+        self.native_state(mdResyncPos=50,mdResync=0,sbSynced2=start+600,sbSyncExit=-4)
+        before=(self.root/'var/local/emhttp/var.ini').read_text().replace('"','')
+        self.native_state(mdResync=1,sbSynced=start+900,sbSynced2=0,sbSyncExit=0)
+        env=dict(os.environ,PCT_PLUS_FIXTURE=str(self.root),PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
+        for previous in [start-1,start]:
+            kernel.with_name('mdstat').write_text(before.replace(f'sbSynced={start}',f'sbSynced={previous}'))
+            result=subprocess.run(['bash',str(wrapper),'check','resume'],env=env,text=True,capture_output=True,timeout=15)
+            self.assertEqual((result.returncode,result.stderr),(0,''))
+            self.assertEqual(kernel.read_text(),'check resume\n')
+            state=json.loads(self.marker('partial').read_text())
+            self.assertEqual(state['kernelStart'],start if previous!=start else start+900)
+            self.assertEqual((state['startSector'],state['endSector']),(8,400))
+
+    def test_review_critical_offset_uses_lowest_enabled_disk_limit(self):
+        self.disk(35)
+        with (self.root/'var/local/emhttp/disks.ini').open('a') as disks:
+            disks.write('[cache]\nname="cache"\nstatus="DISK_OK"\ntemp="20"\nmaxTemp="40"\n'
+                        '[cache2]\nname="cache2"\nstatus="DISK_OK"\ntemp="35"\nmaxTemp="0"\n')
+        request={'parityTuningPlusHeatShutdown':'1','parityTuningPlusHeatCritical':'40'}
+        self.host.command('apply-settings',expected_status=1,arguments=(json.dumps(request),))
+        request['parityTuningPlusHeatCritical']='2'
+        self.host.command('apply-settings',arguments=(json.dumps(request),))
+        self.host.command('monitor')
+        self.assertFalse((self.root/'shutdown-calls').exists())
+        self.assertIn('parityTuningPlusHeatShutdown="1"',self.host.cfg.read_text())
+
+    def test_review_partial_replaced_after_pause_uses_confirmed_new_start(self):
+        self.start_assistant()
+        self.native_state(mdResync=0,mdResyncPos=50,sbSynced2=1793700600)
+        self.host.command('monitor')
+        self.native_state(mdResync=1,sbSynced=1793700900,sbSynced2=0,mdResyncPos=230)
+        self.command_hook('mdcmd','crond','check','nocorrect',previous=1793700000)
+        self.assertFalse(self.marker('partial').exists())
+        self.assertNotIn('nocheck',(self.root/'mdcmd-calls').read_text())
+        self.assertEqual(json.loads(self.host.command('status',arguments=('--json',)))['trigger'],'SCHEDULED')
+
+    def test_review_first_paused_scheduled_legacy_row_vetoes_shutdown(self):
+        self.active(False)
+        self.disk(30)
+        self.enable_history_scaling()
+        self.marker('scheduled').touch()
+        self.configure({'parityTuningPlusScheduled':'0','parityTuningPlusShutdown':'1'})
+        self.native_state(sbSynced2=1793700600,sbSyncExit=-4,sbSyncErrs=8)
+        self.host.command('monitor')
+        progress=self.marker('progress')
+        rows=progress.read_text().splitlines(keepends=True)
+        self.assertEqual([r.split('|')[0] for r in rows[1:]],['SCHEDULED','PAUSE'])
+        progress.write_text(''.join(rows[:2]))
+        self.native_state(mdResync=1,sbSynced=1793700900,sbSynced2=0,sbSyncExit=0,sbSyncErrs=0)
+        self.command_hook('mdcmd','emhttpd','check','resume')
+        self.native_state(mdResync=0,mdResyncPos=0,sbSynced2=1793703600)
+        self.host.command('monitor')
+        fields=self.host.history_rows()[0].split('|')
+        self.assertEqual((fields[1],fields[4],fields[-2]),('3300','8','2'))
+        self.assertFalse((self.root/'shutdown-calls').exists())
+
     def arm_completion_shutdown(self):
         self.active()
         self.disk(30)
@@ -261,6 +511,7 @@ sed -i 's/sbSynced="1793700000"/sbSynced="1793702000"/' "$PCT_PLUS_FIXTURE/var/l
                 self.disk(60)
                 target = self.root/'shutdown-calls'
                 target.unlink(missing_ok=True)
+                self.marker("critical").unlink(missing_ok=True)
                 if change is None:
                     change = ("file_put_contents(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE, "
                               "str_replace('temp=\"60\"', 'temp=\"" + reading
@@ -269,6 +520,7 @@ sed -i 's/sbSynced="1793700000"/sbSynced="1793702000"/' "$PCT_PLUS_FIXTURE/var/l
                 self.main.write_text(source.replace(delay, delay + '\n    ' + change))
                 self.host.command('monitor')
                 self.assertEqual(target.exists(), reading == '60')
+                self.assertEqual(self.marker('critical').exists(), reading == '60')
 
     def test_declared_unraid_feature_version_boundaries(self):
         for version,expected in [('6.10.2',[False,False]),('6.10.3',[True,False]),('6.11.0',[True,True]),('7.2.0',[True,True])]:

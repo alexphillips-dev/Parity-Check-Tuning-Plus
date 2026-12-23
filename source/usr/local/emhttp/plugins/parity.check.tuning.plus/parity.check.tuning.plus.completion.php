@@ -40,12 +40,17 @@ function pctPartialProgress(array $records) {
     return false;
 }
 
+function pctPausedTrigger(array $row) {
+    return in_array($row[0], ['MANUAL','AUTOMATIC','SCHEDULED'], true) && $row[7] === 'STARTED'
+        && (int)$row[8] === 0 && (int)$row[9] > 0 && (int)$row[3] > 0 && (int)$row[4] > (int)$row[3];
+}
+
 // Counters may repeat across pauses or reset on a new segment. Preserve the
 // highest observed checkpoint without summing overlapping cumulative values.
 function pctProgressPeakErrors(array $records) {
     $peak = 0;
     foreach ($records as $row) {
-        if (strpos($row[0], 'PAUSE') === 0 || in_array($row[0], ['STOPPING','COMPLETED','CANCELLED'], true)) {
+        if (pctPausedTrigger($row) || strpos($row[0], 'PAUSE') === 0 || in_array($row[0], ['STOPPING','COMPLETED','CANCELLED'], true)) {
             $peak = max($peak, (int)$row[5]);
         }
     }
@@ -95,6 +100,14 @@ function pctBrowserNoticeRecorded(array $notify, array $expected, $since, $exist
         if (($record['timestamp'] ?? '') === (string)$stamp && array_intersect_key($record, $expected) == $expected) return true;
     }
     return false;
+}
+
+// Keep the native monitor's notification tokens independent of display classifications.
+function pctDisplayKind($action) {
+    $action = trim($action);
+    if (preg_match('/^recon\s+Q(?:\s|$)/', $action)) return 'paritysync';
+    if (preg_match('/^check\b/', $action) && !preg_match('/^check(?:\s+[PQ](?:\s+[PQ])?)?$/D', $action)) return '';
+    return pctParityKind($action);
 }
 
 function pctParityKind($action) {

@@ -44,7 +44,8 @@ function pctScheduleEdges(array $config, $rejectOverlap = true) {
                 return false;
         }
         $normalized = pctCronExpression($expression);
-        if ($normalized === false) return false;
+        // A custom edge must have at least one possible calendar day, including leap days.
+        if ($normalized === false || ($mode === '1' && !pctCronSchedulesOverlap($normalized, $normalized))) return false;
         $result[strtolower($edge)] = $normalized;
     }
     return $rejectOverlap && pctCronSchedulesOverlap($result['pause'], $result['resume']) ? false : $result;
@@ -204,12 +205,15 @@ function pctNativeNextCheck(DateTimeImmutable $now) {
 
 function pctSettingsInput(array $request, array $defaults, array $candidate) {
     $settings = [];
-    $enabled = pctScheduleTypes(array_replace($candidate, $request));
+    $draft = array_replace($candidate, $request);
+    $enabled = pctScheduleTypes($draft);
     $mode = $request['parityTuningPlusFrequency'] ?? $candidate['parityTuningPlusFrequency'];
     foreach ($request as $key => $value) {
         if (!is_string($value) || strlen($value) > 256 || !isset($defaults[$key])
             || strpos($key, 'parityTuningPlus') !== 0) return false;
         $field = substr($key, strlen('parityTuningPlus'));
+        if ($field === 'HeatCritical' && $draft['parityTuningPlusHeatShutdown'] === '0') continue;
+        if (in_array($field, ['HeatHigh','HeatLow','HeatNotify'], true) && $draft['parityTuningPlusHeat'] === '0') continue;
         if ($field === 'ResumeCustom' || $field === 'PauseCustom') {
             if (!$enabled) continue;
             $value = pctCronExpression($value);
@@ -229,6 +233,8 @@ function pctSettingsInput(array $request, array $defaults, array $candidate) {
     }
     $effective = array_replace($candidate, $settings);
     if (($effective['parityTuningPlusHeat'] ?? '0') === '1' && !pctHeatOffsetsValid($effective)) return false;
+    if (($effective['parityTuningPlusHeatShutdown'] ?? '0') === '1'
+        && !pctCriticalOffsetValid($effective['parityTuningPlusHeatCritical'])) return false;
     return $settings ?: false;
 }
 

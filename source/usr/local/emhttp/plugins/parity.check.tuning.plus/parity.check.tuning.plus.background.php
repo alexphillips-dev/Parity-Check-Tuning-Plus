@@ -148,13 +148,33 @@ function pctRecordPauseOwner($path, array $var) {
 function pctRestartPauseOwner() {
     global $var, $parityTuningPlusPaused;
     if (!$parityTuningPlusPaused) return '';
+    return pctSavedPauseOwner($var);
+}
+
+function pctSavedPauseOwner(array $var) {
     if (pctOwnsPauseMarker(PARITY_TUNING_PLUS_MANUAL_PAUSE, $var)) return 'manual';
-    if (pctOwnsHeatPause()) return 'heat';
+    if (pctOwnsPauseMarker(PARITY_TUNING_PLUS_HOT_FILE, $var)) return 'heat';
     foreach (['backup' => PARITY_TUNING_PLUS_BACKUP_FILE, 'mover' => PARITY_TUNING_PLUS_MOVER_FILE,
               'window' => PARITY_TUNING_PLUS_WINDOW_PAUSE] as $owner => $path) {
         if (pctOwnsPauseMarker($path, $var)) return $owner;
     }
     return 'manual';
+}
+
+function pctRestartEvidenceMatches(array $restart, array $records, array $last) {
+    $paused = (int)$restart['mdResync'] === 0;
+    $owner = $restart['pauseOwner'] ?? '';
+    $prior = ['sbSynced'=>$last[3], 'sbSynced2'=>$last[4], 'mdResyncAction'=>$last[12],
+              'mdResyncSize'=>$last[10], 'mdResyncCorr'=>$last[11]];
+    foreach ($records as $row) {
+        if (in_array($row[0], ['MANUAL','SCHEDULED','AUTOMATIC'], true)
+            && $row[0] !== strtoupper($restart['triggerType'])) return false;
+        if ((int)$row[3] === (int)$last[3] && in_array($row[0], ['STOPPING','PAUSE (RESTART)'], true)
+            && ((int)$row[8] === 0) !== $paused) return false;
+    }
+    if (!$paused) return $owner === '' && !pctOwnsPauseMarker(PARITY_TUNING_PLUS_MANUAL_PAUSE, $prior);
+    // A legacy record without an owner is always restored as a manual hold.
+    return $owner === '' || $owner === pctSavedPauseOwner($prior);
 }
 
 function pctRestoreRestartPauseOwner($owner) {

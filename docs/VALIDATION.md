@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.07
+
+All 276 tests passed under Linux on WSL with no skips. The 18 new tests include native pause and resume callbacks, Assistant bounds and replacement starts, restart contradictions, an idle monitor during startup, error resets, late shutdown vetoes, critical limits, saved settings, calendar validation and History classification. The tests use isolated native commands and local TLS SMTP. In the external pause case, one increment and one completion email accompanied 3,100 active seconds and seven retained errors. A resumed Assistant check requested a bounded stop and generated no full completion email or shutdown.
+
+Chromium passed 228 route cases, 945 settings layouts and 16 History layouts. The two additional settings fixtures cover missing backup support and native cumulative mode, including exact minute preservation and disabling critical shutdown after clearing its offset. The upstream checker passed 602 comparisons. The 124-file archive, manifests and checksums matched across Windows and Linux builds.
+
+Physical array transitions, host startup ordering, actual shutdown, native webGUI rendering and external mail delivery still require live acceptance.
+
 ## Development release 2026.12.23.06
 
 All 258 tests passed on Linux under WSL without skips. The first full run exposed a rebuild misclassified at startup and a partial-state fixture that lacked the new action field. After both corrections, a further startup regression confirmed that an explicitly scheduled check keeps its identity. Synthetic cases also covered delayed SMTP delivery overlapping a new check, restart checkpoints, late native results, partial endpoints, schedule parsing and critical temperature handling.

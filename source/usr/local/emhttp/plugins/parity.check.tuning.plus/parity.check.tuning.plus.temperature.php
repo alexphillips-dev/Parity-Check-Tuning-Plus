@@ -81,13 +81,26 @@ function pctReadArrayTemperatures(array $config) {
     return $result;
 }
 
+function pctCriticalOffsetValid($offset) {
+    [$disks, $display] = pctTemperatureInputs();
+    if (!is_array($display)) return false;
+    $entries = pctDiskEntries(is_array($disks) ? $disks : []);
+    foreach ($entries ?: [[]] as $disk) {
+        $limit = pctDiskTemperatureLimit($disk, $display, 'maxTemp');
+        if ($limit > 0 && (float)$offset >= $limit) return false;
+    }
+    return true;
+}
+
 function pctCriticalTemperatureDrives(array $disks, array $display, $offset) {
     $critical = [];
     foreach (pctDiskEntries($disks) as $name => $disk) {
         $temperature = pctDiskTemperature($disk);
         if ($temperature === null) continue;
         $limit = pctDiskTemperatureLimit($disk, $display, 'maxTemp');
-        if ($limit > 0 && $temperature >= $limit - (float)$offset) $critical[$name] = $temperature;
+        // A changed per-drive limit can invalidate a previously safe offset.
+        $threshold = (float)$offset < $limit ? $limit - (float)$offset : $limit;
+        if ($limit > 0 && $temperature >= $threshold) $critical[$name] = $temperature;
     }
     return $critical;
 }

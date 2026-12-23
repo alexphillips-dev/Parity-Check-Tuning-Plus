@@ -1,6 +1,6 @@
 # Temperature management
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
 
 ## Relative thresholds
 
@@ -24,6 +24,8 @@ Plus allows the inherited spun-down reading. Missing readings for an otherwise e
 ## Critical shutdown
 
 This is separate and disabled by default. Critical monitoring covers available array and pool disks even while idle, stopped, restarting, or running an Assistant check. After the notification delay, Plus rereads the saved policy, native temperature readings, and effective limits. Shutdown is aborted when the policy is disabled or no available disk reading still confirms the critical condition. The default offset of 2 yields a shutdown threshold of `53°C` for a `55°C` critical limit.
+
+On dev, Apply rejects an offset at or above any enabled critical limit. When a disk limit changes and an old offset would produce a threshold of zero or less, that disk uses its native limit. A zero native limit stays disabled. Only an accepted critical shutdown command creates a new startup record.
 
 Shutdown affects more than parity performance. Review built-in help and validate the intended policy on a test host before enabling it.
 

@@ -173,6 +173,51 @@ class Mail(unittest.TestCase):
             self.assertTrue(pdf[int(line[:10]):].startswith(f'{i} 0 obj'.encode()))
         return text, html, pdf
 
+    def test_review_partial_resumes_keep_bounds_without_completion_delivery(self):
+        self.post('save','saved')
+        a=self.a
+        a.configure({'parityTuningPlusShutdown':'1','parityProblemPlusStartSector':'8','parityProblemPlusEndSector':'400'})
+        for source in ('sh','crond'):
+            a.host.command('partial')
+            start=json.loads(a.marker('partial').read_text())['kernelStart']
+            a.native_state(mdResync=0,mdResyncPos=50,sbSynced2=start+600,sbSyncExit=-4)
+            a.command_hook('mdcmd',source,'nocheck','PAUSE')
+            a.host.command('monitor')
+            a.native_state(mdResync=1,sbSynced=start+900,sbSynced2=0,sbSyncExit=0)
+            a.command_hook('mdcmd',source,'check','resume')
+            self.assertEqual(json.loads(a.marker('partial').read_text())['kernelStart'],start+900)
+            a.native_state(mdResyncPos=230)
+            a.host.command('monitor')
+            self.assertTrue(json.loads(a.marker('partial-result').read_text())['stopConfirmed'])
+            self.assertFalse(a.marker('partial').exists())
+            self.assertFalse(a.marker('shutdown').exists())
+            a.host.command('monitor')
+        self.assertEqual((a.root/'mdcmd-calls').read_text().splitlines().count('nocheck'),2)
+        self.assertFalse(a.host.history_rows())
+        self.assertFalse((a.root/'shutdown-calls').exists())
+        self.assertFalse(self.server.messages)
+
+    def test_review_external_pause_resume_delivers_each_segment_once(self):
+        self.post('save','saved')
+        a=self.a
+        a.configure({'parityTuningPlusScheduled':'0'})
+        a.native_state(mdResyncAction='check P',mdResync=1,mdResyncPos=100)
+        a.command_hook('mdcmd','crond','check','nocorrect')
+        a.native_state(mdResync=0,sbSynced2=1793700400,sbSyncExit=-4,sbSyncErrs=7)
+        for source in ('emhttpd','other'):
+            a.command_hook('mdcmd',source,'nocheck','PAUSE')
+        a.host.command('monitor')
+        self.message(1,'increment','INCREMENT PAUSED')
+        a.native_state(mdResync=1,sbSynced=1793700900,sbSynced2=0,sbSyncExit=0,sbSyncErrs=0)
+        for source in ('other','emhttpd'):
+            a.command_hook('mdcmd',source,'check','resume')
+        a.host.command('monitor')
+        a.native_state(mdResync=0,mdResyncPos=0,sbSynced2=1793703600)
+        a.host.command('monitor')
+        self.message(2,'completion','COMPLETED')
+        row=a.host.history_rows()[0].split('|')
+        self.assertEqual((row[1],row[4],row[-2]),('3100','7','2'))
+
     def test_settings_storage_csrf_and_secret_isolation(self):
         a = self.a
         file = a.marker('smtp.json')

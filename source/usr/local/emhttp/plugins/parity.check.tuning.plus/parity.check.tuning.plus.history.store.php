@@ -3,6 +3,10 @@
 // Copyright 2026 alexphillips-dev.
 
 function pctHistoryTimestamp($value) {
+    $date = trim($value);
+    if (!preg_match('/^\d{4}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}$/D', $date)) return false;
+    $parsed = date_parse_from_format('Y M j H:i:s', preg_replace('/\s+/', ' ', $date));
+    if ($parsed['warning_count'] || $parsed['error_count']) return false;
     $stamp = preg_split('/\s+/', trim($value));
     return count($stamp) === 4 ? strtotime("$stamp[2] $stamp[1] $stamp[0] $stamp[3]") : false;
 }
@@ -79,7 +83,15 @@ function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
         $fields = array_map('trim', explode('|', $row));
         if (count($fields) < 5 || count($fields) > 7) continue;
         $finish = pctHistoryTimestamp($fields[0]);
+        if ($finish === false) continue;
         $action = trim($fields[5] ?? '');
+        $partial = $annotations['partial:' . $finish . '|' . $action] ?? null;
+        if ($action !== '' && ($partial['partial'] ?? false) === true && is_int($partial['size'] ?? null)
+            && pctHistoryMatchesNative($fields, $finish, $action, $partial['size'])) {
+            $rows[$index] = $row . '|||PARTIAL';
+            $origins[hash('sha256', $rows[$index])] = $hash;
+            continue;
+        }
         $key = $finish . '|' . $action;
         if ($action === '' && count($byFinish[$finish] ?? []) === 1) $key = $byFinish[$finish][0];
         if (!isset($replacements[$key])) continue;

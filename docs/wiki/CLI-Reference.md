@@ -1,6 +1,6 @@
 # CLI reference
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
 
 The installer creates `/usr/local/bin/parity.check.plus` as a symlink to the Plus PHP entry point. That command name participates in CLI-mode detection; invoking the PHP file directly is not identical.
 
@@ -25,6 +25,8 @@ parity.check.plus status
 | `updatecron` | Regenerate plugin cron entries. |
 | `defaults` | Replace settings, reload defaults, and regenerate schedules. |
 | `partial` | Start from saved assistant inputs after backend validation. |
+
+On dev, status reports an operation with positive speed and zero position as unknown until progress is visible. A missing temperature reading that prevents an automatic resume appears as a temperature blocker. Q parity reconstruction is classified as parity sync.
 
 ## Operational effects
 

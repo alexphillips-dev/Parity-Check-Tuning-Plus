@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
 
 Find the assistant under **Tools > Parity Check Tuning Plus**. Use it to investigate a selected range after parity/read-check problems have been reported. It does not replace a complete parity check after the underlying problem is addressed.
 
@@ -48,3 +48,7 @@ Kernel messages are escaped literal text, with machine values kept LTR where app
 ## Failure and update behavior
 
 Plus only announces a partial start and issues an automatic stop after confirming the captured native ownership. A check with no verifiable start identity may continue under native controls. Once confirmed, monitoring retains ownership when a stop fails or native state is temporarily unavailable, and it verifies the terminal result before announcing completion. An array stop ends the partial check and preserves its diagnostic progress. The Assistant is ready for a fresh bounded request after array start.
+
+## Native pauses on dev
+
+Plus compares the paused driver identity with the observed resume and retains the validated start, end and correction policy. If continuity cannot be confirmed after a pause, check the native operation and stop it manually if necessary. Plus withholds the automatic stop, full completion report and completion shutdown during this uncertainty. A separately verified new check does not inherit the old stop point.

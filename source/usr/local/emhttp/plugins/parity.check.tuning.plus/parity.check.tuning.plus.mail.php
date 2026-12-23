@@ -123,7 +123,7 @@ function pctMailIncrement(array $records) {
         if ($row[12] !== $last[12] || (int)$row[10] !== (int)$last[10]) return;
         if (!$first) $first = $start;
         if ($start === (int)$last[3] && (int)$row[8] > 0) $running = true;
-        if (strpos($row[0],'PAUSE') !== 0 && $row[0] !== 'STOPPING') continue;
+        if (!pctPausedTrigger($row) && strpos($row[0],'PAUSE') !== 0 && $row[0] !== 'STOPPING') continue;
         // Native hooks and the monitor can both observe a pause, with different finish timestamps.
         if ($index !== array_key_last($records) && $start === (int)$last[3]
             && in_array($row[0],['PAUSE','PAUSE (MANUAL)'],true)) return;

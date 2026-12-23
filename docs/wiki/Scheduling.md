@@ -1,6 +1,6 @@
 # Scheduling
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
 
 ## Two schedules with different jobs
 
@@ -33,6 +33,8 @@ For example, `15 0 * * *` represents a daily `00:15` event. Pause/resume entries
 Custom schedules use a five-field subset of cron. Lists, ranges, steps, name aliases, and both Sunday numbers are supported. When both day fields are restricted, either field can match. Plus emits separate native jobs for those two date rules so the installed calendar matches the preview across cron implementations. Extensions such as `L`, `#`, `?`, and macros are unsupported. [crontab(5)](https://www.man7.org/linux/man-pages/man5/crontab.5.html)
 
 Settings reject pause and resume expressions that can occur in the same minute. For already-saved overlaps, pause wins the tie. Cron and monitoring record observed edges, and monitoring reconciles missed edges and retries failed native transitions. A normal check can begin its first increment before the first Plus closing edge. Once a pause is Plus-owned, turning off the associated policy releases it when the remaining blockers clear.
+
+On dev, both edges must be possible. February 29 is valid. February 31 by itself is invalid. A restricted day of month and a restricted weekday use cron's either-day rule, so a matching weekday can still make an expression valid. Preview and Apply check expanded lists and ranges for overlap. Invalid submissions leave the last working schedule intact.
 
 On dev, a step wider than its range selects just the first value. For example, `1-2/5 * * * *` selects minute 1 each hour. When all increment types are off, Apply keeps the saved custom expressions and ignores hidden edits. Re-enable a type to review and validate those fields.
 
