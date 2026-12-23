@@ -1,10 +1,12 @@
 # Troubleshooting
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.08**
 
 ## SMTP reports on dev
 
-Save edits before using **Send test email**. Verify the SMTP host, matching TLS mode, port, certificate trust, sender permissions and app password. Reopen the webGUI if the session expired. A successful test means the server accepted the message. Check spam filtering and attachment policies if it is missing. For automatic reports check the [event selection](Background-Tasks-and-Notifications#email-reports-on-dev), History and the plugin log. A `transport` result means the local mail process could not start or prepare the message. Check PHP process support and the system curl installation. Keep credentials and mail contents private.
+If **Save email settings** failed on an earlier dev version, update to 2026.12.23.08 or later and hard-refresh the webGUI. Re-enter any unsaved values. A successful save enables **Send test email**. If you see HTTP 403, reopen the authenticated webGUI and try saving again. Save checks the settings locally. Only Test and automatic deliveries connect to the mail server.
+
+If the test fails after a successful save, verify the SMTP host, matching TLS mode, port, certificate trust, sender permissions and app password. Reopen the webGUI if the session expired. A successful test means the server accepted the message. Check spam filtering and attachment policies if it is missing. For automatic reports check the [event selection](Background-Tasks-and-Notifications#email-reports-on-dev), History and the plugin log. A `transport` result means the local mail process could not start or prepare the message. Check PHP process support and the system curl installation. Keep credentials and mail contents private.
 
 ## Version shows unknown
 

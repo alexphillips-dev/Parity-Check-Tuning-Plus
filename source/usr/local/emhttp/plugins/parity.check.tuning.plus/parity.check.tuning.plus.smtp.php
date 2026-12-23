@@ -15,8 +15,12 @@ require_once __DIR__.'/parity.check.tuning.plus.mail.php';
 require_once __DIR__.'/parity.check.tuning.plus.report.php';
 
 $token = $var['csrf_token'] ?? '';
-if (!is_string($token) || $token === '' || !is_string($_POST['csrf_token'] ?? null)
-    || !hash_equals($token,$_POST['csrf_token']) || !hash_equals($token,$_SERVER['HTTP_X_PCT_TOKEN'] ?? '')) {
+// Unraid's local_prepend.php validates and removes the POST token before dispatch.
+// Always verify our separate header against current state, plus any surviving POST token.
+$header = $_SERVER['HTTP_X_PCT_TOKEN'] ?? null;
+if (!is_string($token) || $token === '' || !is_string($header) || !hash_equals($token, $header)
+    || (array_key_exists('csrf_token', $_POST)
+        && (!is_string($_POST['csrf_token']) || !hash_equals($token, $_POST['csrf_token'])))) {
     http_response_code(403);
     exit;
 }

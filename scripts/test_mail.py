@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 
 import test_audit
-from build_package import PLUGIN
+from build_package import PLUGIN, ROOT
 
 
 class Receiver(socketserver.BaseRequestHandler):
@@ -120,11 +120,16 @@ class Mail(unittest.TestCase):
         self.settings = dict(host='127.0.0.1', port=str(server.server_address[1]), security='starttls',
                              events='both', username='fixture', password=password,
                              **{'from': 'array@example.com', 'to': 'recipient@example.com'})
+        self.start_endpoint()
+
+    def start_endpoint(self, prepend=None):
+        a = self.a
         with socket.socket() as probe:
             probe.bind(('127.0.0.1', 0))
             address = '127.0.0.1:' + str(probe.getsockname()[1])
         self.url = f'http://{address}/plugins/{PLUGIN}/{PLUGIN}.smtp.php'
-        php = subprocess.Popen(['php', '-d', 'short_open_tag=1', '-S', address, '-t',
+        options = ['-d', 'auto_prepend_file='+str(prepend)] if prepend else []
+        php = subprocess.Popen(['php', '-d', 'short_open_tag=1', *options, '-S', address, '-t',
                                 a.root/'usr/local/emhttp'], env=dict(os.environ, PCT_PLUS_FIXTURE=str(a.root)),
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.addCleanup(php.wait, 5)
@@ -217,6 +222,40 @@ class Mail(unittest.TestCase):
         self.message(2,'completion','COMPLETED')
         row=a.host.history_rows()[0].split('|')
         self.assertEqual((row[1],row[4],row[-2]),('3100','7','2'))
+
+    def native_endpoint(self):
+        # Execute the pinned host's POST checks, excluding its machine-wide setup and logger.
+        source = (ROOT/'tests/fixtures/unraid/local_prepend.php').read_text()
+        checks = source[source.index("if (\n  $_SERVER['SCRIPT_NAME']"):source.index('$proxy_cfg =')]
+        prepend = self.a.root/'prepend.php'
+        prepend.write_text("""<?php
+function csrf_terminate($reason) { http_response_code(403); exit; }
+$var = parse_ini_file(getenv('PCT_PLUS_FIXTURE').'/var/local/emhttp/var.ini');
+""" + checks)
+        self.start_endpoint(prepend)
+
+    def test_unraid_prepend_save_reload_test_and_remove(self):
+        self.native_endpoint()
+        file = self.a.marker('smtp.json')
+        self.post('save', 'saved')
+        self.assertTrue(json.loads(file.read_text()) == self.settings)
+        self.assertIn('Leave blank to keep', self.a.render('Parity.check.tuning.plus.page'))
+        self.assertEqual(len(self.server.messages), 0)
+        self.post('test', 'sent')
+        self.message(1, 'test', 'TEST REPORT')
+        for body, header in [('wrong', self.token), (None, self.token), (self.token, 'wrong'), (self.token, None)]:
+            data = {'action': 'remove'}
+            if body is not None:
+                data['csrf_token'] = body
+            req = urllib.request.Request(self.url, urllib.parse.urlencode(data).encode(),
+                                         headers={'X-PCT-Token':header} if header else {})
+            with self.assertRaises(urllib.error.HTTPError) as caught:
+                self.client.open(req, timeout=5).close()
+            caught.exception.close()
+            self.assertEqual(caught.exception.code, 403)
+            self.assertTrue(file.exists())
+        self.post('remove', 'removed')
+        self.assertFalse(file.exists())
 
     def test_settings_storage_csrf_and_secret_isolation(self):
         a = self.a

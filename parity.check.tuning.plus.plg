@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.07">
+<!ENTITY version "2026.12.23.08">
 <!ENTITY branch "dev">
-<!ENTITY md5 "17559820bed71dfc327fc69e27aa726c">
-<!ENTITY sha256 "7913df806dff3a13d58b6462c0a635bbe0031936920a9d4b0d3375cca02904f5">
+<!ENTITY md5 "80ab8c72c5fa085b00e08baaa8cb62e6">
+<!ENTITY sha256 "f120099d6a3078645c58aef138afd1e4fca556f76eb06dbefcb9a87caf2719c6">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,11 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.08
+
+- Restore Save, Send test email and Remove when Unraid has already validated the web session. Save the settings before testing.
+- Center the email buttons and status message on desktop and mobile. Show the HTTP status when the webGUI rejects a request.
+
 ### 2026.12.23.07
 
 - Keep Assistant bounds across verified native resumes. Identify matching partial results in History and exclude them from full checks and completion reports.

@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.07`
+**Development release:** `2026.12.23.08`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -17,6 +17,8 @@ Stable releases are published on `main`. Read the [current stable release notes]
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.08 development release](docs/releases/2026.12.23.08.md) restores saving, testing and removing email settings after Unraid checks the session token. It centers the email buttons and feedback on desktop and mobile.
 
 The [2026.12.23.07 development release](docs/releases/2026.12.23.07.md) protects bounded Assistant checks after native resumes, verifies restart and shutdown decisions, and corrects increment timing, History, status and schedule validation.
 
@@ -220,7 +222,7 @@ See [notification coordination](https://github.com/alexphillips-dev/Parity-Check
 
 ## Email reports on dev
 
-Open **Settings → Scheduler → Parity Check Tuning Plus**. Expand **Email reports** at the bottom, below **History** when available. Choose completion, each confirmed increment pause, both, or **Off** (default). Enter a server, port, sender and one recipient. Use STARTTLS (usually 587) or implicit TLS (usually 465) and an app password where supported. Select **Save email settings** and then **Send test email**. A sample works even with automatic reports off. Check the inbox and PDF after the server accepts it.
+Open **Settings → Scheduler → Parity Check Tuning Plus**. Expand **Email reports** at the bottom, below **History** when available. Choose completion, each confirmed increment pause, both, or **Off** (default). Enter a server, port, sender and one recipient. Use STARTTLS (usually 587) or implicit TLS (usually 465) and an app password where supported. Select **Save email settings**. When the page confirms the save, **Send test email** becomes available. Saving alone sends no mail. A sample works even with automatic reports off. Check the inbox and PDF after the server accepts it.
 
 Messages include progress, timing, average speed, errors, action, versions and native status. Elapsed time uses the first start and final finish. The error count preserves the highest observed checkpoint or matching native History count across increments. The localized HTML and plain text share data with an English technical PDF. Completion includes tracked cancellations and failures saved to History. The Assistant's partial checks are excluded. This independent channel can coexist with native Unraid notifications.
 

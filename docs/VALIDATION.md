@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.08
+
+The previous SMTP endpoint returned HTTP 403 on Save after the Unraid 7.4.1 POST validation block removed the form token. The new regression executes the pinned validation block against isolated state before dispatching to the plugin. Save, reload, test delivery and removal passed. Missing or incorrect tokens were rejected. All 277 Linux tests passed under WSL with no skips.
+
+Chromium passed 228 route cases, 945 settings layouts and 16 History layouts. The original controls failed the new button and message centering checks. A separate browser run bridged requests to the isolated PHP endpoint and a local TLS mail server. It verified saved settings after reload, one HTML test message with a PDF attachment and removal. Windows and Linux produced identical distribution files.
+
+The fixture uses simulated host state. Live Unraid rendering and delivery through an external SMTP provider remain unverified.
+
 ## Development release 2026.12.23.07
 
 All 276 tests passed under Linux on WSL with no skips. The 18 new tests include native pause and resume callbacks, Assistant bounds and replacement starts, restart contradictions, an idle monitor during startup, error resets, late shutdown vetoes, critical limits, saved settings, calendar validation and History classification. The tests use isolated native commands and local TLS SMTP. In the external pause case, one increment and one completion email accompanied 3,100 active seconds and seven retained errors. A resumed Assistant check requested a bounded stop and generated no full completion email or shutdown.

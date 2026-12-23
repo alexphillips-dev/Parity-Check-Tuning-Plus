@@ -98,14 +98,33 @@ async function main() {
           for (const el of panel.querySelectorAll('input,select,button')) {
             const field = el.getBoundingClientRect();
             if (field.width <= 0 || field.height < 32) errors.push('Control size: ' + el.name);
+            if (el.tagName === 'BUTTON') continue;
             const cell = el.closest('dd').getBoundingClientRect();
             if (Math.abs(cell.left - column.left) > 1 || Math.abs(cell.right - column.right) > 1)
               errors.push('History column: ' + el.name);
-            if (el.tagName === 'BUTTON') continue;
             const label = el.labels[0].closest('dt').getBoundingClientRect();
             if (innerWidth > 768 ? Math.abs(field.top - label.top) > 16 : field.top < label.bottom)
               errors.push('Label placement: ' + el.name);
           }
+          const center = panel.getBoundingClientRect().left + panel.getBoundingClientRect().width / 2;
+          const lines = new Map();
+          for (const button of panel.querySelectorAll('button')) {
+            const box = button.getBoundingClientRect();
+            const line = lines.get(box.top) || [];
+            line.push(box);
+            lines.set(box.top, line);
+          }
+          for (const line of lines.values()) {
+            const left = Math.min(...line.map(box => box.left));
+            const right = Math.max(...line.map(box => box.right));
+            if (Math.abs((left + right) / 2 - center) > 1) errors.push('Action row not centered');
+          }
+          const status = panel.querySelector('[role=status]');
+          status.textContent = 'HTTP 403';
+          const bounds = status.getBoundingClientRect();
+          if (getComputedStyle(status).textAlign !== 'center' || Math.abs((bounds.left + bounds.right) / 2 - center) > 1)
+            errors.push('Feedback not centered');
+          status.textContent = '';
           return errors;
         });
         assert.deepEqual(errors, [], item.locale+'/'+item.kind+' SMTP panel at '+width);

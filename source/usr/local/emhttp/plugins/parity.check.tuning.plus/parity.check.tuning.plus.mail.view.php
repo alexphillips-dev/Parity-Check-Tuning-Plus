@@ -24,7 +24,9 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
 #pct-mail input {direction:ltr}
 #pct-mail :is(input,select,button) {min-height:32px}
 #pct-mail .input-instructions {max-width:65ch}
-#pct-mail button {white-space:normal; max-width:100%; overflow-wrap:anywhere}
+#pct-mail .buttons-spaced {display:flex; flex-wrap:wrap; justify-content:center; gap:1.2rem; margin-block-start:1.5rem}
+#pct-mail [role=status] {text-align:center; margin-block-start:.75rem}
+#pct-mail button {margin:0; white-space:normal; max-width:100%; overflow-wrap:anywhere}
 #pct-mail :is(button,input,select,summary):focus-visible {outline:2px solid var(--brand-orange,#eb681f); outline-offset:2px}
 </style>
 <details id="pct-mail" class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
@@ -74,16 +76,13 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
     <dd>
       <input id="pct-mail-to" name="to" type="email" value="<?=pctEscape($pctMail['to'])?>" maxlength="254" required>
     </dd>
-    <dt aria-hidden="true"></dt>
-    <dd>
-      <span class="buttons-spaced">
-        <button type="submit"><?=pctH('Save email settings')?></button>
-        <button type="button" data-test-mail <?=$pctConfigured ? '' : 'disabled'?>><?=pctH('Send test email')?></button>
-        <button type="button" data-remove-mail <?=is_file(PARITY_TUNING_PLUS_FILE_PREFIX.'smtp.json') ? '' : 'disabled'?>><?=pctH('Remove email settings')?></button>
-      </span>
-      <div role="status" aria-live="polite"></div>
-    </dd>
   </dl>
+  <span class="buttons-spaced">
+    <button type="submit"><?=pctH('Save email settings')?></button>
+    <button type="button" data-test-mail <?=$pctConfigured ? '' : 'disabled'?>><?=pctH('Send test email')?></button>
+    <button type="button" data-remove-mail <?=is_file(PARITY_TUNING_PLUS_FILE_PREFIX.'smtp.json') ? '' : 'disabled'?>><?=pctH('Remove email settings')?></button>
+  </span>
+  <div role="status" aria-live="polite"></div>
 </form>
 <script>
 (function () {
@@ -126,11 +125,12 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
     busy=true;
     controls.forEach(el=>el.disabled=true);
     status.textContent=<?=pctJ('Waiting')?>+'…';
-    let result='failed';
+    let result='failed', httpError='';
     try {
       const response=await fetch(form.getAttribute('action'),{method:'POST',body:data,headers:{'X-PCT-Token':token},
         credentials:'same-origin',cache:'no-store',redirect:'error'});
       if (response.ok) result=(await response.json()).result;
+      else httpError=' (HTTP '+response.status+')';
     } catch (_) {
       result='failed';
     } finally {
@@ -150,7 +150,7 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
       badge.textContent=saved ? <?=pctJ('Configured')?>+' · '+fields.events.selectedOptions[0].textContent : <?=pctJ('Off')?>;
       test.disabled=remove.disabled=!saved;
     }
-    status.textContent=messages[result] || messages.failed;
+    status.textContent=(messages[result] || messages.failed)+httpError;
   }
   form.addEventListener('submit',event=>{event.preventDefault(); submitMail('save');});
   test.onclick=()=>submitMail('test');

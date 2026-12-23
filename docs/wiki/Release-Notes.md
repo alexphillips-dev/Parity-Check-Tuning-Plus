@@ -1,6 +1,12 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.07**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.08**
+
+## 2026.12.23.08 development
+
+Unraid validates the session token before passing web requests to the plugin. Plus now accepts those requests while checking its own header. [Email settings](Background-Tasks-and-Notifications#email-reports-on-dev) can be saved, tested and removed again. The buttons and messages are centered across the panel. A rejected HTTP request shows its status code.
+
+After updating, hard-refresh the page and re-enter any settings that failed to save. A successful save enables **Send test email** even when automatic delivery is **Off**.
 
 ## 2026.12.23.07 development
 

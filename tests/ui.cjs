@@ -118,6 +118,14 @@ async function main() {
           assert.equal(requests[0].data.events,'both');
           assert.deepEqual(requests[1].data,{action:'test',csrf_token:'fixture'});
           assert.deepEqual(requests[2].data,{action:'remove',csrf_token:'fixture'});
+          await page.evaluate(()=>{window.fetch=async()=>({ok:false,status:403});});
+          await mail.locator('[name=host]').fill('smtp.example.com');
+          await mail.locator('[name=from]').fill('array@example.com');
+          await mail.locator('[name=to]').fill('recipient@example.com');
+          await mail.locator('[type=submit]').click();
+          assert.match(await mail.locator('[role=status]').innerText(),/HTTP 403/);
+          assert.ok(await testButton.isDisabled());
+          assert.ok(await mail.locator('[type=submit]').isEnabled());
           await page.locator('#pct-mail summary').click();
           const form = page.locator('#parityTuningPlusPage');
           assert.equal(await form.locator('[name="#file"]').count(),0,'Scheduler must delegate persistence to its backend command');
