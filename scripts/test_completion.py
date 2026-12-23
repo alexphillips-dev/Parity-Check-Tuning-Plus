@@ -167,6 +167,27 @@ if 'Parity Check Tuning Plus' in sys.argv and not (root/'skip-notice-file').exis
         self.assertIn('exit code: -7',self.option(self.messages()[0],'-s'))
         self.assertEqual(self.option(self.messages()[0],'-i'),'alert')
 
+    def test_unrelated_in_window_and_different_size_rows_remain_independent(self):
+        self.prepare()
+        rows = [self.stamp(self.finish-600)+'|180|1|-5|13|check P|1000',
+                self.stamp(self.finish)+'|3600|1|-5|17|check P|4000']
+        self.history.write_text('\n'.join(rows)+'\n')
+        self.analyze()
+        result = self.host.history_rows()
+        self.assertEqual(len(result),3)
+        for row in rows:
+            self.assertIn(row,result)
+        self.assertIn('finished (0 errors)',self.option(self.messages()[0],'-s'))
+        self.assertIn('|0|0|check P|1000|',next(row for row in result if row not in rows))
+
+    def test_native_failure_not_masked_by_success_annotation(self):
+        self.prepare(old_status=-5,old_errors=3)
+        self.analyze()
+        row, = self.host.history_rows()
+        self.assertEqual(row.split('|')[3:5],['-5','3'])
+        self.assertIn('aborted',self.option(self.messages()[0],'-s'))
+        self.assertFalse(self.receipt.exists())
+
     def test_native_error_count_is_merged_before_summary(self):
         self.prepare(old_errors=7)
         self.analyze()

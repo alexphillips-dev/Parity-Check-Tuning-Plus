@@ -75,6 +75,7 @@ function pctPartialNativeMatches(array $range, array $var) {
         && $range['endSector'] <= $size * 2 && $size === (int)$var['mdResyncSize']
         && $position > 0 && $position <= $size && $position >= intdiv($range['startSector'], 2)
         && (int)$var['mdResyncCorr'] === (int)$range['correct']
+        && (!isset($range['action']) || $range['action'] === $var['mdResyncAction'])
         && preg_match('/^check [PQ](?: [PQ])?$/D', $var['mdResyncAction']);
 }
 
@@ -89,8 +90,15 @@ function pctPartialOwner(array $var) {
 }
 
 function pctPartialTerminal(array $range, array $var) {
-    return pctPartialMatchesIdentity($range, $var) && (int)$var['mdResyncPos'] === 0
-        && (int)$var['sbSynced2'] >= $range['kernelStart'];
+    // Native termination can clear the action, mode and size together.
+    return pctPartialMatchesIdentity($range, $var) && $var['mdState'] === 'STARTED'
+        && (int)$var['mdResyncPos'] === 0 && (int)$var['mdResync'] === 0
+        && (int)$var['sbSynced2'] > $range['kernelStart']
+        && ((int)$var['mdResyncSize'] === 0 || (int)$var['mdResyncSize'] === ($range['size'] ?? null))
+        && ($var['mdResyncAction'] === '' || (
+            (int)$var['mdResyncCorr'] === (int)$range['correct']
+            && (isset($range['action']) ? $range['action'] === $var['mdResyncAction']
+                : preg_match('/^check [PQ](?: [PQ])?$/D', $var['mdResyncAction']))));
 }
 
 function pctPartialNotStarted() {
@@ -182,13 +190,15 @@ function pctConfirmPartialStart(array $range) {
         return false;
     }
     $range['kernelStart'] = (int)$var['sbSynced'];
+    $range['action'] = $var['mdResyncAction'];
     $range['lastSector'] = (int)$var['mdResyncPos'] * 2;
     unset($range['issuedAt'], $range['previousStart'], $range['observedStart']);
     if (!pctWritePartialState($range)) return false;
     pctSetOperationTrigger('PARTIAL');
-    parityTuningPlusProgressWrite('PARTIAL');
+    parityTuningPlusProgressWrite('PARTIAL', PARITY_TUNING_PLUS_PROGRESS_FILE, $var);
     $mode = $range['correct'] ? pctT('Correcting') : pctT('Non-Correcting');
     sendNotification(sprintf(pctT('Partial parity check (%s)'), $mode), pctPartialRangeText($range));
+    if ($range['lastSector'] >= $range['endSector']) pctCheckPartialBound($range);
     return true;
 }
 
@@ -210,25 +220,31 @@ function pctMonitorPartial() {
             updateCronEntries();
             return false;
         }
-        if (!$parityTuningPlusActive || pctPartialState() !== $range) return false;
-        $position = (int)$var['mdResyncPos'] * 2;
-        if ($position > ($range['lastSector'] ?? -1)) {
-            $updated = $range;
-            $updated['lastSector'] = $position;
-            if (pctWritePartialState($updated)) $range = $updated;
-        }
-        if ($position < $range['endSector']) return false;
-
-        exec(pctMdCommand('nocheck', $var), $output, $status);
-        if ($status === 0) {
-            $range['lastSector'] = max($position, $range['lastSector'] ?? 0);
-            $range['stopAccepted'] = true;
-            pctWritePartialState($range);
-        }
-        loadVars(3);
-        if (!$parityTuningPlusStateValid || !pctPartialTerminal($range, $var)) return false;
-        return pctFinishPartial($range);
+        return pctCheckPartialBound($range);
     });
+}
+
+// The caller holds partial.lock and has confirmed the same native operation.
+function pctCheckPartialBound(array $range) {
+    global $var, $parityTuningPlusStateValid, $parityTuningPlusActive;
+    if (!$parityTuningPlusActive || pctPartialState() !== $range) return false;
+    $position = (int)$var['mdResyncPos'] * 2;
+    if ($position > ($range['lastSector'] ?? -1)) {
+        $updated = $range;
+        $updated['lastSector'] = $position;
+        if (pctWritePartialState($updated)) $range = $updated;
+    }
+    if ($position < $range['endSector']) return false;
+
+    exec(pctMdCommand('nocheck', $var), $output, $status);
+    if ($status === 0) {
+        $range['lastSector'] = max($position, $range['lastSector'] ?? 0);
+        $range['stopAccepted'] = true;
+        pctWritePartialState($range);
+    }
+    loadVars(3);
+    if (!$parityTuningPlusStateValid || !pctPartialTerminal($range, $var)) return false;
+    return pctFinishPartial($range);
 }
 
 function pctFinishPartial(array $range) {

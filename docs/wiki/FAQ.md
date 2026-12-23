@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.05**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
 
 ## Does Plus start the monthly check?
 

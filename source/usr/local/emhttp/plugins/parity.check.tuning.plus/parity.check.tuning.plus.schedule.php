@@ -72,7 +72,9 @@ function pctCronValues($field, $minimum, $maximum) {
     foreach (explode(',', $field) as $part) {
         [$range, $step] = array_pad(explode('/', $part), 2, '1');
         $bounds = $range === '*' ? [$minimum, $maximum] : explode('-', $range);
-        foreach (range((int)$bounds[0], (int)end($bounds), (int)$step) as $value) $values[$value] = true;
+        // A positive step wider than the range still selects its first value.
+        $last = (int)end($bounds);
+        for ($value = (int)$bounds[0]; $value <= $last; $value += (int)$step) $values[$value] = true;
     }
     ksort($values, SORT_NUMERIC);
     return $values;
@@ -172,7 +174,7 @@ function pctLatestScheduleEdge(array $config, DateTimeImmutable $now) {
 
 function pctSchedulePreview(array $config, $nativeCumulative, DateTimeImmutable $now) {
     $types = pctScheduleTypes($config);
-    $edges = pctScheduleEdges($config);
+    $edges = $types && !$nativeCumulative ? pctScheduleEdges($config) : false;
     $state = $nativeCumulative ? 'native' : (!$types ? 'disabled' : ($edges === false ? 'invalid' : 'enabled'));
     $events = [];
     if ($state === 'enabled') {
@@ -202,12 +204,14 @@ function pctNativeNextCheck(DateTimeImmutable $now) {
 
 function pctSettingsInput(array $request, array $defaults, array $candidate) {
     $settings = [];
+    $enabled = pctScheduleTypes(array_replace($candidate, $request));
     $mode = $request['parityTuningPlusFrequency'] ?? $candidate['parityTuningPlusFrequency'];
     foreach ($request as $key => $value) {
         if (!is_string($value) || strlen($value) > 256 || !isset($defaults[$key])
             || strpos($key, 'parityTuningPlus') !== 0) return false;
         $field = substr($key, strlen('parityTuningPlus'));
         if ($field === 'ResumeCustom' || $field === 'PauseCustom') {
+            if (!$enabled) continue;
             $value = pctCronExpression($value);
             if ($value === false && $mode !== '1') continue;
             if ($value === false) return false;

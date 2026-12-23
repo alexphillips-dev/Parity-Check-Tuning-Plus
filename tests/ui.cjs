@@ -160,7 +160,14 @@ async function main() {
           const scheduled = form.locator('[name="parityTuningPlusScheduled"]');
           await scheduled.selectOption('0');
           assert.equal(await apply.isEnabled(),true,'Disabling increments must recover Apply');
+          const submitted = await form.evaluate(el => {
+            if (!submitParityTuningPlus(el, null)) throw Error('Apply unexpectedly blocked');
+            return JSON.parse(el.elements['#arg[2]'].value);
+          });
+          assert.equal(submitted.parityTuningPlusScheduled, '0');
+          assert.equal('parityTuningPlusPauseCustom' in submitted, false);
           await scheduled.selectOption('1');
+          assert.equal(await apply.isDisabled(),true,'Re-enabling must revalidate hidden edits');
         }
         await page.evaluate(()=>{form=document.getElementById('parityTuningPlusPage');form.parityTuningPlusFrequency.value='1';form.parityTuningPlusPauseCustom.value='0 1 * * *';form.parityTuningPlusResumeCustom.value='0 1 * * *';window.pctCustomResult=checkCustomOptions(form);});
         assert.equal(await page.evaluate(()=>pctCustomResult),false,`${item.locale}: identical custom schedules must block Apply`);

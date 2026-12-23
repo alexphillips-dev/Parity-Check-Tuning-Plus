@@ -40,6 +40,18 @@ function pctPartialProgress(array $records) {
     return false;
 }
 
+// Counters may repeat across pauses or reset on a new segment. Preserve the
+// highest observed checkpoint without summing overlapping cumulative values.
+function pctProgressPeakErrors(array $records) {
+    $peak = 0;
+    foreach ($records as $row) {
+        if (strpos($row[0], 'PAUSE') === 0 || in_array($row[0], ['STOPPING','COMPLETED','CANCELLED'], true)) {
+            $peak = max($peak, (int)$row[5]);
+        }
+    }
+    return $peak;
+}
+
 function pctLastActiveProgress(array $records) {
     for ($index = count($records) - 1; $index >= 0; $index--) {
         $row = $records[$index];

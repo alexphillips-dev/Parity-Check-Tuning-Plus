@@ -124,7 +124,8 @@ function pctHistoryRecord($row, $waits, &$reason) {
 
 $locale = pctLocaleDefinition();
 $annotations = pctHistoryAnnotations();
-$lines = pctHistoryRows('/boot/config/parity-checks.log', $annotations);
+$origins = [];
+$lines = pctHistoryRows('/boot/config/parity-checks.log', $annotations, $origins);
 $detailsByRow = [];
 foreach ($annotations as $entry) {
     if (!is_string($entry['row'] ?? null)) continue;
@@ -140,7 +141,8 @@ $records = [];
 $legacyCount = 0;
 $skipped = ['format'=>0, 'date'=>0, 'malformed'=>0];
 foreach (array_reverse($lines) as $row) {
-    [$versions, $waits] = $detailsByRow[hash('sha256', $row)] ?? [null, []];
+    $hash = hash('sha256', $row);
+    [$versions, $waits] = $detailsByRow[$origins[$hash] ?? $hash] ?? [null, []];
     $record = pctHistoryRecord($row, $waits, $reason);
     if (!$record) {
         $skipped[$reason]++;

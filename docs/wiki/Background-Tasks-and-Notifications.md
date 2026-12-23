@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.05**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
 
 ## Email reports on dev
 
@@ -10,6 +10,8 @@
 4. Select a delivery schedule and save again. A blank password keeps the existing secret for the same server, port, security mode and username. **Off** retains the configuration. **Remove email settings** deletes it. The password is recoverable from the boot device. Keep flash backups private.
 
 **On completion** sends the result after Plus saves a tracked operation to History, including cancellations and recorded failures. **At each increment pause** sends cumulative progress when Plus records a running segment becoming paused, including manual pauses. **Both** enables both events. Resume, restart bookkeeping and partial Assistant checks do not trigger separate reports. Native Unraid notifications remain independent and can arrive alongside these emails.
+
+Plus records a running segment before a backup or mover can pause it on first detection. A verified native abort (exit code `-5`) qualifies for a failure report. Internal restart bookkeeping does not. Elapsed time spans the first segment start through the final finish. Errors show the highest count observed at a pause, stop or completion, including the matching native History result. Adding counts across segments could count the same errors twice.
 
 The HTML and plain-text versions use the configured language. The printable PDF uses English technical labels. Compare active and elapsed time to see time spent inactive. Average speed uses bytes processed per active second in decimal MB/s. Position and size are in KiB, with decimal TB for capacity. A dash means the value is unavailable. Canceled operations do not claim full coverage. Reports include operation timing, errors, native action, exit status and versions. No disk serials or raw logs are attached.
 

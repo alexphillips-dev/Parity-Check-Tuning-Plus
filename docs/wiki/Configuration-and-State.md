@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.05**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
 
 ## Locations
 
@@ -47,6 +47,8 @@ These use the `parity.check.tuning.plus.` prefix in the state directory.
 | `history` and diagnostic suffixes | Copies/evidence around history processing. |
 
 ## Preserve relationships
+
+On dev, Plus rejects saved restart positions beyond the last recorded active position or following a terminal journal entry. If the saved data conflicts, review the restart result and plan a fresh full check.
 
 Markers express decisions from different lifecycle stages. Removing one can discard ownership or evidence. Progress, restart information, and disk snapshots must describe the same operation. Do not copy markers from another installation or use deletion to force resume.
 

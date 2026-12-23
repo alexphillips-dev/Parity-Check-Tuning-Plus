@@ -32,7 +32,7 @@ if (PHP_SAPI !== 'cli') {
 }
 if (strtolower(trim($argv[1] ?? '')) === 'status') define('PCT_PLUS_READ_ONLY', true);
 // Do not assign fallback ownership before validating a native check start.
-if (strtolower(trim($argv[1] ?? '')) === 'monitor'
+if (in_array(strtolower(trim($argv[1] ?? '')), ['monitor', 'started'], true)
     || (in_array($argv[1] ?? '', ['mdcmd', 'mdcmd_prepare'], true) && strtolower($argv[3] ?? '') === 'check'
         && strtolower($argv[4] ?? '') !== 'resume')) define('PCT_PLUS_OBSERVING_START', true);
 require_once '/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php';
@@ -275,6 +275,18 @@ switch (strtolower($command)) {
 	
     case 'monitor':
         try {
+        // Critical protection applies to all available disks, even while idle,
+        // stopped, restarting, or running an assistant check.
+        if ($parityTuningPlusCfg['parityTuningPlusHeatShutdown'] && is_file(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE)) {
+            $criticalDrives = pctReadCriticalDrives($parityTuningPlusCfg);
+            if ($criticalDrives) {
+                $drives = listDrives($criticalDrives);
+                file_put_contents(PARITY_TUNING_PLUS_CRITICAL_FILE, "$drives\n", LOCK_EX);
+                $msg = pctT('Following drives overheated') . ': ' . $drives;
+                parityTuningPlusShutdown($msg, true);
+                break;
+            }
+        }
         if (is_file(PARITY_TUNING_PLUS_SETTINGS_PENDING)) pctRefreshCronSettings();
         updateCronEntries();
         pctRecoverCustomWindow();
@@ -294,18 +306,6 @@ switch (strtolower($command)) {
 			parityTuningPlusLoggerTesting('System appears to still be initializing - disk information not available');
 			break;
 		}	
-        // Critical protection applies to all available disks, even while idle,
-        // stopped, restarting, or running an assistant check.
-        if ($parityTuningPlusCfg['parityTuningPlusHeatShutdown']) {
-            $criticalDrives = pctReadCriticalDrives($parityTuningPlusCfg);
-            if ($criticalDrives) {
-                $drives = listDrives($criticalDrives);
-                file_put_contents(PARITY_TUNING_PLUS_CRITICAL_FILE, "$drives\n", LOCK_EX);
-                $msg = pctT('Following drives overheated') . ': ' . $drives;
-                parityTuningPlusShutdown($msg, true);
-                break;
-            }
-        }
         if (!pctAwaitCheckObserver()) break;
         if (!$parityTuningPlusStarted) {
 			parityTuningPlusLoggerTesting('Array not yet started so nothing to monitor');
@@ -558,9 +558,16 @@ switch (strtolower($command)) {
         $restartPos = $restartRange['sector'];
         $restartCorrect = $restartRange['correct'];
         $restartAction = $restartRange['action'];
-        $activeRecords = array_filter($restartRecords, static function ($record) { return (int)$record[9] > 0; });
-        $lastProgress = end($activeRecords);
-        if (!$lastProgress) goto end_norestart;
+        // Never advance beyond the last corroborated checkpoint, even when the
+        // saved position is in bounds and the aligned command would be legal.
+        $lastProgress = pctLastActiveProgress($restartRecords);
+        $tail = end($restartRecords);
+        if (!$lastProgress || (int)$restart['mdResyncPos'] > (int)$lastProgress[9]
+            || in_array($tail[0], ['COMPLETED','CANCELLED','RESTART CANCELLED','ABORTED'], true)) {
+            parityTuningPlusLogger('Saved restart position or phase does not match progress');
+            sendNotification(pctT('Array operation will not be restarted'), '', 'alert');
+            goto end_norestart;
+        }
         $restartStart = (int)($restart['sbSynced'] ?? $lastProgress[3]);
         if ($restartStart <= 0 || $restartStart !== (int)$lastProgress[3]
             || $restartAction !== $lastProgress[12] || (int)$restart['mdResyncSize'] !== (int)$lastProgress[10]
@@ -670,11 +677,28 @@ end_started:
 					parityTuningPlusLoggerTesting("array operation not actually Started by Unraid");
 				} else {
 					parityTuningPlusLoggerTesting("array operation started by Unraid ($parityTuningPlusAction)");
-					if (!startsWith($parityTuningPlusAction, 'check')) {
-						parityTuningPlusLoggerTesting(sprintf(pctT('Not automatic check (%s)'), $parityTuningPlusAction));
-					} else {
-						parityTuningPlusLoggerTesting("array operation appears to be automatic check");
-						pctSetOperationTrigger('AUTOMATIC');
+                    // array_started anticipates an automatic check. Resolve that provisional
+                    // marker under the same lock used by scheduled and manual starts.
+                    $expected = pctPauseOperation($var);
+                    $automatic = pctWithStateLock(PCT_PLUS_MDCMD_LOCK, static function () use ($expected) {
+                        global $var, $parityTuningPlusActive, $parityTuningPlusAction;
+                        loadVars();
+                        if (!$expected || !$parityTuningPlusActive || pctPauseOperation($var) !== $expected
+                            || parityTuningPlusPartial()) return false;
+                        if (!startsWith($parityTuningPlusAction, 'check')) {
+                            parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_AUTOMATIC_FILE);
+                            return false;
+                        }
+                        if (pctProgressTracksCurrentRun($var)
+                            && (is_file(PARITY_TUNING_PLUS_SCHEDULED_FILE) || is_file(PARITY_TUNING_PLUS_MANUAL_FILE))) {
+                            return false;
+                        }
+                        return pctSetOperationTrigger('AUTOMATIC');
+                    });
+                    if (!$automatic) {
+                        parityTuningPlusLoggerTesting(sprintf(pctT('Not automatic check (%s)'), $parityTuningPlusAction));
+                    } else {
+                        parityTuningPlusLoggerTesting("array operation appears to be automatic check");
 						if (! $parityTuningPlusCfg['parityTuningPlusAutomatic']) {
 							parityTuningPlusLoggerTesting(pctT('Automatic parity check pause not configured'));
 						} else {
@@ -1253,7 +1277,12 @@ function parityTuningPlusProgressAnalyze($pendingOnly = false) {
         flock($lock, LOCK_UN);
         fclose($lock);
     }
-    foreach ($reports as $report) pctMailDeliver($report);
+    // Finish the caller's cleanup and release state locks before waiting for SMTP.
+    // An armed shutdown must still deliver before requesting power-off.
+    foreach ($reports as $report) {
+        if ($shutdownState) pctMailDeliver($report);
+        else register_shutdown_function('pctMailDeliver', $report);
+    }
     if ($shutdownState) parityTuningPlusShutdown(pctT('Array operation completed'), false, $shutdownState);
 }
 
@@ -1287,9 +1316,10 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
     }
     $shutdownOwner = $live ? trim((string)@file_get_contents(PARITY_TUNING_PLUS_SHUTDOWN_FILE)) : '';
     $shutdownState = null;
-    $duration = $elapsed = $increments = $corrected = $size = 0;
-    $thisStart = $thisFinish = $thisElapsed = $thisDuration = $thisOffset = 0;
-    $lastFinish = $exitCode = $reachedSector = 0;
+    $duration = $increments = $size = 0;
+    $thisStart = $thisFinish = $thisOffset = 0;
+    $exitCode = $reachedSector = 0;
+    $corrected = pctProgressPeakErrors($records);
     $operationStart = 0;
     $countedSegments = $resumedSegments = [];
 
@@ -1297,7 +1327,7 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
     $mdResyncAction = '';
 	$startAction = '';		// This is to handle case where COMPLETE record has wrong type
     foreach ($records as $row) {
-        list($op,$stamp,$timestamp,$sbSynced,$sbSynced2,$sbSyncErrs,$sbSyncExit,,
+        list($op,$stamp,$timestamp,$sbSynced,$sbSynced2,,$sbSyncExit,,
              ,$mdResyncPos,$mdResyncSize,$mdResyncCorr,$mdResyncAction) = $row;
 		// A progress file can have a time offset which we can determine by comparing text and binary timestamps
 		// (This will only be relevant when testing Progress files submitted as part of a problem report)
@@ -1330,12 +1360,9 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
         	        break;
         	case 'UNKNOWN':
         			break;
-            case 'STARTED': // First observed increment start.
-            		if ($timestamp) $thisStart =  $thisFinish = $lastFinish = ($timestamp  + $thisOffset);
-                    if (!$operationStart) $operationStart = $thisStart;
-            		$increments = 1;		// Must be first increment!
-					parityTuningPlusLoggerTesting("thisStart=$thisStart, thisFinish=$thisFinish, lastFinish=$lastFinish, thisDuration=$thisDuration"
-											  . ",\n duration=$duration, elapsed=$elapsed, corrected=$corrected, exitCode=$exitCode");
+            case 'STARTED': // Older journals can include an explicit start row.
+                    if (!$operationStart) $operationStart = ($sbSynced ?: $timestamp) + $thisOffset;
+                    $increments = 1;
                     break;
 
             // Preserve legacy annotations without counting the following transition twice.
@@ -1346,18 +1373,9 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
             case 'RESUME (RESTART)':
                     if (isset($resumedSegments[$sbSynced])) break;
                     $resumedSegments[$sbSynced] = true;
-                    $increments++;		// Must be starting new increment
-            		if (! $thisStart) $thisStart = $timestamp + $thisOffset;
-                    $thisFinish = (($sbSynced2 ==0) ? $timestamp : $sbSynced2) + $thisOffset;
-                    $thisElapsed = ($lastFinish == 0) ? 0 : ($timestamp + $thisOffset - $lastFinish);
-                    parityTuningPlusLoggerTesting("Resume: elapsed paused time $thisElapsed seconds");
-                    $thisDuration = 0;
-                    $elapsed += $thisElapsed;
-                    $lastFinish = $thisFinish;
-					parityTuningPlusLoggerTesting("thisStart=$thisStart, thisFinish=$thisFinish, lastFinish=$lastFinish, thisDuration=$thisDuration"
-                    						  . ",\n duration=$duration, elapsed=$elapsed, corrected=$corrected, exitCode=$exitCode");
+                    $increments++;
                     break;
-				
+
             // Preserve legacy annotations without counting the following transition twice.
 			case 'PAUSE (HOT)':
 					break;
@@ -1373,7 +1391,6 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
 						$reachedSector = $mdResyncPos;
             		}
                     if ($increments == 0) $increments = 1;			// can only happen if we did not see start so assume first increment
-                    if ($sbSyncErrs) $corrected = $sbSyncErrs;
                     $thisStart = $sbSynced + $thisOffset;
                     if (!$operationStart) $operationStart = $thisStart;
                     $thisFinish = (($sbSynced2 == 0) ? $timestamp : $sbSynced2) + $thisOffset;
@@ -1382,28 +1399,45 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
                     $countedSegments[$sbSynced] = max($segmentDuration, $countedSegments[$sbSynced] ?? 0);
                     parityTuningPlusLoggerTesting("increment duration = $thisDuration seconds");
                     $duration += $thisDuration;
-                    $elapsed += $thisDuration;
-                    parityTuningPlusLoggerTesting("new duration: $duration seconds, elapsed: $elapsed seconds");
-                    $lastFinish = $thisFinish;
                     $exitCode = $sbSyncExit;
-					parityTuningPlusLoggerTesting("thisStart=$thisStart, thisFinish=$thisFinish, lastFinish=$lastFinish, thisDuration=$thisDuration"
-											  . ",\n duration=$duration, elapsed=$elapsed, corrected=$corrected, exitCode=$exitCode");
                     break;
 
             case 'RESTART CANCELLED':
-        	case 'ABORTED': // Indicates that a parity check has been aborted due to unclean shutdown,
-        					// (or Unraid version too old) so ignore this record
-					$exitCode = -5;
-					goto END_PROGRESS_FOR_LOOP;
+            case 'ABORTED':
+                    // Internal bookkeeping is not a native terminal exit code.
+                    if (pctProgressSaveLocked($filename) && $live) parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_SHUTDOWN_FILE);
+                    return;
             default :
                     parityTuningPlusLoggerDebug ("unexpected progress record type: $op");
                     break;
         } // end switch
     }  // end foreach
-END_PROGRESS_FOR_LOOP:
+    // A resume may be observed seconds after the kernel actually resumed.
+    $elapsed = $thisFinish - $operationStart;
     $verifiedTerminal = $verifiedTerminal && (int)$var['sbSynced2'] === (int)$sbSynced2;
     if ($verifiedTerminal) {
         $exitCode = (int)$var['sbSyncExit'];
+    }
+    // A row inside the operation window may be an unrelated failure.
+    // Only the matching terminal record may be folded into this summary.
+    if (is_file(UNRAID_PARITY_HISTORY_FILE)) {
+        $lines = file(UNRAID_PARITY_HISTORY_FILE, FILE_SKIP_EMPTY_LINES);
+        if ($lines === false) goto exit_analyze;
+    } else {
+        $lines = [];
+    }
+    $sourceHash = null;
+    $nativeSuccessStatus = null;
+    foreach ($lines as $line) {
+        $fields = array_map('trim', explode('|', trim($line)));
+        if (!pctHistoryMatchesNative($fields, $thisFinish, $startAction, $size)) continue;
+        $corrected = max($corrected, (int)$fields[4]);
+        if ($fields[3] === '0' && ($fields[5] ?? '') === $startAction) $nativeSuccessStatus = 0;
+        $exitCode = pctHistoryStatus($exitCode, $fields[3], true);
+        $sourceHash = hash('sha256', trim($line));
+    }
+    if ($verifiedTerminal) {
+        $corrected = max($corrected, (int)($var['sbSyncErrs'] ?? 0));
     }
     switch ($exitCode) {
     	case 0:  $exitStatus = pctT("finished");
@@ -1418,8 +1452,6 @@ END_PROGRESS_FOR_LOOP:
 		
 	if ($increments == 0) {
     	parityTuningPlusLoggerTesting('no increments found so no need to patch history file');
-    } else if ($exitCode == -5) {
-    	parityTuningPlusLoggerTesting('aborted so no need to patch history file');
     } else {
 		parityTuningPlusLoggerTesting("ProgressFile start:" . date(PARITY_TUNING_PLUS_DATE_FORMAT,$thisStart) . ", finish:" . date(PARITY_TUNING_PLUS_DATE_FORMAT,$thisFinish) . ", $exitStatus");
 		$unit='';
@@ -1427,40 +1459,13 @@ END_PROGRESS_FOR_LOOP:
         if ((int)$exitCode === 0 && (int)$reachedSector === 0) $reachedSector = (int)$active[10];
 		global $display, $dynamixCfg;
 		$display = $dynamixCfg['display'];
-        if ($duration <= 0 || $thisFinish <= 0) {
+        if ($duration <= 0 || $thisFinish <= 0 || $elapsed < 0) {
             parityTuningPlusLoggerDebug('Incomplete completion timing; native notification remains available');
             goto exit_analyze;
         }
 		$speed = my_scale(($reachedSector * (1024 / $duration)), $unit,1);
 		$speed .= " $unit/s";
 		parityTuningPlusLoggerTesting("totalSectors: $mdResyncSize, duration: $duration, speed: $speed");
-        // Merge only the latest native entry for this run. The final progress status
-        // and finish time are authoritative; a paused increment can have status -4.
-        if (is_file(UNRAID_PARITY_HISTORY_FILE)) {
-            $lines = file(UNRAID_PARITY_HISTORY_FILE, FILE_SKIP_EMPTY_LINES);
-            if ($lines === false) goto exit_analyze;
-        } else {
-            $lines = [];
-        }
-        $matchLine = count($lines);
-        $nativeSuccessStatus = null;
-        foreach ($lines as $index => $line) {
-            $fields = explode('|', trim($line));
-            if (count($fields) < 5) continue;
-            $logtime = pctHistoryTimestamp($fields[0]);
-            if ($logtime === false || $logtime <= $operationStart || $logtime > $thisFinish) continue;
-            if (!empty($fields[5]) && trim($fields[5]) !== trim($startAction)) continue;
-            $matchLine = $index;
-        }
-        if (isset($lines[$matchLine])) {
-            $fields = explode('|', trim($lines[$matchLine]));
-            $corrected = max($corrected, (int)$fields[4]);
-            if ($fields[3] === '0' && pctHistoryTimestamp($fields[0]) === $thisFinish
-                && trim($fields[5] ?? '') === trim($startAction)) $nativeSuccessStatus = 0;
-        }
-        if ($verifiedTerminal) {
-            $corrected = max($corrected, (int)($var['sbSyncErrs'] ?? 0));
-        }
         $gendate = date(PARITY_TUNING_PLUS_DATE_FORMAT, $thisFinish);
         if ($gendate[9] == '0') $gendate[9] = ' ';
 		// generate replacement parity history record
@@ -1479,7 +1484,7 @@ END_PROGRESS_FOR_LOOP:
             ['finish'=>(int)$thisFinish, 'action'=>$startAction, 'row'=>rtrim($generatedRecord, "\n"),
              'unraidVersions'=>pctProgressVersions($records),
              'waits'=>pctAccumulateWaits(pctReadWaitState($records), (int)$thisFinish),
-             'source'=>isset($lines[$matchLine]) ? hash('sha256', trim($lines[$matchLine])) : null])) {
+             'source'=>$sourceHash])) {
             parityTuningPlusLoggerDebug('Completion history write failed; native notification remains available');
             goto exit_analyze;
         }
@@ -1517,7 +1522,7 @@ END_PROGRESS_FOR_LOOP:
             }
         }
 	}
-    if (($increments === 0 || $exitCode == -5) && pctProgressSaveLocked($filename) && $live) {
+    if ($increments === 0 && pctProgressSaveLocked($filename) && $live) {
         parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_SHUTDOWN_FILE);
     }
 	updateCronEntries();
@@ -1661,19 +1666,31 @@ function sendTempNotification ($op, $desc, $type='normal') {
 
 //       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 function parityTuningPlusInactiveCleanup() {
-//       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-	$ret  = pctDiscardStoppedPartial();
-	$ret |= parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_SCHEDULED_FILE);
-	$ret |= parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_MANUAL_FILE);
-	$ret |= parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_AUTOMATIC_FILE);
-	$ret |= parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_HOT_FILE);
-	if (!is_file(PARITY_TUNING_PLUS_PROGRESS_FILE)) $ret |= parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_SHUTDOWN_FILE);
-	$ret |= parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_TIDY_FILE);
-	$ret |= parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_RESTART_FILE);
-    parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_MANUAL_PAUSE);
-    parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_WINDOW_PAUSE);
-	if ($ret) updateCronEntries();
-	return $ret;
+    global $var;
+    $start = $var['sbSynced'];
+    // Serialize with the final check-start ownership write. A stale idle
+    // observation must never clear a newer operation's markers.
+    $changed = pctWithStateLock(PCT_PLUS_MDCMD_LOCK, static function () use ($start) {
+        global $var, $parityTuningPlusStateValid;
+        loadVars();
+        if (!$parityTuningPlusStateValid || $var['sbSynced'] !== $start
+            || !in_array($var['mdState'], ['STARTED','STOPPED'], true)
+            || (int)$var['mdResyncPos'] !== 0 || (int)$var['mdResync'] !== 0
+            || is_file(PARITY_TUNING_PLUS_RESTART_FILE)) return false;
+        $removed = pctDiscardStoppedPartial();
+        foreach ([PARITY_TUNING_PLUS_SCHEDULED_FILE, PARITY_TUNING_PLUS_MANUAL_FILE,
+                  PARITY_TUNING_PLUS_AUTOMATIC_FILE, PARITY_TUNING_PLUS_HOT_FILE,
+                  PARITY_TUNING_PLUS_TIDY_FILE, PARITY_TUNING_PLUS_MANUAL_PAUSE,
+                  PARITY_TUNING_PLUS_WINDOW_PAUSE] as $file) {
+            $removed |= parityTuningPlusDeleteFile($file);
+        }
+        if (!is_file(PARITY_TUNING_PLUS_PROGRESS_FILE)) {
+            $removed |= parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_SHUTDOWN_FILE);
+        }
+        return $removed;
+    });
+    if ($changed) updateCronEntries();
+    return $changed;
 }
 
 //       ~~~~~~~~~~~~~~~~~~~~~
@@ -2061,6 +2078,10 @@ function parityTuningPlusPause($reason, $notifyFlag, $owner = null) {
         loadVars();
         if (!$operation || !$parityTuningPlusActive || $parityTuningPlusPaused || $operation !== pctPauseOperation($var)
             || parityTuningPlusPartial() || is_file(PARITY_TUNING_PLUS_STOPPING_FILE)) return false;
+        // Background work can require a pause on the first active observation.
+        if (!pctProgressTracksCurrentRun($var)) {
+            parityTuningPlusProgressWrite(operationTriggerType(), PARITY_TUNING_PLUS_PROGRESS_FILE, $var);
+        }
         exec(pctMdCommand('"nocheck" "PAUSE"', $var), $output, $status);
         loadVars(5);
         if ($status !== 0 || !$parityTuningPlusActive || !$parityTuningPlusPaused || $operation !== pctPauseOperation($var)) {

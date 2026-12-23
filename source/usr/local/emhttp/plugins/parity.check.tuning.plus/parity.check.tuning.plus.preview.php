@@ -23,8 +23,8 @@ if ($request !== null) {
 }
 $preview = pctSchedulePreview($candidate, $parityTuningPlusCumulative, $now);
 $native = pctNativeNextCheck($now);
-$preview['native_start'] = $native === null ? null : date('Y-m-d H:i T', $native);
+$preview['native_start'] = $native === null ? null : $now->setTimestamp($native)->format('Y-m-d H:i T');
 $preview['timezone'] = $now->getTimezone()->getName();
-foreach ($preview['events'] as &$event) $event['display'] = date('Y-m-d H:i T', $event['time']);
+foreach ($preview['events'] as &$event) $event['display'] = $now->setTimestamp($event['time'])->format('Y-m-d H:i T');
 unset($event);
 echo json_encode($preview);

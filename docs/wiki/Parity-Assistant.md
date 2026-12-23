@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.05**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
 
 Find the assistant under **Tools > Parity Check Tuning Plus**. Use it to investigate a selected range after parity/read-check problems have been reported. It does not replace a complete parity check after the underlying problem is addressed.
 
@@ -34,6 +34,8 @@ Validation is repeated before creating a running marker or invoking `mdcmd`. Inv
 The running `parity.check.tuning.plus.partial` JSON stores `startSector`, `endSector`, `correct`, `kernelStart`, and `size`. Each submission carries its own range and correction policy. The native command wrapper captures the start during serialized dispatch. Plus matches that captured start to the observed size, operation type, correction policy, and position before assigning ownership. The page disables submission on stopped arrays. The monitor uses the original stored endpoint even when saved settings change.
 
 ## Timing and interpretation
+
+On dev, Plus records the native action along with the original size, mode and bounds. The first confirmed observation checks the endpoint immediately, including when confirmation arrives late. If the position is zero but the driver still reports activity, Plus keeps monitoring until the state is consistent.
 
 Partial monitoring defaults to once per minute. The operation can pass the requested endpoint before the next observation and stop request. The selected end is not an exact physical I/O cutoff.
 

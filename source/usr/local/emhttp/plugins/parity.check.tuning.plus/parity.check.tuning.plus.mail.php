@@ -132,7 +132,7 @@ function pctMailIncrement(array $records) {
         $segments[$start] = max($segments[$start] ?? 0,$finish-$start);
     }
     if (!$running || !$segments || $finish < $first) return;
-    $report = pctReportData('increment',$last[12],(int)$last[11],$trigger,null,(int)$last[5],
+    $report = pctReportData('increment',$last[12],(int)$last[11],$trigger,null,pctProgressPeakErrors($records),
         (int)$last[10],(int)$last[9],$first,$finish,array_sum($segments),
         count($segments),pctProgressVersions($records));
     // The caller may still hold the transition, background or completion lock.

@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.05">
+<!ENTITY version "2026.12.23.06">
 <!ENTITY branch "dev">
-<!ENTITY md5 "d6b221cec665611acbf395492a4c9630">
-<!ENTITY sha256 "f8db933db2fd7853aab94409a6324c556a3c1a5318de18327de8fae07d9ffdac">
+<!ENTITY md5 "d1b7ecef807e1bb86b2096e31e26a9e9">
+<!ENTITY sha256 "0f979a194ccb9bcbdb9224778cd89c51867d3a4878474aa15461645798024c12">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,13 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.06
+
+- Keep the next scheduled pause intact during email delivery and send a report when a backup pauses newly detected work.
+- Reject restart offsets beyond recorded progress. Check the Assistant endpoint as soon as ownership is confirmed and wait for a consistent terminal state.
+- Keep matching native failures and higher error counts visible in History. Use native timestamps for elapsed time and include tracked native aborts in completion reports.
+- Handle short stepped cron ranges, preserve hidden custom settings when disabling increments and display schedule previews in server time. Check critical temperatures before scheduling.
+
 ### 2026.12.23.05
 
 - Align the Email reports dropdown arrow with the History button on the Scheduler and Plugins pages.

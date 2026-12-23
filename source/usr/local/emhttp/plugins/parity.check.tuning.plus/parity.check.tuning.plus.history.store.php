@@ -38,35 +38,64 @@ function pctStoreHistoryAnnotation($key, array $entry) {
     }
 }
 
-function pctHistoryRows($nativeFile, $annotations = null) {
+// Native rows have five to seven fields. A missing legacy action or size is
+// unknown, but an explicit mismatch cannot belong to the tracked completion.
+function pctHistoryMatchesNative(array $fields, $finish, $action, $size) {
+    if (count($fields) < 5 || count($fields) > 7 || pctHistoryTimestamp($fields[0]) !== $finish
+        || !preg_match('/^-?[0-9]+$/D', $fields[3]) || !ctype_digit($fields[4])) return false;
+    if (($fields[5] ?? '') !== '' && $fields[5] !== $action) return false;
+    $nativeSize = $fields[6] ?? '';
+    return $nativeSize === '' || $nativeSize === '0' || !$size
+        || (is_numeric($nativeSize) && (float)$nativeSize === (float)$size);
+}
+
+// A confirmed terminal result resolves an already observed pause (-4).
+// A subsequent cancellation or a native failure must remain visible.
+function pctHistoryStatus($status, $native, $alreadyObserved) {
+    if ((int)$status !== 0 || ($alreadyObserved && (int)$native === -4)) return (int)$status;
+    return (int)$native;
+}
+
+function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
     $rows = @file($nativeFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
     $annotations = $annotations ?? pctHistoryAnnotations();
     $replacements = [];
-    $undatedAction = [];
-    $replacedRows = [];
+    $byFinish = [];
+    $sources = [];
     foreach ($annotations as $entry) {
         if (!is_string($entry['row'] ?? null) || !is_int($entry['finish'] ?? null)
             || !is_string($entry['action'] ?? null)) continue;
         $key = $entry['finish'] . '|' . $entry['action'];
         $replacements[$key] = $entry['row'];
-        $undatedAction[$entry['finish']][] = $key;
-        if (is_string($entry['source'] ?? null)) $replacedRows[$entry['source']] = true;
+        $byFinish[$entry['finish']][] = $key;
+        $sources[$key] = $entry['source'] ?? null;
     }
     foreach ($rows as $index => $row) {
         $hash = hash('sha256', trim($row));
-        if (isset($replacedRows[$hash]) || !empty($annotations['hide:' . $hash]['hide'])) {
+        if (!empty($annotations['hide:' . $hash]['hide'])) {
             unset($rows[$index]);
             continue;
         }
-        $fields = explode('|', $row);
+        $fields = array_map('trim', explode('|', $row));
         if (count($fields) < 5 || count($fields) > 7) continue;
         $finish = pctHistoryTimestamp($fields[0]);
         $action = trim($fields[5] ?? '');
         $key = $finish . '|' . $action;
-        if ($action === '' && count($undatedAction[$finish] ?? []) === 1) $key = $undatedAction[$finish][0];
-        if (isset($replacements[$key])) {
-            $rows[$index] = $replacements[$key];
-            unset($replacements[$key]);
+        if ($action === '' && count($byFinish[$finish] ?? []) === 1) $key = $byFinish[$finish][0];
+        if (!isset($replacements[$key])) continue;
+        $saved = $replacements[$key];
+        $plus = explode('|', $saved);
+        if (count($plus) < 8 || count($plus) > 10) continue;
+        $size = count($plus) === 10 ? $plus[6] : null;
+        if (!pctHistoryMatchesNative($fields, $finish, $action, $size)) continue;
+        unset($rows[$index]);
+        $plus[4] = max((int)$plus[4], (int)$fields[4]);
+        $plus[3] = pctHistoryStatus($plus[3], $fields[3], $sources[$key] === $hash);
+        $merged = implode('|', $plus);
+        if ($merged !== $saved) {
+            $prior = hash('sha256', $saved);
+            $origins[hash('sha256', $merged)] = $origins[$prior] ?? $prior;
+            $replacements[$key] = $merged;
         }
     }
     $rows = array_values(array_merge($rows, $replacements));

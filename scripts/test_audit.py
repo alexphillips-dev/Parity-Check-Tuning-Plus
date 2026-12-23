@@ -1,5 +1,7 @@
 """Repository audit regressions exercising isolated copies of actual runtime code."""
 import json
+import html
+import re
 import hashlib
 import os
 from datetime import datetime
@@ -412,6 +414,24 @@ esac
         header='type|date|time|sbSynced|sbSynced2|sbSyncErrs|sbSyncExit|mdState|mdResync|mdResyncPos|mdResyncSize|mdResyncCorr|mdResyncAction|Description\n'
         (self.config/f'{PLUGIN}.progress').write_text(header+'SCHEDULED|2026 Nov 03 10:00:00|1793700000|1793700000|0|0|0|STARTED|1|100|1000|0|check P|Scheduled Non-Correcting Parity-Check|\n')
 
+    def test_restart_cannot_jump_ahead_of_stop_journal(self):
+        self.active()
+        self.disk(30)
+        self.host.simulate_kernel()
+        self.configure({'parityTuningPlusRestart':'1'})
+        self.host.command('monitor')
+        self.command_hook('stopping')
+        restart = self.marker('restart')
+        self.assertIn('mdResyncPos=100\n', restart.read_text())
+        self.native_state(mdState='STOPPED',mdResync=0,mdResyncPos=0,sbSynced2=1793700600)
+        self.command_hook('stopped')
+        self.native_state(mdState='STARTED')
+        self.command_hook('starting')
+        restart.write_text(restart.read_text().replace('mdResyncPos=100\n','mdResyncPos=900\n'))
+        self.command_hook('started')
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.assertNotEqual(json.loads(self.marker('restart-result').read_text())['outcome'],'restarted')
+
     def test_invalid_saved_restart_position_is_rejected_without_native_command(self):
         self.prepare_restart('not-a-position')
         self.host.command('started')
@@ -561,6 +581,29 @@ if sys.argv[1]=='check':
         self.host.command('cancel')
         entries = json.loads(self.marker('history.overlay').read_text())
         self.assertEqual([e['unraidVersions'] for e in entries.values() if 'row' in e],[['7.1.0','7.2.0']])
+
+    def test_late_native_outcomes_reach_history_and_export_data(self):
+        page = f'{PLUGIN}.history.php'
+        self.render(page)
+        self.disk(30)
+        self.native_state(mdState='STARTED')
+        self.host.simulate_kernel()
+        self.host.command('nocorrect')
+        self.native_state(mdResyncPos=0,mdResync=0,sbSynced2=1793703600,sbSyncExit=0)
+        self.host.command('analyze')
+        history = self.root/'boot/config/parity-checks.log'
+        saved = self.marker('history.overlay').read_bytes()
+        for status, errors, outcome in [(0,9,'errors'),(-4,0,'canceled'),(-5,2,'failed')]:
+            with self.subTest(outcome=outcome):
+                line = f'2026 Nov 03 11:00:00|3600|1000000|{status}|{errors}|check P|1000\n'
+                history.write_text(line)
+                row, = re.findall(r'data-record="([^"]+)"',self.render(page))
+                record = json.loads(html.unescape(row))
+                self.assertEqual((record['result'],record['errors'],record['status']),(outcome,errors,status))
+                self.assertEqual(record['unraidVersions'],['7.2.0'])
+                self.assertEqual(record['increments'],1)
+                self.assertEqual(history.read_text(),line)
+                self.assertEqual(self.marker('history.overlay').read_bytes(),saved)
 
     def test_versions_follow_active_segments_and_survive_history_reload(self):
         self.assertNotIn('data-record="', self.render(f'{PLUGIN}.history.php'))
@@ -1168,6 +1211,47 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         self.assertEqual(json.loads(self.marker('partial').read_text())['kernelStart'],1793700000)
         self.assertIn('Send notification: Partial parity check',self.marker('log').read_text())
 
+    def test_partial_waits_for_coherent_terminal_snapshot(self):
+        self.start_assistant()
+        marker = self.marker('partial')
+        initial = marker.read_bytes()
+        self.native_state(mdResyncPos=0, sbSynced2=1793700010, sbSyncExit=0)
+        for speed, action, size, mode in [(45000,'check P',1000,0), (0,'recon D1',1000,0),
+                                          (0,'check P',2000,0), (0,'check P',1000,1)]:
+            self.native_state(mdResync=speed,mdResyncAction=action,mdResyncSize=size,mdResyncCorr=mode)
+            self.host.command('monitor')
+            self.assertEqual(marker.read_bytes(),initial)
+            self.assertFalse(self.marker('partial-result').exists())
+        self.native_state(mdResyncAction='',mdResyncSize=0,mdResyncCorr=0)
+        self.host.command('monitor')
+        self.assertFalse(marker.exists())
+        self.assertEqual(json.loads(self.marker('partial-result').read_text())['outcome'],'finished')
+
+    def test_partial_already_at_bound_during_start(self):
+        self.disk(30)
+        self.native_state(mdState='STARTED')
+        self.host.simulate_kernel()
+        self.configure({'parityProblemPlusEndSector':'1'})
+        self.host.command('partial')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 0\nnocheck\n')
+        self.assertTrue(json.loads(self.marker('partial-result').read_text())['stopConfirmed'])
+
+    def test_partial_stops_on_first_late_confirmation(self):
+        self.disk(30)
+        self.native_state(mdState='STARTED')
+        self.host.simulate_kernel()
+        native = self.root/'usr/local/sbin/mdcmd'
+        original = native.read_text()
+        native.write_text(original.replace("var.write_text(''.join", "receipt = (''.join").replace(
+            "print(var.read_text(), end='')", "print(receipt, end='')"))
+        self.host.command('partial',expected_status=3)
+        native.write_text(original)
+        self.native_state(mdResync=1,mdResyncPos=55,mdResyncAction='check P')
+        self.host.command('monitor')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 0\nnocheck\n')
+        result = json.loads(self.marker('partial-result').read_text())
+        self.assertEqual((result['lastSector'],result['stopConfirmed']),(110,True))
+
     def test_uncorrelated_partial_never_claims_another_native_start(self):
         self.native_state(mdState='STARTED')
         self.disk(30)
@@ -1477,6 +1561,45 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         (self.root/'var/local/emhttp/var.ini').unlink()
         self.assertIn('Native array state unavailable', self.host.command('status'))
 
+    def test_short_stepped_range_supports_preview_apply_and_critical_monitoring(self):
+        self.active()
+        self.disk(60)
+        settings = dict(parityTuningPlusResumeCustom='1-2/5 * * * *',
+                        parityTuningPlusPauseCustom='3 * * * *',parityTuningPlusFrequency='1',
+                        parityTuningPlusHeatShutdown='1')
+        self.host.command('apply-settings',arguments=(json.dumps(settings),))
+        self.assertIn(settings['parityTuningPlusResumeCustom'], self.host.cfg.read_text())
+        self.assertEqual(self.host.helper('array_keys(pctCronValues("1-2/5",0,59))'),[1])
+        self.host.command('status')
+        self.host.command('monitor')
+        self.assertEqual((self.root/'shutdown-calls').read_text(),'-h -P now\n')
+
+    def test_disabled_increments_preserve_saved_custom_fields(self):
+        self.configure({'parityTuningPlusResumeCustom':'14 3 * * *'})
+        request = dict(parityTuningPlusScheduled='0',parityTuningPlusFrequency='1',
+                       parityTuningPlusResumeCustom='invalid')
+        self.host.command('apply-settings',arguments=(json.dumps(request),))
+        self.assertIn('parityTuningPlusScheduled="0"', self.host.cfg.read_text())
+        self.assertIn('14 3 * * *', self.host.cfg.read_text())
+        request['parityTuningPlusScheduled']='1'
+        self.host.command('apply-settings',expected_status=1,arguments=(json.dumps(request),))
+        self.assertIn('parityTuningPlusScheduled="0"', self.host.cfg.read_text())
+
+    def test_preview_uses_server_timezone_when_php_default_differs(self):
+        (self.root/'etc/localtime').symlink_to('/usr/share/zoneinfo/America/New_York')
+        self.host.write(self.root/'boot/config/plugins/dynamix/parity-check.cron',
+                        '12 5 * * * /usr/local/sbin/mdcmd check nocorrect\n')
+        result = subprocess.run(['php','-d','short_open_tag=1','-d','date.timezone=UTC',
+                                 str(self.host.plugin/f'{PLUGIN}.preview.php')],
+                                env=dict(os.environ,PCT_PLUS_FIXTURE=str(self.root)),
+                                text=True,capture_output=True,check=True)
+        preview = json.loads(result.stdout)
+        self.assertEqual(preview['timezone'],'America/New_York')
+        self.assertRegex(preview['native_start'], r' 05:12 E[DS]T$')
+        for event in preview['events']:
+            expected = datetime.fromtimestamp(event['time'],ZoneInfo(preview['timezone']))
+            self.assertEqual(event['display'],expected.strftime('%Y-%m-%d %H:%M %Z'))
+
     def test_schedule_preview_endpoint_uses_draft_without_saving(self):
         self.host.write(self.root/'boot/config/plugins/dynamix/parity-check.cron',
                         '# Native Scheduler\n0 0 * * * /usr/local/sbin/mdcmd check NOCORRECT\n')
@@ -1707,12 +1830,26 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         self.assertEqual(self.host.helper(code),[1,0,0])
 
 
+    def test_startup_preserves_confirmed_scheduled_check(self):
+        self.active()
+        self.disk(30)
+        self.command_hook('mdcmd','crond','check','nocorrect')
+        self.assertTrue(self.marker('scheduled').exists())
+        self.host.command('started')
+        self.assertTrue(self.marker('scheduled').exists())
+        self.assertFalse(self.marker('automatic').exists())
+
     def test_unclean_start_does_not_reclassify_rebuild_as_automatic_check(self):
         self.active();self.disk(30)
         var=self.root/'var/local/emhttp/var.ini';var.write_text(var.read_text().replace('check P','recon disk1'))
         self.host.command('started')
         self.assertFalse((self.config/f'{PLUGIN}.automatic').exists())
-
+        self.marker('automatic').touch()
+        self.host.command('started')
+        self.assertFalse(self.marker('automatic').exists())
+        self.native_state(mdResyncAction='check P')
+        self.host.command('started')
+        self.assertTrue(self.marker('automatic').exists())
 
     def test_temperature_inheritance_and_disabled_limit_boundaries(self):
         module=json.dumps(str(self.host.plugin/f'{PLUGIN}.temperature.php'))

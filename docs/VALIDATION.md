@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.06
+
+All 258 tests passed on Linux under WSL without skips. The first full run exposed a rebuild misclassified at startup and a partial-state fixture that lacked the new action field. After both corrections, a further startup regression confirmed that an explicitly scheduled check keeps its identity. Synthetic cases also covered delayed SMTP delivery overlapping a new check, restart checkpoints, late native results, partial endpoints, schedule parsing and critical temperature handling.
+
+Chromium passed 226 page and route cases, 945 grid layouts and 16 History layouts. The settings tests include disabling the last increment type with an invalid custom expression, then re-enabling it. Windows and Linux produced identical manifests, archive and checksum files.
+
+The tests used simulated array operations and local SMTP. Physical arrays, real shutdowns, live Unraid rendering and external inbox delivery remain unverified.
+
 ## Development release 2026.12.23.05
 
 The new alignment test failed against the previous centered heading. Chromium then passed 226 route cases, 945 layout cases and 16 History layouts. The test compares the open and closed Email reports disclosure with the History button on Scheduler and Plugins at 1920, 1280 and 390 pixels in all 42 locales and three aliases. Additional checks at 769 and 768 pixels confirmed matching edges in English and Arabic.

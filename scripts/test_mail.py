@@ -1,5 +1,6 @@
 """Send the actual plugin MIME payload only to a loopback TLS listener."""
 import base64
+import concurrent.futures
 from email import policy
 from email.parser import BytesParser
 import json
@@ -272,6 +273,98 @@ class Mail(unittest.TestCase):
         a.native_state(mdResyncPos=400)
         a.host.command('pause')
         self.message(1, 'increment', 'INCREMENT PAUSED')
+
+    def test_slow_completion_preserves_next_scheduled_pause(self):
+        a = self.a
+        self.post('save','saved',events='completion')
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=1793703600,sbSyncExit=0)
+        entered, release = threading.Event(), threading.Event()
+
+        class Hold(Receiver):
+            def handle(self):
+                entered.set()
+                release.wait(5)
+                super().handle()
+
+        self.server.RequestHandlerClass = Hold
+        with concurrent.futures.ThreadPoolExecutor(1) as pool:
+            prior = pool.submit(a.host.command,'monitor')
+            try:
+                self.assertTrue(entered.wait(4))
+                a.native_state(mdResyncPos=1,mdResync=1,sbSynced=1793704000,sbSynced2=0)
+                a.command_hook('mdcmd','crond','check','nocorrect',previous=1793700000)
+                self.assertTrue(a.marker('scheduled').exists())
+            finally:
+                release.set()
+            prior.result()
+        self.message(1,'completion','COMPLETED')
+        self.assertTrue(a.marker('scheduled').exists())
+        self.assertEqual(json.loads(a.host.command('status',arguments=('--json',)))['trigger'],'SCHEDULED')
+        (a.root/'etc/localtime').symlink_to('/usr/share/zoneinfo/UTC')
+        minute = int(time.time()) // 60 % 60
+        a.configure({'parityTuningPlusFrequency':'1','parityTuningPlusPauseCustom':f'{minute} * * * *',
+                     'parityTuningPlusResumeCustom':f'{(minute+30)%60} * * * *'})
+        a.host.command('config')
+        a.command_hook('pause')
+        self.assertTrue(a.marker('window-pause').exists())
+        self.assertTrue((a.root/'mdcmd-calls').read_text().endswith('nocheck PAUSE\n'))
+
+    def test_backup_at_first_observation_sends_one_increment(self):
+        a = self.a
+        self.post('save','saved')
+        a.native_state(mdResyncPos=100,mdResync=1,mdResyncAction='recon D1')
+        a.backup_task()
+        a.host.command('monitor')
+        a.host.command('monitor')
+        self.assertEqual((a.root/'mdcmd-calls').read_text(),'nocheck PAUSE\n')
+        self.message(1,'increment','INCREMENT PAUSED')
+        self.assertIn('AUTOMATIC|',a.marker('progress').read_text())
+
+    def test_native_abort_is_a_reportable_failure(self):
+        a = self.a
+        self.post('save','saved')
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=1793703600,sbSyncExit=-5,sbSyncErrs=1)
+        a.host.command('analyze')
+        a.host.command('analyze')
+        self.message(1,'completion','FAILED')
+        self.assertIn('|-5|1|check P|',a.host.history_rows()[0])
+        self.assertFalse(a.marker('progress').exists())
+
+    def test_elapsed_and_error_peak_survive_late_observation_and_counter_reset(self):
+        a = self.a
+        self.post('save','saved')
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=500,sbSyncErrs=7)
+        a.host.command('pause')
+        native = a.root/'usr/local/sbin/mdcmd'
+        native.write_text(native.read_text().replace("int(state['sbSynced'])+300","int(state['sbSynced'])+900"))
+        a.host.command('resume')
+        a.native_state(mdResyncPos=750,sbSyncErrs=2)
+        a.host.command('pause')
+        increment, _, _ = self.message(2,'increment','INCREMENT PAUSED')
+        a.host.command('resume')
+        progress = a.marker('progress')
+        rows = progress.read_text().splitlines()
+        for i, row in enumerate(rows):
+            if row.startswith('RESUME|'):
+                fields = row.split('|')
+                at = int(fields[3])+30
+                fields[1:3] = [time.strftime('%Y %b %d %H:%M:%S',time.gmtime(at)),str(at)]
+                rows[i] = '|'.join(fields)
+        progress.write_text('\n'.join(rows)+'\n')
+        a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=1793703600,sbSyncExit=0,sbSyncErrs=2)
+        a.host.command('analyze')
+        text, _, pdf = self.message(3,'completion','COMPLETED WITH ERRORS')
+        record = a.host.history_rows()[0].split('|')
+        self.assertEqual((record[1],record[-3],record[-2]),('3000','3600','3'))
+        self.assertEqual(record[4],'7')
+        self.assertIn('Errors  7',increment)
+        self.assertIn('Errors  7',text)
+        self.assertIn('Elapsed Time  01:00:00',text)
+        self.assertIn(b'01:00:00',pdf)
+        self.assertIn('finished (7 errors): Elapsed Time 1 hr, Runtime 50 min',a.marker('log').read_text())
 
     def test_observed_pause_then_completion_exactly_once(self):
         a = self.a

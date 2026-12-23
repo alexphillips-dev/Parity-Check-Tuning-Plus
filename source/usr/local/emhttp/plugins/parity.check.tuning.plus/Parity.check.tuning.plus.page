@@ -183,10 +183,13 @@ function normalizedCron(value) {
     return fields.join(' ');
 }
 
+function plusIncrementsEnabled(form) {
+    return ['Manual','Scheduled','Automatic','Clear','Recon'].some(key=>form['parityTuningPlus'+key].value==='1');
+}
+
 function checkCustomOptions(form, showDialog = true) {
-    const increments = ['Manual','Scheduled','Automatic','Clear','Recon'].some(key=>form['parityTuningPlus'+key].value==='1');
     const apply = form.elements['#apply'];
-    if (!increments) {
+    if (!plusIncrementsEnabled(form)) {
         apply.disabled = false;
         return true;
     }
@@ -315,7 +318,12 @@ function parityTuningPlusHistory() {
 }
 
 function parityTuningPlusSettings(form) {
-    return Object.fromEntries(Array.from(new FormData(form)).filter(([name]) => name.startsWith('parityTuningPlus')));
+    const settings = Object.fromEntries(Array.from(new FormData(form)).filter(([name]) => name.startsWith('parityTuningPlus')));
+    if (!plusIncrementsEnabled(form)) {
+        delete settings.parityTuningPlusResumeCustom;
+        delete settings.parityTuningPlusPauseCustom;
+    }
+    return settings;
 }
 
 async function previewParityTuningPlus(form) {

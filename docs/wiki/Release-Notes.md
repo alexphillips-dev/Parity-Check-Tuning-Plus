@@ -1,6 +1,14 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.05**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.06**
+
+## 2026.12.23.06 development
+
+A new scheduled check keeps its pause policy while the previous [email report](Background-Tasks-and-Notifications#email-reports-on-dev) is in transit. Plus captures the first increment when a backup or mover immediately pauses work. Reports retain higher observed error counts and use the same elapsed time as History.
+
+Restart rejects positions beyond the saved progress checkpoint. The [Assistant](Parity-Assistant) checks the endpoint on the first confirmed observation and waits for consistent finish information. [History](Parity-History) keeps unrelated records separate and reflects late native errors, cancellations and failures.
+
+Short stepped ranges work in [custom schedules](Scheduling). Turning off all increments preserves saved custom expressions. Preview uses server time. Critical temperature checks run before schedule processing.
 
 ## 2026.12.23.05 development
 

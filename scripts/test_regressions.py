@@ -175,6 +175,7 @@ class Regressions(unittest.TestCase):
         function pctLoadConfig(){return [];}
         function pctResumeAllowed($explicit,$owner){return $explicit;}
         function parityTuningPlusPartial(){return false;}
+        function pctProgressTracksCurrentRun($state){return true;}
         function parityTuningPlusProgressWrite($type){}
         function parityTuningPlusLoggerTesting($s){}
         function parityTuningPlusDeleteFile($p){}
