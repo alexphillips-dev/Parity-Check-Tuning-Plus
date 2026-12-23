@@ -63,13 +63,42 @@ async function main() {
         continue;
       }
       assert.equal(await page.locator('[name="parityTuningPlusDocker"],[name="parityTuningPlusContainers"]').count(), 0, 'Retired Docker controls must not be rendered');
-      await page.locator('#pct-mail summary').click();
+      const mail = page.locator('#pct-mail');
+      const summary = mail.locator('summary');
+      await summary.focus();
+      await summary.press('Enter');
+      assert.ok(await mail.locator('form').isVisible(), 'Email settings open with the keyboard');
       for (const width of [1920, 1280, 390]) {
         await page.setViewportSize({width, height:900});
-        assert.ok(await page.locator('#pct-mail').evaluate(panel=>
-          panel.scrollWidth<=panel.clientWidth+1 && getComputedStyle(panel.querySelector('select')).appearance==='auto'
-            && [...panel.querySelectorAll('input,select,button')].every(el=>
-            el.offsetWidth>0 && el.offsetHeight>=32)),item.locale+' SMTP panel at '+width);
+        const errors = await mail.evaluate(panel => {
+          const errors = [];
+          const settings = document.getElementById('parityTuningPlusPage');
+          const history = settings.querySelector('#showHistory');
+          const summary = panel.querySelector('summary');
+          const heading = summary.getBoundingClientRect();
+          const bounds = settings.getBoundingClientRect();
+          const column = history.closest('dd').getBoundingClientRect();
+          if (heading.top < column.bottom || settings.contains(panel)) errors.push('Placement below History');
+          if (getComputedStyle(summary).textAlign !== 'center' ||
+              Math.abs(heading.left + heading.right - bounds.left - bounds.right) > 2) errors.push('Heading alignment');
+          if (panel.scrollWidth > panel.clientWidth + 1) errors.push('Horizontal overflow');
+          const select = settings.querySelector('[name=parityTuningPlusLogging]');
+          if (getComputedStyle(panel.querySelector('select')).appearance !== getComputedStyle(select).appearance)
+            errors.push('Native dropdown appearance');
+          for (const el of panel.querySelectorAll('input,select,button')) {
+            const field = el.getBoundingClientRect();
+            if (field.width <= 0 || field.height < 32) errors.push('Control size: ' + el.name);
+            const cell = el.closest('dd').getBoundingClientRect();
+            if (Math.abs(cell.left - column.left) > 1 || Math.abs(cell.right - column.right) > 1)
+              errors.push('History column: ' + el.name);
+            if (el.tagName === 'BUTTON') continue;
+            const label = el.labels[0].closest('dt').getBoundingClientRect();
+            if (innerWidth > 768 ? Math.abs(field.top - label.top) > 16 : field.top < label.bottom)
+              errors.push('Label placement: ' + el.name);
+          }
+          return errors;
+        });
+        assert.deepEqual(errors, [], item.locale+'/'+item.kind+' SMTP panel at '+width);
         for (const frequency of ['0', '2', '1']) {
           await page.evaluate(frequency => {
             const form = document.getElementById('parityTuningPlusPage');

@@ -403,8 +403,6 @@ $(function() {
   </details>
 </details>
 
-<?php require PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.mail.view.php'; ?>
-
 <form   class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>" markdown = "1" 
         id       = "parityTuningPlusPage"
         method   = "POST" 
@@ -761,7 +759,8 @@ $(function() {
 
 <?endif;?>
 
+</form>
+
+<?php require PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.mail.view.php'; ?>
 
 <span style="float:right"><?=pctEscape($parityTuningPlusVersion)?></span>
-
-</form>

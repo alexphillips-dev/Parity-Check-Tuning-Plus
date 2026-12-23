@@ -11,62 +11,74 @@ unset($pctMail['password']);
 $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increment'=>pctT('At each increment pause'),
                   'both'=>pctT('On completion and at each increment pause')];
 ?>
-<details id="pct-mail" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
 <style>
-#pct-mail {max-width:760px; margin-block:12px 18px; border:1px solid var(--border-color,#8886);
-  border-radius:7px; text-align:start; overflow-wrap:anywhere; font:14px/1.45 system-ui,sans-serif}
-#pct-mail * {box-sizing:border-box; min-width:0}
-#pct-mail summary {cursor:pointer; padding:12px 15px; font-weight:600; border-inline-start:4px solid var(--brand-orange,#eb681f)}
-#pct-mail summary small {margin-inline-start:8px; font-weight:400}
-#pct-mail form {margin:0; padding:0 16px 14px; display:block; width:auto}
-#pct-mail .pct-fields {display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
-#pct-mail label {display:grid; gap:4px; align-content:end; width:auto; margin:0; text-align:start; font:inherit}
-#pct-mail :is(input,select,button) {float:none; border:1px solid var(--border-color,#8888); border-radius:5px;
-  font:inherit; text-transform:none; letter-spacing:normal; color:inherit; background:var(--mild-background-color,transparent);
-  margin:0; width:100%; min-height:36px; height:auto; padding:6px 9px; max-width:100%; box-shadow:none}
+#pct-mail {overflow-wrap:anywhere}
+#pct-mail summary {cursor:pointer; text-align:center; padding-block:1rem; font-weight:600}
+#pct-mail summary small {margin-inline-start:.5rem; font-weight:400}
+#pct-mail :is(dt,dd) {min-width:0}
 #pct-mail input {direction:ltr}
-#pct-mail select {appearance:auto}
-#pct-mail .pct-actions {display:flex; gap:8px; flex-wrap:wrap; align-items:center}
-#pct-mail button {cursor:pointer; width:auto; white-space:normal; font-weight:600}
-#pct-mail button[type=submit] {background:#a74113; border-color:#a74113; color:white}
-#pct-mail button:disabled {cursor:default; opacity:.5}
+#pct-mail :is(input,select,button) {min-height:32px}
+#pct-mail .input-instructions {max-width:65ch}
+#pct-mail button {white-space:normal; max-width:100%; overflow-wrap:anywhere}
 #pct-mail :is(button,input,select,summary):focus-visible {outline:2px solid var(--brand-orange,#eb681f); outline-offset:2px}
-#pct-mail p {margin:8px 0 14px; font:inherit; white-space:normal}
-#pct-mail [role=status]:not(:empty) {display:block; margin-block-start:12px; font-weight:600}
 </style>
+<details id="pct-mail" class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
 <summary><?=pctH('Email reports')?> · SMTP <small><?=$pctConfigured ? pctH('Configured').' · '.pctEscape($pctMailEvents[$pctMail['events']]) : pctH('Off')?></small></summary>
 <form id="pct-mail-settings" method="post" action="/plugins/parity.check.tuning.plus/parity.check.tuning.plus.smtp.php" autocomplete="off">
-  <p><?=pctH('Send an HTML email with a PDF report. Save these settings separately before sending a test.')?></p>
-  <div class="pct-fields">
-    <label><?=pctH('Send reports')?>
-      <select name="events">
+  <dl>
+    <dt><label for="pct-mail-events"><?=pctH('Send reports')?>:</label></dt>
+    <dd>
+      <select aria-describedby="pct-mail-events-hint" id="pct-mail-events" name="events">
         <?php foreach ($pctMailEvents as $value=>$label): ?>
         <option value="<?=$value?>" <?=$pctMail['events']===$value ? 'selected' : ''?>><?=pctEscape($label)?></option>
         <?php endforeach; ?>
       </select>
-    </label>
-    <label><?=pctH('Connection security')?>
-      <select name="security" dir="ltr">
+      <p class="input-instructions" id="pct-mail-events-hint"><?=pctH('Send an HTML email with a PDF report. Save these settings separately before sending a test.')?></p>
+    </dd>
+    <dt><label for="pct-mail-security"><?=pctH('Connection security')?>:</label></dt>
+    <dd>
+      <select id="pct-mail-security" name="security" dir="ltr">
         <option value="starttls" <?=$pctMail['security']==='starttls' ? 'selected' : ''?>>STARTTLS · 587</option>
         <option value="tls" <?=$pctMail['security']==='tls' ? 'selected' : ''?>>TLS · 465</option>
       </select>
-    </label>
-    <label><?=pctH('SMTP server')?><input name="host" value="<?=pctEscape($pctMail['host'])?>" required maxlength="253" placeholder="smtp.example.com" spellcheck="false"></label>
-    <label><?=pctH('Port')?><input name="port" type="number" value="<?=pctEscape($pctMail['port'])?>" min="1" max="65535" required></label>
-    <label><?=pctH('Username')?><input name="username" value="<?=pctEscape($pctMail['username'])?>" maxlength="512" spellcheck="false"></label>
-    <label><?=pctH('Password or app password')?><input name="password" type="password" autocomplete="new-password" maxlength="512"
-      placeholder="<?=$pctHasSecret ? pctH('Leave blank to keep the saved password') : ''?>"></label>
-    <label><?=pctH('Sender email')?><input name="from" type="email" value="<?=pctEscape($pctMail['from'])?>" maxlength="254" required></label>
-    <label><?=pctH('Recipient email')?><input name="to" type="email" value="<?=pctEscape($pctMail['to'])?>" maxlength="254" required></label>
-  </div>
-  <p><?=pctH('Use an app password when available. Credentials are stored on the boot device. Protect your flash backups.')?>
-  <?=pctH('Re-enter the password if the server, port, security or username changes. Leave both login fields empty for a relay without authentication.')?></p>
-  <div class="pct-actions">
-    <button type="submit"><?=pctH('Save email settings')?></button>
-    <button type="button" data-test-mail <?=$pctConfigured ? '' : 'disabled'?>><?=pctH('Send test email')?></button>
-    <button type="button" data-remove-mail <?=is_file(PARITY_TUNING_PLUS_FILE_PREFIX.'smtp.json') ? '' : 'disabled'?>><?=pctH('Remove email settings')?></button>
-  </div>
-  <div role="status" aria-live="polite"></div>
+    </dd>
+    <dt><label for="pct-mail-host"><?=pctH('SMTP server')?>:</label></dt>
+    <dd>
+      <input type="text" id="pct-mail-host" name="host" value="<?=pctEscape($pctMail['host'])?>" required maxlength="253" placeholder="smtp.example.com" spellcheck="false">
+    </dd>
+    <dt><label for="pct-mail-port"><?=pctH('Port')?>:</label></dt>
+    <dd>
+      <input class="narrow" id="pct-mail-port" name="port" type="number" value="<?=pctEscape($pctMail['port'])?>" min="1" max="65535" required>
+    </dd>
+    <dt><label for="pct-mail-username"><?=pctH('Username')?>:</label></dt>
+    <dd>
+      <input type="text" id="pct-mail-username" name="username" value="<?=pctEscape($pctMail['username'])?>" maxlength="512" spellcheck="false">
+    </dd>
+    <dt><label for="pct-mail-password"><?=pctH('Password or app password')?>:</label></dt>
+    <dd>
+      <input aria-describedby="pct-mail-password-hint" id="pct-mail-password" name="password" type="password" autocomplete="new-password" maxlength="512"
+      placeholder="<?=$pctHasSecret ? pctH('Leave blank to keep the saved password') : ''?>">
+      <p class="input-instructions" id="pct-mail-password-hint"><?=pctH('Use an app password when available. Credentials are stored on the boot device. Protect your flash backups.')?>
+        <?=pctH('Re-enter the password if the server, port, security or username changes. Leave both login fields empty for a relay without authentication.')?></p>
+    </dd>
+    <dt><label for="pct-mail-from"><?=pctH('Sender email')?>:</label></dt>
+    <dd>
+      <input id="pct-mail-from" name="from" type="email" value="<?=pctEscape($pctMail['from'])?>" maxlength="254" required>
+    </dd>
+    <dt><label for="pct-mail-to"><?=pctH('Recipient email')?>:</label></dt>
+    <dd>
+      <input id="pct-mail-to" name="to" type="email" value="<?=pctEscape($pctMail['to'])?>" maxlength="254" required>
+    </dd>
+    <dt aria-hidden="true"></dt>
+    <dd>
+      <span class="buttons-spaced">
+        <button type="submit"><?=pctH('Save email settings')?></button>
+        <button type="button" data-test-mail <?=$pctConfigured ? '' : 'disabled'?>><?=pctH('Send test email')?></button>
+        <button type="button" data-remove-mail <?=is_file(PARITY_TUNING_PLUS_FILE_PREFIX.'smtp.json') ? '' : 'disabled'?>><?=pctH('Remove email settings')?></button>
+      </span>
+      <div role="status" aria-live="polite"></div>
+    </dd>
+  </dl>
 </form>
 <script>
 (function () {

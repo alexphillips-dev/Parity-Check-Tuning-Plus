@@ -1,6 +1,10 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.03**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.04**
+
+## 2026.12.23.04 development
+
+Find [Email reports](Background-Tasks-and-Notifications#email-reports-on-dev) below History. The centered dropdown uses Scheduler's responsive field layout. Saved settings and delivery behavior are unchanged.
 
 ## 2026.12.23.03 development
 

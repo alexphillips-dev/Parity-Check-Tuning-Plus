@@ -1,5 +1,11 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.04
+
+Chromium passed 226 page and route cases, 945 native grid layouts and 16 History layouts. The Scheduler and Plugins fixtures checked keyboard expansion below History, centered heading, aligned controls, dropdown appearance and label placement at 1920, 1280 and 390 pixels across 42 locales and three aliases. A separate synthetic render confirmed the email form remains available without a History button.
+
+All 38 focused Linux installation, channel and SMTP tests passed without skips. Windows and Linux produced identical distribution files. Live Unraid rendering remains unverified.
+
 ## Development release 2026.12.23.03
 
 All 243 Linux/WSL tests passed without skips, including five SMTP regressions. The tests ran the PHP endpoint, curl and CLI against temporary state and a loopback SMTP receiver. They verified CSRF rejection, credential retention and removal, STARTTLS, implicit TLS, authentication rejection, certificate mismatch, MIME parts, PDF references and report values. Simulated operations covered event choices, duplicate pauses, partial exclusion, cancellation, delayed History persistence, errors and SMTP failure alongside native notifications.
