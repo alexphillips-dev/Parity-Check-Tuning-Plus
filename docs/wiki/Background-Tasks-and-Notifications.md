@@ -1,12 +1,12 @@
 # Background tasks and notifications
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.08**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.09**
 
 ## Email reports on dev
 
 1. Use HTTPS to open **Settings → Scheduler → Parity Check Tuning Plus**. Expand **Email reports** at the bottom, below **History** when available. You can leave automatic delivery **Off** while testing.
 2. Enter the SMTP host and select required STARTTLS (usually port 587) or implicit TLS (usually 465). Custom ports are supported. Use a trusted certificate matching the host. Enter your username and an app password, or leave both empty for a relay that accepts unauthenticated mail over TLS.
-3. Enter one sender and one recipient. Select **Save email settings** and wait for confirmation. Saving sends no mail. Select **Send test email** once it becomes available. Check the inbox for a labeled sample with an English PDF. This test uses saved values and starts no array operation.
+3. Enter one sender and one recipient. The buttons and messages are centered below the recipient field. Select **Save email settings** and wait for confirmation. Saving sends no mail. Select **Send test email** once it becomes available. Check the inbox for a labeled sample with an English PDF. This test uses saved values and starts no array operation.
 4. Select a delivery schedule and save again. A blank password keeps the existing secret for the same server, port, security mode and username. **Off** retains the configuration. **Remove email settings** deletes it. The password is recoverable from the boot device. Keep flash backups private.
 
 **On completion** sends the result after Plus saves a tracked operation to History, including cancellations and recorded failures. **At each increment pause** sends cumulative progress when Plus observes a running segment become paused, including manual pauses. **Both** enables both events. Resume, restart bookkeeping and partial Assistant checks do not trigger separate reports. Native Unraid notifications remain independent and can arrive alongside these emails.

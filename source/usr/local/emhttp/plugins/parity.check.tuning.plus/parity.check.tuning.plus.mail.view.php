@@ -16,14 +16,22 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
 #pct-mail summary {cursor:pointer; text-align:start; list-style-position:inside; padding-block:1rem; font-weight:600}
 /* Match the native History row's label column and gap without indenting the expanded form. */
 @media (min-width:769px) {
+  #pct-mail {--pct-mail-field:400px}
   #pct-mail summary {margin-inline-start:calc(35% + 2rem)}
 }
+.content--non-responsive #pct-mail {--pct-mail-field:400px}
 .content--non-responsive #pct-mail summary {margin-inline-start:calc(35% + 2rem)}
 #pct-mail summary small {margin-inline-start:.5rem; font-weight:400}
 #pct-mail :is(dt,dd) {min-width:0}
 #pct-mail input {direction:ltr}
 #pct-mail :is(input,select,button) {min-height:32px}
 #pct-mail .input-instructions {max-width:65ch}
+/* Center the footer on the native 400px field. Allow up to 100px on either side for long labels. */
+#pct-mail .pct-mail-footer {
+  --field-width:var(--pct-mail-field,100%);
+  width:min(100%,var(--field-width) + 200px);
+  margin-inline-start:clamp(-100px,(var(--field-width) - 100%) / 2,0px);
+}
 #pct-mail .buttons-spaced {display:flex; flex-wrap:wrap; justify-content:center; gap:1.2rem; margin-block-start:1.5rem}
 #pct-mail [role=status] {text-align:center; margin-block-start:.75rem}
 #pct-mail button {margin:0; white-space:normal; max-width:100%; overflow-wrap:anywhere}
@@ -75,14 +83,16 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
     <dt><label for="pct-mail-to"><?=pctH('Recipient email')?>:</label></dt>
     <dd>
       <input id="pct-mail-to" name="to" type="email" value="<?=pctEscape($pctMail['to'])?>" maxlength="254" required>
+      <div class="pct-mail-footer">
+        <span class="buttons-spaced">
+          <button type="submit"><?=pctH('Save email settings')?></button>
+          <button type="button" data-test-mail <?=$pctConfigured ? '' : 'disabled'?>><?=pctH('Send test email')?></button>
+          <button type="button" data-remove-mail <?=is_file(PARITY_TUNING_PLUS_FILE_PREFIX.'smtp.json') ? '' : 'disabled'?>><?=pctH('Remove email settings')?></button>
+        </span>
+        <div role="status" aria-live="polite"></div>
+      </div>
     </dd>
   </dl>
-  <span class="buttons-spaced">
-    <button type="submit"><?=pctH('Save email settings')?></button>
-    <button type="button" data-test-mail <?=$pctConfigured ? '' : 'disabled'?>><?=pctH('Send test email')?></button>
-    <button type="button" data-remove-mail <?=is_file(PARITY_TUNING_PLUS_FILE_PREFIX.'smtp.json') ? '' : 'disabled'?>><?=pctH('Remove email settings')?></button>
-  </span>
-  <div role="status" aria-live="polite"></div>
 </form>
 <script>
 (function () {

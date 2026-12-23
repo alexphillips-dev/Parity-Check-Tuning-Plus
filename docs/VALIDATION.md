@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.09
+
+The earlier layout check used the center of the panel. Measuring from the recipient field exposed the offset in both the button row and the feedback. The revised check covers each wrapped row, the message and the neighboring sender field.
+
+Chromium passed 975 native grid layouts, 228 route cases and 16 History layouts. A separate browser run saved settings through the isolated Unraid POST guard, reloaded the page, sent a sample to a local TLS server and removed the settings. The buttons and success message were within 0.01 CSS pixel of the field center across seven widths from 320 to 1920 pixels in that English fixture.
+
+All 277 Linux tests passed under WSL with no skips. Windows and Linux produced identical distribution files. The checks used simulated host state. Live Unraid themes, external providers and inbox delivery remain unverified.
+
 ## Development release 2026.12.23.08
 
 The previous SMTP endpoint returned HTTP 403 on Save after the Unraid 7.4.1 POST validation block removed the form token. The new regression executes the pinned validation block against isolated state before dispatching to the plugin. Save, reload, test delivery and removal passed. Missing or incorrect tokens were rejected. All 277 Linux tests passed under WSL with no skips.

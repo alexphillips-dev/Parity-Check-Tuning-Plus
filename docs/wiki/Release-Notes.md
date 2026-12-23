@@ -1,6 +1,10 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.08**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.09**
+
+## 2026.12.23.09 development
+
+The [email settings](Background-Tasks-and-Notifications#email-reports-on-dev) buttons and feedback now line up with the center of the recipient field, including when buttons wrap. Hard-refresh the webGUI after updating.
 
 ## 2026.12.23.08 development
 

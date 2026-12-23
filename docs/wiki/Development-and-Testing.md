@@ -1,6 +1,6 @@
 # Development and testing
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.08**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.09**
 
 Inspect intended files, callers, state owners, and tests before editing. Work/publish on `dev` unless another action is explicitly authorized. Local agent instructions and workspace configuration are not public repository inputs.
 
@@ -55,7 +55,7 @@ npm run test:ui
 
 The 228 cases include two saved-preference scenarios with missing backup support and native cumulative mode. They cover 42 canonical locales and three aliases across Settings, Plugins, assistant, popup and history routes, with an additional stopped-array case. Settings, Assistant and History receive mobile overflow checks. The History dialog tests inject the fragment into the native-style container at four widths in four locales and check filtering, sorting, paging, native close and Done controls, browser storage, keyboard expansion, legacy downloads and SVG charts. Actual Unraid Markdown/translation parsers reproduce translation-before-evaluation order. An unrelated Scheduler Apply control is a negative control.
 
-The additional `tests/settings-layout.cjs` matrix uses the official native stylesheet recorded in the fixture registry. Its 945 layout cases cover Scheduler, Plugins, and Assistant routes, all 45 locale codes, widths 1920/1280/390, and daily/weekly/custom schedules. Optional backup, temperature, critical-temperature, and background fields are exercised; disabled groups, expanded help, unrelated native controls, and a malformed-row negative control are checked. Browser assertions require the retired Docker controls/help to be absent and retain positive cases for native history dialog fallback, active Assistant controls/refresh scheduling, and popup behavior.
+The additional `tests/settings-layout.cjs` matrix uses the official native stylesheet recorded in the fixture registry. Its 975 layout cases cover Scheduler, Plugins, and Assistant routes, all 45 locale codes, widths 1920/1280/390, and daily/weekly/custom schedules. English settings also run at 1000, 810, 769, 768 and 320 pixels. The tests compare each row of email buttons and the status message with the center of the recipient field. Optional backup, temperature, critical-temperature, and background fields are exercised; disabled groups, expanded help, unrelated native controls, and a malformed-row negative control are checked. Browser assertions require the retired Docker controls/help to be absent and retain positive cases for native history dialog fallback, active Assistant controls/refresh scheduling, and popup behavior.
 
 ## Runtime reference review
 

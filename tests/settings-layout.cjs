@@ -76,14 +76,15 @@ async function main() {
         });
         assert.ok(aligned, item.locale+'/'+item.kind+' SMTP disclosure aligned with History at '+width);
       };
-      for (const width of [1920, 1280, 390]) {
+      const widths = item.locale === 'en_US' ? [1920, 1280, 1000, 810, 769, 768, 390, 320] : [1920, 1280, 390];
+      for (const width of widths) {
         await page.setViewportSize({width, height:900});
         await checkHeading(width);
         await summary.focus();
         await summary.press('Enter');
         assert.ok(await mail.locator('form').isVisible(), 'Email settings open with the keyboard');
         await checkHeading(width);
-        const errors = await mail.evaluate(panel => {
+        const errors = await mail.evaluate((panel, locale) => {
           const errors = [];
           const settings = document.getElementById('parityTuningPlusPage');
           const history = settings.querySelector('#showHistory');
@@ -106,28 +107,45 @@ async function main() {
             if (innerWidth > 768 ? Math.abs(field.top - label.top) > 16 : field.top < label.bottom)
               errors.push('Label placement: ' + el.name);
           }
-          const center = panel.getBoundingClientRect().left + panel.getBoundingClientRect().width / 2;
+          const recipient = panel.querySelector('#pct-mail-to').getBoundingClientRect();
+          const sender = panel.querySelector('#pct-mail-from').getBoundingClientRect();
+          if (Math.abs(recipient.left - sender.left) > 1 || Math.abs(recipient.right - sender.right) > 1)
+            errors.push('Recipient and sender fields misaligned');
+          const center = (recipient.left + recipient.right) / 2;
           const lines = new Map();
           for (const button of panel.querySelectorAll('button')) {
             const box = button.getBoundingClientRect();
+            if (box.top < recipient.bottom) errors.push('Action above recipient field');
             const line = lines.get(box.top) || [];
             line.push(box);
             lines.set(box.top, line);
           }
+          if (locale === 'en_US' && innerWidth >= 1000 && lines.size !== 1)
+            errors.push('English desktop actions wrapped');
           for (const line of lines.values()) {
             const left = Math.min(...line.map(box => box.left));
             const right = Math.max(...line.map(box => box.right));
-            if (Math.abs((left + right) / 2 - center) > 1) errors.push('Action row not centered');
+            if (Math.abs((left + right) / 2 - center) > 1) errors.push('Action row off recipient center');
           }
           const status = panel.querySelector('[role=status]');
           status.textContent = 'HTTP 403';
           const bounds = status.getBoundingClientRect();
           if (getComputedStyle(status).textAlign !== 'center' || Math.abs((bounds.left + bounds.right) / 2 - center) > 1)
-            errors.push('Feedback not centered');
+            errors.push('Feedback off recipient center');
           status.textContent = '';
           return errors;
-        });
+        }, item.locale);
         assert.deepEqual(errors, [], item.locale+'/'+item.kind+' SMTP panel at '+width);
+        if (width === 768) {
+          const offset = await mail.evaluate(panel => {
+            document.body.classList.add('content--non-responsive');
+            const field = panel.querySelector('#pct-mail-to').getBoundingClientRect();
+            const footer = panel.querySelector('.buttons-spaced').getBoundingClientRect();
+            document.body.classList.remove('content--non-responsive');
+            return Math.abs((field.left + field.right - footer.left - footer.right) / 2);
+          });
+          assert.ok(offset <= 1, 'Fixed desktop layout on a narrow screen');
+        }
         for (const frequency of ['0', '2', '1']) {
           await page.evaluate(frequency => {
             const form = document.getElementById('parityTuningPlusPage');

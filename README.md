@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.08`
+**Development release:** `2026.12.23.09`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -18,7 +18,9 @@ The `2026.11.04.05` metadata update connects the plugin manager's **Support Thre
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
 
-The [2026.12.23.08 development release](docs/releases/2026.12.23.08.md) restores saving, testing and removing email settings after Unraid checks the session token. It centers the email buttons and feedback on desktop and mobile.
+The [2026.12.23.09 development release](docs/releases/2026.12.23.09.md) centers the buttons and status messages under the recipient field in [Email reports](#email-reports-on-dev).
+
+The [2026.12.23.08 development release](docs/releases/2026.12.23.08.md) restores saving, testing and removing email settings after Unraid checks the session token.
 
 The [2026.12.23.07 development release](docs/releases/2026.12.23.07.md) protects bounded Assistant checks after native resumes, verifies restart and shutdown decisions, and corrects increment timing, History, status and schedule validation.
 
