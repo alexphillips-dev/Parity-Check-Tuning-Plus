@@ -1,0 +1,305 @@
+"""Send the actual plugin MIME payload only to a loopback TLS listener."""
+import base64
+from email import policy
+from email.parser import BytesParser
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import socket
+import socketserver
+import ssl
+import subprocess
+import threading
+import time
+import unittest
+from unittest.mock import patch
+import urllib.error
+import urllib.parse
+import urllib.request
+
+import test_audit
+from build_package import PLUGIN
+
+
+class Receiver(socketserver.BaseRequestHandler):
+    def handle(self):
+        connection = self.request
+        connection.settimeout(4)
+        server = self.server
+
+        def reply(line):
+            connection.sendall(line.encode() + b'\r\n')
+
+        def receive():
+            line = b''
+            while not line.endswith(b'\n'):
+                data = connection.recv(1)
+                if not data:
+                    raise EOFError
+                line += data
+            return line
+
+        try:
+            secure = server.implicit
+            if secure:
+                connection = server.context.wrap_socket(connection, server_side=True)
+            reply('220 fixture')
+            while True:
+                command = receive().strip().split()
+                if command[0] == b'EHLO':
+                    reply('250-fixture')
+                    reply('250 AUTH PLAIN' if secure else '250 STARTTLS')
+                elif command[0] == b'STARTTLS':
+                    reply('220 Ready')
+                    connection = server.context.wrap_socket(connection, server_side=True)
+                    secure = True
+                elif not secure:
+                    server.downgraded = True
+                    break
+                elif command[0] == b'AUTH':
+                    if len(command) < 3:
+                        reply('334 ')
+                    auth = base64.b64decode(command[2] if len(command) == 3 else receive())
+                    reply('235 OK' if auth == server.auth else '535 Denied')
+                elif command[0] in (b'MAIL', b'RCPT'):
+                    server.envelope.append(command[1])
+                    reply('250 OK')
+                elif command[0] == b'DATA':
+                    reply('354 Send')
+                    data = bytearray()
+                    while not data.endswith(b'\r\n.\r\n'):
+                        chunk = connection.recv(16384)
+                        if not chunk:
+                            raise EOFError
+                        data.extend(chunk)
+                    server.messages.append(BytesParser(policy=policy.default).parsebytes(bytes(data[:-3])))
+                    reply('250 Accepted')
+                elif command[0] == b'QUIT':
+                    reply('221 Bye')
+                    break
+                else:
+                    reply('502 Unknown')
+        except (EOFError, OSError):
+            pass
+        finally:
+            connection.close()
+
+
+@unittest.skipUnless(os.name == 'posix' and shutil.which('php') and shutil.which('openssl')
+                     and Path('/usr/bin/curl').exists(), 'Requires Linux PHP, openssl and curl')
+class Mail(unittest.TestCase):
+    def setUp(self):
+        a = self.a = test_audit.Audit('test_cli_check_honors_native_correction_setting')
+        a.setUp()
+        self.addCleanup(a.doCleanups)
+        a.disk(30)
+        a.host.simulate_kernel()
+        self.token = secrets.token_hex(16)
+        a.native_state(mdState='STARTED', csrf_token=self.token)
+        a.render('Parity.check.tuning.plus.page')
+        cert, key = a.root/'ca.pem', a.root/'key.pem'
+        subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
+                        '-subj', '/CN=localhost', '-addext', 'subjectAltName=IP:127.0.0.1',
+                        '-keyout', key, '-out', cert], check=True, capture_output=True)
+        trust = patch.dict(os.environ, CURL_CA_BUNDLE=str(cert))
+        trust.start()
+        self.addCleanup(trust.stop)
+        server = self.server = socketserver.ThreadingTCPServer(('127.0.0.1', 0), Receiver)
+        server.context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        server.context.load_cert_chain(cert, key)
+        server.messages, server.envelope = [], []
+        server.downgraded = server.implicit = False
+        password = secrets.token_hex(12) + '"\\$ !'
+        server.auth = b'\0fixture\0' + password.encode()
+        threading.Thread(target=server.serve_forever, args=(0.02,), daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.settings = dict(host='127.0.0.1', port=str(server.server_address[1]), security='starttls',
+                             events='both', username='fixture', password=password,
+                             **{'from': 'array@example.com', 'to': 'recipient@example.com'})
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            address = '127.0.0.1:' + str(probe.getsockname()[1])
+        self.url = f'http://{address}/plugins/{PLUGIN}/{PLUGIN}.smtp.php'
+        php = subprocess.Popen(['php', '-d', 'short_open_tag=1', '-S', address, '-t',
+                                a.root/'usr/local/emhttp'], env=dict(os.environ, PCT_PLUS_FIXTURE=str(a.root)),
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(php.wait, 5)
+        self.addCleanup(php.terminate)
+        self.client = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        for _ in range(100):
+            try:
+                self.client.open(self.url, timeout=2).close()
+            except urllib.error.HTTPError as error:
+                error.close()
+                self.assertEqual(error.code, 405)
+                break
+            except urllib.error.URLError:
+                time.sleep(.02)
+        else:
+            self.fail('SMTP endpoint did not start')
+
+    def post(self, action, expected, **fields):
+        data = dict(self.settings) if action == 'save' else {}
+        data.update(action=action, csrf_token=self.token)
+        data.update(fields)
+        request = urllib.request.Request(self.url, urllib.parse.urlencode(data).encode(),
+                                         headers={'X-PCT-Token': self.token})
+        with self.client.open(request, timeout=20) as response:
+            self.assertEqual(json.load(response), {'result': expected})
+
+    def message(self, count, event, status):
+        self.assertEqual(len(self.server.messages), count)
+        message = self.server.messages[-1]
+        self.assertFalse(any(part.defects for part in message.walk()))
+        self.assertEqual(str(message['To']), self.settings['to'])
+        self.assertIn('Parity Check Tuning Plus', str(message['Subject']))
+        self.assertEqual(self.server.envelope[-2:], [b'FROM:<array@example.com>', b'TO:<recipient@example.com>'])
+        text = message.get_body(('plain',)).get_content()
+        html = message.get_body(('html',)).get_content()
+        self.assertIn('<table', html)
+        self.assertNotIn(self.settings['password'], text + html)
+        attachment, = message.iter_attachments()
+        self.assertTrue(attachment.get_filename().startswith('parity-' + event + '-'))
+        self.assertEqual(attachment.get_content_type(), 'application/pdf')
+        pdf = attachment.get_payload(decode=True)
+        self.assertTrue(pdf.startswith(b'%PDF-1.4') and pdf.endswith(b'%%EOF\n'))
+        self.assertIn(status.encode(), pdf)
+        offset = int(pdf.split(b'startxref\n')[1].splitlines()[0])
+        for i, line in enumerate(pdf[offset:].splitlines()[3:10], 1):
+            self.assertTrue(pdf[int(line[:10]):].startswith(f'{i} 0 obj'.encode()))
+        return text, html, pdf
+
+    def test_settings_storage_csrf_and_secret_isolation(self):
+        a = self.a
+        file = a.marker('smtp.json')
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            self.post('save', 'saved', csrf_token='wrong')
+        caught.exception.close()
+        self.assertEqual(caught.exception.code, 403)
+        for fields in [dict(port='0'), dict(port=65536), dict(to='bad\nBcc: example'),
+                       dict(security='plain'), dict(host='invalid/path'), dict(username='')]:
+            self.post('save', 'invalid', **fields)
+        self.assertFalse(file.exists())
+        self.post('save', 'saved')
+        self.assertEqual(file.stat().st_mode & 0o777, 0o600)
+        self.post('save', 'saved', password='', events='off')
+        for fields in [dict(port='1'), dict(username='other'), dict(host='localhost'), dict(security='tls')]:
+            self.post('save', 'invalid', password='', **fields)
+        self.assertTrue(json.loads(file.read_text()) == dict(self.settings, events='off'))
+        a.host.command('help')
+        visible = a.render('Parity.check.tuning.plus.page') + a.host.command('status', arguments=('--json',))
+        self.assertIn('Leave blank to keep', visible)
+        self.assertFalse(self.settings['password'][:16] in visible + a.marker('log').read_text() + a.host.cfg.read_text())
+        self.post('remove', 'removed')
+        self.assertFalse(file.exists())
+        self.post('test', 'invalid')
+
+    def test_starttls_implicit_tls_and_authentication(self):
+        self.post('save', 'saved', events='off')
+        self.post('test', 'sent', to='other@example.com')
+        text, html, pdf = self.message(1, 'test', 'TEST REPORT')
+        for value in ['Sample data only', '100.00%', '200.00 MB/s', '11:06:40', '7,812,500,000 KiB']:
+            self.assertIn(value, text)
+            self.assertIn(value, html)
+            self.assertIn(value.encode(), pdf)
+        self.server.implicit = True
+        self.post('save', 'saved', security='tls', username='', password='')
+        self.post('test', 'sent')
+        self.message(2, 'test', 'TEST REPORT')
+        self.post('save', 'saved', security='tls', password=secrets.token_hex(12))
+        self.post('test', 'auth')
+        self.post('save', 'saved', security='tls', host='localhost')
+        self.post('test', 'tls')
+        self.assertEqual(len(self.server.messages), 2)
+        self.assertFalse(self.server.downgraded)
+        self.assertFalse((self.a.root/'mdcmd-calls').exists())
+
+    def test_saved_history_required_and_mail_failure_is_independent(self):
+        a = self.a
+        cfg = a.root/'boot/config/plugins/dynamix/dynamix.cfg'
+        with cfg.open('a') as file:
+            file.write('\n[notify]\nsystem="1"\n')
+        notify = a.root/'usr/local/emhttp/webGui/scripts/notify'
+        a.host.write(notify, '#!/bin/sh\necho "$*" >> "$PCT_PLUS_FIXTURE/notices"\n')
+        notify.chmod(0o755)
+        self.post('save', 'saved', events='completion')
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=500)
+        a.host.command('pause')
+        self.assertFalse(self.server.messages)
+        a.native_state(mdResyncPos=0, mdResync=0, sbSynced2=1793700601, sbSyncExit=-4)
+        overlay = a.marker('history.overlay')
+        overlay.mkdir()
+        a.host.command('analyze')
+        self.assertFalse(self.server.messages)
+        overlay.rmdir()
+        a.host.command('analyze')
+        text, html, pdf = self.message(1, 'completion', 'CANCELED')
+        self.assertNotIn('100.00%', html)
+        self.assertIn('Average Speed  -', text)
+        self.post('save', 'saved', password=secrets.token_hex(12))
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=0, mdResync=0, sbSynced2=1793702100, sbSyncExit=0)
+        a.host.command('analyze')
+        self.assertIn('Parity Check Tuning Plus', (a.root/'notices').read_text().splitlines()[-1])
+        self.assertIn('SMTP completion report: auth', a.marker('log').read_text())
+        self.assertIn('|0|0|check P', overlay.read_text())
+        self.assertFalse(a.marker('progress').exists())
+        self.assertEqual(len(self.server.messages), 1)
+
+    def test_modes_partial_and_duplicate_observations(self):
+        a = self.a
+        self.post('save', 'saved', events='off')
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=300)
+        a.host.command('pause')
+        self.assertFalse(self.server.messages)
+        self.post('save', 'saved', events='increment')
+        # Replay the actual journal, including a later observation of the same paused increment.
+        expression = ('(function(){foreach (["completion","mail","report"] as $module) require '
+                      'PARITY_TUNING_PLUS_EMHTTP_DIR."/parity.check.tuning.plus.".$module.".php";'
+                      '$rows=pctProgressRecords(file(PARITY_TUNING_PLUS_PROGRESS_FILE));'
+                      '$last=end($rows);$last[4]++;pctMailIncrement(array_merge($rows,[$last]));'
+                      '$rows[0][0]="PARTIAL";pctMailIncrement($rows);return true;})()')
+        self.assertTrue(a.host.helper(expression))
+        a.native_state(mdResyncPos=0, mdResync=0, sbSynced2=1793700900, sbSyncExit=-4)
+        a.host.command('analyze')
+        self.assertFalse(self.server.messages)
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=400)
+        a.host.command('pause')
+        self.message(1, 'increment', 'INCREMENT PAUSED')
+
+    def test_observed_pause_then_completion_exactly_once(self):
+        a = self.a
+        self.post('save', 'saved')
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=500)
+        a.host.command('pause')
+        text, html, pdf = self.message(1, 'increment', 'INCREMENT PAUSED')
+        for value in ['50.00%', '00:10:00', '500 KiB']:
+            self.assertIn(value, text)
+            self.assertIn(value.encode(), pdf)
+        a.host.command('monitor')
+        # The basic kernel fixture resumes after 300s, before its 600s pause. Give it a 5-minute gap.
+        command = a.root/'usr/local/sbin/mdcmd'
+        command.write_text(command.read_text().replace("int(state['sbSynced'])+300", "int(state['sbSynced'])+900"))
+        a.host.command('resume')
+        a.native_state(mdResyncPos=0, mdResync=0, sbSynced2=1793703600, sbSyncExit=0, sbSyncErrs=2)
+        a.host.command('analyze')
+        a.host.command('analyze')
+        text, html, pdf = self.message(2, 'completion', 'COMPLETED WITH ERRORS')
+        self.assertIn('100.00%', html)
+        self.assertIn('Errors  2', text)
+        self.assertIn('Elapsed Time  01:00:00', text)
+        self.assertIn('Inactive time  00:05:00', text)
+        self.assertIn('Runtime  00:55:00', text)
+        self.assertIn('|0|2|check P', a.marker('history.overlay').read_text())
+        self.assertNotIn(self.settings['to'], a.marker('log').read_text())
+
+
+if __name__ == '__main__':
+    unittest.main()

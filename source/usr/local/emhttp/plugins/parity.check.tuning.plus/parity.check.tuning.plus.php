@@ -42,6 +42,8 @@ require_once __DIR__ . '/parity.check.tuning.plus.history.store.php';
 require_once __DIR__ . '/parity.check.tuning.plus.temperature.php';
 require_once __DIR__ . '/parity.check.tuning.plus.status.php';
 require_once __DIR__ . '/parity.check.tuning.plus.wait.php';
+require_once __DIR__ . '/parity.check.tuning.plus.mail.php';
+require_once __DIR__ . '/parity.check.tuning.plus.report.php';
 
 // Work out what type of action triggered calling this script
 if (empty($argv)) {
@@ -1105,7 +1107,18 @@ function parityTuningPlusProgressWrite($msg, $filename=PARITY_TUNING_PLUS_PROGRE
     $lock = pctCompletionLock(PARITY_TUNING_PLUS_BOOT_DIR);
     if (!$lock) return false;
     try {
-        return pctProgressWriteLocked($msg, $filename, $snapshot);
+        $written = pctProgressWriteLocked($msg, $filename, $snapshot);
+        if ($written === true && $filename === PARITY_TUNING_PLUS_PROGRESS_FILE
+            && in_array($msg, ['PAUSE','PAUSE (MANUAL)'], true) && !parityTuningPlusPartial()
+            && pctMailEnabled('increment')) {
+            try {
+                $records = pctProgressRecords(@file($filename));
+                if ($records) pctMailIncrement($records);
+            } catch (Throwable $error) {
+                parityTuningPlusLogger('SMTP increment report unavailable');
+            }
+        }
+        return $written;
     } finally {
         fclose($lock);
     }
@@ -1231,18 +1244,20 @@ function parityTuningPlusProgressAnalyze($pendingOnly = false) {
         loadVars();
         global $parityTuningPlusStateValid;
         if (!$parityTuningPlusStateValid) return;
+        $reports = [];
         foreach ($pendingRuns as $pending) {
-            parityTuningPlusProgressAnalyzeLocked($pending);
+            parityTuningPlusProgressAnalyzeLocked($pending, $reports);
         }
-        $shutdownState = $pendingOnly ? null : parityTuningPlusProgressAnalyzeLocked(PARITY_TUNING_PLUS_PROGRESS_FILE);
+        $shutdownState = $pendingOnly ? null : parityTuningPlusProgressAnalyzeLocked(PARITY_TUNING_PLUS_PROGRESS_FILE, $reports);
     } finally {
         flock($lock, LOCK_UN);
         fclose($lock);
     }
+    foreach ($reports as $report) pctMailDeliver($report);
     if ($shutdownState) parityTuningPlusShutdown(pctT('Array operation completed'), false, $shutdownState);
 }
 
-function parityTuningPlusProgressAnalyzeLocked($filename) {
+function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
     global $var, $parityTuningPlusSizeInHistory;
     $live = $filename === PARITY_TUNING_PLUS_PROGRESS_FILE;
     if (($live && (is_file(PARITY_TUNING_PLUS_RESTART_FILE) || (int)$var['mdResyncPos'] !== 0)) || !is_file($filename)) return;
@@ -1489,6 +1504,17 @@ END_PROGRESS_FOR_LOOP:
 		parityTuningPlusLogger($desc);
         if (sendNotification($msg, $desc, (($exitCode == 0 && $corrected == 0) ? 'normal' : 'alert'), '/Settings/Scheduler', true) && $verifiedTerminal) {
             pctCompletionReceipt(PARITY_TUNING_PLUS_BOOT_DIR, $var, $startAction, $exitCode, $corrected, $nativeSuccessStatus);
+        }
+        // Snapshot only persisted results. SMTP runs after releasing the completion lock.
+        if (pctMailEnabled('completion')) {
+            try {
+                $reports[] = pctReportData('completion', $startAction, (int)$correcting, $triggerType,
+                    (int)$exitCode, (int)$corrected, (int)$size, (int)$exitCode === 0 ? (int)$reachedSector : null,
+                    (int)$operationStart, (int)$thisFinish, (int)$duration,
+                    (int)$increments, pctProgressVersions($records));
+            } catch (Throwable $error) {
+                parityTuningPlusLogger('SMTP completion report unavailable');
+            }
         }
 	}
     if (($increments === 0 || $exitCode == -5) && pctProgressSaveLocked($filename) && $live) {

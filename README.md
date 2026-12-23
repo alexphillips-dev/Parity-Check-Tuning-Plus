@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.02`
+**Development release:** `2026.12.23.03`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -17,6 +17,8 @@ Stable releases are published on `main`. Read the [current stable release notes]
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.03 development release](docs/releases/2026.12.23.03.md) adds optional [SMTP email reports](#email-reports-on-dev) with a printable PDF and a test button.
 
 The [2026.12.23.02 development release](docs/releases/2026.12.23.02.md) checks ownership before applying incremental schedules, reports tracking failures, protects damaged History metadata and keeps the selected chart measurement when toggling markers. Completed checks retain their speed measurement when Unraid clears the operation size.
 
@@ -192,7 +194,7 @@ Status is read-only. Operation commands verify the expected native outcome befor
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-Dev includes 42 canonical catalogs with 401 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
+Dev includes 42 canonical catalogs with 442 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 
@@ -204,6 +206,14 @@ The native monitor retains its pending finish state. Plus suppresses matching du
 
 See [notification coordination](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Background-Tasks-and-Notifications).
 
+## Email reports on dev
+
+Open **Settings → Scheduler → Parity Check Tuning Plus → Email reports**. Choose completion, each confirmed increment pause, both, or **Off** (default). Enter a server, port, sender and one recipient. Use STARTTLS (usually 587) or implicit TLS (usually 465) and an app password where supported. Select **Save email settings** and then **Send test email**. A sample works even with automatic reports off. Check the inbox and PDF after the server accepts it.
+
+Messages include progress, timing, average speed, errors, action, versions and native status. The localized HTML and plain text share data with an English technical PDF. Completion includes tracked cancellations and failures saved to History. The Assistant's partial checks are excluded. This independent channel can coexist with native Unraid notifications.
+
+Use HTTPS for settings. The password is recoverable on the boot device. Protect flash backups and use **Remove email settings** to delete the configuration. See [setup and limitations](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Background-Tasks-and-Notifications#email-reports-on-dev).
+
 ## Files, backups, and removal
 
 | Item | Location |
@@ -211,6 +221,7 @@ See [notification coordination](https://github.com/alexphillips-dev/Parity-Check
 | Runtime files | `/usr/local/emhttp/plugins/parity.check.tuning.plus/` |
 | Configuration/state directory | `/boot/config/plugins/parity.check.tuning.plus/` |
 | Configuration | `parity.check.tuning.plus.cfg` in the configuration directory |
+| SMTP settings on dev | `parity.check.tuning.plus.smtp.json` in the configuration directory, including credentials |
 | Cron, progress, and markers | Plugin-prefixed files in the configuration directory |
 | Displayed version | Runtime-directory `parity.check.tuning.plus.version` |
 | Native catalogs | `/usr/local/emhttp/languages/<locale>/paritychecktuningplus.txt` |

@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.02">
+<!ENTITY version "2026.12.23.03">
 <!ENTITY branch "dev">
-<!ENTITY md5 "c4b24ed4453bf080d1b62a36a63b00d4">
-<!ENTITY sha256 "d4870c7bc60f7f73ac0bd52b6155c24e20d15378ac4fa8d0876a6be9eac63a71">
+<!ENTITY md5 "b7e3ab20387eb4c0f8557a3684b6c28f">
+<!ENTITY sha256 "1f6bfc84dbbadd4771ca197ea45202a8a3d53c3f4aae6fcb504f5ef4c5502064">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,11 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.03
+
+- Add optional SMTP reports for completed operations, increment pauses or both. Each message includes a formatted HTML summary, a plain-text alternative and a printable PDF.
+- Save email settings separately and send a sample report without starting an array operation. Automatic email is off by default. Protect flash backups containing saved credentials.
+
 ### 2026.12.23.02
 
 - Keep manual and scheduled checks separate when commands overlap. Wait for consistent startup details before recording a new check.

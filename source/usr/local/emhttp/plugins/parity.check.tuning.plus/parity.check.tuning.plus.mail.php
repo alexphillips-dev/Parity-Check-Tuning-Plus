@@ -1,0 +1,152 @@
+<?php
+// SPDX-License-Identifier: GPL-2.0-only
+// Copyright 2026 alexphillips-dev.
+
+// Separate from normal settings, CLI arguments, previews, support snapshots and config logging.
+function pctMailDefaults() {
+    return ['events'=>'off', 'host'=>'', 'port'=>'587', 'security'=>'starttls',
+            'username'=>'', 'password'=>'', 'from'=>'', 'to'=>''];
+}
+
+function pctMailValidate(array $input, array $saved = []) {
+    $mail = [];
+    foreach (pctMailDefaults() as $key => $default) {
+        $value = $input[$key] ?? null;
+        if (!is_string($value) || strlen($value) > 512 || preg_match('/[\x00-\x1f\x7f]/', $value)) return false;
+        $mail[$key] = $key === 'password' ? $value : trim($value);
+    }
+    if (!in_array($mail['events'], ['off','completion','increment','both'], true)
+        || !in_array($mail['security'], ['starttls','tls'], true)
+        || !preg_match('/^[1-9][0-9]{0,4}$/D', $mail['port']) || (int)$mail['port'] > 65535
+        || (!filter_var($mail['host'], FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)
+            && !filter_var($mail['host'], FILTER_VALIDATE_IP))
+        || strpos($mail['username'], ':') !== false) return false;
+    foreach (['from','to'] as $field) {
+        if (!filter_var($mail[$field], FILTER_VALIDATE_EMAIL) || preg_match('/[<>"\\\\\s]/', $mail[$field])) return false;
+    }
+    if ($mail['username'] !== '' && $mail['password'] === '') {
+        // Never send a saved secret to a changed endpoint or account.
+        foreach (['host','port','security','username'] as $key) {
+            if (($saved[$key] ?? null) !== $mail[$key]) return false;
+        }
+        $mail['password'] = $saved['password'];
+    }
+    if (($mail['username'] === '') !== ($mail['password'] === '')) return false;
+    return $mail;
+}
+
+function pctMailSettings() {
+    $file = PARITY_TUNING_PLUS_FILE_PREFIX . 'smtp.json';
+    if (!is_file($file)) return false;
+    $raw = @file_get_contents($file, false, null, 0, 8193);
+    if (!$raw || strlen($raw) > 8192) return false;
+    $input = json_decode($raw, true);
+    return is_array($input) ? pctMailValidate($input) : false;
+}
+
+function pctMailMessage(array $mail, array $report) {
+    $mixed = 'pct-'.bin2hex(random_bytes(16));
+    $alternative = 'pct-'.bin2hex(random_bytes(16));
+    $subject = 'Parity Check Tuning Plus | '.$report['title'];
+    $encoded = [];
+    // Keep encoded words under the MIME line limit without splitting a UTF-8 sequence.
+    preg_match_all('/.{1,12}/us', $subject, $words);
+    foreach ($words[0] as $word) $encoded[] = '=?UTF-8?B?'.base64_encode($word).'?=';
+    $headers = ['Date: '.date(DATE_RFC2822), 'From: '.$mail['from'], 'To: '.$mail['to'],
+        'Message-ID: <'.bin2hex(random_bytes(16)).'@'.substr(strrchr($mail['from'],'@'),1).'>',
+        'Subject: '.implode("\r\n ",$encoded), 'MIME-Version: 1.0',
+        'Content-Type: multipart/mixed; boundary="'.$mixed.'"', '', '--'.$mixed,
+        'Content-Type: multipart/alternative; boundary="'.$alternative.'"', ''];
+    $body = implode("\r\n",$headers)."\r\n";
+    foreach (['plain'=>pctReportText($report),'html'=>pctReportHtml($report)] as $type=>$text) {
+        $body .= "--$alternative\r\nContent-Type: text/$type; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+            .chunk_split(base64_encode($text));
+    }
+    $file = 'parity-'.$report['event'].'-'.date('Ymd-His',$report['end']).'.pdf';
+    return $body."--$alternative--\r\n--$mixed\r\nContent-Type: application/pdf; name=\"$file\"\r\n"
+        ."Content-Disposition: attachment; filename=\"$file\"\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        .chunk_split(base64_encode(pctReportPdf($report)))."--$mixed--\r\n";
+}
+
+// curl reads its private configuration from stdin. No mail data enters argv, the shell or the web root.
+function pctMailSend(array $mail, array $report) {
+    if (!is_executable('/usr/bin/curl') || !function_exists('proc_open')) return 'transport';
+    $host = $mail['host'];
+    if (strpos($host, ':') !== false) $host = '['.$host.']';
+    $scheme = $mail['security'] === 'tls' ? 'smtps' : 'smtp';
+    $options = ['url'=>$scheme.'://'.$host.':'.$mail['port'].'/', 'mail-from'=>$mail['from'], 'mail-rcpt'=>$mail['to']];
+    if ($mail['username'] !== '') $options['user'] = $mail['username'].':'.$mail['password'];
+    $config = '';
+    foreach ($options as $option=>$value) $config .= $option.' = "'.addcslashes($value,"\\\"")."\"\n";
+    $message = pctMailMessage($mail,$report);
+    $stream = @tmpfile();
+    if (!$stream) return 'transport';
+    try {
+        if (@fwrite($stream,$message) !== strlen($message) || !rewind($stream)) return 'transport';
+        $cmd = ['/usr/bin/curl','-q','--silent','--noproxy','*','--proto','=smtp,smtps','--ssl-reqd',
+                '--tlsv1.2','--connect-timeout','6','--max-time','15','--config','-','--upload-file','/dev/fd/3'];
+        $process = @proc_open($cmd, [0=>['pipe','r'], 1=>['file','/dev/null','w'],
+            2=>['file','/dev/null','w'], 3=>$stream], $pipes);
+        if (!is_resource($process)) return 'transport';
+        $written = @fwrite($pipes[0],$config);
+        fclose($pipes[0]);
+        $status = proc_close($process);
+        if ($written !== strlen($config)) return 'transport';
+        if ($status === 0) return 'sent';
+        if ($status === 67) return 'auth';
+        if (in_array($status,[35,60,64,77,83,90,91],true)) return 'tls';
+        return 'failed';
+    } finally {
+        fclose($stream);
+    }
+}
+
+function pctMailEnabled($event) {
+    $mail = pctMailSettings();
+    return $mail && in_array($mail['events'],[$event,'both'],true);
+}
+
+// Only the journal writer that appended the confirmed pause can enqueue this segment.
+function pctMailIncrement(array $records) {
+    if (pctPartialProgress($records)) return;
+    $last = end($records);
+    if ((int)$last[8] !== 0 || $last[7] !== 'STARTED' || (int)$last[9] <= 0
+        || (int)$last[9] > (int)$last[10] || (int)$last[3] <= 0) return;
+    $segments = [];
+    $trigger = '';
+    $first = 0;
+    $running = false;
+    foreach ($records as $index=>$row) {
+        if (in_array($row[0],['MANUAL','SCHEDULED','AUTOMATIC'],true)) $trigger = $row[0];
+        $start = (int)$row[3];
+        if ($start <= 0 || $row[7] !== 'STARTED' || (int)$row[9] <= 0) continue;
+        if ($row[12] !== $last[12] || (int)$row[10] !== (int)$last[10]) return;
+        if (!$first) $first = $start;
+        if ($start === (int)$last[3] && (int)$row[8] > 0) $running = true;
+        if (strpos($row[0],'PAUSE') !== 0 && $row[0] !== 'STOPPING') continue;
+        // Native hooks and the monitor can both observe a pause, with different finish timestamps.
+        if ($index !== array_key_last($records) && $start === (int)$last[3]
+            && in_array($row[0],['PAUSE','PAUSE (MANUAL)'],true)) return;
+        $finish = (int)$row[4] ?: (int)$row[2];
+        if ($finish < $start) return;
+        $segments[$start] = max($segments[$start] ?? 0,$finish-$start);
+    }
+    if (!$running || !$segments || $finish < $first) return;
+    $report = pctReportData('increment',$last[12],(int)$last[11],$trigger,null,(int)$last[5],
+        (int)$last[10],(int)$last[9],$first,$finish,array_sum($segments),
+        count($segments),pctProgressVersions($records));
+    // The caller may still hold the transition, background or completion lock.
+    register_shutdown_function('pctMailDeliver',$report);
+}
+
+function pctMailDeliver(array $report) {
+    try {
+        $mail = pctMailSettings();
+        if (!$mail || !in_array($mail['events'],[$report['event'],'both'],true)) return;
+        $result = pctMailSend($mail,$report);
+    } catch (Throwable $error) {
+        $result = 'failed';
+    }
+    // Never log addresses, server replies, user names or authentication details.
+    parityTuningPlusLogger('SMTP '.$report['event'].' report: '.$result);
+}

@@ -63,8 +63,13 @@ async function main() {
         continue;
       }
       assert.equal(await page.locator('[name="parityTuningPlusDocker"],[name="parityTuningPlusContainers"]').count(), 0, 'Retired Docker controls must not be rendered');
+      await page.locator('#pct-mail summary').click();
       for (const width of [1920, 1280, 390]) {
         await page.setViewportSize({width, height:900});
+        assert.ok(await page.locator('#pct-mail').evaluate(panel=>
+          panel.scrollWidth<=panel.clientWidth+1 && getComputedStyle(panel.querySelector('select')).appearance==='auto'
+            && [...panel.querySelectorAll('input,select,button')].every(el=>
+            el.offsetWidth>0 && el.offsetHeight>=32)),item.locale+' SMTP panel at '+width);
         for (const frequency of ['0', '2', '1']) {
           await page.evaluate(frequency => {
             const form = document.getElementById('parityTuningPlusPage');

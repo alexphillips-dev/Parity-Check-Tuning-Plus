@@ -1,6 +1,6 @@
 # Installation hooks and removal
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.03**
 
 ## Native integrations
 

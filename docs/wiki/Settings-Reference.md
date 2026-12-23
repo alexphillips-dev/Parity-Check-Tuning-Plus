@@ -1,6 +1,12 @@
 # Complete settings reference
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.03**
+
+## Email reports on dev
+
+The [SMTP panel](Background-Tasks-and-Notifications#email-reports-on-dev) saves its own settings. Delivery defaults to **Off**. Choose completion, increment pauses or both. Enter the server, security mode, port, optional username and password, sender and one recipient. **Save email settings** enables **Send test email**. Changes require another save. Scheduler Apply and Defaults leave this panel alone. **Remove email settings** clears it.
+
+## Scheduler settings
 
 The table is derived from checked `default.cfg`. Raw values do not imply that every field is visible or fully host-qualified. Prefer the UI for normal configuration.
 

@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.03**
 
 ## Locations
 
@@ -9,6 +9,7 @@
 | Runtime | `/usr/local/emhttp/plugins/parity.check.tuning.plus/` |
 | Persistent configuration/state | `/boot/config/plugins/parity.check.tuning.plus/` |
 | Configuration | State-directory `parity.check.tuning.plus.cfg` |
+| Optional SMTP on dev | State-directory `parity.check.tuning.plus.smtp.json` includes the recoverable password. Protect backups and exclude this file from diagnostics. |
 | Displayed version | Runtime-directory `parity.check.tuning.plus.version` |
 | Shared history | `/boot/config/parity-checks.log` |
 | Plus history | `parity.check.tuning.plus.history.overlay` in the plugin state directory. |

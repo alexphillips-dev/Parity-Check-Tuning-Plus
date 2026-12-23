@@ -1,6 +1,10 @@
 # Troubleshooting
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.03**
+
+## SMTP reports on dev
+
+Save edits before using **Send test email**. Verify the SMTP host, matching TLS mode, port, certificate trust, sender permissions and app password. Reopen the webGUI if the session expired. A successful test means the server accepted the message. Check spam filtering and attachment policies if it is missing. For automatic reports check the [event selection](Background-Tasks-and-Notifications#email-reports-on-dev), History and the plugin log. A `transport` result means the local mail process could not start or prepare the message. Check PHP process support and the system curl installation. Keep credentials and mail contents private.
 
 ## Version shows unknown
 

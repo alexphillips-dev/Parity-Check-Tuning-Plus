@@ -22,6 +22,7 @@ async function main() {
       await page.evaluate(() => new Promise(resolve => $(resolve)));
       assert.deepEqual(failures, [], `${item.locale}/${item.kind}: initial JS errors`);
       if (item.kind==='settings' || item.kind==='plugins') {
+        assert.equal(await page.locator('#pct-mail').getAttribute('dir'),item.rtl?'rtl':'ltr');
         assert.equal(await page.locator('#parityTuningPlusPage').getAttribute('dir'),item.rtl?'rtl':'ltr');
         assert.ok((await page.locator('body').innerText()).includes(item.expected['Increment frequency']));
         assert.ok(await page.locator('[data-pct-help]').count() >= 20);
@@ -76,6 +77,48 @@ async function main() {
             {blocked:false,command:'defaults'},
             {blocked:false,command:'apply-settings'},
           ],'Defaults must recover invalid settings and canceled resets must not change Apply');
+          const mail = page.locator('#pct-mail-settings');
+          await page.locator('#pct-mail summary').click();
+          const testButton = mail.locator('[data-test-mail]');
+          assert.ok(await testButton.isDisabled());
+          assert.equal(await mail.locator('[name=events]').inputValue(),'off');
+          await page.evaluate(()=>{
+            window.csrf_token='fixture';
+            window.requests=[];
+            window.fetch=async (url,options)=>{
+              const data=Object.fromEntries(options.body);
+              window.requests.push({url,data,token:options.headers['X-PCT-Token'],method:options.method});
+              return {ok:true,json:async()=>({result:{save:'saved',test:'sent',remove:'removed'}[data.action]})};
+            };
+          });
+          await mail.locator('[name=security]').selectOption('tls');
+          assert.equal(await mail.locator('[name=port]').inputValue(),'465');
+          await mail.locator('[name=events]').selectOption('both');
+          for (const [key,value] of Object.entries({host:'smtp.example.com',username:'fixture',password:'sample',
+            from:'array@example.com',to:'recipient@example.com'})) await mail.locator('[name='+key+']').fill(value);
+          await mail.locator('[type=submit]').click();
+          assert.equal(await mail.locator('[name=password]').inputValue(),'');
+          assert.ok(await testButton.isEnabled());
+          assert.match(await page.locator('#pct-mail summary').innerText(),/Configured .* On completion and at each increment pause/);
+          await testButton.click();
+          assert.match(await mail.locator('[role=status]').innerText(),/accepted the test email/);
+          await mail.locator('[name=host]').fill('other.example.com');
+          assert.ok(await testButton.isDisabled());
+          page.once('dialog',dialog=>dialog.accept());
+          await mail.locator('[data-remove-mail]').click();
+          assert.equal(await mail.locator('[name=host]').inputValue(),'');
+          assert.ok(await testButton.isDisabled());
+          const requests=await page.evaluate(()=>window.requests);
+          assert.equal(requests.length,3);
+          for (const request of requests) {
+            assert.equal(request.token,'fixture');
+            assert.equal(request.method,'POST');
+            assert.match(request.url,/parity\.check\.tuning\.plus\.smtp\.php$/);
+          }
+          assert.equal(requests[0].data.events,'both');
+          assert.deepEqual(requests[1].data,{action:'test',csrf_token:'fixture'});
+          assert.deepEqual(requests[2].data,{action:'remove',csrf_token:'fixture'});
+          await page.locator('#pct-mail summary').click();
           const form = page.locator('#parityTuningPlusPage');
           assert.equal(await form.locator('[name="#file"]').count(),0,'Scheduler must delegate persistence to its backend command');
           await page.getByText('Parity Check Tuning Plus status',{exact:true}).click();
@@ -91,6 +134,7 @@ async function main() {
             };
           });
           await form.getByRole('button',{name:'Preview schedule'}).click();
+          assert.equal(await page.evaluate(()=>'password' in window.previewDraft),false);
           assert.equal(await page.evaluate(()=>window.previewDraft.parityTuningPlusResumeCustom),'0 1 * * *');
           assert.match(await form.locator('.pct-schedule-result').innerText(),/2026-12-06 00:00 EST/);
           assert.match(await form.locator('.pct-schedule-result').innerText(),/2026-12-06 01:00 EST/);

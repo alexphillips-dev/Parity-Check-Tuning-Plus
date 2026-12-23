@@ -1,8 +1,10 @@
 # Diagnostics and support
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.03**
 
 Use the [Unraid support thread](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/) for discussion and troubleshooting. The plugin manager's **Support Thread** link opens that topic. Use the [Plus issue tracker](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues) for structured bug reports and feature requests. Support replies and host diagnostics are not uploaded automatically.
+
+For SMTP problems share only the result category, TLS mode and plugin version. Never post the SMTP JSON file, credentials, unredacted settings, raw email or attached PDF. Redact addresses, server details and private operation data.
 
 ## Choose the right report
 

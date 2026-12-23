@@ -1703,7 +1703,7 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
 
     def test_progress_writer_compares_transition_identity_not_prefix(self):
         self.active(running=False);self.disk(30)
-        code='(function(){define("PARITY_TUNING_PLUS_DISKS_FILE",'+json.dumps(str(self.config/f'{PLUGIN}.disks'))+');require '+json.dumps(str(ROOT/'scripts/php_functions.php'))+';require PARITY_TUNING_PLUS_EMHTTP_DIR . "/parity.check.tuning.plus.completion.php";eval(pctFixtureFunctions('+json.dumps(str(self.main))+',["parityTuningPlusProgressWrite","pctProgressWriteLocked","pctLastProgressLine"]));return [parityTuningPlusProgressWrite("PAUSE (HOT)"),parityTuningPlusProgressWrite("PAUSE"),parityTuningPlusProgressWrite("PAUSE (MANUAL)")];})()'
+        code='(function(){define("PARITY_TUNING_PLUS_DISKS_FILE",'+json.dumps(str(self.config/f'{PLUGIN}.disks'))+');require '+json.dumps(str(ROOT/'scripts/php_functions.php'))+';require PARITY_TUNING_PLUS_EMHTTP_DIR . "/parity.check.tuning.plus.completion.php";require PARITY_TUNING_PLUS_EMHTTP_DIR . "/parity.check.tuning.plus.mail.php";eval(pctFixtureFunctions('+json.dumps(str(self.main))+',["parityTuningPlusProgressWrite","pctProgressWriteLocked","pctLastProgressLine"]));return [parityTuningPlusProgressWrite("PAUSE (HOT)"),parityTuningPlusProgressWrite("PAUSE"),parityTuningPlusProgressWrite("PAUSE (MANUAL)")];})()'
         self.assertEqual(self.host.helper(code),[1,0,0])
 
 

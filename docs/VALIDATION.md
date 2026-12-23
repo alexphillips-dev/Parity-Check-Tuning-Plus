@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.03
+
+All 243 Linux/WSL tests passed without skips, including five SMTP regressions. The tests ran the PHP endpoint, curl and CLI against temporary state and a loopback SMTP receiver. They verified CSRF rejection, credential retention and removal, STARTTLS, implicit TLS, authentication rejection, certificate mismatch, MIME parts, PDF references and report values. Simulated operations covered event choices, duplicate pauses, partial exclusion, cancellation, delayed History persistence, errors and SMTP failure alongside native notifications.
+
+Chromium passed 226 page and route cases, 945 native layout cases and 16 History layouts. Checks included the SMTP controls, saved delivery selection, edited state and test requests. A captured sample PDF opened as one page without repair. The HTML and PDF were visually checked with sample data. Offline validation covered 442 messages in 42 languages and three aliases. Native-speaker review remains outstanding.
+
+Windows and Linux builds matched across the archive, manifest snapshot and both checksums. The dev package contained 124 files. All 602 original compatibility comparisons passed. No live Unraid install, array operation, external mail delivery or real inbox rendering was tested.
+
 ## Development release 2026.12.23.02
 
 All 238 Linux/WSL tests passed without skips. The startup tests exercised overlapping observers and monitor activity, replacement before ownership assignment, canceled requests, invalid sizes, delayed action, correction and timing fields, genuine Read-Check fallback and progress appearing at the last poll. Fault injection covered trigger writes, the progress lock, cron activation and monitor recovery. Critical heat protection ran with a pending observer.

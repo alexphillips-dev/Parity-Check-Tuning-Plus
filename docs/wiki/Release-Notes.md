@@ -1,6 +1,10 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.03**
+
+## 2026.12.23.03 development
+
+Opt into [email reports](Background-Tasks-and-Notifications#email-reports-on-dev) after a tracked operation, at each increment pause or both. Send a sample to test SMTP, the formatted email and the PDF. Protect saved credentials and flash backups.
 
 ## 2026.12.23.02 development
 
