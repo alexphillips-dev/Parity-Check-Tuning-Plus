@@ -49,6 +49,7 @@ Cancel request=Cealaigh iarratas
 Canceled=Ar ceal
 Chart metric=Cairt méadrach
 Check=Seiceáil
+Check running Plus could not initialize tracking=Tá an tseiceáil ar siúl. Níorbh fhéidir le Plus tús a chur le rianú an dul chun cinn.
 Check start unconfirmed Verify array status before retrying=Níor deimhníodh gur thosaigh an tseiceáil. Seiceáil stádas an eagair sula mbainfidh tú triail eile as.
 Choose a start point and a larger end point within the disk=Roghnaigh pointe tosaigh agus críochphointe níos mó laistigh den diosca
 Choose sectors or percentages=Roghnaigh earnálacha nó céatadáin

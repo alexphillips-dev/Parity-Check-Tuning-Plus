@@ -1,6 +1,12 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
+
+## 2026.12.23.02 development
+
+Plus now confirms a consistent start and checks that the original request still owns the operation. A later manual check keeps its own schedule. A [tracking warning](CLI-Reference#confirmed-native-transitions) means the check is running. Leave it running and inspect its status.
+
+[Parity History](Parity-History) preserves unreadable metadata for recovery and uses the recorded size when a successful check clears its size at the end. Canceled checks no longer use the full size to calculate speed. Changing marker visibility or expanding filters retains the selected measurement.
 
 ## 2026.12.23.01 development
 

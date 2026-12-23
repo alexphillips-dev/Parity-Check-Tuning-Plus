@@ -49,6 +49,7 @@ Cancel request=لغو درخواست
 Canceled=لغو شد
 Chart metric=متریک نمودار
 Check=بررسی کنید
+Check running Plus could not initialize tracking=بررسی در حال اجراست. Plus نتوانست پیگیری پیشرفت را آغاز کند.
 Check start unconfirmed Verify array status before retrying=شروع بررسی تأیید نشد. پیش از تلاش دوباره وضعیت آرایه را بررسی کنید.
 Choose a start point and a larger end point within the disk=یک نقطه شروع و یک نقطه پایان بزرگتر را در دیسک انتخاب کنید
 Choose sectors or percentages=بخش ها یا درصدها را انتخاب کنید

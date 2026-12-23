@@ -49,6 +49,7 @@ Cancel request=リクエストのキャンセル
 Canceled=キャンセルされました
 Chart metric=チャートメトリクス
 Check=チェックする
+Check running Plus could not initialize tracking=チェックは実行中です。Plus は進捗の追跡を開始できませんでした。
 Check start unconfirmed Verify array status before retrying=チェックの開始を確認できませんでした。再試行する前にアレイの状態を確認してください。
 Choose a start point and a larger end point within the disk=ディスク内の開始点とより大きな終了点を選択してください
 Choose sectors or percentages=セクターまたはパーセンテージを選択してください

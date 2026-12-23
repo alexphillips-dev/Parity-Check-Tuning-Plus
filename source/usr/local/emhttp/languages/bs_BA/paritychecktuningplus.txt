@@ -49,6 +49,7 @@ Cancel request=Otkaži zahtjev
 Canceled=Otkazano
 Chart metric=Mjera na grafikonu
 Check=Provjeri
+Check running Plus could not initialize tracking=Provjera je u toku. Plus nije mogao pokrenuti praćenje napretka.
 Check start unconfirmed Verify array status before retrying=Početak provjere nije potvrđen. Prije ponovnog pokušaja provjerite stanje niza.
 Choose a start point and a larger end point within the disk=Odaberite početnu i veću krajnju tačku unutar diska
 Choose sectors or percentages=Odaberite sektore ili procente

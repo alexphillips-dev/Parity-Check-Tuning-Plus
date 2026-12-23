@@ -7,9 +7,16 @@ function pctHistoryTimestamp($value) {
     return count($stamp) === 4 ? strtotime("$stamp[2] $stamp[1] $stamp[0] $stamp[3]") : false;
 }
 
-function pctHistoryAnnotations() {
-    $entries = json_decode((string)@file_get_contents(PARITY_TUNING_PLUS_HISTORY_OVERLAY), true);
-    return is_array($entries) ? $entries : [];
+function pctHistoryAnnotations($forWrite = false) {
+    $file = PARITY_TUNING_PLUS_HISTORY_OVERLAY;
+    if (!file_exists($file) && !is_link($file)) return [];
+    $text = is_file($file) ? @file_get_contents($file) : false;
+    // A missing overlay is new. Only a valid JSON object can be merged in place.
+    if ($text !== false && substr(ltrim($text), 0, 1) === '{') {
+        $entries = json_decode($text, true);
+        if (is_array($entries)) return $entries;
+    }
+    return $forWrite ? false : [];
 }
 
 // The private overlay can be replaced atomically. Unraid owns parity-checks.log.
@@ -18,7 +25,11 @@ function pctStoreHistoryAnnotation($key, array $entry) {
     if ($lock === false) return false;
     try {
         if (!flock($lock, LOCK_EX)) return false;
-        $entries = pctHistoryAnnotations();
+        $entries = pctHistoryAnnotations(true);
+        if ($entries === false) {
+            parityTuningPlusLogger('History overlay unreadable or invalid. Preserving existing data and deferring the write.');
+            return false;
+        }
         $entries[$key] = $entry;
         $text = json_encode($entries);
         return $text !== false && pctAtomicStateWrite(PARITY_TUNING_PLUS_HISTORY_OVERLAY, "$text\n");

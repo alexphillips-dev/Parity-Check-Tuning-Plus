@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.01">
+<!ENTITY version "2026.12.23.02">
 <!ENTITY branch "dev">
-<!ENTITY md5 "0f34f12f9b6c1960db994bcbc6ae9056">
-<!ENTITY sha256 "db2292c8b03023e75c1fb62d99283b5c3c4d580ae3458049148da071ab13158d">
+<!ENTITY md5 "c4b24ed4453bf080d1b62a36a63b00d4">
+<!ENTITY sha256 "d4870c7bc60f7f73ac0bd52b6155c24e20d15378ac4fa8d0876a6be9eac63a71">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,13 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.02
+
+- Keep manual and scheduled checks separate when commands overlap. Wait for consistent startup details before recording a new check.
+- Warn when a check starts but Plus cannot initialize tracking. Leave the running check in place and inspect its status before taking further action.
+- Preserve damaged History metadata for recovery. Use the recorded operation size when Unraid clears it at completion and avoid reporting full-array speed for a cancellation.
+- Keep the selected chart measurement when toggling version markers or opening filters.
+
 ### 2026.12.23.01
 
 - Give CLI and scheduled checks up to 30 seconds to show progress. Plus sends the start command once and distinguishes a command failure from an unconfirmed start.

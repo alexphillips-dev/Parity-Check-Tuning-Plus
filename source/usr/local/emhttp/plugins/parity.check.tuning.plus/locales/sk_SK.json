@@ -48,6 +48,7 @@
   "Canceled": "Zrušené",
   "Chart metric": "Metrika grafu",
   "Check": "Skontrolujte",
+  "Check running. Plus could not initialize tracking.": "Prebieha kontrola. Plus nemohol spustiť sledovanie priebehu.",
   "Check start unconfirmed. Verify array status before retrying.": "Spustenie kontroly nebolo potvrdené. Pred ďalším pokusom overte stav poľa.",
   "Choose a start point and a larger end point within the disk": "Vyberte počiatočný bod a väčší koncový bod na disku",
   "Choose sectors or percentages": "Vyberte sektory alebo percentá",

@@ -48,6 +48,7 @@
   "Canceled": "Gekanselleer",
   "Chart metric": "Grafiekmetriek",
   "Check": "Kontroleer",
+  "Check running. Plus could not initialize tracking.": "Die kontrole loop. Plus kon nie vordering begin volg nie.",
   "Check start unconfirmed. Verify array status before retrying.": "Die begin van die kontrole is nie bevestig nie. Gaan die skikkingstatus na voordat jy weer probeer.",
   "Choose a start point and a larger end point within the disk": "Kies 'n beginpunt en 'n groter eindpunt binne die skyf",
   "Choose sectors or percentages": "Kies sektore of persentasies",

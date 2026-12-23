@@ -1,5 +1,6 @@
 {
   "af_ZA": {
+    "Check running. Plus could not initialize tracking.": "Die kontrole loop. Plus kon nie vordering begin volg nie.",
     "Check start unconfirmed. Verify array status before retrying.": "Die begin van die kontrole is nie bevestig nie. Gaan die skikkingstatus na voordat jy weer probeer.",
     "Legacy": "Ou formaat",
     "Legacy records included": "Ouer rekords ingesluit",
@@ -8,6 +9,7 @@
     "Unraid version": "Unraid-weergawe"
   },
   "ar_AR": {
+    "Check running. Plus could not initialize tracking.": "الفحص جارٍ. تعذّر على Plus بدء تتبّع التقدم.",
     "Check start unconfirmed. Verify array status before retrying.": "تعذر تأكيد بدء الفحص. تحقق من حالة المصفوفة قبل إعادة المحاولة.",
     "Legacy": "تنسيق قديم",
     "Legacy records included": "السجلات القديمة المضمّنة",
@@ -16,6 +18,7 @@
     "Unraid version": "إصدار Unraid"
   },
   "bn_BN": {
+    "Check running. Plus could not initialize tracking.": "পরীক্ষা চলছে। Plus অগ্রগতি পর্যবেক্ষণ শুরু করতে পারেনি।",
     "Check start unconfirmed. Verify array status before retrying.": "পরীক্ষা শুরু হয়েছে কিনা নিশ্চিত করা যায়নি। আবার চেষ্টা করার আগে অ্যারের স্থিতি যাচাই করুন।",
     "Legacy": "পুরোনো বিন্যাস",
     "Legacy records included": "অন্তর্ভুক্ত পুরোনো রেকর্ড",
@@ -25,6 +28,7 @@
   },
   "bs_BA": {
     "Chart metric": "Mjera na grafikonu",
+    "Check running. Plus could not initialize tracking.": "Provjera je u toku. Plus nije mogao pokrenuti praćenje napretka.",
     "Check start unconfirmed. Verify array status before retrying.": "Početak provjere nije potvrđen. Prije ponovnog pokušaja provjerite stanje niza.",
     "Legacy": "Stari format",
     "Legacy records included": "Uključeni stariji zapisi",
@@ -37,6 +41,7 @@
     "Unraid version": "Verzija Unraid sistema"
   },
   "ca_CA": {
+    "Check running. Plus could not initialize tracking.": "La comprovació està en curs. Plus no ha pogut iniciar el seguiment del progrés.",
     "Check start unconfirmed. Verify array status before retrying.": "No s’ha pogut confirmar l’inici de la comprovació. Reviseu l’estat de la matriu abans de tornar-ho a provar.",
     "Legacy": "Format antic",
     "Legacy records included": "Registres antics inclosos",
@@ -46,6 +51,7 @@
     "Unraid version": "Versió d’Unraid"
   },
   "cs_CZ": {
+    "Check running. Plus could not initialize tracking.": "Kontrola probíhá. Plus nemohl zahájit sledování průběhu.",
     "Check start unconfirmed. Verify array status before retrying.": "Spuštění kontroly nebylo potvrzeno. Před dalším pokusem ověřte stav pole.",
     "Legacy": "Starší formát",
     "Mark Unraid version changes": "Označit změny verze Unraid",
@@ -53,6 +59,7 @@
     "Unraid version": "Verze Unraid"
   },
   "da_DK": {
+    "Check running. Plus could not initialize tracking.": "Kontrollen kører. Plus kunne ikke starte overvågningen af forløbet.",
     "Check start unconfirmed. Verify array status before retrying.": "Kontrollens start blev ikke bekræftet. Tjek arrayets status, før du prøver igen.",
     "Legacy": "Ældre format",
     "Legacy records included": "Ældre poster inkluderet",
@@ -64,6 +71,7 @@
   "de_DE": {
     "Average increments": "Durchschnittliche Anzahl der Abschnitte",
     "Chart metric": "Messwert",
+    "Check running. Plus could not initialize tracking.": "Die Prüfung läuft. Plus konnte die Fortschrittsüberwachung nicht starten.",
     "Check start unconfirmed. Verify array status before retrying.": "Der Start der Prüfung wurde nicht bestätigt. Prüfen Sie vor einem erneuten Versuch den Array-Status.",
     "Completed full parity checks only. Missing values are excluded from averages.": "Nur abgeschlossene vollständige Paritätsprüfungen. Fehlende Werte werden bei der Mittelwertbildung ausgelassen.",
     "Export matches as CSV": "Treffer als CSV exportieren",
@@ -76,6 +84,7 @@
     "Unraid version": "Unraid-Version"
   },
   "el_GR": {
+    "Check running. Plus could not initialize tracking.": "Ο έλεγχος εκτελείται. Το Plus δεν μπόρεσε να ξεκινήσει την παρακολούθηση της προόδου.",
     "Check start unconfirmed. Verify array status before retrying.": "Η έναρξη του ελέγχου δεν επιβεβαιώθηκε. Ελέγξτε την κατάσταση της συστοιχίας πριν δοκιμάσετε ξανά.",
     "Legacy": "Παλιά μορφή",
     "Legacy records included": "Παλαιότερες εγγραφές που περιλαμβάνονται",
@@ -84,6 +93,7 @@
     "Unraid version": "Έκδοση Unraid"
   },
   "es_ES": {
+    "Check running. Plus could not initialize tracking.": "La comprobación está en curso. Plus no pudo iniciar el seguimiento del progreso.",
     "Check start unconfirmed. Verify array status before retrying.": "No se pudo confirmar el inicio de la comprobación. Revise el estado del array antes de volver a intentarlo.",
     "Legacy": "Formato antiguo",
     "Legacy records included": "Registros antiguos incluidos",
@@ -93,6 +103,7 @@
     "Unraid version": "Versión de Unraid"
   },
   "et_EE": {
+    "Check running. Plus could not initialize tracking.": "Kontroll käib. Plus ei saanud edenemise jälgimist alustada.",
     "Legacy": "Vana vorming",
     "Legacy records included": "Kaasatud vanad kirjed",
     "Mark Unraid version changes": "Märgi Unraid versiooni muudatused",
@@ -100,6 +111,7 @@
     "Unraid version": "Unraid versioon"
   },
   "fa_FA": {
+    "Check running. Plus could not initialize tracking.": "بررسی در حال اجراست. Plus نتوانست پیگیری پیشرفت را آغاز کند.",
     "Check start unconfirmed. Verify array status before retrying.": "شروع بررسی تأیید نشد. پیش از تلاش دوباره وضعیت آرایه را بررسی کنید.",
     "Legacy": "قالب قدیمی",
     "Legacy records included": "سوابق قدیمی موجود",
@@ -108,6 +120,7 @@
     "Unraid version": "نسخهٔ Unraid"
   },
   "fi_FI": {
+    "Check running. Plus could not initialize tracking.": "Tarkistus on käynnissä. Plus ei voinut aloittaa edistymisen seurantaa.",
     "Check start unconfirmed. Verify array status before retrying.": "Tarkistuksen käynnistymistä ei vahvistettu. Tarkista levypakan tila ennen uutta yritystä.",
     "Completed with errors": "Valmistui virheiden kanssa",
     "Legacy": "Vanha muoto",
@@ -117,6 +130,7 @@
     "Unraid version": "Unraid-versio"
   },
   "fr_FR": {
+    "Check running. Plus could not initialize tracking.": "Vérification en cours. Plus n’a pas pu démarrer le suivi de la progression.",
     "Check start unconfirmed. Verify array status before retrying.": "Le démarrage de la vérification n’a pas été confirmé. Vérifiez l’état de la grappe avant de réessayer.",
     "Legacy": "Ancien format",
     "Legacy records included": "Anciennes entrées incluses",
@@ -125,6 +139,7 @@
     "Unraid version": "Version d’Unraid"
   },
   "ga_IE": {
+    "Check running. Plus could not initialize tracking.": "Tá an tseiceáil ar siúl. Níorbh fhéidir le Plus tús a chur le rianú an dul chun cinn.",
     "Check start unconfirmed. Verify array status before retrying.": "Níor deimhníodh gur thosaigh an tseiceáil. Seiceáil stádas an eagair sula mbainfidh tú triail eile as.",
     "Legacy": "Seanfhormáid",
     "Legacy records included": "Seantaifid san áireamh",
@@ -133,6 +148,7 @@
     "Unraid version": "Leagan Unraid"
   },
   "he_IL": {
+    "Check running. Plus could not initialize tracking.": "הבדיקה מתבצעת. Plus לא הצליח להתחיל במעקב אחר ההתקדמות.",
     "Check start unconfirmed. Verify array status before retrying.": "לא ניתן לאשר שהבדיקה התחילה. יש לבדוק את מצב המערך לפני ניסיון נוסף.",
     "Legacy": "פורמט ישן",
     "Legacy records included": "רשומות ישנות שנכללו",
@@ -142,6 +158,7 @@
     "Unraid version": "גרסת Unraid"
   },
   "hi_IN": {
+    "Check running. Plus could not initialize tracking.": "जाँच चल रही है। Plus प्रगति की निगरानी शुरू नहीं कर सका।",
     "Check start unconfirmed. Verify array status before retrying.": "जाँच शुरू होने की पुष्टि नहीं हुई। फिर से प्रयास करने से पहले ऐरे की स्थिति जाँचें।",
     "Legacy": "पुराना प्रारूप",
     "Legacy records included": "शामिल पुराने रिकॉर्ड",
@@ -151,6 +168,7 @@
     "Unraid version": "Unraid संस्करण"
   },
   "hr_HR": {
+    "Check running. Plus could not initialize tracking.": "Provjera je u tijeku. Plus nije mogao pokrenuti praćenje napretka.",
     "Legacy": "Stari format",
     "Legacy records included": "Uključeni stariji zapisi",
     "Mark Unraid version changes": "Označi promjene verzije sustava Unraid",
@@ -160,6 +178,7 @@
   },
   "hu_HU": {
     "All sizes": "Minden méret",
+    "Check running. Plus could not initialize tracking.": "Az ellenőrzés folyamatban van. A Plus nem tudta elindítani a folyamat nyomon követését.",
     "Check start unconfirmed. Verify array status before retrying.": "Az ellenőrzés indítása nincs megerősítve. Újabb próbálkozás előtt ellenőrizze a tömb állapotát.",
     "Completed with errors": "Hibákkal fejeződött be",
     "Legacy": "Régi formátum",
@@ -170,6 +189,7 @@
     "Unraid version": "Unraid-verzió"
   },
   "id_ID": {
+    "Check running. Plus could not initialize tracking.": "Pemeriksaan sedang berjalan. Plus tidak dapat memulai pemantauan kemajuan.",
     "Check start unconfirmed. Verify array status before retrying.": "Mulainya pemeriksaan belum dikonfirmasi. Periksa status larik sebelum mencoba lagi.",
     "Legacy": "Format lama",
     "Legacy records included": "Catatan lama yang disertakan",
@@ -180,6 +200,7 @@
   },
   "it_IT": {
     "All sizes": "Tutte le dimensioni",
+    "Check running. Plus could not initialize tracking.": "Verifica in corso. Plus non ha potuto avviare il monitoraggio dell’avanzamento.",
     "Check start unconfirmed. Verify array status before retrying.": "Avvio del controllo non confermato. Verificare lo stato dell’array prima di riprovare.",
     "Legacy": "Vecchio formato",
     "Legacy records included": "Record precedenti inclusi",
@@ -188,6 +209,7 @@
     "Unraid version": "Versione di Unraid"
   },
   "ja_JP": {
+    "Check running. Plus could not initialize tracking.": "チェックは実行中です。Plus は進捗の追跡を開始できませんでした。",
     "Check start unconfirmed. Verify array status before retrying.": "チェックの開始を確認できませんでした。再試行する前にアレイの状態を確認してください。",
     "Legacy": "旧形式",
     "Legacy records included": "旧形式の記録数",
@@ -198,6 +220,7 @@
     "Using scheduled correction setting: %s": "スケジュールの修正設定を使用：%1$s"
   },
   "ko_KR": {
+    "Check running. Plus could not initialize tracking.": "검사 중입니다. Plus에서 진행 상황 추적을 시작할 수 없습니다.",
     "Check start unconfirmed. Verify array status before retrying.": "검사 시작을 확인할 수 없습니다. 다시 시도하기 전에 어레이 상태를 확인하세요.",
     "Legacy": "이전 형식",
     "Legacy records included": "포함된 이전 기록",
@@ -207,6 +230,7 @@
     "Unraid version": "Unraid 버전"
   },
   "lv_LV": {
+    "Check running. Plus could not initialize tracking.": "Notiek pārbaude. Plus nevarēja sākt sekot pārbaudes gaitai.",
     "Check start unconfirmed. Verify array status before retrying.": "Pārbaudes sākums nav apstiprināts. Pirms atkārtota mēģinājuma pārbaudiet masīva statusu.",
     "Legacy": "Vecais formāts",
     "Legacy records included": "Iekļautie vecie ieraksti",
@@ -220,6 +244,7 @@
   },
   "nl_NL": {
     "All sizes": "Alle groottes",
+    "Check running. Plus could not initialize tracking.": "De controle loopt. Plus kon het bijhouden van de voortgang niet starten.",
     "Check start unconfirmed. Verify array status before retrying.": "De start van de controle is niet bevestigd. Controleer de arraystatus voordat u het opnieuw probeert.",
     "Legacy": "Oud formaat",
     "Legacy records included": "Oudere vermeldingen inbegrepen",
@@ -229,6 +254,7 @@
     "Unraid version": "Unraid-versie"
   },
   "no_NO": {
+    "Check running. Plus could not initialize tracking.": "Kontrollen pågår. Plus kunne ikke starte sporing av fremdriften.",
     "Check start unconfirmed. Verify array status before retrying.": "Det er ikke bekreftet at kontrollen startet. Sjekk statusen til diskgruppen før du prøver igjen.",
     "Legacy": "Eldre format",
     "Mark Unraid version changes": "Marker endringer i Unraid-versjonen",
@@ -236,6 +262,7 @@
     "Unraid version": "Unraid-versjon"
   },
   "pl_PL": {
+    "Check running. Plus could not initialize tracking.": "Trwa sprawdzanie. Plus nie mógł rozpocząć śledzenia postępu.",
     "Check start unconfirmed. Verify array status before retrying.": "Nie potwierdzono rozpoczęcia sprawdzania. Przed ponowną próbą sprawdź stan macierzy.",
     "Legacy": "Starszy format",
     "Legacy records included": "Uwzględnione starsze wpisy",
@@ -246,6 +273,7 @@
     "Unraid version": "Wersja Unraid"
   },
   "pt_BR": {
+    "Check running. Plus could not initialize tracking.": "Verificação em andamento. O Plus não conseguiu iniciar o acompanhamento do progresso.",
     "Check start unconfirmed. Verify array status before retrying.": "Não foi possível confirmar o início da verificação. Confira o estado do array antes de tentar novamente.",
     "Legacy": "Formato antigo",
     "Legacy records included": "Registros antigos incluídos",
@@ -254,6 +282,7 @@
     "Unraid version": "Versão do Unraid"
   },
   "pt_PT": {
+    "Check running. Plus could not initialize tracking.": "Verificação em curso. O Plus não conseguiu iniciar o acompanhamento do progresso.",
     "Check start unconfirmed. Verify array status before retrying.": "Não foi possível confirmar o início da verificação. Verifique o estado do array antes de tentar novamente.",
     "Legacy": "Formato antigo",
     "Legacy records included": "Registos antigos incluídos",
@@ -262,6 +291,7 @@
     "Unraid version": "Versão do Unraid"
   },
   "ro_RO": {
+    "Check running. Plus could not initialize tracking.": "Verificarea este în curs. Plus nu a putut începe urmărirea progresului.",
     "Check start unconfirmed. Verify array status before retrying.": "Pornirea verificării nu a fost confirmată. Verificați starea matricei înainte de a reîncerca.",
     "Legacy": "Format vechi",
     "Legacy records included": "Înregistrări vechi incluse",
@@ -271,6 +301,7 @@
     "Unraid version": "Versiune Unraid"
   },
   "ru_RU": {
+    "Check running. Plus could not initialize tracking.": "Идёт проверка. Plus не удалось начать отслеживание хода проверки.",
     "Legacy": "Старый формат",
     "Legacy records included": "Включено старых записей",
     "Mark Unraid version changes": "Отмечать изменения версии Unraid",
@@ -278,6 +309,7 @@
     "Unraid version": "Версия Unraid"
   },
   "sk_SK": {
+    "Check running. Plus could not initialize tracking.": "Prebieha kontrola. Plus nemohol spustiť sledovanie priebehu.",
     "Check start unconfirmed. Verify array status before retrying.": "Spustenie kontroly nebolo potvrdené. Pred ďalším pokusom overte stav poľa.",
     "Legacy": "Starší formát",
     "Mark Unraid version changes": "Označiť zmeny verzie Unraid",
@@ -285,12 +317,14 @@
     "Unraid version": "Verzia Unraid"
   },
   "sl_SI": {
+    "Check running. Plus could not initialize tracking.": "Preverjanje poteka. Plus ni mogel začeti spremljati napredka.",
     "Legacy": "Stara oblika",
     "Mark Unraid version changes": "Označi spremembe različice Unraid",
     "Search operations": "Poišči opravila",
     "Unraid version": "Različica Unraid"
   },
   "sr_RS": {
+    "Check running. Plus could not initialize tracking.": "Провера је у току. Plus није могао да покрене праћење напретка.",
     "Check start unconfirmed. Verify array status before retrying.": "Почетак провере није потврђен. Проверите стање низа пре поновног покушаја.",
     "Legacy": "Стари формат",
     "Legacy records included": "Укључени старији записи",
@@ -299,6 +333,7 @@
     "Unraid version": "Верзија система Unraid"
   },
   "sv_SE": {
+    "Check running. Plus could not initialize tracking.": "Kontrollen pågår. Plus kunde inte börja följa förloppet.",
     "Check start unconfirmed. Verify array status before retrying.": "Det gick inte att bekräfta att kontrollen startade. Kontrollera diskgruppens status innan du försöker igen.",
     "Legacy": "Äldre format",
     "Legacy records included": "Inkluderade äldre poster",
@@ -309,6 +344,7 @@
   },
   "th_TH": {
     "Chart metric": "ตัวชี้วัดในกราฟ",
+    "Check running. Plus could not initialize tracking.": "กำลังตรวจสอบ Plus ไม่สามารถเริ่มติดตามความคืบหน้าได้",
     "Check start unconfirmed. Verify array status before retrying.": "ไม่สามารถยืนยันการเริ่มตรวจสอบได้ โปรดตรวจสอบสถานะอาร์เรย์ก่อนลองอีกครั้ง",
     "End date": "วันที่สิ้นสุด",
     "Legacy": "รูปแบบเก่า",
@@ -318,6 +354,7 @@
     "Unraid version": "เวอร์ชัน Unraid"
   },
   "tr_TR": {
+    "Check running. Plus could not initialize tracking.": "Denetim devam ediyor. Plus ilerlemeyi izlemeye başlayamadı.",
     "Check start unconfirmed. Verify array status before retrying.": "Denetimin başladığı doğrulanamadı. Yeniden denemeden önce dizinin durumunu kontrol edin.",
     "Legacy": "Eski biçim",
     "Mark Unraid version changes": "Unraid sürüm değişikliklerini işaretle",
@@ -325,6 +362,7 @@
     "Unraid version": "Unraid sürümü"
   },
   "uk_UA": {
+    "Check running. Plus could not initialize tracking.": "Триває перевірка. Plus не вдалося розпочати відстеження перебігу перевірки.",
     "Legacy": "Старий формат",
     "Legacy records included": "Включено старих записів",
     "Mark Unraid version changes": "Позначати зміни версії Unraid",
@@ -332,6 +370,7 @@
     "Unraid version": "Версія Unraid"
   },
   "vi_VN": {
+    "Check running. Plus could not initialize tracking.": "Đang kiểm tra. Plus không thể bắt đầu theo dõi tiến trình.",
     "Check start unconfirmed. Verify array status before retrying.": "Chưa xác nhận được việc bắt đầu kiểm tra. Hãy xem trạng thái mảng trước khi thử lại.",
     "Legacy": "Định dạng cũ",
     "Legacy records included": "Bản ghi cũ được đưa vào",
@@ -341,6 +380,7 @@
   },
   "zh_CN": {
     "All sizes": "所有容量",
+    "Check running. Plus could not initialize tracking.": "检查正在进行。Plus 无法开始跟踪进度。",
     "Check start unconfirmed. Verify array status before retrying.": "无法确认检查是否已启动。请先查看阵列状态，再决定是否重试。",
     "Legacy": "旧格式",
     "Legacy records included": "已包含的旧记录",
@@ -350,6 +390,7 @@
   },
   "zh_TW": {
     "All sizes": "所有容量",
+    "Check running. Plus could not initialize tracking.": "檢查正在進行。Plus 無法開始追蹤進度。",
     "Check start unconfirmed. Verify array status before retrying.": "無法確認檢查是否已啟動。請先查看陣列狀態，再決定是否重試。",
     "Legacy": "舊格式",
     "Legacy records included": "已包含的舊記錄",

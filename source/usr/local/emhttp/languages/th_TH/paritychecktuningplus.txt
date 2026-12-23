@@ -49,6 +49,7 @@ Cancel request=ยกเลิกคำขอ
 Canceled=ยกเลิกแล้ว
 Chart metric=ตัวชี้วัดในกราฟ
 Check=ตรวจสอบ
+Check running Plus could not initialize tracking=กำลังตรวจสอบ Plus ไม่สามารถเริ่มติดตามความคืบหน้าได้
 Check start unconfirmed Verify array status before retrying=ไม่สามารถยืนยันการเริ่มตรวจสอบได้ โปรดตรวจสอบสถานะอาร์เรย์ก่อนลองอีกครั้ง
 Choose a start point and a larger end point within the disk=เลือกจุดเริ่มต้นและจุดสิ้นสุดที่ใหญ่กว่าภายในดิสก์
 Choose sectors or percentages=เลือกภาคหรือเปอร์เซ็นต์

@@ -48,6 +48,7 @@
   "Canceled": "Dibatalkan",
   "Chart metric": "Metrik bagan",
   "Check": "Periksa",
+  "Check running. Plus could not initialize tracking.": "Pemeriksaan sedang berjalan. Plus tidak dapat memulai pemantauan kemajuan.",
   "Check start unconfirmed. Verify array status before retrying.": "Mulainya pemeriksaan belum dikonfirmasi. Periksa status larik sebelum mencoba lagi.",
   "Choose a start point and a larger end point within the disk": "Pilih titik awal dan titik akhir yang lebih besar di dalam disk",
   "Choose sectors or percentages": "Pilih sektor atau persentase",

@@ -49,6 +49,7 @@ Cancel request=Ακύρωση αιτήματος
 Canceled=Ακυρώθηκε
 Chart metric=Μέτρηση γραφήματος
 Check=Έλεγχος
+Check running Plus could not initialize tracking=Ο έλεγχος εκτελείται. Το Plus δεν μπόρεσε να ξεκινήσει την παρακολούθηση της προόδου.
 Check start unconfirmed Verify array status before retrying=Η έναρξη του ελέγχου δεν επιβεβαιώθηκε. Ελέγξτε την κατάσταση της συστοιχίας πριν δοκιμάσετε ξανά.
 Choose a start point and a larger end point within the disk=Επιλέξτε ένα σημείο έναρξης και ένα μεγαλύτερο σημείο λήξης μέσα στο δίσκο
 Choose sectors or percentages=Επιλέξτε τομείς ή ποσοστά

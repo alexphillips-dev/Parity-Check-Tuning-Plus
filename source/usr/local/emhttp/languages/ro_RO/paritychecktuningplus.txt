@@ -49,6 +49,7 @@ Cancel request=Anulați cererea
 Canceled=Anulat
 Chart metric=Valoarea graficului
 Check=Verificați
+Check running Plus could not initialize tracking=Verificarea este în curs. Plus nu a putut începe urmărirea progresului.
 Check start unconfirmed Verify array status before retrying=Pornirea verificării nu a fost confirmată. Verificați starea matricei înainte de a reîncerca.
 Choose a start point and a larger end point within the disk=Alegeți un punct de început și un punct final mai mare în cadrul discului
 Choose sectors or percentages=Alegeți sectoare sau procente

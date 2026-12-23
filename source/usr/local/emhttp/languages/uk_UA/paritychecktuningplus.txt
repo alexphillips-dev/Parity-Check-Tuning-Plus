@@ -49,6 +49,7 @@ Cancel request=Скасувати запит
 Canceled=Скасовано
 Chart metric=Метрика діаграми
 Check=Перевірте
+Check running Plus could not initialize tracking=Триває перевірка. Plus не вдалося розпочати відстеження перебігу перевірки.
 Check start unconfirmed Verify array status before retrying=Початок перевірки не підтверджено. Перевірте статус масиву перед повторною спробою.
 Choose a start point and a larger end point within the disk=Виберіть початкову точку та більшу кінцеву точку на диску
 Choose sectors or percentages=Виберіть сектори або відсотки

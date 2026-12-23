@@ -48,6 +48,7 @@
   "Canceled": "בוטלה",
   "Chart metric": "מדד תרשים",
   "Check": "בדוק",
+  "Check running. Plus could not initialize tracking.": "הבדיקה מתבצעת. Plus לא הצליח להתחיל במעקב אחר ההתקדמות.",
   "Check start unconfirmed. Verify array status before retrying.": "לא ניתן לאשר שהבדיקה התחילה. יש לבדוק את מצב המערך לפני ניסיון נוסף.",
   "Choose a start point and a larger end point within the disk": "בחר נקודת התחלה ונקודת סיום גדולה יותר בתוך הדיסק",
   "Choose sectors or percentages": "בחר מגזרים או אחוזים",

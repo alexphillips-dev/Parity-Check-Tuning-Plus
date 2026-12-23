@@ -49,6 +49,7 @@ Cancel request=Hủy yêu cầu
 Canceled=Đã hủy
 Chart metric=Số liệu biểu đồ
 Check=Kiểm tra
+Check running Plus could not initialize tracking=Đang kiểm tra. Plus không thể bắt đầu theo dõi tiến trình.
 Check start unconfirmed Verify array status before retrying=Chưa xác nhận được việc bắt đầu kiểm tra. Hãy xem trạng thái mảng trước khi thử lại.
 Choose a start point and a larger end point within the disk=Chọn điểm bắt đầu và điểm kết thúc lớn hơn trong đĩa
 Choose sectors or percentages=Chọn ngành hoặc tỷ lệ phần trăm

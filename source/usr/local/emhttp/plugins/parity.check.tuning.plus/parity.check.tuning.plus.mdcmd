@@ -41,13 +41,25 @@ if [ "$1" = "check" ] && [ "${2:-}" != "resume" ]; then
   php -f "$pct_runtime" mdcmd_prepare "$pct_caller" "$@"
 fi
 # Serialize native writes and check the expected driver state immediately before a Plus transition.
-exec {pct_lock}>/var/run/parity.check.tuning.plus.mdcmd.lock || exit 1
+pct_lock_path=/var/run/parity.check.tuning.plus.mdcmd.lock
+exec {pct_lock}>>"$pct_lock_path" || exit 1
 flock -x "$pct_lock" || exit 1
-# Keep an external check observer from mistaking an earlier run for the new one.
+# A second check against a running, paused or starting operation cannot claim a new start.
 unset PCT_PLUS_PREVIOUS_START
-if [ "$pct_caller" != plus_internal ] && [ "$1" = check ] && [ "${2:-}" != resume ] && [ -r /proc/mdstat ]; then
-  PCT_PLUS_PREVIOUS_START=$(awk -F= '$1=="sbSynced" && $2 ~ /^[0-9]+$/ {print $2; exit}' /proc/mdstat)
+if [ "$pct_caller" != plus_internal ] && [ "$1" = check ] && [ "${2:-}" != resume ]; then
+  PCT_PLUS_PREVIOUS_START=$(awk -F= '
+    $1=="mdState" || $1=="mdResyncPos" || $1=="mdResync" || $1=="sbSynced" {state[$1]=$2}
+    END {
+      if (state["mdState"]!="STARTED" || state["mdResyncPos"]!~/^0+$/ ||
+          state["mdResync"]!~/^0+$/ || state["sbSynced"]!~/^[0-9]+$/) exit 1
+      print state["sbSynced"]
+    }
+  ' /proc/mdstat 2>/dev/null) || PCT_PLUS_PREVIOUS_START=
   export PCT_PLUS_PREVIOUS_START
+  # Keep the monitor from assigning fallback ownership between the write and the callback.
+  if [ -n "$PCT_PLUS_PREVIOUS_START" ]; then
+    exec {pct_observer}>>"$pct_lock_path.observing" && flock -s "$pct_observer"
+  fi
 fi
 if [ -n "${PCT_PLUS_EXPECTED_NATIVE:-}" ]; then
   pct_state=$(awk -F= '
@@ -63,6 +75,18 @@ if [ -n "${PCT_PLUS_EXPECTED_NATIVE:-}" ]; then
   [ "$pct_state" = "$PCT_PLUS_EXPECTED_NATIVE" ] || exit 1
 fi
 printf '%s\n' "$*" > /proc/mdcmd || exit "$?"
+# Publish the last successful check transition under the same lock as the native write.
+# A cancel, pause, resume or new check supersedes an observer still awaiting emhttp.
+if [ "$1" = check ] || [ "$1" = nocheck ]; then
+  if [ "$pct_caller" = plus_internal ] && [ -n "${PCT_PLUS_START_ID:-}" ]; then
+    PCT_PLUS_DISPATCH=$PCT_PLUS_START_ID
+  else
+    PCT_PLUS_DISPATCH="$BASHPID-$RANDOM-$RANDOM"
+  fi
+  printf '%s\n' "$PCT_PLUS_DISPATCH" > "$pct_lock_path" || exit 0
+  unset PCT_PLUS_START_ID
+  export PCT_PLUS_DISPATCH
+fi
 if [ "${PCT_PLUS_CAPTURE_START:-0}" = 1 ]; then
   # Driver startup can be visible before emhttp rereads var.ini. Capture under the same write lock.
   for ((pct_attempt=0; pct_attempt<10; pct_attempt++)); do

@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
 
 ## Locations
 
@@ -59,6 +59,8 @@ Keys, state identity, filenames, and protocol values are stable. Locale changes 
 
 ## Validation and ownership
 
+In dev, `/var/run/parity.check.tuning.plus.mdcmd.lock` identifies the last successful check transition. An observer checks it again under the native command lock before writing the trigger. A separate `.observing` lock lets the monitor wait for startup without blocking pause or cancel. Critical temperature protection runs before this wait. Both locks are temporary runtime state.
+
 Kernel numeric fields must fit the host integer range; unavailable, incomplete, or corrupt state cannot create an active-operation claim. Reloading state refreshes displayed descriptions. Explicit scheduled/manual/automatic trigger markers are mutually exclusive. Restart state validates action, bounds, integer overflow, and correction flag; removed, added, or replaced array assignments prevent offset restart. Pool-only assignment changes do not invalidate the array snapshot. Partial checks, rebuilds, and clears are ineligible for Plus offset restart. Legacy pause markers without kernel identity cannot authorize automatic resume. A saved automatic owner can follow a verified restart and confirmed pause to its new kernel identity. A manual pause stays paused until an explicit action. Canceled-history cleanup must match the saved operation, never just the latest canceled row.
 
 ## Progress record protocol
@@ -71,6 +73,6 @@ type|date|time|sbSynced|sbSynced2|sbSyncErrs|sbSyncExit|mdState|mdResync|mdResyn
 
 Data rows retain the existing trailing separator. `date` is a human-readable timestamp and `time` is Unix epoch seconds. `sbSynced` identifies the native increment start and `sbSynced2` is its finish time when available; zero means no published finish. Runtime accounting uses segment timing and kernel-start identity. `sbSyncErrs` stores the error count, and `sbSyncExit` carries native status, including success `0` and cancellation `-4`. The writer preserves every field even when a particular reader does not bind an otherwise unused column.
 
-In dev 2026.12.23.01, active observations can append a validated version such as `[Unraid 7.4.1]` inside the Description field. Field order and delimiters stay unchanged. Plus records observed versions in order in the private History overlay. Replay uses the saved observations, including after a restart, and leaves older records without version data unassigned.
+In dev 2026.12.23.02, active observations can append a validated version such as `[Unraid 7.4.1]` inside the Description field. Field order and delimiters stay unchanged. Plus records observed versions in order in the private History overlay. Replay uses the saved observations, including after a restart, and leaves older records without version data unassigned.
 
 Operation types, field names, action tokens, and stored descriptions remain English protocol values. The history renderer translates presentation without rewriting those values. Older temperature/restart annotations remain accepted. Recognized `PARTIAL`/`PARTIAL STOP` diagnostics do not establish a full-array completion: if their running marker is missing, analysis saves the progress as diagnostic evidence rather than generating a full-check history row, summary, or completion-shutdown action.

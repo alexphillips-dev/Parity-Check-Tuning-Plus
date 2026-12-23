@@ -49,6 +49,7 @@ Cancel request=Tühista taotlus
 Canceled=Tühistatud
 Chart metric=Diagrammi mõõdik
 Check=Kontrollige
+Check running Plus could not initialize tracking=Kontroll käib. Plus ei saanud edenemise jälgimist alustada.
 Check start unconfirmed Verify array status before retrying=Kontrolli algus kinnitamata. Enne uuesti proovimist kontrollige massiivi olekut.
 Choose a start point and a larger end point within the disk=Valige kettal alguspunkt ja suurem lõpp-punkt
 Choose sectors or percentages=Valige sektorid või protsendid

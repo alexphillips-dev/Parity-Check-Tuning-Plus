@@ -49,6 +49,7 @@ Cancel request=Avbryt begäran
 Canceled=Avbruten
 Chart metric=Diagrammått
 Check=Kontrollera
+Check running Plus could not initialize tracking=Kontrollen pågår. Plus kunde inte börja följa förloppet.
 Check start unconfirmed Verify array status before retrying=Det gick inte att bekräfta att kontrollen startade. Kontrollera diskgruppens status innan du försöker igen.
 Choose a start point and a larger end point within the disk=Välj en startpunkt och en större slutpunkt inom disken
 Choose sectors or percentages=Välj sektorer eller procentsatser

@@ -1,5 +1,15 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.02
+
+All 238 Linux/WSL tests passed without skips. The startup tests exercised overlapping observers and monitor activity, replacement before ownership assignment, canceled requests, invalid sizes, delayed action, correction and timing fields, genuine Read-Check fallback and progress appearing at the last poll. Fault injection covered trigger writes, the progress lock, cron activation and monitor recovery. Critical heat protection ran with a pending observer.
+
+A separate isolated run exercised the Bash wrapper and PHP CLI together using simulated native files. A scheduled request was superseded by cancellation and a manual request. With a temporary Read-Check action for 1.2 seconds, the final journal, status and saved History retained the manual parity check. The completion tests verified retention and replay after private History repair, unchanged native log bytes, successful speed calculation with cleared size and cancellation handling.
+
+Chromium passed 226 route cases, 945 native grid layouts and 16 History layouts, including selection after changing markers or opening filters. Offline validation covered 401 messages in each of 42 languages and three native aliases. Native-speaker review remains outstanding.
+
+The Windows and Linux dev distribution files matched byte for byte. Archive SHA256 is `d4870c7bc60f7f73ac0bd52b6155c24e20d15378ac4fa8d0876a6be9eac63a71`. No physical installation, check, reboot or shutdown was performed. The exact timing of the forum reporter’s host remains unverified.
+
 ## Development release 2026.12.23.01
 
 All 224 Linux/WSL tests passed without skips. Synthetic native state appeared at simulated seconds 7 and 30. The tests checked single command submission, manual and scheduled ownership, progress and cron updates, failure reporting, and rejection of stale or replaced operations. Active segment versions survived a pause and resume, a simulated array restart and a History reload. Old journals retained missing version information after replay. The shared log stayed intact.

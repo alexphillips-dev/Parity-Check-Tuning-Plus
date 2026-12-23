@@ -48,6 +48,7 @@
   "Canceled": "Peruutettu",
   "Chart metric": "Kaavion mittari",
   "Check": "Tarkista",
+  "Check running. Plus could not initialize tracking.": "Tarkistus on käynnissä. Plus ei voinut aloittaa edistymisen seurantaa.",
   "Check start unconfirmed. Verify array status before retrying.": "Tarkistuksen käynnistymistä ei vahvistettu. Tarkista levypakan tila ennen uutta yritystä.",
   "Choose a start point and a larger end point within the disk": "Valitse aloituspiste ja suurempi päätepiste levyltä",
   "Choose sectors or percentages": "Valitse sektorit tai prosenttiosuudet",

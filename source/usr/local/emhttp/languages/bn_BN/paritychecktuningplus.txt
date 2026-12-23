@@ -49,6 +49,7 @@ Cancel request=অনুরোধ বাতিল করুন
 Canceled=বাতিল
 Chart metric=চার্ট মেট্রিক
 Check=চেক করুন
+Check running Plus could not initialize tracking=পরীক্ষা চলছে। Plus অগ্রগতি পর্যবেক্ষণ শুরু করতে পারেনি।
 Check start unconfirmed Verify array status before retrying=পরীক্ষা শুরু হয়েছে কিনা নিশ্চিত করা যায়নি। আবার চেষ্টা করার আগে অ্যারের স্থিতি যাচাই করুন।
 Choose a start point and a larger end point within the disk=ডিস্কের মধ্যে একটি স্টার্ট পয়েন্ট এবং একটি বড় শেষ পয়েন্ট চয়ন করুন
 Choose sectors or percentages=সেক্টর বা শতাংশ নির্বাচন করুন

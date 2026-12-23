@@ -48,6 +48,7 @@
   "Canceled": "Отказано",
   "Chart metric": "метрика графикона",
   "Check": "Провери",
+  "Check running. Plus could not initialize tracking.": "Провера је у току. Plus није могао да покрене праћење напретка.",
   "Check start unconfirmed. Verify array status before retrying.": "Почетак провере није потврђен. Проверите стање низа пре поновног покушаја.",
   "Choose a start point and a larger end point within the disk": "Изаберите почетну и већу крајњу тачку унутар диска",
   "Choose sectors or percentages": "Изаберите секторе или проценте",

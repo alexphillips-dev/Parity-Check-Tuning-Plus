@@ -1,6 +1,6 @@
 # Parity history
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
 
 Open History on Main or under **Settings > Scheduler**. Plus merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
 
@@ -16,7 +16,7 @@ Search the visible row fields, choose an outcome and date range, or open **Filte
 - **Completed with errors** means status zero with a positive error count. Canceled and failed operations remain distinct even when errors were recorded.
 - A cancellation has native status `-4`. An aborted run with `-5` appears as failed. Unrecognized codes or incomplete results can appear as unknown. Expand a record to review its native status. Totals include all outcomes, including failed and unknown rows.
 
-In dev 2026.12.23.01, choose **Size** and **Unraid version** in the toolbar even when trends are closed. Both narrow the table, summaries, chart and matching CSV together. Changing a filter returns to the first page. **All sizes** includes records without a size. Choose **Unknown size** to isolate them. Four-field records have no recorded size.
+In dev 2026.12.23.02, choose **Size** and **Unraid version** in the toolbar even when trends are closed. Both narrow the table, summaries, chart and matching CSV together. Changing a filter returns to the first page. **All sizes** includes records without a size. Choose **Unknown size** to isolate them. Four-field records have no recorded size.
 
 ## Early records and missing details
 
@@ -36,9 +36,11 @@ Select a row or focus the operation button and press Enter or Space. The details
 
 The average speed, last passed check and trends use completed, identifiable full parity checks in the filtered history with positive runtime. Full checks that completed with errors contribute to averages. Only passed checks count for the last pass. Read checks, partial operations, rebuilds, syncs, clears, cancellations and older entries without an action are excluded. Missing measurements are omitted from each average.
 
-In dev 2026.12.23.01, start with **All sizes** or select one array size for a like-for-like comparison. Connecting lines and the latest change require adjacent measurements with the same known size. Stable 2026.12.22.02 applies its size selector only to the chart.
+In dev 2026.12.23.02, start with **All sizes** or select one array size for a like-for-like comparison. Connecting lines and the latest change require adjacent measurements with the same known size. Stable 2026.12.22.02 applies its size selector only to the chart.
 
 Each new operation tracked by dev shows the Unraid versions observed during active work. A check that continues across an upgrade can show more than one version and matches either version filter. **Not recorded** covers missing or invalid version information. Plus never assigns the current release to old rows.
+
+Dev keeps your selected measurement when you open filters or toggle markers. If a filter removes that measurement, the chart selects the latest remaining point. Reset returns to the latest point.
 
 Measurements include the size and version. **Mark Unraid version changes** toggles dashed lines for recorded changes between consecutive measurements or within a check. These marks show where a change was observed. The exact upgrade time may differ. Compare similar workloads before drawing conclusions about a version change.
 
@@ -77,3 +79,5 @@ Stable `2026.12.22.02` supports four- through ten-field rows. Four-field rows re
 Valid older progress annotations remain compatible. Partial-check diagnostic records are kept separate from full-check history even if a running marker has been lost: analysis saves those records for diagnosis without claiming a full-array completion or invoking completion shutdown.
 
 If Plus cannot save a verified completion, it retains the journal for automatic retry. A later run can use its own journal while the earlier confirmed result waits for History persistence.
+
+In dev, an unreadable or damaged private History file prevents new annotations until the file is readable again. Plus preserves the file and keeps the completion journal for retry. The viewer can still show native rows. Preserve both files before recovery and check the plugin log. A successful operation can use the last recorded active size for speed when the terminal size clears. A canceled operation never assumes the full array was checked.

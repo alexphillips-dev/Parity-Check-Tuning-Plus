@@ -48,6 +48,7 @@
   "Canceled": "Otkazano",
   "Chart metric": "metrika grafikona",
   "Check": "Provjerite",
+  "Check running. Plus could not initialize tracking.": "Provjera je u tijeku. Plus nije mogao pokrenuti praćenje napretka.",
   "Check start unconfirmed. Verify array status before retrying.": "Početak provjere nije potvrđen. Provjerite status polja prije ponovnog pokušaja.",
   "Choose a start point and a larger end point within the disk": "Odaberite početnu točku i veću krajnju točku unutar diska",
   "Choose sectors or percentages": "Odaberite sektore ili postotke",

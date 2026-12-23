@@ -49,6 +49,7 @@ Cancel request=Cancelar solicitud
 Canceled=Cancelado
 Chart metric=Métrica del gráfico
 Check=comprobar
+Check running Plus could not initialize tracking=La comprobación está en curso. Plus no pudo iniciar el seguimiento del progreso.
 Check start unconfirmed Verify array status before retrying=No se pudo confirmar el inicio de la comprobación. Revise el estado del array antes de volver a intentarlo.
 Choose a start point and a larger end point within the disk=Elija un punto inicial y un punto final más grande dentro del disco
 Choose sectors or percentages=Elige sectores o porcentajes

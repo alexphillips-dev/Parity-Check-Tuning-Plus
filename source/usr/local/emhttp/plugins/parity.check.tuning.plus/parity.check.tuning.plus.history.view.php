@@ -330,6 +330,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
       controls.version.add(new Option(version || <?=pctJ('Not recorded')?>,String(version)));
     }
 
+    let selectedMeasurement = null;
     function chart() {
       const key = metric.value;
       const sample = history.filter(item => item[key] != null).reverse();
@@ -338,6 +339,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
       change.textContent = '';
       points.disabled = !sample.length;
       if (!sample.length) {
+        selectedMeasurement = null;
         change.textContent = <?=pctJ('No comparable checks')?>;
         return;
       }
@@ -382,12 +384,14 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
         return dot;
       });
       function highlight() {
+        selectedMeasurement = sample[points.selectedIndex];
         dots.forEach((dot,i) => {
           dot.setAttribute('r',i===points.selectedIndex ? 6 : 3);
           dot.setAttribute('stroke',i===points.selectedIndex ? 'currentColor' : 'none');
         });
       }
-      points.selectedIndex = sample.length-1;
+      const retained = sample.indexOf(selectedMeasurement);
+      points.selectedIndex = retained < 0 ? sample.length-1 : retained;
       points.onchange = highlight;
       highlight();
       const caption = document.createElement('div');
@@ -534,6 +538,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
       for (const input of Object.values(controls)) input.value='';
       order.value='date';
       direction.value='desc';
+      selectedMeasurement=null;
       markers.checked=true;
       metric.selectedIndex=0;
       filter();

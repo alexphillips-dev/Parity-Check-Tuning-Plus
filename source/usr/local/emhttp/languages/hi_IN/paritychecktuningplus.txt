@@ -49,6 +49,7 @@ Cancel request=अनुरोध रद्द करें
 Canceled=रद्द कर दिया गया
 Chart metric=चार्ट मीट्रिक
 Check=जांचें
+Check running Plus could not initialize tracking=जाँच चल रही है। Plus प्रगति की निगरानी शुरू नहीं कर सका।
 Check start unconfirmed Verify array status before retrying=जाँच शुरू होने की पुष्टि नहीं हुई। फिर से प्रयास करने से पहले ऐरे की स्थिति जाँचें।
 Choose a start point and a larger end point within the disk=डिस्क के भीतर एक प्रारंभ बिंदु और एक बड़ा अंत बिंदु चुनें
 Choose sectors or percentages=सेक्टर या प्रतिशत चुनें

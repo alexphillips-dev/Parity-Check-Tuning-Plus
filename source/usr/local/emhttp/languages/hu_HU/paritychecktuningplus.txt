@@ -49,6 +49,7 @@ Cancel request=Törölje a kérést
 Canceled=Törölve
 Chart metric=Diagram metrika
 Check=Ellenőrizze
+Check running Plus could not initialize tracking=Az ellenőrzés folyamatban van. A Plus nem tudta elindítani a folyamat nyomon követését.
 Check start unconfirmed Verify array status before retrying=Az ellenőrzés indítása nincs megerősítve. Újabb próbálkozás előtt ellenőrizze a tömb állapotát.
 Choose a start point and a larger end point within the disk=Válasszon ki egy kezdőpontot és egy nagyobb végpontot a lemezen belül
 Choose sectors or percentages=Válasszon szektorokat vagy százalékokat

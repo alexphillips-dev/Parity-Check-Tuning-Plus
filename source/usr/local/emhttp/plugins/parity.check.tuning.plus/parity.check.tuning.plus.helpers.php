@@ -247,8 +247,10 @@ function pctSetOperationTrigger($trigger) {
     $markers = ['SCHEDULED'=>PARITY_TUNING_PLUS_SCHEDULED_FILE, 'MANUAL'=>PARITY_TUNING_PLUS_MANUAL_FILE,
                 'AUTOMATIC'=>PARITY_TUNING_PLUS_AUTOMATIC_FILE, 'PARTIAL'=>null];
     if (!array_key_exists($trigger, $markers)) return false;
-    foreach ($markers as $type => $path) if ($path !== null && $type !== $trigger) parityTuningPlusDeleteFile($path);
-    if ($markers[$trigger] !== null) createMarkerFile($markers[$trigger]);
+    if ($markers[$trigger] !== null && !createMarkerFile($markers[$trigger])) return false;
+    foreach ($markers as $type => $path) {
+        if ($path !== null && $type !== $trigger && file_exists($path) && !parityTuningPlusDeleteFile($path)) return false;
+    }
     return true;
 }
 
@@ -329,10 +331,14 @@ function pctRestartRange($state) {
 
 function createMarkerFile ($filename) {
 //       ~~~~~~~~~~~~~~~~
-	if (!file_exists($filename)) {
-        file_put_contents($filename, date(PARITY_TUNING_PLUS_DATE_FORMAT), LOCK_EX);
-		parityTuningPlusLoggerTesting(parityTuningPlusMarkerTidy($filename) ." created"); 
-	}
+    if (file_exists($filename)) return is_file($filename);
+    $stamp = date(PARITY_TUNING_PLUS_DATE_FORMAT);
+    if (@file_put_contents($filename, $stamp, LOCK_EX) !== strlen($stamp)) {
+        parityTuningPlusLogger('Unable to create ' . basename($filename));
+        return false;
+    }
+    parityTuningPlusLoggerTesting(parityTuningPlusMarkerTidy($filename) . " created");
+    return true;
 }
 
 // Remove a file and if TESTING logging active then log it has happened

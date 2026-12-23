@@ -49,6 +49,7 @@ Cancel request=Atcelt pieprasījumu
 Canceled=Atcelts
 Chart metric=Diagrammas metrika
 Check=Pārbaudiet
+Check running Plus could not initialize tracking=Notiek pārbaude. Plus nevarēja sākt sekot pārbaudes gaitai.
 Check start unconfirmed Verify array status before retrying=Pārbaudes sākums nav apstiprināts. Pirms atkārtota mēģinājuma pārbaudiet masīva statusu.
 Choose a start point and a larger end point within the disk=Izvēlieties sākuma punktu un lielāku beigu punktu diskā
 Choose sectors or percentages=Izvēlieties sektorus vai procentus

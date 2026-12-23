@@ -49,6 +49,7 @@ Cancel request=Zrušit požadavek
 Canceled=Zrušeno
 Chart metric=Metrika grafu
 Check=Zkontrolujte
+Check running Plus could not initialize tracking=Kontrola probíhá. Plus nemohl zahájit sledování průběhu.
 Check start unconfirmed Verify array status before retrying=Spuštění kontroly nebylo potvrzeno. Před dalším pokusem ověřte stav pole.
 Choose a start point and a larger end point within the disk=Vyberte počáteční bod a větší koncový bod na disku
 Choose sectors or percentages=Vyberte sektory nebo procenta

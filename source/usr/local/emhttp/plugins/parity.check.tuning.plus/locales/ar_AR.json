@@ -48,6 +48,7 @@
   "Canceled": "تم الإلغاء",
   "Chart metric": "مقياس الرسم البياني",
   "Check": "تحقق",
+  "Check running. Plus could not initialize tracking.": "الفحص جارٍ. تعذّر على Plus بدء تتبّع التقدم.",
   "Check start unconfirmed. Verify array status before retrying.": "تعذر تأكيد بدء الفحص. تحقق من حالة المصفوفة قبل إعادة المحاولة.",
   "Choose a start point and a larger end point within the disk": "اختر نقطة بداية ونقطة نهاية أكبر داخل القرص",
   "Choose sectors or percentages": "اختر القطاعات أو النسب المئوية",

@@ -48,6 +48,7 @@
   "Canceled": "Annullato",
   "Chart metric": "Metrica del grafico",
   "Check": "Controlla",
+  "Check running. Plus could not initialize tracking.": "Verifica in corso. Plus non ha potuto avviare il monitoraggio dell’avanzamento.",
   "Check start unconfirmed. Verify array status before retrying.": "Avvio del controllo non confermato. Verificare lo stato dell’array prima di riprovare.",
   "Choose a start point and a larger end point within the disk": "Scegli un punto iniziale e un punto finale più grande all'interno del disco",
   "Choose sectors or percentages": "Scegli settori o percentuali",

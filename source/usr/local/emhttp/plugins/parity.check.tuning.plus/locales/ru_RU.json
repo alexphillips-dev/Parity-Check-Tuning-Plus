@@ -48,6 +48,7 @@
   "Canceled": "Отменено",
   "Chart metric": "Метрика диаграммы",
   "Check": "Проверить",
+  "Check running. Plus could not initialize tracking.": "Идёт проверка. Plus не удалось начать отслеживание хода проверки.",
   "Check start unconfirmed. Verify array status before retrying.": "Начало проверки не подтверждено. Проверьте состояние массива перед повторной попыткой.",
   "Choose a start point and a larger end point within the disk": "Выберите начальную точку и большую конечную точку на диске.",
   "Choose sectors or percentages": "Выберите секторы или проценты",

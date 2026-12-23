@@ -48,6 +48,7 @@
   "Canceled": "Canceled",
   "Chart metric": "Chart metric",
   "Check": "Check",
+  "Check running. Plus could not initialize tracking.": "Check running. Plus could not initialize tracking.",
   "Check start unconfirmed. Verify array status before retrying.": "Check start unconfirmed. Verify array status before retrying.",
   "Choose a start point and a larger end point within the disk": "Choose a start point and a larger end point within the disk",
   "Choose sectors or percentages": "Choose sectors or percentages",

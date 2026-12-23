@@ -1,6 +1,6 @@
 # Troubleshooting
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.02**
 
 ## Version shows unknown
 
@@ -44,7 +44,7 @@ Record locale, entry route (Settings, Plugins, Tools, popup, CLI), exact phrase,
 
 ## Check start unconfirmed
 
-On dev 2026.12.23.01, check Main and run `parity.check.plus status` before retrying. If a check is already running, leave it running. Note the command, time, correction mode and when progress appeared. Save the sanitized status and relevant debug lines before the state changes. See [CLI behavior](CLI-Reference#confirmed-native-transitions).
+On dev 2026.12.23.02, check Main and run `parity.check.plus status` before retrying. If a check is already running, leave it running. Note the command, time, correction mode and when progress appeared. Save the sanitized status and relevant debug lines before the state changes. See [CLI behavior](CLI-Reference#confirmed-native-transitions).
 
 ## Unexpected history
 
@@ -53,3 +53,7 @@ For missing older entries, review [early records and missing details](Parity-His
 If the dialog shows only `0`, see the [History display fix](Parity-History#history-displays-only-0). Preserve the native log and avoid starting another check for this symptom.
 
 Preserve relevant shared history and progress/progress-save records. Include event order, cancellations, restarts, disk-assignment changes, and language changes. Do not erase the evidence before reporting.
+
+## Check running with a tracking warning
+
+Do not start another check. Check Main and the plugin log for a failed marker, progress write or schedule update. Verify the boot device is writable and the monitor runs again. Missing progress can be detected on a later monitor pass. If the log reports an unreadable History overlay, preserve the overlay and journals before repair. See [History safeguards](Parity-History#input-and-accounting-safeguards).

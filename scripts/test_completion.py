@@ -438,6 +438,49 @@ if 'Parity Check Tuning Plus' in sys.argv and not (root/'skip-notice-file').exis
         self.assertEqual(len(self.messages()),1)
         self.assertTrue(self.receipt.exists())
 
+    def test_corrupt_overlay_keeps_evidence_and_replays_after_repair(self):
+        self.prepare()
+        original=self.history.read_bytes()
+        overlay=self.config/f'{PLUGIN}.history.overlay'
+        prior={'hide:old':{'hide':True}}
+        broken=json.dumps(prior)[:-1]+',"next":'
+        for damaged in [broken,'null','','[]']:
+            with self.subTest(damaged=damaged):
+                overlay.write_text(damaged)
+                self.analyze()
+                self.assertEqual(overlay.read_text(),damaged)
+                self.assertTrue(self.progress.exists())
+                self.assertFalse(self.receipt.exists())
+                self.assertEqual(self.messages(),[])
+                self.assertEqual(self.history.read_bytes(),original)
+        overlay.write_text(json.dumps(prior))
+        self.analyze()
+        self.analyze()
+        saved=json.loads(overlay.read_text())
+        self.assertEqual(saved['hide:old'],prior['hide:old'])
+        self.assertEqual(len(saved),2)
+        self.assertFalse(self.progress.exists())
+        self.assertEqual(len(self.messages()),1)
+        self.assertEqual(self.history.read_bytes(),original)
+
+    def test_cleared_terminal_size_uses_validated_active_size(self):
+        self.prepare()
+        self.progress.write_text(self.progress.read_text().rsplit('COMPLETED|',1)[0].replace('|1000|','|3600000000|'))
+        var=self.root/'var/local/emhttp/var.ini'
+        var.write_text(var.read_text().replace('mdResyncSize="1000"','mdResyncSize="0"'))
+        self.history.write_text(self.history.read_text().replace('|1000\n','|3600000000\n'))
+        original=self.history.read_bytes()
+        self.analyze()
+        row=self.host.history_rows()[0].split('|')
+        self.assertEqual((row[2],row[6]),('1024000000 B/s','3600000000'))
+        self.assertIn('1024000000 B/s',self.option(self.messages()[0],'-d'))
+        self.assertEqual(self.history.read_bytes(),original)
+
+    def test_canceled_check_does_not_claim_full_size_speed(self):
+        self.prepare(status=-4)
+        self.analyze()
+        self.assertEqual(self.host.history_rows()[0].split('|')[2],'0 B/s')
+
     def test_failed_history_replays_after_next_native_start(self):
         self.prepare()
         overlay = self.config/f'{PLUGIN}.history.overlay'

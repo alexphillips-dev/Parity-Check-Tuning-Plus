@@ -49,6 +49,7 @@ Cancel request=İsteği iptal et
 Canceled=İptal edildi
 Chart metric=Grafik metriği
 Check=Kontrol et
+Check running Plus could not initialize tracking=Denetim devam ediyor. Plus ilerlemeyi izlemeye başlayamadı.
 Check start unconfirmed Verify array status before retrying=Denetimin başladığı doğrulanamadı. Yeniden denemeden önce dizinin durumunu kontrol edin.
 Choose a start point and a larger end point within the disk=Disk içinde bir başlangıç noktası ve daha büyük bir bitiş noktası seçin
 Choose sectors or percentages=Sektörleri veya yüzdeleri seçin

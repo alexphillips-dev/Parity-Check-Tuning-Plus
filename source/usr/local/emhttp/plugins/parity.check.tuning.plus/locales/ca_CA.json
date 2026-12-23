@@ -48,6 +48,7 @@
   "Canceled": "Cancel·lat",
   "Chart metric": "mètrica del gràfic",
   "Check": "Comproveu",
+  "Check running. Plus could not initialize tracking.": "La comprovació està en curs. Plus no ha pogut iniciar el seguiment del progrés.",
   "Check start unconfirmed. Verify array status before retrying.": "No s’ha pogut confirmar l’inici de la comprovació. Reviseu l’estat de la matriu abans de tornar-ho a provar.",
   "Choose a start point and a larger end point within the disk": "Trieu un punt inicial i un punt final més gran dins del disc",
   "Choose sectors or percentages": "Trieu sectors o percentatges",

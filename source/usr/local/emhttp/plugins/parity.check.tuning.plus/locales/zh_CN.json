@@ -48,6 +48,7 @@
   "Canceled": "取消",
   "Chart metric": "图表指标",
   "Check": "检查",
+  "Check running. Plus could not initialize tracking.": "检查正在进行。Plus 无法开始跟踪进度。",
   "Check start unconfirmed. Verify array status before retrying.": "无法确认检查是否已启动。请先查看阵列状态，再决定是否重试。",
   "Choose a start point and a larger end point within the disk": "在磁盘内选择一个起点和一个较大的终点",
   "Choose sectors or percentages": "选择部门或百分比",

@@ -49,6 +49,7 @@ Cancel request=取消請求
 Canceled=取消
 Chart metric=图表指标
 Check=檢查
+Check running Plus could not initialize tracking=檢查正在進行。Plus 無法開始追蹤進度。
 Check start unconfirmed Verify array status before retrying=無法確認檢查是否已啟動。請先查看陣列狀態，再決定是否重試。
 Choose a start point and a larger end point within the disk=在磁碟內選擇一個起點和一個較大的終點
 Choose sectors or percentages=選擇部門或百分比

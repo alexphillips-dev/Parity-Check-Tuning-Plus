@@ -144,7 +144,16 @@ module.exports = async function historyDialog(page, dir, jquery) {
   assert.equal(await page.inputValue('[data-size]'),'');
   assert.equal(await page.locator('.ph-plot circle').count(),14);
   assert.equal(await page.locator('[data-version-change]').count(),2);
+  await page.selectOption('[data-point]','0');
+  const selected = () => page.locator('[data-point] option:checked').innerText();
+  const first = await selected();
   await page.uncheck('[data-markers]');
+  assert.equal(await selected(),first);
+  assert.equal(await page.locator('.ph-plot circle').first().getAttribute('r'),'6');
+  for (let toggle=0;toggle<2;toggle++) {
+    await page.click('[data-filters]');
+    assert.equal(await selected(),first);
+  }
   assert.equal(await page.locator('[data-version-change]').count(),0);
   await pick('size','null');
   assert.equal(await visible(),1);
@@ -174,6 +183,7 @@ module.exports = async function historyDialog(page, dir, jquery) {
   assert.match(await page.locator('[data-change]').innerText(),/\+2/);
   await page.selectOption('[data-size]','2000');
   assert.equal(await page.locator('.ph-plot circle').count(),12);
+  assert.equal(await page.inputValue('[data-point]'),'11');
   assert.equal(await stat('total'),'12');
   assert.equal(await stat('average'),'2 MB/s');
   assert.equal((await download('[data-csv=matches]')).trim().split('\n').length,13);
