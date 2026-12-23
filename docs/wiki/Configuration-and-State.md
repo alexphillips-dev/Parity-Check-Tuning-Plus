@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.01**
 
 ## Locations
 
@@ -70,5 +70,7 @@ type|date|time|sbSynced|sbSynced2|sbSyncErrs|sbSyncExit|mdState|mdResync|mdResyn
 ```
 
 Data rows retain the existing trailing separator. `date` is a human-readable timestamp and `time` is Unix epoch seconds. `sbSynced` identifies the native increment start and `sbSynced2` is its finish time when available; zero means no published finish. Runtime accounting uses segment timing and kernel-start identity. `sbSyncErrs` stores the error count, and `sbSyncExit` carries native status, including success `0` and cancellation `-4`. The writer preserves every field even when a particular reader does not bind an otherwise unused column.
+
+In dev 2026.12.23.01, active observations can append a validated version such as `[Unraid 7.4.1]` inside the Description field. Field order and delimiters stay unchanged. Plus records observed versions in order in the private History overlay. Replay uses the saved observations, including after a restart, and leaves older records without version data unassigned.
 
 Operation types, field names, action tokens, and stored descriptions remain English protocol values. The history renderer translates presentation without rewriting those values. Older temperature/restart annotations remain accepted. Recognized `PARTIAL`/`PARTIAL STOP` diagnostics do not establish a full-array completion: if their running marker is missing, analysis saves the progress as diagnostic evidence rather than generating a full-check history row, summary, or completion-shutdown action.

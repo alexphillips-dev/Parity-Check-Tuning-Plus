@@ -35,6 +35,8 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
 .pct-parity-history .ph-flex {margin-block:10px; align-items:end}
 .pct-parity-history .ph-flex label {flex:1 1 135px; display:grid; gap:4px; font-size:13px}
 .pct-parity-history .ph-flex :is(input,select) {width:100%; font-size:14px}
+.pct-parity-history .ph-flex .ph-markers {display:flex; align-items:center; gap:6px; min-height:34px}
+.pct-parity-history .ph-markers input[type=checkbox] {width:18px; min-height:18px; height:18px; padding:0; appearance:auto}
 .pct-parity-history .ph-summary {display:grid; grid-template-columns:repeat(5,1fr); gap:6px}
 .pct-parity-history .ph-summary>div {display:flex; flex-direction:column; justify-content:space-between;
   padding:9px 12px; background:var(--ph-tint); border-radius:6px; font-size:13px}
@@ -157,7 +159,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
     </div>
     <div class="ph-flex">
       <label><?=pctH('Chart metric')?><select data-metric><?php pctHistoryOptions($metrics); ?></select></label>
-      <label><?=pctH('Size')?><select data-size></select></label>
+      <label class="ph-markers"><input type="checkbox" data-markers checked><?=pctH('Mark Unraid version changes')?></label>
     </div>
     <div class="ph-plot" dir="ltr"></div>
     <div class="ph-flex"><label><?=pctH('Measurements')?><select data-point></select></label>
@@ -168,6 +170,8 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
     <label><?=pctH('Search operations')?><input type="search" data-filter="search" autocomplete="off"></label>
     <label><?=pctH('Outcome')?><select data-filter="result" data-pct-history-filter><option value=""><?=pctH('All')?></option><?php pctHistoryOptions($results); ?></select></label>
     <label><?=pctH('Period')?><select data-filter="period"><option value=""><?=pctH('All')?></option><?php pctHistoryOptions($periods); ?></select></label>
+    <label><?=pctH('Size')?><select data-size data-filter="size"><option value=""><?=pctH('All sizes')?></option></select></label>
+    <label><?=pctH('Unraid version')?><select data-filter="version"><option value=""><?=pctH('All')?></option></select></label>
     <button type="button" data-filters aria-expanded="false"><?=pctH('Filters')?> <span aria-hidden="true">＋</span></button>
     <button type="button" data-reset><?=pctH('Reset filters')?></button>
   </div>
@@ -229,6 +233,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
         <?php foreach ([
             [pctT('Date'),$data['date'].' · '.$record['weekday']],
             [pctT('Size'),$record['sizeText']], [pctT('Increments'),$data['increments'] ?? '—'],
+            [pctT('Unraid version'),$data['unraidVersions'] ? implode(' → ', $data['unraidVersions']) : pctT('Not recorded')],
             [pctT('Trigger'),$triggers[$data['trigger']]], [pctT('Correction mode'),$modes[$data['mode']]],
             [pctT('Native status'),$record['statusText'] === '' ? '—' : $record['statusText']],
             [pctT('Errors'),$data['errors'] ?? '—'], [pctT('Inactive time'),$inactive === null ? '—' : ($inactive ? this_duration($inactive) : '0 '.pctT('sec'))]
@@ -313,9 +318,21 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
     const metric = one('[data-metric]'), sizes = one('[data-size]'), points = one('[data-point]');
     const plot = one('.ph-plot'), change = one('[data-change]');
 
+    // Keep all choices available even when the current combination has no matches.
+    const markers = one('[data-markers]');
+    const sizeLabel = size => size == null ? <?=pctJ('Unknown size')?> :
+      (size >= 1e8 ? number(size*1024/1e12)+' TB · ' : '')+number(size)+' KiB';
+    const versionLabel = item => 'Unraid '+(item.unraidVersions?.join(' → ') || <?=pctJ('Not recorded')?>);
+    for (const size of new Set(rows.map(row => row.data.sizeKiB))) {
+      sizes.add(new Option(sizeLabel(size),String(size)));
+    }
+    for (const version of new Set(rows.flatMap(row => row.data.unraidVersions || [null]))) {
+      controls.version.add(new Option(version || <?=pctJ('Not recorded')?>,String(version)));
+    }
+
     function chart() {
       const key = metric.value;
-      const sample = history.filter(item => String(item.sizeKiB) === sizes.value && item[key] != null).reverse();
+      const sample = history.filter(item => item[key] != null).reverse();
       points.replaceChildren();
       plot.replaceChildren();
       change.textContent = '';
@@ -335,15 +352,26 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
         return elem;
       }
       const ceiling = sample.reduce((max,item) => Math.max(max,item[key]),0) || 1;
-      const path = [];
+      const path = [], segments = [];
       for (const y of [10,58,106]) draw('line',{x1:10,x2:490,y1:y,y2:y,stroke:'currentColor',opacity:.24});
       sample.forEach((item,i) => {
         const x = sample.length === 1 ? 250 : 10+480*i/(sample.length-1);
         const y = 106-96*item[key]/ceiling;
+        const previous = sample[i-1];
+        if (item.sizeKiB != null && previous && previous.sizeKiB === item.sizeKiB) {
+          segments.push('M'+path[i-1].join(',')+' L'+x+','+y);
+        }
+        const versions = item.unraidVersions;
+        const priorVersions = previous?.unraidVersions;
+        const changed = versions && (versions.length > 1 ||
+          (priorVersions && priorVersions[priorVersions.length-1] !== versions[0]));
+        if (markers.checked && changed) {
+          draw('line',{x1:x,x2:x,y1:6,y2:110,stroke:'currentColor','stroke-dasharray':'3 3','data-version-change':''});
+        }
         path.push([x,y]);
-        points.add(new Option(item.date+' · '+format(key,item[key]),String(i)));
+        points.add(new Option([item.date,format(key,item[key]),sizeLabel(item.sizeKiB),versionLabel(item)].join(' · '),String(i)));
       });
-      if (sizes.value !== 'null') draw('polyline',{points:path.join(' '),fill:'none',stroke:'currentColor','stroke-width':2});
+      if (segments.length) draw('path',{d:segments.join(' '),fill:'none',stroke:'currentColor','stroke-width':2});
       const dots = path.map(([cx,cy],i) => {
         const dot = draw('circle',{cx,cy,r:4,fill:'currentColor'});
         const tip = document.createElementNS(svg.namespaceURI,'title');
@@ -370,7 +398,8 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
         caption.append(label);
       }
       plot.append(svg,caption);
-      if (sample.length >= 2 && sizes.value !== 'null') {
+      if (sample.length >= 2 && sample[sample.length-1].sizeKiB != null
+          && sample[sample.length-1].sizeKiB === sample[sample.length-2].sizeKiB) {
         const delta = sample[sample.length-1][key] - sample[sample.length-2][key];
         const relative = sample[sample.length-2][key] ? ' ('+number(100*delta/sample[sample.length-2][key])+'%)' : '';
         change.textContent = <?=pctJ('Latest change')?>+' '+(delta < 0 ? '−' : delta > 0 ? '+' : '')+format(key,Math.abs(delta))+relative;
@@ -388,15 +417,6 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
       stat('average',format('bytesPerSecond',average(history,'bytesPerSecond')));
       stat('runtime',format('runtimeSeconds',average(history,'runtimeSeconds')));
       stat('increments',format('increments',average(history,'increments')));
-      const selected = sizes.value;
-      sizes.replaceChildren();
-      for (const size of new Set(history.map(item => item.sizeKiB))) {
-        const label = size == null ? <?=pctJ('Unknown size')?> :
-          (size >= 1e8 ? number(size*1024/1e12)+' TB · ' : '')+number(size)+' KiB';
-        sizes.add(new Option(label, String(size)));
-      }
-      if (Array.from(sizes.options).some(option => option.value === selected)) sizes.value = selected;
-      sizes.disabled = !history.length;
       if (one('.ph-trends').open) chart();
     }
 
@@ -450,6 +470,8 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
         if (invalid || (from && date < from) || (to && date > to)) return false;
         if (query && !row.search.includes(query) && !d.date.includes(query)) return false;
         if (['result','operation','trigger','mode'].some(k => values[k] && d[k] !== values[k])) return false;
+        if (values.size && String(d.sizeKiB) !== values.size) return false;
+        if (values.version && !(d.unraidVersions || ['null']).includes(values.version)) return false;
         return !values.increments || values.increments === (d.increments == null ? 'unknown' : d.increments===1 ? 'single' : 'multiple');
       });
       const extras = all('[data-extra] select').filter(input=>input.value).length;
@@ -477,8 +499,10 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
         if (typeof value === 'string' && /^[\s]*[=+@-]/.test(text)) text = "'"+text;
         return '"'+text.replace(/"/g,'""')+'"';
       };
-      const lines = [[...fields,...reasons.map(key=>key+'WaitSeconds')]];
-      for (const {data} of items) lines.push([...fields.map(k=>data[k]),...reasons.map(k=>data.waitSeconds[k])]);
+      const lines = [[...fields,...reasons.map(key=>key+'WaitSeconds'),'unraidVersions']];
+      for (const {data} of items) {
+        lines.push([...fields.map(k=>data[k]),...reasons.map(k=>data.waitSeconds[k]),data.unraidVersions?.join(' -> ')]);
+      }
       download('parity-history.csv','text/csv;charset=utf-8',lines.map(line=>line.map(quote).join(',')).join('\r\n')+'\r\n');
     }
 
@@ -510,7 +534,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
       for (const input of Object.values(controls)) input.value='';
       order.value='date';
       direction.value='desc';
-      sizes.selectedIndex=-1;
+      markers.checked=true;
       metric.selectedIndex=0;
       filter();
     };
@@ -521,7 +545,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
     };
     order.onchange = direction.onchange = sort;
     one('.ph-trends').ontoggle = event => {if (event.target.open) chart();};
-    metric.onchange = sizes.onchange = chart;
+    metric.onchange = markers.onchange = chart;
     limit.onchange = () => {
       try { localStorage.setItem(limitKey,limit.value); } catch (_) { /* Keep the in-memory selection. */ }
       page=0;

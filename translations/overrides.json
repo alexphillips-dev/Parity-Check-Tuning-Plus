@@ -1,237 +1,363 @@
 {
   "af_ZA": {
+    "Check start unconfirmed. Verify array status before retrying.": "Die begin van die kontrole is nie bevestig nie. Gaan die skikkingstatus na voordat jy weer probeer.",
     "Legacy": "Ou formaat",
     "Legacy records included": "Ouer rekords ingesluit",
-    "Search operations": "Soek bewerkings"
+    "Mark Unraid version changes": "Merk veranderinge in die Unraid-weergawe",
+    "Search operations": "Soek bewerkings",
+    "Unraid version": "Unraid-weergawe"
   },
   "ar_AR": {
+    "Check start unconfirmed. Verify array status before retrying.": "تعذر تأكيد بدء الفحص. تحقق من حالة المصفوفة قبل إعادة المحاولة.",
     "Legacy": "تنسيق قديم",
     "Legacy records included": "السجلات القديمة المضمّنة",
-    "Search operations": "البحث في العمليات"
+    "Mark Unraid version changes": "تمييز تغييرات إصدار Unraid",
+    "Search operations": "البحث في العمليات",
+    "Unraid version": "إصدار Unraid"
   },
   "bn_BN": {
+    "Check start unconfirmed. Verify array status before retrying.": "পরীক্ষা শুরু হয়েছে কিনা নিশ্চিত করা যায়নি। আবার চেষ্টা করার আগে অ্যারের স্থিতি যাচাই করুন।",
     "Legacy": "পুরোনো বিন্যাস",
     "Legacy records included": "অন্তর্ভুক্ত পুরোনো রেকর্ড",
-    "Search operations": "অপারেশন খুঁজুন"
+    "Mark Unraid version changes": "Unraid সংস্করণের পরিবর্তন চিহ্নিত করুন",
+    "Search operations": "অপারেশন খুঁজুন",
+    "Unraid version": "Unraid সংস্করণ"
   },
   "bs_BA": {
     "Chart metric": "Mjera na grafikonu",
+    "Check start unconfirmed. Verify array status before retrying.": "Početak provjere nije potvrđen. Prije ponovnog pokušaja provjerite stanje niza.",
     "Legacy": "Stari format",
     "Legacy records included": "Uključeni stariji zapisi",
+    "Mark Unraid version changes": "Označi promjene verzije Unraid sistema",
     "Native status": "Izvorni status",
     "Not recorded": "Nije zabilježeno",
     "Search operations": "Pretraži operacije",
     "Single run": "Jedno pokretanje",
-    "Trigger": "Okidač"
+    "Trigger": "Okidač",
+    "Unraid version": "Verzija Unraid sistema"
   },
   "ca_CA": {
+    "Check start unconfirmed. Verify array status before retrying.": "No s’ha pogut confirmar l’inici de la comprovació. Reviseu l’estat de la matriu abans de tornar-ho a provar.",
     "Legacy": "Format antic",
     "Legacy records included": "Registres antics inclosos",
+    "Mark Unraid version changes": "Marca els canvis de versió d’Unraid",
     "Not recorded": "No registrat",
-    "Search operations": "Cerca operacions"
+    "Search operations": "Cerca operacions",
+    "Unraid version": "Versió d’Unraid"
   },
   "cs_CZ": {
+    "Check start unconfirmed. Verify array status before retrying.": "Spuštění kontroly nebylo potvrzeno. Před dalším pokusem ověřte stav pole.",
     "Legacy": "Starší formát",
-    "Search operations": "Vyhledat operace"
+    "Mark Unraid version changes": "Označit změny verze Unraid",
+    "Search operations": "Vyhledat operace",
+    "Unraid version": "Verze Unraid"
   },
   "da_DK": {
+    "Check start unconfirmed. Verify array status before retrying.": "Kontrollens start blev ikke bekræftet. Tjek arrayets status, før du prøver igen.",
     "Legacy": "Ældre format",
     "Legacy records included": "Ældre poster inkluderet",
+    "Mark Unraid version changes": "Markér ændringer i Unraid-versionen",
     "Not recorded": "Ikke registreret",
-    "Search operations": "Søg i handlinger"
+    "Search operations": "Søg i handlinger",
+    "Unraid version": "Unraid-version"
   },
   "de_DE": {
     "Average increments": "Durchschnittliche Anzahl der Abschnitte",
     "Chart metric": "Messwert",
+    "Check start unconfirmed. Verify array status before retrying.": "Der Start der Prüfung wurde nicht bestätigt. Prüfen Sie vor einem erneuten Versuch den Array-Status.",
     "Completed full parity checks only. Missing values are excluded from averages.": "Nur abgeschlossene vollständige Paritätsprüfungen. Fehlende Werte werden bei der Mittelwertbildung ausgelassen.",
     "Export matches as CSV": "Treffer als CSV exportieren",
     "Legacy": "Altes Format",
     "Legacy records included": "Enthaltene ältere Einträge",
+    "Mark Unraid version changes": "Änderungen der Unraid-Version markieren",
     "Next": "Weiter",
     "No comparable checks": "Keine vergleichbaren Prüfungen",
-    "Search operations": "Vorgänge durchsuchen"
+    "Search operations": "Vorgänge durchsuchen",
+    "Unraid version": "Unraid-Version"
   },
   "el_GR": {
+    "Check start unconfirmed. Verify array status before retrying.": "Η έναρξη του ελέγχου δεν επιβεβαιώθηκε. Ελέγξτε την κατάσταση της συστοιχίας πριν δοκιμάσετε ξανά.",
     "Legacy": "Παλιά μορφή",
     "Legacy records included": "Παλαιότερες εγγραφές που περιλαμβάνονται",
-    "Search operations": "Αναζήτηση στις λειτουργίες"
+    "Mark Unraid version changes": "Επισήμανση αλλαγών έκδοσης Unraid",
+    "Search operations": "Αναζήτηση στις λειτουργίες",
+    "Unraid version": "Έκδοση Unraid"
   },
   "es_ES": {
+    "Check start unconfirmed. Verify array status before retrying.": "No se pudo confirmar el inicio de la comprobación. Revise el estado del array antes de volver a intentarlo.",
     "Legacy": "Formato antiguo",
     "Legacy records included": "Registros antiguos incluidos",
+    "Mark Unraid version changes": "Marcar los cambios de versión de Unraid",
     "Not recorded": "Sin registrar",
-    "Search operations": "Buscar operaciones"
+    "Search operations": "Buscar operaciones",
+    "Unraid version": "Versión de Unraid"
   },
   "et_EE": {
     "Legacy": "Vana vorming",
     "Legacy records included": "Kaasatud vanad kirjed",
-    "Search operations": "Otsi toiminguid"
+    "Mark Unraid version changes": "Märgi Unraid versiooni muudatused",
+    "Search operations": "Otsi toiminguid",
+    "Unraid version": "Unraid versioon"
   },
   "fa_FA": {
+    "Check start unconfirmed. Verify array status before retrying.": "شروع بررسی تأیید نشد. پیش از تلاش دوباره وضعیت آرایه را بررسی کنید.",
     "Legacy": "قالب قدیمی",
     "Legacy records included": "سوابق قدیمی موجود",
-    "Search operations": "جستجو در عملیات"
+    "Mark Unraid version changes": "نمایش تغییرات نسخهٔ Unraid",
+    "Search operations": "جستجو در عملیات",
+    "Unraid version": "نسخهٔ Unraid"
   },
   "fi_FI": {
+    "Check start unconfirmed. Verify array status before retrying.": "Tarkistuksen käynnistymistä ei vahvistettu. Tarkista levypakan tila ennen uutta yritystä.",
     "Completed with errors": "Valmistui virheiden kanssa",
     "Legacy": "Vanha muoto",
+    "Mark Unraid version changes": "Merkitse Unraid-version muutokset",
     "Parity Sync / Data Rebuild": "Pariteettisynkronointi / tietojen rekonstruointi",
-    "Search operations": "Hae toimintoja"
+    "Search operations": "Hae toimintoja",
+    "Unraid version": "Unraid-versio"
   },
   "fr_FR": {
+    "Check start unconfirmed. Verify array status before retrying.": "Le démarrage de la vérification n’a pas été confirmé. Vérifiez l’état de la grappe avant de réessayer.",
     "Legacy": "Ancien format",
     "Legacy records included": "Anciennes entrées incluses",
-    "Search operations": "Rechercher des opérations"
+    "Mark Unraid version changes": "Indiquer les changements de version d’Unraid",
+    "Search operations": "Rechercher des opérations",
+    "Unraid version": "Version d’Unraid"
   },
   "ga_IE": {
+    "Check start unconfirmed. Verify array status before retrying.": "Níor deimhníodh gur thosaigh an tseiceáil. Seiceáil stádas an eagair sula mbainfidh tú triail eile as.",
     "Legacy": "Seanfhormáid",
     "Legacy records included": "Seantaifid san áireamh",
-    "Search operations": "Cuardaigh oibríochtaí"
+    "Mark Unraid version changes": "Marcáil athruithe ar leagan Unraid",
+    "Search operations": "Cuardaigh oibríochtaí",
+    "Unraid version": "Leagan Unraid"
   },
   "he_IL": {
+    "Check start unconfirmed. Verify array status before retrying.": "לא ניתן לאשר שהבדיקה התחילה. יש לבדוק את מצב המערך לפני ניסיון נוסף.",
     "Legacy": "פורמט ישן",
     "Legacy records included": "רשומות ישנות שנכללו",
+    "Mark Unraid version changes": "סימון שינויים בגרסת Unraid",
     "Not recorded": "לא נרשם",
-    "Search operations": "חיפוש בפעולות"
+    "Search operations": "חיפוש בפעולות",
+    "Unraid version": "גרסת Unraid"
   },
   "hi_IN": {
+    "Check start unconfirmed. Verify array status before retrying.": "जाँच शुरू होने की पुष्टि नहीं हुई। फिर से प्रयास करने से पहले ऐरे की स्थिति जाँचें।",
     "Legacy": "पुराना प्रारूप",
     "Legacy records included": "शामिल पुराने रिकॉर्ड",
+    "Mark Unraid version changes": "Unraid के संस्करण में बदलाव चिह्नित करें",
     "Not recorded": "दर्ज नहीं किया गया",
-    "Search operations": "कार्रवाइयाँ खोजें"
+    "Search operations": "कार्रवाइयाँ खोजें",
+    "Unraid version": "Unraid संस्करण"
   },
   "hr_HR": {
     "Legacy": "Stari format",
     "Legacy records included": "Uključeni stariji zapisi",
+    "Mark Unraid version changes": "Označi promjene verzije sustava Unraid",
     "Not recorded": "Nije zabilježeno",
-    "Search operations": "Pretraži operacije"
+    "Search operations": "Pretraži operacije",
+    "Unraid version": "Verzija sustava Unraid"
   },
   "hu_HU": {
+    "All sizes": "Minden méret",
+    "Check start unconfirmed. Verify array status before retrying.": "Az ellenőrzés indítása nincs megerősítve. Újabb próbálkozás előtt ellenőrizze a tömb állapotát.",
     "Completed with errors": "Hibákkal fejeződött be",
     "Legacy": "Régi formátum",
     "Legacy records included": "Betöltött régi bejegyzések",
+    "Mark Unraid version changes": "Az Unraid verzióváltásainak jelölése",
     "Not recorded": "Nincs rögzítve",
-    "Search operations": "Műveletek keresése"
+    "Search operations": "Műveletek keresése",
+    "Unraid version": "Unraid-verzió"
   },
   "id_ID": {
+    "Check start unconfirmed. Verify array status before retrying.": "Mulainya pemeriksaan belum dikonfirmasi. Periksa status larik sebelum mencoba lagi.",
     "Legacy": "Format lama",
     "Legacy records included": "Catatan lama yang disertakan",
+    "Mark Unraid version changes": "Tandai perubahan versi Unraid",
     "Not recorded": "Tidak tercatat",
-    "Search operations": "Cari operasi"
+    "Search operations": "Cari operasi",
+    "Unraid version": "Versi Unraid"
   },
   "it_IT": {
+    "All sizes": "Tutte le dimensioni",
+    "Check start unconfirmed. Verify array status before retrying.": "Avvio del controllo non confermato. Verificare lo stato dell’array prima di riprovare.",
     "Legacy": "Vecchio formato",
     "Legacy records included": "Record precedenti inclusi",
-    "Search operations": "Cerca operazioni"
+    "Mark Unraid version changes": "Evidenzia i cambi di versione di Unraid",
+    "Search operations": "Cerca operazioni",
+    "Unraid version": "Versione di Unraid"
   },
   "ja_JP": {
+    "Check start unconfirmed. Verify array status before retrying.": "チェックの開始を確認できませんでした。再試行する前にアレイの状態を確認してください。",
     "Legacy": "旧形式",
     "Legacy records included": "旧形式の記録数",
+    "Mark Unraid version changes": "Unraid のバージョン変更を表示",
     "Not recorded": "記録なし",
-    "Search operations": "操作を検索"
+    "Search operations": "操作を検索",
+    "Unraid version": "Unraid バージョン",
+    "Using scheduled correction setting: %s": "スケジュールの修正設定を使用：%1$s"
   },
   "ko_KR": {
+    "Check start unconfirmed. Verify array status before retrying.": "검사 시작을 확인할 수 없습니다. 다시 시도하기 전에 어레이 상태를 확인하세요.",
     "Legacy": "이전 형식",
     "Legacy records included": "포함된 이전 기록",
+    "Mark Unraid version changes": "Unraid 버전 변경 표시",
     "Not recorded": "기록 없음",
-    "Search operations": "작업 검색"
+    "Search operations": "작업 검색",
+    "Unraid version": "Unraid 버전"
   },
   "lv_LV": {
+    "Check start unconfirmed. Verify array status before retrying.": "Pārbaudes sākums nav apstiprināts. Pirms atkārtota mēģinājuma pārbaudiet masīva statusu.",
     "Legacy": "Vecais formāts",
     "Legacy records included": "Iekļautie vecie ieraksti",
+    "Mark Unraid version changes": "Atzīmēt Unraid versijas izmaiņas",
     "Native status": "Sākotnējais statuss",
     "Records skipped": "Izlaistie ieraksti",
     "Rows per page": "Rindas lapā",
     "Search operations": "Meklēt darbības",
-    "Sort by": "Kārtot pēc"
+    "Sort by": "Kārtot pēc",
+    "Unraid version": "Unraid versija"
   },
   "nl_NL": {
+    "All sizes": "Alle groottes",
+    "Check start unconfirmed. Verify array status before retrying.": "De start van de controle is niet bevestigd. Controleer de arraystatus voordat u het opnieuw probeert.",
     "Legacy": "Oud formaat",
     "Legacy records included": "Oudere vermeldingen inbegrepen",
+    "Mark Unraid version changes": "Wijzigingen in de Unraid-versie markeren",
     "Not recorded": "Niet vastgelegd",
-    "Search operations": "Bewerkingen zoeken"
+    "Search operations": "Bewerkingen zoeken",
+    "Unraid version": "Unraid-versie"
   },
   "no_NO": {
+    "Check start unconfirmed. Verify array status before retrying.": "Det er ikke bekreftet at kontrollen startet. Sjekk statusen til diskgruppen før du prøver igjen.",
     "Legacy": "Eldre format",
-    "Search operations": "Søk i operasjoner"
+    "Mark Unraid version changes": "Marker endringer i Unraid-versjonen",
+    "Search operations": "Søk i operasjoner",
+    "Unraid version": "Unraid-versjon"
   },
   "pl_PL": {
+    "Check start unconfirmed. Verify array status before retrying.": "Nie potwierdzono rozpoczęcia sprawdzania. Przed ponowną próbą sprawdź stan macierzy.",
     "Legacy": "Starszy format",
     "Legacy records included": "Uwzględnione starsze wpisy",
+    "Mark Unraid version changes": "Zaznacz zmiany wersji Unraid",
     "Not recorded": "Nie zarejestrowano",
     "Passed": "Zaliczono",
-    "Search operations": "Wyszukaj operacje"
+    "Search operations": "Wyszukaj operacje",
+    "Unraid version": "Wersja Unraid"
   },
   "pt_BR": {
+    "Check start unconfirmed. Verify array status before retrying.": "Não foi possível confirmar o início da verificação. Confira o estado do array antes de tentar novamente.",
     "Legacy": "Formato antigo",
     "Legacy records included": "Registros antigos incluídos",
-    "Search operations": "Pesquisar operações"
+    "Mark Unraid version changes": "Marcar mudanças de versão do Unraid",
+    "Search operations": "Pesquisar operações",
+    "Unraid version": "Versão do Unraid"
   },
   "pt_PT": {
+    "Check start unconfirmed. Verify array status before retrying.": "Não foi possível confirmar o início da verificação. Verifique o estado do array antes de tentar novamente.",
     "Legacy": "Formato antigo",
     "Legacy records included": "Registos antigos incluídos",
-    "Search operations": "Pesquisar operações"
+    "Mark Unraid version changes": "Assinalar alterações da versão do Unraid",
+    "Search operations": "Pesquisar operações",
+    "Unraid version": "Versão do Unraid"
   },
   "ro_RO": {
+    "Check start unconfirmed. Verify array status before retrying.": "Pornirea verificării nu a fost confirmată. Verificați starea matricei înainte de a reîncerca.",
     "Legacy": "Format vechi",
     "Legacy records included": "Înregistrări vechi incluse",
+    "Mark Unraid version changes": "Marchează schimbările de versiune Unraid",
     "Search operations": "Caută operațiuni",
-    "Trigger": "Declanșator"
+    "Trigger": "Declanșator",
+    "Unraid version": "Versiune Unraid"
   },
   "ru_RU": {
     "Legacy": "Старый формат",
     "Legacy records included": "Включено старых записей",
-    "Search operations": "Поиск по операциям"
+    "Mark Unraid version changes": "Отмечать изменения версии Unraid",
+    "Search operations": "Поиск по операциям",
+    "Unraid version": "Версия Unraid"
   },
   "sk_SK": {
+    "Check start unconfirmed. Verify array status before retrying.": "Spustenie kontroly nebolo potvrdené. Pred ďalším pokusom overte stav poľa.",
     "Legacy": "Starší formát",
-    "Search operations": "Vyhľadať operácie"
+    "Mark Unraid version changes": "Označiť zmeny verzie Unraid",
+    "Search operations": "Vyhľadať operácie",
+    "Unraid version": "Verzia Unraid"
   },
   "sl_SI": {
     "Legacy": "Stara oblika",
-    "Search operations": "Poišči opravila"
+    "Mark Unraid version changes": "Označi spremembe različice Unraid",
+    "Search operations": "Poišči opravila",
+    "Unraid version": "Različica Unraid"
   },
   "sr_RS": {
+    "Check start unconfirmed. Verify array status before retrying.": "Почетак провере није потврђен. Проверите стање низа пре поновног покушаја.",
     "Legacy": "Стари формат",
     "Legacy records included": "Укључени старији записи",
-    "Search operations": "Претражи операције"
+    "Mark Unraid version changes": "Означи промене верзије система Unraid",
+    "Search operations": "Претражи операције",
+    "Unraid version": "Верзија система Unraid"
   },
   "sv_SE": {
+    "Check start unconfirmed. Verify array status before retrying.": "Det gick inte att bekräfta att kontrollen startade. Kontrollera diskgruppens status innan du försöker igen.",
     "Legacy": "Äldre format",
     "Legacy records included": "Inkluderade äldre poster",
+    "Mark Unraid version changes": "Markera ändringar av Unraid-versionen",
     "Not recorded": "Ej registrerat",
-    "Search operations": "Sök bland åtgärder"
+    "Search operations": "Sök bland åtgärder",
+    "Unraid version": "Unraid-version"
   },
   "th_TH": {
     "Chart metric": "ตัวชี้วัดในกราฟ",
+    "Check start unconfirmed. Verify array status before retrying.": "ไม่สามารถยืนยันการเริ่มตรวจสอบได้ โปรดตรวจสอบสถานะอาร์เรย์ก่อนลองอีกครั้ง",
     "End date": "วันที่สิ้นสุด",
     "Legacy": "รูปแบบเก่า",
     "Legacy records included": "รายการเก่าที่รวมไว้",
-    "Search operations": "ค้นหาการดำเนินการ"
+    "Mark Unraid version changes": "ทำเครื่องหมายการเปลี่ยนเวอร์ชัน Unraid",
+    "Search operations": "ค้นหาการดำเนินการ",
+    "Unraid version": "เวอร์ชัน Unraid"
   },
   "tr_TR": {
+    "Check start unconfirmed. Verify array status before retrying.": "Denetimin başladığı doğrulanamadı. Yeniden denemeden önce dizinin durumunu kontrol edin.",
     "Legacy": "Eski biçim",
-    "Search operations": "İşlemlerde ara"
+    "Mark Unraid version changes": "Unraid sürüm değişikliklerini işaretle",
+    "Search operations": "İşlemlerde ara",
+    "Unraid version": "Unraid sürümü"
   },
   "uk_UA": {
     "Legacy": "Старий формат",
     "Legacy records included": "Включено старих записів",
-    "Search operations": "Пошук за операціями"
+    "Mark Unraid version changes": "Позначати зміни версії Unraid",
+    "Search operations": "Пошук за операціями",
+    "Unraid version": "Версія Unraid"
   },
   "vi_VN": {
+    "Check start unconfirmed. Verify array status before retrying.": "Chưa xác nhận được việc bắt đầu kiểm tra. Hãy xem trạng thái mảng trước khi thử lại.",
     "Legacy": "Định dạng cũ",
     "Legacy records included": "Bản ghi cũ được đưa vào",
-    "Search operations": "Tìm thao tác"
+    "Mark Unraid version changes": "Đánh dấu thay đổi phiên bản Unraid",
+    "Search operations": "Tìm thao tác",
+    "Unraid version": "Phiên bản Unraid"
   },
   "zh_CN": {
+    "All sizes": "所有容量",
+    "Check start unconfirmed. Verify array status before retrying.": "无法确认检查是否已启动。请先查看阵列状态，再决定是否重试。",
     "Legacy": "旧格式",
     "Legacy records included": "已包含的旧记录",
-    "Sort order": "排序顺序"
+    "Mark Unraid version changes": "标记 Unraid 版本变化",
+    "Sort order": "排序顺序",
+    "Unraid version": "Unraid 版本"
   },
   "zh_TW": {
+    "All sizes": "所有容量",
+    "Check start unconfirmed. Verify array status before retrying.": "無法確認檢查是否已啟動。請先查看陣列狀態，再決定是否重試。",
     "Legacy": "舊格式",
     "Legacy records included": "已包含的舊記錄",
+    "Mark Unraid version changes": "標示 Unraid 版本變更",
+    "Native check command failed": "原生檢查命令失敗",
     "Passed": "通過",
-    "Search operations": "搜尋作業"
+    "Search operations": "搜尋作業",
+    "Unraid version": "Unraid 版本",
+    "Using scheduled correction setting: %s": "使用排程的修正設定：%1$s"
   }
 }

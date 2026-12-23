@@ -43,6 +43,12 @@ fi
 # Serialize native writes and check the expected driver state immediately before a Plus transition.
 exec {pct_lock}>/var/run/parity.check.tuning.plus.mdcmd.lock || exit 1
 flock -x "$pct_lock" || exit 1
+# Keep an external check observer from mistaking an earlier run for the new one.
+unset PCT_PLUS_PREVIOUS_START
+if [ "$pct_caller" != plus_internal ] && [ "$1" = check ] && [ "${2:-}" != resume ] && [ -r /proc/mdstat ]; then
+  PCT_PLUS_PREVIOUS_START=$(awk -F= '$1=="sbSynced" && $2 ~ /^[0-9]+$/ {print $2; exit}' /proc/mdstat)
+  export PCT_PLUS_PREVIOUS_START
+fi
 if [ -n "${PCT_PLUS_EXPECTED_NATIVE:-}" ]; then
   pct_state=$(awk -F= '
     $1=="mdState" || $1=="mdResyncPos" || $1=="mdResyncSize" || $1=="mdResyncAction" ||

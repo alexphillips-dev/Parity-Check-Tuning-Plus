@@ -125,22 +125,28 @@ function pctHistoryRecord($row, $waits, &$reason) {
 $locale = pctLocaleDefinition();
 $annotations = pctHistoryAnnotations();
 $lines = pctHistoryRows('/boot/config/parity-checks.log', $annotations);
-$waitsByRow = [];
+$detailsByRow = [];
 foreach ($annotations as $entry) {
-    if (!is_string($entry['row'] ?? null) || !is_array($entry['waits'] ?? null)) continue;
-    $waitsByRow[hash('sha256', $entry['row'])] = array_filter(
-        array_intersect_key($entry['waits'], array_flip(pctWaitReasons())),
-        static function ($value) { return is_int($value) && $value > 0; });
+    if (!is_string($entry['row'] ?? null)) continue;
+    $versions = $entry['unraidVersions'] ?? null;
+    if (!is_array($versions) || !$versions || array_values($versions) !== $versions
+        || array_filter($versions, 'pctValidatedVersion') !== $versions) $versions = null;
+    $waits = is_array($entry['waits'] ?? null) ? $entry['waits'] : [];
+    $detailsByRow[hash('sha256', $entry['row'])] = [$versions, array_filter(
+        array_intersect_key($waits, array_flip(pctWaitReasons())),
+        static function ($value) { return is_int($value) && $value > 0; })];
 }
 $records = [];
 $legacyCount = 0;
 $skipped = ['format'=>0, 'date'=>0, 'malformed'=>0];
 foreach (array_reverse($lines) as $row) {
-    $record = pctHistoryRecord($row, $waitsByRow[hash('sha256', $row)] ?? [], $reason);
+    [$versions, $waits] = $detailsByRow[hash('sha256', $row)] ?? [null, []];
+    $record = pctHistoryRecord($row, $waits, $reason);
     if (!$record) {
         $skipped[$reason]++;
         continue;
     }
+    $record['data']['unraidVersions'] = $versions;
     if ($record['legacy']) $legacyCount++;
     $records[] = $record;
 }

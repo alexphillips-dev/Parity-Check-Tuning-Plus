@@ -84,16 +84,13 @@ function pctStatusSnapshot(DateTimeImmutable $now) {
     $outcome = $last['outcome'] ?? '';
     $last = in_array($outcome, ['restarted', 'restarted_pause_failed', 'skipped'], true) && is_int($last['time'] ?? null)
         ? ['outcome' => $outcome, 'time' => $last['time']] : null;
-    $version = static function ($value) {
-        return is_string($value) && preg_match('/^[0-9]+(?:\.[0-9]+)+(?:-(?:rc|beta)[0-9]+)?$/D', $value) ? $value : null;
-    };
     $history = '/usr/local/emhttp/plugins/dynamix/scripts/parity_history';
     if (!file_exists($history) && !is_link($history)) $history = '/usr/local/emhttp/plugins/dynamix/include/ParityHistory.php';
     $backup = pctBackupStatus();
     return [
         'schema' => 1, 'observed_at' => $now->getTimestamp(),
-        'plugin_version' => $version(pctVersion(PARITY_TUNING_PLUS_VERSION_FILE)),
-        'unraid_version' => $version($parityTuningPlusUnraidVersion),
+        'plugin_version' => pctValidatedVersion(pctVersion(PARITY_TUNING_PLUS_VERSION_FILE)),
+        'unraid_version' => pctValidatedVersion($parityTuningPlusUnraidVersion),
         'state' => $state, 'operation' => $trigger ? (pctParityKind($var['mdResyncAction']) ?: 'unknown') : null,
         'trigger' => $trigger, 'pause_owner' => $owner,
         'blockers' => pctStatusBlockers($now, $scheduled, $owner, $backup), 'next_window' => $next,

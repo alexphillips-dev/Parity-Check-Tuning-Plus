@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.22.01">
+<!ENTITY version "2026.12.23.01">
 <!ENTITY branch "dev">
-<!ENTITY md5 "9eace99146f688f5168ef436066b51cf">
-<!ENTITY sha256 "d66256c65c2e0550e1df35e486b50b09e45602953b621b9d8fa18fe5432817d2">
+<!ENTITY md5 "0f34f12f9b6c1960db994bcbc6ae9056">
+<!ENTITY sha256 "db2292c8b03023e75c1fb62d99283b5c3c4d580ae3458049148da071ab13158d">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,12 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.01
+
+- Give CLI and scheduled checks up to 30 seconds to show progress. Plus sends the start command once and distinguishes a command failure from an unconfirmed start.
+- Filter History by array size and Unraid version. The table, summaries, trends and matching CSV download follow your selection.
+- See recorded Unraid versions in new operation details, chart measurements and downloads. Optional markers show version changes. Earlier records keep their original details.
+
 ### 2026.12.22.01
 
 - Show dated four-field Unraid History records, label missing details and explain skipped records. Older entries with no error count stay out of full-check trends.

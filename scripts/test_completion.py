@@ -453,6 +453,7 @@ if 'Parity Check Tuning Plus' in sys.argv and not (root/'skip-notice-file').exis
         overlay.rmdir()
         self.host.command('monitor')
         self.assertFalse(retired[0].exists())
+        self.assertIsNone(next(iter(json.loads(overlay.read_text()).values()))['unraidVersions'])
         self.assertIn('MANUAL|',self.progress.read_text())
         self.assertIn('|0|0|check P|',self.host.history_rows()[0])
         self.assertFalse(self.receipt.exists())

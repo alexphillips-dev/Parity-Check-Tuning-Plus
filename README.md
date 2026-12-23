@@ -3,8 +3,8 @@
 ![Parity Check Tuning Plus](parity.check.tuning.plus.svg)
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
-**Stable release:** `2026.12.21.04`
-**Development release:** `2026.12.22.01`
+**Stable release:** `2026.12.22.02`
+**Development release:** `2026.12.23.01`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -12,11 +12,13 @@ Parity Check Tuning Plus adjusts when long-running Unraid array operations run. 
 
 The normal scheduled workflow starts with an array operation initiated by Unraid. The plugin manages its execution after it starts. Explicit CLI and assistant commands can initiate operations, so review those controls separately.
 
-Stable releases are published on `main`. Read the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.21.04.md) and the [first stable release notes](docs/releases/2026.11.04.04.md) before migrating.
+Stable releases are published on `main`. Read the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.22.02.md) and the [first stable release notes](docs/releases/2026.11.04.04.md) before migrating.
 
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.01 development release](docs/releases/2026.12.23.01.md) allows up to 30 seconds for delayed CLI and scheduled starts. Filter History by array size and recorded Unraid version across records, summaries, trends and matching CSV downloads. New operations include observed versions in details and downloads. Missing sizes and versions remain unknown.
 
 The [2026.12.22.01 development release](docs/releases/2026.12.22.01.md) shows dated four-field History records, explains skipped entries and remembers the page size in your browser. It also recognizes checks launched directly by the cron daemon. Older rows retain their recorded details.
 
@@ -170,7 +172,7 @@ parity.check.plus status
 | --- | --- |
 | `pause`, `resume` | Request operation pause/resume through plugin checks. |
 | `analyze` | Reconcile saved progress into history when eligible. |
-| `check` | Use the inherited scheduler-mode selection path. Use explicit correcting/non-correcting commands when you need to review the requested mode directly. |
+| `check` | Start a manual check using the correction preference from Scheduler. |
 | `correct`, `nocorrect` | Start an explicitly correcting or non-correcting check when allowed. |
 | `cancel` | Cancel an active check. |
 | `start`, `stop` | Request array start/stop on supported Unraid versions. |
@@ -178,13 +180,15 @@ parity.check.plus status
 | `defaults` | Replace Plus settings with defaults and regenerate schedules. |
 | `partial` | Start a validated partial check from saved assistant settings. |
 
+Dev sends each check start once and waits for a matching active operation. If startup is unconfirmed, inspect Main and `parity.check.plus status` before retrying. The operation may already be running.
+
 Status is read-only. Operation commands verify the expected native outcome before reporting success. Exit status `0` indicates success, `1` a blocked or failed request, `2` an unknown command, and `3` an accepted Assistant start awaiting native confirmation. See the [CLI reference](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/CLI-Reference).
 
 ## Languages
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-Dev includes 42 canonical catalogs with 395 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
+Dev includes 42 canonical catalogs with 400 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 

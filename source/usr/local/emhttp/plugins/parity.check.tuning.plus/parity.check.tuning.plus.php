@@ -31,6 +31,9 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 if (strtolower(trim($argv[1] ?? '')) === 'status') define('PCT_PLUS_READ_ONLY', true);
+// Do not assign fallback ownership before validating a native check start.
+if (in_array($argv[1] ?? '', ['mdcmd', 'mdcmd_prepare'], true) && strtolower($argv[3] ?? '') === 'check'
+    && strtolower($argv[4] ?? '') !== 'resume') define('PCT_PLUS_OBSERVING_START', true);
 require_once '/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php';
 require_once __DIR__ . '/parity.check.tuning.plus.background.php';
 require_once __DIR__ . '/parity.check.tuning.plus.completion.php';
@@ -174,7 +177,7 @@ switch (strtolower($command)) {
 			case 'bash':
 				switch (strtolower($argv[3])) {
 					case 'check':
-						if (!$observedTransition) loadVars(5);
+						if (!$observedTransition && !pctWaitForCheckStart($nativeMode, (int)getenv('PCT_PLUS_PREVIOUS_START'))) break;
                         if (!$parityTuningPlusActive) {
                             parityTuningPlusLoggerTesting('Native check command did not leave an active operation');
                             break;
@@ -190,18 +193,22 @@ switch (strtolower($command)) {
 							parityTuningPlusProgressWrite('RESUME');		// We want state after resume has started
 						} else {
 							if (file_exists(PARITY_TUNING_PLUS_PROGRESS_FILE)) {
-								parityTuningPlusLoggerTesting('analyze previous progress before starting new one');
-								parityTuningPlusProgressAnalyze();
+                                $observedRun = pctPauseOperation($var);
+                                parityTuningPlusProgressAnalyze();
+                                if (!$parityTuningPlusActive || $parityTuningPlusPaused || pctPauseOperation($var) !== $observedRun) {
+                                    parityTuningPlusLoggerDebug('Native check changed during progress reconciliation');
+                                    break;
+                                }
 							}
 							// Work out what type of trigger
 							if (strtolower($argv[2]) === 'crond') {
 								parityTuningPlusLoggerTesting ('... ' . pctT('appears to be a regular scheduled check'));
                                 pctSetOperationTrigger('SCHEDULED');
-								parityTuningPlusProgressWrite ('SCHEDULED');
+								parityTuningPlusProgressWrite('SCHEDULED', PARITY_TUNING_PLUS_PROGRESS_FILE, $var);
 							} else {
 								$triggerType = operationTriggerType();
 								parityTuningPlusLoggerTesting ('... ' . sprintf(pctT('Appears to be a %s array operation'), $triggerType));
-								parityTuningPlusProgressWrite ($triggerType);
+								parityTuningPlusProgressWrite($triggerType, PARITY_TUNING_PLUS_PROGRESS_FILE, $var);
 							}
                             updateCronEntries();
 						}
@@ -778,8 +785,8 @@ CLI_Status:
 	    $dynamixCfg = parse_ini_file('/boot/config/plugins/dynamix/dynamix.cfg', true);
         $setting = strtolower($dynamixCfg['parity']['write'] ?? 'NOCORRECT');
         $command = $setting === '' ? 'correct' : 'nocorrect';
-        parityTuningPlusLoggerCLI(sprintf(pctT('using scheduled mode of %s'),$command),
-								PARITY_TUNING_PLUS_LOGGING_DEBUG);
+        parityTuningPlusLoggerCLI(sprintf(pctT('Using scheduled correction setting: %s'),
+            $command === 'correct' ? pctT('Correcting') : pctT('Non-Correcting')), PARITY_TUNING_PLUS_LOGGING_DEBUG);
         // fallthru now we know the mode to use
     case 'correct':
     case 'nocorrect':
@@ -796,14 +803,16 @@ CLI_Status:
         if (!$parityTuningPlusStarted || $parityTuningPlusActive || (int)$var['mdResync'] !== 0) exit(1);
         $previousStart = (int)$var['sbSynced2'] > 0 ? (int)$var['sbSynced'] : 0;
         exec(pctMdCommand('check ' . $command, $var), $checkOutput, $checkStatus);
-        if ($checkStatus === 0) loadVars(5);
-        $readCheck = $parityTuningPlusAction === 'check';
-        if ($checkStatus !== 0 || !$parityTuningPlusActive || $parityTuningPlusPaused || (int)$var['sbSynced'] <= $previousStart
-            || !preg_match('/^check(?: [PQ](?: [PQ])?)?$/D', $parityTuningPlusAction)
-            || (!$readCheck && $parityTuningPlusCorrecting !== (int)($command === 'correct'))) {
-            parityTuningPlusLoggerCLI(pctT('Native command did not reach the requested state'));
+        if ($checkStatus !== 0) {
+            parityTuningPlusLoggerDebug('Native check command exit status: ' . $checkStatus);
+            parityTuningPlusLoggerCLI(pctT('Native check command failed'));
             exit(1);
         }
+        if (!pctWaitForCheckStart($command, $previousStart)) {
+            parityTuningPlusLoggerCLI(pctT('Check start unconfirmed. Verify array status before retrying.'));
+            exit(1);
+        }
+        $readCheck = $parityTuningPlusAction === 'check';
         pctSetOperationTrigger('MANUAL');
         parityTuningPlusProgressWrite('MANUAL', PARITY_TUNING_PLUS_PROGRESS_FILE, $var);
         updateCronEntries();
@@ -894,6 +903,40 @@ if ($exitStatus && $parityTuningPlusCLI && in_array($command, ['pause', 'resume'
 }
 spacerDebugLine(false, $command);
 exit($exitStatus);
+
+// Observe only. Never repeat a native write or adopt another run while waiting for emhttp.
+function pctWaitForCheckStart($mode, $previousStart) {
+    global $var, $parityTuningPlusStateValid, $parityTuningPlusStarted, $parityTuningPlusActive;
+    global $parityTuningPlusPaused, $parityTuningPlusAction, $parityTuningPlusCorrecting;
+    $candidate = null;
+    $limit = 30;
+    for ($attempt = 0; $attempt <= $limit; $attempt++) {
+        loadVars($attempt ? 1 : 0);
+        $start = (int)$var['sbSynced'];
+        if (!$parityTuningPlusStateValid) $reason = 'invalid native state';
+        elseif (!$parityTuningPlusStarted) $reason = 'array not started';
+        elseif ($candidate !== null && $start !== $candidate) {
+            $reason = 'operation changed';
+            break;
+        } else {
+            if ($start > $previousStart && (int)$var['sbSynced2'] === 0
+                && ($parityTuningPlusActive || (int)$var['mdResync'] > 0)) $candidate = $start;
+            if (!$parityTuningPlusActive) $reason = 'no positive position';
+            elseif ($start <= $previousStart) $reason = 'no new start timestamp';
+            elseif ($parityTuningPlusPaused) $reason = 'operation paused';
+            elseif (!preg_match('/^check(?: [PQ](?: [PQ])?)?$/D', $parityTuningPlusAction)) {
+                $reason = 'different operation';
+                break;
+            } elseif ($parityTuningPlusAction !== 'check' && in_array($mode, ['correct','nocorrect'], true)
+                && $parityTuningPlusCorrecting !== (int)($mode === 'correct')) {
+                $reason = 'different correction mode';
+                break;
+            } else return true;
+        }
+    }
+    parityTuningPlusLoggerDebug('Check start unconfirmed after ' . min($attempt, $limit) . ' seconds: ' . $reason);
+    return false;
+}
 
 // Output a message to the console if running in CLI mode.
 // An optional parameter specifies if it should also be written to the log file (and at what level)
@@ -993,6 +1036,17 @@ function pctProgressTracksCurrentRun(array $var, $last = null) {
         && $last[12] === $var['mdResyncAction'] && (int)$last[10] === (int)$var['mdResyncSize'];
 }
 
+// Only active observations count. Replaying a pending journal on a newer OS must not relabel it.
+function pctProgressVersions(array $records) {
+    $versions = [];
+    foreach ($records as $row) {
+        if ($row[7] !== 'STARTED' || (int)$row[9] <= 0) continue;
+        if (!preg_match('/ \[Unraid ([^\]]+)\]$/D', $row[13], $match) || !pctValidatedVersion($match[1])) return null;
+        if (end($versions) !== $match[1]) $versions[] = $match[1];
+    }
+    return $versions ?: null;
+}
+
 function pctRetirePreviousProgress(array $records) {
     $active = pctLastActiveProgress($records);
     $last = end($records);
@@ -1009,7 +1063,7 @@ function pctRetirePreviousProgress(array $records) {
 }
 
 function pctProgressWriteLocked($msg, $filename, $snapshot = null) {
-    global $var, $parityTuningPlusStateValid;
+    global $var, $parityTuningPlusStateValid, $parityTuningPlusUnraidVersion;
     if ($snapshot === null) {
         loadVars();
         if (!$parityTuningPlusStateValid) return false;
@@ -1052,7 +1106,13 @@ function pctProgressWriteLocked($msg, $filename, $snapshot = null) {
         && $last[6] === (string)$snapshot['sbSyncExit'] && $last[8] === (string)$snapshot['mdResync']) return 0;
     $line = $msg . '|' . date(PARITY_TUNING_PLUS_DATE_FORMAT) . '|' . time() . '|';
     foreach ($progressFields as $name) $line .= $snapshot[$name] . '|';
-    $line .= actionDescription($snapshot['mdResyncAction'], (int)$snapshot['mdResyncCorr'], null, true, false) . "|\n";
+    $line .= actionDescription($snapshot['mdResyncAction'], (int)$snapshot['mdResyncCorr'], null, true, false);
+    // Keep the journal's field layout and trailing delimiter readable by earlier releases.
+    $version = pctValidatedVersion($parityTuningPlusUnraidVersion);
+    if ($version && $snapshot['mdState'] === 'STARTED' && (int)$snapshot['mdResyncPos'] > 0) {
+        $line .= " [Unraid $version]";
+    }
+    $line .= "|\n";
     return @file_put_contents($filename, $line, FILE_APPEND) === strlen($line);
 }
 
@@ -1303,6 +1363,7 @@ END_PROGRESS_FOR_LOOP:
 		parityTuningPlusLoggerTesting('log record generated from progress: '. $generatedRecord);    
         if (!pctStoreHistoryAnnotation($thisFinish.'|'.$startAction,
             ['finish'=>(int)$thisFinish, 'action'=>$startAction, 'row'=>rtrim($generatedRecord, "\n"),
+             'unraidVersions'=>pctProgressVersions($records),
              'waits'=>pctAccumulateWaits(pctReadWaitState($records), (int)$thisFinish),
              'source'=>isset($lines[$matchLine]) ? hash('sha256', trim($lines[$matchLine])) : null])) {
             parityTuningPlusLoggerDebug('Completion history write failed; native notification remains available');

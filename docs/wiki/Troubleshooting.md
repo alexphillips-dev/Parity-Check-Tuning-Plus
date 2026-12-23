@@ -1,6 +1,6 @@
 # Troubleshooting
 
-> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.01**
 
 ## Version shows unknown
 
@@ -41,6 +41,10 @@ Allow the expected local popup and record its URL/error. The endpoint is Plus `p
 ## English or incorrect text
 
 Record locale, entry route (Settings, Plugins, Tools, popup, CLI), exact phrase, and version. Missing translation and poor wording are separate problems. Include proposed wording where possible.
+
+## Check start unconfirmed
+
+On dev 2026.12.23.01, check Main and run `parity.check.plus status` before retrying. If a check is already running, leave it running. Note the command, time, correction mode and when progress appeared. Save the sanitized status and relevant debug lines before the state changes. See [CLI behavior](CLI-Reference#confirmed-native-transitions).
 
 ## Unexpected history
 

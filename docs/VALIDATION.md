@@ -1,5 +1,15 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.01
+
+All 224 Linux/WSL tests passed without skips. Synthetic native state appeared at simulated seconds 7 and 30. The tests checked single command submission, manual and scheduled ownership, progress and cron updates, failure reporting, and rejection of stale or replaced operations. Active segment versions survived a pause and resume, a simulated array restart and a History reload. Old journals retained missing version information after replay. The shared log stayed intact.
+
+Chromium passed 226 route cases, 945 native grid layouts and 16 History layouts. Coverage included size and version combinations, missing values, pagination, reset, summaries, chart markers and local downloads. The offline check verified 400 messages in each of 42 catalogs and three native aliases. The translations include machine-generated text and reviewed overrides. Native-speaker review is outstanding.
+
+The Windows and Linux dev distribution files matched byte for byte. Archive SHA256 is `db2292c8b03023e75c1fb62d99283b5c3c4d580ae3458049148da071ab13158d`.
+
+A [forum follow-up](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/#comment-1644700) confirmed the earlier stable release displayed 81 legacy entries and identified the remaining invalid record. The reporter also confirmed pagination and page size retention. The exact cause of the reported startup warning remains unverified on that host. Live acceptance of this dev build still requires installation, CLI timing and a naturally scheduled run.
+
 ## Development release 2026.12.22.01
 
 All 219 Linux/WSL tests passed without skips. The new cases cover four-field timestamps, missing error counts, malformed rows, and the distinction between a direct cron launch, a shell-launched cron job and a manual start. A native completion reconciled with its scheduled annotation across repeated History reads. The shared log remained unchanged.

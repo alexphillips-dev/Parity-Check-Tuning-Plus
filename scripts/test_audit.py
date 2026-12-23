@@ -34,6 +34,7 @@ class Audit(unittest.TestCase):
                     text = text.replace(quote+prefix, quote+self.root.as_posix()+prefix)
             text = text.replace('sleep (30);', 'usleep(1);').replace('loadVars(5)', 'loadVars(0)').replace('loadVars(10)', 'loadVars(0)').replace('loadVars(30)', 'loadVars(0)')
             text = text.replace('sleep ($sleepTime);', 'usleep(1);')
+            text = text.replace('loadVars($attempt ? 1 : 0);', 'loadVars(); // fixture start poll')
             path.write_text(text)
         self.host.write(self.root/'usr/local/emhttp/webGui/include/CustomMerge.php', '<?php\n')
         self.host.write(self.root/'sbin/shutdown', '#!/bin/sh\nprintf "%s\\n" "$*" >> "$PCT_PLUS_FIXTURE/shutdown-calls"\n')
@@ -366,6 +367,16 @@ esac
                 self.assertEqual((result.returncode,result.stderr,kernel.read_text()),(0,'','check nocorrect\n'))
                 self.assertTrue(self.marker(trigger).exists())
                 self.assertIn(trigger.upper()+'|',self.marker('progress').read_text())
+        # Reissuing a check against an already active run cannot create a new trigger.
+        self.marker('scheduled').unlink()
+        kernel.with_name('mdstat').write_text('sbSynced=1793700000\n')
+        original = self.marker('progress').read_bytes()
+        result=subprocess.run(['bash',str(wrapper),'check','nocorrect'],env=dict(env,PARENT='sh',GRANDPARENT='bash'),
+                              capture_output=True,text=True,timeout=10)
+        self.assertEqual((result.returncode,result.stderr),(0,''))
+        self.assertEqual(self.marker('progress').read_bytes(),original)
+        self.assertFalse(self.marker('manual').exists())
+        self.marker('scheduled').touch()
         # Complete the last observed start and reconcile it against Unraid's native record.
         self.command_hook('monitor')
         self.native_state(mdResyncPos=0,mdResync=0,sbSynced2=1793703600)
@@ -380,6 +391,7 @@ esac
             output=self.render(f'{PLUGIN}.history.php')
             self.assertEqual(output.count('data-record="'),1)
             self.assertIn('&quot;trigger&quot;:&quot;scheduled&quot;',output)
+            self.assertIn('&quot;unraidVersions&quot;:[&quot;7.2.0&quot;]',output)
 
     def prepare_restart(self, position='100'):
         self.disk(30)
@@ -525,6 +537,50 @@ if sys.argv[1]=='check':
         self.host.command('started')
         self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 200\n')
         self.assertIn('Scheduled Non-Correcting Parity-Check',(self.config/f'{PLUGIN}.log').read_text())
+
+    def test_version_history_survives_array_restart(self):
+        self.prepare_restart()
+        self.enable_history_scaling()
+        self.configure({'parityTuningPlusScheduled':'0'})
+        restart = self.marker('restart')
+        restart.write_text(restart.read_text().replace('mdResync="0"','mdResync="1"'))
+        progress = self.marker('progress')
+        progress.write_text(progress.read_text().replace('Parity-Check|','Parity-Check [Unraid 7.1.0]|'))
+        self.native_state(sbSynced2=1793700900)
+        self.host.simulate_kernel()
+        self.host.command('started')
+        self.assertIn('RESUME (RESTART)|',progress.read_text())
+        self.host.command('cancel')
+        entries = json.loads(self.marker('history.overlay').read_text())
+        self.assertEqual([e['unraidVersions'] for e in entries.values() if 'row' in e],[['7.1.0','7.2.0']])
+
+    def test_versions_follow_active_segments_and_survive_history_reload(self):
+        self.assertNotIn('data-record="', self.render(f'{PLUGIN}.history.php'))
+        self.disk(30)
+        self.native_state(mdState='STARTED')
+        self.host.simulate_kernel()
+        self.host.command('nocorrect')
+        self.host.command('pause')
+        os_release = self.root/'etc/unraid-version'
+        os_release.write_text('version="7.4.0-rc1"\n')
+        self.host.command('resume')
+        self.host.command('cancel')
+        overlay = self.marker('history.overlay')
+        entries = json.loads(overlay.read_text())
+        entry = next(iter(entries.values()))
+        self.assertEqual(entry['unraidVersions'],['7.2.0','7.4.0-rc1'])
+        self.assertNotIn('Unraid',entry['row'])
+        os_release.write_text('version="7.5.0"\n')
+        html = self.render(f'{PLUGIN}.history.php')
+        self.assertIn('7.2.0 → 7.4.0-rc1',html)
+        self.assertNotIn('7.5.0',html)
+        for invalid in [None, ['7.2.0','bad-value'], {'x':'7.2.0'}, ['<script>bad()</script>']]:
+            entry['unraidVersions'] = invalid
+            overlay.write_text(json.dumps(entries))
+            html = self.render(f'{PLUGIN}.history.php')
+            self.assertIn('&quot;unraidVersions&quot;:null',html)
+            self.assertNotIn('bad-value',html)
+            self.assertNotIn('<script>bad()',html)
 
     def test_cli_check_honors_native_correction_setting(self):
         self.active()
@@ -672,6 +728,60 @@ if sys.argv[1]=='check':
         updated=original.replace('mdState="STOPPED"','mdState="STARTED"').replace('mdResyncPos="0"','mdResyncPos="100"').replace('mdResyncAction="check"','mdResyncAction="check P"')
         code='(function(){file_put_contents(PARITY_TUNING_PLUS_EMHTTP_VAR_FILE,'+json.dumps(updated)+');loadVars();global $parityTuningPlusDescription;return $parityTuningPlusDescription;})()'
         self.assertIn('Parity-Check',self.host.helper(code))
+
+    def test_delayed_cli_and_cron_start_wait_for_verified_progress(self):
+        self.disk(30)
+        self.native_state(mdState='STARTED',mdResyncAction='check P',mdResync=4000)
+        pending = (self.root/'var/local/emhttp/var.ini').read_text()
+        self.native_state(mdResyncPos=128)
+        running = (self.root/'var/local/emhttp/var.ini').read_text()
+        original = self.main.read_text()
+        for source, delay in [('manual',7), ('scheduled',30)]:
+            with self.subTest(source=source):
+                for suffix in ['progress','manual','scheduled','cron']:
+                    self.marker(suffix).unlink(missing_ok=True)
+                # CLI is idle until the single simulated native write.
+                (self.root/'var/local/emhttp/var.ini').write_text(pending)
+                if source == 'manual':
+                    self.native_state(mdResync=0)
+                hook = ('if ($attempt === 0) file_put_contents(PARITY_TUNING_PLUS_EMHTTP_VAR_FILE, '+json.dumps(pending)+');'
+                        'if ($attempt === '+str(delay)+') file_put_contents(PARITY_TUNING_PLUS_EMHTTP_VAR_FILE, '+json.dumps(running)+');'
+                        'loadVars();')
+                self.main.write_text(original.replace('loadVars(); // fixture start poll',hook))
+                if source == 'manual':
+                    output = self.host.command('check')
+                    self.assertIn('Using scheduled correction setting: Non-Correcting',output)
+                    self.assertIn('Manual Non-Correcting Parity-Check started',output)
+                else:
+                    self.command_hook('mdcmd','crond','check','NOCORRECT')
+                self.assertTrue(self.marker(source).exists())
+                self.assertEqual(self.marker('progress').read_text().count(source.upper()+'|'),1)
+                self.assertIn('*/6 ',self.marker('cron').read_text())
+                self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect\n')
+
+    def test_check_rejection_timeout_and_unrelated_native_run(self):
+        self.configure({'parityTuningPlusLogging':'1'})
+        self.native_state(mdState='STARTED')
+        self.assertIn('Check start unconfirmed', self.host.command('check',expected_status=1))
+        self.assertIn('30 seconds: no positive position',self.marker('log').read_text())
+        (self.root/'usr/local/sbin/mdcmd').write_text('#!/bin/sh\nexit 3\n')
+        self.assertIn('Native check command failed',self.host.command('check',expected_status=1))
+        self.assertIn('exit status: 3',self.marker('log').read_text())
+        self.native_state(mdResync=3000,mdResyncPos=100,mdResyncAction='recon P')
+        self.command_hook('mdcmd','crond','check','nocorrect')
+        self.assertIn('different operation',self.marker('log').read_text())
+        for name in ['progress','manual','scheduled','automatic']:
+            self.assertFalse(self.marker(name).exists())
+
+    def test_start_observer_refuses_replaced_operation(self):
+        self.configure({'parityTuningPlusLogging':'1'})
+        self.native_state(mdState='STARTED',mdResyncAction='check P',mdResync=4000)
+        self.main.write_text(self.main.read_text().replace('loadVars(); // fixture start poll',
+            "loadVars(); if ($attempt) { $var['sbSynced']++; $parityTuningPlusActive = true; }"))
+        self.command_hook('mdcmd','crond','check','nocorrect')
+        self.assertIn('operation changed',self.marker('log').read_text())
+        self.assertFalse(self.marker('scheduled').exists())
+        self.assertFalse(self.marker('progress').exists())
 
     def test_cli_check_requires_started_array_and_observed_start(self):
         self.host.command('nocorrect', expected_status=1)

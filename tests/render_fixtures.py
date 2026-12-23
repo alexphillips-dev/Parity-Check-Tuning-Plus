@@ -44,7 +44,7 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
         'outcome':'finished','errors':0}))
     annotated = '2026 Nov 03 10:00:00|3600|1000000|0|0|check P|1000|7200|2|Scheduled Non-Correcting Parity-Check'
     fixture.write(fixture.config/f'{fixture.plugin.name}.history.overlay',json.dumps({
-        'fixture':{'finish':1793700000,'action':'check P','row':annotated,'waits':{'mover':30,'backup':120}}}))
+        'fixture':{'finish':1793700000,'action':'check P','row':annotated,'unraidVersions':['7.2.0','7.3.0'],'waits':{'mover':30,'backup':120}}}))
     fixture.write(fixture.root/'boot/config/parity-checks.log',
                   '2016 Jul 12 03:15:00|14400|72.5 MB/s|0\n'
                   'invalid|fixture\n'

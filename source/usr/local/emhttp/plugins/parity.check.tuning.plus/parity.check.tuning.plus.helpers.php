@@ -133,9 +133,14 @@ if (file_exists(EMHTTP_DIR . '/webGui/include/Translations.php')) {
 
 // Unraid version dependencies
 
+function pctValidatedVersion($value) {
+    return is_string($value) && strlen($value) <= 48 && preg_match('/^[0-9]+(?:\.[0-9]+)+(?:-(?:rc|beta)[0-9]+)?$/D', $value) ? $value : null;
+}
+
 $parityTuningPlusVersion = pctT('Version') . ': ' . pctVersion(PARITY_TUNING_PLUS_VERSION_FILE);
 // Handle Unraid version dependencies
-$parityTuningPlusUnraidVersion = parse_ini_file("/etc/unraid-version")['version'];
+$parityTuningPlusUnraidVersion = @parse_ini_file("/etc/unraid-version", false, INI_SCANNER_RAW)['version'] ?? '';
+if (!is_string($parityTuningPlusUnraidVersion)) $parityTuningPlusUnraidVersion = '';
 $parityTuningPlusStartStop = version_compare($parityTuningPlusUnraidVersion,'6.10.3','>=');
 $parityTuningPlusSizeInHistory = version_compare($parityTuningPlusUnraidVersion,'6.11.0','>=');
 
@@ -218,7 +223,7 @@ function pctMdCommand($arguments, array $expected, $captureStart = false) {
 
 
 // Establish fallback trigger markers for an operation detected during initial loading.
-if ($parityTuningPlusActive && !defined('PCT_PLUS_READ_ONLY')) {
+if ($parityTuningPlusActive && !defined('PCT_PLUS_READ_ONLY') && !defined('PCT_PLUS_OBSERVING_START')) {
 	$parityTuningPlusDescription = actionDescription($parityTuningPlusAction, $parityTuningPlusCorrecting);
 	parityTuningPlusLoggerDebug($parityTuningPlusDescription.' '.($parityTuningPlusPaused ? pctT('paused') : pctT('running')));
 }
