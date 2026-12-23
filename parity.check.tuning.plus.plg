@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.10">
+<!ENTITY version "2026.12.23.11">
 <!ENTITY branch "dev">
-<!ENTITY md5 "3c1c4ea997d7561b4568cffad3bc4184">
-<!ENTITY sha256 "30b897e41fcde002fcb52e5dba36d27c1789dc6c1df9cfef1b2d1070060841aa">
+<!ENTITY md5 "30208c3081c46894879914e400c9394c">
+<!ENTITY sha256 "ac82d26ec786815b56d1ec35cbf6ee6d7945e27c125ae9242b8229dbaaee6ad0">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,13 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.11
+
+- Preview email and PDF reports without SMTP. Regenerate recent History reports and confirm before sending the latest completion.
+- Customize report detail and PDF attachments. Server identification, a Scheduler link and individual drive temperatures are optional.
+- See pause reasons, estimated active time, eligible windows, comparable checks and sampled temperatures. Explore increment timelines and speeds in paginated PDFs.
+- Hard-refresh the webGUI after updating. Existing SMTP settings continue to work.
+
 ### 2026.12.23.10
 
 - Read the outcome, progress and time breakdown in redesigned email reports and a printable A4 PDF. The test button sends the new design.

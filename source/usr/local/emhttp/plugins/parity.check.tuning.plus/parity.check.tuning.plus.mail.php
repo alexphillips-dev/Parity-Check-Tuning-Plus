@@ -32,6 +32,43 @@ function pctMailValidate(array $input, array $saved = []) {
         $mail['password'] = $saved['password'];
     }
     if (($mail['username'] === '') !== ($mail['password'] === '')) return false;
+    $options = pctMailOptions($input);
+    return $options === false ? false : $mail + $options;
+}
+
+function pctMailOptionDefaults() {
+    return ['identity'=>'off','alias'=>'','format'=>'detailed','pdf'=>'detailed','compare'=>'1','depth'=>'5',
+        'segments'=>'1','thermal'=>'1','drives'=>'0','waits'=>'1','eta'=>'1','appendix'=>'1','link'=>''];
+}
+
+// Shared by previews and delivery. Never derive links from the inbound Host header.
+function pctMailOptions(array $input) {
+    $defaults = pctMailOptionDefaults();
+    $mail = [];
+    $choices = ['format'=>['summary','detailed'],'pdf'=>['off','summary','detailed'],'depth'=>['3','5','10']];
+    foreach ($defaults as $field=>$default) {
+        if (in_array($field,['identity','alias','link'],true)) continue;
+        $value = $input[$field] ?? $default;
+        if (!in_array($value,$choices[$field] ?? ['0','1'],true)) return false;
+        if ($value !== $default) $mail[$field] = $value;
+    }
+    $link = $input['link'] ?? '';
+    if ($link !== '') {
+        if (!is_string($link) || strlen($link)>270
+            || !preg_match('~^https://([a-zA-Z0-9.-]+)(?::([1-9][0-9]{0,4}))?/?$~D',$link,$matches)
+            || !filter_var($matches[1],FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME)
+            || !preg_match('/(?:^|\.)[a-zA-Z][a-zA-Z0-9-]*$/D',$matches[1])
+            || (int)($matches[2] ?? 443)>65535) return false;
+        $mail['link'] = rtrim($link,'/');
+    }
+    $identity = $input['identity'] ?? 'off';
+    if (!in_array($identity,['off','alias','server'],true)) return false;
+    if ($identity !== 'off') $mail['identity'] = $identity;
+    if ($identity === 'alias') {
+        $alias = $input['alias'] ?? '';
+        if (!is_string($alias) || !preg_match('/^[A-Za-z0-9][A-Za-z0-9 _-]{0,39}$/D',trim($alias))) return false;
+        $mail['alias'] = trim($alias);
+    }
     return $mail;
 }
 
@@ -57,7 +94,12 @@ function pctMailSettings(&$revision = null) {
 function pctMailMessage(array $mail, array $report) {
     $mixed = 'pct-'.bin2hex(random_bytes(16));
     $alternative = 'pct-'.bin2hex(random_bytes(16));
-    $subject = 'Parity Check Tuning Plus | '.$report['title'];
+    $report = pctReportEnrich($report,$mail);
+    $identity = $report['identity'];
+    $subject = ($identity !== '' ? '['.$identity.'] ' : '').$report['title'].' | '.$report['label'];
+    if ($report['event'] === 'increment') $subject .= ' #'.$report['increments'].' | '.$report['percent'];
+    if ($report['event'] !== 'test') $subject .= ' | '.pctT('Errors').' '.$report['errors'].' | '.$report['metrics'][0][2];
+    $subject .= ' | Parity Check Tuning Plus';
     $encoded = [];
     // Keep encoded words under the MIME line limit without splitting a UTF-8 sequence.
     preg_match_all('/.{1,12}/us', $subject, $words);
@@ -72,7 +114,8 @@ function pctMailMessage(array $mail, array $report) {
         $body .= "--$alternative\r\nContent-Type: text/$type; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
             .chunk_split(base64_encode($text));
     }
-    $file = 'parity-'.$report['event'].'-'.date('Ymd-His',$report['end']).'.pdf';
+    if ($report['pdf'] === 'off') return $body."--$alternative--\r\n--$mixed--\r\n";
+    $file = ($identity !== '' ? str_replace(' ','-',$identity).'-' : '').'parity-'.$report['event'].'-'.pctScheduleNow($report['end'])->format('Ymd-His').'.pdf';
     return $body."--$alternative--\r\n--$mixed\r\nContent-Type: application/pdf; name=\"$file\"\r\n"
         ."Content-Disposition: attachment; filename=\"$file\"\r\nContent-Transfer-Encoding: base64\r\n\r\n"
         .chunk_split(base64_encode(pctReportPdf($report)))."--$mixed--\r\n";
@@ -145,7 +188,7 @@ function pctMailIncrement(array $records, $revision) {
     if (!$running || !$segments || $finish < $first) return;
     $report = pctReportData('increment',$last[12],(int)$last[11],$trigger,null,pctProgressPeakErrors($records),
         (int)$last[10],(int)$last[9],$first,$finish,array_sum($segments),
-        count($segments),pctProgressVersions($records));
+        count($segments),pctProgressVersions($records),pctReportContext($records,$finish,true));
     $report['revision'] = $revision;
     // The caller may still hold the transition, background or completion lock.
     register_shutdown_function('pctMailDeliver',$report);

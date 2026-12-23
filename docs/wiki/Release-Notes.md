@@ -1,6 +1,12 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.10**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.11**
+
+## 2026.12.23.11 development
+
+Preview a sample or recent History result without SMTP. Customize the email and PDF, then send the last completed report to the saved recipient after confirmation.
+
+See pause reasons, conditional estimates and comparisons with similar checks. The detailed PDF adds timelines, speeds, sampled temperatures and technical notes. Individual drive slots, server identification and an HTTPS link are optional. Hard-refresh the webGUI after updating.
 
 ## 2026.12.23.10 development
 

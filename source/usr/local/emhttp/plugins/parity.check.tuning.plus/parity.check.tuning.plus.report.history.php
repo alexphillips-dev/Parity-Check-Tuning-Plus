@@ -1,0 +1,83 @@
+<?php
+// SPDX-License-Identifier: GPL-2.0-only
+// Copyright 2026 alexphillips-dev.
+
+require_once __DIR__.'/parity.check.tuning.plus.history.store.php';
+require_once __DIR__.'/parity.check.tuning.plus.completion.php';
+require_once __DIR__.'/parity.check.tuning.plus.wait.php';
+
+// Re-read reconciled History on every request. The browser selects an opaque
+// snapshot, never supplies a report body, action, recipient or filesystem path.
+function pctReportChoices() {
+    $annotations = pctHistoryAnnotations();
+    $choices = [];
+    foreach (array_reverse(pctHistoryRows(CONFIG_DIR.'/parity-checks.log',$annotations)) as $row) {
+        $fields = explode('|',$row);
+        $finish = pctHistoryTimestamp($fields[0]);
+        $action = $fields[5] ?? '';
+        if (!$finish || !preg_match('/^(?:check(?: [PQ]){0,2}|(?:recon|clear)(?: (?:[PQ]|D?[0-9]{1,3})){0,2})$/D',$action)) continue;
+        $entry = $annotations[$finish.'|'.$action] ?? [];
+        if (!isset($entry['row']) || !is_string($entry['row'])) continue;
+        // Only replay a Plus completion. Reconciliation may change status and errors.
+        $saved = explode('|',$entry['row']);
+        if (array_diff_key($fields,[3=>1,4=>1]) !== array_diff_key($saved,[3=>1,4=>1])) continue;
+        $data = pctHistoryRecord($row,[],$reason,true)['data'] ?? null;
+        if (!$data || !$data['runtimeSeconds'] || $data['elapsedSeconds'] < $data['runtimeSeconds']
+            || $data['elapsedSeconds'] > $finish || !$data['increments'] || $data['errors'] === null
+            || $data['status'] === null || in_array($data['operation'],['unknown','partial'],true)
+            || ($data['operation']==='paritycheck' && $data['mode']==='unknown')) continue;
+        $size = $data['sizeKiB'] ?? $entry['report']['size'] ?? null;
+        if (!is_numeric($size) || $size <= 0 || $size > PHP_INT_MAX/1024) continue;
+        $id = hash('sha256',$row);
+        $choices[$id] = ['data'=>$data,'action'=>$action,'end'=>$finish,'size'=>(int)$size,'entry'=>$entry];
+        if (count($choices) >= 25) break;
+    }
+    return $choices;
+}
+
+// Treat saved JSON as untrusted. Rebuild strictly typed display fields and
+// discard unknown properties, labels, identifiers and damaged observations.
+function pctReportRestore(array $choice) {
+    $entry = $choice['entry'];
+    $d = $choice['data'];
+    $end = $choice['end'];
+    $start = $end-$d['elapsedSeconds'];
+    $size = $choice['size'];
+    $snapshot = is_array($entry['report'] ?? null) ? $entry['report'] : [];
+    $context = ['id'=>'HISTORY','waits'=>[],'drives'=>[],'segments'=>[]];
+    if (is_string($snapshot['id'] ?? null) && preg_match('/^[A-F0-9]{10}$/D',$snapshot['id'])) $context['id'] = $snapshot['id'];
+    $layout = $snapshot['layout'] ?? [];
+    if (is_string($layout['key'] ?? null) && preg_match('/^[a-f0-9]{64}$/D',$layout['key'])
+        && is_int($layout['data'] ?? null) && is_int($layout['parity'] ?? null)) {
+        $context['layout'] = array_intersect_key($layout,array_flip(['key','data','parity']));
+    }
+    foreach (pctWaitReasons() as $reason) {
+        $seconds = $entry['waits'][$reason] ?? null;
+        if (is_int($seconds) && $seconds>0) $context['waits'][$reason] = $seconds;
+    }
+    $context['drives'] = pctReportDriveReadings((array)($snapshot['drives'] ?? []));
+    $position = $snapshot['position'] ?? null;
+    if ($d['status'] !== 0 || !is_int($position) || $position <= 0 || $position > $size) $position = null;
+    $reasons = array_merge(pctWaitReasons(),['complete','failed','canceled']);
+    foreach (array_slice((array)($snapshot['segments'] ?? []),-128) as $segment) {
+        if (!is_int($segment['start'] ?? null) || !is_int($segment['end'] ?? null)
+            || $segment['start'] < $start || $segment['end'] > $end || $segment['end'] <= $segment['start']
+            || !is_int($segment['errors'] ?? null) || !in_array($segment['reason'] ?? null,$reasons,true)) continue;
+        $pos = $segment['position'] ?? null;
+        $speed = $segment['speed'] ?? null;
+        $reason = $segment['reason'];
+        if ($segment['end'] === $end && $d['status'] !== 0) {
+            $reason = $d['status'] === -4 ? 'canceled' : 'failed';
+            $pos = $speed = null;
+        }
+        $number = $segment['number'] ?? null;
+        $context['segments'][] = ['number'=>is_int($number) && $number>0 ? $number : null,
+            'start'=>$segment['start'],'end'=>$segment['end'],'errors'=>$segment['errors'],
+            'position'=>is_int($pos) && $pos>0 && $pos<=$size ? $pos : null,'reason'=>$reason,
+            'speed'=>(is_float($speed) || is_int($speed)) && is_finite($speed) && $speed>0 ? $speed : null];
+    }
+    $versions = array_filter((array)($entry['unraidVersions'] ?? []),'pctValidatedVersion');
+    return pctReportData('completion',$choice['action'],(int)($d['mode']==='correcting'),strtoupper($d['trigger']),
+        $d['status'],$d['errors'],$size,$position,$start,$end,$d['runtimeSeconds'],$d['increments'],
+        array_slice($versions,0,16),$context);
+}

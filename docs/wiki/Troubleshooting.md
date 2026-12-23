@@ -1,10 +1,10 @@
 # Troubleshooting
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.10**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.11**
 
 ## SMTP reports on dev
 
-If **Save email settings** failed on an earlier dev version, update to 2026.12.23.08 or later and hard-refresh the webGUI. Re-enter any unsaved values. A successful save enables **Send test email**. If you see HTTP 403, reopen the authenticated webGUI and try saving again. Save checks the settings locally. Only Test and automatic deliveries connect to the mail server.
+If **Save email settings** failed on an earlier dev version, update to 2026.12.23.08 or later and hard-refresh the webGUI. Re-enter any unsaved values. A successful save enables **Send test email**. If you see HTTP 403, reopen the authenticated webGUI and try saving again. Save checks the settings locally. Preview works without SMTP. Test, confirmed manual sends and automatic deliveries connect to the server. If there is no download link, check the PDF attachment setting. If the latest result changed, reload the page before sending again.
 
 After installing dev 2026.12.23.10, hard-refresh the page. If the settings have changed in another tab, reload to review the current values. A busy message means another request holds the settings lock. For a storage error check that the boot device is writable. The username and password each allow 512 UTF-8 bytes. Some characters use more than one byte.
 

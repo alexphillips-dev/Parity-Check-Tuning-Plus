@@ -1,6 +1,7 @@
 """Send the actual plugin MIME payload only to a loopback TLS listener."""
 import base64
 import concurrent.futures
+import hashlib
 from email import policy
 from email.parser import BytesParser
 import json
@@ -166,6 +167,9 @@ class Mail(unittest.TestCase):
                 else:
                     self.assertEqual(revision,'none')
                 self.revision = revision
+            if expected == 'preview':
+                self.assertEqual(reply['result'],expected)
+                return reply
             self.assertEqual(reply, {'result': expected})
 
     def stored(self, file):
@@ -198,7 +202,10 @@ class Mail(unittest.TestCase):
         for heading in [b'Time breakdown',b'Operation details',b'PROGRESS',b'Native exit code']:
             self.assertIn(heading,pdf)
         offset = int(pdf.split(b'startxref\n')[1].splitlines()[0])
-        for i, line in enumerate(pdf[offset:].splitlines()[3:10], 1):
+        xref = pdf[offset:].splitlines()
+        count = int(xref[1].split()[1])
+        self.assertEqual(count,6+2*pdf.count(b'/Type /Page '))
+        for i, line in enumerate(xref[3:count+2], 1):
             self.assertTrue(pdf[int(line[:10]):].startswith(f'{i} 0 obj'.encode()))
         return text, html, pdf
 
@@ -382,6 +389,188 @@ register_shutdown_function(static function () {
         self.post('test','transport')
         self.assertFalse(self.server.messages)
 
+    def test_report_identity_privacy_and_advice(self):
+        self.post('save','invalid',identity='alias',alias='bad\nheader')
+        self.post('save','saved')
+        self.post('test','sent')
+        self.assertNotIn('FIXTURE',str(self.server.messages[-1]['Subject']))
+        self.post('save','saved',identity='alias',alias='Array East')
+        self.post('test','sent')
+        message = self.server.messages[-1]
+        self.assertIn('[Array East]',str(message['Subject']))
+        self.assertIn('Array East',message.get_body(('html',)).get_content())
+        attachment, = message.iter_attachments()
+        self.assertTrue(attachment.get_filename().startswith('Array-East-'))
+        self.assertIn(b'Array East',attachment.get_payload(decode=True))
+        self.post('save','saved',identity='server')
+        self.post('test','sent')
+        self.assertIn('[FIXTURE]',str(self.server.messages[-1]['Subject']))
+        self.post('save','saved',identity='alias',alias='0')
+        self.post('test','sent')
+        message = self.server.messages[-1]
+        self.assertIn('[0]',str(message['Subject']))
+        self.assertIn('>0</div>',message.get_body(('html',)).get_content())
+        self.assertTrue(next(message.iter_attachments()).get_filename().startswith('0-'))
+
+    def test_report_pause_estimate_and_observed_waits(self):
+        a = self.a
+        self.post('save','saved')
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=500)
+        a.host.command('pause')
+        text,html,_ = self.message(1,'increment','INCREMENT PAUSED')
+        self.assertIn('Estimated active time left  00:10:00',text)
+        self.assertIn('Pause owner',html)
+        self.assertIn('50.00%',str(self.server.messages[0]['Subject']))
+        self.assertNotIn('Next eligible window',text)
+        self.assertIn('500 KiB', text)
+        a.host.command('resume')
+        import hashlib
+        first = a.marker('progress').read_text().splitlines()[1]
+        state = dict(run=hashlib.sha256(first.encode()).hexdigest(),at=1793701100,blockers=[],
+                     totals={'heat':120,'backup':90,'invalid':600})
+        a.marker('waits').write_text(json.dumps(state))
+        a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=1793703600,sbSyncExit=0)
+        a.host.command('analyze')
+        final = self.message(2,'completion','COMPLETED')[0]
+        self.assertNotIn('Estimated active time left',final)
+        self.assertIn('Observed waits may overlap',final)
+        self.assertIn('Temperature  00:02:00',final)
+        self.assertIn('backup  00:01:30',final)
+        self.assertNotIn('invalid',final)
+
+    def test_only_comparable_history_in_report(self):
+        a = self.a
+        self.post('save','saved')
+        for i in range(4):
+            a.host.command('nocorrect')
+            start = int(a.marker('progress').read_text().splitlines()[1].split('|')[3])
+            a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=start+(1800 if i==3 else 900),sbSyncExit=0)
+            a.host.command('analyze')
+        text = self.message(4,'completion','COMPLETED')[0]
+        self.assertIn('Median speed (3)',text)
+        self.assertIn('-50.0%',text)
+        self.assertIn('below the recent median',text)
+        a.host.command('correct')
+        start = int(a.marker('progress').read_text().splitlines()[1].split('|')[3])
+        a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=start+900,sbSyncExit=0)
+        a.host.command('analyze')
+        self.assertIn('Fewer than three',self.message(5,'completion','COMPLETED')[0])
+
+    def test_schedule_forecast_and_observation_boundaries(self):
+        result = self.a.host.helper("""(function(){
+            require PARITY_TUNING_PLUS_EMHTTP_DIR.'/parity.check.tuning.plus.trace.php';
+            $now=new DateTimeImmutable('2026-01-01 00:00:00 UTC');
+            $cfg=['parityTuningPlusFrequency'=>'1','parityTuningPlusResumeCustom'=>'0 1 * * *',
+                  'parityTuningPlusPauseCustom'=>'0 3 * * *'];
+            $result=pctReportForecast(10800,$now,$cfg);
+            $cfg['parityTuningPlusPauseCustom']='0 1 * * *';
+            return [$result['windows'],$result['finish']-$now->getTimestamp(),pctReportForecast(100,$now,$cfg)];
+        })()""")
+        self.assertEqual(result,[2,93600,None])
+
+    def test_temperature_series_rejects_missing_readings_and_omits_identifiers(self):
+        a = self.a
+        a.disk(30)
+        a.host.command('nocorrect')
+        a.disk(40)
+        a.host.command('monitor')
+        a.disk('*')
+        a.host.command('monitor')
+        state = (a.root/'var/run/parity.check.tuning.plus.trace').read_text()
+        self.assertNotIn('fixture-disk',state)
+        data = json.loads(state)['drives']['parity']
+        self.assertEqual([data[k] for k in ['first','peak','last']],[30,40,None])
+
+    def test_preview_without_smtp_and_saved_format_controls(self):
+        self.native_endpoint()
+        sample = self.post('preview','preview',record='sample',drives='1',identity='alias',alias='My Array')
+        self.assertIn('My Array',sample['html'])
+        self.assertIn(b'Drive temperatures',base64.b64decode(sample['pdf']))
+        self.assertNotIn(self.settings['password'],sample['html'])
+        self.assertFalse(self.server.messages)
+        self.assertFalse(self.a.marker('smtp.json').exists())
+        for bad in ['http://array.example.com','https://127.0.0.1','https://example.com?token=a',
+                    'https://example.com:70000','https://name@example.com','https://example.com/path']:
+            self.post('preview','options',record='sample',link=bad)
+        self.post('preview','options',record='sample',depth='200')
+        self.post('preview','missing',record='unknown')
+        changed = self.post('preview','preview',record='sample',drives='1',thermal='0',appendix='0',waits='0',segments='0')
+        pdf = base64.b64decode(changed['pdf'])
+        for title in [b'Drive temperatures',b'Observed waits',b'Technical notes',b'Activity timeline',b'Highest observed']:
+            self.assertNotIn(title,pdf)
+        brief = self.post('preview','preview',record='sample',pdf='summary')
+        self.assertEqual(base64.b64decode(brief['pdf']).count(b'/Type /Page '),1)
+        self.post('save','saved',format='summary',pdf='off',link='https://array.example.com:8443/',depth='10')
+        self.post('test','sent')
+        message, = self.server.messages
+        self.assertEqual(list(message.iter_attachments()),[])
+        for kind in ('plain','html'):
+            body = message.get_body((kind,)).get_content()
+            self.assertNotIn('attached PDF',body)
+            self.assertNotIn('Native status',body)
+            self.assertIn('https://array.example.com:8443/Settings/Scheduler',body)
+
+    def test_regenerate_persisted_report_and_recheck_before_sending(self):
+        a = self.a
+        a.disk(36)
+        a.host.command('nocorrect')
+        a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=1793700600,sbSyncExit=0,sbSyncErrs=2)
+        a.host.command('analyze')
+        overlay = a.marker('history.overlay')
+        entries = json.loads(overlay.read_text())
+        entry, = entries.values()
+        key = hashlib.sha256(entry['row'].encode()).hexdigest()
+        entry['report']['drives']['hidden-name'] = {'peak':77}
+        entry['report']['drives']['parity']['first'] = 'hidden-name'
+        entry['report']['segments'][0]['private'] = 'hidden-name'
+        overlay.write_text(json.dumps(entries))
+        preview = self.post('preview','preview',record=key,drives='1')
+        pdf = base64.b64decode(preview['pdf'])
+        self.assertIn(b'Drive temperatures',pdf)
+        self.assertIn(b'Activity timeline',pdf)
+        self.assertNotIn(b'hidden-name',pdf)
+        self.assertIn('Completed with errors',preview['html'])
+        self.post('last','invalid',record=key)
+        self.post('save','saved',events='off')
+        self.post('last','missing',record='sample')
+        self.post('last','sent',record=key,to='another@example.com')
+        pdf = self.message(1,'completion','COMPLETED WITH ERRORS')[2]
+        self.assertNotIn(b'Drive temperatures',pdf)
+        a.host.command('nocorrect')
+        start = int(a.marker('progress').read_text().splitlines()[1].split('|')[3])
+        a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=start+1200,sbSyncExit=0)
+        a.host.command('analyze')
+        self.post('last','missing',record=key)
+        self.assertEqual(len(self.server.messages),1)
+        self.post('preview','preview',record=key)
+
+    def test_history_detail_retention_keeps_older_rows(self):
+        a = self.a
+        result = a.host.helper("""(function(){
+            require_once PARITY_TUNING_PLUS_EMHTTP_DIR.'/parity.check.tuning.plus.history.store.php';
+            foreach (array_reverse(range(1,12)) as $i) {
+                if (!pctStoreHistoryAnnotation('key'.$i,['finish'=>$i,'row'=>'older','report'=>['size'=>100]])) return false;
+            }
+            $entries=pctHistoryAnnotations();
+            return [count($entries),count(array_column($entries,'report')),isset($entries['key2']['report']),
+                $entries['key1']['row'],isset($entries['key12']['report'])];
+        })()""")
+        self.assertEqual(result,[12,10,False,'older',True])
+
+    def test_no_segment_rate_across_an_unmeasured_pause(self):
+        segments = self.a.host.helper("""(function(){
+            require_once PARITY_TUNING_PLUS_EMHTTP_DIR.'/parity.check.tuning.plus.report.php';
+            $rows=[
+                ['PAUSE','',300,100,0,0,-4,'STARTED',0,500,1000],
+                ['COMPLETED','',700,400,700,0,0,'STARTED',0,0,1000]
+            ];
+            return pctTraceSegments($rows,[],0,1000,0);
+        })()""")
+        self.assertEqual(len(segments),1)
+        self.assertEqual(segments[0]['number'],2)
+        self.assertAlmostEqual(segments[0]['speed'],500*1024/300/1e6)
+
     def test_settings_storage_csrf_and_secret_isolation(self):
         a = self.a
         file = a.marker('smtp.json')
@@ -530,7 +719,8 @@ register_shutdown_function(static function () {
         a.host.command('monitor')
         a.host.command('monitor')
         self.assertEqual((a.root/'mdcmd-calls').read_text(),'nocheck PAUSE\n')
-        self.message(1,'increment','INCREMENT PAUSED')
+        text = self.message(1,'increment','INCREMENT PAUSED')[0]
+        self.assertIn('Pause owner  backup',text)
         self.assertIn('AUTOMATIC|',a.marker('progress').read_text())
 
     def test_native_abort_is_a_reportable_failure(self):
@@ -602,6 +792,10 @@ register_shutdown_function(static function () {
         self.assertIn('Elapsed Time  01:00:00', text)
         self.assertIn('Inactive time  00:05:00', text)
         self.assertIn('Runtime  00:55:00', text)
+        self.assertIn(b'Activity timeline',pdf)
+        self.assertIn(b'Increment performance',pdf)
+        self.assertIn(b'00:45:00',pdf)
+        self.assertNotIn(b'fixture-disk',pdf)
         self.assertIn('|0|2|check P', a.marker('history.overlay').read_text())
         self.assertNotIn(self.settings['to'], a.marker('log').read_text())
 

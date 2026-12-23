@@ -2,10 +2,27 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright 2026 alexphillips-dev.
 
+require_once __DIR__.'/parity.check.tuning.plus.mail.php';
+require_once __DIR__.'/parity.check.tuning.plus.status.php';
+require_once __DIR__.'/parity.check.tuning.plus.history.store.php';
+require_once __DIR__.'/parity.check.tuning.plus.insights.php';
+require_once __DIR__.'/parity.check.tuning.plus.trace.php';
+require_once __DIR__.'/parity.check.tuning.plus.pdf.php';
+
 function pctReportSample() {
     $end = time();
     return pctReportData('test','check P',0,'SCHEDULED',0,0,7812500000,7812500000,
-        $end-54000,$end,40000,3, ['7.2.0']);
+        $end-54000,$end,40000,3, ['7.2.0'], [
+            'id'=>'SAMPLE','layout'=>['key'=>'sample','data'=>8,'parity'=>2],
+            'drives'=>['parity'=>['first'=>30,'peak'=>42,'last'=>38,'pause'=>43,'resume'=>38],
+                       'disk1'=>['first'=>29,'peak'=>39,'last'=>34,'pause'=>43,'resume'=>38]],
+            'waits'=>['window'=>14000],
+            'segments'=>[
+                ['start'=>$end-54000,'end'=>$end-40000,'position'=>3007812500,'errors'=>0,'speed'=>220,'reason'=>'window'],
+                ['start'=>$end-33000,'end'=>$end-19000,'position'=>5742187500,'errors'=>0,'speed'=>200,'reason'=>'window'],
+                ['start'=>$end-12000,'end'=>$end,'position'=>7812500000,'errors'=>0,'speed'=>176.67,'reason'=>'complete']
+            ]
+        ]);
 }
 
 function pctReportTime($seconds) {
@@ -14,7 +31,7 @@ function pctReportTime($seconds) {
 
 // Share the measured values between the localized email and the printable technical sheet.
 function pctReportData($event,$action,$correct,$trigger,$exit,$errors,$size,$position,$start,$end,
-                       $duration,$increments,$versions) {
+                       $duration,$increments,$versions,$context = []) {
     // Use native endpoints for wall time, independent of when the monitor noticed a resume.
     $elapsed = $end - $start;
     $timed = $duration > 0 && $duration <= $elapsed;
@@ -37,8 +54,8 @@ function pctReportData($event,$action,$correct,$trigger,$exit,$errors,$size,$pos
     $label = actionDescription($action,$correct,$trigger,true);
     $technical = actionDescription($action,$correct,$trigger,true,false);
     $details = [
-        [pctT('Start date'),'Started',date('Y-m-d H:i:s P',$start)],
-        [$pause ? pctT('Paused') : pctT('End date'),$pause ? 'Paused' : 'Finished',date('Y-m-d H:i:s P',$end)],
+        [pctT('Start date'),'Started',pctScheduleNow($start)->format('Y-m-d H:i:s P')],
+        [$pause ? pctT('Paused') : pctT('End date'),$pause ? 'Paused' : 'Finished',pctScheduleNow($end)->format('Y-m-d H:i:s P')],
         [pctT('Elapsed Time'),'Elapsed time',$elapsed >= 0 ? pctReportTime($elapsed) : '-'],
         [pctT('Inactive time'),'Inactive time',$timed ? pctReportTime($elapsed-$duration) : '-'],
         [pctT('Increments'),'Increments',(string)$increments],
@@ -62,11 +79,13 @@ function pctReportData($event,$action,$correct,$trigger,$exit,$errors,$size,$pos
     $share = $timed ? number_format($duration === $elapsed ? 100 : min(99.9,100*$duration/$elapsed),1,'.','').'%' : null;
     $sections = [[pctT('Time breakdown'),array_slice($details,0,5)],
                  [pctT('Operation details'),array_slice($details,5)]];
-    return compact('share','sections','event','title','status','tone','label','technical','metrics','note','percent','fraction','end');
+    $speedMB = $timed && $position > 0 ? $position*1024/$duration/1e6 : null;
+    return compact('details','context','action','trigger','correct','exit','errors','size','position','start','duration',
+        'increments','versions','timed','speedMB','share','sections','event','title','status','tone','label','technical','metrics','note','percent','fraction','end');
 }
 
 function pctReportText(array $r) {
-    $text = ['Parity Check Tuning Plus', $r['title'], $r['label'], $r['note'], '',
+    $text = [trim(($r['identity'] ?? '').'  Parity Check Tuning Plus'), $r['title'], $r['label'], $r['note'], '',
              pctT('Progress').'  '.$r['percent']];
     foreach ($r['metrics'] as $row) $text[] = $row[0].'  '.$row[2];
     foreach ($r['sections'] as [$title,$rows]) {
@@ -76,7 +95,8 @@ function pctReportText(array $r) {
         foreach ($rows as $row) $text[] = $row[0].'  '.$row[2];
     }
     $text[] = '';
-    $text[] = pctT('The attached PDF contains the technical report.');
+    if (!empty($r['link'])) $text[] = pctT('Open Unraid').'  '.$r['link'].'/Settings/Scheduler';
+    if (($r['pdf'] ?? '') !== 'off') $text[] = pctT('The attached PDF contains the technical report.');
     return implode("\r\n",$text);
 }
 
@@ -96,9 +116,8 @@ function pctReportHtml(array $r) {
     };
     $html = '<!doctype html><html lang="'.pctEscape($locale['tag']).'" dir="'.($rtl?'rtl':'ltr').'">'
         .'<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        .'<style>@media(max-width:540px){.pad{padding:18px!important}.metric{display:block!important;width:auto!important;'
-        .'padding:8px 16px!important}.metric div{font-size:18px!important}.row th,.row td{display:block!important;width:auto!important;'
-        .'text-align:'.$start.'!important}.row th{padding:10px 0 0!important;border:0!important}.row td{padding:2px 0 10px!important}'
+        .'<style>@media(max-width:540px){.pad{padding:18px!important}.metric{padding:6px 3px!important;font-size:12px!important}'
+        .'.metric div{font-size:15px!important}.row th,.row td{padding:7px 0!important;font-size:13px!important}'
         .'.title{font-size:28px!important}.date{display:none}}</style></head>'
         .'<body style="margin:0;background:#edf1f6;color:#142137;font:15px/1.45 Arial,sans-serif">'
         .'<table '.$table.'><tr><td style="padding:20px 8px">'
@@ -107,7 +126,8 @@ function pctReportHtml(array $r) {
         .'<tr><td class="pad" style="padding:24px 32px 28px;background:#101e32;color:#fff">'
         .'<table '.$table.'><tr><td style="color:#fff;font-size:15px;font-weight:bold">'
         .'<span style="color:#ff995b;letter-spacing:2px" dir="ltr">///</span>&nbsp; Parity Check Tuning Plus</td>'
-        .'<td class="date" align="'.$end.'" dir="ltr" style="color:#afc0d7;font:13px monospace">'.date('Y-m-d',$r['end']).'</td></tr></table>'
+        .'<td class="date" align="'.$end.'" dir="ltr" style="color:#afc0d7;font:13px monospace">'.pctScheduleNow($r['end'])->format('Y-m-d').'</td></tr></table>'
+        .(($r['identity'] ?? '') !== '' ? '<div style="margin-top:14px;color:#ffbb88;font-weight:bold">'.pctEscape($r['identity']).'</div>' : '')
         .'<h1 class="title" style="margin:28px 0 5px;font-size:35px;line-height:1.12;letter-spacing:-.6px">'.pctEscape($r['title']).'</h1>'
         .'<div style="color:#c5d3e8;font-size:16px">'.pctEscape($r['label']).'</div>';
     if ($r['fraction'] !== null) {
@@ -142,12 +162,15 @@ function pctReportHtml(array $r) {
         }
         $html .= '</table></td></tr>';
     }
+    if (!empty($r['link'])) $html .= '<tr><td class="pad" style="padding:22px 32px"><a style="color:#126357;font-weight:bold" href="'
+        .pctEscape($r['link']).'/Settings/Scheduler">'.pctH('Open Unraid').'</a></td></tr>';
+    if (($r['pdf'] ?? '') === 'off') return $html.'</table></td></tr></table></body></html>';
     return $html.'<tr><td class="pad" style="padding:22px 32px 26px;color:#52647b;font-size:13px">'
         .'<b style="border:1px solid #becbdc;padding:3px 5px;border-radius:4px;color:#293e57">PDF</b>&nbsp; '
         .pctH('The attached PDF contains the technical report.').'</td></tr></table></td></tr></table></body></html>';
 }
 
-// One self-contained A4 sheet. Use standard PDF fonts, fixed English technical labels and numeric units.
+// A4 summary with optional detail sheets. All fonts are standard PDF fonts.
 function pctReportPdf(array $r) {
     $ink = '#101e32';
     $muted = '#516581';
@@ -185,10 +208,10 @@ function pctReportPdf(array $r) {
         $stream .= $color($accent)."$x 804 m ".($x+6)." 818 l ".($x+10)." 818 l ".($x+4)." 804 l f\n";
     }
     $text(68,36,13,'B',$paper,'Parity Check Tuning Plus');
-    $text(36,64,10,'M','#b3c6df',date('Y-m-d   H:i:s P',$r['end']));
+    $text(36,64,10,'M','#b3c6df',pctScheduleNow($r['end'])->format('Y-m-d   H:i:s P'));
     $text(35,102,24,'B',$paper,$r['status']);
     $mono(36,126,374,12,'#d1dff0',$r['technical']);
-    $text(36,157,10,'B',$accent,'UNRAID    /    ARRAY OPERATIONS');
+    $mono(36,157,365,10,$accent,($r['identity'] ?? '') !== '' ? $r['identity'] : 'UNRAID    /    ARRAY OPERATIONS');
     // Use vector ticks instead of embedded images. Unknown coverage stays empty.
     $ticks = $r['fraction'] === null ? 0 : (int)floor(60*$r['fraction']);
     for ($i=0; $i<60; $i++) {
@@ -207,6 +230,13 @@ function pctReportPdf(array $r) {
     $note = $r['event']==='test' ? 'Sample data only. No array operation was started.' :
         ($r['event']==='increment' ? 'Paused at the end of an increment. The operation is incomplete.' :
         ($r['status']==='COMPLETED' ? 'The operation finished without reported errors.' : 'Review the result in Unraid Main and History.'));
+    if ($r['event'] === 'completion' && !$r['exit'] && !$r['correct'] && $r['errors'] && preg_match('/^check [PQ]/',$r['action']))
+        $note = 'Non-correcting check. Review disk health and parity history before taking action.';
+    if (count($r['history'] ?? []) >= 3 && !$r['errors']) {
+        $median = pctReportMedian(array_column($r['history'],'speed'));
+        $note = sprintf('Speed %+.1f%% vs median of %d similar checks. ',100*($r['speedMB']/$median-1),count($r['history']))
+            .($r['speedMB'] < .85*$median ? 'Review activity and cooling.' : 'No reported errors.');
+    }
     $text(36,202,11,'B',$paper,$note);
     $box(0,214,595,78,'#f1f5fa');
     foreach ($r['metrics'] as $i=>$item) {
@@ -219,7 +249,7 @@ function pctReportPdf(array $r) {
     $text(36,328,12,'M','#ab460c','01');
     $text(61,328,16,'B',$ink,'Time breakdown');
     $text(433,328,9,'M',$muted,'TIME FORMAT   HH:MM:SS');
-    $time = $r['sections'][0][1];
+    $time = $r['details'];
     $box(36,348,523,9,'#dce4ef');
     if ($r['share'] !== null) $box(36,348,(int)round(523*(float)$r['share']/100),9,'#087a70');
     $text(36,376,10,'B','#08675e','Active time   '.($r['share'] ?? '-'));
@@ -233,7 +263,7 @@ function pctReportPdf(array $r) {
     }
     $text(36,485,12,'M','#ab460c','02');
     $text(61,485,16,'B',$ink,'Operation details');
-    $rows = array_merge([$time[4]],$r['sections'][1][1]);
+    $rows = array_slice($r['details'],4);
     foreach ($rows as $i=>$row) {
         $top = 500+30*$i;
         $box(36,$top,523,1,'#dee6ef');
@@ -242,25 +272,47 @@ function pctReportPdf(array $r) {
     }
     $box(36,740,523,1,'#dee6ef');
     $text(36,764,10,'R',$muted,'1 KiB = 1,024 bytes. Average speed uses active time only. A dash indicates an unavailable value.');
-    $box(36,790,523,2,$ink);
-    $text(36,811,10,'B',$ink,'PARITY CHECK TUNING PLUS');
-    $text(469,811,10,'M',$muted,'A4   /   1 OF 1');
-
-    $objects = [
-        '<< /Type /Catalog /Pages 2 0 R >>',
-        '<< /Type /Pages /Count 1 /Kids [3 0 R] >>',
-        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 4 0 R /B 5 0 R /M 6 0 R >> >> /Contents 7 0 R >>',
-        '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-        '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>',
-        '<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>',
-        '<< /Length '.strlen($stream)." >>\nstream\n".$stream.'endstream'
-    ];
-    $pdf = "%PDF-1.4\n";
-    $count = count($objects)+1;
-    $xref = "xref\n0 $count\n0000000000 65535 f \n";
-    foreach ($objects as $i=>$object) {
-        $xref .= sprintf("%010d 00000 n \n",strlen($pdf));
-        $pdf .= ($i+1)." 0 obj\n$object\nendobj\n";
+    $pages = [$stream];
+    $y = null;
+    foreach (pctPdfTables($r) as [$title,$header,$rows]) {
+        $heading = true;
+        foreach ($rows as $row) {
+            $height = count($row)>1 ? 30 : 22;
+            if ($y === null || $y + ($heading ? 54 : 0) + $height > 774) {
+                if ($y !== null) $pages[] = $stream;
+                $stream = '';
+                $box(0,0,595,68,$ink);
+                $box(36,23,4,24,$accent);
+                $text(51,39,14,'B',$paper,'Parity Check Tuning Plus');
+                $mono(258,39,300,10,'#d1dff0',(($r['identity'] ?? '') !== '' ? $r['identity'].'  /  ' : '').($r['id'] ?? 'SAMPLE'));
+                $y = 87;
+                $heading = true;
+            }
+            if ($heading) {
+                $text(36,$y+14,15,'B',$ink,$title);
+                $box(36,$y+23,523,23,'#e7eef6');
+                $mono(41,$y+38,513,10,$muted,$header);
+                $y += 48;
+                $heading = false;
+            }
+            $mono(41,$y+14,513,10,$ink,$row[0]);
+            if (count($row)>1) {
+                $from = min(1,max(0,$row[1]));
+                $to = min(1,max($from,$row[2]));
+                $box(41,$y+19,513,4,'#e5ecf3');
+                if ($to > $from) $box(41+(int)floor(513*$from),$y+19,max(1,(int)floor(513*($to-$from))),4,'#087a70');
+            }
+            $y += $height;
+        }
+        $y += 9;
     }
-    return $pdf.$xref."trailer\n<< /Size $count /Root 1 0 R >>\nstartxref\n".strlen($pdf)."\n%%EOF\n";
+    if ($y !== null) $pages[] = $stream;
+    foreach ($pages as $i=>$contents) {
+        $stream = $contents;
+        $box(36,790,523,2,$ink);
+        $mono(36,811,390,10,$ink,'PARITY CHECK TUNING PLUS   /   '.($r['id'] ?? 'SAMPLE'));
+        $mono(449,811,111,10,$muted,'A4  /  '.($i+1).' OF '.count($pages));
+        $pages[$i] = $stream;
+    }
+    return pctPdfDocument($pages);
 }

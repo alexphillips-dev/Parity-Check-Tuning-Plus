@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.11
+
+The three isolated Linux regressions passed 284, 286 and 289 tests respectively. The browser checks covered 228 routes, 975 settings layouts and 16 History layouts. A separate Chromium test used a local PHP endpoint with the Unraid POST guard and a loopback TLS receiver. Sample preview worked before SMTP configuration, omitted login fields and addresses, and downloaded a PDF. Changing options cleared stale previews. Canceling a manual send produced no message. Confirming sent a single report to the saved recipient.
+
+A scheduled pause required three future windows in the fixture. Other tests covered inherited temperatures, missing readings, comparable checks, native error checkpoints, wait reasons and retention without deleting older History rows. Rendering checks used all 42 email locales at 320, 390 and 720 pixels. A synthetic 100-increment report with 32 data slots and one parity slot produced 13 PDF pages with no detected text overlap.
+
+Additional regressions caught an omitted numeric alias and an overstated segment speed after a pause without a native finish time. The next segment now starts at the observed position and keeps its original number. These checks use synthetic state only. Live Unraid timing, physical sensors, external mail delivery and mail client rendering remain unverified.
+
 ## Development release 2026.12.23.10
 
 A synthetic pause first appeared with no native finish. The earlier build sent a 12-minute increment and recorded 22 minutes of active time for two 10-minute segments. The new build waited for the confirmed finish, sent one 10-minute increment and recorded 20 minutes of active time and 5 minutes of inactivity across the 25-minute run.

@@ -50,6 +50,7 @@ function pctObserveWaits() {
         $scheduled = pctOperationUsesSchedule($parityTuningPlusCfg, $var['mdResyncAction'], pctStatusTrigger($var), $parityTuningPlusCumulative);
         $owner = $parityTuningPlusPaused ? pctRestartPauseOwner() : null;
         if ($owner === 'manual' && !pctOwnsPauseMarker(PARITY_TUNING_PLUS_MANUAL_PAUSE, $var)) $owner = 'unowned';
+        if (!$pending) pctTraceObserve($records,$owner);
         $blockers = array_values(array_intersect(pctWaitReasons(), pctStatusBlockers($now, $scheduled, $owner)));
         $state = pctReadWaitState($records);
         if ($state['blockers'] === $blockers || $now->getTimestamp() < $state['at']) return;

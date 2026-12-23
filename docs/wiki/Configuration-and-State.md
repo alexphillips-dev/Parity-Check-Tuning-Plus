@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.10**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.11**
 
 ## Locations
 
@@ -12,7 +12,8 @@
 | Optional SMTP on dev | State-directory `parity.check.tuning.plus.smtp.json` includes the recoverable password. Protect backups and exclude this file from diagnostics. |
 | Displayed version | Runtime-directory `parity.check.tuning.plus.version` |
 | Shared history | `/boot/config/parity-checks.log` |
-| Plus history | `parity.check.tuning.plus.history.overlay` in the plugin state directory. |
+| Plus history | `parity.check.tuning.plus.history.overlay` in the plugin state directory. On dev, the latest 10 tracked results can include report measurements for up to 128 recent increments each. |
+| Temporary report observations on dev | /var/run/parity.check.tuning.plus.trace holds one operation’s sampled drive temperatures by slot and recent pause reasons. A reboot clears this file. |
 | Native catalogs | `/usr/local/emhttp/languages/<locale>/paritychecktuningplus.txt` |
 | Bundled catalog data | Runtime `locales/` directory |
 

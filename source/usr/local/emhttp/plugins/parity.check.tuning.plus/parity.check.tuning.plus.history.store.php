@@ -35,6 +35,15 @@ function pctStoreHistoryAnnotation($key, array $entry) {
             return false;
         }
         $entries[$key] = $entry;
+        // Limit detailed report retention without pruning History rows or older annotations.
+        if (isset($entry['report'])) {
+            $reports = [];
+            foreach ($entries as $id=>$item) {
+                if (isset($item['report']) && is_int($item['finish'] ?? null)) $reports[$id] = $item['finish'];
+            }
+            arsort($reports,SORT_NUMERIC);
+            foreach (array_slice(array_keys($reports),10) as $id) unset($entries[$id]['report']);
+        }
         $text = json_encode($entries);
         return $text !== false && pctAtomicStateWrite(PARITY_TUNING_PLUS_HISTORY_OVERLAY, "$text\n");
     } finally {
@@ -115,4 +124,87 @@ function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
     $order = array_keys($rows);
     array_multisort($dates, SORT_ASC, SORT_NUMERIC, $order, SORT_ASC, SORT_NUMERIC, $rows);
     return $rows;
+}
+
+// Normalize only for presentation. Stored native and Plus records remain untouched.
+function pctHistorySpeedBytes($value) {
+    if (is_numeric($value)) {
+        $speed = (float)$value;
+    } elseif (preg_match('/^(\d+(?:[,.]\d{1,2})?)\s*([KMGTPE]?)(i?)B\/s$/iD', $value, $parts)) {
+        $power = $parts[2] === '' ? 0 : strpos(' KMGTPE', strtoupper($parts[2]));
+        $speed = (float)str_replace(',', '.', $parts[1]) * pow($parts[3] ? 1024 : 1000, $power);
+    } else {
+        return null;
+    }
+    return $speed > 0 && $speed <= PHP_INT_MAX ? $speed : null;
+}
+
+function pctHistoryNumber($text) {
+    $text = trim($text);
+    if (!ctype_digit($text)) return null;
+    $digits = ltrim($text, '0') ?: '0';
+    return (string)(int)$digits === $digits ? (int)$digits : null;
+}
+
+function pctHistoryRecord($row, $waits, &$reason, $dataOnly = false) {
+    $fields = array_map('trim', explode('|', $row));
+    $count = count($fields);
+    $reason = 'format';
+    if ($count < 4 || $count > 10) return null;
+    $legacy = $count === 4;
+    // Extended layouts append the same three fields to each native layout.
+    $elapsed = $increments = null;
+    $description = '';
+    if ($count >= 8) {
+        [$elapsed, $increments, $description] = array_splice($fields, -3);
+        $elapsed = pctHistoryNumber($elapsed) ?: null;
+        $increments = pctHistoryNumber($increments) ?: null;
+    }
+    [$date, $duration, $speed, $status, $error, $action, $size] = array_pad($fields, 7, '');
+    $reason = 'date';
+    // Early Unraid rows can have a space-padded day. Never supply a missing year.
+    $stamp = pctHistoryTimestamp($date);
+    if ($stamp === false) return null;
+    $reason = 'malformed';
+    $runtime = pctHistoryNumber($duration);
+    if ($runtime === null || ($size !== '' &&
+        (!is_numeric($size) || !is_finite((float)$size) || $size < 0 || $size > PHP_INT_MAX / 1024))) return null;
+    $size = (float)$size > 0 ? (float)$size : null;
+    $errors = pctHistoryNumber($error);
+    $code = filter_var($status, FILTER_VALIDATE_INT);
+    $code = $code === false ? null : $code;
+    if ($legacy && $code === null) return null;
+    $words = preg_split('/\s+/', strtoupper($description));
+    $trigger = in_array($words[0], ['MANUAL','AUTOMATIC','SCHEDULED','PARTIAL'], true) ? strtolower($words[0]) : 'unknown';
+    $mode = in_array('NON-CORRECTING', $words, true) ? 'noncorrecting'
+        : (in_array('CORRECTING', $words, true) ? 'correcting' : 'unknown');
+    // Retain the old five-field display convention but do not infer full-check statistics.
+    $kind = $legacy ? 'unknown' : (pctDisplayKind($action ?: 'check P') ?: 'unknown');
+    if (in_array('PARTIAL', $words, true)) $kind = 'partial';
+    $outcome = 'unknown';
+    if ($code === -4) $outcome = 'canceled';
+    elseif ($code === -5) $outcome = 'failed';
+    elseif ($legacy && $code === 0) $outcome = 'completed';
+    elseif ($code === 0 && $errors !== null) {
+        if ($errors > 0) $outcome = 'errors';
+        elseif ($kind !== 'unknown') $outcome = in_array($kind, ['paritycheck','readcheck'], true) ? 'passed' : 'completed';
+    }
+    // Only typed values and enumerated tokens are made available to downloads.
+    $data = [
+        'date'=>date('Y-m-d H:i:s', $stamp), 'operation'=>$kind, 'trigger'=>$trigger, 'mode'=>$mode,
+        'result'=>$outcome, 'status'=>$code, 'errors'=>$errors, 'sizeKiB'=>$size,
+        'runtimeSeconds'=>$runtime ?: null, 'elapsedSeconds'=>$elapsed,
+        'inactiveSeconds'=>$runtime && $elapsed >= $runtime ? $elapsed - $runtime : null,
+        'increments'=>$increments, 'bytesPerSecond'=>pctHistorySpeedBytes($speed),
+        'fullCheck'=>$kind === 'paritycheck' && $action !== '' && $code === 0 && $errors !== null && $runtime > 0,
+        'waitSeconds'=>(object)$waits,
+    ];
+    if ($dataOnly) return ['data'=>$data];
+    $unit = '';
+    return [
+        'data'=>$data, 'legacy'=>$legacy, 'weekday'=>pctT(date('l', $stamp)), 'statusText'=>$status,
+        'sizeText'=>$size ? my_scale($size*1024, $unit, -1)." $unit" : '—',
+        'speedText'=>!$speed ? '—' : (is_numeric($speed)
+            ? ($data['bytesPerSecond'] ? my_scale($speed, $unit, 1)." $unit/s" : '—') : $speed),
+    ];
 }

@@ -64,7 +64,7 @@ async function main() {
       }
       assert.equal(await page.locator('[name="parityTuningPlusDocker"],[name="parityTuningPlusContainers"]').count(), 0, 'Retired Docker controls must not be rendered');
       const mail = page.locator('#pct-mail');
-      const summary = mail.locator('summary');
+      const summary = mail.locator(':scope > summary');
       const checkHeading = async width => {
         const aligned = await summary.evaluate(el => {
           const button = document.getElementById('showHistory').getBoundingClientRect();
@@ -84,6 +84,7 @@ async function main() {
         await summary.press('Enter');
         assert.ok(await mail.locator('form').isVisible(), 'Email settings open with the keyboard');
         await checkHeading(width);
+        if (await mail.locator('#pct-mail-options:not([open])').count()) await mail.locator('#pct-mail-options summary').click();
         const errors = await mail.evaluate((panel, locale) => {
           const errors = [];
           const settings = document.getElementById('parityTuningPlusPage');
@@ -120,7 +121,7 @@ async function main() {
             line.push(box);
             lines.set(box.top, line);
           }
-          if (locale === 'en_US' && innerWidth >= 1000 && lines.size !== 1)
+          if (locale === 'en_US' && innerWidth >= 1000 && lines.size !== 2)
             errors.push('English desktop actions wrapped');
           for (const line of lines.values()) {
             const left = Math.min(...line.map(box => box.left));

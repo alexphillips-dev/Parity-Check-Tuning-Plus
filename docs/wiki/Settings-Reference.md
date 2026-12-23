@@ -1,10 +1,12 @@
 # Complete settings reference
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.10**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.11**
 
 ## Email reports on dev
 
 Expand **Email reports** below **History** or, on a fresh installation, below the settings buttons. The [SMTP panel](Background-Tasks-and-Notifications#email-reports-on-dev) saves its own settings. Delivery defaults to **Off**. Choose completion, increment pauses or both. Enter the server, security mode, port, optional username and password, sender and one recipient. **Save email settings** enables **Send test email**. Changes require another save. Scheduler Apply and Defaults leave this panel alone. **Remove email settings** clears it.
+
+Expand **Report options** to choose the email format, PDF, server identification, history depth, wait and increment details, estimates, temperature summary, drive rows, technical notes and optional HTTPS link. Preview works with unsaved options. Detailed PDF and temperature summary must both be enabled for drive rows.
 
 ## Scheduler settings
 

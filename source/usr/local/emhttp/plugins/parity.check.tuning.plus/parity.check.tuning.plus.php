@@ -1237,7 +1237,12 @@ function pctProgressWriteLocked($msg, $filename, $snapshot = null) {
         $line .= " [Unraid $version]";
     }
     $line .= "|\n";
-    return @file_put_contents($filename, $line, FILE_APPEND) === strlen($line);
+    $written = @file_put_contents($filename, $line, FILE_APPEND) === strlen($line);
+    if ($written && $filename === PARITY_TUNING_PLUS_PROGRESS_FILE && ($newStart || $terminal) && $msg !== 'PARTIAL') {
+        $samples = pctProgressRecords(@file($filename));
+        if ($samples && !pctPartialProgress($samples)) pctTraceObserve($samples);
+    }
+    return $written;
 }
 
 //  Function that looks to see if a previously running array operation has finished.
@@ -1475,9 +1480,19 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
 		parityTuningPlusLoggerTesting('add plugin specific fields history record: '.$pluginExtra); 
 		$generatedRecord .= $pluginExtra."\n";
 		parityTuningPlusLoggerTesting('log record generated from progress: '. $generatedRecord);    
+        $context = [];
+        try {
+            $context = pctReportContext($records,$thisFinish,false,(int)$exitCode,(int)$reachedSector,$thisOffset);
+        } catch (Throwable $error) {
+            parityTuningPlusLoggerDebug('Report measurements unavailable');
+        }
+        $snapshot = $context;
+        $snapshot['segments'] = array_slice($context['segments'] ?? [],-128);
+        $snapshot['size'] = (int)$size;
+        $snapshot['position'] = (int)$exitCode === 0 ? (int)$reachedSector : null;
         if (!pctStoreHistoryAnnotation($thisFinish.'|'.$startAction,
             ['finish'=>(int)$thisFinish, 'action'=>$startAction, 'row'=>rtrim($generatedRecord, "\n"),
-             'unraidVersions'=>pctProgressVersions($records),
+             'report'=>$snapshot,'layout'=>$context['layout']['key'] ?? '', 'unraidVersions'=>pctProgressVersions($records),
              'waits'=>pctAccumulateWaits(pctReadWaitState($records), (int)$thisFinish),
              'source'=>$sourceHash])) {
             parityTuningPlusLoggerDebug('Completion history write failed; native notification remains available');
@@ -1514,7 +1529,7 @@ function parityTuningPlusProgressAnalyzeLocked($filename, array &$reports) {
                 $reports[] = pctReportData('completion', $startAction, (int)$correcting, $triggerType,
                     (int)$exitCode, (int)$corrected, (int)$size, (int)$exitCode === 0 ? (int)$reachedSector : null,
                     (int)$operationStart, (int)$thisFinish, (int)$duration,
-                    (int)$increments, pctProgressVersions($records)) + ['revision'=>$revision];
+                    (int)$increments, pctProgressVersions($records), $context) + ['revision'=>$revision];
             } catch (Throwable $error) {
                 parityTuningPlusLogger('SMTP completion report unavailable');
             }

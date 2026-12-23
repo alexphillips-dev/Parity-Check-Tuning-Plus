@@ -78,7 +78,13 @@ async function main() {
             {blocked:false,command:'apply-settings'},
           ],'Defaults must recover invalid settings and canceled resets must not change Apply');
           const mail = page.locator('#pct-mail-settings');
-          await page.locator('#pct-mail summary').click();
+          await page.locator('#pct-mail > summary').click();
+          await mail.locator('#pct-mail-options summary').click();
+          assert.equal(await mail.locator('[name=drives]').inputValue(),'0');
+          await mail.locator('[name=pdf]').selectOption('off');
+          assert.ok(await mail.locator('[name=appendix]').isDisabled());
+          await mail.locator('[name=pdf]').selectOption('detailed');
+          assert.ok(await mail.locator('[name=appendix]').isEnabled());
           const testButton = mail.locator('[data-test-mail]');
           assert.ok(await testButton.isDisabled());
           assert.equal(await mail.locator('[name=events]').inputValue(),'off');
@@ -110,7 +116,7 @@ async function main() {
           await mail.locator('[type=submit]').click();
           assert.equal(await mail.locator('[name=password]').inputValue(),'');
           assert.ok(await testButton.isEnabled());
-          assert.match(await page.locator('#pct-mail summary').innerText(),/Configured .* On completion and at each increment pause/);
+          assert.match(await page.locator('#pct-mail > summary').innerText(),/Configured .* On completion and at each increment pause/);
           await testButton.click();
           assert.match(await mail.locator('[role=status]').innerText(),/accepted the test email/);
           await mail.locator('[name=host]').fill('other.example.com');
@@ -145,7 +151,7 @@ async function main() {
             assert.match(await mail.locator('[role=status]').innerText(),message);
           }
           assert.ok(await mail.locator('[type=submit]').isDisabled());
-          await page.locator('#pct-mail summary').click();
+          await page.locator('#pct-mail > summary').click();
           const form = page.locator('#parityTuningPlusPage');
           assert.equal(await form.locator('[name="#file"]').count(),0,'Scheduler must delegate persistence to its backend command');
           await page.getByText('Parity Check Tuning Plus status',{exact:true}).click();
