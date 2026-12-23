@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.11**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.12**
 
 ## Email reports on dev
 
@@ -19,7 +19,9 @@ Plus records a running segment before a backup or mover can pause it on first de
 
 The HTML and plain-text versions use the configured language. The printable A4 PDF uses English technical labels and a progress gauge. The time breakdown shows active time as a share of elapsed time. The details include the recorded trigger and native status. Compare active and elapsed time to see time spent inactive. Average speed uses bytes processed per active second in decimal MB/s. Position and size are in KiB, with decimal TB for capacity. A dash means the value is unavailable. Canceled operations do not claim full coverage. Reports include operation timing, errors, native action, exit status and versions. No disk serials or raw logs are attached.
 
-Use **Preview email and PDF** with sample data before configuring SMTP, or select a compatible record from History. Preview applies unsaved report options locally. When PDF is enabled, use **Download PDF** to inspect the attachment. Sending the latest completed report requires saved email settings and confirmation. It always uses the latest eligible completion shown when the page loaded, independent of the preview selection. Reload after a new completion.
+Use **Preview email and PDF** with sample data before configuring SMTP, or select a compatible record from History. The popup opens on the **Email** tab using your current options. When the attachment is enabled, switch to **PDF** to browse pages, zoom or download the file. The preview uses the same layout as the attachment. Fonts can vary slightly by device. On small screens the preview fills the display. Close it with the × button or Escape to return to the settings. Previewing saves nothing and sends no email.
+
+Sending the latest completed report requires saved email settings and confirmation. It always uses the latest eligible completion shown when the page loaded, independent of the preview selection. Reload after a new completion.
 
 **Report options** lets you choose summary or detailed email, a one-page or detailed PDF, or no attachment. Detailed email and PDF are the defaults. The server name, custom alias, HTTPS link and individual drive rows are opt-in. Leave the address blank to keep your webGUI hostname private. An optional HTTPS hostname with a port links to Scheduler. Paths, IP literals, credentials and queries are rejected. An alias can use up to 40 ASCII letters, digits, spaces, underscores or hyphens and must begin with a letter or digit.
 

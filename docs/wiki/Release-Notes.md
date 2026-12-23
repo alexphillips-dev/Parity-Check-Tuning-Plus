@@ -1,6 +1,10 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.11**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.12**
+
+## 2026.12.23.12 development
+
+[Preview email and PDF](Background-Tasks-and-Notifications#email-reports-on-dev) opens in a dialog. Switch tabs to inspect the message and attachment, move between pages, zoom or download the PDF. Closing the preview returns you to the settings. Hard-refresh the webGUI after updating.
 
 ## 2026.12.23.11 development
 

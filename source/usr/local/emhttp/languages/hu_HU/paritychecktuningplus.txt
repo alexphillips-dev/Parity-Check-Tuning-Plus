@@ -61,6 +61,7 @@ Choose sectors or percentages=Válasszon szektorokat vagy százalékokat
 Choose whether to write corrections=Válassza ki, hogy szeretne-e javításokat írni
 Click to show Array Operations history=Kattintson a tömbműveletek előzményeinek megjelenítéséhez
 Click to show Parity check entries from syslog=Kattintson a paritásellenőrzési bejegyzések megjelenítéséhez a rendszernaplóból
+Close=Bezárás
 Command Line was=Parancssor volt
 Compare similar checks=Hasonlítsa össze a hasonló ellenőrzéseket
 Completed=Befejezve
@@ -105,6 +106,7 @@ Drives cooled down=A meghajtók lehűltek
 ERROR=HIBA
 Each login field is limited to 512 UTF-8 bytes=Minden bejelentkezési mező 512 UTF-8 bájtra korlátozódik.
 Elapsed Time=Eltelt idő
+Email=E-mail
 Email format=E-mail formátum
 Email reports=Jelentések e-mailben
 Email request failed Check the SMTP settings and your web session=Az e-mail kérés sikertelen. Ellenőrizze az SMTP-beállításokat és a webes munkamenetet.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Eltávolítja az SMTP konfigur�
 Repeated temperature pauses were observed Review cooling and the configured limits=Ismétlődő hőmérsékleti szünetek figyelhetők meg. Tekintse át a hűtést és a beállított határértékeket.
 Report identification=Jelentés azonosítása
 Report options=Jelentésbeállítások
+Report preview=Jelentés előnézete
 Requested end sector=Kért végszektor
 Requires Unraid 6103 or later=MegköveteliUnraid6.10.3 vagy újabb
 Reset filters=Szűrők visszaállítása
@@ -431,6 +434,8 @@ Weekly=Hetente
 Write Corrections to Parity=Írjon javításokat a paritásra
 Write current settings to syslog=Írja be az aktuális beállításokat a syslogba
 Yes.=Igen
+Zoom in=Nagyítás
+Zoom out=Kicsinyítés
 :parityProblemsPlus_check_plug:
 > A **Check** részleges ellenőrzést kér az igazított kezdőszektortól a megadott végpontig. A paritásjavítások írásához állítsa a **Write Corrections** beállítást **Igen** értékre.
 >

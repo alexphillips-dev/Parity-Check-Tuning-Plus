@@ -54,7 +54,10 @@ try {
             }
             $report = pctReportEnrich($report,$options);
             $preview = ['html'=>pctReportHtml($report)];
-            if ($report['pdf'] !== 'off') $preview['pdf'] = base64_encode(pctReportPdf($report));
+            if ($report['pdf'] !== 'off') {
+                $preview['pages'] = [];
+                $preview['pdf'] = base64_encode(pctReportPdf($report,$preview['pages']));
+            }
             return 'preview';
         }
         if ($action === 'remove') return !file_exists($file) || @unlink($file) ? 'removed' : 'storage';

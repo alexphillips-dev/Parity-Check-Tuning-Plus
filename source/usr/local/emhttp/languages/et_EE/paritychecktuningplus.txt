@@ -61,6 +61,7 @@ Choose sectors or percentages=Valige sektorid või protsendid
 Choose whether to write corrections=Valige, kas kirjutada parandused
 Click to show Array Operations history=Klõpsake massiivi operatsioonide ajaloo kuvamiseks
 Click to show Parity check entries from syslog=Klõpsake Syslogi paarsuskontrolli kirjete kuvamiseks
+Close=Sule
 Command Line was=Käsurida oli
 Compare similar checks=Võrrelge sarnaseid tšekke
 Completed=Lõpetatud
@@ -105,6 +106,7 @@ Drives cooled down=Ajamid jahtusid
 ERROR=VIGA
 Each login field is limited to 512 UTF-8 bytes=Iga sisselogimisväli on piiratud 512 UTF-8 baidiga.
 Elapsed Time=Kulunud aeg
+Email=Meil
 Email format=Meilivorming
 Email reports=Meili aruanded
 Email request failed Check the SMTP settings and your web session=Meilitaotlus ebaõnnestus. Kontrollige SMTP sätteid ja oma veebiseanssi.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Kas eemaldada SMTP konfiguratsi
 Repeated temperature pauses were observed Review cooling and the configured limits=Täheldati korduvaid temperatuuripause. Vaadake üle jahutus ja seadistatud piirangud.
 Report identification=Teatage tuvastamisest
 Report options=Aruande valikud
+Report preview=Aruande eelvaade
 Requested end sector=Taotletud lõppsektor
 Requires Unraid 6103 or later=Nõuab Unraid 6.10.3 või uuemat versiooni
 Reset filters=Lähtestage filtrid
@@ -431,6 +434,8 @@ Weekly=Iganädalane
 Write Corrections to Parity=Kirjutage pariteedi parandused
 Write current settings to syslog=Kirjutage praegused seaded syslogi
 Yes.=Jah
+Zoom in=Suumi sisse
+Zoom out=Suumi välja
 :parityProblemsPlus_check_plug:
 > **Check** taotleb osalist kontrolli joondatud algussektorist läbi määratud lõpp-punkti. Pariteediparanduste kirjutamiseks määrake suvandi **Kirjutusparandused** väärtuseks **Jah**.
 >

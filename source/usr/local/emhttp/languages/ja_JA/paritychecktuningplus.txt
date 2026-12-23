@@ -61,6 +61,7 @@ Choose sectors or percentages=セクターまたはパーセンテージを選�
 Choose whether to write corrections=訂正を書くかどうかを選択してください
 Click to show Array Operations history=クリックして配列操作の履歴を表示します
 Click to show Parity check entries from syslog=クリックすると、syslog のパリティ チェック エントリが表示されます
+Close=閉じる
 Command Line was=以前のコマンドラインは
 Compare similar checks=類似したチェックを比較する
 Completed=完了しました
@@ -105,6 +106,7 @@ Drives cooled down=ドライブが冷えた
 ERROR=エラー
 Each login field is limited to 512 UTF-8 bytes=各ログインフィールドは 512 UTF-8 バイトに制限されています。
 Elapsed Time=経過時間
+Email=電子メール
 Email format=メール形式
 Email reports=電子メールレポート
 Email request failed Check the SMTP settings and your web session=電子メールリクエストが失敗しました。 SMTP 設定と Web セッションを確認してください。
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=SMTP 設定と保存された�
 Repeated temperature pauses were observed Review cooling and the configured limits=温度の一時停止が繰り返し観察されました。冷却と設定された制限を確認します。
 Report identification=レポートの識別
 Report options=レポートオプション
+Report preview=レポートのプレビュー
 Requested end sector=要求されたエンドセクター
 Requires Unraid 6103 or later=必要なものUnraid6.10.3以降
 Reset filters=フィルターをリセットする
@@ -431,6 +434,8 @@ Weekly=毎週
 Write Corrections to Parity=パリティへの書き込み修正
 Write current settings to syslog=現在の設定を syslog に書き込みます
 Yes.=はい
+Zoom in=ズームイン
+Zoom out=ズームアウト
 :parityProblemsPlus_check_plug:
 > **Check** は、整列された開始セクターから指定されたエンドポイントまでの部分的なチェックを要求します。パリティ訂正を書き込むには、**書き込み訂正**を**はい**に設定します。
 >

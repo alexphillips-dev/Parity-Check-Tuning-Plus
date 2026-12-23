@@ -61,6 +61,7 @@ Choose sectors or percentages=Välj sektorer eller procentsatser
 Choose whether to write corrections=Välj om du vill skriva korrigeringar
 Click to show Array Operations history=Klicka för att visa Array Operations-historik
 Click to show Parity check entries from syslog=Klicka för att visa paritetskontrollposter från syslog
+Close=Stäng
 Command Line was=Kommandoraden var
 Compare similar checks=Jämför liknande kontroller
 Completed=Avslutad
@@ -105,6 +106,7 @@ Drives cooled down=Drivenheten kyls ner
 ERROR=FEL
 Each login field is limited to 512 UTF-8 bytes=Varje inloggningsfält är begränsat till 512 UTF-8 byte.
 Elapsed Time=Förfluten tid
+Email=E-post
 Email format=E-postformat
 Email reports=E-postrapporter
 Email request failed Check the SMTP settings and your web session=E-postbegäran misslyckades. Kontrollera SMTP-inställningarna och din webbsession.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Ta bort SMTP-konfigurationen oc
 Repeated temperature pauses were observed Review cooling and the configured limits=Upprepade temperaturpauser observerades. Granska kylning och de konfigurerade gränserna.
 Report identification=Rapportera identifiering
 Report options=Rapportalternativ
+Report preview=Förhandsgranskning av rapport
 Requested end sector=Begärd slutsektor
 Requires Unraid 6103 or later=KräverUnraid6.10.3 eller senare
 Reset filters=Återställ filter
@@ -431,6 +434,8 @@ Weekly=Varje vecka
 Write Corrections to Parity=Skriv korrigeringar till paritet
 Write current settings to syslog=Skriv aktuella inställningar till syslog
 Yes.=Ja
+Zoom in=Zooma in
+Zoom out=Zooma ut
 :parityProblemsPlus_check_plug:
 > **Kontroll** begär en partiell kontroll från den justerade startsektorn genom den angivna slutpunkten. Ställ in **Skrivkorrigeringar** till **Ja** för att skriva paritetskorrigeringar.
 >

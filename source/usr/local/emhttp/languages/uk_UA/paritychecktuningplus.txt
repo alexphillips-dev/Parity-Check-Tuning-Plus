@@ -61,6 +61,7 @@ Choose sectors or percentages=Виберіть сектори або відсо�
 Choose whether to write corrections=Виберіть, чи потрібно писати виправлення
 Click to show Array Operations history=Натисніть, щоб показати історію операцій з масивом
 Click to show Parity check entries from syslog=Натисніть, щоб показати записи перевірки парності з системного журналу
+Close=Закрити
 Command Line was=Командний рядок був
 Compare similar checks=Порівняйте схожі чеки
 Completed=Виконано
@@ -105,6 +106,7 @@ Drives cooled down=Диски охололи
 ERROR=ПОМИЛКА
 Each login field is limited to 512 UTF-8 bytes=Кожне поле входу обмежено 512 байтами UTF-8.
 Elapsed Time=Час, що минув
+Email=Електронна пошта
 Email format=Формат електронної пошти
 Email reports=Звіти електронною поштою
 Email request failed Check the SMTP settings and your web session=Помилка електронного запиту. Перевірте налаштування SMTP і свій веб-сеанс.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Видалити конфігу
 Repeated temperature pauses were observed Review cooling and the configured limits=Спостерігалися повторні температурні паузи. Перегляньте охолодження та налаштовані обмеження.
 Report identification=Повідомити про ідентифікацію
 Report options=Опції звіту
+Report preview=Попередній перегляд звіту
 Requested end sector=Запитаний кінцевий сектор
 Requires Unraid 6103 or later=ВимагаєUnraid6.10.3 або новішої версії
 Reset filters=Скинути фільтри
@@ -431,6 +434,8 @@ Weekly=Щотижня
 Write Corrections to Parity=Запишіть виправлення парності
 Write current settings to syslog=Записати поточні параметри в syslog
 Yes.=так
+Zoom in=Збільшити
+Zoom out=Зменшити масштаб
 :parityProblemsPlus_check_plug:
 > **Check** запитує часткову перевірку від вирівняного початкового сектора до вказаної кінцевої точки. Установіть для параметра **Записати виправлення** значення **Так**, щоб записати виправлення парності.
 >

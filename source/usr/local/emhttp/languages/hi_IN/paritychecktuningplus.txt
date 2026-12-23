@@ -61,6 +61,7 @@ Choose sectors or percentages=सेक्टर या प्रतिशत �
 Choose whether to write corrections=चुनें कि सुधार लिखना है या नहीं
 Click to show Array Operations history=ऐरे ऑपरेशंस इतिहास दिखाने के लिए क्लिक करें
 Click to show Parity check entries from syslog=Syslog से समता जाँच प्रविष्टियाँ दिखाने के लिए क्लिक करें
+Close=बंद करें
 Command Line was=कमांड लाइन थी
 Compare similar checks=समान चेकों की तुलना करें
 Completed=पूरा हुआ
@@ -105,6 +106,7 @@ Drives cooled down=ड्राइव ठंडी हो गई
 ERROR=त्रुटि
 Each login field is limited to 512 UTF-8 bytes=प्रत्येक लॉगिन फ़ील्ड 512 UTF-8 बाइट्स तक सीमित है।
 Elapsed Time=बीता हुआ समय
+Email=ईमेल
 Email format=ईमेल प्रारूप
 Email reports=ईमेल रिपोर्ट
 Email request failed Check the SMTP settings and your web session=ईमेल अनुरोध विफल रहा. एसएमटीपी सेटिंग्स और अपने वेब सत्र की जांच करें।
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=एसएमटीपी कॉ
 Repeated temperature pauses were observed Review cooling and the configured limits=तापमान में बार-बार रुकावट देखी गई। कूलिंग और कॉन्फ़िगर की गई सीमाओं की समीक्षा करें।
 Report identification=रिपोर्ट पहचान
 Report options=रिपोर्ट विकल्प
+Report preview=रिपोर्ट पूर्वावलोकन
 Requested end sector=अनुरोधित अंतिम क्षेत्र
 Requires Unraid 6103 or later=आवश्यकता हैUnraid6.10.3 या बाद का संस्करण
 Reset filters=फ़िल्टर रीसेट करें
@@ -431,6 +434,8 @@ Weekly=साप्ताहिक
 Write Corrections to Parity=समता में सुधार लिखें
 Write current settings to syslog=syslog में वर्तमान सेटिंग्स लिखें
 Yes.=हाँ
+Zoom in=ज़ूम इन करें
+Zoom out=ज़ूम आउट करें
 :parityProblemsPlus_check_plug:
 > **चेक** निर्दिष्ट समापन बिंदु के माध्यम से संरेखित प्रारंभ क्षेत्र से आंशिक जांच का अनुरोध करता है। समता सुधार लिखने के लिए **सुधार लिखें** को **हां** पर सेट करें।
 >

@@ -61,6 +61,7 @@ Choose sectors or percentages=Choose sectors or percentages
 Choose whether to write corrections=Choose whether to write corrections
 Click to show Array Operations history=Click to show Array Operations history
 Click to show Parity check entries from syslog=Click to show Parity check entries from syslog
+Close=Close
 Command Line was=Command Line was
 Compare similar checks=Compare similar checks
 Completed=Completed
@@ -105,6 +106,7 @@ Drives cooled down=Drives cooled down
 ERROR=ERROR
 Each login field is limited to 512 UTF-8 bytes=Each login field is limited to 512 UTF-8 bytes.
 Elapsed Time=Elapsed Time
+Email=Email
 Email format=Email format
 Email reports=Email reports
 Email request failed Check the SMTP settings and your web session=Email request failed. Check the SMTP settings and your web session.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Remove the SMTP configuration a
 Repeated temperature pauses were observed Review cooling and the configured limits=Repeated temperature pauses were observed. Review cooling and the configured limits.
 Report identification=Report identification
 Report options=Report options
+Report preview=Report preview
 Requested end sector=Requested end sector
 Requires Unraid 6103 or later=Requires Unraid 6.10.3 or later
 Reset filters=Reset filters
@@ -431,6 +434,8 @@ Weekly=Weekly
 Write Corrections to Parity=Write Corrections to Parity
 Write current settings to syslog=Write current settings to syslog
 Yes.=Yes
+Zoom in=Zoom in
+Zoom out=Zoom out
 :parityProblemsPlus_check_plug:
 > **Check** requests a partial check from the aligned start sector through the specified endpoint. Set **Write Corrections** to **Yes** to write parity corrections.
 >

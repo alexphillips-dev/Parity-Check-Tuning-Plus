@@ -61,6 +61,7 @@ Choose sectors or percentages=Kies sektore of persentasies
 Choose whether to write corrections=Kies of jy regstellings wil skryf
 Click to show Array Operations history=Klik om Array Operations-geskiedenis te wys
 Click to show Parity check entries from syslog=Klik om Pariteitkontrole-inskrywings vanaf syslog te wys
+Close=Maak toe
 Command Line was=Command Line was
 Compare similar checks=Vergelyk soortgelyke tjeks
 Completed=Voltooi
@@ -105,6 +106,7 @@ Drives cooled down=Aandrywings afgekoel
 ERROR=FOUT
 Each login field is limited to 512 UTF-8 bytes=Elke aanmeldveld is beperk tot 512 UTF-8 grepe.
 Elapsed Time=Verstreke Tyd
+Email=E-pos
 Email format=E-pos formaat
 Email reports=E-pos verslae
 Email request failed Check the SMTP settings and your web session=E-posversoek het misluk. Gaan die SMTP-instellings en jou websessie na.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Verwyder die SMTP-konfigurasie 
 Repeated temperature pauses were observed Review cooling and the configured limits=Herhaalde temperatuurpouses is waargeneem. Hersien verkoeling en die gekonfigureerde limiete.
 Report identification=Rapporteer identifikasie
 Report options=Rapporteer opsies
+Report preview=Verslagvoorskou
 Requested end sector=Versoek eindsektor
 Requires Unraid 6103 or later=Vereis Unraid 6.10.3 of later
 Reset filters=Stel filters terug
@@ -431,6 +434,8 @@ Weekly=Weekliks
 Write Corrections to Parity=Skryf korreksies vir pariteit
 Write current settings to syslog=Skryf huidige instellings na syslog
 Yes.=Ja
+Zoom in=Zoem in
+Zoom out=Zoem uit
 :parityProblemsPlus_check_plug:
 > **Check** versoek 'n gedeeltelike tjek van die belynde beginsektor deur die gespesifiseerde eindpunt. Stel **Skryfkorreksies** na **Ja** om pariteitskorreksies te skryf.
 >

@@ -61,6 +61,7 @@ Choose sectors or percentages=Sektörleri veya yüzdeleri seçin
 Choose whether to write corrections=Düzeltme yazıp yazmayacağınızı seçin
 Click to show Array Operations history=Dizi İşlemleri geçmişini göstermek için tıklayın
 Click to show Parity check entries from syslog=Sistem günlüğünden Eşlik kontrolü girişlerini göstermek için tıklayın
+Close=Kapat
 Command Line was=Komut Satırı (önceki değeri)
 Compare similar checks=Benzer çekleri karşılaştırın
 Completed=Tamamlandı
@@ -105,6 +106,7 @@ Drives cooled down=Sürücüler soğudu
 ERROR=HATA
 Each login field is limited to 512 UTF-8 bytes=Her oturum açma alanı 512 UTF-8 bayt ile sınırlıdır.
 Elapsed Time=Geçen Süre
+Email=E-posta
 Email format=E-posta biçimi
 Email reports=Raporları e-postayla gönderin
 Email request failed Check the SMTP settings and your web session=E-posta isteği başarısız oldu. SMTP ayarlarını ve web oturumunuzu kontrol edin.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=SMTP yapılandırması ve kayı
 Repeated temperature pauses were observed Review cooling and the configured limits=Tekrarlanan sıcaklık duraklamaları gözlendi. Soğutmayı ve yapılandırılan sınırları inceleyin.
 Report identification=Rapor tanımlama
 Report options=Rapor seçenekleri
+Report preview=Rapor önizlemesi
 Requested end sector=Talep edilen son sektör
 Requires Unraid 6103 or later=gerektirir Unraid 6.10.3 veya üstü
 Reset filters=Filtreleri sıfırla
@@ -431,6 +434,8 @@ Weekly=Haftalık
 Write Corrections to Parity=Parite Düzeltmelerini Yaz
 Write current settings to syslog=Geçerli ayarları sistem günlüğüne yaz
 Yes.=Evet
+Zoom in=Yakınlaştır
+Zoom out=Uzaklaştır
 :parityProblemsPlus_check_plug:
 > **Kontrol**, hizalanmış başlangıç sektöründen belirtilen uç noktaya kadar kısmi bir kontrol ister. Eşlik düzeltmelerini yazmak için **Yazma Düzeltmeleri**'ni **Evet** olarak ayarlayın.
 >

@@ -61,6 +61,7 @@ Choose sectors or percentages=Trieu sectors o percentatges
 Choose whether to write corrections=Trieu si voleu escriure correccions
 Click to show Array Operations history=Feu clic per mostrar l'historial d'operacions de matriu
 Click to show Parity check entries from syslog=Feu clic per mostrar les entrades de comprovació de paritat del syslog
+Close=Tancar
 Command Line was=La línia d'ordres era
 Compare similar checks=Compareu xecs similars
 Completed=Completat
@@ -105,6 +106,7 @@ Drives cooled down=Les unitats es van refredar
 ERROR=ERROR
 Each login field is limited to 512 UTF-8 bytes=Cada camp d'inici de sessió està limitat a 512 UTF-8 bytes.
 Elapsed Time=Temps transcorregut
+Email=Correu electrònic
 Email format=Format de correu electrònic
 Email reports=Informes per correu electrònic
 Email request failed Check the SMTP settings and your web session=La sol·licitud per correu electrònic ha fallat. Comproveu la configuració SMTP i la vostra sessió web.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Vols eliminar la configuració 
 Repeated temperature pauses were observed Review cooling and the configured limits=Es van observar pauses de temperatura repetides. Reviseu la refrigeració i els límits configurats.
 Report identification=Identificació de l'informe
 Report options=Opcions d'informe
+Report preview=Previsualització de l'informe
 Requested end sector=Sector final sol·licitat
 Requires Unraid 6103 or later=Requereix Unraid 6.10.3 o posterior
 Reset filters=Restableix els filtres
@@ -431,6 +434,8 @@ Weekly=Setmanalment
 Write Corrections to Parity=Escriu correccions a la paritat
 Write current settings to syslog=Escriu la configuració actual al syslog
 Yes.=Sí
+Zoom in=Apropa
+Zoom out=Allunya el zoom
 :parityProblemsPlus_check_plug:
 > **Check** sol·licita una comprovació parcial des del sector inicial alineat fins al punt final especificat. Estableix **Escriure correccions** a **Sí** per escriure correccions de paritat.
 >

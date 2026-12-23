@@ -61,6 +61,7 @@ Choose sectors or percentages=Escolha setores ou porcentagens
 Choose whether to write corrections=Escolha se deseja escrever correções
 Click to show Array Operations history=Clique para mostrar o histórico de operações de array
 Click to show Parity check entries from syslog=Clique para mostrar entradas de verificação de paridade do syslog
+Close=Fechar
 Command Line was=A linha de comando era
 Compare similar checks=Compare verificações semelhantes
 Completed=Concluído
@@ -105,6 +106,7 @@ Drives cooled down=Unidades resfriadas
 ERROR=ERRO
 Each login field is limited to 512 UTF-8 bytes=Cada campo de login é limitado a 512 bytes UTF-8.
 Elapsed Time=Tempo decorrido
+Email=E-mail
 Email format=Formato de e-mail
 Email reports=Relatórios por e-mail
 Email request failed Check the SMTP settings and your web session=Falha na solicitação de e-mail. Verifique as configurações de SMTP e sua sessão web.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Remover a configuração SMTP e
 Repeated temperature pauses were observed Review cooling and the configured limits=Pausas repetidas de temperatura foram observadas. Revise o resfriamento e os limites configurados.
 Report identification=Identificação do relatório
 Report options=Opções de relatório
+Report preview=Visualização do relatório
 Requested end sector=Setor final solicitado
 Requires Unraid 6103 or later=RequerUnraid6.10.3 ou posterior
 Reset filters=Redefinir filtros
@@ -431,6 +434,8 @@ Weekly=Semanalmente
 Write Corrections to Parity=Escrever correções para paridade
 Write current settings to syslog=Grave as configurações atuais no syslog
 Yes.=Sim
+Zoom in=Ampliar
+Zoom out=Diminuir zoom
 :parityProblemsPlus_check_plug:
 > **Check** solicita uma verificação parcial do setor inicial alinhado até o ponto final especificado. Defina **Correções de gravação** como **Sim** para gravar correções de paridade.
 >

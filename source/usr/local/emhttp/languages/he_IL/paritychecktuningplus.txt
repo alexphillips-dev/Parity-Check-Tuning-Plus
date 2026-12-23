@@ -61,6 +61,7 @@ Choose sectors or percentages=בחר מגזרים או אחוזים
 Choose whether to write corrections=בחר אם לכתוב תיקונים
 Click to show Array Operations history=לחץ כדי להציג היסטוריית פעולות מערך
 Click to show Parity check entries from syslog=לחץ כדי להציג ערכי בדיקת זוגיות מ-syslog
+Close=סגור
 Command Line was=שורת הפקודה הייתה
 Compare similar checks=השוו צ'קים דומים
 Completed=הושלם
@@ -105,6 +106,7 @@ Drives cooled down=כוננים התקררו
 ERROR=שגיאה
 Each login field is limited to 512 UTF-8 bytes=כל שדה התחברות מוגבל ל-512 בתים UTF-8.
 Elapsed Time=זמן שחלף
+Email=דוא"ל
 Email format=פורמט אימייל
 Email reports=דוחות במייל
 Email request failed Check the SMTP settings and your web session=בקשת האימייל נכשלה. בדוק את הגדרות ה-SMTP ואת הפעלת האינטרנט שלך.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=להסיר את תצורת ה-S
 Repeated temperature pauses were observed Review cooling and the configured limits=נצפו הפסקות טמפרטורה חוזרות ונשנות. סקור את הקירור ואת המגבלות המוגדרות.
 Report identification=דיווח על זיהוי
 Report options=אפשרויות דיווח
+Report preview=תצוגה מקדימה של הדוח
 Requested end sector=מגזר הקצה המבוקש
 Requires Unraid 6103 or later=דורש Unraid 6.10.3 ואילך
 Reset filters=אפס מסננים
@@ -431,6 +434,8 @@ Weekly=שבועי
 Write Corrections to Parity=כתוב תיקונים לשוויון
 Write current settings to syslog=כתוב את ההגדרות הנוכחיות ל-syslog
 Yes.=כן
+Zoom in=התקרב
+Zoom out=זום החוצה
 :parityProblemsPlus_check_plug:
 > **Check** מבקש בדיקה חלקית ממגזר ההתחלה המיושר דרך נקודת הקצה שצוינה. הגדר את **תיקוני כתיבה** ל-**כן** כדי לכתוב תיקוני זוגיות.
 >

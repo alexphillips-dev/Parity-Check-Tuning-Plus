@@ -2,6 +2,7 @@
 import base64
 import concurrent.futures
 import hashlib
+import xml.etree.ElementTree as ET
 from email import policy
 from email.parser import BytesParser
 import json
@@ -486,6 +487,20 @@ register_shutdown_function(static function () {
         self.native_endpoint()
         sample = self.post('preview','preview',record='sample',drives='1',identity='alias',alias='My Array')
         self.assertIn('My Array',sample['html'])
+        self.assertEqual(len(sample['pages']),base64.b64decode(sample['pdf']).count(b'/Type /Page '))
+        self.assertGreater(len(sample['pages']),1)
+        pages = []
+        for number, sheet in enumerate(sample['pages'],1):
+            root = ET.fromstring(sheet)
+            self.assertEqual(root.get('viewBox'),'0 0 595 842')
+            self.assertTrue(all(node.tag.split('}')[-1] in {'svg','rect','polygon','text'} for node in root.iter()))
+            pages.append(''.join(root.itertext()).replace(chr(160),' '))
+            self.assertIn(f'{number} OF {len(sample["pages"])}',pages[-1])
+        self.assertIn('My Array',pages[0])
+        self.assertIn('Increment performance',pages[1])
+        self.assertIn('Started               Ended',pages[1])
+        self.assertIn('Drive temperatures',''.join(pages))
+        self.assertEqual(set(self.post('preview','preview',record='sample',pdf='off')),{'result','html'})
         self.assertIn(b'Drive temperatures',base64.b64decode(sample['pdf']))
         self.assertNotIn(self.settings['password'],sample['html'])
         self.assertFalse(self.server.messages)
@@ -501,6 +516,7 @@ register_shutdown_function(static function () {
             self.assertNotIn(title,pdf)
         brief = self.post('preview','preview',record='sample',pdf='summary')
         self.assertEqual(base64.b64decode(brief['pdf']).count(b'/Type /Page '),1)
+        self.assertEqual(len(brief['pages']),1)
         self.post('save','saved',format='summary',pdf='off',link='https://array.example.com:8443/',depth='10')
         self.post('test','sent')
         message, = self.server.messages
@@ -530,6 +546,7 @@ register_shutdown_function(static function () {
         self.assertIn(b'Drive temperatures',pdf)
         self.assertIn(b'Activity timeline',pdf)
         self.assertNotIn(b'hidden-name',pdf)
+        self.assertNotIn('hidden-name',''.join(preview['pages']))
         self.assertIn('Completed with errors',preview['html'])
         self.post('last','invalid',record=key)
         self.post('save','saved',events='off')

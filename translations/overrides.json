@@ -10,6 +10,7 @@
     "Mark Unraid version changes": "Merk veranderinge in die Unraid-weergawe",
     "On completion and at each increment pause": "By voltooiing en elke onderbreking",
     "Operation details": "Besonderhede van die bewerking",
+    "Report preview": "Verslagvoorskou",
     "Search operations": "Soek bewerkings",
     "This increment has paused. The operation is incomplete.": "Die huidige segment is onderbreek. Die bewerking is nog nie voltooi nie.",
     "Time breakdown": "Tydverdeling",
@@ -158,7 +159,8 @@
     "On completion and at each increment pause": "Al finalizar y en cada pausa",
     "Search operations": "Buscar operaciones",
     "This increment has paused. The operation is incomplete.": "El tramo actual está en pausa. La operación aún no ha terminado.",
-    "Unraid version": "Versión de Unraid"
+    "Unraid version": "Versión de Unraid",
+    "Zoom out": "Alejar"
   },
   "et_EE": {
     "At each increment pause": "Iga pausi ajal",
@@ -183,10 +185,13 @@
     "Mail delivery is unavailable. Check PHP and curl on the server.": "ارسال ایمیل ممکن نیست. PHP و curl را روی سرور بررسی کنید.",
     "Mark Unraid version changes": "نمایش تغییرات نسخهٔ Unraid",
     "On completion and at each increment pause": "هنگام پایان و در هر توقف موقت",
+    "Report preview": "پیش‌نمایش گزارش",
     "Search operations": "جستجو در عملیات",
     "This increment has paused. The operation is incomplete.": "مرحلهٔ فعلی موقتاً متوقف شده است. عملیات هنوز به پایان نرسیده است.",
     "Time breakdown": "تقسیم‌بندی زمان",
-    "Unraid version": "نسخهٔ Unraid"
+    "Unraid version": "نسخهٔ Unraid",
+    "Zoom in": "بزرگ‌نمایی",
+    "Zoom out": "کوچک‌نمایی"
   },
   "fi_FI": {
     "At each increment pause": "Jokaisella tauolla",
@@ -227,6 +232,7 @@
     "Mail delivery is unavailable. Check PHP and curl on the server.": "Ní féidir ríomhphost a sheoladh. Seiceáil PHP agus curl ar an bhfreastalaí.",
     "Mark Unraid version changes": "Marcáil athruithe ar leagan Unraid",
     "On completion and at each increment pause": "Nuair a chríochnaíonn an oibríocht agus ag gach sos",
+    "Report preview": "Réamhamharc ar an tuairisc",
     "Search operations": "Cuardaigh oibríochtaí",
     "This increment has paused. The operation is incomplete.": "Tá an chuid reatha ar sos. Níl an oibríocht críochnaithe fós.",
     "Time breakdown": "Dáileadh ama",
@@ -243,6 +249,7 @@
     "Mark Unraid version changes": "סימון שינויים בגרסת Unraid",
     "Not recorded": "לא נרשם",
     "On completion and at each increment pause": "בסיום ובכל השהיה",
+    "Report preview": "תצוגה מקדימה של הדוח",
     "Search operations": "חיפוש בפעולות",
     "This increment has paused. The operation is incomplete.": "המקטע הנוכחי הושהה. הפעולה עדיין לא הסתיימה.",
     "Unraid version": "גרסת Unraid"
@@ -407,6 +414,7 @@
     "Mail delivery is unavailable. Check PHP and curl on the server.": "Kan ikke sende e-post. Sjekk PHP og curl på serveren.",
     "Mark Unraid version changes": "Marker endringer i Unraid-versjonen",
     "On completion and at each increment pause": "Ved fullføring og ved hver pause",
+    "Report preview": "Forhåndsvisning av rapport",
     "Search operations": "Søk i operasjoner",
     "This increment has paused. The operation is incomplete.": "Gjeldende delkjøring er satt på pause. Operasjonen er ennå ikke fullført.",
     "Time breakdown": "Tidsfordeling",
@@ -537,6 +545,7 @@
     "Mark Unraid version changes": "Markera ändringar av Unraid-versionen",
     "Not recorded": "Ej registrerat",
     "On completion and at each increment pause": "Vid slutförande och vid varje paus",
+    "Report preview": "Förhandsgranskning av rapport",
     "Search operations": "Sök bland åtgärder",
     "This increment has paused. The operation is incomplete.": "Den aktuella delkörningen är pausad. Åtgärden är ännu inte slutförd.",
     "Unraid version": "Unraid-version"

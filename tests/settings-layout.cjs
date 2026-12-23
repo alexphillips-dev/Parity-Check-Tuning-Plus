@@ -36,6 +36,61 @@ async function inspect(page, desktop) {
   }, desktop);
 }
 
+async function inspectReportDialog(page, legacy) {
+  const dialog = page.locator('#pct-report-dialog');
+  const trigger = page.locator('#pct-mail [data-preview]');
+  await page.evaluate(legacy => {
+    const popup = document.querySelector('#pct-report-dialog');
+    if (legacy) popup.showModal = undefined;
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842"/>';
+    window.fetch = async (url, request) => {
+      const data = request.body;
+      if (data.get('action') !== 'preview' || ['username','password','host','from','to'].some(key => data.has(key)))
+        throw new Error('Unexpected preview request');
+      return {ok:true, json:async () => ({result:'preview',html:'<p>Message</p>',
+        ...(data.get('pdf') === 'off' ? {} : {pdf:btoa('%PDF-1.4'),pages:[svg,svg]})})};
+    };
+  }, legacy);
+  await trigger.click();
+  await dialog.waitFor({state:'visible',timeout:3000});
+  assert.ok(await dialog.evaluate(el => !el.closest('form') && el.dir === document.querySelector('#pct-mail').dir));
+  assert.equal(await page.evaluate(() => document.activeElement.id),'pct-tab-email');
+  assert.ok(await dialog.locator('.pct-page-tools').isHidden());
+  assert.equal(await dialog.locator('iframe').getAttribute('sandbox'),'');
+  await page.keyboard.press('ArrowRight');
+  const sheet = dialog.locator('#pct-pdf-panel img');
+  await sheet.evaluate(el => el.decode());
+  assert.ok(await sheet.isVisible());
+  assert.ok(await dialog.locator('iframe').isHidden());
+  assert.ok(await dialog.locator('[data-step="-1"]').isDisabled());
+  await dialog.locator('[data-step="1"]').click();
+  assert.equal(await dialog.locator('.pct-page-tools span').innerText(),'2 / 2');
+  assert.ok(await dialog.locator('[data-step="1"]').isDisabled());
+  assert.ok(await dialog.evaluate(el => {
+    const card = el.querySelector('.pct-report-card');
+    const rect = card.getBoundingClientRect();
+    return rect.left >= -1 && rect.right <= innerWidth+1 && rect.bottom <= innerHeight+1 &&
+      card.scrollWidth <= card.clientWidth+1 && el.querySelector('#pct-pdf-panel').clientHeight > 100;
+  }), 'Modal and page controls fit the viewport');
+  await dialog.locator('[data-zoom]').click();
+  assert.ok(await sheet.evaluate(el => el.clientWidth > el.parentElement.clientWidth));
+  await page.keyboard.press('Escape');
+  assert.ok(await dialog.isHidden());
+  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+  assert.equal(await dialog.locator('[srcdoc],img[src],a[href]').count(),0);
+  assert.ok(await page.evaluate(() => !document.documentElement.classList.contains('pct-report-open')));
+  await page.locator('#pct-mail-options select[name=pdf]').selectOption('off');
+  await trigger.click();
+  await dialog.waitFor({state:'visible',timeout:3000});
+  assert.ok(await dialog.locator('#pct-mail-download').isHidden());
+  assert.ok(await dialog.locator('#pct-tab-pdf').isHidden());
+  assert.ok(await dialog.locator('.pct-page-tools').isHidden());
+  await dialog.locator('[data-close]').click();
+  assert.ok(await dialog.isHidden());
+  await page.locator('#pct-mail-options select[name=pdf]').selectOption('detailed');
+  await dialog.evaluate(el => { delete el.showModal; });
+}
+
 async function main() {
   const root = path.resolve(__dirname, '..');
   const dir = path.join(root, 'build/ui-cases');
@@ -137,6 +192,8 @@ async function main() {
           return errors;
         }, item.locale);
         assert.deepEqual(errors, [], item.locale+'/'+item.kind+' SMTP panel at '+width);
+        if ((item.locale === 'en_US' && [1280,320].includes(width)) || (item.rtl && width === 390))
+          await inspectReportDialog(page, item.kind === 'plugins');
         if (width === 768) {
           const offset = await mail.evaluate(panel => {
             document.body.classList.add('content--non-responsive');

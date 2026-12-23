@@ -1,5 +1,11 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.12
+
+Chromium opened sample and historical reports through a local PHP endpoint using the Unraid POST guard. Checks covered email and PDF tabs, navigation, zoom, PDF download, attachments off, returning focus to the preview button and subsequent delivery to a loopback TLS receiver. An initial visual check caught page controls on the email tab and collapsed spaces in technical tables. Both were corrected and the screenshots were rechecked.
+
+The previous renderer, updated renderer and preview path produced identical PDF bytes for the same synthetic 13-page report. All 13 vector previews parsed successfully. Browser fonts can differ from PDF fonts. Physical Unraid and external mail services were outside the test environment.
+
 ## Development release 2026.12.23.11
 
 The three isolated Linux regressions passed 284, 286 and 289 tests respectively. The browser checks covered 228 routes, 975 settings layouts and 16 History layouts. A separate Chromium test used a local PHP endpoint with the Unraid POST guard and a loopback TLS receiver. Sample preview worked before SMTP configuration, omitted login fields and addresses, and downloaded a PDF. Changing options cleared stale previews. Canceling a manual send produced no message. Confirming sent a single report to the saved recipient.

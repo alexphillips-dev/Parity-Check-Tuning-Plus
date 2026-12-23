@@ -61,6 +61,7 @@ Choose sectors or percentages=সেক্টর বা শতাংশ নি�
 Choose whether to write corrections=সংশোধন লিখতে কিনা চয়ন করুন
 Click to show Array Operations history=অ্যারে অপারেশন ইতিহাস দেখাতে ক্লিক করুন
 Click to show Parity check entries from syslog=syslog থেকে প্যারিটি চেক এন্ট্রি দেখানোর জন্য ক্লিক করুন
+Close=বন্ধ
 Command Line was=কমান্ড লাইন ছিল
 Compare similar checks=অনুরূপ চেক তুলনা
 Completed=সম্পন্ন
@@ -105,6 +106,7 @@ Drives cooled down=ড্রাইভ ঠান্ডা হয়ে গেছ�
 ERROR=ত্রুটি
 Each login field is limited to 512 UTF-8 bytes=প্রতিটি লগইন ক্ষেত্র 512 UTF-8 বাইটে সীমাবদ্ধ।
 Elapsed Time=অতিবাহিত সময়
+Email=ইমেইল
 Email format=ইমেল বিন্যাস
 Email reports=ইমেইল রিপোর্ট
 Email request failed Check the SMTP settings and your web session=ইমেল অনুরোধ ব্যর্থ হয়েছে. SMTP সেটিংস এবং আপনার ওয়েব সেশন চেক করুন।
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=SMTP কনফিগারে�
 Repeated temperature pauses were observed Review cooling and the configured limits=বারবার তাপমাত্রায় বিরতি লক্ষ্য করা গেছে। কুলিং এবং কনফিগার করা সীমা পর্যালোচনা করুন।
 Report identification=রিপোর্ট শনাক্তকরণ
 Report options=প্রতিবেদনের বিকল্প
+Report preview=প্রতিবেদনের পূর্বরূপ
 Requested end sector=অনুরোধ করা শেষ সেক্টর
 Requires Unraid 6103 or later=Unraid 6.10.3 বা তার পরে প্রয়োজন
 Reset filters=ফিল্টার রিসেট করুন
@@ -431,6 +434,8 @@ Weekly=সাপ্তাহিক
 Write Corrections to Parity=প্যারিটিতে সংশোধন লিখুন
 Write current settings to syslog=syslog এ বর্তমান সেটিংস লিখুন
 Yes.=হ্যাঁ
+Zoom in=জুম ইন করুন
+Zoom out=জুম আউট করুন
 :parityProblemsPlus_check_plug:
 > **চেক** নির্দিষ্ট এন্ডপয়েন্টের মাধ্যমে সারিবদ্ধ স্টার্ট সেক্টর থেকে একটি আংশিক চেকের অনুরোধ করে। সমতা সংশোধন লিখতে **সংশোধন লিখুন** কে **হ্যাঁ** সেট করুন।
 >

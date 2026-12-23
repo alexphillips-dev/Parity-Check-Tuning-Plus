@@ -61,6 +61,7 @@ Choose sectors or percentages=Vyberte sektory alebo percentá
 Choose whether to write corrections=Vyberte, či chcete písať opravy
 Click to show Array Operations history=Kliknutím zobrazíte históriu operácií poľa
 Click to show Parity check entries from syslog=Kliknutím zobrazíte položky kontroly parity zo syslogu
+Close=Zavrieť
 Command Line was=Príkazový riadok bol
 Compare similar checks=Porovnajte podobné kontroly
 Completed=Dokončené
@@ -105,6 +106,7 @@ Drives cooled down=Pohony vychladli
 ERROR=CHYBA
 Each login field is limited to 512 UTF-8 bytes=Každé prihlasovacie pole je obmedzené na 512 UTF-8 bajtov.
 Elapsed Time=Uplynulý čas
+Email=Email
 Email format=Formát e-mailu
 Email reports=E-mailové prehľady
 Email request failed Check the SMTP settings and your web session=E-mailová žiadosť zlyhala. Skontrolujte nastavenia SMTP a svoju webovú reláciu.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Chcete odstrániť konfiguráci
 Repeated temperature pauses were observed Review cooling and the configured limits=Boli pozorované opakované teplotné pauzy. Skontrolujte chladenie a nakonfigurované limity.
 Report identification=Identifikácia správy
 Report options=Možnosti prehľadu
+Report preview=Ukážka prehľadu
 Requested end sector=Požadovaný koncový sektor
 Requires Unraid 6103 or later=VyžadujeUnraid6.10.3 alebo neskôr
 Reset filters=Obnovte filtre
@@ -431,6 +434,8 @@ Weekly=Týždenne
 Write Corrections to Parity=Napíšte opravy do Parity
 Write current settings to syslog=Zapíšte aktuálne nastavenia do syslog
 Yes.=áno
+Zoom in=Priblížiť
+Zoom out=Oddialiť
 :parityProblemsPlus_check_plug:
 > **Kontrola** vyžaduje čiastočnú kontrolu od zarovnaného počiatočného sektora cez zadaný koncový bod. Ak chcete zapisovať opravy parity, nastavte **Opravy zápisu** na **Áno**.
 >

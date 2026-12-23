@@ -61,6 +61,7 @@ Choose sectors or percentages=Alegeți sectoare sau procente
 Choose whether to write corrections=Alegeți dacă scrieți corecții
 Click to show Array Operations history=Faceți clic pentru a afișa istoricul operațiunilor Array
 Click to show Parity check entries from syslog=Faceți clic pentru a afișa intrările de verificare a parității din syslog
+Close=Închide
 Command Line was=Linia de comandă a fost
 Compare similar checks=Comparați verificări similare
 Completed=Terminat
@@ -105,6 +106,7 @@ Drives cooled down=Unitățile s-au răcit
 ERROR=EROARE
 Each login field is limited to 512 UTF-8 bytes=Fiecare câmp de conectare este limitat la 512 UTF-8 octeți.
 Elapsed Time=Timp scurs
+Email=E-mail
 Email format=Format de e-mail
 Email reports=Rapoarte prin e-mail
 Email request failed Check the SMTP settings and your web session=Solicitarea prin e-mail a eșuat. Verificați setările SMTP și sesiunea dvs. web.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Eliminați configurația SMTP �
 Repeated temperature pauses were observed Review cooling and the configured limits=Au fost observate pauze repetate de temperatură. Examinați răcirea și limitele configurate.
 Report identification=Identificarea raportului
 Report options=Opțiuni de raportare
+Report preview=Previzualizarea raportului
 Requested end sector=Sector final solicitat
 Requires Unraid 6103 or later=NecesităUnraid6.10.3 sau o versiune ulterioară
 Reset filters=Resetați filtrele
@@ -431,6 +434,8 @@ Weekly=Săptămânal
 Write Corrections to Parity=Scrieți corecții la paritate
 Write current settings to syslog=Scrieți setările curente în syslog
 Yes.=Da
+Zoom in=Măriți
+Zoom out=Micșorați
 :parityProblemsPlus_check_plug:
 > **Verificare** solicită o verificare parțială de la sectorul de început aliniat prin punctul final specificat. Setați **Write Corrections** la **Yes** pentru a scrie corecții de paritate.
 >

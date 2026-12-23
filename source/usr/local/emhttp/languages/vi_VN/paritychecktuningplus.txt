@@ -61,6 +61,7 @@ Choose sectors or percentages=Chọn ngành hoặc tỷ lệ phần trăm
 Choose whether to write corrections=Chọn có viết các chỉnh sửa hay không
 Click to show Array Operations history=Nhấp để hiển thị lịch sử hoạt động mảng
 Click to show Parity check entries from syslog=Bấm để hiển thị các mục kiểm tra chẵn lẻ từ nhật ký hệ thống
+Close=Đóng
 Command Line was=Dòng Lệnh cũ là
 Compare similar checks=So sánh các séc tương tự
 Completed=Đã hoàn thành
@@ -105,6 +106,7 @@ Drives cooled down=Ổ đĩa nguội đi
 ERROR=LỖI
 Each login field is limited to 512 UTF-8 bytes=Mỗi trường đăng nhập được giới hạn ở 512 byte UTF-8.
 Elapsed Time=Thời gian đã trôi qua
+Email=Email
 Email format=Định dạng email
 Email reports=Báo cáo qua email
 Email request failed Check the SMTP settings and your web session=Yêu cầu email không thành công. Kiểm tra cài đặt SMTP và phiên web của bạn.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Xóa cấu hình SMTP và mật
 Repeated temperature pauses were observed Review cooling and the configured limits=Sự tạm dừng nhiệt độ lặp đi lặp lại đã được quan sát. Xem lại khả năng làm mát và các giới hạn đã cấu hình.
 Report identification=Nhận dạng báo cáo
 Report options=Tùy chọn báo cáo
+Report preview=Xem trước báo cáo
 Requested end sector=Khu vực cuối được yêu cầu
 Requires Unraid 6103 or later=Yêu cầuUnraid6.10.3 trở lên
 Reset filters=Đặt lại bộ lọc
@@ -431,6 +434,8 @@ Weekly=hàng tuần
 Write Corrections to Parity=Viết các chỉnh sửa cho tính chẵn lẻ
 Write current settings to syslog=Ghi cài đặt hiện tại vào syslog
 Yes.=Có
+Zoom in=Phóng to
+Zoom out=Thu nhỏ
 :parityProblemsPlus_check_plug:
 > **Kiểm tra** yêu cầu kiểm tra một phần từ khu vực bắt đầu được căn chỉnh thông qua điểm cuối được chỉ định. Đặt **Write Corrections** thành **Yes** để ghi các chỉnh sửa chẵn lẻ.
 >

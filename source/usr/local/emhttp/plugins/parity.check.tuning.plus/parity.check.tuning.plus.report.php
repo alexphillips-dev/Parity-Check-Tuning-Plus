@@ -171,7 +171,11 @@ function pctReportHtml(array $r) {
 }
 
 // A4 summary with optional detail sheets. All fonts are standard PDF fonts.
-function pctReportPdf(array $r) {
+// The popup requests a vector copy of the same drawing operations. Normal
+// delivery builds only the PDF. Neither path depends on a browser PDF plugin.
+function pctReportPdf(array $r, &$sheets = null) {
+    $preview = is_array($sheets);
+    $svg = '';
     $ink = '#101e32';
     $muted = '#516581';
     $paper = '#ffffff';
@@ -183,11 +187,18 @@ function pctReportPdf(array $r) {
             return number_format(hexdec($pair)/255,3,'.','');
         },str_split(substr($hex,1),2))).' rg ';
     };
-    $box = static function ($x,$y,$w,$h,$fill) use (&$stream,$color) {
+    $box = static function ($x,$y,$w,$h,$fill) use (&$stream,$color,$preview,&$svg) {
+        if ($preview) $svg .= '<rect x="'.$x.'" y="'.$y.'" width="'.$w.'" height="'.$h.'" fill="'.$fill.'"/>';
         $stream .= $color($fill)."$x ".(842-$y-$h)." $w $h re f\n";
     };
-    $text = static function ($x,$y,$size,$font,$fill,$value) use (&$stream,$color) {
+    $text = static function ($x,$y,$size,$font,$fill,$value) use (&$stream,$color,$preview,&$svg) {
         $value = preg_replace('/[^\x20-\x7e]/','?',(string)$value);
+        if ($preview) {
+            $family = $font === 'M' ? 'Courier New,monospace' : 'Arial,sans-serif';
+            $weight = $font === 'B' ? 'bold' : 'normal';
+            $svg .= '<text x="'.$x.'" y="'.$y.'" font-family="'.$family.'" font-weight="'.$weight
+                .'" font-size="'.$size.'" fill="'.$fill.'">'.str_replace(' ','&#160;',pctEscape($value)).'</text>';
+        }
         $value = strtr($value,['\\'=>'\\\\','('=>'\(',')'=>'\)']);
         $stream .= $color($fill)."BT /$font $size Tf $x ".(842-$y)." Td ($value) Tj ET\n";
     };
@@ -203,9 +214,20 @@ function pctReportPdf(array $r) {
     };
     $box(0,0,595,842,$paper);
     $box(0,0,595,182,$ink);
+    $polygon = static function ($points,$fill) use (&$stream,$color,$preview,&$svg) {
+        $stream .= $color($fill);
+        if ($preview) $svg .= '<polygon fill="'.$fill.'" points="';
+        foreach ($points as $j=>[$x,$y]) {
+            $coords = is_int($x) && is_int($y) ? "$x $y " : sprintf('%.2F %.2F ',$x,$y);
+            $stream .= $coords.($j ? 'l ' : 'm ');
+            if ($preview) $svg .= sprintf('%.2F,%.2F ',$x,842-$y);
+        }
+        $stream .= "f\n";
+        if ($preview) $svg .= '"/>';
+    };
     // Three diagonal strokes form the same mark as the email masthead.
     foreach ([36,43,50] as $x) {
-        $stream .= $color($accent)."$x 804 m ".($x+6)." 818 l ".($x+10)." 818 l ".($x+4)." 804 l f\n";
+        $polygon([[$x,804],[$x+6,818],[$x+10,818],[$x+4,804]],$accent);
     }
     $text(68,36,13,'B',$paper,'Parity Check Tuning Plus');
     $text(36,64,10,'M','#b3c6df',pctScheduleNow($r['end'])->format('Y-m-d   H:i:s P'));
@@ -217,12 +239,11 @@ function pctReportPdf(array $r) {
     for ($i=0; $i<60; $i++) {
         $angle = $i*M_PI/30;
         $inner = $i % 5 === 0 ? 53 : 57;
-        $stream .= $color($i < $ticks ? '#56dec5' : '#435873');
-        foreach ([[$inner,-1.5],[65,-1.5],[65,1.5],[$inner,1.5]] as $j=>[$radius,$width]) {
-            $stream .= sprintf('%.2F %.2F ',490+$radius*sin($angle)+$width*cos($angle),
-                751+$radius*cos($angle)-$width*sin($angle)).($j ? 'l ' : 'm ');
+        $points = [];
+        foreach ([[$inner,-1.5],[65,-1.5],[65,1.5],[$inner,1.5]] as [$radius,$width]) {
+            $points[] = [490+$radius*sin($angle)+$width*cos($angle),751+$radius*cos($angle)-$width*sin($angle)];
         }
-        $stream .= "f\n";
+        $polygon($points,$i < $ticks ? '#56dec5' : '#435873');
     }
     $text(490-5.4*strlen($r['percent']),92,18,'M',$paper,$r['percent']);
     $text(466,111,9,'B','#cad7eb','PROGRESS');
@@ -272,15 +293,20 @@ function pctReportPdf(array $r) {
     }
     $box(36,740,523,1,'#dee6ef');
     $text(36,764,10,'R',$muted,'1 KiB = 1,024 bytes. Average speed uses active time only. A dash indicates an unavailable value.');
-    $pages = [$stream];
+    $pages = [];
+    $finishPage = static function () use (&$pages,&$stream,&$svg,&$sheets,$preview) {
+        $pages[] = $stream;
+        if ($preview) $sheets[] = $svg;
+        $stream = $svg = '';
+    };
+    $finishPage();
     $y = null;
     foreach (pctPdfTables($r) as [$title,$header,$rows]) {
         $heading = true;
         foreach ($rows as $row) {
             $height = count($row)>1 ? 30 : 22;
             if ($y === null || $y + ($heading ? 54 : 0) + $height > 774) {
-                if ($y !== null) $pages[] = $stream;
-                $stream = '';
+                if ($y !== null) $finishPage();
                 $box(0,0,595,68,$ink);
                 $box(36,23,4,24,$accent);
                 $text(51,39,14,'B',$paper,'Parity Check Tuning Plus');
@@ -306,13 +332,18 @@ function pctReportPdf(array $r) {
         }
         $y += 9;
     }
-    if ($y !== null) $pages[] = $stream;
+    if ($y !== null) $finishPage();
     foreach ($pages as $i=>$contents) {
         $stream = $contents;
+        if ($preview) $svg = $sheets[$i];
         $box(36,790,523,2,$ink);
         $mono(36,811,390,10,$ink,'PARITY CHECK TUNING PLUS   /   '.($r['id'] ?? 'SAMPLE'));
         $mono(449,811,111,10,$muted,'A4  /  '.($i+1).' OF '.count($pages));
         $pages[$i] = $stream;
+        if ($preview) {
+            $sheets[$i] = '<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842" xml:space="preserve">'
+                .$svg.'</svg>';
+        }
     }
     return pctPdfDocument($pages);
 }

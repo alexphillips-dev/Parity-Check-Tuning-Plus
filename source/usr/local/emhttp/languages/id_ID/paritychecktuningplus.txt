@@ -61,6 +61,7 @@ Choose sectors or percentages=Pilih sektor atau persentase
 Choose whether to write corrections=Pilih apakah akan menulis koreksi
 Click to show Array Operations history=Klik untuk menampilkan riwayat Operasi Array
 Click to show Parity check entries from syslog=Klik untuk menampilkan entri pemeriksaan paritas dari syslog
+Close=Tutup
 Command Line was=Baris Perintah tadinya
 Compare similar checks=Bandingkan cek serupa
 Completed=Selesai
@@ -105,6 +106,7 @@ Drives cooled down=Drive menjadi dingin
 ERROR=KESALAHAN
 Each login field is limited to 512 UTF-8 bytes=Setiap bidang login dibatasi hingga 512 UTF-8 byte.
 Elapsed Time=Waktu yang Berlalu
+Email=Surel
 Email format=Format email
 Email reports=Laporan email
 Email request failed Check the SMTP settings and your web session=Permintaan email gagal. Periksa pengaturan SMTP dan sesi web Anda.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Hapus konfigurasi SMTP dan kata
 Repeated temperature pauses were observed Review cooling and the configured limits=Jeda suhu berulang diamati. Tinjau pendinginan dan batas yang dikonfigurasi.
 Report identification=Identifikasi laporan
 Report options=Opsi laporan
+Report preview=Pratinjau laporan
 Requested end sector=Sektor akhir yang diminta
 Requires Unraid 6103 or later=MembutuhkanUnraid6.10.3 atau lebih baru
 Reset filters=Setel ulang filter
@@ -431,6 +434,8 @@ Weekly=Mingguan
 Write Corrections to Parity=Tulis Koreksi Paritas
 Write current settings to syslog=Tulis pengaturan saat ini ke syslog
 Yes.=Ya
+Zoom in=Perbesar
+Zoom out=Perkecil
 :parityProblemsPlus_check_plug:
 > **Check** meminta pemeriksaan sebagian dari sektor awal yang selaras melalui titik akhir yang ditentukan. Atur **Koreksi Tulis** ke **Ya** untuk menulis koreksi paritas.
 >

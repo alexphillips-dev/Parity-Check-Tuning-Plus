@@ -61,6 +61,7 @@ Choose sectors or percentages=选择部门或百分比
 Choose whether to write corrections=选择是否写入更正
 Click to show Array Operations history=单击可显示阵列操作历史记录
 Click to show Parity check entries from syslog=单击可显示 syslog 中的奇偶校验条目
+Close=关闭
 Command Line was=命令行是
 Compare similar checks=比较类似的检查
 Completed=已完成
@@ -105,6 +106,7 @@ Drives cooled down=驱动器冷却
 ERROR=错误
 Each login field is limited to 512 UTF-8 bytes=每个登录字段的长度限制为 512 UTF-8 字节。
 Elapsed Time=经过时间
+Email=电子邮件
 Email format=电子邮件格式
 Email reports=电子邮件报告
 Email request failed Check the SMTP settings and your web session=电子邮件请求失败。检查 SMTP 设置和您的 Web 会话。
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=删除 SMTP 配置和保存的�
 Repeated temperature pauses were observed Review cooling and the configured limits=观察到重复的温度暂停。检查冷却和配置的限制。
 Report identification=报告鉴定
 Report options=报告选项
+Report preview=报告预览
 Requested end sector=请求的结束扇区
 Requires Unraid 6103 or later=需要Unraid6.10.3 或更高版本
 Reset filters=重置过滤器
@@ -431,6 +434,8 @@ Weekly=每周
 Write Corrections to Parity=写入奇偶校验更正
 Write current settings to syslog=将当前设置写入系统日志
 Yes.=是的
+Zoom in=放大
+Zoom out=缩小
 :parityProblemsPlus_check_plug:
 > **Check** 请求从对齐的起始扇区到指定端点进行部分检查。将 **Write Corrections** 设置为 **Yes** 以写入奇偶校验更正。
 >

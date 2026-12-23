@@ -61,6 +61,7 @@ Choose sectors or percentages=부문 또는 비율을 선택하세요
 Choose whether to write corrections=수정사항 작성 여부를 선택하세요.
 Click to show Array Operations history=어레이 작업 기록을 보려면 클릭하세요.
 Click to show Parity check entries from syslog=syslog의 패리티 검사 항목을 표시하려면 클릭하세요.
+Close=닫기
 Command Line was=이전 명령줄
 Compare similar checks=유사한 수표 비교
 Completed=완료됨
@@ -105,6 +106,7 @@ Drives cooled down=드라이브가 냉각됨
 ERROR=오류
 Each login field is limited to 512 UTF-8 bytes=각 로그인 필드는 512 UTF-8 바이트로 제한됩니다.
 Elapsed Time=경과 시간
+Email=이메일
 Email format=이메일 형식
 Email reports=이메일 보고서
 Email request failed Check the SMTP settings and your web session=이메일 요청이 실패했습니다. SMTP 설정과 웹 세션을 확인하세요.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=SMTP 구성과 저장된 비밀
 Repeated temperature pauses were observed Review cooling and the configured limits=반복적인 온도 정지가 관찰되었습니다. 냉각 및 구성된 제한을 검토합니다.
 Report identification=신고 식별
 Report options=보고서 옵션
+Report preview=보고서 미리보기
 Requested end sector=요청된 최종 섹터
 Requires Unraid 6103 or later=필요하다Unraid6.10.3 이상
 Reset filters=필터 재설정
@@ -431,6 +434,8 @@ Weekly=주간
 Write Corrections to Parity=패리티에 대한 수정 쓰기
 Write current settings to syslog=현재 설정을 syslog에 기록
 Yes.=예
+Zoom in=확대
+Zoom out=축소
 :parityProblemsPlus_check_plug:
 > **검사**는 지정된 끝점을 통해 정렬된 시작 섹터에서 부분 검사를 요청합니다. 패리티 수정 사항을 쓰려면 **Write Corrections**를 **Yes**로 설정합니다.
 >

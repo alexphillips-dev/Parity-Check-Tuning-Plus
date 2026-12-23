@@ -61,6 +61,7 @@ Choose sectors or percentages=Odaberite sektore ili procente
 Choose whether to write corrections=Odaberite hoćete li napisati ispravke
 Click to show Array Operations history=Kliknite da prikažete istoriju operacija niza
 Click to show Parity check entries from syslog=Kliknite da prikažete unose za provjeru pariteta iz syslog-a
+Close=Zatvori
 Command Line was=Komandna linija je bila
 Compare similar checks=Uporedite slične provjere
 Completed=Završeno
@@ -105,6 +106,7 @@ Drives cooled down=Pogoni su se ohladili
 ERROR=GREŠKA
 Each login field is limited to 512 UTF-8 bytes=Svako polje za prijavu je ograničeno na 512 UTF-8 bajtova.
 Elapsed Time=Proteklo vrijeme
+Email=Email
 Email format=Format e-pošte
 Email reports=E-mail izvještaje
 Email request failed Check the SMTP settings and your web session=Zahtjev za e-poštu nije uspio. Provjerite SMTP postavke i vašu web sesiju.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Ukloniti SMTP konfiguraciju i s
 Repeated temperature pauses were observed Review cooling and the configured limits=Uočene su ponovljene temperaturne pauze. Pregledajte hlađenje i konfigurirana ograničenja.
 Report identification=Prijavi identifikaciju
 Report options=Opcije izvještaja
+Report preview=Pregled izvještaja
 Requested end sector=Traženi krajnji sektor
 Requires Unraid 6103 or later=Zahtijeva Unraid 6.10.3 ili noviju verziju
 Reset filters=Resetujte filtere
@@ -431,6 +434,8 @@ Weekly=Weekly
 Write Corrections to Parity=Upišite ispravke na paritet
 Write current settings to syslog=Upišite trenutna podešavanja u syslog
 Yes.=Da
+Zoom in=Uvećajte
+Zoom out=Umanji
 :parityProblemsPlus_check_plug:
 > **Provjera** zahtijeva djelomičnu provjeru od poravnatog početnog sektora kroz navedenu krajnju tačku. Postavite **Write Corrections** na **Yes** da biste upisali ispravke pariteta.
 >

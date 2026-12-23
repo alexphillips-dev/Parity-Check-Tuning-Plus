@@ -44,8 +44,6 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
 .content--non-responsive #pct-mail {--pct-mail-field:400px}
 .content--non-responsive #pct-mail summary {margin-inline-start:calc(35% + 2rem)}
 #pct-mail-options summary {margin-block-start:1rem}
-#pct-mail-preview {border:0; width:100%; height:65vh; margin-top:1rem; background:white}
-#pct-mail-download {display:block; text-align:center; margin-top:1rem}
 #pct-mail [hidden] {display:none}
 #pct-mail summary small {margin-inline-start:.5rem; font-weight:400}
 #pct-mail :is(dt,dd) {min-width:0}
@@ -62,6 +60,84 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
 #pct-mail [role=status] {text-align:center; margin-block-start:.75rem}
 #pct-mail button {margin:0; white-space:normal; max-width:100%; overflow-wrap:anywhere}
 #pct-mail :is(button,input,select,summary):focus-visible {outline:2px solid var(--brand-orange,#eb681f); outline-offset:2px}
+/* The popup sits outside the native settings grid. Keep the toolbar visible
+   while the message or the selected sheet scrolls independently. */
+html.pct-report-open, html.pct-report-open body {overflow:hidden}
+#pct-report-dialog {
+  position:fixed; inset:0; width:100%; height:100%; height:100dvh; max-width:none; max-height:none;
+  margin:0; padding:clamp(12px,4vh,48px) 20px; border:0; background:transparent;
+  color:#15253a; font:14px/1.4 system-ui,sans-serif; text-align:start; z-index:2147483646;
+  overflow:hidden; color-scheme:light; display:none;
+}
+#pct-report-dialog, #pct-report-dialog * {box-sizing:border-box}
+#pct-report-dialog[open] {display:grid; place-items:center; grid-template:100% / 100%}
+#pct-report-dialog::backdrop {background:#06101fc2; backdrop-filter:blur(5px)}
+#pct-report-dialog.pct-legacy {background:#06101fd9}
+#pct-report-dialog [hidden] {display:none !important}
+#pct-report-dialog .pct-report-card {
+  width:min(100%,880px); height:min(100%,1050px); min-width:0; min-height:0;
+  display:grid; grid-template: auto auto minmax(0,1fr) / minmax(0,1fr);
+  background:#edf1f6; border-radius:20px; overflow:hidden;
+  box-shadow:0 25px 90px #0007,0 0 0 1px #ffffff29;
+}
+#pct-report-dialog .pct-report-head, #pct-report-dialog .pct-report-tools,
+#pct-report-dialog [role=tablist], #pct-report-dialog .pct-page-tools {display:flex; align-items:center; gap:6px}
+#pct-report-dialog .pct-report-head {
+  gap:14px; padding:17px 22px; color:white;
+  background:radial-gradient(ellipse at 85% 0,#284362,transparent 65%),#101e32;
+}
+#pct-report-dialog .pct-report-info {min-width:0; flex:1}
+#pct-report-dialog .pct-report-mark {width:38px; height:38px; flex:none}
+#pct-report-title {font-size:19px; font-weight:650; letter-spacing:-.3px; line-height:1.25}
+#pct-report-source {color:#b6c8de; font-size:13px; margin-top:3px}
+#pct-report-title, #pct-report-source {display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#pct-report-dialog :is(button,a) {
+  appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-width:38px; width:auto; min-height:38px; height:auto; max-width:100%; padding:6px 9px; margin:0;
+  border:1px solid transparent; border-radius:10px; color:inherit; background:transparent; cursor:pointer;
+  font:600 13px/1.25 system-ui,sans-serif; text-transform:none; letter-spacing:normal; white-space:normal;
+  text-decoration:none; text-shadow:none; box-shadow:none; overflow-wrap:anywhere;
+}
+#pct-report-dialog :is(button,a) svg {width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+#pct-report-dialog #pct-mail-download {background:#ffab78; color:#15253a; padding-inline:14px; max-width:40%}
+#pct-report-dialog #pct-mail-download:hover {background:#ffc099}
+#pct-report-dialog [data-close] {background:#ffffff12; border-color:#ffffff30}
+#pct-report-dialog [data-close]:hover {background:#ffffff30}
+#pct-report-dialog .pct-report-tools {justify-content:space-between; padding:9px 22px; background:white; border-bottom:1px solid #d5deea; flex-wrap:wrap}
+#pct-report-dialog [role=tablist] {gap:2px; border-radius:12px; background:#edf1f6; padding:3px}
+#pct-report-dialog [role=tab] {padding-inline:16px; min-height:34px; color:#485d75}
+#pct-report-dialog [role=tab][aria-selected=true] {background:white; color:#0c635e; box-shadow:0 1px 5px #26384f33}
+#pct-report-dialog .pct-report-note {font-size:12px; color:#52657c; max-width:55%}
+#pct-report-dialog .pct-page-tools {font-variant-numeric:tabular-nums; font-size:13px; font-weight:600}
+#pct-report-dialog .pct-page-tools button {border-color:#dbe2eb}
+#pct-report-dialog .pct-report-tools button:enabled:hover {background:#dce7f1; color:#142137}
+#pct-report-dialog button:disabled {opacity:.4; cursor:default}
+#pct-report-dialog[dir=rtl] [data-step] svg {transform:scaleX(-1)}
+#pct-report-dialog :focus-visible {outline:3px solid #119a98; outline-offset:1px}
+#pct-report-dialog [role=tabpanel] {min-height:0; min-width:0; overflow:hidden}
+#pct-report-dialog #pct-mail-preview {display:block; border:0; width:100%; height:100%; margin:0; background:#edf1f6}
+#pct-report-dialog #pct-pdf-panel {overflow:auto; padding:20px; direction:ltr; overscroll-behavior:contain; outline-offset:-3px; background:#dce4ee}
+#pct-report-dialog #pct-pdf-panel img {display:block; margin:auto; width:min(100%,680px); height:auto; max-width:none; background:white; box-shadow:0 4px 18px #213b5a30}
+#pct-report-dialog #pct-pdf-panel.pct-zoomed img {width:1100px}
+@media (prefers-reduced-motion:no-preference) {
+  #pct-report-dialog[open] .pct-report-card {animation:pct-report-in .18s ease-out}
+  @keyframes pct-report-in {from {opacity:0; transform:translateY(10px) scale(.985)}}
+}
+@media (max-width:640px), (max-height:500px) {
+  #pct-report-dialog {padding:0}
+  #pct-report-dialog .pct-report-card {border-radius:0}
+  #pct-report-dialog .pct-report-head {padding:10px 12px; gap:8px}
+  #pct-report-dialog .pct-report-tools {padding:6px 10px}
+  #pct-report-dialog .pct-report-note, #pct-report-dialog #pct-mail-download span {display:none}
+  #pct-report-dialog #pct-mail-download, #pct-report-dialog [role=tab] {padding-inline:9px}
+  #pct-report-dialog #pct-pdf-panel {padding:8px}
+  #pct-report-title {font-size:16px}
+}
+@media (max-width:465px) {
+  #pct-report-dialog .pct-report-mark, #pct-report-dialog [role=tab] svg {display:none}
+  #pct-report-dialog .pct-page-tools {gap:3px; font-size:12px}
+  #pct-report-dialog [role=tab] {padding-inline:6px}
+}
 </style>
 <details id="pct-mail" class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
 <summary><?=pctH('Email reports')?> · SMTP <small><?=$pctConfigured ? pctH('Configured').' · '.pctEscape($pctMailEvents[$pctMail['events']]) : pctH('Off')?></small></summary>
@@ -153,16 +229,64 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
           <button type="button" data-remove-mail <?=is_file(PARITY_TUNING_PLUS_FILE_PREFIX.'smtp.json') ? '' : 'disabled'?>><?=pctH('Remove email settings')?></button>
         </span>
         <span class="buttons-spaced">
-          <button type="button" data-preview><?=pctH('Preview email and PDF')?></button>
+          <button type="button" data-preview aria-haspopup="dialog" aria-controls="pct-report-dialog"><?=pctH('Preview email and PDF')?></button>
           <button type="button" data-last="<?=$pctLast?>" <?=$pctConfigured && $pctLast ? '' : 'disabled'?>><?=pctH('Send last completed report')?></button>
         </span>
         <div role="status" aria-live="polite"></div>
-        <a hidden id="pct-mail-download" download="parity-report.pdf"><?=pctH('Download PDF')?></a>
-        <iframe hidden sandbox id="pct-mail-preview" title="<?=pctH('Preview report')?>"></iframe>
       </div>
     </dd>
   </dl>
 </form>
+</details>
+<dialog id="pct-report-dialog" aria-modal="true" aria-labelledby="pct-report-title" aria-describedby="pct-report-source"
+        dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
+  <div class="pct-report-card">
+    <div class="pct-report-head">
+      <svg class="pct-report-mark" aria-hidden="true" viewBox="0 0 36 36">
+        <rect width="36" height="36" rx="10" fill="#ff9659"/>
+        <path d="M8 25l6-14m1 14 6-14m1 14 6-14" stroke="#142137" stroke-width="3.5"/>
+      </svg>
+      <div class="pct-report-info">
+        <strong id="pct-report-title"><?=pctH('Report preview')?></strong>
+        <div id="pct-report-source"></div>
+      </div>
+      <a id="pct-mail-download" download="parity-report.pdf" aria-label="<?=pctH('Download PDF')?>" title="<?=pctH('Download PDF')?>">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        <span><?=pctH('Download PDF')?></span>
+      </a>
+      <button type="button" data-close aria-label="<?=pctH('Close')?>" title="<?=pctH('Close')?>">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <div class="pct-report-tools">
+      <div role="tablist" aria-label="<?=pctH('Report preview')?>">
+        <button type="button" role="tab" id="pct-tab-email" aria-controls="pct-email-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          <?=pctH('Email')?>
+        </button>
+        <button type="button" role="tab" id="pct-tab-pdf" aria-controls="pct-pdf-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5m-10 4h6m-6 4h4"/></svg>
+          PDF
+        </button>
+      </div>
+      <div class="pct-report-note"><?=pctH('Preview ready. No email was sent.')?></div>
+      <div class="pct-page-tools" hidden>
+        <button type="button" data-step="-1" aria-label="<?=pctH('Previous')?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span dir="ltr" aria-live="polite"></span>
+        <button type="button" data-step="1" aria-label="<?=pctH('Next')?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" data-zoom aria-label="<?=pctH('Zoom in')?>">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="pct-plus-sign" d="M10 7v6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div role="tabpanel" id="pct-email-panel" aria-labelledby="pct-tab-email">
+      <iframe sandbox id="pct-mail-preview" title="<?=pctH('Preview report')?>"></iframe>
+    </div>
+    <div role="tabpanel" id="pct-pdf-panel" aria-labelledby="pct-tab-pdf" tabindex="0" hidden>
+      <img alt="<?=pctH('PDF attachment')?>">
+    </div>
+  </div>
+</dialog>
 <script>
 (function () {
   const form = document.getElementById('pct-mail-settings');
@@ -171,15 +295,126 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
   const remove = form.querySelector('[data-remove-mail]');
   const fields = form.elements;
   const last = form.querySelector('[data-last]');
-  const preview = form.querySelector('#pct-mail-preview');
-  const download = form.querySelector('#pct-mail-download');
+  const zoomLabels = [<?=pctJ('Zoom in')?>,<?=pctJ('Zoom out')?>];
+  const preview = document.getElementById('pct-mail-preview');
   const defaults = <?=json_encode($pctDefaults)?>;
-  function clearPreview() {
-    if (download.hasAttribute('href')) URL.revokeObjectURL(download.href);
-    download.removeAttribute('href');
-    preview.removeAttribute('srcdoc');
-    preview.hidden=download.hidden=true;
+  const trigger = form.querySelector('[data-preview]');
+  const dialog = document.getElementById('pct-report-dialog');
+  const download = dialog.querySelector('#pct-mail-download');
+  const close = dialog.querySelector('[data-close]');
+  const tabs = Array.from(dialog.querySelectorAll('[role=tab]'));
+  const sheets = dialog.querySelector('#pct-pdf-panel');
+  const image = sheets.querySelector('img');
+  const pager = dialog.querySelector('.pct-page-tools');
+  const note = dialog.querySelector('.pct-report-note');
+  const steps = pager.querySelectorAll('[data-step]');
+  const zoom = pager.querySelector('[data-zoom]');
+  let pages=[], current=0;
+  function releaseUrl(element,attr) {
+    if (element.hasAttribute(attr)) URL.revokeObjectURL(element.getAttribute(attr));
+    element.removeAttribute(attr);
   }
+  function clearPreview() {
+    releaseUrl(download,'href');
+    releaseUrl(image,'src');
+    preview.removeAttribute('srcdoc');
+    pages=[];
+    current=0;
+  }
+  function zoomPage(enabled) {
+    sheets.classList.toggle('pct-zoomed',enabled);
+    zoom.title=zoomLabels[Number(enabled)];
+    zoom.setAttribute('aria-label',zoom.title);
+    zoom.querySelector('.pct-plus-sign').style.display=enabled ? 'none' : '';
+  }
+  function showPage(index) {
+    if (!pages[index]) return;
+    current=index;
+    releaseUrl(image,'src');
+    // Load a single sheet as an isolated image, never insert SVG as page markup.
+    image.src=URL.createObjectURL(new Blob([pages[index]],{type:'image/svg+xml'}));
+    pager.querySelector('span').textContent=(index+1)+' / '+pages.length;
+    steps[0].disabled=index===0;
+    steps[1].disabled=index===pages.length-1;
+    sheets.scrollTop=sheets.scrollLeft=0;
+  }
+  function selectTab(index) {
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('aria-selected',String(i===index));
+      tab.tabIndex=i===index ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden=i!==index;
+    });
+    note.hidden=index===1;
+    pager.hidden=index!==1;
+    if (index===1 && !image.hasAttribute('src')) showPage(current);
+  }
+  function containFocus(event) {
+    if (!dialog.contains(event.target)) tabs[sheets.hidden ? 0 : 1].focus();
+  }
+  function openPreview(reply) {
+    if (typeof reply.html!=='string' || !reply.html) throw new Error();
+    pages=Array.isArray(reply.pages) ? reply.pages : [];
+    if (reply.pdf) {
+      const bytes=Uint8Array.from(atob(reply.pdf),c=>c.charCodeAt(0));
+      download.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    }
+    download.hidden=!reply.pdf;
+    tabs[1].hidden=!reply.pdf || !pages.length;
+    const source=dialog.querySelector('#pct-report-source');
+    source.textContent=source.title=fields.record.selectedOptions[0].textContent;
+    preview.srcdoc=reply.html;
+    zoomPage(false);
+    selectTab(0);
+    if (typeof dialog.showModal==='function') dialog.showModal();
+    else {
+      document.body.appendChild(dialog);
+      dialog.classList.add('pct-legacy');
+      dialog.setAttribute('open','');
+      document.addEventListener('focusin',containFocus);
+    }
+    document.documentElement.classList.add('pct-report-open');
+    tabs[0].focus({preventScroll:true});
+  }
+  function dismissPreview() {
+    if (!dialog.hasAttribute('open')) return;
+    if (typeof dialog.close==='function' && !dialog.classList.contains('pct-legacy')) dialog.close();
+    else {
+      dialog.removeAttribute('open');
+      document.removeEventListener('focusin',containFocus);
+    }
+    document.documentElement.classList.remove('pct-report-open');
+    clearPreview();
+    trigger.focus({preventScroll:true});
+  }
+  close.onclick=dismissPreview;
+  dialog.oncancel=event=>{event.preventDefault(); dismissPreview();};
+  dialog.onclick=event=>{if (event.target===dialog) dismissPreview();};
+  tabs.forEach((tab,index)=>{tab.onclick=()=>selectTab(index);});
+  steps.forEach(button=>{button.onclick=()=>{
+    showPage(current+Number(button.dataset.step));
+    if (button.disabled) steps[button===steps[0] ? 1 : 0].focus();
+  };});
+  zoom.onclick=()=>zoomPage(!sheets.classList.contains('pct-zoomed'));
+  dialog.addEventListener('keydown',event=>{
+    if (event.key==='Escape') {
+      event.preventDefault();
+      dismissPreview();
+    } else if (tabs.includes(event.target) && !tabs[1].hidden &&
+               ['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) {
+      event.preventDefault();
+      const next=event.key==='Home' ? 0 : event.key==='End' ? 1 : 1-tabs.indexOf(event.target);
+      selectTab(next);
+      tabs[next].focus();
+    } else if (event.key==='Tab' && dialog.classList.contains('pct-legacy')) {
+      const focusable=Array.from(dialog.querySelectorAll('a[href],button,iframe,[tabindex]'))
+        .filter(el=>el.tabIndex>=0 && !el.disabled && el.getClientRects().length);
+      const first=focusable[0], final=focusable[focusable.length-1];
+      if (event.target===(event.shiftKey ? first : final)) {
+        event.preventDefault();
+        (event.shiftKey ? final : first).focus();
+      }
+    }
+  });
   const badge = document.querySelector('#pct-mail summary small');
   const messages = {
     preview: <?=pctJ('Preview ready. No email was sent.')?>,
@@ -265,18 +500,11 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
         const reply=await response.json();
         result=reply.result;
         if (result==='sent' && (action==='last' || fields.pdf.value==='off')) result='delivered';
-        if (action==='preview' && result==='preview') {
-          if (reply.pdf) {
-            const bytes=Uint8Array.from(atob(reply.pdf),c=>c.charCodeAt(0));
-            download.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
-            download.hidden=false;
-          }
-          preview.srcdoc=reply.html;
-          preview.hidden=false;
-        }
+        if (action==='preview' && result==='preview') openPreview(reply);
         if (result==='saved' || result==='removed') form.dataset.revision=reply.revision;
       } else httpError=' (HTTP '+response.status+')';
     } catch (_) {
+      if (action==='preview') clearPreview();
       result='failed';
     } finally {
       controls.forEach((el,i)=>el.disabled=disabled[i]);
@@ -306,7 +534,7 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
     status.textContent=(messages[result] || messages.failed)+httpError;
   }
   form.addEventListener('submit',event=>{event.preventDefault(); submitMail('save');});
-  form.querySelector('[data-preview]').onclick=()=>submitMail('preview');
+  trigger.onclick=()=>submitMail('preview');
   last.onclick=()=>{
     if (window.confirm(<?=pctJ('Send the last completed report to the saved recipient?')?>)) submitMail('last');
   };
@@ -314,4 +542,3 @@ $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increm
   remove.onclick=()=>{if (window.confirm(<?=pctJ('Remove the SMTP configuration and saved password?')?>)) submitMail('remove');};
 })();
 </script>
-</details>

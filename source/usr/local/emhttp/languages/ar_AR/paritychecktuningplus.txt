@@ -61,6 +61,7 @@ Choose sectors or percentages=اختر القطاعات أو النسب المئ
 Choose whether to write corrections=اختر ما إذا كنت تريد كتابة التصحيحات
 Click to show Array Operations history=انقر لإظهار سجل عمليات المصفوفة
 Click to show Parity check entries from syslog=انقر لإظهار إدخالات التحقق من التكافؤ من سجل النظام
+Close=إغلاق
 Command Line was=كان سطر الأوامر
 Compare similar checks=قارن الشيكات المماثلة
 Completed=مكتمل
@@ -105,6 +106,7 @@ Drives cooled down=تبريد محركات الأقراص
 ERROR=خطأ
 Each login field is limited to 512 UTF-8 bytes=يقتصر كل حقل تسجيل دخول على 512 بايت UTF-8.
 Elapsed Time=الوقت المنقضي
+Email=البريد الإلكتروني
 Email format=تنسيق البريد الإلكتروني
 Email reports=تقارير البريد الإلكتروني
 Email request failed Check the SMTP settings and your web session=فشل طلب البريد الإلكتروني. تحقق من إعدادات SMTP وجلسة الويب الخاصة بك.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=هل تريد إزالة تكو
 Repeated temperature pauses were observed Review cooling and the configured limits=ولوحظ توقف درجات الحرارة المتكررة. مراجعة التبريد والحدود التي تم تكوينها.
 Report identification=تحديد التقرير
 Report options=خيارات التقرير
+Report preview=معاينة التقرير
 Requested end sector=طلب نهاية القطاع
 Requires Unraid 6103 or later=يتطلب Unraid 6.10.3 أو الأحدث
 Reset filters=إعادة تعيين المرشحات
@@ -431,6 +434,8 @@ Weekly=أسبوعيا
 Write Corrections to Parity=كتابة التصحيحات على التكافؤ
 Write current settings to syslog=اكتب الإعدادات الحالية لسجل النظام
 Yes.=نعم
+Zoom in=تكبير
+Zoom out=تصغير
 :parityProblemsPlus_check_plug:
 > **الفحص** يطلب فحصًا جزئيًا من قطاع البداية المحاذي حتى نقطة النهاية المحددة. اضبط **كتابة التصحيحات** على **نعم** لكتابة تصحيحات التكافؤ.
 >

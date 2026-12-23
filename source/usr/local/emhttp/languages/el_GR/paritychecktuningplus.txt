@@ -61,6 +61,7 @@ Choose sectors or percentages=Επιλέξτε τομείς ή ποσοστά
 Choose whether to write corrections=Επιλέξτε αν θέλετε να γράψετε διορθώσεις
 Click to show Array Operations history=Κάντε κλικ για να εμφανιστεί το ιστορικό Λειτουργιών Array
 Click to show Parity check entries from syslog=Κάντε κλικ για να εμφανιστούν οι καταχωρίσεις ελέγχου ισοτιμίας από το σύστημα καταγραφής
+Close=Κλείσιμο
 Command Line was=Γραμμή εντολών ήταν
 Compare similar checks=Συγκρίνετε παρόμοιους ελέγχους
 Completed=Ολοκληρώθηκε
@@ -105,6 +106,7 @@ Drives cooled down=Οι δίσκοι κρύωσαν
 ERROR=ΣΦΑΛΜΑ
 Each login field is limited to 512 UTF-8 bytes=Κάθε πεδίο σύνδεσης περιορίζεται στα 512 UTF-8 byte.
 Elapsed Time=Χρόνος που πέρασε
+Email=Email
 Email format=Μορφή email
 Email reports=Αναφορές ηλεκτρονικού ταχυδρομείου
 Email request failed Check the SMTP settings and your web session=Το αίτημα ηλεκτρονικού ταχυδρομείου απέτυχε. Ελέγξτε τις ρυθμίσεις SMTP και την περίοδο σύνδεσης ιστού σας.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Κατάργηση της δι�
 Repeated temperature pauses were observed Review cooling and the configured limits=Παρατηρήθηκαν επαναλαμβανόμενες παύσεις θερμοκρασίας. Ελέγξτε την ψύξη και τα διαμορφωμένα όρια.
 Report identification=Αναφορά ταυτοποίησης
 Report options=Επιλογές αναφοράς
+Report preview=Προεπισκόπηση αναφοράς
 Requested end sector=Ζητούμενος τελικός τομέας
 Requires Unraid 6103 or later=Απαιτεί Unraid 6.10.3 ή νεότερη έκδοση
 Reset filters=Επαναφορά φίλτρων
@@ -431,6 +434,8 @@ Weekly=Εβδομαδιαία
 Write Corrections to Parity=Γράψτε Διορθώσεις στην ισοτιμία
 Write current settings to syslog=Γράψτε τις τρέχουσες ρυθμίσεις στο syslog
 Yes.=Ναι
+Zoom in=Μεγέθυνση
+Zoom out=Σμίκρυνση
 :parityProblemsPlus_check_plug:
 > Το **Check** ζητά μερικό έλεγχο από τον ευθυγραμμισμένο τομέα έναρξης μέσω του καθορισμένου τελικού σημείου. Ορίστε το **Write Corrections** σε **Yes** για να γράψετε διορθώσεις ισοτιμίας.
 >

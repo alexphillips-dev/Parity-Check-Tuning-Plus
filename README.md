@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.11`
+**Development release:** `2026.12.23.12`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -17,6 +17,8 @@ Stable releases are published on `main`. Read the [current stable release notes]
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.12 development release](docs/releases/2026.12.23.12.md) opens email and PDF previews in one dialog with page navigation, zoom and download controls.
 
 The [2026.12.23.11 development release](docs/releases/2026.12.23.11.md) adds report previews without SMTP, optional server identification, history comparisons, finish estimates and PDF timelines.
 
@@ -214,7 +216,7 @@ Status is read-only. Operation commands verify the expected native outcome befor
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-Dev includes 42 canonical catalogs with 502 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
+Dev includes 42 canonical catalogs with 507 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 
@@ -232,7 +234,9 @@ Open **Settings → Scheduler → Parity Check Tuning Plus**. Expand **Email rep
 
 An increment report waits for a confirmed native pause time. If another tab changes the saved settings, reload before saving, testing or removing them. A pending report is skipped if its settings change before dispatch. A message already being sent cannot be recalled. Each login field accepts up to 512 UTF-8 bytes.
 
-Use **Preview email and PDF** with sample data before configuring SMTP, or select a compatible record from History. Preview applies unsaved report options locally. When PDF is enabled, use **Download PDF** to inspect the attachment. Sending the latest completed report requires saved email settings and confirmation. It always uses the latest eligible completion shown when the page loaded, independent of the preview selection. Reload after a new completion.
+Use **Preview email and PDF** with sample data before configuring SMTP, or select a compatible record from History. The popup opens on the **Email** tab using your current options. When the attachment is enabled, switch to **PDF** to browse pages, zoom or download the file. The preview uses the same layout as the attachment. Fonts can vary slightly by device. On small screens the preview fills the display. Close it with the × button or Escape to return to the settings. Previewing saves nothing and sends no email.
+
+Sending the latest completed report requires saved email settings and confirmation. It always uses the latest eligible completion shown when the page loaded, independent of the preview selection. Reload after a new completion.
 
 **Report options** lets you choose summary or detailed email, a one-page or detailed PDF, or no attachment. Detailed email and PDF are the defaults. The server name, custom alias, HTTPS link and individual drive rows are opt-in. Leave the address blank to keep your webGUI hostname private. An optional HTTPS hostname with a port links to Scheduler. Paths, IP literals, credentials and queries are rejected. An alias can use up to 40 ASCII letters, digits, spaces, underscores or hyphens and must begin with a letter or digit.
 

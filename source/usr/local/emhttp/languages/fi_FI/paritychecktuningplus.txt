@@ -61,6 +61,7 @@ Choose sectors or percentages=Valitse sektorit tai prosenttiosuudet
 Choose whether to write corrections=Valitse, kirjoitetaanko korjaukset
 Click to show Array Operations history=Napsauta näyttääksesi Array Operations -historian
 Click to show Parity check entries from syslog=Napsauta näyttääksesi pariteettitarkistusmerkinnät syslogista
+Close=Sulje
 Command Line was=Komentorivi oli
 Compare similar checks=Vertaa vastaavia shekkejä
 Completed=Valmis
@@ -105,6 +106,7 @@ Drives cooled down=Asemat jäähtyneet
 ERROR=VIRHE
 Each login field is limited to 512 UTF-8 bytes=Jokainen kirjautumiskenttä on rajoitettu 512 UTF-8 tavuun.
 Elapsed Time=Kulunut aika
+Email=Sähköposti
 Email format=Sähköpostimuoto
 Email reports=Raportit sähköpostitse
 Email request failed Check the SMTP settings and your web session=Sähköpostipyyntö epäonnistui. Tarkista SMTP-asetukset ja verkkoistunto.
@@ -290,6 +292,7 @@ Remove the SMTP configuration and saved password=Poistetaanko SMTP-määritys ja
 Repeated temperature pauses were observed Review cooling and the configured limits=Toistuvia lämpötilataukoja havaittiin. Tarkista jäähdytys ja määritetyt rajat.
 Report identification=Ilmoita tunniste
 Report options=Raporttivaihtoehdot
+Report preview=Raportin esikatselu
 Requested end sector=Pyydetty loppusektori
 Requires Unraid 6103 or later=VaatiiUnraid6.10.3 tai uudempi
 Reset filters=Nollaa suodattimet
@@ -431,6 +434,8 @@ Weekly=viikoittain
 Write Corrections to Parity=Kirjoita korjaukset pariteettiin
 Write current settings to syslog=Kirjoita nykyiset asetukset syslogiin
 Yes.=Kyllä
+Zoom in=Lähennä
+Zoom out=Loitonna
 :parityProblemsPlus_check_plug:
 > **Check** pyytää osittaista tarkistusta kohdistetusta aloitussektorista määritetyn päätepisteen kautta. Aseta **Write Corrections** -asetukseksi **Kyllä** kirjoittaaksesi pariteettikorjauksia.
 >

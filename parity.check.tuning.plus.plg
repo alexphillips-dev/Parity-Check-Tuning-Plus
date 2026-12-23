@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.11">
+<!ENTITY version "2026.12.23.12">
 <!ENTITY branch "dev">
-<!ENTITY md5 "30208c3081c46894879914e400c9394c">
-<!ENTITY sha256 "ac82d26ec786815b56d1ec35cbf6ee6d7945e27c125ae9242b8229dbaaee6ad0">
+<!ENTITY md5 "f7926b80b9ea7737e64d50b7108c18ac">
+<!ENTITY sha256 "60e653c50311aab0e63cffa544b085b27522ca1b5a7f2eca2f2dd2af463edbbe">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,11 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.12
+
+- Preview the email and PDF in a popup without leaving your settings. Browse pages, zoom and download the PDF when attachments are enabled.
+- Use the full display on small screens. Close with Escape or the close button. Hard-refresh the webGUI after updating.
+
 ### 2026.12.23.11
 
 - Preview email and PDF reports without SMTP. Regenerate recent History reports and confirm before sending the latest completion.
