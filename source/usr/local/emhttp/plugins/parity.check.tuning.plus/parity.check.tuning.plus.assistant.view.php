@@ -4,6 +4,10 @@ if (!defined('PARITY_TUNING_PLUS_PLUGIN')) return;
 require_once __DIR__ . '/parity.check.tuning.plus.temperature.php';
 require_once __DIR__ . '/parity.check.tuning.plus.insights.php';
 require_once __DIR__ . '/parity.check.tuning.plus.report.history.php';
+$pctLegacyRange = ($parityTuningPlusCfg['parityProblemPlusType'] ?? '') === 'sector'
+    && (string)($parityTuningPlusCfg['parityProblemPlusStartSector'] ?? '') === '0'
+    && (string)($parityTuningPlusCfg['parityProblemPlusEndSector'] ?? '') === '100'
+    && (string)($parityTuningPlusCfg['parityProblemPlusCorrect'] ?? '') === '0';
 $pctLayout = pctReportLayout();
 [$pctRates, $pctSources] = pctAssistantRateSamples($parityTuningPlusSize, $pctLayout['key']);
 ?>
@@ -70,17 +74,31 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
 #pct-workbench .pa-presets button:enabled:hover {border-color:var(--pa-accent)}
 #pct-workbench .pa-presets button:disabled {opacity:.5; cursor:default}
 #pct-workbench input[data-capacity] {width:24em; max-width:calc(100% - 4em); font-variant-numeric:tabular-nums}
-#pct-workbench #pa-calculation, #pct-workbench #pa-timing {margin-top:12px; border-top:1px solid var(--pa-line); padding:10px 0 0}
+#pct-workbench .pa-head, #pct-workbench #pa-advice {display:flex; align-items:center; flex-wrap:wrap; gap:10px; justify-content:space-between}
+#pct-workbench #pa-mode, #pct-workbench #pa-precise {font-weight:400; color:var(--pa-muted)}
+#pct-workbench #pa-grade {font-size:.92em; color:var(--pa-accent); border-radius:18px; padding:4px 12px; background:var(--pa-tint)}
+#pct-workbench #pa-grade[data-short=true] {color:var(--pa-note); background:var(--pa-card)}
+#pct-workbench #pa-advice {margin-top:12px; padding:12px 14px; color:var(--pa-note); border-inline-start:3px solid currentColor; background:var(--pa-card); border-radius:4px 10px 10px 4px}
+#pct-workbench #pa-advice div[role=status] {flex:1 1 290px}
+#pct-workbench #pa-advice small {color:var(--pa-muted); opacity:1}
+#pct-workbench #pa-advice button {margin:0; max-width:100%; height:auto; min-height:36px; white-space:normal; overflow-wrap:anywhere;
+  font:inherit; font-weight:600; letter-spacing:normal; text-transform:none;
+  background:var(--pa-action); border:1px solid transparent; border-radius:18px; color:#fff; padding:8px 14px; cursor:pointer}
+#pct-workbench #pa-advice button:hover {box-shadow:0 0 0 2px var(--pa-accent)}
 #pct-workbench #pa-samples {max-height:16em; overflow:auto}
+#pct-workbench #pa-timing {margin:12px 0}
+#pct-workbench .pa-primary {border-radius:12px; background:var(--pa-tint); padding:12px 16px; color:var(--pa-accent); margin-bottom:6px}
 #pct-workbench .pa-timing-row, #pct-workbench #pa-samples div {display:grid; gap:6px 16px;
-  grid-template-columns:1fr 1fr 1fr; align-items:center; padding:10px 0; font-variant-numeric:tabular-nums}
-#pct-workbench #pa-samples div {grid-template-columns:1.5fr 1fr 1fr 1fr}
+  grid-template-columns:repeat(3,minmax(0,1fr)); padding-top:8px; font-variant-numeric:tabular-nums; color:var(--pa-muted)}
+#pct-workbench .pa-timing-row bdi {display:block; font-weight:600; color:var(--pa-ink); font-size:1.05em}
+#pct-workbench #pa-samples div {grid-template-columns:1.5fr 1fr 1fr 1fr; padding-bottom:8px}
 #pct-workbench #pa-samples div+div {border-top:1px solid var(--pa-line)}
-#pct-workbench #pa-timing p, #pct-workbench #pa-calculation p {font-size:.92em; color:var(--pa-muted); margin-bottom:0}
-#pct-workbench #pa-short {border-inline-start:3px solid currentColor; padding-inline-start:10px; font-weight:600}
+#pct-workbench .pa-preview details p, #pct-workbench #pa-timing small {font-size:.92em; color:var(--pa-muted); opacity:1}
+#pct-workbench .pa-preview details:last-of-type {padding-bottom:0}
 @media(max-width:768px) {
-  #pct-workbench #pa-samples div, #pct-workbench .pa-timing-row {grid-template-columns:1fr 1fr}
-  #pct-workbench .pa-timing-row span {grid-column:1/-1; font-weight:600}
+  #pct-workbench #pa-samples div, #pct-workbench .pa-timing-row {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pct-workbench .pa-timing-row div:first-child {grid-column:1/-1}
+  #pct-workbench #pa-advice button {width:100%}
 }
 #pct-workbench details {padding:12px 0; border-top:1px solid var(--pa-line)}
 #pct-workbench summary {cursor:pointer; font-weight:600}
@@ -193,25 +211,77 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     const edge = form.pctRangeState?.edges[0];
     return !pending && pctProblemReady && !pctProblemActive && edge && !edge.invalid ? Number(edge.sector) : NaN;
   }
-  for (const preset of presets) preset.onclick = () => {
+  const gibBytes = 1024**3;
+  function preparePreset(preset) {
+    if (!preset || preset.disabled) return;
     const first = presetStart();
     const end = first+Number(preset.dataset.gib)*2097152;
     if (!window.pctPrepareRange(first,end)) return;
     form.parityProblemPlusType.value = 'GiB';
     setProblemType(form);
-  };
+    form.querySelector('#pa-EndCapacity').focus();
+  }
+  for (const preset of presets) preset.onclick = () => preparePreset(preset);
+
+  const locale = <?=json_encode(str_replace('_','-',pctLocaleDefinition()['locale']))?>;
+  const units = ['hour','minute','second'].map(unit=>
+    new Intl.NumberFormat(locale,{style:'unit',unit,unitDisplay:'short'}));
   function scanTime(seconds) {
-    if (seconds >= 1) return duration(Math.ceil(seconds));
-    const ms = seconds*1000;
-    return (ms < .001 ? '<0.001' : Number(ms.toPrecision(3)))+' ms';
+    if (seconds < 1) return <?=pctJ('Under 1 second')?>;
+    const n = Math.ceil(seconds);
+    return [Math.floor(n/3600),Math.floor(n/60)%60,n%60]
+      .map((value,i)=>value ? units[i].format(value) : '').filter(Boolean).join(' ');
+  }
+  const fallback = interval*60;
+  const recommendedLimit = 5*fallback;
+  const legacy = <?=json_encode($pctLegacyRange)?>;
+  const recommend = form.querySelector('#pa-recommend');
+  const ten = presets.find(p=>p.dataset.gib === '10');
+  const previousDefault = form.querySelector('#pa-default');
+  previousDefault.onclick = () => preparePreset(ten);
+  let suggestion = null;
+  recommend.onclick = () => preparePreset(suggestion);
+  function guidance(range,rate,seconds) {
+    const old = legacy && range && !range.correct && range.start === 0 && range.end === 100;
+    const short = rate && seconds < fallback && range.end < totalSectors;
+    const grade = form.querySelector('#pa-grade');
+    grade.hidden = !rate;
+    if (rate) {
+      grade.dataset.short = String(seconds < fallback);
+      grade.textContent = seconds < 1 ? <?=pctJ('Very small range')?> :
+        seconds < fallback ? <?=pctJ('Short range')?> :
+        seconds <= recommendedLimit ? <?=pctJ('Recommended range')?> : <?=pctJ('Extended range')?>;
+    }
+    // Advice prepares a non-correcting run. Its estimate must use that mode's history.
+    const target = speed.noncorrecting;
+    suggestion = short && target && presets.find(p=>{
+      const gib = Number(p.dataset.gib);
+      const estimate = (gib*gibBytes+(range.start-range.aligned)*512)/target;
+      return !p.disabled && (!old || gib >= 10) && gib*2097152 > range.end-range.start
+        && estimate >= fallback && estimate <= recommendedLimit;
+    });
+
+    previousDefault.hidden = !old || ten.disabled || suggestion === ten;
+    recommend.hidden = !suggestion;
+    if (suggestion) recommend.querySelector('bdi').textContent = suggestion.textContent;
+    form.querySelector('#pa-legacy').hidden = !old;
+    form.querySelector('#pa-short').hidden = !short;
+    if (short) put('short',seconds < 1 ?
+      <?=pctJ('This range may finish between one-second observations. The check may continue past your target.')?> :
+      <?=pctJ('This range is shorter than the fallback monitor interval. Check the live monitoring status.')?>);
+    form.querySelector('#pa-advice-note').hidden = !suggestion && previousDefault.hidden;
+    form.querySelector('#pa-advice').hidden = !short && !old;
   }
   let lastSource = null;
-  function timing(range,rate,seconds,source) {
-    const timing = form.querySelector('#pa-timing');
-    const short = form.querySelector('#pa-short');
-    const details = form.querySelector('#pa-calculation');
-    timing.hidden = details.hidden = !rate;
-    short.hidden = true;
+  function timing(range,rate,seconds,source,size) {
+    form.querySelector('#pa-timing').hidden = form.querySelector('#pa-calculation').hidden =
+      form.querySelector('#pa-advanced').hidden = !rate;
+    const precise = form.querySelector('#pa-precise');
+    precise.hidden = !rate || seconds >= 1;
+    if (!precise.hidden) {
+      const ms = seconds*1000;
+      precise.textContent = (ms < .001 ? '<0.001' : Number(ms.toPrecision(3)))+' ms';
+    }
     if (lastSource !== source) {
       lastSource = source;
       const rows = form.querySelector('#pa-samples');
@@ -229,16 +299,14 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     form.querySelector('#pa-monitor-note').hidden = !!rate;
     if (!rate) return;
     const remaining = (totalSectors-range.end)*512;
-    for (const [name,delay] of [['fast',1],['slow',interval*60]]) {
+    for (const [name,delay] of [['fast',1],['slow',fallback]]) {
       const extra = Math.min(remaining,rate*delay);
-      put(name+'-time',scanTime(seconds)+(extra ? ' – '+scanTime(Math.max(1,Math.round(seconds+extra/rate))) : ''));
-      put(name+'-extra','+ '+bytes(extra)+' · '+<?=pctJ('Possible overrun')?>);
-    }
-    if (remaining && seconds < interval*60) {
-      short.hidden = false;
-      short.textContent = seconds < 1 ?
-        <?=pctJ('This range may finish between one-second observations. The check may continue past your target.')?> :
-        <?=pctJ('This range is shorter than the fallback monitor interval. Check the live monitoring status.')?>;
+      const first = scanTime(seconds);
+      const last = seconds+extra/rate;
+      const end = scanTime(seconds < 1 && last >= 1 ? Math.round(last) : last);
+      put(name+'-time',first === end || seconds < 1 ? '≈ '+end : first+' – '+end);
+      put(name+'-extra','+ '+bytes(extra));
+      put(name+'-total',size%gibBytes === 0 ? Number(((size+extra)/gibBytes).toPrecision(4))+' GiB' : bytes(size+extra));
     }
   }
   form.pctPreview = range => {
@@ -256,15 +324,24 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     const coverage = width < 0.001 ? '<0.001%' : width > 99.999 && range.end-range.aligned < totalSectors ? '>99.999%' :
       Number(width.toFixed(3))+'%';
     const source = sources[mode];
+    form.querySelector('#pa-technical').hidden = !range;
+    // Keep any expansion of the requested range visible even with sector details closed.
+    const alignment = form.querySelector('#pa-alignment');
+    alignment.hidden = !range || range.start === range.aligned;
+    if (!alignment.hidden) alignment.textContent = <?=pctJ('Start point for check')?>+' · '+range.start+
+      ' → '+<?=pctJ('Aligned start sector')?>+' · '+range.aligned;
+    put('mode',range ? ' · '+(range.correct ? <?=pctJ('Correcting')?> : <?=pctJ('Non-Correcting')?>) : '');
+    guidance(range,rate,seconds);
     const note = form.querySelector('#pa-source');
     note.hidden = !range;
     note.textContent = source ? <?=pctJ('Checks used')?>+' · '+source.count+' · '+basis[source.group] :
       <?=pctJ('No compatible full parity checks found. History needs a successful check with matching size and recorded runtime.')?>;
-    put('span',range ? bytes(size)+' / '+bytes(totalSectors*512) : '—');
+    const selected = size && size%gibBytes === 0 ? (size/gibBytes)+' GiB' : bytes(size);
+    put('span',range ? selected+' / '+bytes(totalSectors*512) : '—');
     put('coverage',width ? coverage : '—');
     put('speed',rate ? bytes(rate)+'/s' : missing);
     put('estimate',seconds ? scanTime(seconds) : missing);
-    timing(range,rate,seconds,source);
+    timing(range,rate,seconds,source,size);
     button.value = range && range.correct ? <?=pctJ('Start correcting check')?> : <?=pctJ('Start partial check')?>;
   };
   let pending = false, approved = null, proposal = null;
@@ -413,7 +490,7 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     request.requestId = Array.from(crypto.getRandomValues(new Uint8Array(16)), v=>v.toString(16).padStart(2,'0')).join('');
     form.elements['#arg[2]'].value = JSON.stringify(request);
     pending = true;
-    for (const preset of presets) preset.disabled = true;
+    for (const preset of [...presets,recommend,previousDefault]) preset.disabled = true;
     pctProblemReady = false;
     notice.textContent = <?=pctJ('Awaiting operation confirmation')?>;
     setTimeout(()=>{

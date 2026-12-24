@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.16">
+<!ENTITY version "2026.12.23.17">
 <!ENTITY branch "dev">
-<!ENTITY md5 "09bb85570e16ab32f19f8964602c3513">
-<!ENTITY sha256 "47444d0043574fa8d5a02f7322ab992df2d266f409270992cf2f3457ccd3dce6">
+<!ENTITY md5 "d9178977aca00215442ae9dd725cca5c">
+<!ENTITY sha256 "8e1829b61682935059403d638995e83347ed6e828ae599b53115c4c0e4ba8d46">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,13 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.17
+
+- Recognize a saved 100-sector default and offer a larger preview without changing saved settings or starting a check.
+- Show a range rating, readable durations and possible total data scanned alongside estimated overrun.
+- Expand the preview for fallback timing, individual History samples and a zoomed sector diagram. Start alignment changes stay visible.
+- Hard-refresh the webGUI after updating.
+
 ### 2026.12.23.16
 
 - Choose Assistant ranges in MB, GB, TB, MiB, GiB or TiB. Prepare 1, 10, 50 or 100 GiB from the selected start with corrections off.

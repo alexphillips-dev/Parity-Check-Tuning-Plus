@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.16**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.17**
 
 On **dev**, open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
 
@@ -13,6 +13,21 @@ On **dev**, open **Tools → Parity Check Tuning Plus**. Use the Assistant to ex
 
 On a fresh configuration the selection runs from sector zero to 20,971,520 (10 GiB). An update preserves your saved selection. If you still see 100 sectors, select **10 GiB** to prepare a larger range. You can also select **1 GiB**, **50 GiB** or **100 GiB**. Each shortcut uses the start point you entered and turns off corrections. Shortcuts that exceed the remaining capacity are disabled. Choosing a shortcut sends no command.
 
+### Choose a suitable duration
+
+If your saved non-correcting sector range is exactly 0 to 100, the Assistant recognizes the previous default. It offers a 10 GiB preview when that fits. With usable History, **Use recommended range** can also offer a larger preset. Choosing either action keeps your starting sector, turns corrections off and lets you review the proposal before starting.
+
+The rating compares estimated active time with the configured fallback monitor interval. With the default one-minute interval, the labels mean the following.
+
+| Range | Estimated active time |
+| --- | --- |
+| Very small | Under one second |
+| Short | At least one second and under one minute |
+| Recommended | One to five minutes |
+| Extended | More than five minutes |
+
+For short ranges, the suggested preset is the smallest larger option that fits and is expected to take between one and five fallback intervals at the historical non-correcting speed. For the saved former default, suggestions start at 10 GiB. The rating describes timing only. A particular error can require checking different bounds. If no preset qualifies, you can choose a range manually. Without a compatible speed the preview omits the rating and timing estimates.
+
 ## Investigate logged sectors
 
 **Show Sector Numbers** opens a dialog. Search entries, filter by P or Q and incorrect or corrected status, or sort by sector, log order or occurrence count. Nearby sectors up to 128 MiB apart are grouped together. Select the sectors to investigate, choose a margin on each side and click **Prepare range**. Review the non-correcting proposal before starting it. This action alone sends no array command.
@@ -21,7 +36,7 @@ The scan uses the last 2 MiB of the current syslog, skips lines longer than 4096
 
 ## Read the preview and live status
 
-The Assistant follows the Black, White, Gray and Azure themes. **Full array** shows how much of the whole device is selected. Below 1% coverage, **Zoomed sector range** magnifies the area around the selection. For example, on a 10 TB device a range from sector 0 to 100 is 51.2 kB. It covers less than 0.001% of the array and half of a zoomed span from 0 to 200.
+The Assistant follows the Black, White, Gray and Azure themes. **Full array** shows how much of the whole device is selected. Open **Technical sector information** for the exact sector bounds. Below 1% coverage, **Zoomed sector range** magnifies the area around the selection. Any alignment change also appears above the full-array scale. For example, on a 10 TB device a range from sector 0 to 100 is 51.2 kB. It covers less than 0.001% of the array and half of a zoomed span from 0 to 200.
 
 **Historical speed** is the median of up to 25 recent completed full checks from the first available group below. The Assistant uses the recorded size and active runtime, and shows the number of checks used.
 
@@ -31,9 +46,9 @@ The Assistant follows the Black, White, Gray and Azure themes. **Full array** sh
 
 The preview skips known layout or correction conflicts, incomplete or partial checks, and records without a usable size, full parity action or runtime. Older rows can remain visible in [History](Parity-History) without enough evidence to estimate speed. The preview reads these records without changing them. Email and PDF comparisons retain their existing requirements.
 
-Expand **How this estimate was calculated** to see each contributing date, active runtime, speed and error count. **Estimated active time** divides the selected size by the median speed. It excludes startup, pauses and stop delays. A 100-sector span at 134.5 MB/s gives about 0.381 ms. This calculation describes data transfer at the historical rate. A native check can take much longer.
+Expand **How this estimate was calculated** to see each contributing date, active runtime, speed and error count. **Estimated active time** divides the selected size by the median speed. It excludes startup, pauses and stop delays. A 100-sector span at 134.5 MB/s shows **Under 1 second** with **0.381 ms** underneath. A 10 GiB selection at the same speed shows about 1 minute 20 seconds. This calculation describes data transfer at the historical rate. A native check can take much longer.
 
-**Estimated time to stop** shows how the observation interval affects the estimate. For example, at 134.5 MB/s the check could cover another 134.5 MB in one second or 8.07 GB in a minute. The preview limits that figure to the remaining device capacity. Native updates can lag, and a stop request takes time to take effect. The figures are estimates for one interval, so actual overrun can be larger. A short-range warning highlights targets the operation may pass between observations.
+**Endpoint watch** shows the estimated time to stop, the possible total scanned and the extra data for one sampling interval. Expand **Advanced monitoring and fallback estimates** to see the scheduled monitor separately. The possible total adds the estimated extra data to the aligned selection. For example, at 134.5 MB/s the check could cover another 134.5 MB in one second or 8.07 GB in a minute. The preview limits that figure to the remaining device capacity. Native updates can lag, and a stop request takes time to take effect. The figures are estimates for one interval, so actual overrun can be larger. A short-range warning highlights targets the operation may pass between observations.
 
 During a run the page polls read-only status. Live speed requires two suitable running samples. Review the position, elapsed time, error count, monitoring method and stop status. Refreshing the page sends no array command. Both monitoring methods work with the browser closed.
 

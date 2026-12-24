@@ -206,38 +206,70 @@ $(document).ready(function(){
 <p class="pct-range-error" id="pct-range-error" aria-live="polite"></p>
 <p id="pct-request" role="status"></p>
 <div class="pa-preview" id="pa-draft">
-  <strong><?=pctH('Check preview')?></strong>
-  <p class="pct-range-preview" aria-live="polite"></p>
+  <div class="pa-head" aria-live="polite">
+    <strong><?=pctH('Check preview')?> <span id="pa-mode"></span></strong>
+    <b id="pa-grade" hidden></b>
+  </div>
+  <p id="pa-alignment" hidden></p>
   <div id="pa-bounds" dir="ltr">
     <div class="pa-scale" dir="auto"><?=pctH('Full array')?></div>
     <div class="pa-bar"><i></i><span id="pa-pins"></span></div>
     <div class="pa-axis"><span>0%</span><span>50%</span><span>100%</span></div>
-    <div id="pa-zoom" hidden>
-      <div class="pa-scale" dir="auto"><?=pctH('Zoomed sector range')?></div>
-      <div class="pa-bar"><i></i></div>
-      <div class="pa-axis"><span id="pa-left"></span><span id="pa-right"></span></div>
-    </div>
   </div>
   <span id="pa-previous"></span> <span id="pa-hits" hidden></span>
   <div class="pa-facts">
     <div><?=pctH('Requested size')?><bdi id="pa-span">—</bdi></div>
     <div><?=pctH('Array coverage')?><bdi id="pa-coverage" dir="ltr">—</bdi></div>
     <div><?=pctH('Historical speed')?><bdi id="pa-speed">—</bdi></div>
-    <div><?=pctH('Estimated active time')?><bdi id="pa-estimate">—</bdi></div>
+    <div><?=pctH('Estimated active time')?><bdi id="pa-estimate">—</bdi><small id="pa-precise" dir="ltr" hidden></small></div>
+  </div>
+  <div id="pa-advice" hidden>
+    <div role="status">
+      <strong id="pa-legacy" hidden><?=pctH('Your saved selection matches the old 100-sector default.')?></strong>
+      <div id="pa-short" hidden></div>
+      <small id="pa-advice-note" hidden><?=pctH('Prepares a new range with corrections off. Review it before starting.')?></small>
+    </div>
+    <button type="button" id="pa-default" hidden><?=pctH('Use new default')?> · 10 GiB</button>
+    <button type="button" id="pa-recommend" hidden><?=pctH('Use recommended range')?> · <bdi></bdi></button>
   </div>
   <p id="pa-source" hidden></p>
+  <div id="pa-timing" hidden>
+    <div class="pa-primary">
+      <strong><?=pctH('Endpoint watch')?> · 1 s</strong>
+      <div class="pa-timing-row">
+        <div><?=pctH('Estimated time to stop')?><bdi id="pa-fast-time"></bdi></div>
+        <div><?=pctH('Possible total scanned')?><bdi id="pa-fast-total"></bdi></div>
+        <div><?=pctH('Possible overrun')?><bdi id="pa-fast-extra"></bdi></div>
+      </div>
+    </div>
+    <small><?=pctH('Estimates assume one sampling interval. Native updates and stopping can take longer.')?></small>
+  </div>
   <details id="pa-calculation" hidden>
     <summary><?=pctH('How this estimate was calculated')?></summary>
     <p><?=pctH('The median speed uses completed full checks. Each speed is the recorded array size divided by active time.')?></p>
     <div id="pa-samples"></div>
   </details>
-  <div id="pa-timing" hidden>
-    <strong><?=pctH('Estimated time to stop')?></strong>
-    <div class="pa-timing-row"><span><?=pctH('Endpoint watch')?> · 1 s</span><bdi id="pa-fast-time"></bdi><bdi id="pa-fast-extra"></bdi></div>
-    <div class="pa-timing-row"><span><?=pctH('Fallback monitor')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min</span><bdi id="pa-slow-time"></bdi><bdi id="pa-slow-extra"></bdi></div>
+  <details id="pa-advanced" hidden>
+    <summary><?=pctH('Advanced monitoring and fallback estimates')?></summary>
+    <p><?=pctH('If the endpoint watcher is unavailable, the scheduled monitor checks progress. Live status shows which method is in use.')?></p>
+    <strong><?=pctH('Fallback monitor')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min</strong>
+    <div class="pa-timing-row">
+      <div><?=pctH('Estimated time to stop')?><bdi id="pa-slow-time"></bdi></div>
+      <div><?=pctH('Possible total scanned')?><bdi id="pa-slow-total"></bdi></div>
+      <div><?=pctH('Possible overrun')?><bdi id="pa-slow-extra"></bdi></div>
+    </div>
     <p><?=pctH('Times include a possible sampling delay. Extra data is estimated for one interval, limited by remaining capacity. Native updates and stop delays can take longer.')?></p>
-  </div>
-  <p id="pa-short" class="pa-caution" role="status" hidden></p>
+  </details>
+  <details id="pa-technical" hidden>
+    <summary><?=pctH('Technical sector information')?></summary>
+    <p class="pct-range-preview"></p>
+    <div id="pa-zoom" hidden>
+      <p><?=pctH('The bar below shows only the nearby sectors. Its filled portion is the share of this window covered by your selection.')?></p>
+      <div class="pa-scale" dir="auto"><?=pctH('Zoomed sector range')?></div>
+      <div class="pa-bar" dir="ltr"><i></i></div>
+      <div class="pa-axis" dir="ltr"><span id="pa-left"></span><span id="pa-right"></span></div>
+    </div>
+  </details>
   <p id="pa-monitor-note" class="pa-caution"><?=pctH('Monitor interval')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min. <?=pctH('The check may continue beyond the requested end before Plus can stop it.')?></p>
 </div>
 

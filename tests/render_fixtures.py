@@ -99,6 +99,14 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
                    '2024 Oct 02 10:00:00|74355|134.5 MB/s|0|0|check P|9766350000\n'
                    '2024 Nov 02 10:00:00|80000|125 MB/s|0|0|check P|9766350000\n')
     render_assistant('en_US-assistant-native.html')
+    log.write_text('')
+    render_assistant('en_US-assistant-no-rate.html')
+    log.write_text('2024 Nov 02 10:00:00|40000|250 MB/s|0|0|check P|9766350000\n')
+    saved_cfg = fixture.cfg.read_bytes()
+    with fixture.cfg.open('a') as settings:
+        settings.write('parityProblemPlusEndSector="200"\n')
+    render_assistant('en_US-assistant-custom.html')
+    fixture.cfg.write_bytes(saved_cfg)
     var.write_bytes(saved_var)
     log.write_bytes(saved_log)
     # Render saved integration preferences while the corresponding controls are unavailable.

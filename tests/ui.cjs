@@ -264,13 +264,20 @@ async function main() {
         await page.locator('[name="parityProblemPlusEndPercent"]').dispatchEvent('change');
         assert.equal(await page.locator('#Apply').isEnabled(),true);
         if (item.locale==='en_US') {
+          await page.locator('#pa-technical summary').click();
           assert.match(await page.locator('.pct-range-preview').innerText(),/Aligned start sector: 200/);
+          await page.locator('#pa-technical summary').click();
           assert.match(await page.locator('#pa-coverage').innerText(),/10%/);
           assert.equal(await page.locator('#pa-span').innerText(),'102.4 kB / 1.024 MB');
-          assert.equal(await page.locator('#pa-estimate').innerText(),'00:06:00');
+          assert.equal(await page.locator('#pa-estimate').innerText(),'6 min');
+          assert.ok(await page.locator('#pa-recommend').isHidden());
+          assert.ok(await page.locator('#pa-default').isHidden());
           assert.match(await page.locator('#pa-source').innerText(),/Checks used · 2 .*Layout unknown/);
           await page.locator('[name="parityProblemPlusCorrect"]').selectOption('1');
           assert.equal(await page.locator('#pa-estimate').innerText(),'Unavailable');
+          for (const id of ['grade','advanced','timing','precise','calculation','advice']) {
+            assert.ok(await page.locator('#pa-'+id).isHidden(),id);
+          }
           assert.match(await page.locator('#pa-source').innerText(),/No compatible full parity checks/);
           await page.getByText('Last Assistant result',{exact:true}).click();
           assert.match(await page.locator('details[open]').innerText(),/Last observed sector:\s*104/);
@@ -290,6 +297,32 @@ async function main() {
           await page.setContent(native,{waitUntil:'domcontentloaded'});
           await page.evaluate(()=>new Promise(resolve=>$(resolve)));
           await require('./assistant-preview.cjs')(page);
+          for (const variant of ['no-rate','custom']) {
+            const fixture = fs.readFileSync(path.join(dir,'en_US-assistant-'+variant+'.html'),'utf8')
+              .replace('<head>',()=>'<head><script>'+jquery+'</script>');
+            await page.setContent(fixture,{waitUntil:'domcontentloaded'});
+            await page.evaluate(()=>new Promise(resolve=>$(resolve)));
+            if (variant==='no-rate') {
+              assert.ok(await page.locator('#pa-legacy').isVisible());
+              assert.ok(await page.locator('#pa-timing').isHidden());
+              assert.ok(await page.locator('#pa-recommend').isHidden());
+              await page.locator('#pa-default').click();
+              assert.equal(await page.locator('#pa-EndCapacity').inputValue(),'10');
+              assert.ok(await page.locator('#pa-advice').isHidden());
+            } else {
+              await page.locator('[name="parityProblemPlusEndSector"]').fill('100');
+              assert.ok(await page.locator('#pa-legacy').isHidden());
+              assert.equal(await page.locator('#pa-recommend bdi').innerText(),'50 GiB');
+              await page.locator('[name="parityProblemPlusStartSector"]').fill('83');
+              await page.locator('[name="parityProblemPlusCorrect"]').selectOption('1');
+              await page.locator('#pa-recommend').click();
+              const prepared = await page.evaluate(()=>pctRangeValues(document.forms[0]));
+              assert.deepEqual(prepared,{start:83,end:83+50*2097152,aligned:80,correct:false});
+              assert.ok(await page.locator('#pa-alignment').isVisible());
+              assert.match(await page.locator('#pa-alignment').innerText(),/83 .*Aligned start sector · 80/);
+            }
+            assert.equal(await page.locator('[name="#arg[2]"]').inputValue(),'');
+          }
           await page.setContent(html,{waitUntil:'domcontentloaded'});
           await page.evaluate(()=>new Promise(resolve=>$(resolve)));
           await require('./assistant-history.cjs')(page);
@@ -380,6 +413,10 @@ async function main() {
           assert.equal(await page.locator('#pa-progress').evaluate(el=>el.value),50);
           assert.equal(await page.locator('#pa-errors').innerText(),'7');
           assert.match(await page.locator('#pa-stage').innerText(),/Automatic stop armed/);
+          assert.match(await page.locator('#pa-watch').innerText(),/Fallback monitor/);
+          await page.evaluate(()=>{liveState.details.fast=true;});
+          await page.locator('#pa-refresh').click();
+          assert.match(await page.locator('#pa-watch').innerText(),/Endpoint watch/);
           await page.evaluate(()=>{liveState.state='paused';});
           await page.locator('#pa-refresh').click();
           assert.equal(await page.locator('#pa-stage').innerText(),'Paused');

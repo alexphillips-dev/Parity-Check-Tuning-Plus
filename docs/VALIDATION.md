@@ -1,5 +1,11 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.17
+
+The simulated 10 TB array with three native checks at a median of 134.5 MB/s displayed **Under 1 second** and **0.381 ms** for the saved 100-sector range. The suggested 10 GiB preview showed 0.107% coverage, 1 minute 20 seconds of active work and 10.13 GiB of possible total work with one extra second. Without compatible history the saved former default offered a 10 GiB preview without estimated times. On a faster fixture with custom saved bounds the suggestion changed to 50 GiB. Starting at sector 83 preserved the requested start and showed alignment to 80. The action turned off corrections and left the native submission payload empty.
+
+The packaged candidate passed 356 Linux tests with no skips, 228 browser route cases and 975 native-grid layouts. Additional Chromium checks with native styles covered 12 page renders with expanded details and 36 dialog openings across Black, White, Gray and Azure. Offline validation covered 42 locales of 615 messages and three aliases. Windows and Linux produced identical packages. All timing and size examples are estimates from synthetic state. Live Unraid rendering and physical stop timing remain unverified.
+
 ## Development release 2026.12.23.16
 
 Three synthetic same-size native History rows on a simulated 10 TB array produced a median of 134.5 MB/s. Chromium showed 51.2 kB for 100 sectors, less than 0.001% coverage, 0.381 ms of estimated scan time and 134.5 MB or 8.07 GB of possible additional work over one second or one minute. The preview exposed all three samples, capped the estimates at the remaining capacity and preserved endpoints through each unit switch. All four presets disabled parity writes and prepared a range without starting a check.

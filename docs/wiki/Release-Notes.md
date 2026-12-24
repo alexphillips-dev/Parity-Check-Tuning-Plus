@@ -1,6 +1,12 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.16**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.17**
+
+## 2026.12.23.17 development
+
+- The [Assistant](Parity-Assistant) recognizes a saved range matching the old 100-sector default and offers a 10 GiB preview when it fits. Suggestions use historical speed and the fallback monitor interval. They prepare a non-correcting range without starting the check.
+- Short scan times now show **Under 1 second** with the millisecond estimate underneath. The endpoint watcher summary shows estimated stop time, possible total scanned and extra data.
+- Expand the preview to inspect individual historical checks, fallback estimates and exact sector information. The zoomed scale explains how it relates to the full array. Any change to the aligned start remains visible.
 
 ## 2026.12.23.16 development
 
