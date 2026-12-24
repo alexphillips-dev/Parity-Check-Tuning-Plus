@@ -41,8 +41,39 @@ if [ "$1" = "check" ] && [ "${2:-}" != "resume" ]; then
   php -f "$pct_runtime" mdcmd_prepare "$pct_caller" "$@"
 fi
 # Serialize native writes and check the expected driver state immediately before a Plus transition.
-exec {pct_lock}>/var/run/parity.check.tuning.plus.mdcmd.lock || exit 1
+pct_lock_path=/var/run/parity.check.tuning.plus.mdcmd.lock
+exec {pct_lock}>>"$pct_lock_path" || exit 1
 flock -x "$pct_lock" || exit 1
+# A second check against a running, paused or starting operation cannot claim a new start.
+unset PCT_PLUS_PREVIOUS_START PCT_PLUS_RESUME_FROM pct_observer
+if [ "$pct_caller" != plus_internal ] && [ "$1" = check ] && [ "$2" = resume ]; then
+  # Capture the paused identity before the driver replaces its start timestamp.
+  PCT_PLUS_RESUME_FROM=$(awk -F= '
+    { state[$1]=$2 }
+    END {
+      if (state["mdState"]!="STARTED" || state["mdResync"]!~/^0+$/ ||
+          state["mdResyncPos"]+0<=0 || state["sbSynced"]+0<=0) exit 1
+      printf "%s|%s|%s|%s|%s|%s", state["sbSynced"],state["sbSynced2"],state["mdResyncAction"],
+        state["mdResyncSize"],state["mdResyncCorr"],state["mdResyncPos"]
+    }' /proc/mdstat 2>/dev/null) || PCT_PLUS_RESUME_FROM=
+  export PCT_PLUS_RESUME_FROM
+  exec {pct_observer}>>"$pct_lock_path.observing" && flock -s "$pct_observer"
+fi
+if [ "$pct_caller" != plus_internal ] && [ "$1" = check ] && [ "${2:-}" != resume ]; then
+  PCT_PLUS_PREVIOUS_START=$(awk -F= '
+    $1=="mdState" || $1=="mdResyncPos" || $1=="mdResync" || $1=="sbSynced" {state[$1]=$2}
+    END {
+      if (state["mdState"]!="STARTED" || state["mdResyncPos"]!~/^0+$/ ||
+          state["mdResync"]!~/^0+$/ || state["sbSynced"]!~/^[0-9]+$/) exit 1
+      print state["sbSynced"]
+    }
+  ' /proc/mdstat 2>/dev/null) || PCT_PLUS_PREVIOUS_START=
+  export PCT_PLUS_PREVIOUS_START
+  # Keep the monitor from assigning fallback ownership between the write and the callback.
+  if [ -n "$PCT_PLUS_PREVIOUS_START" ]; then
+    exec {pct_observer}>>"$pct_lock_path.observing" && flock -s "$pct_observer"
+  fi
+fi
 if [ -n "${PCT_PLUS_EXPECTED_NATIVE:-}" ]; then
   pct_state=$(awk -F= '
     $1=="mdState" || $1=="mdResyncPos" || $1=="mdResyncSize" || $1=="mdResyncAction" ||
@@ -56,7 +87,25 @@ if [ -n "${PCT_PLUS_EXPECTED_NATIVE:-}" ]; then
   ' /proc/mdstat) || exit 1
   [ "$pct_state" = "$PCT_PLUS_EXPECTED_NATIVE" ] || exit 1
 fi
+# A lifecycle event can begin during preparation or while awaiting the driver lock.
+if [ "$pct_caller" = plus_internal ] && [ "$1" = check ] && [ -n "${PCT_PLUS_FULL_START_GUARD:-}" ]; then
+  for marker in stopping restart partial partial-uncertain; do
+    [ ! -e "${PCT_PLUS_FULL_START_GUARD}$marker" ] || exit 1
+  done
+fi
 printf '%s\n' "$*" > /proc/mdcmd || exit "$?"
+# Publish the last successful check transition under the same lock as the native write.
+# A cancel, pause, resume or new check supersedes an observer still awaiting emhttp.
+if [ "$1" = check ] || [ "$1" = nocheck ]; then
+  if [ "$pct_caller" = plus_internal ] && [ -n "${PCT_PLUS_START_ID:-}" ]; then
+    PCT_PLUS_DISPATCH=$PCT_PLUS_START_ID
+  else
+    PCT_PLUS_DISPATCH="$BASHPID-$RANDOM-$RANDOM"
+  fi
+  printf '%s\n' "$PCT_PLUS_DISPATCH" > "$pct_lock_path" || exit 0
+  unset PCT_PLUS_START_ID
+  export PCT_PLUS_DISPATCH
+fi
 if [ "${PCT_PLUS_CAPTURE_START:-0}" = 1 ]; then
   # Driver startup can be visible before emhttp rereads var.ini. Capture under the same write lock.
   for ((pct_attempt=0; pct_attempt<10; pct_attempt++)); do
@@ -78,5 +127,8 @@ flock -u "$pct_lock"
 exec {pct_lock}>&-
 # Call the observer outside the native write lock. Some callbacks perform reconciliation.
 php -f "$pct_runtime" mdcmd "$pct_caller" "$@"
+# A resumed Assistant may have launched a background endpoint observer. Release
+# this shared lock explicitly even if a descendant inherited the descriptor.
+if [ -n "${pct_observer:-}" ]; then flock -u "$pct_observer"; fi
 # A monitoring failure must not change the outcome of a successful native write.
 exit 0

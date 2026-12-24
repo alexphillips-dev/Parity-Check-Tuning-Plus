@@ -34,3 +34,14 @@ array_map('callback',[]);
 </script><input onclick="active()"><a href="https://example.invalid/">Docs</a>
 ''')
         self.assertEqual([entry['name'] for entry in javascript_references(self.root)], ['stale'])
+
+    def test_inline_php_views_and_included_fragments_share_browser_callbacks(self):
+        (self.root/'main.page').write_text('<script>bindView();</script>')
+        (self.root/'range.php').write_text('<?php /* included in script */ ?>function rangeValue() {return 1;}')
+        (self.root/'map.php').write_text("""<?php function staleView() {} staleView(); ?>
+<script>
+function bindView(){window.addEventListener('load', paint);}
+function paint(){return rangeValue();}
+function staleView(){} // staleView();
+</script>""")
+        self.assertEqual(javascript_references(self.root), [{'file':'map.php','line':5,'name':'staleView'}])

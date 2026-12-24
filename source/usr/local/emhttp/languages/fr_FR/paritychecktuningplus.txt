@@ -13,13 +13,21 @@
  outside active period so needs pausing=... en dehors de la période active, il faut donc faire une pause
  using =... en utilisant
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=Une entrée crontab doit avoir 5 valeurs séparées par des espaces définissant les minutes, l'heure, le jour du mois, le mois et le jour de la semaine.  Cliquez sur le lien crontab pour obtenir plus de détails sur les formats valides.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Une incompatibilité ne peut à elle seule identifier un disque défectueux. Vérifiez le câblage, l’alimentation, la stabilité de la mémoire et l’état du disque.
 Action=Action
 Active=Actif
+Advanced monitoring and fallback estimates=Surveillance avancée et estimations de secours
+After addressing the cause, run a full parity check to verify the array=Après avoir résolu la cause, exécutez un contrôle de parité complet pour vérifier la baie.
 Aligned start sector=Secteur de départ aligné
+Alignment group=Groupe d'alignement
 All=Tout
+All sizes=Toutes tailles
 Analyze results from an array operation=Analyser les résultats d'une opération de réseau
+Another array operation is running=Une autre opération de tableau est en cours
 Appears to be a %s array operation=Semble être une opération de tableau %1$s
-Apply=Postuler
+Apply=Appliquer
+Approximate estimate from same-size Unraid checks Correction mode unknown=Estimation basée sur des vérifications Unraid de même taille. Mode de correction inconnu.
+Array coverage=Couverture du réseau
 Array has just been started=Le tableau vient d'être démarré
 Array is being started=Le tableau est en cours de démarrage
 Array must be started to use this assistant=Le tableau doit être démarré pour utiliser cet assistant
@@ -28,48 +36,86 @@ Array operation completed=Opération sur le tableau terminée
 Array operation not resumed - outside increment window=Le fonctionnement du tableau n'a pas repris - en dehors de la fenêtre d'incrémentation
 Array operation restarted=L'opération de la baie a redémarré
 Array operation will not be restarted=Le fonctionnement de la baie ne sera pas redémarré
+Array sector map=Carte du secteur du tableau
 Array shutdown=Arrêt de la baie
 Array size is not available=La taille du tableau n'est pas disponible
+Array state unavailable=État du tableau indisponible
+Array status=État du tableau
 Array stopping=Arrêt du tableau
 Array stopping while %s was in progress %s=Arrêt de la baie alors que %1$s était en cours %2$s
 Array stopping Restart will be attempted on next array start=Arrêt de la baie : le redémarrage sera tenté au prochain démarrage de la baie
 Ascending=Ascendant
+Assistant email events are independent of regular reports All are off by default=Les événements de courrier électronique de l'Assistant sont indépendants des rapports réguliers. Tous sont désactivés par défaut.
+Assistant history is unavailable=L'historique de l'Assistant n'est pas disponible
+At each increment pause=À chaque pause
+Attach Assistant PDF=Joindre le PDF de l'Assistant
 Automatic=Automatique
 Automatic parity check pause not configured=Pause du contrôle de parité automatique non configurée
+Automatic stop unconfirmed=Arrêt automatique non confirmé
+Automatic stop unconfirmed Check the operation on Main=Arrêt automatique non confirmé. Vérifiez le fonctionnement sur Main.
 Average Speed=Vitesse moyenne
 Average increments=Incréments moyens
 Average parity check speed=Vitesse moyenne de contrôle de parité
 Average runtime=Durée d'exécution moyenne
+Awaiting operation confirmation=En attente de confirmation de l'opération
 Background activity %s=Activité de fond : %1$s
 Basic=De base
 Before you can set this option to Yes you must first have enabled system notifications=Avant de pouvoir définir cette option sur Oui, vous devez d'abord avoir activé les notifications système.
+Block size=Taille du bloc
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Les blocs représentent des secteurs logiques de 512 octets. La carte ne peut pas déterminer l'état du disque.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Les deux décalages doivent être inférieurs à la limite d'avertissement de disque de matrice activée la plus basse (%1$s °C).
+Byte offset=Décalage d'octet
+Cancel=Annuler
 Cancel a running parity check=Annuler un contrôle de parité en cours
 Cancel request=Annuler la demande
 Canceled=Annulé
+Canceled Full coverage was not confirmed=Annulé. La couverture complète n’a pas été confirmée.
 Chart metric=Métrique du graphique
-Check=Vérifier
-Choose a start point and a larger end point within the disk=Choisissez un point de départ et un point final plus grand sur le disque
+Check preview=Vérifier l'aperçu
+Check running Plus could not initialize tracking=Vérification en cours. Plus n’a pas pu démarrer le suivi de la progression.
+Check start unconfirmed Verify array status before retrying=Le démarrage de la vérification n’a pas été confirmé. Vérifiez l’état de la grappe avant de réessayer.
+Check the pause in Unraid before resuming manually=Vérifiez la pause dans Unraid avant de reprendre manuellement.
+Check the report options, alias and HTTPS address=Vérifiez les options de rapport, l'alias et l'adresse HTTPS.
+Check the server, port, email addresses and login details=Vérifiez le serveur, le port, les adresses e-mail et les informations de connexion.
+Checkable capacity=Capacité vérifiable
+Checks used=Vérifications utilisées
 Choose sectors or percentages=Choisissez des secteurs ou des pourcentages
 Choose whether to write corrections=Choisir d'écrire ou non des corrections
+Clear Assistant history=Effacer l'historique de l'Assistant
+Clear selection=Effacer la sélection
 Click to show Array Operations history=Cliquez pour afficher l'historique des opérations sur la baie
 Click to show Parity check entries from syslog=Cliquez pour afficher les entrées de contrôle de parité de Syslog
+Close=Fermer
 Command Line was=La ligne de commande était
+Compare similar checks=Comparez des contrôles similaires
 Completed=Terminé
 Completed full parity checks only Missing values are excluded from averages=Vérifications de parité complètes effectuées uniquement. Les valeurs manquantes sont exclues des moyennes.
 Completed partial check %s=Vérification partielle terminée (%1$s)
 Completed with errors=Complété avec des erreurs
 Configuration=Configuration
-Correcting=Correction
+Configured=Configuré
+Connection security=Sécurité de la connexion
+Copied=Copié
+Copy sector=Secteur de copie
+Corrected=Corrigé
+Correcting=Avec correction
 Correction mode=Mode correction
+Current restrictions=Restrictions actuelles
 Custom=Personnalisé
 Custom Pause and Resume schedules must never occur in the same minute=Les programmations personnalisées de pause et de reprise ne doivent jamais se produire dans la même minute.
+Custom alias=Alias personnalisé
 Daily=Quotidiennement
+Data drives=Lecteurs de données
 Data-Rebuild=Reconstruction des données
 Date=Date
 Debug=Débogage
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Le mode débogage est destiné à donner aux utilisateurs une idée du moment où le plugin est actif. Le mode débogage peut générer des entrées de journal supplémentaires fréquentes dans le fichier syslog. Ne laissez donc pas le mode débogage actif si ces informations ne vous intéressent pas.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Le mode débogage enregistre des décisions supplémentaires dans la destination du journal sélectionnée. Revenez à Basic après le dépannage.
 Defaults=Valeurs par défaut
+Delete all saved Assistant results=Supprimer tous les résultats enregistrés avec l'Assistant ?
+Delete result=Supprimer le résultat
+Delete this Assistant result=Supprimer ce résultat de l'Assistant ?
 Descending=Décroissant
+Detailed=Détaillé
 Detected a change to the disk configuration=Détection d'une modification dans la configuration du disque
 Detected disk configuration reset=Réinitialisation de la configuration du disque détecté
 Detected shutdown that was due to following drives reaching critical temperature=Arrêt détecté dû au fait que les disques suivants ont atteint une température critique
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=Voulez-vous vraiment vous connecter
 Do you really want to pause Automatic checks=Voulez-vous vraiment suspendre les vérifications automatiques ?
 Do you really want to pause Clear operations=Voulez-vous vraiment suspendre les opérations d'effacement ?
 Done=Terminé
+Download PDF=Télécharger le PDF
 Download support data=Télécharger les données d'assistance
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=Faites glisser sur les blocs, déplacez une limite ou utilisez les touches Maj et fléchées. La plage de préparation ajoute la marge autour du bloc inspecté. Les modifications de carte désactivent les corrections.
 Drives been above resume temperature threshold for %s minutes=Les disques sont au-dessus du seuil de température de reprise depuis %1$s minutes
 Drives cooled down=Disques refroidis
 ERROR=ERREUR
+Each login field is limited to 512 UTF-8 bytes=Chaque champ de connexion est limité à 512 octets UTF-8.
 Elapsed Time=Temps écoulé
+Email=Courriel
+Email format=Format de courrier électronique
+Email reports=Rapports par courrier électronique
+Email request failed Check the SMTP settings and your web session=La demande par e-mail a échoué. Vérifiez les paramètres SMTP et votre session Web.
+Email settings are busy Try again shortly=Les paramètres de messagerie sont occupés. Réessayez sous peu.
+Email settings changed Reload the page before continuing=Les paramètres de messagerie ont été modifiés. Rechargez la page avant de continuer.
+Email settings removed=Paramètres de messagerie supprimés.
+Email settings saved=Paramètres de messagerie enregistrés.
 End date=Date de fin
 End date must be on or after the start date=La date de fin doit être identique ou postérieure à la date de début.
 End point for check=Point final du contrôle
+Endpoint watch=Surveillance des points de terminaison
+Enter a decimal capacity within the array using a decimal point=Entrez une capacité décimale dans le tableau à l'aide d'un point décimal.
 Error=Erreur
 Error in custom entry=Erreur dans l'entrée personnalisée
 Errors=Erreurs
+Errors were reported Review disk health and the operation history=Des erreurs ont été signalées. Vérifiez l’état du disque et l’historique des opérations.
+Estimated active time=Temps d'activité estimé
+Estimated active time left=Temps d'activité estimé restant
+Estimated finish if uninterrupted=Fin estimée si ininterrompue
+Estimated time to stop=Temps estimé pour s'arrêter
+Estimated windows left=Fenêtres estimées restantes
+Estimates assume one sampling interval Native updates and stopping can take longer=Les estimations supposent un intervalle d’échantillonnage. Les mises à jour natives et l'arrêt peuvent prendre plus de temps.
+Expand map=Agrandir la carte
 Export all as CSV=Exporter tout au format CSV
 Export matches as CSV=Exporter les correspondances au format CSV
 Export record as JSON=Exporter l'enregistrement au format JSON
+Extended range=Plage de vérification étendue
 Failed=Échec
+Fallback monitor=Moniteur de secours
+Fewer than three comparable checks=Moins de trois contrôles comparables
 Filters=Filtres
+Finish estimates=Terminer les estimations
+Fit selection=Afficher toute la sélection
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=La journalisation Flash augmente les écritures sur le lecteur flash. De plus, conserve le journal actuel et un journal pivoté. Utilisez la journalisation Flash uniquement lors de la collecte des diagnostics.
 Flash only=Flash uniquement
 Following drives overheated=Les disques suivants ont surchauffé
 Friday=vendredi
+Full array=Ensemble des disques
+Full checks with matching size and correction mode Layout unknown=Vérifications complètes avec taille correspondante et mode de correction. Disposition inconnue.
+Full checks with matching size, layout and correction mode=Vérifications complètes avec taille, mise en page et mode de correction correspondants
 High disk temperatures can shutdown server=Des températures de disque élevées peuvent arrêter le serveur
+Historical log entries=Entrées du journal historique
+Historical speed=Vitesse historique
 History=Histoire
+How this estimate was calculated=Comment cette estimation a été calculée
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=Si l'observateur de point de terminaison n'est pas disponible, le moniteur planifié vérifie la progression. L'état en direct indique quelle méthode est utilisée.
 Inactive time=Temps d'inactivité
 Incompatible options=Options incompatibles
 Inconsisten state information - Restart requested but no progress file=Informations d'état incohérentes - Redémarrage demandé mais aucun fichier de progression
+Incorrect=Incorrect
+Increment details=Détails de l'incrément
 Increment frequency=Fréquence d'incrémentation
 Increment pause time=Augmenter le temps de pause
+Increment paused=Segment en pause
 Increment resume time=Augmenter le temps de reprise
 Increment window=Fenêtre d'incrémentation
 Increments=Incréments
 Interrupted=Interrompu
+Interrupted or canceled checks=Chèques interrompus ou annulés
 Invalid check range=Plage de contrôle invalide
 Invalid schedule=Horaire invalide
 Invalid timestamp=Horodatage invalide
+Jump to sector=Aller au secteur
 Last 12 months=12 derniers mois
 Last 30 days=30 derniers jours
 Last 6 months=6 derniers mois
@@ -126,23 +210,35 @@ Last observed sector=Dernier secteur observé
 Last passed parity check=Dernier contrôle de parité réussi
 Last restart=Dernier redémarrage
 Latest change=Dernier changement
+Leave blank to keep the saved password=Laisser vide pour conserver le mot de passe enregistré
 Legacy=Ancien format
 Legacy records included=Anciennes entrées incluses
 Loading schedule preview=Aperçu du calendrier de chargement
+Mail delivery is unavailable Check PHP and curl on the server=L’envoi de courriels est indisponible. Vérifiez PHP et curl sur le serveur.
 Malformed record=Dossier mal formé
 Manual=Manuel
 Manual pause=Pause manuelle
 Manually paused=Suspendu manuellement
 Manually resumed=Reprise manuelle
+Margin on each side=Marge de chaque côté
+Mark Unraid version changes=Indiquer les changements de version d’Unraid
 Measurements=Mesures
+Median speed=Vitesse médiane
 Method used to specify start and stop points=Méthode utilisée pour spécifier les points de départ et d'arrêt
+Missing readings=Lectures manquantes
 Monday=lundi
+Monitor interval=Intervalle de surveillance
 Multiple increments=Plusieurs incréments
 Native array state unavailable=État du tableau natif indisponible
+Native check command failed=La commande de vérification native a échoué
 Native command did not reach the requested state=La commande native n'a pas atteint l'état demandé
 Native start accepted, awaiting confirmation=Démarrage natif accepté, en attente de confirmation
 Native status=Statut d'autochtone
+Nearby sectors up to 128 MiB apart are grouped together=Les secteurs proches jusqu'à 128 Mio les uns des autres sont regroupés.
+Newest first=Le plus récent en premier
 Next=Suivant
+Next eligible window=Prochaine fenêtre éligible
+Next reported sector=Secteur signalé suivant
 Next scheduled window=Prochaine fenêtre programmée
 No.=Non
 No Parity disk present=Aucun disque de parité présent
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=Aucune opératio
 No array operation in progress but restart information saved=Aucune opération de baie en cours mais informations de redémarrage enregistrées
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=Aucune vérification n'est effectuée pour voir si une autre activité est en cours sur le serveur au moment où l'opération sur le groupe se termine. Par mesure de sécurité, si vous désactivez cette option pendant qu'une opération de baie est en cours, l'arrêt sera annulé.
 No comparable checks=Pas de contrôles comparables
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=Aucun contrôle de parité complet compatible trouvé. L'historique nécessite une vérification réussie avec une taille correspondante et une durée d'exécution enregistrée.
 No confirmed Plus stop=Aucun arrêt Plus confirmé
 No matching history rows=Aucune ligne d'historique correspondante
+No matching sectors=Aucun secteur correspondant
 No parity check entries found in syslog=Aucune entrée de contrôle de parité trouvée dans Syslog
 No parity check history present=Aucun historique de contrôle de parité n'est présent
 No parity present, so no automatic parity check=Aucune parité présente, donc pas de contrôle de parité automatique
 No restart information present=Aucune information de redémarrage présente
+No saved Assistant checks=Aucun contrôle Assistant enregistré
 No upcoming schedule edges=Aucun bord de planning à venir
-Non-Correcting=Non-correction
+Non-Correcting=Sans correction
+Non-correcting check Review disk health and parity history before deciding on a correcting check=Chèque non correcteur. Examinez l’état de santé du disque et l’historique de parité avant de décider d’une vérification de correction.
 Not allowed as %s already running=Non autorisé car %1$s est déjà en cours d'exécution
 Not automatic check %s=Pas de vérification automatique (%1$s)
 Not recorded=Non enregistré
 Notifications not enabled=Notifications non activées
+Observed coverage=Couverture observée
+Observed overrun=Secteurs supplémentaires vérifiés
+Observed traversal=Traversée observée
 Observed wait times=Temps d'attente observés
+Observed waits may overlap=Les attentes observées peuvent se chevaucher
+Occurrences=Occurrences
+Off.=Désactivé
+Oldest first=Le plus ancien en premier
+On completion=À la fin
+On completion and at each increment pause=À la fin et à chaque pause
 Only able to start a Read-Check as no parity drive present=Seulement capable de démarrer une lecture-vérification car aucun lecteur de parité n'est présent
 Only able to start a Read-Check due to number of disabled drives=Impossible de démarrer une vérification de lecture uniquement en raison du nombre de lecteurs désactivés
+Only recent entries are shown=Seules les entrées récentes sont affichées
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Seuls les détails enregistrés sont affichés. Le calendrier actuel ne peut pas nous dire comment une opération antérieure a démarré.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Seul le journal système actuel est recherché. Un redémarrage ou une rotation des journaux peut supprimer les anciennes entrées. Des erreurs répétées justifient une enquête plus approfondie.
+Open Unraid=Ouvert Unraid
+Operation details=Détails de l'opération
+Operation insights=Aperçu des opérations
 Operations=Opérations
 Option not currently recognized=Option non reconnue actuellement
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=Facultatif. Un nom d'hôte et un port facultatif ajoutent un lien de planificateur au courrier électronique sortant. Laissez vide pour garder l’adresse privée.
 Outcome=Résultat
+Outside selection=Hors sélection
 Outside the increment window=En dehors de la fenêtre d'incrémentation
 Outside time slot for running operation type=Hors plage horaire du type d'opération en cours
 PAUSED=EN PAUSE
+PDF attachment=PDF en pièce jointe
+PDF technical notes=Notes techniques PDF
+PDF temperatures by drive slot=Températures PDF par emplacement de lecteur
 Parity Check=Contrôle de parité
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus journalisation
 Parity Check Tuning Plus status=Parity Check Tuning Plus statut
 Parity Operation History=Historique des opérations de parité
 Parity Sync Data Rebuild=Synchronisation de parité/reconstruction des données
+Parity check entries from syslog=Entrées de contrôle de parité de Syslog
 Parity check trends=Tendances du contrôle de parité
+Parity disk=Disque de parité
+Parity disks=Disques de parité
+Parity drives=La parité conduit
 Parity-Check=Contrôle de parité
 Parity-Sync=Synchronisation de parité
 Partial=Partielle
 Partial check=Contrôle partiel
 Partial check not started=La vérification partielle n'a pas commencé
+Partial checks completed=Vérifications partielles terminées
+Partial checks with errors=Vérifications partielles avec erreurs
 Partial parity check %s=Contrôle de parité partiel (%1$s)
+Partly selected=Partiellement sélectionné
+Partly traversed=Partiellement traversé
 Passed=Réussi
+Password or app password=Mot de passe ou mot de passe de l'application
 Pause=Pause
 Pause %s=Pause %1$s
 Pause a running array operation=Suspendre une opération de tableau en cours d'exécution
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=La suspension d'une opération d'effacement de disque prolonge le délai avant que le disque soit ajouté avec succès à la baie et soit prêt pour le formatage, puis utilisé pour le stockage de données.  Sur la plupart des systèmes, une opération d'effacement de disque n'affecte pas négativement les performances, cette option reste donc généralement désactivée.
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=La suspension d'une opération visant à créer la parité ou à reconstruire un disque défaillant comporte un certain niveau de risque, car votre baie ne revient pas dans un état protégé tant que cette opération n'est pas terminée avec succès.   N'activez cette option que si l'opération affecte négativement l'utilisation du système et que vous ne vous inquiétez pas du temps supplémentaire qui s'écoulera avant que le système ne soit à nouveau dans un état protégé.
 Pausing automatic parity check=Suspendre le contrôle de parité automatique
+Peak temperature=Température maximale
 Percentage=Pourcentage
 Percentage endpoints must be between 0 and 100=Les pourcentages doivent être compris entre 0 et 100
 Period=Période
 Plus increments are disabled=Les incréments Plus sont désactivés
 Plus operation types=Types d'opérations supplémentaires
 Plus stop confirmed=Plus arrêt confirmé
+Port=Port
+Position=Poste
+Possible overrun=Volume supplémentaire possible
+Possible total scanned=Volume total estimé de données vérifiées
+Prepare range=Préparer la gamme
+Prepares a new range with corrections off Review it before starting=Prépare une nouvelle plage sans corrections. Vérifiez-le avant de commencer.
+Presets use your start point and turn corrections off Only ranges that fit are available=Les préréglages utilisent votre point de départ et désactivent les corrections. Seules les gammes adaptées sont disponibles.
+Preview email and PDF=Aperçu du courrier électronique et du PDF
+Preview ready No email was sent=Aperçu prêt. Aucun email n'a été envoyé.
+Preview report=Aperçu du rapport
 Preview schedule=Calendrier d'aperçu
 Preview support data=Aperçu des données d'assistance
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=L'aperçu utilise les options actuelles sans envoi ni enregistrement. L'envoi utilise le destinataire enregistré et la dernière opération terminée.
 Previous=Précédent
+Previous Assistant checks=Vérifications Assistant précédentes
+Previous checks=Vérifications précédentes
+Previous comparable check=Contrôle comparable précédent
+Previous reported sector=Secteur signalé précédemment
+Progress=Progrès
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Les progrès sont échantillonnés périodiquement. Une courte vérification peut transmettre sa cible entre les échantillons. L'estimation utilise des contrôles effectués comparables et exclut les pauses et les retards d'arrêt.
 Range=Gamme
-Read Check=Lire le chèque
+Range from start point=Portée depuis le point de départ
+Raw entries=Entrées brutes
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Ressaisissez le mot de passe si le serveur, le port, la sécurité ou le nom d'utilisateur changent. Laissez les deux champs de connexion vides pour un relais sans authentification.
+Read Check=Vérification en lecture
 Read-Check=Lecture-vérification
+Ready=Prêt
+Recent increments=Augmentations récentes
+Recipient email=E-mail du destinataire
+Recommended range=Gamme recommandée
 Records loaded=Enregistrements chargés
 Records skipped=Enregistrements ignorés
+Refresh=Actualiser
+Remaining data=Données restantes
+Remove email settings=Supprimer les paramètres de messagerie
+Remove the SMTP configuration and saved password=Supprimer la configuration SMTP et le mot de passe enregistré ?
+Repeat range=Répéter la plage
+Repeated temperature pauses were observed Review cooling and the configured limits=Des pauses de température répétées ont été observées. Vérifiez le refroidissement et les limites configurées.
+Report identification=Identification du rapport
+Report options=Options de rapport
+Report preview=Aperçu du rapport
+Reported sectors in range=Secteurs déclarés dans la fourchette
+Request failed Reload the page and try again=La demande a échoué. Actualisez la page et réessayez.
 Requested end sector=Secteur final demandé
+Requested size=Taille demandée
+Requested start sector=Secteur de départ demandé
 Requires Unraid 6103 or later=Nécessite Unraid 6.10.3 ou version ultérieure
 Reset filters=Réinitialiser les filtres
 Reset settings to defaults=Réinitialiser les paramètres aux valeurs par défaut
+Reset view=Réinitialiser la vue
 Restart pending=Redémarrage en attente
 Restart requested - but appears to not be happening=Redémarrage demandé – mais ne semble pas se produire
 Restart will not be attempted=Le redémarrage ne sera pas tenté
 Restarted but prior pause could not be restored=Redémarré mais la pause précédente n'a pas pu être restaurée
-Resume=CV
+Resume=Reprendre
 Resume %s=Reprendre %1$s
 Resume a paused array operation=Reprendre une opération de tableau en pause
 Resume an array operation at=Reprendre une opération de tableau à
 Resume array operations on next array start=Reprendre les opérations du tableau au prochain démarrage du tableau
+Resume depends on the schedule and all active restrictions clearing=La reprise dépend du calendrier et de la suppression de toutes les restrictions actives.
 Resumed=Reprise
+Review the result in Unraid Main and History=Vérifiez le résultat dans Unraid Principal et historique.
 Rows per page=Lignes par page
+Running · Automatic stop armed=En marche · Arrêt automatique armé
 Runtime=Durée d'exécution
+SMTP authentication failed Check the username and app password=L'authentification SMTP a échoué. Vérifiez le nom d'utilisateur et le mot de passe de l'application.
+SMTP server=Serveur SMTP
+SMTP server accepted the report=Le serveur SMTP a accepté le rapport.
+SMTP server accepted the test email Check your inbox and PDF attachment=Le serveur SMTP a accepté l'e-mail de test. Vérifiez votre boîte de réception et la pièce jointe PDF.
+Sample data=Exemples de données
+Sample data only No array operation was started=Exemples de données uniquement. Aucune opération de tableau n'a été démarrée.
 Saturday=samedi
+Save changes before testing=Enregistrez les modifications avant de tester.
+Save email settings=Enregistrer les paramètres de messagerie
+Save email settings before sending a test The PDF attachment is optional=Enregistrez les paramètres de messagerie avant d'envoyer un test. La pièce jointe PDF est facultative.
+Saving results=Sauvegarde des résultats
 Schedule preview unavailable=Aperçu du planning indisponible
 Scheduled=Programmé
+Search entries=Rechercher des entrées
 Search operations=Rechercher des opérations
 Sector Numbers=Numéros de secteur
 Sector endpoints must be whole numbers within the disk=Les points de terminaison du secteur doivent être des nombres entiers sur le disque
+Sector number=Numéro de secteur
 Sectors=Secteurs
+Sectors per block=Secteurs par bloc
+Select group=Sélectionner un groupe
+Select visible=Sélectionnez visible
+Selected sectors=Secteurs sélectionnés
+Send last completed report=Envoyer le dernier rapport complété
 Send notification=Envoyer une notification
 Send notifications for Pause or Resume of increments=Envoyer des notifications pour la pause ou la reprise des incréments
 Send notifications for mover or backup running=Envoyer des notifications pour le déplacement ou la sauvegarde en cours d'exécution
 Send notifications for mover running=Envoyer des notifications pour le déménageur en cours d'exécution
 Send notifications for temperature related Pause or Resume=Envoyer des notifications pour une pause ou une reprise liée à la température
+Send reports=Envoyer des rapports
+Send test email=Envoyer un e-mail de test
+Send the last completed report to the saved recipient=Envoyer le dernier rapport complété au destinataire enregistré ?
+Sender email=E-mail de l'expéditeur
 Server time=Heure du serveur
 Server will be shutdown when array operation completes=Le serveur sera arrêté une fois l'opération de la baie terminée
+Set end=Définir la fin
+Set start=Définir le début
 Settings could not be activated Check the current schedule and system log=Les paramètres n'ont pas pu être activés. Vérifiez le calendrier actuel et le journal système.
 Settings reset to default values=Paramètres réinitialisés aux valeurs par défaut
 Settings saved and schedule activated=Paramètres enregistrés et planification activée
+Short range=Petite plage de vérification
 Show Sector Numbers=Afficher les numéros de secteur
 Show the status of a running parity check=Afficher l'état d'un contrôle de parité en cours
 Shutdown aborted=Arrêt interrompu
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=Quelque cho
 Sort by=Trier par
 Sort order=Ordre de tri
 Speed=Vitesse
+Speed change=Changement de vitesse
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=La vitesse est inférieure à la médiane récente. Examinez l’activité simultanée, le refroidissement et l’état du disque si cela persiste.
 Start a correcting parity check=Lancer un contrôle de parité correcteur
 Start a non-correcting parity check=Lancer un contrôle de parité non correcteur
 Start a parity check with scheduled settings=Démarrer un contrôle de parité avec les paramètres planifiés
 Start a partial parity check=Lancer un contrôle de parité partiel
+Start alignment=Alignement du secteur initial
+Start confirmed=Départ confirmé
+Start correcting check=Lancer la vérification de parité avec correction
 Start date=Date de début
+Start partial check=Lancer une vérification partielle
 Start point for check=Point de départ du contrôle
 Start the array=Démarrer le tableau
 Start the array and wait for other array operations to finish=Démarrez le tableau et attendez la fin des autres opérations sur le tableau
+Start unconfirmed Check array status before retrying=Démarrage non confirmé. Vérifiez l'état de la baie avant de réessayer.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Commencez par un contrôle non correctif. Activez les corrections uniquement lorsque vous avez l'intention de mettre à jour la parité.
 Starting Shutdown=Démarrage de l'arrêt
 Status=Statut
+Stop failed Plus will retry while ownership is verified=L'arrêt a échoué. Plus réessaiera pendant que la propriété est vérifiée.
+Stop requested Waiting for native confirmation=Arrêt demandé. En attente de confirmation native.
 Stop the array=Arrêtez le tableau
 Successful=Réussi
+Summary=Résumé
 Sunday=dimanche
 Syslog and Flash=Syslog et Flash
+Syslog is unavailable=Syslog n'est pas disponible
 Syslog only=Syslog uniquement
 System crashed=Le système est tombé en panne
+TLS verification failed Check the server name, certificate and port=La vérification TLS a échoué. Vérifiez le nom du serveur, le certificat et le port.
+Target reached Waiting for the monitor=Objectif atteint. En attendant le moniteur.
+Technical sector information=Informations techniques sur le secteur
 Temperature=Température
 Temperature Pause and Resume=Pause et reprise de la température ?
+Temperature summary=Résumé de la température
+Test report=Rapport d'essai
 Testing=Tests
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Le mode test n'est normalement utilisé que par l'auteur du plugin ou lors de la collecte de preuves d'un bug suspecté dans le plugin. Le mode test est très détaillé et génère de nombreuses entrées de journal supplémentaires, vous ne souhaitez donc pas l'activer à moins que cela ne soit vraiment nécessaire.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Le mode test produit des entrées de journal détaillées et fréquentes. Utilisez-le uniquement lorsque vous enquêtez sur un problème.
 The Pause and Resume times cannot be identical=Les temps de Pause et de Reprise ne peuvent pas être identiques.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Les temps de pause et de reprise donneraient une durée d'incrémentation de plus de 12 heures, ce qui est inhabituel.  Etes-vous sûr d'être dans le bon sens ?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=La valeur de reprise doit être supérieure à celle de la pause pour que la pause et la reprise liées à la chaleur fonctionnent correctement, car elles sont toutes deux soustraites de la valeur d'avertissement de température du disque lors du calcul de la température souhaitée.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=Le paramètre Unraid Cumulative Parity Check doit être défini sur Non si vous souhaitez utiliser le plug-in Parity Check Tuning Plus pour exécuter des opérations sur les tableaux par incréments.
+The attached PDF contains the technical report=Le PDF ci-joint contient le rapport technique.
+The check may continue beyond the requested end before Plus can stop it=Le contrôle peut se poursuivre au-delà de la fin demandée avant que Plus puisse l'arrêter.
 The end point must be larger than the start=Le point final doit être plus grand que le début
 The following are also available for testing purposes only=Les éléments suivants sont également disponibles à des fins de test uniquement
+The map covers the aligned range The last block may be smaller=La carte couvre la plage alignée. Le dernier bloc peut être plus petit.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=La vitesse médiane utilise des vérifications complètes terminées. Chaque vitesse correspond à la taille du tableau enregistré divisée par le temps d'activité.
+The operation failed Review the native status and Unraid system log=L'opération a échoué. Examinez le statut d'autochtone et Unraid journal système.
+The operation finished without reported errors=L'opération s'est terminée sans erreurs signalées.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=La valeur que vous avez spécifiée semble inhabituellement élevée car il ne s'agit pas d'une valeur absolue mais relative à la valeur spécifiée pour le niveau d'avertissement de température des lecteurs au niveau Unraid.
+Thermal pauses=Pauses thermiques
+This check writes parity corrections and may continue past the requested end=Cette vérification écrit des corrections de parité et peut se poursuivre au-delà de la fin demandée.
+This increment has paused The operation is incomplete=Le segment en cours est en pause. L’opération n’est pas encore terminée.
 This might affect array integrity=Cela peut affecter l'intégrité du tableau
+This range is shorter than the fallback monitor interval Check the live monitoring status=Cette plage est plus courte que l’intervalle de surveillance de secours. Vérifiez l'état de la surveillance en direct.
+This range may finish between one-second observations The check may continue past your target=Cette plage peut se terminer entre des observations d'une seconde. La vérification peut continuer au-delà de votre objectif.
+This report is unavailable or changed Reload History and try again=Ce rapport est indisponible ou modifié. Rechargez l'historique et réessayez.
 Thursday=jeudi
 Tidy shutdown file not present in %s event=Fichier d'arrêt ordonné non présent dans l'événement %1$s
+Time breakdown=Répartition du temps
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Les délais incluent un éventuel retard d’échantillonnage. Les données supplémentaires sont estimées pour un intervalle, limité par la capacité restante. Les mises à jour natives et les délais d'arrêt peuvent prendre plus de temps.
 Trigger=Déclencheur
+Troubleshooting and help=Dépannage et aide
 Tuesday=mardi
+Unable to save email settings Check the boot device=Impossible d'enregistrer les paramètres de messagerie. Vérifiez le périphérique de démarrage.
 Unable to stop array=Impossible d'arrêter la baie
 Unavailable=Indisponible
 Unclean shutdown detected=Arrêt incorrect détecté
+Under 1 second=Moins d'une seconde
 Unknown=Inconnu
 Unknown action %s=Action inconnue : %1$s
 Unknown size=Taille inconnue
+Unobserved=Inobservé
+Unraid HTTPS address=Unraid Adresse HTTPS
 Unraid cumulative scheduling controls increments=Unraid incréments de contrôles de planification cumulés
 Unraid scheduled check=Unraid contrôle programmé
+Unraid server name=Unraid nom du serveur
+Unraid version=Version d’Unraid
 Unrecognized option=Option non reconnue
 Unsupported format=Format non pris en charge
 Unusually large value=Une valeur inhabituellement élevée ?
+Up to 32 historical syslog sectors in the requested range=Jusqu'à 32 secteurs Syslog historiques dans la plage demandée.
 Update cron table entries=Mettre à jour les entrées de la table cron
 Updated cron settings are in %s=Les paramètres cron mis à jour sont dans %1$s
 Usage=Utilisation
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=Utilisez un mot de passe d'application lorsqu'il est disponible. Les informations d'identification sont stockées sur le périphérique de démarrage. Protégez vos sauvegardes flash.
 Use increments for %s %s=Utilisez des incréments pour %1$s %2$s
 Use increments for Clear operations=Utiliser des incréments pour les opérations d'effacement
 Use increments for Parity Sync or Data Rebuild operations=Utiliser des incréments pour les opérations de synchronisation de parité ou de reconstruction de données
+Use new default=Utiliser la nouvelle valeur par défaut
+Use recommended range=Utiliser la plage recommandée
+Username=Nom d'utilisateur
+Using scheduled correction setting %s=Utilisation du paramètre de correction programmée : %1$s
 Version=Version
 Versions Unraid %s, Plugin %s=Versions : Unraid %1$s, Plugin %2$s
+Very small range=Très petite portée
+Visible sectors=Secteurs visibles
+Wait durations=Durées d'attente
 Wait times are estimates and can overlap=Les temps d’attente sont des estimations et peuvent se chevaucher.
 Waiting=En attente
 Waiting for=En attendant
 Wednesday=mercredi
 Weekly=Hebdomadaire
+What does a parity error mean=Que signifie une erreur de parité ?
 Write Corrections to Parity=Écrire des corrections à la parité
 Write current settings to syslog=Écrire les paramètres actuels dans Syslog
 Yes.=Oui
+Your saved selection matches the old 100-sector default=Votre sélection enregistrée correspond à l'ancienne valeur par défaut de 100 secteurs.
+Zoom in=Zoomer
+Zoom out=Zoom arrière
 :parityProblemsPlus_check_plug:
-> **Check** demande une vérification partielle du secteur de départ aligné jusqu'au point de terminaison spécifié. Définissez **Write Corrections** sur **Yes** pour écrire des corrections de parité.
->
-> Plus vérifie le démarrage natif avant d'en prendre possession et vérifie la progression à l'intervalle de surveillance partielle. Un chèque confirmé peut passer la fin demandée avant que Plus puisse l'arrêter.
+> Plus vérifie le démarrage natif avant de surveiller le point de terminaison. Lors d'une vérification active, un observateur temporaire échantillonne la progression toutes les secondes. Le moniteur partiel standard fournit une solution de secours et une nouvelle tentative. L'opération peut se poursuivre au-delà de la cible.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=Oui
 :end
 
 :parityProblemsPlus_end_plug:
-> Sélectionnez l'endroit où vous souhaitez que le contrôle se termine. Vous pouvez spécifier le point final sous forme de numéro de secteur ou de pourcentage de la taille du plus grand disque de parité.
->
-> En pratique, pour des raisons techniques, le contrôle peut se terminer plus tard que le point que vous avez spécifié, car un contrôle n'est effectué qu'une fois par minute pour voir si le point final a été atteint.
+> Utilisez une valeur plus grande pour spécifier le point final. L'opération peut se poursuivre au-delà de ce point entre les contrôles d'avancement.
 :end
 
 :parityProblemsPlus_intro_plug:
-Le **Parity Check Tuning Plus Assistant** fait partie du plugin **Parity Check Tuning Plus**.<p/>
-Le statut actuel est **EXPERIMENTAL** et il est toujours possible que cet assistant soit supprimé à l'avenir).
-**(les commentaires sont les bienvenus sur le concept de base et les idées d'amélioration)**.<p/>
-L'idée est que cet assistant peut être utilisé après qu'un contrôle de parité ou un contrôle de lecture ait signalé des problèmes et enregistré les détails de tous les secteurs problématiques dans le syslog.
-Dans de nombreux cas, ces erreurs peuvent être dues à des facteurs externes tels que le câblage ou l'alimentation plutôt qu'aux disques eux-mêmes.<p/>
-Il n'est pas rare non plus, en particulier sur les systèmes basés sur **Ryzen/ThreadRipper**, d'obtenir des erreurs de parité aléatoires si la RAM est overclockée.
-(un profil XMP **est** un overclock),
-et la combinaison carte mère/CPU peut également imposer des limites inférieures à celles que la RAM est capable de prendre en charge.<p/>
-Si vous pensez avoir corrigé la cause des problèmes, vous pouvez utiliser cet assistant pour effectuer une vérification partielle sur une plage étroite afin de voir si le problème persiste.
-Cela peut être beaucoup plus rapide que de devoir exécuter un contrôle de parité complet ou un contrôle de lecture pour voir si vous avez résolu le problème ou d'exécuter un test SMART étendu du disque pour tester le disque réel.<p/>
-**IMPORTANT** : Cet assistant ne doit jamais être utilisé comme alternative à l'exécution d'un contrôle de parité complet une fois que vous pensez que le problème a été résolu.
+Examinez les erreurs de parité signalées dans une plage sélectionnée. Après avoir résolu la cause, effectuez un contrôle de parité complet.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Lorsque vous cliquez sur l'option **Afficher les numéros de secteur**, une boîte de dialogue s'affichera
-> qui extrait les entrées du syslog qui ont montré tous les secteurs pour lesquels une parité
-> Le secteur est affiché et s'il est en cours de correction ou s'il s'agit d'une erreur de parité.
+> Consultez les messages de parité dans le journal système actuel. Les entrées des démarrages précédents peuvent être indisponibles.
 :end
 
 :parityProblemsPlus_start_plug:
-> Sélectionnez l'endroit à partir duquel vous souhaitez que le contrôle commence.  Vous pouvez spécifier le point de départ sous forme de numéro de secteur ou de pourcentage de la taille du plus grand disque de parité.
->
-> La spécification de secteurs absolus sera probablement d'une utilité particulière lorsque vous avez extrait les numéros de secteur du *syslog* lorsque le contrôle de parité d'origine a signalé des erreurs sur ces secteurs. Dans une future version de ce plugin, le plugin pourra être amélioré pour extraire automatiquement ces secteurs du *syslog* et vous donner une liste déroulante, mais cette fonctionnalité n'est pas encore implémentée.
->
-> En pratique, pour des raisons techniques, le contrôle peut démarrer un peu plus tôt que le moment que vous avez indiqué, mais ce sera seulement dans une faible mesure.
+> Entrez un secteur de départ, un pourcentage ou un décalage de capacité. Le démarrage effectif s'arrondit à un multiple de huit secteurs.
 :end
 
 :parityProblemsPlus_type_plug:
-> Sélectionnez la manière dont vous souhaitez spécifier les points de début et de fin.
->
-> Vous souhaiterez probablement utiliser des numéros de secteur absolus s'il y en a qui ont déjà été répertoriés dans le syslog comme étant une erreur.
-> L'utilisation de numéros de secteur absolus a tendance à être plus précise et à conduire à des tests plus courts, mais peut nécessiter plus d'efforts à mettre en place.
->
-> L'alternative est d'utiliser des pourcentages. Lorsque vous utilisez des pourcentages, les numéros de secteur qu'ils représentent sont calculés en pourcentage du plus grand disque de parité.
+> Choisissez des secteurs, des pourcentages ou des unités de capacité. Entrez les décalages de capacité depuis le début de la baie. Le début s’arrondit vers le bas et la fin vers des secteurs entiers. Les sélections de capacité sont enregistrées sous forme de secteurs.
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Cela peut être beaucoup plus rapide que de devoir exécuter un contrôle de par
 :end
 
 :parity_tuning_plus_background_plug:
-> Cette option n'est pertinente que si vous avez activé l'option Paramètres->Notifications système (fortement recommandée).
->
-> Définir cette option sur <strong>Oui</strong> signifie que vous recevrez une notification tous les
-> heure à laquelle une tâche en arrière-plan telle que Appdata Backup ou un déménageur démarre ou se termine. Si cette option
-> est défini, la notification est envoyée chaque fois que ces opérations démarrent ou s'arrêtent pendant qu'un tableau
-> l'opération est active même si vous n'avez pas configuré l'opération pour qu'elle soit suspendue ou reprise pendant
-> de telles tâches sont en cours d'exécution. Cela peut être utile pour déterminer quand les performances de la baie
-> l’opération est susceptible d’interagir mal avec la tâche en arrière-plan en termes de performances.
->
->Si vous préférez ne pas recevoir de telles notifications, laissez cette option définie sur **Non**.
->La notification est envoyée sous forme de message de catégorie **Avis** à la ou aux cibles spécifiées sous *<a href="Settings/Notifications">Paramètres->Paramètres de notification</a>*.
+> M'avertir lorsqu'une tâche en arrière-plan démarre ou se termine pendant une opération sur un tableau, même si la pause automatique est désactivée. Configurez la livraison sous <a href="/Settings/Notifications">Paramètres de notification</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Cela peut être beaucoup plus rapide que de devoir exécuter un contrôle de par
 :end
 
 :parity_tuning_plus_critical_plug:
-> Cette valeur indique à quel point la température d'un disque peut être proche de la valeur définie pour le seuil de température critique du disque avant de déclencher un arrêt du serveur.
-> Vous souhaiterez peut-être qu'une petite valeur positive déclenche la pause avant que Unraid ne vous envoie une notification indiquant que le seuil critique de température a été atteint pour un disque.
+> Soustrayez ce décalage de la température critique de chaque disque pour déterminer quand arrêter le serveur. Un décalage positif déclenche un arrêt plus tôt. Un lecteur avec une limite critique désactivée est exclu.
 >
->Si un seuil explicite a été défini pour un lecteur individuel, c'est la valeur utilisée.  Sinon, le paramètre global sera utilisé.
+> Par exemple, une limite de 55 °C et un arrêt de déclenchement décalé de 3 °C à 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Cela peut être beaucoup plus rapide que de devoir exécuter un contrôle de par
 :parity_tuning_plus_logging_plug:
 > **Basic** signale les opérations et les erreurs. **Debug** ajoute des décisions internes. **Tests** ajoute des diagnostics détaillés et peut générer des messages fréquents.
 >
-> Le journal système est conservé dans la RAM. Les tests peuvent également écrire un journal flash dans le répertoire du plugin. De plus, fait pivoter ce journal à 4 Mio et conserve un journal précédent. Utilisez la journalisation Flash uniquement lors de la collecte des diagnostics.
+> Les nouvelles installations et les valeurs par défaut utilisent le journal système. Vous pouvez choisir la destination à n’importe quel niveau de journalisation. Les mises à jour préservent votre choix enregistré. Utilisez la journalisation Flash uniquement à des fins de diagnostic. Le plugin fait pivoter le journal flash à 4 Mio et conserve une copie précédente.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Cela peut être beaucoup plus rapide que de devoir exécuter un contrôle de par
 :end
 
 :parity_tuning_plus_notify_plug:
-> Cette option n'est pertinente que si vous avez activé l'option Paramètres->Notifications système (fortement recommandée).
->
-> Définir cette option sur <strong>Yes</strong> signifie que vous recevrez une notification chaque fois que le plugin suspend ou reprend un incrément pendant une opération sur le tableau.
->
->Si vous préférez ne pas recevoir de telles notifications, laissez cette option définie sur **Non**.
->
->Les notifications considérées comme simplement informatives sont envoyées sous forme de message de catégorie **Normal** (vert) aux cibles spécifiées sous *<a href="Settings/Notifications">Paramètres->Paramètres de notification</a>*, bien que les plus importantes utiliseront les notifications de type **Avertissement** (orange) ou *Erreur** (rouge) lorsque cela semble approprié.
+> Activez les notifications pour les pauses et les reprises pendant les incréments planifiés. Configurez la livraison sous <a href="/Settings/Notifications">Paramètres de notification</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Cela peut être beaucoup plus rapide que de devoir exécuter un contrôle de par
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> S'il est défini sur **Oui**, démarrez automatiquement un arrêt soigné du serveur si un disque de la baie ou des pools atteint le seuil de température défini.
-> Les températures sont vérifiées par rapport aux seuils définis pour les niveaux de température de disque **Critiques**. Si une température critique a été définie pour un lecteur individuel (accessible en cliquant sur le lecteur dans l'onglet Principal), alors c'est la valeur utilisée. Sinon, le paramètre global (*<a href="Settings/DisplaySettings">Paramètres->Paramètres d'affichage</a>) sera utilisé.
+> Activez l'arrêt automatique du serveur lorsqu'un disque de baie ou de pool atteint sa température critique moins le décalage configuré. Vérifiez les limites individuelles des lecteurs et les valeurs par défaut globales sous <a href="/Settings/DisplaySettings">Paramètres d'affichage</a>.
 >
->Cette option est destinée à être déclenchée si, pour une raison quelconque, le système de refroidissement du système est insuffisant ou s'il tombe en panne d'une manière ou d'une autre. L'idée est que vous souhaitiez effectuer un arrêt soigné avant que les disques ne soient endommagés en raison d'une surchauffe. L'arrêt déclenché est fonctionnellement le même que ce serait le cas en appuyant sur le bouton Arrêter sur la page principale de l'interface graphique Unraid. Si les notifications sont activées, vous en recevez une pour indiquer que cela s'est produit.
+> Le plugin envoie une alerte avant l'arrêt et vérifie à nouveau les températures et les réglages après 30 secondes. Au prochain démarrage de la baie, le plug-in enregistre l'arrêt thermique précédent.
 >
->Lorsque le serveur est redémarré après un tel arrêt, lorsque la baie est démarrée, vous serez averti qu'un arrêt lié à la température s'est produit au cas où vous n'en connaîtriez pas la raison.
->
->**ATTENTION :** Si le tableau est arrêté alors qu'une opération sur le tableau est incomplète, le comportement par défaut Unraid est que la progression jusqu'à présent est perdue et qu'elle ne peut être redémarrée qu'à partir du début.
->
->Si vous avez activé l'option de redémarrage dans ce plugin *et* que l'arrêt est un arrêt soigné), alors une tentative sera faite pour redémarrer le fonctionnement de la baie à partir du point qu'elle avait atteint précédemment.
+> **Attention**
+> Une opération interrompue peut perdre la progression. Si le redémarrage est activé, le plugin tente de redémarrer les opérations éligibles après un arrêt propre.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Définir cette option sur **Oui** signifie que vous recevrez une notification chaque fois que le plugin suspend ou reprend une opération de baie en raison de la température de vos disques.<br>Si vous préférez ne pas recevoir de telles notifications, laissez cette option définie sur **Non**. La notification est envoyée sous forme de message de catégorie **Avis** à la ou aux cibles spécifiées sous *<a href="Settings/Notifications">Paramètres->Paramètres de notification</a>*.
+> Définir cette option sur **Oui** signifie que vous recevrez une notification chaque fois que le plugin suspend ou reprend une opération de baie en raison de la température de vos disques.<br>Si vous préférez ne pas recevoir de telles notifications, laissez cette option définie sur **Non**. La notification est envoyée sous forme de message de catégorie **Avis** à la ou aux cibles spécifiées sous *<a href="/Settings/Notifications">Paramètres->Paramètres de notification</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -643,5 +843,4 @@ sec=seconde
 sector=secteur
 trigger unknown - assume manual=déclencheur inconnu - supposez manuel
 unknown=inconnu
-using scheduled mode of %s=en utilisant le mode programmé de %1$s
 where action is one of=où l'action est l'un des

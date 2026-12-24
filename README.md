@@ -3,8 +3,8 @@
 ![Parity Check Tuning Plus](parity.check.tuning.plus.svg)
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
-**Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.22.01`
+**Stable release:** `2026.12.23.21`
+**Development release:** `2026.12.23.20`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -12,9 +12,21 @@ Parity Check Tuning Plus adjusts when long-running Unraid array operations run. 
 
 The normal scheduled workflow starts with an array operation initiated by Unraid. The plugin manages its execution after it starts. Explicit CLI and assistant commands can initiate operations, so review those controls separately.
 
-The [2026.12.22.02 stable release](docs/releases/2026.12.22.02.md) adds dated four-field entries to [Parity Operation History](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Parity-History), explains skipped records and remembers the page size in your browser. It also recognizes scheduled checks launched directly by the cron daemon.
+Stable releases are published on `main`. Read the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.23.21.md) and the [first stable release notes](docs/releases/2026.11.04.04.md) before migrating.
 
-The [2026.12.22.01 development release](docs/releases/2026.12.22.01.md) contains the installed source promoted to stable.
+The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
+
+The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.21 stable release](docs/releases/2026.12.23.21.md) adds History filters by size and Unraid version, [email and PDF reports](#email-reports), an interactive Assistant sector map, and stronger checks for operation starts, pauses, restarts and shutdown. Hard-refresh the webGUI after updating.
+
+The [2026.12.22.01 development release](docs/releases/2026.12.22.01.md) shows dated four-field History records, explains skipped entries and remembers the page size in your browser. It also recognizes checks launched directly by the cron daemon. Older rows retain their recorded details.
+
+The [2026.12.21.03 development release](docs/releases/2026.12.21.03.md) widens the desktop History window and gives long durations more room. Unraid still honors your saved dialog width.
+
+The [2026.12.21.02 development release](docs/releases/2026.12.21.02.md) adds a responsive [History viewer](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Parity-History) with outcome summaries, expandable details, filters, local CSV and JSON downloads, and parity check trends by array size.
+
+The [2026.12.21.01 development release](docs/releases/2026.12.21.01.md) fixes Parity Operation History displaying only `0` on Unraid 7.4.1. Existing history and Plus settings are preserved.
 
 ## Documentation and support
 
@@ -26,7 +38,6 @@ The [2026.12.22.01 development release](docs/releases/2026.12.22.01.md) contains
 - [Troubleshooting](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Troubleshooting)
 - [Report a Plus issue](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues)
 - [Local validation details](docs/VALIDATION.md)
-- [Current stable release notes](docs/releases/2026.12.22.02.md)
 - [First stable release notes](docs/releases/2026.11.04.04.md)
 - [Stable/development channels and promotion workflow](docs/STABLE-CHANNEL.md)
 - [Comprehensive source audit and regression evidence](docs/AUDIT-2026.11.03.md)
@@ -47,12 +58,12 @@ The `2026.11.04.02` [original-plugin comparison](docs/UPSTREAM-COMPATIBILITY.md)
 | Increment scheduling | Select scheduled, manual, and automatic checks independently; configure daily, weekly, or custom pause/resume schedules. |
 | Other array operations | Optional increment handling for parity sync/data rebuild and disk clear. These options are disabled by default. |
 | Background activity | Pause around native/tuned mover and recognized appdata backup/restore activity. |
-| Pause ownership | Preserve explicit pauses across Plus windows and eligible restarts. Automated resume verifies ownership and blockers. |
+| Pause ownership | Resume background pauses only when the plugin owned the pause and other blocking conditions permit it. |
 | Temperature handling | Optional pause/resume thresholds relative to Unraid warning temperatures, plus a separately controlled critical-temperature shutdown option. |
 | Restart attempts | Optional inherited support for resuming eligible operations after an array stop/start or reboot, subject to saved state and disk-identity checks. Owner-reported host acceptance is recorded separately from synthetic evidence. |
-| Parity history | Search and filter outcomes, inspect elapsed time and waits, export records and compare trends. Native history and Plus annotations remain separate. |
-| Assistant | Preview the effective range and correction mode, run the validated check, and review the last observed result and matching kernel messages. |
-| Scheduler and CLI status | See pause ownership, blockers, upcoming windows, and the latest restart. Preview settings and export a sanitized support snapshot. |
+| Parity history | Inspect timing, increments and waits. Search, sort and export operations, or compare full parity checks. |
+| Assistant | Interactive sector map, searchable parity sectors, live progress, last 25 results, PDF export and optional alerts. |
+| CLI | `parity.check.plus` exposes status and operation controls. |
 | Languages | 42 bundled offline catalogs, three native locale aliases, and RTL presentation for Arabic, Persian, and Hebrew. |
 
 ## Installation and update channels
@@ -79,9 +90,9 @@ The plugin is configured under **Settings > Scheduler**. Its assistant is under 
 
 An update from an existing Plus installation preserves the saved configuration. A fresh installation uses Plus defaults. Each installed manifest keeps both update and package-download URLs on its selected channel; a dev push does not move stable installations to dev. Switch channels by explicitly installing the target manifest, with native Force Install where needed for an equal/older version; do not uninstall merely to switch because removal deletes saved configuration. Verify the target exists and review any downgrade. See the [channel guide](docs/STABLE-CHANNEL.md). No Community Applications listing or stable-channel promotion is implied by a `dev` push.
 
-The cleanup removes previously shipped inert files during upgrade: the button-refresh scaffold and nine event dispatchers with no operational handlers. Six lifecycle hooks remain. Retired Docker/container preference values may remain in an existing configuration, but are ignored; normal updates do not rewrite them. **Defaults** intentionally replaces saved configuration with the current defaults.
-
 **Downgrade limit.** Stable `2026.12.21.04` and development builds from `2026.12.21.01` support the modern History launcher. Once installed, the launcher prevents an in-place downgrade to `2026.12.15.02`. Keep the original Unraid backup intact.
+
+The cleanup removes previously shipped inert files during upgrade: the button-refresh scaffold and nine event dispatchers with no operational handlers. Six lifecycle hooks remain. Retired Docker/container preference values may remain in an existing configuration, but are ignored; normal updates do not rewrite them. **Defaults** intentionally replaces saved configuration with the current defaults.
 
 ## Migration and coexistence
 
@@ -89,7 +100,7 @@ Plus has its own plugin ID, files, configuration keys, state markers, language c
 
 Recreate desired settings through the Plus UI. Copying the previous configuration verbatim does not convert its keys. Do not copy old progress, restart, temperature, or pause-ownership markers into Plus.
 
-The installer rejects the previous plugin and foreign symlink ownership of native hooks. Unraid owns `/boot/config/parity-checks.log`. Plus stores its completion details in a private file and merges them with the shared records in the History view.
+The installer rejects the previous plugin and foreign symlink ownership of the native command/history hooks. Those hooks cannot be shared safely by two tuning integrations. Unraid owns `/boot/config/parity-checks.log`. Plus stores Plus completion details in a private file and merges them with the shared records in the History view.
 
 ## Initial defaults and first configuration
 
@@ -112,6 +123,8 @@ The installer rejects the previous plugin and foreign symlink ownership of nativ
 
 With native cumulative parity checking enabled, Plus skips scheduled increment commands and omits the pause/resume jobs when regenerating cron. Manual CLI controls and separately enabled background and thermal policies remain available.
 
+New installations and **Defaults** use syslog only. The logging destination is visible at every level. Ordinary updates preserve your existing preference, including a saved flash target. Use flash logging only while diagnosing a problem.
+
 The [complete settings reference](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Settings-Reference) includes raw configuration defaults, monitor intervals, and the distinction between UI-enforced logging targets and the raw default file.
 
 ## Scheduling example
@@ -120,7 +133,7 @@ Suppose a complete parity check needs about 30 hours and you want it to run for 
 
 The plugin does not itself create the normal monthly parity-check start schedule. Configure that in Unraid's Scheduler. Background tasks, temperature conditions, interruptions, and monitoring intervals can extend the calendar time further.
 
-Custom schedules use five cron fields. Plus rejects pause and resume schedules that occur in the same minute. Monitoring reconciles missed edges and retries eligible Plus-owned pauses and resumes. Manual CLI actions preserve the Custom window. A failed activation preserves the saved settings and restores the prior job file. Complex time-zone and DST behavior still needs live-host testing.
+Custom schedules use five cron fields. Plus rejects impossible dates and pause and resume schedules that can occur in the same minute. Daily and weekly selectors retain all 60 minute values. When native cumulative mode or a missing integration hides an option, Apply preserves its saved preference. Monitoring reconciles missed edges and retries eligible Plus-owned pauses and resumes. Manual CLI actions preserve the Custom window. Failed cron activation restores the prior job file. Complex time-zone and DST behavior still needs live-host testing.
 
 ## Background tasks and notifications
 
@@ -136,19 +149,27 @@ Informational background notifications are opt-in on fresh installations. Changi
 
 Temperature thresholds are offsets from Unraid's warning and critical limits. With a warning temperature of `45°C`, pause offset `3`, and resume offset `8`, the corresponding thresholds are `42°C` and `37°C`. Per-drive overrides and disabled native limits affect the result. Heat pausing requires a resume offset at least one degree Celsius greater than the pause offset.
 
+Both heat offsets must be below the lowest enabled array disk warning limit. An enabled critical offset must leave every enabled disk threshold above zero. A previously saved offset that no longer fits a disk uses that disk's native critical limit. Completion shutdown requires a saved result with no recorded errors and another check of the policy, terminal state and matching native History after the warning.
+
 Critical-temperature shutdown is a separate option and is disabled by default. Completion shutdown is also disabled by default and does not check whether unrelated server work is running. Read the built-in help before enabling either option.
 
 ## Assistant and partial checks
 
-The assistant accepts sector numbers or percentages. The backend independently validates the selected method, numeric bounds, ordering, array size/state, and correction option before issuing `mdcmd`.
+Plus converts decimal percentages to sectors before aligning the start down to a multiple of eight. Review the aligned start before confirming a correcting check. Only a literal `1` in the saved `parityProblemPlusCorrect` setting enables CLI corrections. The web form confirms corrections for one run.
 
-Each running marker records the native start captured by the command wrapper and the array size. A start without a matching native observation leaves no partial owner or automatic stop. A failed stop remains eligible for retry. Start and completion notifications use the stored range and correction policy.
+If automatic stopping is unconfirmed, inspect the operation on **Main**. Missing command evidence or damaged bounds cannot authorize Plus to stop a different operation. Plus withholds full completion and shutdown while ownership is uncertain.
 
-Starting sectors are aligned down to a multiple of eight 512-byte sectors. The validated end sector is stored with the running partial check. Changing configuration later does not move that stored stop boundary.
+Open **Tools → Parity Check Tuning Plus**. Choose sectors, percentages, MB, GB, TB, MiB, GiB or TiB. Fresh configurations select the first 10 GiB. Existing saved values stay in place. The 1, 10, 50 and 100 GiB presets extend from your start point and turn corrections off. They only prepare a range. You can also use **Show Sector Numbers** to filter P/Q messages and prepare a non-correcting range. The Assistant reads up to the last 2 MiB of the current syslog and displays at most 500 matches. The dialog can show raw local entries. Keep these private.
 
-The default partial-check monitor runs once per minute, so stopping can occur beyond the requested endpoint. Partial checks are diagnostic tools and do not replace a complete parity check after the underlying problem is addressed. Writing corrections changes parity; choose that option deliberately.
+Review the aligned start, end, selected size, total capacity and array coverage. Expand **How this estimate was calculated** to inspect the date, runtime, speed and errors for each contributing check. The main scale covers the entire array. For every valid range, **Technical sector information** shows the [interactive array sector map](docs/wiki/Parity-Assistant.md#explore-the-array-sector-map) below the timing summary. Changes to the aligned start also appear above the main scale. Historical speed uses the best available group of comparable full checks. The preview identifies approximate estimates from same-size native checks when correction mode is unknown. Starts align down to eight 512-byte sectors. The server validates the bounds, correction mode, current array size and eligibility again. The web form requires separate confirmation for parity writes and saves corrections off after a confirmed start. The CLI uses saved preferences, including an existing correction setting.
 
-The sector popup shows matching kernel parity messages as escaped literal text. Hostnames, timestamps, sector numbers, and other machine data are not translated.
+Each map block represents one or more 512-byte logical sectors. Inspect a block, jump to a sector or load previous P/Q messages with **Show Sector Numbers**. Drag across blocks, move a boundary or use Shift and the arrow keys to prepare a non-correcting selection. The map never starts an operation. During a verified Assistant run, it shows observed progress, the stop target and any observed overrun. Neither traversal nor a historical log entry establishes physical disk health.
+
+A saved non-correcting range from sector 0 to 100 matches the former default. If the array has room, the Assistant offers a 10 GiB preview. Where comparable History supports a suggestion, **Use recommended range** prepares a larger non-correcting preset from the selected start. These actions leave saved values unchanged until a confirmed start.
+
+The preview separates estimated scan time from the time it may take to stop. It shows the possible total scanned and extra data for the one-second watcher. Expand **Advanced monitoring and fallback estimates** to see the same figures for the configured monitor. For verified Assistant checks a temporary background process checks progress about once a second, even when the page is closed. The configured monitor continues to run, by default once a minute, and handles recovery. Live status identifies the active monitoring method. Both can pass the requested end while waiting for native updates or a stop. Plus retains the original bounds through a verified pause and resume, retries failed stops while ownership matches and checks the terminal state. If automatic stopping is uncertain, inspect the operation on **Main**. Follow up with a full verification after addressing a problem.
+
+Expand a saved result to review observed errors, timing and the last observed sector. Completed Assistant emails and PDFs include a static map when the recorded position is usable. Download a PDF, delete a result or clear the separate Assistant history. Up to 25 results are retained. The [Assistant guide](docs/wiki/Parity-Assistant.md) explains comparisons, alerts and recovery.
 
 ## CLI
 
@@ -161,7 +182,7 @@ parity.check.plus status
 | --- | --- |
 | `pause`, `resume` | Request operation pause/resume through plugin checks. |
 | `analyze` | Reconcile saved progress into history when eligible. |
-| `check` | Use the inherited scheduler-mode selection path. Use explicit correcting/non-correcting commands when you need to review the requested mode directly. |
+| `check` | Start a manual check using the correction preference from Scheduler. |
 | `correct`, `nocorrect` | Start an explicitly correcting or non-correcting check when allowed. |
 | `cancel` | Cancel an active check. |
 | `start`, `stop` | Request array start/stop on supported Unraid versions. |
@@ -169,13 +190,17 @@ parity.check.plus status
 | `defaults` | Replace Plus settings with defaults and regenerate schedules. |
 | `partial` | Start a validated partial check from saved assistant settings. |
 
+Plus sends each check start once and waits for a matching active operation. If startup is unconfirmed, inspect Main and `parity.check.plus status` before retrying. The operation may already be running.
+
+**Check running. Plus could not initialize tracking.** means the native operation started. Leave it running and inspect Main, `parity.check.plus status` and the plugin log. The command returns 0 so automation can avoid submitting another start. Tracking and History may be incomplete.
+
 Status is read-only. Operation commands verify the expected native outcome before reporting success. Exit status `0` indicates success, `1` a blocked or failed request, `2` an unknown command, and `3` an accepted Assistant start awaiting native confirmation. See the [CLI reference](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/CLI-Reference).
 
 ## Languages
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-The plugin includes 42 canonical catalogs with 395 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
+Plus includes 42 canonical catalogs with 640 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 
@@ -187,6 +212,30 @@ The native monitor retains its pending finish state. Plus suppresses matching du
 
 See [notification coordination](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Background-Tasks-and-Notifications).
 
+## Email reports
+
+Open **Settings → Scheduler → Parity Check Tuning Plus**. Expand **Email reports** at the bottom, below **History** when available. Choose completion, each confirmed increment pause, both, or **Off** (default). Enter a server, port, sender and one recipient. Use STARTTLS (usually 587) or implicit TLS (usually 465) and an app password where supported. Select **Save email settings**. When the page confirms the save, **Send test email** becomes available. Saving alone sends no mail. A sample works even with automatic reports off. Check the inbox and any enabled PDF after the server accepts it.
+
+An increment report waits for a confirmed native pause time. If another tab changes the saved settings, reload before saving, testing or removing them. A pending report is skipped if its settings change before dispatch. A message already being sent cannot be recalled. Each login field accepts up to 512 UTF-8 bytes.
+
+Use **Preview email and PDF** with sample data before configuring SMTP, or select a compatible record from History. The popup opens on the **Email** tab using your current options. When the attachment is enabled, switch to **PDF** to browse pages, zoom or download the file. The preview uses the same layout as the attachment. Fonts can vary slightly by device. On small screens the preview fills the display. Close it with the × button or Escape to return to the settings. If you tabbed into the email to scroll it, press Shift+Tab to return to the dialog controls first. Collapsing Email reports cancels a pending preview. Previewing saves nothing and sends no email.
+
+Sending the latest completed report requires saved email settings and confirmation. It always uses the latest eligible completion shown when the page loaded, independent of the preview selection. Reload after a new completion.
+
+**Report options** lets you choose summary or detailed email, a one-page or detailed PDF, or no attachment. Detailed email and PDF are the defaults. The server name, custom alias, HTTPS link and individual drive rows are opt-in. Leave the address blank to keep your webGUI hostname private. An optional HTTPS hostname with a port links to Scheduler. Paths, IP literals, credentials and queries are rejected. An alias can use up to 40 ASCII letters, digits, spaces, underscores or hyphens and must begin with a letter or digit.
+
+Increment reports show the pause owner, observed restrictions, remaining work and estimated active time when available. A finish estimate requires a schedule-owned pause with a usable future window and no other observed blocker. It assumes the same speed and no extra interruptions. Manual pauses have no promised resume time. Observed waits can overlap.
+
+The detailed PDF plots active intervals and speed by increment. The email lists up to 10 recent increments. Compare with 3, 5 (default) or 10 earlier full checks of the same action, mode, size and recorded slot layout. A median needs at least three matches. A speed drop of 15% or more prompts a review. This comparison cannot detect a replacement drive of the same size in the same slot.
+
+Temperatures are sampled in Celsius by array slot. First, peak and latest describe observations, which can miss peaks or be interrupted by a reboot. Limits reflect the latest observed heat settings. Enable drive rows for individual readings in a detailed PDF. A dash marks missing data. No serial numbers are needed.
+
+History previews use up to 25 recent compatible Plus results. The last 10 tracked operations retain detailed measurements for up to 128 recent increments each. Older records can lack coverage, temperature, timing or layout data. The plugin keeps the original History rows. Removing email settings does not delete History.
+
+Detailed messages include progress, timing, average speed, errors, trigger, action, versions and native status. The email and printable A4 sheet show the proportion of elapsed time spent running. Elapsed time uses the first start and final finish. The error count preserves the highest observed checkpoint or matching native History count across increments. The localized HTML and plain text share data with an English technical PDF. Completion includes tracked cancellations and failures saved to History. Assistant checks have separate opt-in events and an independent PDF switch under **Report options**. Turning off the full-check schedule leaves any selected Assistant events enabled. This independent channel can coexist with native Unraid notifications.
+
+Use HTTPS for settings. The password is recoverable on the boot device. Protect flash backups and use **Remove email settings** to delete the configuration. See [setup and limitations](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Background-Tasks-and-Notifications#email-reports).
+
 ## Files, backups, and removal
 
 | Item | Location |
@@ -194,6 +243,7 @@ See [notification coordination](https://github.com/alexphillips-dev/Parity-Check
 | Runtime files | `/usr/local/emhttp/plugins/parity.check.tuning.plus/` |
 | Configuration/state directory | `/boot/config/plugins/parity.check.tuning.plus/` |
 | Configuration | `parity.check.tuning.plus.cfg` in the configuration directory |
+| SMTP settings | `parity.check.tuning.plus.smtp.json` in the configuration directory, including credentials |
 | Cron, progress, and markers | Plugin-prefixed files in the configuration directory |
 | Displayed version | Runtime-directory `parity.check.tuning.plus.version` |
 | Native catalogs | `/usr/local/emhttp/languages/<locale>/paritychecktuningplus.txt` |

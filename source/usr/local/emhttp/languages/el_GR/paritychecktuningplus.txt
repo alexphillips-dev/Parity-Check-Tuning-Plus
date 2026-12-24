@@ -13,13 +13,21 @@
  outside active period so needs pausing=... εκτός ενεργού περιόδου οπότε χρειάζεται παύση
  using =... χρησιμοποιώντας
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=Μια καταχώριση crontab θα πρέπει να έχει 5 τιμές διαχωρισμένες με κενό χώρο που ορίζουν τα λεπτά, την ώρα, την ημέρα του μήνα, τον μήνα, την ημέρα της εβδομάδας.  Κάντε κλικ στον σύνδεσμο crontab για να λάβετε περισσότερες λεπτομέρειες σχετικά με έγκυρες μορφές.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Μια αναντιστοιχία από μόνη της δεν μπορεί να εντοπίσει έναν ελαττωματικό δίσκο. Ελέγξτε την καλωδίωση, την τροφοδοσία, τη σταθερότητα της μνήμης και την υγεία του δίσκου.
 Action=Δράση
 Active=Ενεργός
+Advanced monitoring and fallback estimates=Προηγμένη παρακολούθηση και εκ των υστέρων εκτιμήσεις
+After addressing the cause, run a full parity check to verify the array=Αφού αντιμετωπίσετε την αιτία, εκτελέστε έναν πλήρη έλεγχο ισοτιμίας για να επαληθεύσετε τον πίνακα.
 Aligned start sector=Ευθυγραμμισμένος τομέας έναρξης
+Alignment group=Ομάδα ευθυγράμμισης
 All=Όλα
+All sizes=Όλα τα μεγέθη
 Analyze results from an array operation=Αναλύστε τα αποτελέσματα από μια λειτουργία πίνακα
+Another array operation is running=Μια άλλη λειτουργία πίνακα εκτελείται
 Appears to be a %s array operation=Φαίνεται ότι είναι μια λειτουργία πίνακα %1$s
-Apply=Εφαρμόστε
+Apply=Εφαρμογή
+Approximate estimate from same-size Unraid checks Correction mode unknown=Κατά προσέγγιση εκτίμηση από ίδιου μεγέθους Unraid επιταγές. Άγνωστος τρόπος διόρθωσης.
+Array coverage=Κάλυψη συστοιχίας
 Array has just been started=Ο πίνακας μόλις ξεκίνησε
 Array is being started=Ο πίνακας ξεκινά
 Array must be started to use this assistant=Ο πίνακας πρέπει να ξεκινήσει για να χρησιμοποιεί αυτόν τον βοηθό
@@ -28,48 +36,86 @@ Array operation completed=Ολοκληρώθηκε η λειτουργία συ�
 Array operation not resumed - outside increment window=Η λειτουργία συστοιχίας δεν συνεχίστηκε - εξωτερικό παράθυρο αύξησης
 Array operation restarted=Η λειτουργία συστοιχίας επανεκκινήθηκε
 Array operation will not be restarted=Η λειτουργία συστοιχίας δεν θα επανεκκινηθεί
+Array sector map=Χάρτης τομέα πίνακα
 Array shutdown=Τερματισμός συστοιχίας
 Array size is not available=Το μέγεθος πίνακα δεν είναι διαθέσιμο
+Array state unavailable=Η κατάσταση πίνακα δεν είναι διαθέσιμη
+Array status=Κατάσταση πίνακα
 Array stopping=Διακοπή συστοιχίας
 Array stopping while %s was in progress %s=Ο πίνακας σταματά ενώ %1$s ήταν σε εξέλιξη %2$s
 Array stopping Restart will be attempted on next array start=Διακοπή πίνακα: Η επανεκκίνηση θα επιχειρηθεί στην επόμενη εκκίνηση του πίνακα
 Ascending=Αύξουσα
+Assistant email events are independent of regular reports All are off by default=Τα συμβάντα ηλεκτρονικού ταχυδρομείου του Βοηθού είναι ανεξάρτητα από τακτικές αναφορές. Όλα είναι απενεργοποιημένα από προεπιλογή.
+Assistant history is unavailable=Το ιστορικό του Βοηθού δεν είναι διαθέσιμο
+At each increment pause=Σε κάθε παύση
+Attach Assistant PDF=Επισυνάψτε το Βοηθό PDF
 Automatic=Αυτόματο
 Automatic parity check pause not configured=Δεν έχει ρυθμιστεί η αυτόματη παύση ελέγχου ισοτιμίας
+Automatic stop unconfirmed=Η αυτόματη διακοπή δεν επιβεβαιώθηκε
+Automatic stop unconfirmed Check the operation on Main=Η αυτόματη διακοπή δεν έχει επιβεβαιωθεί. Ελέγξτε τη λειτουργία στο Main.
 Average Speed=Μέση Ταχύτητα
 Average increments=Μέσες προσαυξήσεις
 Average parity check speed=Μέση ταχύτητα ελέγχου ισοτιμίας
 Average runtime=Μέσος χρόνος εκτέλεσης
+Awaiting operation confirmation=Αναμονή επιβεβαίωσης λειτουργίας
 Background activity %s=Δραστηριότητα παρασκηνίου: %1$s
 Basic=Βασικό
 Before you can set this option to Yes you must first have enabled system notifications=Για να ορίσετε αυτήν την επιλογή σε Ναι, πρέπει πρώτα να έχετε ενεργοποιήσει τις ειδοποιήσεις συστήματος.
+Block size=Μέγεθος μπλοκ
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Τα μπλοκ αντιπροσωπεύουν λογικούς τομείς 512 byte. Ο χάρτης δεν μπορεί να προσδιορίσει την υγεία του δίσκου.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Και οι δύο μετατοπίσεις πρέπει να είναι κάτω από το χαμηλότερο όριο προειδοποίησης δίσκου με ενεργοποιημένη διάταξη (%1$s °C).
+Byte offset=Μετατόπιση byte
+Cancel=Ακύρωση
 Cancel a running parity check=Ακυρώστε έναν τρέχοντα έλεγχο ισοτιμίας
 Cancel request=Ακύρωση αιτήματος
 Canceled=Ακυρώθηκε
+Canceled Full coverage was not confirmed=Ακυρώθηκε. Η πλήρης κάλυψη δεν επιβεβαιώθηκε.
 Chart metric=Μέτρηση γραφήματος
-Check=Έλεγχος
-Choose a start point and a larger end point within the disk=Επιλέξτε ένα σημείο έναρξης και ένα μεγαλύτερο σημείο λήξης μέσα στο δίσκο
+Check preview=Ελέγξτε την προεπισκόπηση
+Check running Plus could not initialize tracking=Ο έλεγχος εκτελείται. Το Plus δεν μπόρεσε να ξεκινήσει την παρακολούθηση της προόδου.
+Check start unconfirmed Verify array status before retrying=Η έναρξη του ελέγχου δεν επιβεβαιώθηκε. Ελέγξτε την κατάσταση της συστοιχίας πριν δοκιμάσετε ξανά.
+Check the pause in Unraid before resuming manually=Ελέγξτε την παύση Unraid πριν συνεχίσετε χειροκίνητα.
+Check the report options, alias and HTTPS address=Ελέγξτε τις επιλογές αναφοράς, το ψευδώνυμο και τη διεύθυνση HTTPS.
+Check the server, port, email addresses and login details=Ελέγξτε τον διακομιστή, τη θύρα, τις διευθύνσεις email και τα στοιχεία σύνδεσης.
+Checkable capacity=Ελεγχόμενη χωρητικότητα
+Checks used=Έλεγχοι που χρησιμοποιήθηκαν
 Choose sectors or percentages=Επιλέξτε τομείς ή ποσοστά
 Choose whether to write corrections=Επιλέξτε αν θέλετε να γράψετε διορθώσεις
+Clear Assistant history=Εκκαθάριση ιστορικού του Βοηθού
+Clear selection=Εκκαθάριση επιλογής
 Click to show Array Operations history=Κάντε κλικ για να εμφανιστεί το ιστορικό Λειτουργιών Array
 Click to show Parity check entries from syslog=Κάντε κλικ για να εμφανιστούν οι καταχωρίσεις ελέγχου ισοτιμίας από το σύστημα καταγραφής
+Close=Κλείσιμο
 Command Line was=Γραμμή εντολών ήταν
+Compare similar checks=Συγκρίνετε παρόμοιους ελέγχους
 Completed=Ολοκληρώθηκε
 Completed full parity checks only Missing values are excluded from averages=Ολοκληρωμένοι έλεγχοι πλήρους ισοτιμίας μόνο. Οι τιμές που λείπουν εξαιρούνται από τους μέσους όρους.
 Completed partial check %s=Ολοκληρώθηκε μερικός έλεγχος (%1$s)
 Completed with errors=Ολοκληρώθηκε με λάθη
 Configuration=Διαμόρφωση
-Correcting=Διόρθωση
+Configured=Διαμόρφωση
+Connection security=Ασφάλεια σύνδεσης
+Copied=Αντιγράφηκε
+Copy sector=Τομέας αντιγραφής
+Corrected=Διορθώθηκε
+Correcting=Με διόρθωση
 Correction mode=Λειτουργία διόρθωσης
+Current restrictions=Τρέχοντες περιορισμοί
 Custom=Προσαρμοσμένο
 Custom Pause and Resume schedules must never occur in the same minute=Τα προσαρμοσμένα προγράμματα Παύσης και Συνέχισης δεν πρέπει ποτέ να εμφανίζονται στο ίδιο λεπτό.
+Custom alias=Προσαρμοσμένο ψευδώνυμο
 Daily=Καθημερινά
+Data drives=Μονάδες δίσκου δεδομένων
 Data-Rebuild=Data-Rebuild
 Date=Ημερομηνία
 Debug=Εντοπισμός σφαλμάτων
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Η λειτουργία εντοπισμού σφαλμάτων έχει σκοπό να δώσει στους χρήστες μια αίσθηση για το πότε η προσθήκη είναι ενεργή. Η λειτουργία εντοπισμού σφαλμάτων μπορεί να δημιουργήσει συχνές πρόσθετες εγγραφές στο αρχείο καταγραφής sys, επομένως μην αφήνετε τη λειτουργία εντοπισμού σφαλμάτων ενεργή εάν δεν σας ενδιαφέρουν αυτές οι πληροφορίες.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Η λειτουργία εντοπισμού σφαλμάτων καταγράφει πρόσθετες αποφάσεις στον επιλεγμένο προορισμό καταγραφής. Επιστρέψτε στο Basic μετά την αντιμετώπιση προβλημάτων.
 Defaults=Προεπιλογές
+Delete all saved Assistant results=Διαγραφή όλων των αποθηκευμένων αποτελεσμάτων του Βοηθού;
+Delete result=Διαγραφή αποτελέσματος
+Delete this Assistant result=Διαγραφή αυτού του αποτελέσματος του Βοηθού;
 Descending=Φθίνουσα
+Detailed=Αναλυτικά
 Detected a change to the disk configuration=Εντοπίστηκε μια αλλαγή στη διαμόρφωση του δίσκου
 Detected disk configuration reset=Εντοπίστηκε επαναφορά της διαμόρφωσης του δίσκου
 Detected shutdown that was due to following drives reaching critical temperature=Εντοπίστηκε διακοπή λειτουργίας που οφειλόταν στο ότι οι ακόλουθοι δίσκοι έφτασαν σε κρίσιμη θερμοκρασία
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=Θέλετε πραγματικά �
 Do you really want to pause Automatic checks=Θέλετε πραγματικά να θέσετε σε παύση τους Αυτόματους ελέγχους;
 Do you really want to pause Clear operations=Θέλετε πραγματικά να θέσετε σε παύση τις λειτουργίες Εκκαθάρισης;
 Done=Έγινε
+Download PDF=Λήψη PDF
 Download support data=Λήψη δεδομένων υποστήριξης
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=Σύρετε σε μπλοκ, μετακινήστε ένα όριο ή χρησιμοποιήστε τα πλήκτρα Shift και βέλους. Το Prepare range προσθέτει το περιθώριο γύρω από το μπλοκ που επιθεωρήθηκε. Οι επεξεργασίες χάρτη απενεργοποιούν τις διορθώσεις.
 Drives been above resume temperature threshold for %s minutes=Οι μονάδες δίσκου ήταν πάνω από το όριο θερμοκρασίας συνέχισης για %1$s λεπτά
 Drives cooled down=Οι δίσκοι κρύωσαν
 ERROR=ΣΦΑΛΜΑ
+Each login field is limited to 512 UTF-8 bytes=Κάθε πεδίο σύνδεσης περιορίζεται στα 512 UTF-8 byte.
 Elapsed Time=Χρόνος που πέρασε
+Email=Email
+Email format=Μορφή email
+Email reports=Αναφορές ηλεκτρονικού ταχυδρομείου
+Email request failed Check the SMTP settings and your web session=Το αίτημα ηλεκτρονικού ταχυδρομείου απέτυχε. Ελέγξτε τις ρυθμίσεις SMTP και την περίοδο σύνδεσης ιστού σας.
+Email settings are busy Try again shortly=Οι ρυθμίσεις email είναι απασχολημένες. Προσπαθήστε ξανά σύντομα.
+Email settings changed Reload the page before continuing=Οι ρυθμίσεις email άλλαξαν. Επαναλάβετε τη φόρτωση της σελίδας πριν συνεχίσετε.
+Email settings removed=Οι ρυθμίσεις email καταργήθηκαν.
+Email settings saved=Οι ρυθμίσεις email αποθηκεύτηκαν.
 End date=Ημερομηνία λήξης
 End date must be on or after the start date=Η ημερομηνία λήξης πρέπει να είναι κατά ή μετά την ημερομηνία έναρξης.
 End point for check=Τελικό σημείο για έλεγχο
+Endpoint watch=Ρολόι Endpoint
+Enter a decimal capacity within the array using a decimal point=Εισαγάγετε μια δεκαδική χωρητικότητα μέσα στον πίνακα χρησιμοποιώντας μια υποδιαστολή.
 Error=Σφάλμα
 Error in custom entry=Σφάλμα στην προσαρμοσμένη καταχώριση
 Errors=Σφάλματα
+Errors were reported Review disk health and the operation history=Αναφέρθηκαν σφάλματα. Ελέγξτε την υγεία του δίσκου και το ιστορικό λειτουργίας.
+Estimated active time=Εκτιμώμενος ενεργός χρόνος
+Estimated active time left=Εκτιμώμενος ενεργός χρόνος που απομένει
+Estimated finish if uninterrupted=Εκτιμώμενο φινίρισμα εάν δεν διακοπεί
+Estimated time to stop=Εκτιμώμενος χρόνος διακοπής
+Estimated windows left=Εκτιμώμενα παράθυρα αριστερά
+Estimates assume one sampling interval Native updates and stopping can take longer=Οι εκτιμήσεις υποθέτουν ένα διάστημα δειγματοληψίας. Οι εγγενείς ενημερώσεις και η διακοπή μπορεί να διαρκέσουν περισσότερο.
+Expand map=Ανάπτυξη χάρτη
 Export all as CSV=Εξαγωγή όλων ως CSV
 Export matches as CSV=Εξαγωγή αντιστοιχιών ως CSV
 Export record as JSON=Εξαγωγή εγγραφής ως JSON
+Extended range=Μεγάλο εύρος ελέγχου
 Failed=Απέτυχε
+Fallback monitor=Εφεδρική οθόνη
+Fewer than three comparable checks=Λιγότεροι από τρεις συγκρίσιμοι έλεγχοι
 Filters=Φίλτρα
+Finish estimates=Ολοκληρώστε τις εκτιμήσεις
+Fit selection=Προβολή ολόκληρης της επιλογής
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Η καταγραφή φλας αυξάνει τις εγγραφές στη μονάδα flash. Το Plus διατηρεί το τρέχον αρχείο καταγραφής και ένα περιστρεφόμενο αρχείο καταγραφής. Χρησιμοποιήστε καταγραφή flash μόνο κατά τη συλλογή διαγνωστικών.
 Flash only=Μόνο φλας
 Following drives overheated=Οι επόμενες μονάδες δίσκου υπερθερμάνθηκαν
 Friday=Παρασκευή
+Full array=Ολόκληρη η συστοιχία
+Full checks with matching size and correction mode Layout unknown=Πλήρεις έλεγχοι με αντίστοιχο μέγεθος και λειτουργία διόρθωσης. Άγνωστη διάταξη.
+Full checks with matching size, layout and correction mode=Πλήρεις έλεγχοι με αντίστοιχο μέγεθος, διάταξη και λειτουργία διόρθωσης
 High disk temperatures can shutdown server=Οι υψηλές θερμοκρασίες του δίσκου μπορούν να τερματίσουν τη λειτουργία του διακομιστή
+Historical log entries=Εγγραφές ιστορικού ημερολογίου
+Historical speed=Ιστορική ταχύτητα
 History=Ιστορία
+How this estimate was calculated=Πώς υπολογίστηκε αυτή η εκτίμηση
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=Εάν το πρόγραμμα παρακολούθησης τελικού σημείου δεν είναι διαθέσιμο, η προγραμματισμένη οθόνη ελέγχει την πρόοδο. Η ζωντανή κατάσταση δείχνει ποια μέθοδος χρησιμοποιείται.
 Inactive time=Ανενεργός χρόνος
 Incompatible options=Μη συμβατές επιλογές
 Inconsisten state information - Restart requested but no progress file=Πληροφορίες κατάστασης ασυνεπής - Ζητήθηκε επανεκκίνηση αλλά δεν υπάρχει αρχείο προόδου
+Incorrect=Λάθος
+Increment details=Λεπτομέρειες αύξησης
 Increment frequency=Αύξηση συχνότητας
 Increment pause time=Αύξηση του χρόνου παύσης
+Increment paused=Παύση τμήματος
 Increment resume time=Αύξηση χρόνου συνέχισης
 Increment window=Παράθυρο αύξησης
 Increments=Αυξήσεις
 Interrupted=Διακόπηκε
+Interrupted or canceled checks=Διακοπτόμενες ή ακυρωμένες επιταγές
 Invalid check range=Μη έγκυρο εύρος ελέγχου
 Invalid schedule=Μη έγκυρο πρόγραμμα
 Invalid timestamp=Μη έγκυρη χρονική σήμανση
+Jump to sector=Μετάβαση στον τομέα
 Last 12 months=Τελευταίοι 12 μήνες
 Last 30 days=Τελευταίες 30 ημέρες
 Last 6 months=Τελευταίοι 6 μήνες
@@ -126,23 +210,35 @@ Last observed sector=Τελευταίος τομέας που παρατηρήθ
 Last passed parity check=Τελευταίος περασμένος έλεγχος ισοτιμίας
 Last restart=Τελευταία επανεκκίνηση
 Latest change=Τελευταία αλλαγή
+Leave blank to keep the saved password=Αφήστε το κενό για να διατηρήσετε τον αποθηκευμένο κωδικό πρόσβασης
 Legacy=Παλιά μορφή
 Legacy records included=Παλαιότερες εγγραφές που περιλαμβάνονται
 Loading schedule preview=Φόρτωση προεπισκόπησης προγράμματος
+Mail delivery is unavailable Check PHP and curl on the server=Η αποστολή email δεν είναι διαθέσιμη. Ελέγξτε τα PHP και curl στον διακομιστή.
 Malformed record=Δυσμορφωμένο ρεκόρ
 Manual=Εγχειρίδιο
 Manual pause=Χειροκίνητη παύση
 Manually paused=Χειροκίνητη παύση
 Manually resumed=Συνέχισε μη αυτόματα
+Margin on each side=Περιθώριο σε κάθε πλευρά
+Mark Unraid version changes=Επισήμανση αλλαγών έκδοσης Unraid
 Measurements=Μετρήσεις
+Median speed=Μέση ταχύτητα
 Method used to specify start and stop points=Μέθοδος που χρησιμοποιείται για τον καθορισμό των σημείων έναρξης και διακοπής
+Missing readings=Λείπουν αναγνώσεις
 Monday=Δευτέρα
+Monitor interval=Διάστημα παρακολούθησης
 Multiple increments=Πολλαπλές αυξήσεις
 Native array state unavailable=Η κατάσταση του εγγενούς πίνακα δεν είναι διαθέσιμη
+Native check command failed=Η εντολή εγγενούς ελέγχου απέτυχε
 Native command did not reach the requested state=Η εγγενής εντολή δεν έφτασε στην κατάσταση που ζητήθηκε
 Native start accepted, awaiting confirmation=Εγγενής έναρξη αποδεκτή, σε αναμονή επιβεβαίωσης
 Native status=Εγγενής κατάσταση
+Nearby sectors up to 128 MiB apart are grouped together=Οι κοντινοί τομείς με απόσταση έως και 128 MiB ομαδοποιούνται.
+Newest first=Πρώτα τα νεότερα
 Next=Επόμενο
+Next eligible window=Επόμενο κατάλληλο παράθυρο
+Next reported sector=Επόμενος αναφερόμενος τομέας
 Next scheduled window=Επόμενο προγραμματισμένο παράθυρο
 No.=Όχι
 No Parity disk present=Δεν υπάρχει δίσκος ισοτιμίας
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=Δεν υπάρ�
 No array operation in progress but restart information saved=Δεν υπάρχει λειτουργία πίνακα σε εξέλιξη, αλλά οι πληροφορίες επανεκκίνησης αποθηκεύτηκαν
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=Δεν πραγματοποιείται έλεγχος για να διαπιστωθεί εάν υπάρχει κάποια άλλη δραστηριότητα που εκτελείται στον διακομιστή τη στιγμή που ολοκληρώνεται η λειτουργία του πίνακα. Ως μέτρο ασφαλείας, εάν απενεργοποιήσετε αυτήν την επιλογή ενώ εκτελείται μια λειτουργία συστοιχίας, τότε ο τερματισμός λειτουργίας θα ματαιωθεί.
 No comparable checks=Δεν υπάρχουν συγκρίσιμοι έλεγχοι
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=Δεν βρέθηκαν συμβατοί πλήρεις έλεγχοι ισοτιμίας. Το ιστορικό χρειάζεται επιτυχή έλεγχο με αντίστοιχο μέγεθος και καταγεγραμμένο χρόνο εκτέλεσης.
 No confirmed Plus stop=Δεν υπάρχει επιβεβαιωμένη στάση Plus
 No matching history rows=Δεν υπάρχουν αντίστοιχες σειρές ιστορικού
+No matching sectors=Δεν υπάρχουν αντίστοιχοι τομείς
 No parity check entries found in syslog=Δεν βρέθηκαν καταχωρήσεις ελέγχου ισοτιμίας στο syslog
 No parity check history present=Δεν υπάρχει ιστορικό ελέγχου ισοτιμίας
 No parity present, so no automatic parity check=Δεν υπάρχει ισοτιμία, επομένως δεν υπάρχει αυτόματος έλεγχος ισοτιμίας
 No restart information present=Δεν υπάρχουν πληροφορίες επανεκκίνησης
+No saved Assistant checks=Δεν υπάρχουν αποθηκευμένοι έλεγχοι Βοηθού
 No upcoming schedule edges=Δεν υπάρχουν επερχόμενες ακμές χρονοδιαγράμματος
-Non-Correcting=Μη Διορθωτικό
+Non-Correcting=Χωρίς διόρθωση
+Non-correcting check Review disk health and parity history before deciding on a correcting check=Μη διορθωτικός έλεγχος. Ελέγξτε την κατάσταση του δίσκου και το ιστορικό ισοτιμίας πριν αποφασίσετε για έλεγχο διόρθωσης.
 Not allowed as %s already running=Δεν επιτρέπεται καθώς ο %1$s εκτελείται ήδη
 Not automatic check %s=Μη αυτόματος έλεγχος (%1$s)
 Not recorded=Δεν έχει καταγραφεί
 Notifications not enabled=Οι ειδοποιήσεις δεν είναι ενεργοποιημένες
+Observed coverage=Παρατηρήθηκε κάλυψη
+Observed overrun=Πρόσθετοι τομείς που ελέγχθηκαν
+Observed traversal=Παρατηρήθηκε διάβαση
 Observed wait times=Παρατηρήθηκαν χρόνοι αναμονής
+Observed waits may overlap=Οι παρατηρούμενες αναμονές ενδέχεται να επικαλύπτονται
+Occurrences=Εμφανίσεις
+Off.=Απενεργοποίηση
+Oldest first=Πρώτα τα πιο παλιά
+On completion=Με την ολοκλήρωση
+On completion and at each increment pause=Κατά την ολοκλήρωση και σε κάθε παύση
 Only able to start a Read-Check as no parity drive present=Είναι δυνατή η εκκίνηση ενός ελέγχου ανάγνωσης μόνο καθώς δεν υπάρχει μονάδα δίσκου ισοτιμίας
 Only able to start a Read-Check due to number of disabled drives=Δυνατότητα έναρξης ελέγχου ανάγνωσης μόνο λόγω του αριθμού των απενεργοποιημένων δίσκων
+Only recent entries are shown=Εμφανίζονται μόνο οι πρόσφατες καταχωρήσεις
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Εμφανίζονται μόνο οι εγγεγραμμένες λεπτομέρειες. Το τρέχον πρόγραμμα δεν μπορεί να μας πει πώς ξεκίνησε μια προηγούμενη λειτουργία.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Γίνεται αναζήτηση μόνο του τρέχοντος αρχείου καταγραφής συστήματος. Η επανεκκίνηση ή η περιστροφή του αρχείου καταγραφής μπορεί να αφαιρέσει παλαιότερες καταχωρήσεις. Τα επαναλαμβανόμενα λάθη απαιτούν περαιτέρω διερεύνηση.
+Open Unraid=Ανοίξτε Unraid
+Operation details=Λεπτομέρειες λειτουργίας
+Operation insights=Πληροφορίες λειτουργίας
 Operations=Λειτουργίες
 Option not currently recognized=Η επιλογή δεν αναγνωρίζεται αυτήν τη στιγμή
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=Προαιρετικό. Ένα όνομα κεντρικού υπολογιστή και μια προαιρετική θύρα προσθέτουν έναν σύνδεσμο Προγραμματιστή στα εξερχόμενα email. Αφήστε το κενό για να διατηρήσετε τη διεύθυνση ιδιωτική.
 Outcome=Αποτέλεσμα
+Outside selection=Εξωτερική επιλογή
 Outside the increment window=Έξω από το παράθυρο αύξησης
 Outside time slot for running operation type=Εξωτερική θυρίδα χρόνου για τον τύπο λειτουργίας λειτουργίας
 PAUSED=ΣΕ ΠΑΥΣΗ
+PDF attachment=συνημμένο PDF
+PDF technical notes=Τεχνικές σημειώσεις PDF
+PDF temperatures by drive slot=Θερμοκρασίες PDF ανά υποδοχή μονάδας δίσκου
 Parity Check=Έλεγχος ισοτιμίας
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus υλοτομία
 Parity Check Tuning Plus status=Parity Check Tuning Plus κατάσταση
 Parity Operation History=Ιστορικό Λειτουργίας Ισοτιμίας
 Parity Sync Data Rebuild=Συγχρονισμός ισοτιμίας / Αναδημιουργία δεδομένων
+Parity check entries from syslog=Εγγραφές ελέγχου ισοτιμίας από το syslog
 Parity check trends=Τάσεις ελέγχου ισοτιμίας
+Parity disk=Δίσκος ισοτιμίας
+Parity disks=Δίσκοι ισοτιμίας
+Parity drives=Οδηγίες ισοτιμίας
 Parity-Check=Ισοτιμία-Έλεγχος
 Parity-Sync=Ισοτιμία-Συγχρονισμός
 Partial=Μερική
 Partial check=Μερικός έλεγχος
 Partial check not started=Ο μερικός έλεγχος δεν ξεκίνησε
+Partial checks completed=Ολοκληρώθηκαν οι μερικοί έλεγχοι
+Partial checks with errors=Μερικοί έλεγχοι με λάθη
 Partial parity check %s=Μερικός έλεγχος ισοτιμίας (%1$s)
+Partly selected=Μερικώς επιλεγμένο
+Partly traversed=Μερικώς διασχισμένο
 Passed=Πέρασε
+Password or app password=Κωδικός πρόσβασης ή κωδικός εφαρμογής
 Pause=Παύση
 Pause %s=Παύση %1$s
 Pause a running array operation=Παύση μιας λειτουργίας πίνακα που εκτελείται
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=Παύση ενός δίσκου Η λειτουργία εκκαθάρισης παρατείνει το χρόνο πριν ο δίσκος προστεθεί με επιτυχία στη συστοιχία και είναι έτοιμος για μορφοποίηση και στη συνέχεια χρησιμοποιείται για αποθήκευση δεδομένων.  Στα περισσότερα συστήματα η λειτουργία εκκαθάρισης δίσκου δεν επηρεάζει αρνητικά την απόδοση, επομένως συνήθως αυτή η επιλογή παραμένει απενεργοποιημένη.
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=Η παύση μιας λειτουργίας που δημιουργεί ισοτιμία ή η ανακατασκευή ενός αποτυχημένου δίσκου έχει ένα επίπεδο κινδύνου, καθώς η συστοιχία σας δεν είναι ξανά σε προστατευμένη κατάσταση έως ότου ολοκληρωθεί με επιτυχία αυτή η λειτουργία.   Ενεργοποιήστε αυτήν την επιλογή μόνο εάν η λειτουργία επηρεάζει δυσμενώς τη χρήση του συστήματος και δεν ανησυχείτε για τον επιπλέον χρόνο που θα περάσει προτού το σύστημα βρεθεί ξανά σε προστατευμένη κατάσταση.
 Pausing automatic parity check=Παύση αυτόματου ελέγχου ισοτιμίας
+Peak temperature=Μέγιστη θερμοκρασία
 Percentage=Ποσοστό
 Percentage endpoints must be between 0 and 100=Τα ποσοστιαία τελικά σημεία πρέπει να είναι μεταξύ 0 και 100
 Period=Περίοδος
 Plus increments are disabled=Οι αυξήσεις συν είναι απενεργοποιημένες
 Plus operation types=Plus τύποι λειτουργίας
 Plus stop confirmed=Επιπλέον η στάση επιβεβαιώθηκε
+Port=Λιμάνι
+Position=Θέση
+Possible overrun=Πιθανός επιπλέον όγκος δεδομένων
+Possible total scanned=Εκτιμώμενος συνολικός όγκος δεδομένων
+Prepare range=Προετοιμάστε το εύρος
+Prepares a new range with corrections off Review it before starting=Προετοιμάζει μια νέα σειρά με τις διορθώσεις απενεργοποιημένες. Ελέγξτε το πριν ξεκινήσετε.
+Presets use your start point and turn corrections off Only ranges that fit are available=Οι προεπιλογές χρησιμοποιούν το σημείο εκκίνησης και απενεργοποιούν τις διορθώσεις. Διατίθενται μόνο σειρές που ταιριάζουν.
+Preview email and PDF=Προεπισκόπηση email και PDF
+Preview ready No email was sent=Έτοιμη η προεπισκόπηση. Δεν στάλθηκε email.
+Preview report=Προεπισκόπηση αναφοράς
 Preview schedule=Πρόγραμμα προεπισκόπησης
 Preview support data=Προεπισκόπηση δεδομένων υποστήριξης
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Η προεπισκόπηση χρησιμοποιεί τις τρέχουσες επιλογές χωρίς αποστολή ή αποθήκευση. Η αποστολή χρησιμοποιεί τον αποθηκευμένο παραλήπτη και την τελευταία ολοκληρωμένη λειτουργία.
 Previous=Προηγούμενο
+Previous Assistant checks=Προηγούμενοι έλεγχοι Βοηθού
+Previous checks=Προηγούμενοι έλεγχοι
+Previous comparable check=Προηγούμενος συγκρίσιμος έλεγχος
+Previous reported sector=Προηγούμενος αναφερόμενος τομέας
+Progress=Πρόοδος
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Η πρόοδος ελέγχεται περιοδικά. Ένας σύντομος έλεγχος μπορεί να περάσει τον στόχο του μεταξύ δειγμάτων. Η εκτίμηση χρησιμοποιεί συγκρίσιμους ολοκληρωμένους ελέγχους και αποκλείει παύσεις και καθυστερήσεις διακοπής.
 Range=Εύρος
+Range from start point=Εύρος από το σημείο εκκίνησης
+Raw entries=Ακατέργαστες καταχωρήσεις
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Εισαγάγετε ξανά τον κωδικό πρόσβασης εάν αλλάξει ο διακομιστής, η θύρα, η ασφάλεια ή το όνομα χρήστη. Αφήστε και τα δύο πεδία σύνδεσης κενά για ένα ρελέ χωρίς έλεγχο ταυτότητας.
 Read Check=Διαβάστε Έλεγχος
 Read-Check=Διαβάστε-Έλεγχος
+Ready=Έτοιμοι
+Recent increments=Πρόσφατες προσαυξήσεις
+Recipient email=Email παραλήπτη
+Recommended range=Συνιστώμενη περιοχή
 Records loaded=Τα αρχεία φορτώθηκαν
 Records skipped=Τα αρχεία παραλείφθηκαν
+Refresh=Ανανέωση
+Remaining data=Υπολειπόμενα δεδομένα
+Remove email settings=Καταργήστε τις ρυθμίσεις email
+Remove the SMTP configuration and saved password=Κατάργηση της διαμόρφωσης SMTP και του αποθηκευμένου κωδικού πρόσβασης;
+Repeat range=Εύρος επανάληψης
+Repeated temperature pauses were observed Review cooling and the configured limits=Παρατηρήθηκαν επαναλαμβανόμενες παύσεις θερμοκρασίας. Ελέγξτε την ψύξη και τα διαμορφωμένα όρια.
+Report identification=Αναφορά ταυτοποίησης
+Report options=Επιλογές αναφοράς
+Report preview=Προεπισκόπηση αναφοράς
+Reported sectors in range=Αναφερόμενοι τομείς εντός εύρους
+Request failed Reload the page and try again=Το αίτημα απέτυχε. Φορτώστε ξανά τη σελίδα και δοκιμάστε ξανά.
 Requested end sector=Ζητούμενος τελικός τομέας
+Requested size=Μέγεθος που ζητήθηκε
+Requested start sector=Ζητήθηκε τομέας έναρξης
 Requires Unraid 6103 or later=Απαιτεί Unraid 6.10.3 ή νεότερη έκδοση
 Reset filters=Επαναφορά φίλτρων
 Reset settings to defaults=Επαναφέρετε τις ρυθμίσεις στις προεπιλογές
+Reset view=Επαναφορά προβολής
 Restart pending=Εκκρεμεί η επανεκκίνηση
 Restart requested - but appears to not be happening=Ζητήθηκε επανεκκίνηση - αλλά φαίνεται ότι δεν πραγματοποιείται
 Restart will not be attempted=Δεν θα επιχειρηθεί επανεκκίνηση
 Restarted but prior pause could not be restored=Επανεκκίνηση, αλλά δεν ήταν δυνατή η επαναφορά της προηγούμενης παύσης
-Resume=Βιογραφικό
-Resume %s=Βιογραφικό %1$s
+Resume=Συνέχιση
+Resume %s=Συνέχιση %1$s
 Resume a paused array operation=Συνέχιση μιας λειτουργίας πίνακα σε παύση
 Resume an array operation at=Συνέχιση μιας λειτουργίας πίνακα στο
 Resume array operations on next array start=Συνέχιση των λειτουργιών του πίνακα στην επόμενη εκκίνηση του πίνακα
+Resume depends on the schedule and all active restrictions clearing=Η συνέχιση εξαρτάται από το χρονοδιάγραμμα και την εκκαθάριση όλων των ενεργών περιορισμών.
 Resumed=Συνέχισε
+Review the result in Unraid Main and History=Ελέγξτε το αποτέλεσμα στο Unraid Κύρια και Ιστορία.
 Rows per page=Σειρές ανά σελίδα
+Running · Automatic stop armed=Τρέξιμο · Αυτόματη στάση οπλισμένη
 Runtime=Χρόνος εκτέλεσης
+SMTP authentication failed Check the username and app password=Ο έλεγχος ταυτότητας SMTP απέτυχε. Ελέγξτε το όνομα χρήστη και τον κωδικό πρόσβασης της εφαρμογής.
+SMTP server=Διακομιστής SMTP
+SMTP server accepted the report=Ο διακομιστής SMTP αποδέχτηκε την αναφορά.
+SMTP server accepted the test email Check your inbox and PDF attachment=Ο διακομιστής SMTP αποδέχτηκε το δοκιμαστικό email. Ελέγξτε τα εισερχόμενά σας και το συνημμένο PDF.
+Sample data=Δείγματα δεδομένων
+Sample data only No array operation was started=Μόνο δείγματα δεδομένων. Δεν ξεκίνησε λειτουργία συστοιχίας.
 Saturday=Σάββατο
+Save changes before testing=Αποθηκεύστε τις αλλαγές πριν από τη δοκιμή.
+Save email settings=Αποθηκεύστε τις ρυθμίσεις email
+Save email settings before sending a test The PDF attachment is optional=Αποθηκεύστε τις ρυθμίσεις email πριν στείλετε μια δοκιμή. Το συνημμένο PDF είναι προαιρετικό.
+Saving results=Αποθήκευση αποτελεσμάτων
 Schedule preview unavailable=Η προεπισκόπηση χρονοδιαγράμματος δεν είναι διαθέσιμη
 Scheduled=Προγραμματισμένο
+Search entries=Αναζήτηση καταχωρήσεων
 Search operations=Αναζήτηση στις λειτουργίες
 Sector Numbers=Αριθμοί Τομέων
 Sector endpoints must be whole numbers within the disk=Τα τελικά σημεία τομέα πρέπει να είναι ακέραιοι αριθμοί εντός του δίσκου
+Sector number=Αριθμός τομέα
 Sectors=Τομείς
+Sectors per block=Τομείς ανά μπλοκ
+Select group=Επιλέξτε ομάδα
+Select visible=Επιλέξτε ορατό
+Selected sectors=Επιλεγμένοι τομείς
+Send last completed report=Αποστολή τελευταίας ολοκληρωμένης αναφοράς
 Send notification=Αποστολή ειδοποίησης
 Send notifications for Pause or Resume of increments=Αποστολή ειδοποιήσεων για Παύση ή Συνέχιση προσαυξήσεων
 Send notifications for mover or backup running=Στείλτε ειδοποιήσεις για εκκίνηση ή εφεδρική λειτουργία
 Send notifications for mover running=Στείλτε ειδοποιήσεις για τη λειτουργία του μετακινούμενου
 Send notifications for temperature related Pause or Resume=Στείλτε ειδοποιήσεις για Παύση ή Συνέχιση που σχετίζονται με τη θερμοκρασία
+Send reports=Αποστολή αναφορών
+Send test email=Αποστολή δοκιμαστικού email
+Send the last completed report to the saved recipient=Να σταλεί η τελευταία ολοκληρωμένη αναφορά στον αποθηκευμένο παραλήπτη;
+Sender email=Email αποστολέα
 Server time=Χρόνος διακομιστή
 Server will be shutdown when array operation completes=Ο διακομιστής θα τερματιστεί όταν ολοκληρωθεί η λειτουργία του πίνακα
+Set end=Ορίστε τέλος
+Set start=Ρύθμιση έναρξης
 Settings could not be activated Check the current schedule and system log=Δεν ήταν δυνατή η ενεργοποίηση των ρυθμίσεων. Ελέγξτε το τρέχον πρόγραμμα και το αρχείο καταγραφής συστήματος.
 Settings reset to default values=Οι ρυθμίσεις επαναφέρονται στις προεπιλεγμένες τιμές
 Settings saved and schedule activated=Οι ρυθμίσεις αποθηκεύτηκαν και το πρόγραμμα ενεργοποιήθηκε
+Short range=Μικρό εύρος ελέγχου
 Show Sector Numbers=Εμφάνιση Αριθμών Τομέων
 Show the status of a running parity check=Εμφάνιση της κατάστασης ενός τρέχοντος ελέγχου ισοτιμίας
 Shutdown aborted=Η διακοπή λειτουργίας ματαιώθηκε
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=Κάτι δ
 Sort by=Ταξινόμηση κατά
 Sort order=Σειρά ταξινόμησης
 Speed=Ταχύτητα
+Speed change=Αλλαγή ταχύτητας
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=Η ταχύτητα είναι κάτω από την πρόσφατη διάμεση τιμή. Ελέγξτε την ταυτόχρονη δραστηριότητα, την ψύξη και οδηγήστε την υγεία εάν αυτό επιμένει.
 Start a correcting parity check=Ξεκινήστε έναν διορθωτικό έλεγχο ισοτιμίας
 Start a non-correcting parity check=Ξεκινήστε έναν μη διορθωτικό έλεγχο ισοτιμίας
 Start a parity check with scheduled settings=Ξεκινήστε έναν έλεγχο ισοτιμίας με προγραμματισμένες ρυθμίσεις
 Start a partial parity check=Ξεκινήστε έναν μερικό έλεγχο ισοτιμίας
+Start alignment=Ευθυγράμμιση αρχικού τομέα
+Start confirmed=Η έναρξη επιβεβαιώθηκε
+Start correcting check=Έναρξη ελέγχου ισοτιμίας με διόρθωση
 Start date=Ημερομηνία έναρξης
+Start partial check=Έναρξη μερικού ελέγχου
 Start point for check=Σημείο εκκίνησης για έλεγχο
 Start the array=Ξεκινήστε τη συστοιχία
 Start the array and wait for other array operations to finish=Ξεκινήστε τον πίνακα και περιμένετε να ολοκληρωθούν άλλες λειτουργίες του πίνακα
+Start unconfirmed Check array status before retrying=Έναρξη ανεπιβεβαίωτη. Ελέγξτε την κατάσταση του πίνακα πριν προσπαθήσετε ξανά.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Ξεκινήστε με έναν μη διορθωτικό έλεγχο. Ενεργοποιήστε τις διορθώσεις μόνο όταν σκοπεύετε να ενημερώσετε την ισοτιμία.
 Starting Shutdown=Έναρξη τερματισμού λειτουργίας
 Status=Κατάσταση
+Stop failed Plus will retry while ownership is verified=Η διακοπή απέτυχε. Το Plus θα προσπαθήσει ξανά όσο επαληθεύεται η ιδιοκτησία.
+Stop requested Waiting for native confirmation=Ζητήθηκε διακοπή. Αναμονή για εγγενή επιβεβαίωση.
 Stop the array=Σταματήστε τη συστοιχία
 Successful=Επιτυχημένος
+Summary=Περίληψη
 Sunday=Κυριακή
 Syslog and Flash=Syslog και Flash
+Syslog is unavailable=Το Syslog δεν είναι διαθέσιμο
 Syslog only=Μόνο Syslog
 System crashed=Το σύστημα κατέρρευσε
+TLS verification failed Check the server name, certificate and port=Η επαλήθευση TLS απέτυχε. Ελέγξτε το όνομα του διακομιστή, το πιστοποιητικό και τη θύρα.
+Target reached Waiting for the monitor=Ο στόχος επιτεύχθηκε. Αναμονή για την οθόνη.
+Technical sector information=Πληροφορίες για τον τεχνικό τομέα
 Temperature=Θερμοκρασία
 Temperature Pause and Resume=Παύση και συνέχιση της θερμοκρασίας;
+Temperature summary=Περίληψη θερμοκρασίας
+Test report=Έκθεση δοκιμής
 Testing=Δοκιμές
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Η λειτουργία δοκιμής χρησιμοποιείται συνήθως μόνο από τον συγγραφέα της προσθήκης ή όταν συλλέγονται στοιχεία για ένα ύποπτο σφάλμα στην προσθήκη. Η λειτουργία δοκιμής είναι πολύ αναλυτική και δημιουργεί πολλές πρόσθετες εγγραφές αρχείου καταγραφής, επομένως δεν θέλετε να ενεργοποιηθεί εκτός εάν είναι πραγματικά απαραίτητο.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Η λειτουργία δοκιμής παράγει λεπτομερείς, συχνές εγγραφές στο ημερολόγιο. Χρησιμοποιήστε το μόνο κατά τη διερεύνηση ενός προβλήματος.
 The Pause and Resume times cannot be identical=Οι χρόνοι Παύσης και Συνέχισης δεν μπορούν να είναι πανομοιότυποι.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Οι χρόνοι Παύσης και Συνέχισης δίνουν μια αυξητική διάρκεια μεγαλύτερη από 12 ώρες, κάτι που είναι ασυνήθιστο.  Είστε σίγουροι ότι αυτά είναι ο σωστός τρόπος;
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Η τιμή Resume πρέπει να είναι μεγαλύτερη από την Pause για να λειτουργήσουν σωστά οι Pause και Resume που σχετίζονται με τη θερμότητα, καθώς αφαιρούνται και οι δύο από την προειδοποιητική τιμή θερμοκρασίας δίσκου κατά τον υπολογισμό της επιθυμητής θερμοκρασίας
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=Η ρύθμιση Unraid Αθροιστικός Έλεγχος ισοτιμίας πρέπει να οριστεί σε Όχι εάν θέλετε να χρησιμοποιήσετε την προσθήκη Parity Check Tuning Plus για να εκτελέσετε λειτουργίες Array σε προσαυξήσεις
+The attached PDF contains the technical report=Το συνημμένο PDF περιέχει την τεχνική έκθεση.
+The check may continue beyond the requested end before Plus can stop it=Ο έλεγχος μπορεί να συνεχιστεί πέρα από το ζητούμενο τέλος προτού το Plus μπορέσει να τον σταματήσει.
 The end point must be larger than the start=Το τελικό σημείο πρέπει να είναι μεγαλύτερο από την αρχή
 The following are also available for testing purposes only=Τα παρακάτω είναι επίσης διαθέσιμα μόνο για δοκιμαστικούς σκοπούς
+The map covers the aligned range The last block may be smaller=Ο χάρτης καλύπτει το ευθυγραμμισμένο εύρος. Το τελευταίο μπλοκ μπορεί να είναι μικρότερο.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Η μέση ταχύτητα χρησιμοποιεί ολοκληρωμένους πλήρεις ελέγχους. Κάθε ταχύτητα είναι το μέγεθος του καταγεγραμμένου πίνακα διαιρούμενο με τον ενεργό χρόνο.
+The operation failed Review the native status and Unraid system log=Η επέμβαση απέτυχε. Ελέγξτε την εγγενή κατάσταση και Unraid αρχείο καταγραφής συστήματος.
+The operation finished without reported errors=Η λειτουργία ολοκληρώθηκε χωρίς αναφερόμενα σφάλματα.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Η τιμή που καθορίσατε φαίνεται ασυνήθιστα μεγάλη, καθώς δεν είναι απόλυτη τιμή, αλλά είναι σχετική με την τιμή που καθορίζεται για τους δίσκους Επίπεδο προειδοποίησης θερμοκρασίας στο επίπεδο Unraid
+Thermal pauses=Θερμικές παύσεις
+This check writes parity corrections and may continue past the requested end=Αυτός ο έλεγχος εγγράφει διορθώσεις ισοτιμίας και μπορεί να συνεχίσει μετά το ζητούμενο τέλος.
+This increment has paused The operation is incomplete=Το τρέχον τμήμα είναι σε παύση. Η λειτουργία δεν έχει ολοκληρωθεί ακόμη.
 This might affect array integrity=Αυτό μπορεί να επηρεάσει την ακεραιότητα του πίνακα
+This range is shorter than the fallback monitor interval Check the live monitoring status=Αυτό το εύρος είναι μικρότερο από το διάστημα της εφεδρικής οθόνης. Ελέγξτε την κατάσταση ζωντανής παρακολούθησης.
+This range may finish between one-second observations The check may continue past your target=Αυτό το εύρος μπορεί να τελειώσει μεταξύ παρατηρήσεων ενός δευτερολέπτου. Ο έλεγχος μπορεί να συνεχιστεί πέρα ​​από τον στόχο σας.
+This report is unavailable or changed Reload History and try again=Αυτή η αναφορά δεν είναι διαθέσιμη ή έχει αλλάξει. Επαναλάβετε τη φόρτωση του ιστορικού και δοκιμάστε ξανά.
 Thursday=Πέμπτη
 Tidy shutdown file not present in %s event=Τακτοποιημένο αρχείο τερματισμού λειτουργίας δεν υπάρχει στο συμβάν %1$s
+Time breakdown=Ανάλυση χρόνου
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Οι χρόνοι περιλαμβάνουν πιθανή καθυστέρηση δειγματοληψίας. Τα επιπλέον δεδομένα υπολογίζονται για ένα διάστημα, περιορισμένο από την υπολειπόμενη χωρητικότητα. Οι εγγενείς ενημερώσεις και οι καθυστερήσεις διακοπής μπορεί να διαρκέσουν περισσότερο.
 Trigger=Σκανδάλη
+Troubleshooting and help=Αντιμετώπιση προβλημάτων και βοήθεια
 Tuesday=Τρίτη
+Unable to save email settings Check the boot device=Δεν είναι δυνατή η αποθήκευση ρυθμίσεων email. Ελέγξτε τη συσκευή εκκίνησης.
 Unable to stop array=Δεν είναι δυνατή η διακοπή του πίνακα
 Unavailable=Μη διαθέσιμο
 Unclean shutdown detected=Εντοπίστηκε ακάθαρτος τερματισμός λειτουργίας
+Under 1 second=Κάτω από 1 δευτερόλεπτο
 Unknown=Άγνωστο
 Unknown action %s=Άγνωστη ενέργεια: %1$s
 Unknown size=Άγνωστο μέγεθος
+Unobserved=Απαρατήρητο
+Unraid HTTPS address=Unraid Διεύθυνση HTTPS
 Unraid cumulative scheduling controls increments=Unraid Ο αθροιστικός προγραμματισμός ελέγχει τις αυξήσεις
 Unraid scheduled check=Unraid προγραμματισμένος έλεγχος
+Unraid server name=Unraid όνομα διακομιστή
+Unraid version=Έκδοση Unraid
 Unrecognized option=Μη αναγνωρισμένη επιλογή
 Unsupported format=Μη υποστηριζόμενη μορφή
 Unusually large value=Ασυνήθιστα μεγάλη αξία;
+Up to 32 historical syslog sectors in the requested range=Έως 32 τομείς ιστορικού συστήματος καταγραφής στο ζητούμενο εύρος.
 Update cron table entries=Ενημέρωση καταχωρήσεων πίνακα cron
 Updated cron settings are in %s=Οι ενημερωμένες ρυθμίσεις cron βρίσκονται στο %1$s
 Usage=Χρήση
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=Χρησιμοποιήστε έναν κωδικό πρόσβασης εφαρμογής όταν είναι διαθέσιμος. Τα διαπιστευτήρια αποθηκεύονται στη συσκευή εκκίνησης. Προστατέψτε τα αντίγραφα ασφαλείας flash.
 Use increments for %s %s=Χρησιμοποιήστε αυξήσεις για %1$s %2$s
 Use increments for Clear operations=Χρησιμοποιήστε αυξήσεις για λειτουργίες Clear
 Use increments for Parity Sync or Data Rebuild operations=Χρησιμοποιήστε προσαυξήσεις για λειτουργίες συγχρονισμού ισοτιμίας ή αναδόμησης δεδομένων
+Use new default=Χρήση νέας προεπιλογής
+Use recommended range=Χρησιμοποιήστε το προτεινόμενο εύρος
+Username=Όνομα χρήστη
+Using scheduled correction setting %s=Χρήση της ρύθμισης προγραμματισμένης διόρθωσης: %1$s
 Version=Έκδοση
 Versions Unraid %s, Plugin %s=Εκδόσεις: Unraid %1$s, Πρόσθετο %2$s
+Very small range=Πολύ μικρή εμβέλεια
+Visible sectors=Ορατοί τομείς
+Wait durations=Διάρκεια αναμονής
 Wait times are estimates and can overlap=Οι χρόνοι αναμονής είναι εκτιμήσεις και μπορεί να επικαλύπτονται.
 Waiting=Αναμονή
 Waiting for=Αναμονή για
 Wednesday=Τετάρτη
 Weekly=Εβδομαδιαία
+What does a parity error mean=Τι σημαίνει σφάλμα ισοτιμίας;
 Write Corrections to Parity=Γράψτε Διορθώσεις στην ισοτιμία
 Write current settings to syslog=Γράψτε τις τρέχουσες ρυθμίσεις στο syslog
 Yes.=Ναι
+Your saved selection matches the old 100-sector default=Η αποθηκευμένη επιλογή σας αντιστοιχεί στην παλιά προεπιλογή των 100 τομέων.
+Zoom in=Μεγέθυνση
+Zoom out=Σμίκρυνση
 :parityProblemsPlus_check_plug:
-> Το **Check** ζητά μερικό έλεγχο από τον ευθυγραμμισμένο τομέα έναρξης μέσω του καθορισμένου τελικού σημείου. Ορίστε το **Write Corrections** σε **Yes** για να γράψετε διορθώσεις ισοτιμίας.
->
-> Το Plus επαληθεύει την εγγενή εκκίνηση πριν αναλάβει την ιδιοκτησία και ελέγχει την πρόοδο στο διάστημα Μερικής παρακολούθησης. Ένας επιβεβαιωμένος έλεγχος μπορεί να περάσει το ζητούμενο τέλος προτού το Plus μπορέσει να τον σταματήσει.
+> Το Plus επαληθεύει την εγγενή αρχή πριν παρακολουθήσει το τελικό σημείο. Κατά τη διάρκεια ενός ενεργού ελέγχου, ένας προσωρινός παρατηρητής λαμβάνει δείγματα προόδου κάθε δευτερόλεπτο. Η κανονική Μερική οθόνη παρέχει εναλλακτική λύση και δοκιμάστε ξανά. Η λειτουργία μπορεί να συνεχιστεί πέρα ​​από τον στόχο.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=Ναι
 :end
 
 :parityProblemsPlus_end_plug:
-> Επιλέξτε πού θέλετε να λήξει η επιταγή. Μπορείτε να καθορίσετε το τελικό σημείο είτε ως αριθμό τομέα είτε ως ποσοστό του μεγέθους του μεγαλύτερου δίσκου ισοτιμίας.
->
-> Στην πράξη, για τεχνικούς λόγους, ο έλεγχος μπορεί να τελειώσει αργότερα από το σημείο που καθορίσατε, καθώς ο έλεγχος πραγματοποιείται μόνο μία φορά το λεπτό για να διαπιστωθεί εάν έχει επιτευχθεί το τελικό σημείο.
+> Χρησιμοποιήστε μια μεγαλύτερη τιμή για να καθορίσετε το τελικό σημείο. Η λειτουργία μπορεί να συνεχιστεί πέρα ​​από αυτό το σημείο μεταξύ των ελέγχων προόδου.
 :end
 
 :parityProblemsPlus_intro_plug:
-Το **Parity Check Tuning Plus Assistant** είναι μέρος της προσθήκης **Parity Check Tuning Plus**.<p/>
-Η τρέχουσα κατάσταση είναι **ΠΕΙΡΑΜΑΤΙΚΗ** και είναι πάντα πιθανό αυτός ο βοηθός να αφαιρεθεί στο μέλλον).
-**(τα σχόλια είναι ευπρόσδεκτα για τη βασική ιδέα και τις ιδέες για βελτίωση)**.<p/>
-Η ιδέα είναι ότι αυτός ο βοηθός μπορεί να χρησιμοποιηθεί αφού ένας έλεγχος ισοτιμίας ή έλεγχος ανάγνωσης έχει αναφέρει προβλήματα και καταγράφει τις λεπτομέρειες τυχόν τομέων προβλημάτων στο σύστημα καταγραφής.
-Σε πολλές περιπτώσεις, τέτοια σφάλματα μπορεί να οφείλονται σε εξωτερικούς παράγοντες όπως η καλωδίωση ή το τροφοδοτικό και όχι στους πραγματικούς δίσκους.<p/>
-Δεν είναι επίσης ασυνήθιστο, ιδιαίτερα σε συστήματα που βασίζονται σε **Ryzen/ThreadRipper**, να εμφανίζονται τυχαία σφάλματα ισοτιμίας εάν η μνήμη RAM είναι υπερχρονισμένη
-(ένα προφίλ XMP **είναι** overclock),
-και ο συνδυασμός μητρικής πλακέτας/CPU μπορεί επίσης να επιβάλλει όρια που είναι χαμηλότερα από αυτά που μπορεί να υποστηρίξει η RAM.<p/>
-Εάν πιστεύετε ότι έχετε διορθώσει οτιδήποτε προκάλεσε την εμφάνιση των προβλημάτων, μπορείτε να χρησιμοποιήσετε αυτόν τον βοηθό για να εκτελέσετε έναν μερικό έλεγχο σε ένα στενό εύρος για να δείτε εάν το πρόβλημα εξακολουθεί να παρουσιάζεται.
-Αυτό μπορεί να είναι πολύ πιο γρήγορο από το να πρέπει να εκτελέσετε έναν πλήρη έλεγχο ισοτιμίας ή να διαβάσετε τον έλεγχο για να δείτε εάν έχετε επιλύσει το πρόβλημα ή να εκτελέσετε μια δοκιμή εκτεταμένης SMART δίσκου για να δοκιμάσετε τον πραγματικό δίσκο.<p/>
-**ΣΗΜΑΝΤΙΚΟ**: Αυτός ο βοηθός δεν θα πρέπει ποτέ να χρησιμοποιείται ως εναλλακτική λύση για την εκτέλεση πλήρους ελέγχου ισοτιμίας όταν πιστεύετε ότι το πρόβλημα έχει επιλυθεί.
+Διερευνήστε τα αναφερόμενα σφάλματα ισοτιμίας σε ένα επιλεγμένο εύρος. Αφού αντιμετωπίσετε την αιτία, εκτελέστε έναν πλήρη έλεγχο ισοτιμίας.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Όταν κάνετε κλικ στην επιλογή **Εμφάνιση Αριθμών Τομέα** τότε θα εμφανιστεί ένα παράθυρο διαλόγου
-> που εξάγει εγγραφές από το syslog που έχουν δείξει τυχόν τομείς για τους οποίους υπάρχει ισοτιμία
-> εμφανίζεται ο τομέας και εάν διορθώθηκε ή είναι σφάλμα ισοτιμίας.
+> Ελέγξτε τα μηνύματα ισοτιμίας στο τρέχον αρχείο καταγραφής συστήματος. Οι καταχωρίσεις από προηγούμενες μπότες ενδέχεται να μην είναι διαθέσιμες.
 :end
 
 :parityProblemsPlus_start_plug:
-> Επιλέξτε από πού θέλετε να ξεκινήσει η επιταγή.  Μπορείτε να καθορίσετε το σημείο έναρξης είτε ως αριθμό τομέα είτε ως ποσοστό του μεγέθους του μεγαλύτερου δίσκου ισοτιμίας.
->
-> Ο καθορισμός απόλυτων τομέων είναι πιθανό να είναι ιδιαίτερα χρήσιμος όταν έχετε εξαγάγει τους αριθμούς τομέων από το *syslog* όταν ο αρχικός έλεγχος ισοτιμίας ανέφερε σφάλματα σε αυτούς τους τομείς. Σε μια μελλοντική έκδοση αυτής της προσθήκης, η προσθήκη ενδέχεται να βελτιωθεί για αυτόματη εξαγωγή τέτοιων τομέων από το *syslog* και να σας δώσει μια αναπτυσσόμενη λίστα, αλλά αυτή η δυνατότητα δεν έχει ακόμη εφαρμοστεί.
->
-> Στην πράξη, για τεχνικούς λόγους, ο έλεγχος μπορεί να ξεκινήσει λίγο νωρίτερα από το σημείο που καθορίσατε, αλλά αυτό θα είναι μόνο κατά ένα μικρό ποσό.
+> Εισαγάγετε έναν αρχικό τομέα, ποσοστό ή μετατόπιση χωρητικότητας. Η πραγματική έναρξη στρογγυλοποιείται σε πολλαπλάσιο των οκτώ τομέων.
 :end
 
 :parityProblemsPlus_type_plug:
-> Επιλέξτε τον τρόπο με τον οποίο θέλετε να καθορίσετε τα σημεία έναρξης και λήξης.
->
-> Είναι πιθανό να θέλετε να χρησιμοποιήσετε απόλυτους αριθμούς τομέα, εάν υπάρχουν κάποιοι που έχουν προηγουμένως αναφερθεί στο syslog ως σφάλμα.
-> Η χρήση απόλυτων αριθμών τομέα τείνει να είναι πιο ακριβής και να οδηγεί σε μικρότερες δοκιμές, αλλά μπορεί να γίνει μεγαλύτερη προσπάθεια για τη ρύθμιση.
->
-> Η εναλλακτική είναι η χρήση ποσοστών. Όταν χρησιμοποιείτε ποσοστά, τότε οι αριθμοί τομέα που αντιπροσωπεύουν υπολογίζονται ως ποσοστά του δίσκου μεγαλύτερης ισοτιμίας.
+> Επιλέξτε τομείς, ποσοστά ή μονάδες χωρητικότητας. Εισαγάγετε μετατοπίσεις χωρητικότητας από την αρχή του πίνακα. Η αρχή στρογγυλοποιείται προς τα κάτω και το τέλος στρογγυλοποιείται προς τα πάνω σε ολόκληρους τομείς. Οι επιλογές χωρητικότητας αποθηκεύονται ως τομείς.
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Yes.=Ναι
 :end
 
 :parity_tuning_plus_background_plug:
-> Αυτή η επιλογή είναι σχετική μόνο εάν έχετε ενεργοποιήσει την επιλογή Ρυθμίσεις-> Ειδοποιήσεις συστήματος (συνιστάται ανεπιφύλακτα).
->
-> Η ρύθμιση αυτής της επιλογής σε <strong>Yes</strong> σημαίνει ότι θα σας αποστέλλεται ειδοποίηση κάθε φορά
-> ώρα έναρξης ή ολοκλήρωσης μιας εργασίας στο παρασκήνιο, όπως το Appdata Backup ή η μετακίνηση. Εάν αυτή η επιλογή
-> ορίζεται τότε η ειδοποίηση αποστέλλεται κάθε φορά που αυτές οι λειτουργίες ξεκινούν ή σταματούν κατά τη διάρκεια μιας συστοιχίας
-> Η λειτουργία είναι ενεργή ακόμα κι αν δεν έχετε ρυθμίσει τη λειτουργία να παύεται ή να συνεχίζεται ενώ
-> τέτοιες εργασίες εκτελούνται. Αυτό μπορεί να είναι χρήσιμο για να δείτε πότε είναι η απόδοση του πίνακα
-> η λειτουργία είναι πιθανό να αλληλεπιδρά άσχημα με την εργασία παρασκηνίου όσον αφορά την απόδοση.
->
->Εάν προτιμάτε να μην λαμβάνετε τέτοιες ειδοποιήσεις, αφήστε αυτήν την επιλογή σε **Όχι**.
->Η ειδοποίηση αποστέλλεται ως μήνυμα κατηγορίας **Ειδοποίηση** στους στόχους που καθορίζονται στην ενότητα *<a href="Settings/Notifications">Ρυθμίσεις->Ρυθμίσεις ειδοποίησης</a>*.
+> Να ειδοποιούμαι όταν μια εργασία στο παρασκήνιο ξεκινά ή τελειώνει κατά τη διάρκεια μιας λειτουργίας πίνακα, ακόμα κι αν η αυτόματη παύση είναι απενεργοποιημένη. Διαμόρφωση παράδοσης κάτω από <a href="/Settings/Notifications">Ρυθμίσεις ειδοποιήσεων</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Yes.=Ναι
 :end
 
 :parity_tuning_plus_critical_plug:
-> Αυτή η τιμή υποδεικνύει πόσο κοντά στην τιμή που έχει οριστεί για το κρίσιμο όριο θερμοκρασίας δίσκου επιτρέπεται να φτάσει η θερμοκρασία ενός δίσκου πριν από την ενεργοποίηση του τερματισμού λειτουργίας του διακομιστή.
-> Μπορεί να θέλετε μια μικρή θετική τιμή για την ενεργοποίηση της παύσης πριν ο Unraid φτάσει να σας στείλει μια ειδοποίηση ότι έχει φτάσει το κρίσιμο όριο θερμοκρασίας για έναν δίσκο.
+> Αφαιρέστε αυτή τη μετατόπιση από την κρίσιμη θερμοκρασία κάθε μονάδας δίσκου για να καθορίσετε πότε θα τερματιστεί η λειτουργία του διακομιστή. Μια θετική μετατόπιση ενεργοποιεί τον τερματισμό νωρίτερα. Μια μονάδα δίσκου με απενεργοποιημένο κρίσιμο όριο αποκλείεται.
 >
->Εάν έχει οριστεί ένα ρητό όριο για μια μεμονωμένη μονάδα δίσκου, τότε αυτή είναι η τιμή που χρησιμοποιείται.  Εάν όχι, θα χρησιμοποιηθεί η καθολική ρύθμιση.
+> Για παράδειγμα, ένα όριο 55 °C και ένας τερματισμός ενεργοποίησης μετατόπισης 3 °C στους 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Yes.=Ναι
 :parity_tuning_plus_logging_plug:
 > Το **Basic** αναφέρει λειτουργίες και σφάλματα. Ο **Εντοπισμός σφαλμάτων** προσθέτει εσωτερικές αποφάσεις. Η **Δοκιμή** προσθέτει λεπτομερή διαγνωστικά και μπορεί να δημιουργήσει συχνά μηνύματα.
 >
-> Το αρχείο καταγραφής συστήματος διατηρείται στη μνήμη RAM. Η δοκιμή μπορεί επίσης να γράψει ένα αρχείο καταγραφής flash στον κατάλογο των προσθηκών. Το Plus περιστρέφει αυτό το αρχείο καταγραφής κατά 4 MiB και διατηρεί ένα προηγούμενο αρχείο καταγραφής. Χρησιμοποιήστε καταγραφή flash μόνο κατά τη συλλογή διαγνωστικών.
+> Οι νέες εγκαταστάσεις και οι προεπιλογές χρησιμοποιούν το αρχείο καταγραφής συστήματος. Μπορείτε να επιλέξετε τον προορισμό σε οποιοδήποτε επίπεδο καταγραφής. Οι ενημερώσεις διατηρούν την αποθηκευμένη επιλογή σας. Χρησιμοποιήστε την καταγραφή flash μόνο για διαγνωστικά. Το πρόσθετο περιστρέφει το αρχείο καταγραφής flash στα 4 MiB και διατηρεί ένα προηγούμενο αντίγραφο.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Yes.=Ναι
 :end
 
 :parity_tuning_plus_notify_plug:
-> Αυτή η επιλογή είναι σχετική μόνο εάν έχετε ενεργοποιήσει την επιλογή Ρυθμίσεις->Ειδοποιήσεις συστήματος (συνιστάται ιδιαίτερα).
->
-> Η ρύθμιση αυτής της επιλογής σε <strong>Yes</strong> σημαίνει ότι θα σας αποστέλλεται μια ειδοποίηση κάθε φορά που η προσθήκη διακόπτει ή συνεχίζει μια αύξηση κατά τη διάρκεια μιας λειτουργίας πίνακα.
->
->Εάν προτιμάτε να μην λαμβάνετε τέτοιες ειδοποιήσεις, αφήστε αυτήν την επιλογή σε **Όχι**.
->
->Οι ειδοποιήσεις που θεωρούνται απλώς ενημερωτικές αποστέλλονται ως μήνυμα κατηγορίας **Κανονικό** (πράσινο) στους στόχους που καθορίζονται στην ενότητα *<a href="Settings/Notifications">Ρυθμίσεις->Ρυθμίσεις ειδοποίησης</a>*, αν και οι πιο σημαντικές θα χρησιμοποιούν τις ειδοποιήσεις τύπου **Προειδοποίηση** (πορτοκαλί) ή *Σφάλμα** (κόκκινο) όπου φαίνεται σκόπιμο.
+> Ενεργοποιήστε τις ειδοποιήσεις για παύσεις και συνεχίσεις κατά τις προγραμματισμένες αυξήσεις. Διαμόρφωση παράδοσης κάτω από <a href="/Settings/Notifications">Ρυθμίσεις ειδοποιήσεων</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Yes.=Ναι
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Εάν οριστεί σε **Ναι**, τότε ξεκινά αυτόματα ένας τακτοποιημένος τερματισμός λειτουργίας του διακομιστή εάν οποιοσδήποτε δίσκος στη συστοιχία ή τις ομάδες φθάσει το καθορισμένο όριο θερμοκρασίας.
-> Οι θερμοκρασίες ελέγχονται σε σχέση με τα όρια που έχουν οριστεί για τα **Κρίσιμα** επίπεδα θερμοκρασίας δίσκου. Εάν έχει οριστεί μια κρίσιμη θερμοκρασία για μια μεμονωμένη μονάδα δίσκου (η πρόσβαση γίνεται κάνοντας κλικ στη μονάδα δίσκου στην καρτέλα Main), τότε αυτή είναι η τιμή που χρησιμοποιείται. Εάν όχι, θα χρησιμοποιηθεί η καθολική ρύθμιση (*<a href="Settings/DisplaySettings">Ρυθμίσεις->Ρυθμίσεις οθόνης</a>).
+> Ενεργοποιήστε τον αυτόματο τερματισμό του διακομιστή όταν μια συστοιχία ή μονάδα δίσκου φθάσει στην κρίσιμη θερμοκρασία της μείον τη διαμορφωμένη μετατόπιση. Ελέγξτε τα μεμονωμένα όρια μονάδας δίσκου και τις καθολικές προεπιλογές κάτω από <a href="/Settings/DisplaySettings">Ρυθμίσεις οθόνης</a>.
 >
->Αυτή η επιλογή προορίζεται να ενεργοποιηθεί εάν για κάποιο λόγο το σύστημα ψύξης του συστήματος είναι ανεπαρκές ή εάν έχει αποτύχει με κάποιο τρόπο. Η ιδέα είναι ότι θέλετε να κάνετε μια τακτοποιημένη διακοπή λειτουργίας πριν καταστραφούν οι δίσκοι λόγω υπερθέρμανσης. Ο τερματισμός λειτουργίας που ενεργοποιείται είναι λειτουργικά ο ίδιος όπως θα ήταν η περίπτωση πατήματος του κουμπιού Τερματισμός στην Κύρια σελίδα του Unraid GUI. Εάν οι ειδοποιήσεις είναι ενεργοποιημένες, τότε σας αποστέλλεται μία για να υποδείξετε ότι αυτό συνέβη.
+> Το πρόσθετο στέλνει μια ειδοποίηση πριν από τον τερματισμό λειτουργίας και ελέγχει τις θερμοκρασίες και τη ρύθμιση ξανά μετά από 30 δευτερόλεπτα. Όταν ξεκινήσει η επόμενη συστοιχία, το πρόσθετο καταγράφει την προηγούμενη θερμική απενεργοποίηση.
 >
->Όταν ο διακομιστής ξεκινήσει ξανά μετά από έναν τέτοιο τερματισμό, τότε όταν ξεκινήσει η συστοιχία θα ειδοποιηθείτε ότι συνέβη τερματισμός λειτουργίας που σχετίζεται με τη θερμοκρασία σε περίπτωση που δεν γνωρίζετε τον λόγο.
->
->**ΠΡΟΣΟΧΗ:** Εάν ο πίνακας σταματήσει ενώ μια λειτουργία πίνακα είναι ατελής, τότε η προεπιλεγμένη συμπεριφορά Unraid είναι ότι η πρόοδος μέχρι στιγμής χάνεται και μπορεί να γίνει επανεκκίνηση μόνο από την αρχή.
->
->Εάν έχετε ενεργοποιήσει την επιλογή επανεκκίνησης σε αυτό το πρόσθετο *και* ο τερματισμός είναι ένας τακτοποιημένος τερματισμός λειτουργίας) τότε θα γίνει προσπάθεια επανεκκίνησης της λειτουργίας του πίνακα από το σημείο στο οποίο είχε φτάσει προηγουμένως.
+> **Προσοχή**
+> Μια διακοπείσα λειτουργία μπορεί να χάσει την πρόοδο. Εάν η επανεκκίνηση είναι ενεργοποιημένη, η προσθήκη επιχειρεί να επανεκκινήσει τις κατάλληλες λειτουργίες μετά από έναν καθαρό τερματισμό λειτουργίας.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Η ρύθμιση αυτής της επιλογής σε **Ναι** σημαίνει ότι θα σας αποστέλλεται μια ειδοποίηση κάθε φορά που το πρόσθετο διακόπτει ή συνεχίζει μια λειτουργία συστοιχίας λόγω της θερμοκρασίας των μονάδων δίσκου σας.<br>Αν προτιμάτε να μην λαμβάνετε τέτοιες ειδοποιήσεις, αφήστε αυτήν την επιλογή σε **Όχι**. Η ειδοποίηση αποστέλλεται ως μήνυμα κατηγορίας **Ειδοποίηση** στους στόχους που καθορίζονται στο *<a href="Settings/Notifications">Ρυθμίσεις->Ρυθμίσεις ειδοποίησης</a>*.
+> Η ρύθμιση αυτής της επιλογής σε **Ναι** σημαίνει ότι θα σας αποστέλλεται μια ειδοποίηση κάθε φορά που το πρόσθετο διακόπτει ή συνεχίζει μια λειτουργία συστοιχίας λόγω της θερμοκρασίας των μονάδων δίσκου σας.<br>Αν προτιμάτε να μην λαμβάνετε τέτοιες ειδοποιήσεις, αφήστε αυτήν την επιλογή σε **Όχι**. Η ειδοποίηση αποστέλλεται ως μήνυμα κατηγορίας **Ειδοποίηση** στους στόχους που καθορίζονται στο *<a href="/Settings/Notifications">Ρυθμίσεις->Ρυθμίσεις ειδοποίησης</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -629,7 +829,7 @@ exit code=κωδικός εξόδου
 finished=τελειωμένος
 hr=hr
 manual=εγχειρίδιο
-min=ελάχ
+min=λεπτά
 mover=κινητής
 no action taken as appears restart outstanding=δεν έγινε καμία ενέργεια καθώς φαίνεται ότι η επανεκκίνηση εκκρεμεί
 no array operation in progress=καμία λειτουργία συστοιχίας σε εξέλιξη
@@ -643,5 +843,4 @@ sec=δευτ
 sector=τομέα
 trigger unknown - assume manual=άγνωστη ενεργοποίηση - υποθέστε εγχειρίδιο
 unknown=άγνωστο
-using scheduled mode of %s=χρησιμοποιώντας προγραμματισμένη λειτουργία του %1$s
 where action is one of=όπου η δράση είναι ένα από

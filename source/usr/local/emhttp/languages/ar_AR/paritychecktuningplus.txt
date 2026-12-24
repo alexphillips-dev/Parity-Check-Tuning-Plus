@@ -13,13 +13,21 @@
  outside active period so needs pausing=... خارج الفترة النشطة لذلك يحتاج إلى توقف مؤقت
  using =... باستخدام
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=يجب أن يحتوي إدخال crontab على 5 قيم مفصولة بمسافات تحدد الدقائق والساعة واليوم من الشهر والشهر واليوم من الأسبوع.  انقر على رابط crontab للحصول على مزيد من التفاصيل حول التنسيقات الصالحة.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=لا يمكن لعدم التطابق وحده تحديد القرص المعيب. تحقق من الكابلات والطاقة واستقرار الذاكرة وصحة القرص.
 Action=العمل
 Active=نشط
+Advanced monitoring and fallback estimates=المراقبة المتقدمة والتقديرات الاحتياطية
+After addressing the cause, run a full parity check to verify the array=بعد معالجة السبب، قم بإجراء فحص تكافؤ كامل للتحقق من المصفوفة.
 Aligned start sector=قطاع البداية الانحياز
+Alignment group=مجموعة المحاذاة
 All=الكل
+All sizes=جميع الأحجام
 Analyze results from an array operation=تحليل النتائج من عملية الصفيف
+Another array operation is running=يتم الآن تشغيل عملية صفيف أخرى
 Appears to be a %s array operation=يبدو أنها عملية صفيف %1$s
 Apply=تطبيق
+Approximate estimate from same-size Unraid checks Correction mode unknown=تقدير تقريبي من نفس الحجم Unraid الفحوصات. وضع التصحيح غير معروف.
+Array coverage=تغطية المصفوفة
 Array has just been started=لقد بدأ المصفوفة للتو
 Array is being started=يتم الآن بدء تشغيل المصفوفة
 Array must be started to use this assistant=يجب أن يبدأ المصفوفة لاستخدام هذا المساعد
@@ -28,48 +36,86 @@ Array operation completed=اكتملت عملية المصفوفة
 Array operation not resumed - outside increment window=لم يتم استئناف عملية المصفوفة - نافذة الزيادة الخارجية
 Array operation restarted=تم إعادة تشغيل عملية المصفوفة
 Array operation will not be restarted=لن يتم إعادة تشغيل عملية الصفيف
+Array sector map=خريطة قطاع المصفوفة
 Array shutdown=إيقاف تشغيل المصفوفة
 Array size is not available=حجم الصفيف غير متوفر
+Array state unavailable=حالة الصفيف غير متاحة
+Array status=حالة المصفوفة
 Array stopping=توقف المصفوفة
 Array stopping while %s was in progress %s=توقف المصفوفة بينما كان %1$s قيد التقدم %2$s
 Array stopping Restart will be attempted on next array start=إيقاف المصفوفة: ستتم محاولة إعادة التشغيل عند بدء المصفوفة التالية
 Ascending=تصاعدي
+Assistant email events are independent of regular reports All are off by default=أحداث البريد الإلكتروني للمساعد مستقلة عن التقارير المنتظمة. جميعها متوقفة بشكل افتراضي.
+Assistant history is unavailable=سجل المساعد غير متاح
+At each increment pause=عند كل توقف مؤقت
+Attach Assistant PDF=إرفاق مساعد PDF
 Automatic=تلقائي
 Automatic parity check pause not configured=لم يتم تكوين الإيقاف المؤقت للتحقق من التكافؤ التلقائي
+Automatic stop unconfirmed=التوقف التلقائي غير مؤكد
+Automatic stop unconfirmed Check the operation on Main=التوقف التلقائي غير مؤكد. تحقق من العملية على Main.
 Average Speed=متوسط السرعة
 Average increments=متوسط الزيادات
 Average parity check speed=متوسط سرعة التحقق من التكافؤ
 Average runtime=متوسط وقت التشغيل
+Awaiting operation confirmation=في انتظار تأكيد العملية
 Background activity %s=نشاط الخلفية: %1$s
 Basic=الأساسية
 Before you can set this option to Yes you must first have enabled system notifications=قبل أن تتمكن من ضبط هذا الخيار على نعم، يجب عليك أولاً تمكين إشعارات النظام.
+Block size=حجم الكتلة
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=تمثل الكتل قطاعات منطقية بحجم 512 بايت. لا يمكن للخريطة تحديد صحة القرص.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=يجب أن تكون كلا الإزاحتين أقل من الحد الأدنى لتحذير قرص الصفيف الممكّن (%1$s °C).
+Byte offset=إزاحة البايت
+Cancel=إلغاء
 Cancel a running parity check=قم بإلغاء التحقق من التكافؤ قيد التشغيل
 Cancel request=إلغاء الطلب
 Canceled=تم الإلغاء
+Canceled Full coverage was not confirmed=تم الإلغاء. ولم يتم تأكيد التغطية الكاملة.
 Chart metric=مقياس الرسم البياني
-Check=تحقق
-Choose a start point and a larger end point within the disk=اختر نقطة بداية ونقطة نهاية أكبر داخل القرص
+Check preview=تحقق من المعاينة
+Check running Plus could not initialize tracking=الفحص جارٍ. تعذّر على Plus بدء تتبّع التقدم.
+Check start unconfirmed Verify array status before retrying=تعذر تأكيد بدء الفحص. تحقق من حالة المصفوفة قبل إعادة المحاولة.
+Check the pause in Unraid before resuming manually=تحقق من الإيقاف المؤقت Unraid قبل الاستئناف يدويًا.
+Check the report options, alias and HTTPS address=تحقق من خيارات التقرير والاسم المستعار وعنوان HTTPS.
+Check the server, port, email addresses and login details=تحقق من الخادم والمنفذ وعناوين البريد الإلكتروني وتفاصيل تسجيل الدخول.
+Checkable capacity=القدرة القابلة للتحقق
+Checks used=الفحوصات المستخدمة
 Choose sectors or percentages=اختر القطاعات أو النسب المئوية
 Choose whether to write corrections=اختر ما إذا كنت تريد كتابة التصحيحات
+Clear Assistant history=مسح سجل المساعد
+Clear selection=مسح التحديد
 Click to show Array Operations history=انقر لإظهار سجل عمليات المصفوفة
 Click to show Parity check entries from syslog=انقر لإظهار إدخالات التحقق من التكافؤ من سجل النظام
+Close=إغلاق
 Command Line was=كان سطر الأوامر
+Compare similar checks=قارن الفحوصات المماثلة
 Completed=مكتمل
 Completed full parity checks only Missing values are excluded from averages=استكمال عمليات التحقق من التكافؤ الكامل فقط. يتم استبعاد القيم المفقودة من المتوسطات.
 Completed partial check %s=تم الانتهاء من الفحص الجزئي (%1$s)
 Completed with errors=اكتمل مع وجود أخطاء
 Configuration=التكوين
-Correcting=تصحيح
+Configured=تم تكوينه
+Connection security=أمان الاتصال
+Copied=منقول
+Copy sector=قطاع النسخ
+Corrected=تصحيح
+Correcting=مع التصحيح
 Correction mode=وضع التصحيح
+Current restrictions=القيود الحالية
 Custom=مخصص
 Custom Pause and Resume schedules must never occur in the same minute=يجب ألا تحدث جداول الإيقاف المؤقت والاستئناف المخصصة أبدًا في نفس الدقيقة.
+Custom alias=الاسم المستعار المخصص
 Daily=يوميا
+Data drives=محركات البيانات
 Data-Rebuild=إعادة بناء البيانات
 Date=التاريخ
 Debug=تصحيح
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=يهدف وضع التصحيح إلى منح المستخدمين فكرة عن الوقت الذي يكون فيه المكون الإضافي نشطًا. يمكن أن يقوم وضع التصحيح بإنشاء إدخالات سجل إضافية متكررة في ملف سجل النظام، لذا لا تترك وضع التصحيح نشطًا إذا لم تكن مهتمًا بهذه المعلومات.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=يسجل وضع تصحيح الأخطاء قرارات إضافية في وجهة السجل المحددة. العودة إلى الأساسي بعد استكشاف الأخطاء وإصلاحها.
 Defaults=الافتراضيات
+Delete all saved Assistant results=هل تريد حذف جميع نتائج "مساعد Google" المحفوظة؟
+Delete result=حذف النتيجة
+Delete this Assistant result=هل تريد حذف نتيجة المساعد هذه؟
 Descending=تنازلي
+Detailed=مفصلة
 Detected a change to the disk configuration=تم اكتشاف تغيير في تكوين القرص
 Detected disk configuration reset=تم اكتشاف إعادة ضبط تكوين القرص
 Detected shutdown that was due to following drives reaching critical temperature=تم اكتشاف إيقاف التشغيل الذي كان بسبب وصول محركات الأقراص التالية إلى درجة الحرارة الحرجة
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=هل تريد حقًا تسجيل �
 Do you really want to pause Automatic checks=هل تريد حقًا إيقاف عمليات التحقق التلقائية مؤقتًا؟
 Do you really want to pause Clear operations=هل تريد حقًا إيقاف عمليات المسح مؤقتًا؟
 Done=تم
+Download PDF=تحميل قوات الدفاع الشعبي
 Download support data=تنزيل بيانات الدعم
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=اسحب عبر الكتل، أو حرك الحدود، أو استخدم مفاتيح Shift ومفاتيح الأسهم. يضيف نطاق الإعداد الهامش حول الكتلة التي تم فحصها. تعمل تعديلات الخريطة على إيقاف التصحيحات.
 Drives been above resume temperature threshold for %s minutes=كانت محركات الأقراص أعلى من عتبة درجة حرارة الاستئناف لمدة %1$s دقيقة
 Drives cooled down=تبريد محركات الأقراص
 ERROR=خطأ
+Each login field is limited to 512 UTF-8 bytes=يقتصر كل حقل تسجيل دخول على 512 بايت UTF-8.
 Elapsed Time=الوقت المنقضي
+Email=البريد الإلكتروني
+Email format=تنسيق البريد الإلكتروني
+Email reports=تقارير البريد الإلكتروني
+Email request failed Check the SMTP settings and your web session=فشل طلب البريد الإلكتروني. تحقق من إعدادات SMTP وجلسة الويب الخاصة بك.
+Email settings are busy Try again shortly=إعدادات البريد الإلكتروني مشغولة. حاول مرة أخرى قريبا.
+Email settings changed Reload the page before continuing=تم تغيير إعدادات البريد الإلكتروني. أعد تحميل الصفحة قبل المتابعة.
+Email settings removed=تمت إزالة إعدادات البريد الإلكتروني.
+Email settings saved=تم حفظ إعدادات البريد الإلكتروني.
 End date=تاريخ الانتهاء
 End date must be on or after the start date=يجب أن يكون تاريخ الانتهاء في تاريخ البدء أو بعده.
 End point for check=نقطة النهاية للتحقق
+Endpoint watch=مراقبة نقطة النهاية
+Enter a decimal capacity within the array using a decimal point=أدخل سعة عشرية داخل المصفوفة باستخدام نقطة عشرية.
 Error=خطأ
 Error in custom entry=خطأ في الإدخال المخصص
 Errors=أخطاء
+Errors were reported Review disk health and the operation history=تم الإبلاغ عن الأخطاء. مراجعة صحة القرص وتاريخ العملية.
+Estimated active time=الوقت النشط المقدر
+Estimated active time left=الوقت النشط المقدر المتبقي
+Estimated finish if uninterrupted=الانتهاء المقدر إذا لم يتم انقطاعه
+Estimated time to stop=الوقت المقدر للتوقف
+Estimated windows left=النوافذ المقدرة المتبقية
+Estimates assume one sampling interval Native updates and stopping can take longer=تفترض التقديرات فاصل زمني واحد لأخذ العينات. يمكن أن تستغرق التحديثات الأصلية والتوقف وقتًا أطول.
+Expand map=قم بتوسيع الخريطة
 Export all as CSV=تصدير الكل كملف CSV
 Export matches as CSV=تصدير التطابقات كملف CSV
 Export record as JSON=سجل التصدير كـ JSON
+Extended range=نطاق فحص واسع
 Failed=فشل
+Fallback monitor=مراقب التراجع
+Fewer than three comparable checks=أقل من ثلاثة فحوصات قابلة للمقارنة
 Filters=المرشحات
+Finish estimates=الانتهاء من التقديرات
+Fit selection=عرض النطاق المحدد بالكامل
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=يزيد تسجيل الفلاش من عمليات الكتابة إلى محرك الأقراص المحمول. بالإضافة إلى الاحتفاظ بالسجل الحالي وسجل واحد تم تدويره. استخدم تسجيل الفلاش فقط أثناء جمع التشخيصات.
 Flash only=فلاش فقط
 Following drives overheated=بعد محركات الأقراص محموما
 Friday=الجمعة
+Full array=المصفوفة بأكملها
+Full checks with matching size and correction mode Layout unknown=فحوصات كاملة مع مطابقة الحجم ووضع التصحيح. التخطيط غير معروف.
+Full checks with matching size, layout and correction mode=فحوصات كاملة مع مطابقة الحجم والتخطيط ووضع التصحيح
 High disk temperatures can shutdown server=يمكن أن تؤدي درجات حرارة القرص المرتفعة إلى إيقاف تشغيل الخادم
+Historical log entries=إدخالات السجل التاريخي
+Historical speed=السرعة التاريخية
 History=التاريخ
+How this estimate was calculated=كيف تم حساب هذا التقدير
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=إذا لم يكن مراقب نقطة النهاية متاحًا، فإن جهاز المراقبة المجدول يتحقق من التقدم. تعرض الحالة المباشرة الطريقة المستخدمة.
 Inactive time=الوقت غير النشط
 Incompatible options=خيارات غير متوافقة
 Inconsisten state information - Restart requested but no progress file=معلومات الحالة غير متناسقة - تم طلب إعادة التشغيل ولكن لا يوجد ملف تقدم
+Incorrect=غير صحيح
+Increment details=زيادة التفاصيل
 Increment frequency=زيادة التردد
 Increment pause time=زيادة وقت التوقف
+Increment paused=توقف الجزء الحالي مؤقتًا
 Increment resume time=زيادة وقت الاستئناف
 Increment window=نافذة الزيادة
 Increments=الزيادات
 Interrupted=تمت مقاطعته
+Interrupted or canceled checks=الفحوصات المتقطعة أو الملغاة
 Invalid check range=نطاق الاختيار غير صالح
 Invalid schedule=الجدول الزمني غير صالح
 Invalid timestamp=الطابع الزمني غير صالح
+Jump to sector=انتقل إلى القطاع
 Last 12 months=آخر 12 شهرًا
 Last 30 days=آخر 30 يومًا
 Last 6 months=آخر 6 أشهر
@@ -126,23 +210,35 @@ Last observed sector=آخر قطاع تمت ملاحظته
 Last passed parity check=آخر فحص تكافؤ تم اجتيازه
 Last restart=إعادة التشغيل الأخيرة
 Latest change=أحدث التغيير
+Leave blank to keep the saved password=اتركه فارغًا للاحتفاظ بكلمة المرور المحفوظة
 Legacy=تنسيق قديم
 Legacy records included=السجلات القديمة المضمّنة
 Loading schedule preview=جارٍ تحميل معاينة الجدول الزمني
+Mail delivery is unavailable Check PHP and curl on the server=يتعذر إرسال البريد الإلكتروني. تحقق من PHP وcurl على الخادم.
 Malformed record=سجل مشوه
 Manual=دليل
 Manual pause=وقفة يدوية
 Manually paused=تم الإيقاف مؤقتًا يدويًا
 Manually resumed=تم استئنافه يدويًا
+Margin on each side=هامش على كل جانب
+Mark Unraid version changes=تمييز تغييرات إصدار Unraid
 Measurements=القياسات
+Median speed=السرعة المتوسطة
 Method used to specify start and stop points=الطريقة المستخدمة لتحديد نقاط البداية والتوقف
+Missing readings=قراءات مفقودة
 Monday=الاثنين
+Monitor interval=مراقبة الفاصل الزمني
 Multiple increments=زيادات متعددة
 Native array state unavailable=حالة الصفيف الأصلي غير متوفرة
+Native check command failed=فشل أمر التحقق الأصلي
 Native command did not reach the requested state=لم يصل الأمر الأصلي إلى الحالة المطلوبة
 Native start accepted, awaiting confirmation=تم قبول البداية الأصلية، في انتظار التأكيد
 Native status=الوضع الأصلي
+Nearby sectors up to 128 MiB apart are grouped together=يتم تجميع القطاعات القريبة التي يصل حجمها إلى 128 ميجابايت معًا.
+Newest first=الأحدث أولاً
 Next=التالي
+Next eligible window=النافذة المؤهلة التالية
+Next reported sector=القطاع المذكور التالي
 Next scheduled window=النافذة المجدولة التالية
 No.=لا
 No Parity disk present=لا يوجد قرص تكافؤ موجود
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=لا توجد ع
 No array operation in progress but restart information saved=لا توجد عملية صفيف قيد التقدم ولكن تم حفظ معلومات إعادة التشغيل
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=لم يتم إجراء أي فحص لمعرفة ما إذا كان هناك أي نشاط آخر قيد التشغيل على الخادم في وقت اكتمال عملية المصفوفة. كإجراء أمان، إذا قمت بإيقاف تشغيل هذا الخيار أثناء تشغيل عملية الصفيف، فسيتم إلغاء إيقاف التشغيل.
 No comparable checks=لا توجد فحوصات مماثلة
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=لم يتم العثور على عمليات تحقق تكافؤ كاملة متوافقة. يحتاج السجل إلى فحص ناجح بالحجم المطابق ووقت التشغيل المسجل.
 No confirmed Plus stop=لا توجد محطة توقف مؤكدة
 No matching history rows=لا توجد صفوف سجل متطابقة
+No matching sectors=لا توجد قطاعات مطابقة
 No parity check entries found in syslog=لم يتم العثور على إدخالات التحقق من التكافؤ في سجل النظام
 No parity check history present=لا يوجد سجل للتحقق من التكافؤ
 No parity present, so no automatic parity check=لا يوجد تكافؤ، لذلك لا يوجد فحص تكافؤ تلقائي
 No restart information present=لا توجد معلومات إعادة التشغيل موجودة
+No saved Assistant checks=لم يتم حفظ أي فحوصات مساعد
 No upcoming schedule edges=لا توجد حواف الجدول الزمني القادمة
-Non-Correcting=غير تصحيح
+Non-Correcting=دون تصحيح
+Non-correcting check Review disk health and parity history before deciding on a correcting check=فحص غير تصحيحي. قم بمراجعة صحة القرص وسجل التكافؤ قبل اتخاذ قرار بشأن التحقق من التصحيح.
 Not allowed as %s already running=غير مسموح به لأن %1$s قيد التشغيل بالفعل
 Not automatic check %s=ليس فحصًا تلقائيًا (%1$s)
 Not recorded=لم يتم تسجيلها
 Notifications not enabled=الإخطارات غير ممكّنة
+Observed coverage=التغطية المرصودة
+Observed overrun=القطاعات الإضافية التي تم فحصها
+Observed traversal=اجتياز ملحوظ
 Observed wait times=أوقات الانتظار المرصودة
+Observed waits may overlap=قد تتداخل فترات الانتظار المرصودة
+Occurrences=الحوادث
+Off.=إيقاف
+Oldest first=الأقدم أولاً
+On completion=عند الانتهاء
+On completion and at each increment pause=عند الاكتمال وعند كل توقف مؤقت
 Only able to start a Read-Check as no parity drive present=قادر فقط على بدء فحص القراءة نظرًا لعدم وجود محرك تكافؤ
 Only able to start a Read-Check due to number of disabled drives=لا يمكن بدء فحص القراءة إلا بسبب عدد محركات الأقراص المعطلة
+Only recent entries are shown=يتم عرض الإدخالات الأخيرة فقط
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=يتم عرض التفاصيل المسجلة فقط. لا يمكن للجدول الحالي أن يخبرنا بكيفية بدء عملية سابقة.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=يتم البحث في سجل النظام الحالي فقط. يمكن أن تؤدي إعادة التشغيل أو تدوير السجل إلى إزالة الإدخالات القديمة. الأخطاء المتكررة تتطلب مزيدا من التحقيق.
+Open Unraid=مفتوح Unraid
+Operation details=تفاصيل العملية
+Operation insights=رؤى العملية
 Operations=العمليات
 Option not currently recognized=الخيار غير معروف حاليًا
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=اختياري. يضيف اسم المضيف والمنفذ الاختياري رابط جدولة إلى البريد الإلكتروني الصادر. اتركه فارغًا للحفاظ على خصوصية العنوان.
 Outcome=النتيجة
+Outside selection=الاختيار الخارجي
 Outside the increment window=خارج نافذة الزيادة
 Outside time slot for running operation type=فتحة زمنية خارجية لتشغيل نوع العملية
 PAUSED=متوقف مؤقتًا
+PDF attachment=مرفق قوات الدفاع الشعبي
+PDF technical notes=ملاحظات فنية بصيغة PDF
+PDF temperatures by drive slot=درجات حرارة PDF عن طريق فتحة محرك الأقراص
 Parity Check=التحقق من التكافؤ
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus التسجيل
 Parity Check Tuning Plus status=Parity Check Tuning Plus الحالة
 Parity Operation History=تاريخ عملية التكافؤ
 Parity Sync Data Rebuild=مزامنة التكافؤ / إعادة بناء البيانات
+Parity check entries from syslog=إدخالات التحقق من التكافؤ من سجل النظام
 Parity check trends=اتجاهات التحقق من التكافؤ
+Parity disk=قرص التكافؤ
+Parity disks=أقراص التكافؤ
+Parity drives=محركات التكافؤ
 Parity-Check=التحقق من التكافؤ
 Parity-Sync=مزامنة التكافؤ
 Partial=جزئي
 Partial check=فحص جزئي
 Partial check not started=لم يبدأ الفحص الجزئي
+Partial checks completed=تم الانتهاء من الفحوصات الجزئية
+Partial checks with errors=الفحوصات الجزئية مع الأخطاء
 Partial parity check %s=التحقق من التكافؤ الجزئي (%1$s)
+Partly selected=مختارة جزئيا
+Partly traversed=اجتازت جزئيا
 Passed=مرت
+Password or app password=كلمة المرور أو كلمة مرور التطبيق
 Pause=وقفة
 Pause %s=وقفة %1$s
 Pause a running array operation=إيقاف عملية الصفيف قيد التشغيل مؤقتًا
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=يؤدي الإيقاف المؤقت لعملية مسح القرص إلى تمديد الوقت قبل إضافة القرص بنجاح إلى المصفوفة ويصبح جاهزًا للتنسيق ثم استخدامه لتخزين البيانات.  في معظم الأنظمة، لا تؤثر عملية مسح القرص سلبًا على الأداء، لذا عادةً ما يتم ترك هذا الخيار معطلاً.
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=إن الإيقاف المؤقت للعملية التي تقوم ببناء التكافؤ أو إعادة بناء قرص فاشل له مستوى من المخاطرة لأن الصفيف الخاص بك لم يعد إلى حالة محمية حتى تكتمل هذه العملية بنجاح.   قم بتمكين هذا الخيار فقط إذا كانت العملية تؤثر سلبًا على استخدام النظام ولم تكن قلقًا بشأن الوقت الإضافي الذي سينقضي قبل أن يصبح النظام في حالة الحماية مرة أخرى.
 Pausing automatic parity check=إيقاف فحص التكافؤ التلقائي مؤقتًا
+Peak temperature=درجة حرارة الذروة
 Percentage=النسبة المئوية
 Percentage endpoints must be between 0 and 100=يجب أن تكون نقاط نهاية النسبة المئوية بين 0 و100
 Period=الفترة
 Plus increments are disabled=تم تعطيل الزيادات الإضافية
 Plus operation types=بالإضافة إلى أنواع العمليات
 Plus stop confirmed=بالإضافة إلى التوقف المؤكد
+Port=ميناء
+Position=الموقف
+Possible overrun=حجم البيانات الإضافية المحتمل
+Possible total scanned=إجمالي حجم البيانات المتوقع فحصها
+Prepare range=إعداد النطاق
+Prepares a new range with corrections off Review it before starting=يقوم بإعداد نطاق جديد مع إيقاف التصحيحات. قم بمراجعتها قبل البدء.
+Presets use your start point and turn corrections off Only ranges that fit are available=تستخدم الإعدادات المسبقة نقطة البداية الخاصة بك وتقوم بإيقاف تشغيل التصحيحات. تتوفر فقط النطاقات المناسبة.
+Preview email and PDF=معاينة البريد الإلكتروني وPDF
+Preview ready No email was sent=المعاينة جاهزة. لم يتم إرسال أي بريد إلكتروني.
+Preview report=معاينة التقرير
 Preview schedule=جدول المعاينة
 Preview support data=معاينة بيانات الدعم
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=تستخدم المعاينة الخيارات الحالية دون الإرسال أو الحفظ. يستخدم الإرسال المستلم المحفوظ وآخر عملية مكتملة.
 Previous=السابق
+Previous Assistant checks=الفحوصات المساعد السابقة
+Previous checks=الفحوصات السابقة
+Previous comparable check=فحص مماثل سابق
+Previous reported sector=القطاع المذكور سابقا
+Progress=التقدم
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=يتم أخذ عينات من التقدم بشكل دوري. يمكن للفحص القصير أن يمرر هدفه بين العينات. يستخدم التقدير فحوصات مكتملة قابلة للمقارنة ويستبعد فترات التوقف المؤقت وتأخير التوقف.
 Range=النطاق
+Range from start point=المدى من نقطة البداية
+Raw entries=الإدخالات الخام
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=أعد إدخال كلمة المرور إذا تغير الخادم أو المنفذ أو الأمان أو اسم المستخدم. اترك حقلي تسجيل الدخول فارغين للترحيل بدون مصادقة.
 Read Check=قراءة التحقق
 Read-Check=قراءة والتحقق
+Ready=جاهز
+Recent increments=الزيادات الأخيرة
+Recipient email=البريد الإلكتروني للمستلم
+Recommended range=النطاق الموصى به
 Records loaded=تم تحميل السجلات
 Records skipped=تم تخطي السجلات
+Refresh=تحديث
+Remaining data=البيانات المتبقية
+Remove email settings=إزالة إعدادات البريد الإلكتروني
+Remove the SMTP configuration and saved password=هل تريد إزالة تكوين SMTP وكلمة المرور المحفوظة؟
+Repeat range=كرر النطاق
+Repeated temperature pauses were observed Review cooling and the configured limits=ولوحظ توقف درجات الحرارة المتكررة. مراجعة التبريد والحدود التي تم تكوينها.
+Report identification=تحديد التقرير
+Report options=خيارات التقرير
+Report preview=معاينة التقرير
+Reported sectors in range=القطاعات المبلغ عنها في النطاق
+Request failed Reload the page and try again=فشل الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى.
 Requested end sector=طلب نهاية القطاع
+Requested size=الحجم المطلوب
+Requested start sector=قطاع البداية المطلوبة
 Requires Unraid 6103 or later=يتطلب Unraid 6.10.3 أو الأحدث
 Reset filters=إعادة تعيين المرشحات
 Reset settings to defaults=إعادة ضبط الإعدادات على الإعدادات الافتراضية
+Reset view=إعادة ضبط العرض
 Restart pending=إعادة التشغيل معلقة
 Restart requested - but appears to not be happening=تم طلب إعادة التشغيل - ولكن يبدو أن ذلك لا يحدث
 Restart will not be attempted=لن تتم محاولة إعادة التشغيل
 Restarted but prior pause could not be restored=تمت إعادة التشغيل ولكن تعذرت استعادة الإيقاف المؤقت السابق
 Resume=استئناف
-Resume %s=السيرة الذاتية %1$s
+Resume %s=استئناف %1$s
 Resume a paused array operation=استئناف عملية الصفيف المتوقفة مؤقتًا
 Resume an array operation at=استئناف عملية الصفيف في
 Resume array operations on next array start=استئناف عمليات الصفيف عند بدء الصفيف التالي
+Resume depends on the schedule and all active restrictions clearing=تعتمد السيرة الذاتية على الجدول الزمني وإزالة جميع القيود النشطة.
 Resumed=مستأنفة
+Review the result in Unraid Main and History=مراجعة النتيجة في Unraid الرئيسية والتاريخ.
 Rows per page=صفوف لكل صفحة
+Running · Automatic stop armed=الجري · التوقف التلقائي المسلح
 Runtime=وقت التشغيل
+SMTP authentication failed Check the username and app password=فشلت مصادقة SMTP. تحقق من اسم المستخدم وكلمة مرور التطبيق.
+SMTP server=خادم SMTP
+SMTP server accepted the report=قبل خادم SMTP التقرير.
+SMTP server accepted the test email Check your inbox and PDF attachment=قبل خادم SMTP البريد الإلكتروني التجريبي. تحقق من البريد الوارد الخاص بك ومرفق PDF.
+Sample data=بيانات العينة
+Sample data only No array operation was started=بيانات العينة فقط. لم يتم بدء أي عملية للصفيف.
 Saturday=السبت
+Save changes before testing=احفظ التغييرات قبل الاختبار.
+Save email settings=حفظ إعدادات البريد الإلكتروني
+Save email settings before sending a test The PDF attachment is optional=احفظ إعدادات البريد الإلكتروني قبل إرسال الاختبار. مرفق PDF اختياري.
+Saving results=حفظ النتائج
 Schedule preview unavailable=معاينة الجدول الزمني غير متاحة
 Scheduled=المقرر
+Search entries=إدخالات البحث
 Search operations=البحث في العمليات
 Sector Numbers=أرقام القطاع
 Sector endpoints must be whole numbers within the disk=يجب أن تكون نقاط نهاية القطاع أرقامًا صحيحة داخل القرص
+Sector number=رقم القطاع
 Sectors=القطاعات
+Sectors per block=القطاعات لكل كتلة
+Select group=حدد المجموعة
+Select visible=حدد مرئية
+Selected sectors=القطاعات المختارة
+Send last completed report=إرسال آخر تقرير مكتمل
 Send notification=إرسال الإخطار
 Send notifications for Pause or Resume of increments=إرسال إشعارات للإيقاف المؤقت أو استئناف الزيادات
 Send notifications for mover or backup running=إرسال إشعارات لتشغيل المحرك أو النسخ الاحتياطي
 Send notifications for mover running=إرسال إشعارات لتشغيل المحرك
 Send notifications for temperature related Pause or Resume=إرسال إشعارات بشأن الإيقاف المؤقت أو الاستئناف المتعلق بدرجة الحرارة
+Send reports=إرسال التقارير
+Send test email=أرسل بريدًا إلكترونيًا للاختبار
+Send the last completed report to the saved recipient=هل تريد إرسال آخر تقرير مكتمل إلى المستلم المحفوظ؟
+Sender email=البريد الإلكتروني للمرسل
 Server time=وقت الخادم
 Server will be shutdown when array operation completes=سيتم إيقاف تشغيل الخادم عند اكتمال عملية الصفيف
+Set end=تعيين نهاية
+Set start=تعيين البداية
 Settings could not be activated Check the current schedule and system log=لا يمكن تفعيل الإعدادات. تحقق من الجدول الزمني الحالي وسجل النظام.
 Settings reset to default values=إعادة ضبط الإعدادات على القيم الافتراضية
 Settings saved and schedule activated=تم حفظ الإعدادات وتفعيل الجدول الزمني
+Short range=نطاق فحص صغير
 Show Sector Numbers=إظهار أرقام القطاع
 Show the status of a running parity check=إظهار حالة التحقق من التكافؤ قيد التشغيل
 Shutdown aborted=تم إحباط إيقاف التشغيل
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=خطأ ما
 Sort by=الترتيب حسب
 Sort order=ترتيب الترتيب
 Speed=السرعة
+Speed change=تغيير السرعة
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=السرعة أقل من المتوسط الأخير. قم بمراجعة النشاط المتزامن والتبريد وحالة المحرك إذا استمر ذلك.
 Start a correcting parity check=البدء في تصحيح التحقق من التكافؤ
 Start a non-correcting parity check=بدء فحص التكافؤ غير الصحيح
 Start a parity check with scheduled settings=ابدأ التحقق من التكافؤ باستخدام الإعدادات المجدولة
 Start a partial parity check=بدء التحقق من التكافؤ الجزئي
+Start alignment=محاذاة قطاع البداية
+Start confirmed=تم تأكيد البدء
+Start correcting check=بدء فحص التكافؤ مع التصحيح
 Start date=تاريخ البدء
+Start partial check=ابدأ الفحص الجزئي
 Start point for check=نقطة البداية للتحقق
 Start the array=ابدأ المصفوفة
 Start the array and wait for other array operations to finish=ابدأ المصفوفة وانتظر حتى تنتهي عمليات المصفوفة الأخرى
+Start unconfirmed Check array status before retrying=البدء غير مؤكد. تحقق من حالة الصفيف قبل إعادة المحاولة.
+Start with a non-correcting check Enable corrections only when you intend to update parity=ابدأ بفحص غير صحيح. قم بتمكين التصحيحات فقط عندما تنوي تحديث التكافؤ.
 Starting Shutdown=بدء إيقاف التشغيل
 Status=الحالة
+Stop failed Plus will retry while ownership is verified=فشل التوقف. ستتم إعادة المحاولة أثناء التحقق من الملكية.
+Stop requested Waiting for native confirmation=طلب التوقف. في انتظار التأكيد الأصلي.
 Stop the array=أوقف المصفوفة
 Successful=ناجح
+Summary=ملخص
 Sunday=الأحد
 Syslog and Flash=سجل النظام وفلاش
+Syslog is unavailable=سجل النظام غير متاح
 Syslog only=سجل النظام فقط
 System crashed=تحطمت النظام
+TLS verification failed Check the server name, certificate and port=فشل التحقق من طبقة النقل الآمنة. تحقق من اسم الخادم والشهادة والمنفذ.
+Target reached Waiting for the monitor=تم الوصول إلى الهدف. في انتظار الشاشة.
+Technical sector information=معلومات القطاع الفني
 Temperature=درجة الحرارة
 Temperature Pause and Resume=توقف درجة الحرارة واستئناف؟
+Temperature summary=ملخص درجات الحرارة
+Test report=تقرير الاختبار
 Testing=اختبار
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=عادةً ما يتم استخدام وضع الاختبار فقط بواسطة مؤلف البرنامج الإضافي أو عند جمع أدلة على وجود خطأ مشتبه به في البرنامج الإضافي. وضع الاختبار مطول للغاية وينشئ الكثير من إدخالات السجل الإضافية، لذا لا تريد تمكينه إلا إذا كان ذلك ضروريًا حقًا.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=يُنتج وضع الاختبار إدخالات سجل مفصلة ومتكررة. استخدمه فقط أثناء التحقيق في المشكلة.
 The Pause and Resume times cannot be identical=لا يمكن أن تكون أوقات الإيقاف المؤقت والاستئناف متطابقة.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=ستوفر أوقات الإيقاف المؤقت والاستئناف طولًا إضافيًا يزيد عن 12 ساعة وهو أمر غير معتاد.  هل أنت متأكد من أن هذه هي الطريق الصحيح؟
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=يجب أن تكون قيمة الاستئناف أكبر من قيمة الإيقاف المؤقت لكي تعمل الإيقاف المؤقت والاستئناف المرتبطان بالحرارة بشكل صحيح حيث يتم طرحهما من قيمة تحذير درجة حرارة القرص عند حساب درجة الحرارة المطلوبة
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=يجب تعيين إعداد التحقق من التكافؤ التراكمي Unraid على لا إذا كنت تريد استخدام المكون الإضافي Parity Check Tuning Plus لتشغيل عمليات الصفيف بزيادات
+The attached PDF contains the technical report=يحتوي ملف PDF المرفق على التقرير الفني.
+The check may continue beyond the requested end before Plus can stop it=قد يستمر الشيك إلى ما بعد النهاية المطلوبة قبل أن يتمكن Plus من إيقافه.
 The end point must be larger than the start=يجب أن تكون نقطة النهاية أكبر من البداية
 The following are also available for testing purposes only=ما يلي متاح أيضًا لأغراض الاختبار فقط
+The map covers the aligned range The last block may be smaller=تغطي الخريطة النطاق المحاذي. قد تكون الكتلة الأخيرة أصغر.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=تستخدم السرعة المتوسطة عمليات فحص كاملة مكتملة. كل سرعة هي حجم المصفوفة المسجلة مقسومًا على الوقت النشط.
+The operation failed Review the native status and Unraid system log=فشلت العملية. مراجعة الحالة الأصلية و Unraid سجل النظام.
+The operation finished without reported errors=انتهت العملية دون الإبلاغ عن الأخطاء.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=تبدو القيمة التي حددتها كبيرة بشكل غير عادي لأنها ليست قيمة مطلقة ولكنها مرتبطة بالقيمة المحددة لمستوى تحذير درجة حرارة محركات الأقراص عند المستوى Unraid
+Thermal pauses=توقفات حرارية
+This check writes parity corrections and may continue past the requested end=يقوم هذا التحقق بكتابة تصحيحات التكافؤ وقد يستمر بعد النهاية المطلوبة.
+This increment has paused The operation is incomplete=توقف الجزء الحالي مؤقتًا. لم تكتمل العملية بعد.
 This might affect array integrity=قد يؤثر هذا على سلامة المصفوفة
+This range is shorter than the fallback monitor interval Check the live monitoring status=هذا النطاق أقصر من الفاصل الزمني للمراقبة الاحتياطية. تحقق من حالة المراقبة المباشرة.
+This range may finish between one-second observations The check may continue past your target=قد ينتهي هذا النطاق بين ملاحظات مدتها ثانية واحدة. قد يستمر الفحص بعد هدفك.
+This report is unavailable or changed Reload History and try again=هذا التقرير غير متوفر أو تم تغييره. أعد تحميل السجل وحاول مرة أخرى.
 Thursday=الخميس
 Tidy shutdown file not present in %s event=ملف إيقاف التشغيل المرتب غير موجود في حدث %1$s
+Time breakdown=توزيع الوقت
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=تتضمن الأوقات تأخيرًا محتملًا لأخذ العينات. يتم تقدير البيانات الإضافية لفترة زمنية واحدة، وتكون محدودة بالسعة المتبقية. يمكن أن تستغرق التحديثات الأصلية وتأخير الإيقاف وقتًا أطول.
 Trigger=الزناد
+Troubleshooting and help=استكشاف الأخطاء وإصلاحها والمساعدة
 Tuesday=الثلاثاء
+Unable to save email settings Check the boot device=غير قادر على حفظ إعدادات البريد الإلكتروني. تحقق من جهاز التمهيد.
 Unable to stop array=غير قادر على إيقاف المصفوفة
 Unavailable=غير متاح
 Unclean shutdown detected=تم اكتشاف إيقاف تشغيل غير نظيف
+Under 1 second=أقل من 1 ثانية
 Unknown=غير معروف
 Unknown action %s=إجراء غير معروف: %1$s
 Unknown size=حجم غير معروف
+Unobserved=غير ملحوظة
+Unraid HTTPS address=Unraid عنوان HTTPS
 Unraid cumulative scheduling controls increments=Unraid تتحكم الجدولة التراكمية في الزيادات
 Unraid scheduled check=Unraid الاختيار المقرر
+Unraid server name=Unraid اسم الخادم
+Unraid version=إصدار Unraid
 Unrecognized option=خيار غير معروف
 Unsupported format=تنسيق غير معتمد
 Unusually large value=قيمة كبيرة بشكل غير عادي؟
+Up to 32 historical syslog sectors in the requested range=ما يصل إلى 32 قطاعًا تاريخيًا لسجل النظام في النطاق المطلوب.
 Update cron table entries=تحديث إدخالات جدول كرون
 Updated cron settings are in %s=إعدادات cron المحدثة موجودة في %1$s
 Usage=الاستخدام
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=استخدم كلمة مرور التطبيق عندما تكون متاحة. يتم تخزين بيانات الاعتماد على جهاز التمهيد. حماية النسخ الاحتياطية للفلاش الخاص بك.
 Use increments for %s %s=استخدم الزيادات لـ %1$s %2$s
 Use increments for Clear operations=استخدم الزيادات لعمليات المسح
 Use increments for Parity Sync or Data Rebuild operations=استخدم الزيادات لعمليات Parity Sync أو إعادة بناء البيانات
+Use new default=استخدم الافتراضي الجديد
+Use recommended range=استخدم النطاق الموصى به
+Username=اسم المستخدم
+Using scheduled correction setting %s=استخدام إعداد التصحيح المجدول: %1$s
 Version=الإصدار
 Versions Unraid %s, Plugin %s=الإصدارات: Unraid %1$s، البرنامج المساعد %2$s
+Very small range=نطاق صغير جدًا
+Visible sectors=قطاعات مرئية
+Wait durations=فترات الانتظار
 Wait times are estimates and can overlap=أوقات الانتظار هي تقديرات ويمكن أن تتداخل.
 Waiting=في انتظار
 Waiting for=في انتظار
 Wednesday=الأربعاء
 Weekly=أسبوعيا
+What does a parity error mean=ماذا يعني خطأ التكافؤ؟
 Write Corrections to Parity=كتابة التصحيحات على التكافؤ
 Write current settings to syslog=اكتب الإعدادات الحالية لسجل النظام
 Yes.=نعم
+Your saved selection matches the old 100-sector default=يتطابق التحديد المحفوظ مع الخيار الافتراضي القديم المكون من 100 قطاع.
+Zoom in=تكبير
+Zoom out=تصغير
 :parityProblemsPlus_check_plug:
-> **الفحص** يطلب فحصًا جزئيًا من قطاع البداية المحاذي حتى نقطة النهاية المحددة. اضبط **كتابة التصحيحات** على **نعم** لكتابة تصحيحات التكافؤ.
->
-> بالإضافة إلى التحقق من البداية الأصلية قبل الحصول على الملكية والتحقق من التقدم خلال فترة المراقبة الجزئية. قد يجتاز الشيك المؤكد النهاية المطلوبة قبل أن يتمكن Plus من إيقافه.
+> بالإضافة إلى التحقق من البداية الأصلية قبل مراقبة نقطة النهاية. أثناء الفحص النشط، يقوم مراقب مؤقت بأخذ عينات من التقدم كل ثانية. توفر المراقبة الجزئية العادية إمكانية الرجوع وإعادة المحاولة. قد تستمر العملية خارج الهدف.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=نعم
 :end
 
 :parityProblemsPlus_end_plug:
-> حدد المكان الذي تريد إنهاء الشيك فيه. يمكنك تحديد نقطة النهاية كرقم قطاع أو كنسبة مئوية من حجم أكبر قرص تماثل.
->
-> من الناحية العملية، ولأسباب فنية، قد ينتهي الفحص في وقت لاحق عن النقطة التي تحددها، حيث يتم إجراء الفحص مرة واحدة فقط كل دقيقة لمعرفة ما إذا كان قد تم الوصول إلى نقطة النهاية.
+> استخدم قيمة أكبر لتحديد نقطة النهاية. قد تستمر العملية بعد هذه النقطة بين عمليات التحقق من التقدم.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** جزء من البرنامج الإضافي **Parity Check Tuning Plus**.<p/>
-الحالة الحالية هي **تجريبية** ومن الممكن دائمًا إزالة هذا المساعد في المستقبل).
-**(نرحب بالتعليقات حول المفهوم الأساسي وأفكار التحسين)**.<p/>
-الفكرة هي أنه يمكن استخدام هذا المساعد بعد أن يقوم فحص التكافؤ أو فحص القراءة بالإبلاغ عن المشكلات وتسجيل تفاصيل أي قطاعات بها مشكلات في سجل النظام.
-في كثير من الحالات، يمكن أن تكون هذه الأخطاء نتيجة لعوامل خارجية مثل الكابلات أو مصدر الطاقة بدلاً من الأقراص الفعلية.<p/>
-كما أنه ليس من غير المألوف، خاصة في الأنظمة المستندة إلى **Ryzen/ThreadRipper**، الحصول على أخطاء تكافؤ عشوائية إذا تم رفع تردد تشغيل ذاكرة الوصول العشوائي (RAM)
-(الملف الشخصي XMP **هو** كسر السرعة)،
-وقد تفرض مجموعة اللوحة الأم/وحدة المعالجة المركزية أيضًا حدودًا أقل مما تستطيع ذاكرة الوصول العشوائي (RAM) دعمه.<p/>
-إذا كنت تعتقد أنك قمت بتصحيح السبب وراء حدوث المشكلات، فيمكنك استخدام هذا المساعد لإجراء فحص جزئي على نطاق ضيق لمعرفة ما إذا كانت المشكلة لا تزال تحدث.
-يمكن أن يكون هذا أسرع بكثير من الاضطرار إلى تشغيل فحص التكافؤ الكامل أو فحص القراءة لمعرفة ما إذا كنت قد قمت بحل المشكلة أو تشغيل اختبار قرص ممتد SMART لاختبار القرص الفعلي.<p/>
-**هام**: لا ينبغي مطلقًا استخدام هذا المساعد كبديل لإجراء فحص التكافؤ الكامل بمجرد اعتقادك بأن المشكلة قد تم حلها.
+التحقيق في أخطاء التكافؤ المبلغ عنها في نطاق محدد. بعد معالجة السبب، قم بإجراء فحص التكافؤ الكامل.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> عند النقر على خيار **إظهار أرقام القطاع** سيتم عرض مربع حوار
-> الذي يستخرج الإدخالات من سجل النظام التي أظهرت أي قطاعات لها أي تكافؤ
-> يتم عرض القطاع وما إذا كان قد تم تصحيحه أم أنه خطأ في التكافؤ.
+> مراجعة رسائل التكافؤ في سجل النظام الحالي. قد لا تكون الإدخالات من عمليات التمهيد السابقة متاحة.
 :end
 
 :parityProblemsPlus_start_plug:
-> حدد المكان الذي تريد أن يبدأ الشيك منه.  يمكنك تحديد نقطة البداية كرقم قطاع أو كنسبة مئوية من حجم أكبر قرص تماثل.
->
-> من المحتمل أن يكون تحديد القطاعات المطلقة ذا فائدة خاصة عندما تستخرج أرقام القطاعات من *سجل النظام* عندما يقوم فحص التكافؤ الأصلي بالإبلاغ عن أخطاء في تلك القطاعات. في إصدار مستقبلي من هذا البرنامج الإضافي، قد يتم تحسين البرنامج الإضافي لاستخراج هذه القطاعات تلقائيًا من *syslog* ومنحك قائمة منسدلة ولكن هذه الميزة لم يتم تنفيذها بعد.
->
-> ومن الناحية العملية، ولأسباب فنية، قد يبدأ الشيك في وقت مبكر قليلاً عن النقطة التي تحددها، ولكن هذا لن يكون إلا بمبلغ صغير.
+> أدخل قطاع البداية أو النسبة المئوية أو إزاحة السعة. يتم تقريب البداية الفعلية إلى مضاعفات ثمانية قطاعات.
 :end
 
 :parityProblemsPlus_type_plug:
-> حدد الطريقة التي تريد بها تحديد نقطتي البداية والنهاية.
->
-> من المحتمل أنك تريد استخدام أرقام القطاعات المطلقة إذا كانت هناك أرقام تم إدراجها مسبقًا في سجل النظام على أنها خطأ.
-> يميل استخدام أرقام القطاعات المطلقة إلى أن يكون أكثر دقة ويؤدي إلى اختبارات أقصر ولكن يمكن أن يتطلب الإعداد جهدًا أكبر.
->
-> البديل هو استخدام النسب المئوية. عند استخدام النسب المئوية، يتم حساب أرقام القطاعات التي تمثلها كنسب مئوية لأكبر قرص تكافؤ.
+> اختر القطاعات أو النسب المئوية أو وحدات القدرة. أدخل إزاحات السعة من بداية المصفوفة. يتم تقريب البداية للأسفل والنهاية للقطاعات بأكملها. يتم حفظ تحديدات السعة كقطاعات.
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Yes.=نعم
 :end
 
 :parity_tuning_plus_background_plug:
-> يكون هذا الخيار مناسبًا فقط إذا قمت بتمكين خيار الإعدادات->إشعارات النظام (موصى به بشدة).
->
-> تعيين هذا الخيار على <strong>Yes</strong> يعني أنه سيتم إرسال إشعار إليك كل يوم
-> الوقت الذي تبدأ فيه مهمة في الخلفية مثل Appdata Backup أو المحرك أو تكتمل. إذا كان هذا الخيار
-> تم تعيينه ثم يتم إرسال الإشعار عند بدء هذه العمليات أو توقفها أثناء المصفوفة
-> تكون العملية نشطة حتى لو لم تقم بضبط العملية على الإيقاف المؤقت أو الاستئناف أثناء ذلك
-> يتم تشغيل مثل هذه المهام. يمكن أن يكون هذا مفيدًا للمساعدة في معرفة متى يكون أداء المصفوفة
-> من المحتمل أن تتفاعل العملية بشكل سيئ مع مهمة الخلفية من حيث الأداء.
->
->إذا كنت تفضل عدم تلقي مثل هذه الإشعارات، فاترك هذا الخيار مضبوطًا على **لا**.
->يتم إرسال الإشعار كرسالة فئة **إشعار** إلى الهدف (الأهداف) المحددة ضمن *<a href="Settings/Notifications">إعدادات->إعدادات الإشعارات</a>*.
+> أعلمني عندما تبدأ مهمة في الخلفية أو تنتهي أثناء عملية الصفيف، حتى إذا تم تعطيل الإيقاف المؤقت التلقائي. تكوين التسليم تحت <a href="/Settings/Notifications">إعدادات الإخطار</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Yes.=نعم
 :end
 
 :parity_tuning_plus_critical_plug:
-> تشير هذه القيمة إلى مدى اقتراب درجة حرارة القرص من القيمة المعينة لعتبة درجة حرارة القرص الحرجة التي يُسمح للقرص بالوصول إليها قبل تشغيل إيقاف تشغيل الخادم.
-> قد ترغب في الحصول على قيمة موجبة صغيرة لبدء الإيقاف المؤقت قبل أن يرسل Unraid إشعارًا إليك يفيد بوصول القرص إلى الحد الحرج لدرجة الحرارة.
+> قم بطرح هذه الإزاحة من درجة الحرارة الحرجة لكل محرك أقراص لتحديد وقت إيقاف تشغيل الخادم. تؤدي الإزاحة الإيجابية إلى إيقاف التشغيل مبكرًا. يتم استبعاد محرك الأقراص ذو الحد الحرج المعطل.
 >
->إذا تم تحديد حد صريح لمحرك أقراص فردي، فهذه هي القيمة المستخدمة.  إذا لم يكن سيتم استخدام الإعداد العالمي.
+> على سبيل المثال، حد 55 درجة مئوية وإزاحة 3 درجات مئوية يؤدي إلى إيقاف التشغيل عند 52 درجة مئوية.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Yes.=نعم
 :parity_tuning_plus_logging_plug:
 > **الأساسية** تقارير العمليات والأخطاء. **تصحيح** يضيف قرارات داخلية. يضيف **الاختبار** تشخيصات تفصيلية ويمكنه إنشاء رسائل متكررة.
 >
-> يتم الاحتفاظ بسجل النظام في ذاكرة الوصول العشوائي (RAM). يمكن للاختبار أيضًا كتابة سجل فلاش في دليل البرنامج المساعد. بالإضافة إلى تدوير هذا السجل بسرعة 4 ميجابايت والاحتفاظ بسجل سابق واحد. استخدم تسجيل الفلاش فقط أثناء جمع التشخيصات.
+> تستخدم عمليات التثبيت والافتراضيات الجديدة سجل النظام. يمكنك اختيار الوجهة على أي مستوى التسجيل. تحافظ التحديثات على اختيارك المحفوظ. استخدم تسجيل الفلاش فقط للتشخيص. يقوم البرنامج المساعد بتدوير سجل الفلاش بسرعة 4 ميجابايت ويحتفظ بنسخة واحدة سابقة.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Yes.=نعم
 :end
 
 :parity_tuning_plus_notify_plug:
-> يكون هذا الخيار مناسبًا فقط إذا قمت بتمكين خيار الإعدادات->إشعارات النظام (موصى به بشدة).
->
-> تعيين هذا الخيار على <strong>Yes</strong> يعني أنه سيتم إرسال إشعار إليك في كل مرة يتوقف فيها المكون الإضافي مؤقتًا أو يستأنف الزيادة أثناء عملية المصفوفة.
->
->إذا كنت تفضل عدم تلقي مثل هذه الإشعارات، فاترك هذا الخيار مضبوطًا على **لا**.
->
->يتم إرسال الإشعارات التي تعتبر إعلامية فقط كرسالة فئة **عادية** (خضراء) إلى الأهداف المحددة ضمن *<a href="Settings/Notifications">الإعدادات->إعدادات الإشعارات</a>*، على الرغم من أن الإشعارات الأكثر أهمية ستستخدم إشعارات من النوع **تحذير** (برتقالي) أو *خطأ** (أحمر) حيثما يبدو ذلك مناسبًا.
+> تمكين الإشعارات الخاصة بالتوقف المؤقت والاستئناف أثناء الزيادات المجدولة. تكوين التسليم تحت <a href="/Settings/Notifications">إعدادات الإخطار</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Yes.=نعم
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> إذا تم التعيين على **نعم**، فسيتم بدء إيقاف تشغيل الخادم بشكل مرتب تلقائيًا إذا وصل أي قرص في المصفوفة أو التجمعات إلى حد درجة الحرارة المحدد.
-> يتم فحص درجات الحرارة وفقًا للحدود المحددة لمستويات درجة حرارة القرص **الحرجة**. إذا تم تحديد درجة الحرارة الحرجة لمحرك أقراص فردي (يمكن الوصول إليها عن طريق النقر فوق محرك الأقراص في علامة التبويب الرئيسية)، فهذه هي القيمة المستخدمة. إذا لم يكن الأمر كذلك، فسيتم استخدام الإعداد العام (*<a href="Settings/DisplaySettings">الإعدادات->إعدادات العرض</a>).
+> تمكين إيقاف تشغيل الخادم تلقائيًا عندما يصل مصفوفة أو محرك تجمع إلى درجة الحرارة الحرجة مطروحًا منها الإزاحة التي تم تكوينها. تحقق من حدود محرك الأقراص الفردية والإعدادات الافتراضية العامة ضمن <a href="/Settings/DisplaySettings">إعدادات العرض</a>.
 >
->تم تصميم هذا الخيار ليتم تشغيله إذا كان نظام تبريد النظام غير كافٍ لسبب ما أو إذا فشل بطريقة ما. الفكرة هي أنك تريد إجراء إيقاف تشغيل مرتب قبل أن تتلف الأقراص بسبب ارتفاع درجة الحرارة. إن إيقاف التشغيل الذي يتم تشغيله هو من الناحية الوظيفية نفس حالة الضغط على زر إيقاف التشغيل في الصفحة الرئيسية لواجهة المستخدم الرسومية Unraid. إذا تم تمكين الإشعارات، فسيتم إرسال واحدة إليك للإشارة إلى حدوث ذلك.
+> يرسل البرنامج المساعد تنبيهًا قبل إيقاف التشغيل ويتحقق من درجات الحرارة ويضبطها مرة أخرى بعد 30 ثانية. عندما يبدأ المصفوفة بعد ذلك، يقوم البرنامج الإضافي بتسجيل الإغلاق الحراري السابق.
 >
->عند بدء تشغيل الخادم مرة أخرى بعد إيقاف التشغيل هذا، عند بدء تشغيل المصفوفة، سيتم إعلامك بحدوث إيقاف تشغيل مرتبط بدرجة الحرارة في حالة عدم علمك بالسبب.
->
->**تنبيه:** إذا تم إيقاف المصفوفة أثناء عدم اكتمال عملية المصفوفة، فإن السلوك الافتراضي Unraid هو فقدان التقدم حتى الآن ولا يمكن إعادة تشغيله إلا من البداية.
->
->إذا قمت بتمكين خيار إعادة التشغيل في هذا البرنامج الإضافي *و* إيقاف التشغيل هو إيقاف تشغيل مرتب) فستتم محاولة إعادة تشغيل المصفوفة من النقطة التي وصلت إليها مسبقًا.
+> **الحذر**
+> قد تفقد العملية المتقطعة التقدم. إذا تم تمكين إعادة التشغيل، يحاول البرنامج الإضافي إعادة تشغيل العمليات المؤهلة بعد إيقاف التشغيل النظيف.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> تعيين هذا الخيار على **Yes** يعني أنه سيتم إرسال إشعار إليك في كل مرة يقوم فيها المكون الإضافي بإيقاف المصفوفة مؤقتًا أو استئنافها بسبب درجة حرارة محركات الأقراص لديك.<br>إذا كنت تفضل عدم الحصول على مثل هذه الإشعارات، فاترك هذا الخيار مضبوطًا على **لا**. يتم إرسال الإشعار كرسالة فئة **إشعار** إلى الهدف (الأهداف) المحددة ضمن *<a href="Settings/Notifications">الإعدادات->إعدادات الإشعارات</a>*.
+> تعيين هذا الخيار على **نعم** يعني أنه سيتم إرسال إشعار إليك في كل مرة يقوم فيها المكون الإضافي بإيقاف المصفوفة مؤقتًا أو استئنافها بسبب درجة حرارة محركات الأقراص لديك.<br>إذا كنت تفضل عدم الحصول على مثل هذه الإشعارات، فاترك هذا الخيار مضبوطًا على **لا**. يتم إرسال الإشعار كرسالة فئة **إشعار** إلى الهدف (الأهداف) المحددة ضمن *<a href="/Settings/Notifications">الإعدادات->إعدادات الإشعارات</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -643,5 +843,4 @@ sec=ثانية
 sector=القطاع
 trigger unknown - assume manual=الزناد غير معروف - افترض يدويًا
 unknown=غير معروف
-using scheduled mode of %s=باستخدام الوضع المجدول لـ %1$s
 where action is one of=حيث العمل هو واحد من

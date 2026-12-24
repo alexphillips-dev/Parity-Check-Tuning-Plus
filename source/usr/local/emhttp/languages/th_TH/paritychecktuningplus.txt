@@ -13,13 +13,21 @@
  outside active period so needs pausing=... นอกช่วงใช้งานจึงต้องหยุดชั่วคราว
  using =... กำลังใช้
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=รายการ crontab ควรมีค่าที่คั่นด้วยช่องว่าง 5 ค่า ซึ่งกำหนดนาที ชั่วโมง วันของเดือน เดือน วันในสัปดาห์  คลิกที่ลิงค์ crontab เพื่อดูรายละเอียดเพิ่มเติมเกี่ยวกับรูปแบบที่ถูกต้อง
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=ความไม่ตรงกันเพียงอย่างเดียวไม่สามารถระบุดิสก์ที่ผิดพลาดได้ ตรวจสอบสายเคเบิล พลังงาน ความเสถียรของหน่วยความจำ และสภาพของดิสก์
 Action=การดำเนินการ
 Active=ใช้งานอยู่
+Advanced monitoring and fallback estimates=การตรวจสอบขั้นสูงและการประมาณการทางเลือก
+After addressing the cause, run a full parity check to verify the array=หลังจากแก้ไขสาเหตุแล้ว ให้เรียกใช้การตรวจสอบพาริตีแบบเต็มเพื่อตรวจสอบอาร์เรย์
 Aligned start sector=จัดตำแหน่งภาคเริ่มต้น
+Alignment group=กลุ่มการจัดตำแหน่ง
 All=ทั้งหมด
+All sizes=ทุกขนาด
 Analyze results from an array operation=วิเคราะห์ผลลัพธ์จากการดำเนินการอาร์เรย์
+Another array operation is running=การดำเนินการอาร์เรย์อื่นกำลังทำงานอยู่
 Appears to be a %s array operation=ดูเหมือนจะเป็นก%1$sการดำเนินการอาร์เรย์
-Apply=สมัคร
+Apply=นำไปใช้
+Approximate estimate from same-size Unraid checks Correction mode unknown=ประมาณการโดยประมาณจากขนาดเดียวกัน Unraid เช็ค ไม่ทราบโหมดการแก้ไข
+Array coverage=การครอบคลุมอาร์เรย์
 Array has just been started=อาร์เรย์เพิ่งเริ่มต้น
 Array is being started=กำลังเริ่มต้นอาร์เรย์
 Array must be started to use this assistant=ต้องเริ่มอาร์เรย์เพื่อใช้ผู้ช่วยนี้
@@ -28,48 +36,86 @@ Array operation completed=การดำเนินการอาร์เร
 Array operation not resumed - outside increment window=การดำเนินการของอาร์เรย์ไม่ดำเนินการต่อ - อยู่นอกหน้าต่างส่วนเพิ่ม
 Array operation restarted=การดำเนินการอาร์เรย์เริ่มต้นใหม่แล้ว
 Array operation will not be restarted=การดำเนินการอาร์เรย์จะไม่ถูกรีสตาร์ท
+Array sector map=แผนที่เซกเตอร์อาร์เรย์
 Array shutdown=การปิดระบบอาร์เรย์
 Array size is not available=ไม่มีขนาดอาร์เรย์
+Array state unavailable=สถานะอาร์เรย์ไม่พร้อมใช้งาน
+Array status=สถานะอาร์เรย์
 Array stopping=อาร์เรย์หยุด
 Array stopping while %s was in progress %s=อาร์เรย์หยุดในขณะที่%1$sกำลังดำเนินการอยู่%2$s
 Array stopping Restart will be attempted on next array start=การหยุดอาร์เรย์: จะพยายามรีสตาร์ทเมื่อเริ่มอาร์เรย์ครั้งถัดไป
 Ascending=จากน้อยไปมาก
+Assistant email events are independent of regular reports All are off by default=กิจกรรมอีเมลของผู้ช่วยไม่ขึ้นอยู่กับรายงานปกติ ทั้งหมดจะถูกปิดโดยค่าเริ่มต้น
+Assistant history is unavailable=ประวัติผู้ช่วยไม่พร้อมใช้งาน
+At each increment pause=ทุกครั้งที่หยุดชั่วคราว
+Attach Assistant PDF=แนบผู้ช่วย PDF
 Automatic=อัตโนมัติ
 Automatic parity check pause not configured=ไม่ได้กำหนดค่าการหยุดการตรวจสอบพาริตีอัตโนมัติ
+Automatic stop unconfirmed=หยุดอัตโนมัติไม่ได้รับการยืนยัน
+Automatic stop unconfirmed Check the operation on Main=หยุดอัตโนมัติไม่ได้รับการยืนยัน ตรวจสอบการทำงานบน Main
 Average Speed=ความเร็วเฉลี่ย
 Average increments=เพิ่มขึ้นโดยเฉลี่ย
 Average parity check speed=ความเร็วการตรวจสอบความเท่าเทียมกันโดยเฉลี่ย
 Average runtime=รันไทม์เฉลี่ย
+Awaiting operation confirmation=รอการยืนยันการดำเนินการ
 Background activity %s=กิจกรรมเบื้องหลัง:%1$s
 Basic=ขั้นพื้นฐาน
 Before you can set this option to Yes you must first have enabled system notifications=ก่อนที่คุณจะสามารถตั้งค่าตัวเลือกนี้เป็น ใช่ คุณต้องเปิดใช้งานการแจ้งเตือนของระบบก่อน
+Block size=ขนาดบล็อค
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=บล็อกแสดงถึงเซกเตอร์ลอจิคัลขนาด 512 ไบต์ แมปไม่สามารถระบุความสมบูรณ์ของดิสก์ได้
+Both offsets must be below the lowest enabled array disk warning limit %s °C=ออฟเซ็ตทั้งสองต้องอยู่ต่ำกว่าขีดจำกัดคำเตือนอาร์เรย์ดิสก์ที่เปิดใช้งานต่ำสุด (%1$s °C).
+Byte offset=ไบต์ชดเชย
+Cancel=ยกเลิก
 Cancel a running parity check=ยกเลิกการตรวจสอบพาริตีที่ทำงานอยู่
 Cancel request=ยกเลิกคำขอ
 Canceled=ยกเลิกแล้ว
+Canceled Full coverage was not confirmed=ยกเลิก. ความคุ้มครองทั้งหมดไม่ได้รับการยืนยัน
 Chart metric=ตัวชี้วัดในกราฟ
-Check=ตรวจสอบ
-Choose a start point and a larger end point within the disk=เลือกจุดเริ่มต้นและจุดสิ้นสุดที่ใหญ่กว่าภายในดิสก์
+Check preview=ตรวจสอบตัวอย่าง
+Check running Plus could not initialize tracking=กำลังตรวจสอบ Plus ไม่สามารถเริ่มติดตามความคืบหน้าได้
+Check start unconfirmed Verify array status before retrying=ไม่สามารถยืนยันการเริ่มตรวจสอบได้ โปรดตรวจสอบสถานะอาร์เรย์ก่อนลองอีกครั้ง
+Check the pause in Unraid before resuming manually=ตรวจสอบการหยุดชั่วคราว Unraid ก่อนที่จะดำเนินการต่อด้วยตนเอง
+Check the report options, alias and HTTPS address=ตรวจสอบตัวเลือกรายงาน นามแฝง และที่อยู่ HTTPS
+Check the server, port, email addresses and login details=ตรวจสอบเซิร์ฟเวอร์ พอร์ต ที่อยู่อีเมล และรายละเอียดการเข้าสู่ระบบ
+Checkable capacity=ความจุที่ตรวจสอบได้
+Checks used=การตรวจสอบที่ใช้
 Choose sectors or percentages=เลือกภาคหรือเปอร์เซ็นต์
 Choose whether to write corrections=เลือกว่าจะเขียนการแก้ไขหรือไม่
+Clear Assistant history=ล้างประวัติผู้ช่วย
+Clear selection=ล้างการเลือก
 Click to show Array Operations history=คลิกเพื่อแสดงประวัติการทำงานของอาร์เรย์
 Click to show Parity check entries from syslog=คลิกเพื่อแสดงรายการตรวจสอบพาริตี้จาก syslog
+Close=ปิด
 Command Line was=Command Line ก็ได้
+Compare similar checks=เปรียบเทียบเช็คที่คล้ายกัน
 Completed=เสร็จสิ้น
 Completed full parity checks only Missing values are excluded from averages=เสร็จสิ้นการตรวจสอบพาริตีแบบเต็มเท่านั้น ค่าที่หายไปจะถูกแยกออกจากค่าเฉลี่ย
 Completed partial check %s=เสร็จสิ้นการตรวจสอบบางส่วน (%1$s)
 Completed with errors=เสร็จสมบูรณ์โดยมีข้อผิดพลาด
 Configuration=การกำหนดค่า
-Correcting=กำลังแก้ไข
+Configured=กำหนดค่าแล้ว
+Connection security=ความปลอดภัยในการเชื่อมต่อ
+Copied=คัดลอกแล้ว
+Copy sector=คัดลอกภาค
+Corrected=แก้ไขแล้ว
+Correcting=แก้ไข
 Correction mode=โหมดการแก้ไข
+Current restrictions=ข้อจำกัดในปัจจุบัน
 Custom=กำหนดเอง
 Custom Pause and Resume schedules must never occur in the same minute=กำหนดการหยุดชั่วคราวและดำเนินการต่อแบบกำหนดเองจะต้องไม่เกิดขึ้นในนาทีเดียวกัน
+Custom alias=นามแฝงที่กำหนดเอง
 Daily=รายวัน
+Data drives=ไดรฟ์ข้อมูล
 Data-Rebuild=ข้อมูล-สร้างใหม่
 Date=วันที่
 Debug=ดีบัก
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=โหมดแก้ไขข้อบกพร่องมีจุดมุ่งหมายเพื่อให้ผู้ใช้รู้สึกว่าปลั๊กอินทำงานอยู่เมื่อใด โหมดแก้ไขข้อบกพร่องสามารถสร้างรายการบันทึกเพิ่มเติมบ่อยครั้งในไฟล์ syslog ดังนั้นอย่าปล่อยให้โหมดแก้ไขข้อบกพร่องทำงานอยู่หากคุณไม่สนใจข้อมูลนี้
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=โหมดแก้ไขข้อบกพร่องจะบันทึกการตัดสินใจเพิ่มเติมในปลายทางบันทึกที่เลือก กลับสู่พื้นฐานหลังจากแก้ไขปัญหา
 Defaults=ค่าเริ่มต้น
+Delete all saved Assistant results=ลบผลลัพธ์ Assistant ที่บันทึกไว้ทั้งหมดใช่ไหม
+Delete result=ลบผลลัพธ์
+Delete this Assistant result=ลบผลการค้นหา Assistant นี้ใช่ไหม
 Descending=จากมากไปน้อย
+Detailed=รายละเอียด
 Detected a change to the disk configuration=ตรวจพบการเปลี่ยนแปลงการกำหนดค่าดิสก์
 Detected disk configuration reset=ตรวจพบการรีเซ็ตการกำหนดค่าดิสก์
 Detected shutdown that was due to following drives reaching critical temperature=ตรวจพบการปิดระบบที่เกิดจากไดรฟ์ต่อไปนี้ถึงอุณหภูมิวิกฤต
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=คุณต้องการเ�
 Do you really want to pause Automatic checks=คุณต้องการหยุดการตรวจสอบอัตโนมัติชั่วคราวหรือไม่
 Do you really want to pause Clear operations=คุณต้องการหยุดการดำเนินการเคลียร์ชั่วคราวหรือไม่?
 Done=เสร็จแล้ว
+Download PDF=ดาวน์โหลดไฟล์ PDF
 Download support data=ดาวน์โหลดข้อมูลสนับสนุน
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=ลากข้ามบล็อก ย้ายขอบเขต หรือใช้ปุ่ม Shift และลูกศร ช่วงการเตรียมการจะเพิ่มระยะขอบรอบบล็อกที่ตรวจสอบ การแก้ไขแผนที่จะปิดการแก้ไข
 Drives been above resume temperature threshold for %s minutes=ไดรฟ์อยู่เหนือเกณฑ์อุณหภูมิที่กลับมาทำงานต่อ%1$sนาที
 Drives cooled down=ไดรฟ์เย็นลง
 ERROR=ข้อผิดพลาด
+Each login field is limited to 512 UTF-8 bytes=แต่ละฟิลด์ล็อกอินจะถูกจำกัดไว้ที่ 512 UTF-8 ไบต์
 Elapsed Time=เวลาที่ผ่านไป
+Email=อีเมล
+Email format=รูปแบบอีเมล
+Email reports=รายงานทางอีเมล
+Email request failed Check the SMTP settings and your web session=คำขอทางอีเมลล้มเหลว ตรวจสอบการตั้งค่า SMTP และเซสชันเว็บของคุณ
+Email settings are busy Try again shortly=การตั้งค่าอีเมลไม่ว่าง โปรดลองอีกครั้งในอีกสักครู่
+Email settings changed Reload the page before continuing=การตั้งค่าอีเมลมีการเปลี่ยนแปลง โหลดหน้านี้ซ้ำก่อนดำเนินการต่อ
+Email settings removed=ลบการตั้งค่าอีเมลแล้ว
+Email settings saved=บันทึกการตั้งค่าอีเมลแล้ว
 End date=วันที่สิ้นสุด
 End date must be on or after the start date=วันที่สิ้นสุดต้องอยู่ก่อนหรือหลังวันที่เริ่มต้น
 End point for check=จุดสิ้นสุดสำหรับการตรวจสอบ
+Endpoint watch=นาฬิกาจุดสิ้นสุด
+Enter a decimal capacity within the array using a decimal point=ป้อนความจุทศนิยมภายในอาร์เรย์โดยใช้จุดทศนิยม
 Error=เกิดข้อผิดพลาด
 Error in custom entry=เกิดข้อผิดพลาดในรายการที่กำหนดเอง
 Errors=ข้อผิดพลาด
+Errors were reported Review disk health and the operation history=มีการรายงานข้อผิดพลาด ตรวจสอบความสมบูรณ์ของดิสก์และประวัติการดำเนินการ
+Estimated active time=เวลาใช้งานโดยประมาณ
+Estimated active time left=เหลือเวลาใช้งานโดยประมาณ
+Estimated finish if uninterrupted=คาดว่าจะเสร็จสิ้นหากไม่หยุดชะงัก
+Estimated time to stop=เวลาที่คาดว่าจะหยุด
+Estimated windows left=เหลือหน้าต่างโดยประมาณ
+Estimates assume one sampling interval Native updates and stopping can take longer=การประมาณค่าจะใช้ช่วงการสุ่มตัวอย่างหนึ่งช่วง การอัปเดตและการหยุดแบบเนทิฟอาจใช้เวลานานกว่านั้น
+Expand map=ขยายแผนที่
 Export all as CSV=ส่งออกทั้งหมดเป็น CSV
 Export matches as CSV=ส่งออกการแข่งขันเป็น CSV
 Export record as JSON=ส่งออกบันทึกเป็น JSON
+Extended range=ช่วงตรวจสอบขนาดใหญ่
 Failed=ล้มเหลว
+Fallback monitor=จอภาพทางเลือก
+Fewer than three comparable checks=มีการตรวจสอบที่เปรียบเทียบกันได้น้อยกว่าสามครั้ง
 Filters=ตัวกรอง
+Finish estimates=ประมาณการให้เสร็จสิ้น
+Fit selection=แสดงช่วงที่เลือกทั้งหมด
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=การบันทึกแฟลชจะเพิ่มการเขียนไปยังแฟลชไดรฟ์ Plus เก็บบันทึกปัจจุบันและบันทึกการหมุนหนึ่งรายการ ใช้การบันทึกแฟลชขณะรวบรวมการวินิจฉัยเท่านั้น
 Flash only=แฟลชเท่านั้น
 Following drives overheated=ไดรฟ์ต่อไปนี้มีความร้อนมากเกินไป
 Friday=วันศุกร์
+Full array=ทั้งอาร์เรย์
+Full checks with matching size and correction mode Layout unknown=ตรวจสอบแบบเต็มด้วยขนาดที่ตรงกันและโหมดการแก้ไข ไม่ทราบเค้าโครง
+Full checks with matching size, layout and correction mode=ตรวจสอบทั้งหมดด้วยขนาด เค้าโครง และโหมดการแก้ไขที่ตรงกัน
 High disk temperatures can shutdown server=อุณหภูมิดิสก์สูงสามารถปิดเซิร์ฟเวอร์ได้
+Historical log entries=รายการบันทึกประวัติศาสตร์
+Historical speed=ความเร็วทางประวัติศาสตร์
 History=ประวัติศาสตร์
+How this estimate was calculated=วิธีคำนวณค่าประมาณนี้
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=หากตัวเฝ้าดูจุดสิ้นสุดไม่พร้อมใช้งาน จอภาพตามกำหนดการจะตรวจสอบความคืบหน้า สถานะสดจะแสดงวิธีการที่ใช้งานอยู่
 Inactive time=เวลาที่ไม่ได้ใช้งาน
 Incompatible options=ตัวเลือกที่เข้ากันไม่ได้
 Inconsisten state information - Restart requested but no progress file=ข้อมูลสถานะไม่สอดคล้องกัน - ร้องขอการรีสตาร์ท แต่ไม่มีไฟล์ความคืบหน้า
+Incorrect=ไม่ถูกต้อง
+Increment details=รายละเอียดที่เพิ่มขึ้น
 Increment frequency=ความถี่ที่เพิ่มขึ้น
 Increment pause time=เพิ่มเวลาหยุดชั่วคราว
+Increment paused=ช่วงปัจจุบันหยุดชั่วคราว
 Increment resume time=เพิ่มเวลาดำเนินการต่อ
 Increment window=หน้าต่างที่เพิ่มขึ้น
 Increments=เพิ่มขึ้น
 Interrupted=ขัดจังหวะ
+Interrupted or canceled checks=เช็คถูกขัดจังหวะหรือถูกยกเลิก
 Invalid check range=ช่วงการตรวจสอบไม่ถูกต้อง
 Invalid schedule=กำหนดการไม่ถูกต้อง
 Invalid timestamp=การประทับเวลาไม่ถูกต้อง
+Jump to sector=ข้ามไปที่ภาค
 Last 12 months=12 เดือนที่ผ่านมา
 Last 30 days=30 วันที่ผ่านมา
 Last 6 months=6 เดือนที่ผ่านมา
@@ -126,23 +210,35 @@ Last observed sector=ภาคส่วนที่สังเกตล่า�
 Last passed parity check=ล่าสุดผ่านการตรวจสอบความเท่าเทียมกัน
 Last restart=รีสตาร์ทครั้งล่าสุด
 Latest change=การเปลี่ยนแปลงล่าสุด
+Leave blank to keep the saved password=เว้นว่างไว้เพื่อเก็บรหัสผ่านที่บันทึกไว้
 Legacy=รูปแบบเก่า
 Legacy records included=รายการเก่าที่รวมไว้
 Loading schedule preview=กำลังโหลดตัวอย่างกำหนดการ
+Mail delivery is unavailable Check PHP and curl on the server=ไม่สามารถส่งอีเมลได้ โปรดตรวจสอบ PHP และ curl บนเซิร์ฟเวอร์
 Malformed record=บันทึกที่มีรูปแบบไม่ถูกต้อง
 Manual=คู่มือ
 Manual pause=หยุดชั่วคราวด้วยตนเอง
 Manually paused=หยุดชั่วคราวด้วยตนเอง
 Manually resumed=ดำเนินการต่อด้วยตนเอง
+Margin on each side=ขอบในแต่ละด้าน
+Mark Unraid version changes=ทำเครื่องหมายการเปลี่ยนเวอร์ชัน Unraid
 Measurements=การวัด
+Median speed=ความเร็วเฉลี่ย
 Method used to specify start and stop points=วิธีที่ใช้ในการระบุจุดเริ่มต้นและจุดสิ้นสุด
+Missing readings=ขาดการอ่าน
 Monday=วันจันทร์
+Monitor interval=ตรวจสอบช่วงเวลา
 Multiple increments=เพิ่มขึ้นหลายขั้น
 Native array state unavailable=สถานะอาร์เรย์ดั้งเดิมไม่พร้อมใช้งาน
+Native check command failed=คำสั่งตรวจสอบดั้งเดิมล้มเหลว
 Native command did not reach the requested state=คำสั่งดั้งเดิมไม่ถึงสถานะที่ร้องขอ
 Native start accepted, awaiting confirmation=ยอมรับการเริ่มต้นแบบเนทิฟแล้ว กำลังรอการยืนยัน
 Native status=สถานะพื้นเมือง
+Nearby sectors up to 128 MiB apart are grouped together=เซกเตอร์ใกล้เคียงที่อยู่ห่างกันไม่เกิน 128 MiB ถูกจัดกลุ่มไว้ด้วยกัน
+Newest first=ใหม่ล่าสุดก่อน
 Next=ถัดไป
+Next eligible window=หน้าต่างที่มีสิทธิ์ถัดไป
+Next reported sector=ภาคการรายงานถัดไป
 Next scheduled window=หน้าต่างกำหนดการถัดไป
 No.=ไม่
 No Parity disk present=ไม่มีดิสก์ Parity
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=ไม่มี�
 No array operation in progress but restart information saved=ไม่มีการดำเนินการอาร์เรย์ แต่บันทึกข้อมูลการรีสตาร์ทแล้ว
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=ไม่มีการตรวจสอบเพื่อดูว่ามีกิจกรรมอื่นใดที่ทำงานบนเซิร์ฟเวอร์ในขณะที่การดำเนินการอาร์เรย์เสร็จสิ้นหรือไม่ เพื่อเป็นมาตรการด้านความปลอดภัย หากคุณปิดตัวเลือกนี้ในขณะที่การดำเนินการอาร์เรย์กำลังทำงานอยู่ การปิดระบบจะถูกยกเลิก
 No comparable checks=ไม่มีการตรวจสอบเปรียบเทียบ
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=ไม่พบการตรวจสอบความเท่าเทียมกันแบบเต็มที่เข้ากันได้ ประวัติจำเป็นต้องตรวจสอบขนาดที่ตรงกันและรันไทม์ที่บันทึกไว้ให้สำเร็จ
 No confirmed Plus stop=ไม่มีการหยุดแบบพลัสที่ยืนยันแล้ว
 No matching history rows=ไม่มีแถวประวัติที่ตรงกัน
+No matching sectors=ไม่มีภาคที่ตรงกัน
 No parity check entries found in syslog=ไม่พบรายการตรวจสอบความเท่าเทียมกันใน syslog
 No parity check history present=ไม่มีประวัติการตรวจสอบความเท่าเทียมกัน
 No parity present, so no automatic parity check=ไม่มีความเท่าเทียมกัน ดังนั้นจึงไม่มีการตรวจสอบความเท่าเทียมกันโดยอัตโนมัติ
 No restart information present=ไม่มีข้อมูลการรีสตาร์ท
+No saved Assistant checks=ไม่มีการตรวจสอบ Assistant ที่บันทึกไว้
 No upcoming schedule edges=ไม่มีขอบกำหนดการที่จะเกิดขึ้น
 Non-Correcting=ไม่แก้ไข
+Non-correcting check Review disk health and parity history before deciding on a correcting check=เช็คไม่ตรง. ตรวจสอบความสมบูรณ์ของดิสก์และประวัติพาริตีก่อนตัดสินใจตรวจสอบที่ถูกต้อง
 Not allowed as %s already running=ไม่อนุญาติให้เป็น.%1$sทำงานแล้ว
 Not automatic check %s=ไม่ใช่การตรวจสอบอัตโนมัติ (%1$s)
 Not recorded=ไม่ได้บันทึก
 Notifications not enabled=ไม่ได้เปิดใช้งานการแจ้งเตือน
+Observed coverage=ความคุ้มครองที่สังเกตได้
+Observed overrun=เซกเตอร์ที่ตรวจสอบเกินขอบเขต
+Observed traversal=สังเกตการข้ามผ่าน
 Observed wait times=สังเกตเวลารอ
+Observed waits may overlap=การรอที่สังเกตอาจทับซ้อนกัน
+Occurrences=การเกิดขึ้น
+Off.=ปิด
+Oldest first=เก่าแก่ที่สุดก่อน
+On completion=เมื่อเสร็จสิ้น
+On completion and at each increment pause=เมื่อเสร็จสิ้นและทุกครั้งที่หยุดชั่วคราว
 Only able to start a Read-Check as no parity drive present=สามารถเริ่มอ่าน-ตรวจสอบได้เท่านั้นเนื่องจากไม่มีไดรฟ์พาริตี
 Only able to start a Read-Check due to number of disabled drives=สามารถเริ่มอ่าน-ตรวจสอบได้เนื่องจากจำนวนไดรฟ์ที่ถูกปิดใช้งาน
+Only recent entries are shown=แสดงเฉพาะรายการล่าสุดเท่านั้น
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=แสดงเฉพาะรายละเอียดที่บันทึกไว้เท่านั้น กำหนดการปัจจุบันไม่สามารถบอกเราได้ว่าการดำเนินการก่อนหน้านี้เริ่มต้นอย่างไร
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=ค้นหาเฉพาะบันทึกระบบปัจจุบันเท่านั้น การรีบูตหรือการหมุนเวียนบันทึกสามารถลบรายการที่เก่ากว่าได้ ข้อผิดพลาดซ้ำๆ จะทำให้ต้องมีการตรวจสอบเพิ่มเติม
+Open Unraid=เปิด Unraid
+Operation details=รายละเอียดการดำเนินงาน
+Operation insights=ข้อมูลเชิงลึกการดำเนินงาน
 Operations=การดำเนินงาน
 Option not currently recognized=ตัวเลือกไม่ได้รับการยอมรับในขณะนี้
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=ไม่จำเป็น ชื่อโฮสต์และพอร์ตเสริมจะเพิ่มลิงก์ Scheduler ไปยังอีเมลขาออก เว้นว่างไว้เพื่อให้ที่อยู่เป็นแบบส่วนตัว
 Outcome=ผลลัพธ์
+Outside selection=การเลือกจากภายนอก
 Outside the increment window=นอกหน้าต่างที่เพิ่มขึ้น
 Outside time slot for running operation type=นอกช่วงเวลาสำหรับประเภทการดำเนินการรัน
 PAUSED=หยุดชั่วคราว
+PDF attachment=ไฟล์แนบ PDF
+PDF technical notes=บันทึกทางเทคนิค PDF
+PDF temperatures by drive slot=อุณหภูมิ PDF ตามช่องไดรฟ์
 Parity Check=การตรวจสอบความเท่าเทียมกัน
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plusการบันทึก
 Parity Check Tuning Plus status=Parity Check Tuning Plus สถานะ
 Parity Operation History=ประวัติการดำเนินการพาริตี
 Parity Sync Data Rebuild=Parity Sync / สร้างข้อมูลใหม่
+Parity check entries from syslog=รายการตรวจสอบพาริตีจาก syslog
 Parity check trends=แนวโน้มการตรวจสอบความเท่าเทียมกัน
+Parity disk=พาริตีดิสก์
+Parity disks=พาริตี้ดิสก์
+Parity drives=ไดรฟ์พาริตี
 Parity-Check=Parity-ตรวจสอบ
 Parity-Sync=Parity-ซิงค์
 Partial=บางส่วน
 Partial check=การตรวจสอบบางส่วน
 Partial check not started=การตรวจสอบบางส่วนไม่ได้เริ่มต้น
+Partial checks completed=การตรวจสอบบางส่วนเสร็จสมบูรณ์
+Partial checks with errors=การตรวจสอบบางส่วนที่มีข้อผิดพลาด
 Partial parity check %s=การตรวจสอบความเท่าเทียมกันบางส่วน (%1$s)
+Partly selected=คัดเลือกมาบางส่วน
+Partly traversed=ทะลุไปได้บางส่วน
 Passed=ผ่านไป
+Password or app password=รหัสผ่านหรือรหัสผ่านสำหรับแอป
 Pause=หยุดชั่วคราว
 Pause %s=หยุดชั่วคราว%1$s
 Pause a running array operation=หยุดการดำเนินการอาร์เรย์ที่ทำงานอยู่ชั่วคราว
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=การหยุดการดำเนินการล้างดิสก์ชั่วคราวจะขยายเวลาก่อนที่ดิสก์จะถูกเพิ่มลงในอาเรย์ได้สำเร็จ และพร้อมสำหรับการฟอร์แมตแล้วใช้สำหรับจัดเก็บข้อมูล  ในระบบส่วนใหญ่ การดำเนินการล้างดิสก์จะไม่ส่งผลเสียต่อประสิทธิภาพ ดังนั้นโดยทั่วไปแล้วตัวเลือกนี้จะถูกปิดใช้งานไว้
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=การหยุดการดำเนินการที่สร้างพาริตีหรือสร้างดิสก์ที่ล้มเหลวชั่วคราวมีระดับความเสี่ยง เนื่องจากอาร์เรย์ของคุณไม่กลับสู่สถานะที่ได้รับการป้องกันจนกว่าการดำเนินการนี้จะเสร็จสมบูรณ์   เปิดใช้งานตัวเลือกนี้เฉพาะในกรณีที่การดำเนินการส่งผลเสียต่อการใช้งานระบบ และคุณไม่กังวลเกี่ยวกับเวลาพิเศษที่จะเกิดขึ้นก่อนที่ระบบจะอยู่ในสถานะที่ได้รับการป้องกันอีกครั้ง
 Pausing automatic parity check=กำลังหยุดการตรวจสอบพาริตีอัตโนมัติชั่วคราว
+Peak temperature=อุณหภูมิสูงสุด
 Percentage=เปอร์เซ็นต์
 Percentage endpoints must be between 0 and 100=เปอร์เซ็นต์ปลายทางต้องอยู่ระหว่าง 0 ถึง 100
 Period=ระยะเวลา
 Plus increments are disabled=การบวกเพิ่มถูกปิดใช้งาน
 Plus operation types=บวกกับประเภทการดำเนินการ
 Plus stop confirmed=บวกหยุดยืนยัน
+Port=ท่าเรือ
+Position=ตำแหน่ง
+Possible overrun=ปริมาณข้อมูลส่วนเกินที่อาจตรวจสอบ
+Possible total scanned=ปริมาณข้อมูลทั้งหมดที่คาดว่าจะตรวจสอบ
+Prepare range=เตรียมระยะ
+Prepares a new range with corrections off Review it before starting=เตรียมช่วงใหม่โดยปิดการแก้ไข ทบทวนก่อนที่จะเริ่ม
+Presets use your start point and turn corrections off Only ranges that fit are available=ค่าที่ตั้งล่วงหน้าใช้จุดเริ่มต้นของคุณและปิดการแก้ไข มีเฉพาะช่วงที่พอดีเท่านั้น
+Preview email and PDF=ดูตัวอย่างอีเมลและ PDF
+Preview ready No email was sent=พร้อมแสดงตัวอย่างแล้ว ไม่มีการส่งอีเมล
+Preview report=ดูตัวอย่างรายงาน
 Preview schedule=ดูตัวอย่างกำหนดการ
 Preview support data=ดูตัวอย่างข้อมูลสนับสนุน
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=การแสดงตัวอย่างใช้ตัวเลือกปัจจุบันโดยไม่ต้องส่งหรือบันทึก การส่งใช้ผู้รับที่บันทึกไว้และการดำเนินการที่เสร็จสมบูรณ์ล่าสุด
 Previous=ก่อนหน้า
+Previous Assistant checks=การตรวจสอบผู้ช่วยก่อนหน้า
+Previous checks=การตรวจสอบก่อนหน้า
+Previous comparable check=การตรวจสอบเปรียบเทียบก่อนหน้า
+Previous reported sector=ภาคส่วนที่รายงานก่อนหน้านี้
+Progress=ความคืบหน้า
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=มีการสุ่มตัวอย่างความคืบหน้าเป็นระยะ การตรวจสอบสั้นๆ สามารถผ่านเป้าหมายระหว่างตัวอย่างได้ การประมาณการใช้การตรวจสอบที่เสร็จสมบูรณ์และเปรียบเทียบได้ และไม่รวมการหยุดชั่วคราวและการหยุดความล่าช้า
 Range=พิสัย
+Range from start point=ระยะจากจุดเริ่มต้น
+Raw entries=รายการดิบ
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=ป้อนรหัสผ่านอีกครั้งหากเซิร์ฟเวอร์ พอร์ต ความปลอดภัย หรือชื่อผู้ใช้เปลี่ยนแปลง ปล่อยช่องเข้าสู่ระบบทั้งสองช่องว่างไว้สำหรับการส่งต่อที่ไม่มีการตรวจสอบสิทธิ์
 Read Check=อ่านเช็ค
 Read-Check=อ่าน-ตรวจสอบ
+Ready=พร้อม
+Recent increments=เพิ่มขึ้นล่าสุด
+Recipient email=อีเมลผู้รับ
+Recommended range=ช่วงแนะนำ
 Records loaded=โหลดบันทึกแล้ว
 Records skipped=บันทึกข้ามไป
+Refresh=รีเฟรช
+Remaining data=ข้อมูลที่เหลืออยู่
+Remove email settings=ลบการตั้งค่าอีเมล
+Remove the SMTP configuration and saved password=ลบการกำหนดค่า SMTP และรหัสผ่านที่บันทึกไว้หรือไม่
+Repeat range=ทำซ้ำช่วง
+Repeated temperature pauses were observed Review cooling and the configured limits=สังเกตการหยุดอุณหภูมิชั่วคราวซ้ำแล้วซ้ำอีก ตรวจสอบการระบายความร้อนและขีดจำกัดที่กำหนดค่าไว้
+Report identification=รายงานการระบุตัวตน
+Report options=ตัวเลือกรายงาน
+Report preview=รายงานตัวอย่าง
+Reported sectors in range=ภาคส่วนที่รายงานในช่วง
+Request failed Reload the page and try again=คำขอล้มเหลว โหลดหน้านี้ซ้ำแล้วลองอีกครั้ง
 Requested end sector=ภาคส่วนท้ายที่ร้องขอ
+Requested size=ขนาดที่ขอ
+Requested start sector=ภาคเริ่มต้นที่ร้องขอ
 Requires Unraid 6103 or later=ต้องใช้Unraid6.10.3 หรือใหม่กว่า
 Reset filters=รีเซ็ตตัวกรอง
 Reset settings to defaults=รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้น
+Reset view=รีเซ็ตมุมมอง
 Restart pending=รีสตาร์ทรอดำเนินการ
 Restart requested - but appears to not be happening=ร้องขอการรีสตาร์ท - แต่ดูเหมือนว่าจะไม่เกิดขึ้น
 Restart will not be attempted=จะไม่พยายามรีสตาร์ท
 Restarted but prior pause could not be restored=รีสตาร์ทแล้ว แต่ไม่สามารถเรียกคืนการหยุดชั่วคราวก่อนหน้านี้ได้
 Resume=ดำเนินการต่อ
-Resume %s=ดำเนินการต่อ%1$s
+Resume %s=ดำเนินการต่อ %1$s
 Resume a paused array operation=ดำเนินการอาร์เรย์ที่หยุดชั่วคราวต่อ
 Resume an array operation at=ดำเนินการอาร์เรย์ต่อที่
 Resume array operations on next array start=ดำเนินการอาร์เรย์ต่อเมื่อเริ่มอาร์เรย์ถัดไป
+Resume depends on the schedule and all active restrictions clearing=เรซูเม่ขึ้นอยู่กับกำหนดการและการหักล้างข้อจำกัดที่ใช้งานอยู่ทั้งหมด
 Resumed=ดำเนินการต่อ
+Review the result in Unraid Main and History=ตรวจสอบผลลัพธ์ใน Unraid หลักและประวัติศาสตร์
 Rows per page=แถวต่อหน้า
+Running · Automatic stop armed=วิ่ง · ติดอาวุธหยุดอัตโนมัติ
 Runtime=รันไทม์
+SMTP authentication failed Check the username and app password=การรับรองความถูกต้อง SMTP ล้มเหลว ตรวจสอบชื่อผู้ใช้และรหัสผ่านสำหรับแอป
+SMTP server=เซิร์ฟเวอร์ SMTP
+SMTP server accepted the report=เซิร์ฟเวอร์ SMTP ยอมรับรายงาน
+SMTP server accepted the test email Check your inbox and PDF attachment=เซิร์ฟเวอร์ SMTP ยอมรับอีเมลทดสอบ ตรวจสอบกล่องจดหมายและไฟล์แนบ PDF ของคุณ
+Sample data=ข้อมูลตัวอย่าง
+Sample data only No array operation was started=ข้อมูลตัวอย่างเท่านั้น ไม่มีการดำเนินการอาร์เรย์เริ่มต้นขึ้น
 Saturday=วันเสาร์
+Save changes before testing=บันทึกการเปลี่ยนแปลงก่อนการทดสอบ
+Save email settings=บันทึกการตั้งค่าอีเมล
+Save email settings before sending a test The PDF attachment is optional=บันทึกการตั้งค่าอีเมลก่อนที่จะส่งการทดสอบ ไฟล์แนบ PDF เป็นทางเลือก
+Saving results=กำลังบันทึกผลลัพธ์
 Schedule preview unavailable=ดูตัวอย่างกำหนดการไม่พร้อมใช้งาน
 Scheduled=กำหนดเวลาแล้ว
+Search entries=ค้นหารายการ
 Search operations=ค้นหาการดำเนินการ
 Sector Numbers=หมายเลขเซกเตอร์
 Sector endpoints must be whole numbers within the disk=จุดสิ้นสุดของเซกเตอร์ต้องเป็นตัวเลขทั้งหมดภายในดิสก์
+Sector number=หมายเลขภาค
 Sectors=ภาคส่วน
+Sectors per block=ภาคต่อบล็อก
+Select group=เลือกกลุ่ม
+Select visible=เลือกมองเห็นได้
+Selected sectors=ภาคที่เลือก
+Send last completed report=ส่งรายงานที่เสร็จสมบูรณ์ล่าสุด
 Send notification=ส่งการแจ้งเตือน
 Send notifications for Pause or Resume of increments=ส่งการแจ้งเตือนสำหรับการหยุดชั่วคราวหรือดำเนินการเพิ่มต่อ
 Send notifications for mover or backup running=ส่งการแจ้งเตือนสำหรับผู้เสนอญัตติหรือการสำรองข้อมูลที่ทำงานอยู่
 Send notifications for mover running=ส่งการแจ้งเตือนสำหรับผู้เสนอญัตติที่ทำงาน
 Send notifications for temperature related Pause or Resume=ส่งการแจ้งเตือนสำหรับการหยุดชั่วคราวหรือดำเนินการต่อที่เกี่ยวข้องกับอุณหภูมิ
+Send reports=ส่งรายงาน
+Send test email=ส่งอีเมลทดสอบ
+Send the last completed report to the saved recipient=ส่งรายงานที่เสร็จสมบูรณ์ล่าสุดไปยังผู้รับที่บันทึกไว้หรือไม่
+Sender email=อีเมล์ผู้ส่ง
 Server time=เวลาเซิร์ฟเวอร์
 Server will be shutdown when array operation completes=เซิร์ฟเวอร์จะถูกปิดเมื่อการดำเนินการอาร์เรย์เสร็จสิ้น
+Set end=ตั้งค่าสิ้นสุด
+Set start=ตั้งสตาร์ท
 Settings could not be activated Check the current schedule and system log=ไม่สามารถเปิดใช้งานการตั้งค่าได้ ตรวจสอบกำหนดการปัจจุบันและบันทึกของระบบ
 Settings reset to default values=การตั้งค่ารีเซ็ตเป็นค่าเริ่มต้น
 Settings saved and schedule activated=บันทึกการตั้งค่าและเปิดใช้งานกำหนดเวลาแล้ว
+Short range=ช่วงตรวจสอบขนาดเล็ก
 Show Sector Numbers=แสดงหมายเลขภาค
 Show the status of a running parity check=แสดงสถานะของการตรวจสอบพาริตี้ที่กำลังดำเนินการอยู่
 Shutdown aborted=การปิดระบบถูกยกเลิก
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=มีบ�
 Sort by=เรียงตาม
 Sort order=เรียงลำดับ
 Speed=ความเร็ว
+Speed change=การเปลี่ยนแปลงความเร็ว
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=ความเร็วต่ำกว่าค่ามัธยฐานล่าสุด ตรวจสอบกิจกรรมที่เกิดขึ้นพร้อมกัน การระบายความร้อน และสุขภาพของไดรฟ์ หากยังคงอยู่
 Start a correcting parity check=เริ่มการตรวจสอบการแก้ไขพาริตี้
 Start a non-correcting parity check=เริ่มการตรวจสอบพาริตีที่ไม่แก้ไข
 Start a parity check with scheduled settings=เริ่มการตรวจสอบพาริตีด้วยการตั้งค่าที่กำหนดเวลาไว้
 Start a partial parity check=เริ่มการตรวจสอบความเท่าเทียมกันบางส่วน
+Start alignment=การจัดแนวเซกเตอร์เริ่มต้น
+Start confirmed=เริ่มยืนยันแล้ว
+Start correcting check=เริ่มตรวจสอบพาริตีพร้อมแก้ไข
 Start date=วันที่เริ่มต้น
+Start partial check=เริ่มการตรวจสอบบางส่วน
 Start point for check=จุดเริ่มต้นการตรวจสอบ
 Start the array=เริ่มต้นอาร์เรย์
 Start the array and wait for other array operations to finish=เริ่มต้นอาร์เรย์และรอให้การดำเนินการอาร์เรย์อื่นเสร็จสิ้น
+Start unconfirmed Check array status before retrying=เริ่มไม่ได้รับการยืนยัน ตรวจสอบสถานะอาร์เรย์ก่อนที่จะลองอีกครั้ง
+Start with a non-correcting check Enable corrections only when you intend to update parity=เริ่มต้นด้วยการตรวจสอบที่ไม่แก้ไข เปิดใช้งานการแก้ไขเฉพาะเมื่อคุณตั้งใจจะอัปเดตความเท่าเทียมกัน
 Starting Shutdown=กำลังเริ่มการปิดระบบ
 Status=สถานะ
+Stop failed Plus will retry while ownership is verified=หยุดล้มเหลว Plus จะลองอีกครั้งในขณะที่ยืนยันความเป็นเจ้าของแล้ว
+Stop requested Waiting for native confirmation=หยุดร้องขอแล้ว รอการยืนยันจากเจ้าของภาษา
 Stop the array=หยุดอาร์เรย์
 Successful=ประสบความสำเร็จ
+Summary=สรุป
 Sunday=วันอาทิตย์
 Syslog and Flash=Syslog และแฟลช
+Syslog is unavailable=Syslog ไม่พร้อมใช้งาน
 Syslog only=Syslog เท่านั้น
 System crashed=ระบบขัดข้อง
+TLS verification failed Check the server name, certificate and port=การตรวจสอบ TLS ล้มเหลว ตรวจสอบชื่อเซิร์ฟเวอร์ ใบรับรอง และพอร์ต
+Target reached Waiting for the monitor=บรรลุเป้าหมายแล้ว รอมอนิเตอร์ครับ.
+Technical sector information=ข้อมูลภาคเทคนิค
 Temperature=อุณหภูมิ
 Temperature Pause and Resume=อุณหภูมิหยุดชั่วคราวและดำเนินการต่อ?
+Temperature summary=สรุปอุณหภูมิ
+Test report=รายงานการทดสอบ
 Testing=การทดสอบ
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=โดยปกติแล้วโหมดการทดสอบจะใช้โดยผู้เขียนปลั๊กอินเท่านั้น หรือเมื่อรวบรวมหลักฐานของข้อบกพร่องที่น่าสงสัยในปลั๊กอิน โหมดการทดสอบมีรายละเอียดมากและสร้างรายการบันทึกเพิ่มเติมจำนวนมาก ดังนั้นคุณจึงไม่ต้องการเปิดใช้งานเว้นแต่จะจำเป็นจริงๆ
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=โหมดการทดสอบจะสร้างรายการบันทึกที่มีรายละเอียดและบ่อยครั้ง ใช้เฉพาะในขณะที่ตรวจสอบปัญหาเท่านั้น
 The Pause and Resume times cannot be identical=เวลาหยุดชั่วคราวและเล่นต่อต้องไม่เหมือนกัน
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=เวลาหยุดชั่วคราวและดำเนินการต่อจะให้ความยาวเพิ่มขึ้นมากกว่า 12 ชั่วโมง ซึ่งถือว่าผิดปกติ  คุณแน่ใจหรือว่าสิ่งเหล่านี้เป็นวิธีที่ถูกต้อง?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=ค่า Resume ต้องมากกว่าค่า Pause เพื่อให้การ Pause และ Resume ที่เกี่ยวข้องกับความร้อนทำงานได้อย่างถูกต้อง เนื่องจากทั้งคู่ถูกลบออกจากค่าเตือนอุณหภูมิของดิสก์เมื่อคำนวณอุณหภูมิที่ต้องการ
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=ที่Unraidการตั้งค่า Cumulative Parity Check ต้องตั้งค่าเป็น No หากคุณต้องการใช้Parity Check Tuning Plusปลั๊กอินเพื่อรันการดำเนินการ Array ทีละน้อย
+The attached PDF contains the technical report=PDF ที่แนบมามีรายงานทางเทคนิค
+The check may continue beyond the requested end before Plus can stop it=การตรวจสอบอาจดำเนินต่อไปเกินจุดสิ้นสุดที่ร้องขอก่อนที่ Plus จะสามารถหยุดได้
 The end point must be larger than the start=จุดสิ้นสุดต้องมีขนาดใหญ่กว่าจุดเริ่มต้น
 The following are also available for testing purposes only=ข้อมูลต่อไปนี้มีไว้เพื่อการทดสอบเท่านั้น
+The map covers the aligned range The last block may be smaller=แผนที่ครอบคลุมช่วงที่จัดตำแหน่งไว้ บล็อกสุดท้ายอาจมีขนาดเล็กกว่า
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=ความเร็วมัธยฐานใช้การตรวจสอบแบบเต็มที่เสร็จสมบูรณ์ ความเร็วแต่ละอันคือขนาดอาเรย์ที่บันทึกไว้หารด้วยเวลาที่ใช้งาน
+The operation failed Review the native status and Unraid system log=การดำเนินการล้มเหลว ตรวจสอบสถานะดั้งเดิมและ Unraid บันทึกระบบ
+The operation finished without reported errors=การดำเนินการเสร็จสิ้นโดยไม่มีการรายงานข้อผิดพลาด
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=ค่าที่คุณระบุดูเหมือนมีขนาดใหญ่ผิดปกติเนื่องจากไม่ใช่ค่าสัมบูรณ์ แต่สัมพันธ์กับค่าที่ระบุสำหรับระดับการเตือนอุณหภูมิของไดรฟ์ที่Unraidระดับ
+Thermal pauses=หยุดความร้อนชั่วคราว
+This check writes parity corrections and may continue past the requested end=เช็คนี้เขียนการแก้ไขพาริตีและอาจดำเนินต่อไปเลยจุดสิ้นสุดที่ร้องขอ
+This increment has paused The operation is incomplete=ช่วงปัจจุบันหยุดชั่วคราว การดำเนินการยังไม่เสร็จสิ้น
 This might affect array integrity=ซึ่งอาจส่งผลต่อความสมบูรณ์ของอาร์เรย์
+This range is shorter than the fallback monitor interval Check the live monitoring status=ช่วงนี้สั้นกว่าช่วงการตรวจสอบทางเลือก ตรวจสอบสถานะการตรวจสอบสด
+This range may finish between one-second observations The check may continue past your target=ช่วงนี้อาจสิ้นสุดระหว่างการสังเกตหนึ่งวินาที เช็คอาจดำเนินต่อไปเกินเป้าหมายของคุณ
+This report is unavailable or changed Reload History and try again=รายงานนี้ไม่พร้อมใช้งานหรือมีการเปลี่ยนแปลง โหลดประวัติซ้ำแล้วลองอีกครั้ง
 Thursday=วันพฤหัสบดี
 Tidy shutdown file not present in %s event=ไม่มีไฟล์การปิดระบบที่เป็นระเบียบเรียบร้อย%1$sเหตุการณ์
+Time breakdown=การแบ่งเวลา
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=เวลารวมถึงความล่าช้าในการสุ่มตัวอย่างที่เป็นไปได้ ข้อมูลพิเศษจะถูกประมาณไว้หนึ่งช่วงเวลา โดยจำกัดด้วยความจุที่เหลืออยู่ การอัปเดตแบบเนทีฟและการหยุดล่าช้าอาจใช้เวลานานกว่านั้น
 Trigger=ทริกเกอร์
+Troubleshooting and help=การแก้ไขปัญหาและความช่วยเหลือ
 Tuesday=วันอังคาร
+Unable to save email settings Check the boot device=ไม่สามารถบันทึกการตั้งค่าอีเมลได้ ตรวจสอบอุปกรณ์บู๊ต
 Unable to stop array=ไม่สามารถหยุดอาร์เรย์ได้
 Unavailable=ไม่พร้อมใช้งาน
 Unclean shutdown detected=ตรวจพบการปิดระบบที่ไม่สะอาด
+Under 1 second=ต่ำกว่า 1 วินาที
 Unknown=ไม่ทราบ
 Unknown action %s=การกระทำที่ไม่รู้จัก:%1$s
 Unknown size=ขนาดที่ไม่รู้จัก
+Unobserved=ไม่ถูกสังเกต
+Unraid HTTPS address=Unraid ที่อยู่ HTTPS
 Unraid cumulative scheduling controls increments=Unraid การควบคุมการกำหนดเวลาสะสมเพิ่มขึ้น
 Unraid scheduled check=Unraid การตรวจสอบตามกำหนดเวลา
+Unraid server name=Unraid ชื่อเซิร์ฟเวอร์
+Unraid version=เวอร์ชัน Unraid
 Unrecognized option=ตัวเลือกที่ไม่รู้จัก
 Unsupported format=รูปแบบที่ไม่รองรับ
 Unusually large value=มีมูลค่ามากผิดปกติ?
+Up to 32 historical syslog sectors in the requested range=เซ็กเตอร์บันทึกระบบในอดีตสูงสุด 32 รายการในช่วงที่ร้องขอ
 Update cron table entries=อัปเดตรายการตาราง cron
 Updated cron settings are in %s=อัปเดตการตั้งค่า cron แล้ว%1$s
 Usage=การใช้งาน
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=ใช้รหัสผ่านสำหรับแอปเมื่อมี ข้อมูลรับรองจะถูกจัดเก็บไว้ในอุปกรณ์บู๊ต ปกป้องการสำรองข้อมูลแฟลชของคุณ
 Use increments for %s %s=ใช้การเพิ่มขึ้นสำหรับ%1$s %2$s
 Use increments for Clear operations=ใช้ส่วนเพิ่มสำหรับการดำเนินการที่ชัดเจน
 Use increments for Parity Sync or Data Rebuild operations=ใช้ส่วนเพิ่มสำหรับการดำเนินการ Parity Sync หรือ Data Rebuild
+Use new default=ใช้ค่าเริ่มต้นใหม่
+Use recommended range=ใช้ช่วงที่แนะนำ
+Username=ชื่อผู้ใช้
+Using scheduled correction setting %s=การใช้การตั้งค่าการแก้ไขตามกำหนดเวลา: %1$s
 Version=เวอร์ชัน
 Versions Unraid %s, Plugin %s=รุ่น:Unraid %1$s, ปลั๊กอิน%2$s
+Very small range=ช่วงที่เล็กมาก
+Visible sectors=ภาคส่วนที่มองเห็นได้
+Wait durations=รอระยะเวลา
 Wait times are estimates and can overlap=เวลารอเป็นเพียงการประมาณการและอาจทับซ้อนกันได้
 Waiting=กำลังรอ
 Waiting for=กำลังรออยู่ครับ
 Wednesday=วันพุธ
 Weekly=รายสัปดาห์
+What does a parity error mean=ข้อผิดพลาดของพาริตีหมายถึงอะไร
 Write Corrections to Parity=เขียนการแก้ไขเพื่อความเท่าเทียมกัน
 Write current settings to syslog=เขียนการตั้งค่าปัจจุบันไปที่ syslog
 Yes.=ใช่
+Your saved selection matches the old 100-sector default=การเลือกที่บันทึกไว้ของคุณตรงกับค่าเริ่มต้น 100 ส่วนแบบเดิม
+Zoom in=ซูมเข้า
+Zoom out=ซูมออก
 :parityProblemsPlus_check_plug:
-> **ตรวจสอบ** ร้องขอการตรวจสอบบางส่วนจากเซกเตอร์เริ่มต้นที่สอดคล้องผ่านจุดสิ้นสุดที่ระบุ ตั้งค่า **เขียนการแก้ไข** เป็น **ใช่** เพื่อเขียนการแก้ไขพาริตี
->
-> Plus ตรวจสอบการเริ่มต้นแบบเนทีฟก่อนที่จะเป็นเจ้าของ และตรวจสอบความคืบหน้าในช่วงเวลาการตรวจสอบบางส่วน เช็คที่ยืนยันแล้วอาจผ่านการสิ้นสุดที่ร้องขอก่อนที่ Plus จะสามารถหยุดได้
+> Plus จะยืนยันการเริ่มต้นแบบเนทิฟก่อนที่จะตรวจสอบจุดสิ้นสุด ในระหว่างการตรวจสอบที่ใช้งานอยู่ ตัวอย่างผู้เฝ้าดูชั่วคราวจะคืบหน้าไปทุกวินาที การตรวจสอบบางส่วนแบบปกติจะมีทางเลือกสำรองและลองอีกครั้ง การดำเนินการอาจดำเนินต่อไปเกินเป้าหมาย
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=ใช่
 :end
 
 :parityProblemsPlus_end_plug:
-> เลือกตำแหน่งที่คุณต้องการให้เช็คสิ้นสุด คุณสามารถระบุจุดสิ้นสุดเป็นหมายเลขเซกเตอร์หรือเป็นเปอร์เซ็นต์ของขนาดของพาริตีดิสก์ที่ใหญ่ที่สุดได้
->
-> ในทางปฏิบัติด้วยเหตุผลทางเทคนิค การตรวจสอบอาจสิ้นสุดช้ากว่าจุดที่คุณระบุ เนื่องจากการตรวจสอบจะดำเนินการเพียงนาทีละครั้งเพื่อดูว่าถึงจุดสิ้นสุดแล้วหรือไม่
+> ใช้ค่าที่มากขึ้นเพื่อระบุจุดสิ้นสุด การดำเนินการอาจดำเนินต่อไปเกินจุดนี้ระหว่างการตรวจสอบความคืบหน้า
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** เป็นส่วนหนึ่งของ **Parity Check Tuning Plus** ปลั๊กอิน<p/>
-สถานะปัจจุบันคือ **ทดลอง** และเป็นไปได้เสมอว่าผู้ช่วยนี้อาจถูกลบออกในอนาคต)
-**(ยินดีรับข้อเสนอแนะเกี่ยวกับแนวคิดพื้นฐานและแนวคิดสำหรับการปรับปรุง)**<p/>
-แนวคิดก็คือว่าผู้ช่วยนี้สามารถใช้งานได้หลังจากการตรวจสอบพาริตีหรือการตรวจสอบการอ่านได้รายงานปัญหาแล้ว และบันทึกรายละเอียดของเซกเตอร์ปัญหาใดๆ ลงในบันทึกระบบ
-ในหลายกรณี ข้อผิดพลาดดังกล่าวอาจเกิดจากปัจจัยภายนอก เช่น สายเคเบิลหรือแหล่งจ่ายไฟ ไม่ใช่จากดิสก์จริง<p/>
-ก็ไม่ใช่เรื่องแปลกเช่นกัน โดยเฉพาะใน **Ryzen/ThreadRipper** ระบบที่ใช้ เพื่อรับข้อผิดพลาดพาริตีแบบสุ่มหาก RAM ถูกโอเวอร์คล็อก
-(อันXMPโปรไฟล์ **คือ** โอเวอร์คล็อก)
-และการรวมกันของเมนบอร์ด/CPU อาจกำหนดขีดจำกัดที่ต่ำกว่า RAM ที่สามารถรองรับได้<p/>
-หากคุณคิดว่าคุณได้แก้ไขปัญหาใดๆ ก็ตามที่ทำให้เกิดปัญหาแล้ว คุณสามารถใช้ตัวช่วยนี้เพื่อดำเนินการตรวจสอบบางส่วนในช่วงที่แคบเพื่อดูว่าปัญหายังคงเกิดขึ้นหรือไม่
-การดำเนินการนี้อาจเร็วกว่าการเรียกใช้การตรวจสอบพาริตีแบบเต็มหรือการตรวจสอบการอ่านเพื่อดูว่าคุณได้แก้ไขปัญหาแล้วหรือเรียกใช้ดิสก์แบบขยายหรือไม่SMARTทดสอบเพื่อทดสอบดิสก์จริง<p/>
-**สำคัญ**: ไม่ควรใช้ผู้ช่วยนี้เป็นทางเลือกแทนการตรวจสอบความเท่าเทียมกันอย่างสมบูรณ์ เมื่อคุณคิดว่าปัญหาได้รับการแก้ไขแล้ว
+ตรวจสอบข้อผิดพลาดของพาริตีที่รายงานในช่วงที่เลือก หลังจากแก้ไขสาเหตุแล้ว ให้ดำเนินการตรวจสอบความเท่าเทียมกันทั้งหมด
 :end
 
 :parityProblemsPlus_sectors_plug:
-> เมื่อคุณคลิกที่ตัวเลือกเพื่อ **แสดงหมายเลขเซกเตอร์** จากนั้นกล่องโต้ตอบจะปรากฏขึ้น
-> ที่แยกรายการจาก syslog ที่แสดงภาคส่วนใด ๆ ที่เท่าเทียมกัน
-> เซกเตอร์จะปรากฏขึ้นและไม่ว่าจะได้รับการแก้ไขหรือเป็นข้อผิดพลาดของพาริตี
+> ตรวจสอบข้อความพาริตีในบันทึกของระบบปัจจุบัน รายการจากบูทรุ่นก่อนอาจไม่สามารถใช้ได้
 :end
 
 :parityProblemsPlus_start_plug:
-> เลือกตำแหน่งที่คุณต้องการให้เริ่มเช็ค  คุณสามารถระบุจุดเริ่มต้นเป็นหมายเลขเซกเตอร์หรือเป็นเปอร์เซ็นต์ของขนาดของพาริตีดิสก์ที่ใหญ่ที่สุดได้
->
-> การระบุเซกเตอร์แบบสัมบูรณ์มีแนวโน้มว่าจะมีประโยชน์เป็นพิเศษเมื่อคุณแยกหมายเลขเซกเตอร์ออกจาก *syslog* เมื่อการตรวจสอบพาริตีดั้งเดิมรายงานข้อผิดพลาดเกี่ยวกับเซกเตอร์เหล่านั้น ในเวอร์ชันอนาคตของปลั๊กอินนี้ ปลั๊กอินอาจได้รับการปรับปรุงเพื่อแยกเซกเตอร์ดังกล่าวออกจาก *syslog* โดยอัตโนมัติ และให้รายการแบบเลื่อนลงแก่คุณ แต่คุณลักษณะนี้ยังไม่ได้นำมาใช้
->
-> ในทางปฏิบัติด้วยเหตุผลทางเทคนิค การตรวจสอบอาจเริ่มเร็วกว่าจุดที่คุณระบุเล็กน้อย แต่จะเริ่มต้นเพียงเล็กน้อยเท่านั้น
+> ป้อนเซกเตอร์เริ่มต้น เปอร์เซ็นต์ หรือออฟเซ็ตกำลังการผลิต การเริ่มต้นจริงจะปัดเศษลงเป็นผลคูณของแปดเซกเตอร์
 :end
 
 :parityProblemsPlus_type_plug:
-> เลือกวิธีที่คุณต้องการระบุจุดเริ่มต้นและจุดสิ้นสุด
->
-> คุณน่าจะต้องการใช้หมายเลขเซกเตอร์แบบสัมบูรณ์หากมีหมายเลขที่เคยระบุไว้ใน syslog ว่าเป็นข้อผิดพลาด
-> การใช้หมายเลขเซกเตอร์สัมบูรณ์มีแนวโน้มที่จะแม่นยำกว่าและนำไปสู่การทดสอบที่สั้นกว่า แต่อาจต้องใช้ความพยายามมากกว่าในการตั้งค่า
->
-> ทางเลือกอื่นคือการใช้เปอร์เซ็นต์ เมื่อใช้เปอร์เซ็นต์ หมายเลขเซกเตอร์ที่เป็นตัวแทนเหล่านี้จะถูกคำนวณเป็นเปอร์เซ็นต์ของพาริตีดิสก์ที่ใหญ่ที่สุด
+> เลือกภาคส่วน เปอร์เซ็นต์ หรือหน่วยความจุ ป้อนการชดเชยความจุจากจุดเริ่มต้นของอาร์เรย์ จุดเริ่มต้นปัดลงและจุดสิ้นสุดปัดเศษขึ้นเป็นทั้งเซกเตอร์ การเลือกความจุจะถูกบันทึกเป็นเซกเตอร์
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Yes.=ใช่
 :end
 
 :parity_tuning_plus_background_plug:
-> ตัวเลือกนี้จะเกี่ยวข้องเฉพาะเมื่อคุณเปิดใช้งานตัวเลือกการตั้งค่า -> การแจ้งเตือนระบบ (แนะนำเป็นอย่างยิ่ง)
->
-> การตั้งค่าตัวเลือกนี้เป็น<strong>ใช่</strong>หมายความว่าคุณจะได้รับการแจ้งเตือนทุกครั้ง
-> เวลาที่งานเบื้องหลัง เช่น Appdata Backup หรือผู้เสนอญัตติเริ่มต้นหรือเสร็จสิ้น ถ้าตัวเลือกนี้
-> ถูกตั้งค่าจากนั้นการแจ้งเตือนจะถูกส่งเมื่อใดก็ตามที่การดำเนินการเหล่านี้เริ่มหรือหยุดในขณะที่อาร์เรย์
-> การทำงานจะทำงานอยู่แม้ว่าคุณจะไม่ได้ตั้งค่าให้หยุดชั่วคราวหรือดำเนินการต่อในขณะนั้นก็ตาม
-> งานดังกล่าวกำลังทำงานอยู่ ซึ่งจะมีประโยชน์ในการช่วยดูเมื่อประสิทธิภาพของอาเรย์
-> การดำเนินการมีแนวโน้มที่จะโต้ตอบกับงานเบื้องหลังได้ไม่ดีในแง่ของประสิทธิภาพ
->
->หากคุณไม่ต้องการรับการแจ้งเตือนดังกล่าว ให้ปล่อยตัวเลือกนี้ไว้เป็น **ไม่ใช่**
->การแจ้งเตือนจะถูกส่งเป็นข้อความประเภท **ประกาศ** ไปยังเป้าหมายที่ระบุภายใต้ *<a href="Settings/Notifications">การตั้งค่า -> การตั้งค่าการแจ้งเตือน</a>*.
+> แจ้งให้ฉันทราบเมื่องานพื้นหลังเริ่มต้นหรือสิ้นสุดระหว่างการดำเนินการอาร์เรย์ แม้ว่าการหยุดอัตโนมัติจะถูกปิดใช้งานก็ตาม กำหนดค่าการจัดส่งภายใต้ <a href="/Settings/Notifications">การตั้งค่าการแจ้งเตือน</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Yes.=ใช่
 :end
 
 :parity_tuning_plus_critical_plug:
-> ค่านี้บ่งชี้ว่าอุณหภูมิของดิสก์ได้รับอนุญาตให้เข้าถึงได้ใกล้กับค่าที่ตั้งไว้สำหรับ Critical Disk Temperature Threshold มากเพียงใดก่อนที่จะทริกเกอร์การปิดระบบของเซิร์ฟเวอร์
-> คุณอาจต้องการค่าบวกเล็กน้อยเพื่อกระตุ้นการหยุดชั่วคราวก่อนUnraidเข้ามาเพื่อส่งการแจ้งเตือนถึงเกณฑ์อุณหภูมิวิกฤตสำหรับดิสก์แล้ว
+> ลบค่าชดเชยนี้ออกจากอุณหภูมิวิกฤตของแต่ละไดรฟ์เพื่อกำหนดเวลาที่จะปิดเซิร์ฟเวอร์ ค่าชดเชยที่เป็นบวกจะทำให้เกิดการปิดระบบเร็วขึ้น ไม่รวมไดรฟ์ที่มีขีดจำกัดวิกฤตที่ปิดใช้งานอยู่
 >
->หากมีการกำหนดเกณฑ์ที่ชัดเจนสำหรับแต่ละไดรฟ์ นี่คือค่าที่ใช้  หากไม่ใช่การตั้งค่าส่วนกลางจะถูกใช้
+> ตัวอย่างเช่น ขีดจำกัด 55 °C และการปิดทริกเกอร์ออฟเซ็ต 3 °C ที่ 52 °C
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Yes.=ใช่
 :parity_tuning_plus_logging_plug:
 > **พื้นฐาน** รายงานการดำเนินงานและข้อผิดพลาด **Debug** เพิ่มการตัดสินใจภายใน **การทดสอบ** เพิ่มการวินิจฉัยโดยละเอียดและสามารถสร้างข้อความบ่อยครั้งได้
 >
-> บันทึกของระบบถูกเก็บไว้ใน RAM การทดสอบยังสามารถเขียนบันทึกแฟลชในไดเร็กทอรีปลั๊กอินได้ Plus หมุนบันทึกนั้นที่ 4 MiB และเก็บบันทึกก่อนหน้าหนึ่งรายการ ใช้การบันทึกแฟลชขณะรวบรวมการวินิจฉัยเท่านั้น
+> การติดตั้งใหม่และค่าเริ่มต้นใช้บันทึกของระบบ คุณสามารถเลือกปลายทางในระดับการบันทึกใดก็ได้ การอัปเดตจะรักษาตัวเลือกที่คุณบันทึกไว้ ใช้การบันทึกแฟลชเพื่อการวินิจฉัยเท่านั้น ปลั๊กอินจะหมุนบันทึกแฟลชที่ 4 MiB และเก็บสำเนาก่อนหน้าไว้หนึ่งชุด
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Yes.=ใช่
 :end
 
 :parity_tuning_plus_notify_plug:
-> ตัวเลือกนี้จะเกี่ยวข้องเฉพาะเมื่อคุณเปิดใช้งานตัวเลือกการตั้งค่า -> การแจ้งเตือนระบบ (แนะนำอย่างยิ่ง)
->
-> การตั้งค่าตัวเลือกนี้เป็น<strong>ใช่</strong>หมายความว่าคุณจะได้รับการแจ้งเตือนทุกครั้งที่ปลั๊กอินหยุดชั่วคราวหรือดำเนินการเพิ่มต่อระหว่างการดำเนินการอาร์เรย์
->
->หากคุณไม่ต้องการรับการแจ้งเตือนดังกล่าว ให้ปล่อยตัวเลือกนี้ไว้เป็น **ไม่ใช่**
->
->การแจ้งเตือนที่ถือว่าเป็นเพียงข้อมูลจะถูกส่งเป็นข้อความหมวดหมู่ **ปกติ** (สีเขียว) ไปยังเป้าหมายที่ระบุภายใต้ *<a href="Settings/Notifications">การตั้งค่า -> การตั้งค่าการแจ้งเตือน</a>* แม้ว่าสิ่งที่สำคัญกว่านั้นจะใช้การแจ้งเตือนประเภท **คำเตือน** (สีส้ม) หรือ *ข้อผิดพลาด** (สีแดง) เมื่อเห็นว่าเหมาะสม
+> เปิดใช้งานการแจ้งเตือนสำหรับการหยุดชั่วคราวและดำเนินการต่อในระหว่างการเพิ่มตามกำหนด กำหนดค่าการจัดส่งภายใต้ <a href="/Settings/Notifications">การตั้งค่าการแจ้งเตือน</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Yes.=ใช่
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> หากตั้งค่าเป็น **ใช่** จะเริ่มการปิดระบบเซิร์ฟเวอร์อย่างเป็นระเบียบโดยอัตโนมัติ หากดิสก์ใดๆ ในอาเรย์หรือพูลถึงเกณฑ์อุณหภูมิที่กำหนด
-> อุณหภูมิจะได้รับการตรวจสอบตามเกณฑ์ที่ตั้งไว้สำหรับระดับอุณหภูมิดิสก์ **วิกฤต** หากมีการกำหนดอุณหภูมิวิกฤตสำหรับไดรฟ์แต่ละตัว (เข้าถึงได้โดยการคลิกที่ไดรฟ์ในแท็บหลัก) ค่านี้จะเป็นค่าที่ใช้ หากไม่ใช่การตั้งค่าส่วนกลาง (*<a href="Settings/DisplaySettings">การตั้งค่า -> การตั้งค่าการแสดงผล</a>) จะถูกนำไปใช้
+> เปิดใช้งานการปิดเซิร์ฟเวอร์อัตโนมัติเมื่ออาเรย์หรือไดรฟ์พูลถึงอุณหภูมิวิกฤติลบด้วยออฟเซ็ตที่กำหนดค่าไว้ ตรวจสอบขีดจำกัดไดรฟ์แต่ละรายการและค่าเริ่มต้นทั่วโลกภายใต้ <a href="/Settings/DisplaySettings">การตั้งค่าการแสดงผล</a>.
 >
->ตัวเลือกนี้มีจุดมุ่งหมายให้เปิดใช้งานหากระบบทำความเย็นของระบบไม่เพียงพอด้วยเหตุผลบางประการหรือหากระบบทำงานล้มเหลวในทางใดทางหนึ่ง แนวคิดก็คือคุณต้องการปิดระบบอย่างเรียบร้อยก่อนที่ดิสก์จะเสียหายเนื่องจากความร้อนสูงเกินไป การปิดระบบที่ถูกทริกเกอร์นั้นมีฟังก์ชันการทำงานเหมือนกับกรณีของการกดปุ่มปิดเครื่องบนหน้าหลักของUnraidกุย หากเปิดใช้งานการแจ้งเตือน คุณจะได้รับการแจ้งเตือนเพื่อระบุว่าสิ่งนี้เกิดขึ้น
+> ปลั๊กอินจะส่งการแจ้งเตือนก่อนปิดเครื่องและตรวจสอบอุณหภูมิและตั้งค่าอีกครั้งหลังจากผ่านไป 30 วินาที เมื่ออาเรย์เริ่มต้นครั้งถัดไป ปลั๊กอินจะบันทึกการปิดระบบระบายความร้อนครั้งก่อน
 >
->เมื่อเซิร์ฟเวอร์เริ่มทำงานอีกครั้งหลังจากการปิดระบบดังกล่าว เมื่ออาร์เรย์เริ่มทำงาน คุณจะได้รับแจ้งว่าการปิดระบบที่เกี่ยวข้องกับอุณหภูมิเกิดขึ้นในกรณีที่คุณไม่ทราบสาเหตุ
->
->**ข้อควรระวัง:** หากอาร์เรย์หยุดทำงานในขณะที่การดำเนินการอาร์เรย์ไม่สมบูรณ์ จะเป็นค่าเริ่มต้นUnraidพฤติกรรมคือความก้าวหน้าที่หายไปและสามารถเริ่มต้นใหม่ได้ตั้งแต่ต้นเท่านั้น
->
->หากคุณได้เปิดใช้งานตัวเลือกการรีสตาร์ทในปลั๊กอินนี้ *และ* การปิดระบบถือเป็นการปิดระบบที่เป็นระเบียบเรียบร้อย) จากนั้นจะมีการพยายามรีสตาร์ทการดำเนินการอาร์เรย์จากจุดที่เคยไปถึงก่อนหน้านี้
+> **ข้อควรระวัง**
+> การดำเนินการที่ถูกขัดจังหวะอาจทำให้สูญเสียความคืบหน้า หากเปิดใช้งานการรีสตาร์ท ปลั๊กอินจะพยายามรีสตาร์ทการดำเนินการที่มีสิทธิ์หลังจากการปิดระบบใหม่ทั้งหมด
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> การตั้งค่าตัวเลือกนี้เป็น **ใช่** หมายความว่าคุณจะได้รับการแจ้งเตือนทุกครั้งที่ปลั๊กอินหยุดชั่วคราวหรือดำเนินการอาร์เรย์ต่อเนื่องจากอุณหภูมิของไดรฟ์ของคุณ<br>หากคุณไม่ต้องการรับการแจ้งเตือนดังกล่าว ให้ปล่อยตัวเลือกนี้ไว้เป็น **ไม่ใช่** การแจ้งเตือนจะถูกส่งเป็นข้อความประเภท **ประกาศ** ไปยังเป้าหมายที่ระบุภายใต้ *<a href="Settings/Notifications">การตั้งค่า -> การตั้งค่าการแจ้งเตือน</a>*.
+> การตั้งค่าตัวเลือกนี้เป็น **ใช่** หมายความว่าคุณจะได้รับการแจ้งเตือนทุกครั้งที่ปลั๊กอินหยุดชั่วคราวหรือดำเนินการอาร์เรย์ต่อเนื่องจากอุณหภูมิของไดรฟ์ของคุณ<br>หากคุณไม่ต้องการรับการแจ้งเตือนดังกล่าว ให้ปล่อยตัวเลือกนี้ไว้เป็น **ไม่ใช่** การแจ้งเตือนจะถูกส่งเป็นข้อความประเภท **ประกาศ** ไปยังเป้าหมายที่ระบุภายใต้ *<a href="/Settings/Notifications">การตั้งค่า -> การตั้งค่าการแจ้งเตือน</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -643,5 +843,4 @@ sec=วินาที
 sector=ภาค
 trigger unknown - assume manual=ไม่ทราบทริกเกอร์ - ถือว่ากำหนดเอง
 unknown=ไม่ทราบ
-using scheduled mode of %s=โดยใช้โหมดกำหนดเวลาของ%1$s
 where action is one of=โดยที่การกระทำเป็นหนึ่งในนั้น

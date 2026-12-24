@@ -16,7 +16,7 @@ After correcting the entry, **Apply** could submit that leftover reset command.
 The original form did not run this new form-wide validation.
 
 The form now selects its command from the actual submitter on every submission.
-Defaults can recover invalid schedules; Apply selects `config` before validating.
+Defaults can recover invalid schedules. Apply originally selected `config` and now submits `apply-settings` with the validated settings.
 The browser regression exercises actual clicks, canceled submission, invalid
 Apply, and a subsequent valid Apply. An event listener captures the native event
 ordering and blocks network submission. This fix changes no translation keys,
@@ -26,9 +26,9 @@ default values, stored state, cron rules, or native host controls.
 
 | Area | Checked original/current behavior |
 | --- | --- |
-| Settings | All 39 retained keys/defaults match after naming normalization except the explicitly quieter background-information default. |
+| Settings | All 39 retained keys/defaults match after naming normalization except for background notifications, the log destination and the Assistant end sector. |
 | Operation policies | Scheduled, manual, automatic, read-check, parity-check, rebuild/sync, and clear flag bindings retain their behavior. |
-| Scheduling | Valid daily, weekly, and custom cron output retains the same native command forms and monitor intervals after naming normalization. |
+| Scheduling | Daily, weekly and custom jobs keep the same times and monitor intervals. Dev adds a schedule revision to pause and resume jobs. The checker verifies those arguments before comparing the remaining cron output. |
 | Kernel state | Running speed values above one remain valid. Paused state is an active operation with zero `mdResync`; malformed/stopped state is now guarded. |
 | Position units | Native positions/sizes are in 1 KiB units. Command offsets use 512-byte sectors and align down to eight sectors. |
 | Lifecycle | The six retained dispatchers have the same executable bodies after naming normalization. The nine retired handlers only exited. |
@@ -48,8 +48,10 @@ are not automatically imported.** Remove the original integration and review
 Plus settings before use. Normal updates between Plus versions preserve saved
 configuration. Installation rejects conflicting native-hook ownership.
 
-The background-information notification default changes from enabled to disabled;
-automatic pause/resume remains enabled by its separate preferences. The unfinished
+Fresh Plus configurations use syslog only, turn background-information notifications off and keep
+automatic pause/resume enabled by separate preferences. The initial Assistant end
+moves from 100 sectors (51.2 kB) to 20,971,520 sectors (10 GiB). Updates keep
+saved values for these settings. The unfinished
 Docker/container controls, inert refresh page, and CLI history placeholder were
 removed; GUI history remains. Copyright, permission notices, and GPLv2 remain.
 

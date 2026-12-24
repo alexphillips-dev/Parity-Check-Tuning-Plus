@@ -1,6 +1,6 @@
 # Compatibility and limitations
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
 
 ## Declared platform
 
@@ -10,7 +10,7 @@ The manifest declares Unraid `6.9.2` or later and supports current/legacy histor
 
 Local source, synthetic filesystem/runtime, browser, catalog, package-integrity, and Windows/Linux reproducibility checks are available. Official parser fixtures include source blob identifiers.
 
-Stable 2026.12.22.02 uses the reviewed 2026.12.22.01 runtime source. Live qualification of Unraid package operations, array transitions, reboots, mover and backup activity, disk temperatures, and shutdown remains separate from fixture results. The November 4, 2026 owner-reported host checks applied to an earlier runtime. See the [validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) for release-specific results.
+Stable 2026.12.23.21 uses the reviewed 2026.12.23.20 runtime source. Live qualification of Unraid package operations, array transitions, reboots, mover and backup activity, disk temperatures, and shutdown remains separate from fixture results. The November 4, 2026 owner-reported host checks applied to an earlier runtime. See the [validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) for release-specific results.
 
 ## Inherited areas needing focused qualification
 
@@ -35,7 +35,7 @@ All 42 catalogs are bundled and checked, with three aliases. Machine-authored wo
 
 ## Channels
 
-Stable version 2026.12.22.02 is published on `main`. Development updates publish on `dev`. The installed manifest selects the channel for both future updates and package downloads. See [installation and channel switching](Installation-and-Migration).
+Stable version 2026.12.23.21 is published on `main`. Development updates publish on `dev`. The installed manifest selects the channel for both future updates and package downloads. See [installation and channel switching](Installation-and-Migration).
 
 ## Original-plugin comparison
 

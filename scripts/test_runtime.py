@@ -23,9 +23,10 @@ class Runtime(unittest.TestCase):
         # Only fixture copies are rewritten; production source is never executed here.
         for path in list(self.plugin.glob("*.php")) + list(self.plugin.glob('*.page')):
             text = path.read_text()
-            for prefix in ("/usr/local/", "/boot/", "/var/local/", "/var/log/", "/etc/unraid-version", "/etc/localtime"):
+            for prefix in ("/usr/local/", "/boot/", "/var/local/", "/var/log/", "/var/run/", "/etc/unraid-version", "/etc/localtime"):
                 text = text.replace(prefix, self.root.as_posix() + prefix)
             path.write_text(text)
+        (self.root/'var/run').mkdir(parents=True,exist_ok=True)
         self.config = self.root / "boot/config/plugins" / PLUGIN
         self.config.mkdir(parents=True)
         self.cfg = self.config / f"{PLUGIN}.cfg"
@@ -83,6 +84,7 @@ phase=('running' if speed else 'paused') if position else ('starting' if speed e
 expected='|'.join([state['mdState'],phase,*(state[key] for key in ('sbSynced','sbSynced2','mdResyncAction','mdResyncSize','mdResyncCorr'))])
 if os.environ.get('PCT_PLUS_EXPECTED_NATIVE', expected) != expected:
     sys.exit(1)
+(root/'var/run/parity.check.tuning.plus.mdcmd.lock').write_text(os.environ.get('PCT_PLUS_START_ID','other'))
 if args[0]=='check':
     if len(args)>1 and args[1]=='resume':
         state.update(mdResync='1',sbSynced=str(int(state['sbSynced'])+300),sbSynced2='0',sbSyncExit='0')
@@ -183,7 +185,9 @@ if os.environ.get('PCT_PLUS_CAPTURE_START') == '1':
         self.command('partial')
         import json
         state=json.loads((self.config/f'{PLUGIN}.partial').read_text())
-        self.assertEqual(state,{'startSector':200,'endSector':400,'correct':False,'kernelStart':1793700000,'size':1000,'lastSector':200})
+        self.assertEqual(state,{'startSector':200,'endSector':400,'correct':False,'kernelStart':1793700000,
+                                'size':1000,'lastSector':200,'action':'check P','requestedStart':200,
+                                'monitor':1,'version':'7.2.0','sectors':[],'startedAt':1793700000,'errors':0})
         self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 200\n')
         self.assertEqual(self.helper("pctPartialState()['endSector']"),400)
 

@@ -13,13 +13,21 @@
  outside active period so needs pausing=... поза активним періодом, тому потрібна пауза
  using =... використовуючи
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=Запис crontab має містити 5 значень, розділених пробілами, що визначають хвилини, годину, день місяця, місяць, день тижня.  Натисніть посилання crontab, щоб отримати докладнішу інформацію про дійсні формати.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Сама по собі невідповідність не може визначити несправний диск. Перевірте кабелі, живлення, стабільність пам'яті та справність диска.
 Action=Дія
 Active=Активний
+Advanced monitoring and fallback estimates=Розширений моніторинг і резервні оцінки
+After addressing the cause, run a full parity check to verify the array=Усунувши причину, запустіть повну перевірку парності, щоб перевірити масив.
 Aligned start sector=Вирівняний стартовий сектор
+Alignment group=Група вирівнювання
 All=все
+All sizes=Всі розміри
 Analyze results from an array operation=Аналіз результатів операції з масивом
+Another array operation is running=Виконується інша операція з масивом
 Appears to be a %s array operation=Здається, це a%1$sоперація з масивом
 Apply=Застосувати
+Approximate estimate from same-size Unraid checks Correction mode unknown=Приблизна оцінка від такого ж розміру Unraid чеки. Режим корекції невідомий.
+Array coverage=Покриття масиву
 Array has just been started=Масив щойно запущено
 Array is being started=Масив запускається
 Array must be started to use this assistant=Для використання цього помічника необхідно запустити масив
@@ -28,48 +36,86 @@ Array operation completed=Операцію з масивом завершено
 Array operation not resumed - outside increment window=Роботу масиву не відновлено - за межами вікна приросту
 Array operation restarted=Роботу з масивом перезапущено
 Array operation will not be restarted=Робота з масивом не буде перезапущена
+Array sector map=Карта секторів масиву
 Array shutdown=Вимкнення масиву
 Array size is not available=Розмір масиву недоступний
+Array state unavailable=Стан масиву недоступний
+Array status=Статус масиву
 Array stopping=Зупинка масиву
 Array stopping while %s was in progress %s=Зупинка масиву%1$sбула в процесі%2$s
 Array stopping Restart will be attempted on next array start=Зупинка масиву: спроба перезапуску буде здійснена під час наступного запуску масиву
 Ascending=Висхідний
+Assistant email events are independent of regular reports All are off by default=Події електронної пошти Асистента не залежать від регулярних звітів. За умовчанням усі вимкнено.
+Assistant history is unavailable=Історія Асистента недоступна
+At each increment pause=Під час кожної паузи
+Attach Assistant PDF=Вкласти PDF-файл Assistant
 Automatic=Автоматичний
 Automatic parity check pause not configured=Автоматична пауза перевірки парності не налаштована
+Automatic stop unconfirmed=Автоматична зупинка не підтверджена
+Automatic stop unconfirmed Check the operation on Main=Автоматична зупинка не підтверджена. Перевірте роботу на Main.
 Average Speed=Середня швидкість
 Average increments=Середні прирости
 Average parity check speed=Середня швидкість перевірки парності
 Average runtime=Середній час роботи
+Awaiting operation confirmation=Очікується підтвердження операції
 Background activity %s=Фонова діяльність:%1$s
 Basic=Базовий
 Before you can set this option to Yes you must first have enabled system notifications=Перш ніж ви зможете встановити для цього параметра значення «Так», вам потрібно спочатку ввімкнути системні сповіщення.
+Block size=Розмір блоку
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Блоки являють собою логічні сектори по 512 байт. Карта не може визначити стан диска.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Обидва зміщення мають бути нижчими за найнижчу межу попередження диска масиву (%1$s °C).
+Byte offset=Байтовий зсув
+Cancel=Скасувати
 Cancel a running parity check=Скасувати поточну перевірку парності
 Cancel request=Скасувати запит
 Canceled=Скасовано
+Canceled Full coverage was not confirmed=Скасовано. Повне покриття не було підтверджено.
 Chart metric=Метрика діаграми
-Check=Перевірте
-Choose a start point and a larger end point within the disk=Виберіть початкову точку та більшу кінцеву точку на диску
+Check preview=Перевірити попередній перегляд
+Check running Plus could not initialize tracking=Триває перевірка. Plus не вдалося розпочати відстеження перебігу перевірки.
+Check start unconfirmed Verify array status before retrying=Початок перевірки не підтверджено. Перевірте статус масиву перед повторною спробою.
+Check the pause in Unraid before resuming manually=Перевірте паузу Unraid перед відновленням вручну.
+Check the report options, alias and HTTPS address=Перевірте параметри звіту, псевдонім і адресу HTTPS.
+Check the server, port, email addresses and login details=Перевірте сервер, порт, адреси електронної пошти та дані для входу.
+Checkable capacity=Ємність, що перевіряється
+Checks used=Використані перевірки
 Choose sectors or percentages=Виберіть сектори або відсотки
 Choose whether to write corrections=Виберіть, чи потрібно писати виправлення
+Clear Assistant history=Очистити історію Асистента
+Clear selection=Очистити вибір
 Click to show Array Operations history=Натисніть, щоб показати історію операцій з масивом
 Click to show Parity check entries from syslog=Натисніть, щоб показати записи перевірки парності з системного журналу
+Close=Закрити
 Command Line was=Командний рядок був
+Compare similar checks=Порівняйте схожі чеки
 Completed=Виконано
 Completed full parity checks only Missing values are excluded from averages=Виконано лише повну перевірку парності. Відсутні значення виключаються із середніх значень.
 Completed partial check %s=Виконано часткову перевірку (%1$s)
 Completed with errors=Виконано з помилками
 Configuration=Конфігурація
-Correcting=Виправлення
+Configured=Налаштовано
+Connection security=Безпека підключення
+Copied=Скопійовано
+Copy sector=Копіювати сектор
+Corrected=Виправлено
+Correcting=З виправленням
 Correction mode=Режим корекції
+Current restrictions=Поточні обмеження
 Custom=Custom
 Custom Pause and Resume schedules must never occur in the same minute=Спеціальні розклади призупинення та відновлення ніколи не повинні відбуватися в одну хвилину.
+Custom alias=Спеціальний псевдонім
 Daily=Щодня
+Data drives=Носії даних
 Data-Rebuild=Перебудова даних
 Date=Дата
 Debug=Налагодження
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Режим налагодження призначений для того, щоб дати користувачам зрозуміти, коли плагін активний. Режим налагодження може генерувати часті додаткові записи журналу у файлі системного журналу, тому не залишайте режим налагодження активним, якщо ця інформація вас не цікавить.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Режим налагодження записує додаткові рішення у вибраний журнал призначення. Повернутися до основних після усунення несправностей.
 Defaults=За замовчуванням
+Delete all saved Assistant results=Видалити всі збережені результати Асистента?
+Delete result=Видалити результат
+Delete this Assistant result=Видалити цей результат Асистента?
 Descending=Спускається
+Detailed=Детальний
 Detected a change to the disk configuration=Виявлено зміну конфігурації диска
 Detected disk configuration reset=Виявлене скидання конфігурації диска
 Detected shutdown that was due to following drives reaching critical temperature=Виявлено завершення роботи через досягнення критичної температури наступними дисками
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=Ви дійсно хочете за
 Do you really want to pause Automatic checks=Ви дійсно хочете призупинити автоматичні перевірки?
 Do you really want to pause Clear operations=Ви дійсно хочете призупинити операції очищення?
 Done=Готово
+Download PDF=Завантажити PDF
 Download support data=Завантажте дані підтримки
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=Перетягуйте через блоки, переміщуйте межі або використовуйте Shift і клавіші зі стрілками. Діапазон підготовки додає поле навколо перевіреного блоку. Редагування карти вимикає виправлення.
 Drives been above resume temperature threshold for %s minutes=Диски перевищили порогову температуру відновлення для%1$sхвилин
 Drives cooled down=Диски охололи
 ERROR=ПОМИЛКА
+Each login field is limited to 512 UTF-8 bytes=Кожне поле входу обмежено 512 байтами UTF-8.
 Elapsed Time=Час, що минув
+Email=Електронна пошта
+Email format=Формат електронної пошти
+Email reports=Звіти електронною поштою
+Email request failed Check the SMTP settings and your web session=Помилка електронного запиту. Перевірте налаштування SMTP і свій веб-сеанс.
+Email settings are busy Try again shortly=Налаштування електронної пошти зайняті. Повторіть спробу незабаром.
+Email settings changed Reload the page before continuing=Налаштування електронної пошти змінено. Перезавантажте сторінку, перш ніж продовжити.
+Email settings removed=Налаштування електронної пошти видалено.
+Email settings saved=Налаштування електронної пошти збережено.
 End date=Кінцева дата
 End date must be on or after the start date=Дата завершення має відповідати даті початку або бути пізнішою.
 End point for check=Кінцева точка для перевірки
+Endpoint watch=Годинник кінцевої точки
+Enter a decimal capacity within the array using a decimal point=Введіть десяткову ємність у масиві за допомогою коми.
 Error=Помилка
 Error in custom entry=Помилка в спеціальному записі
 Errors=Помилки
+Errors were reported Review disk health and the operation history=Повідомлено про помилки. Перегляньте стан диска та історію операцій.
+Estimated active time=Розрахунковий активний час
+Estimated active time left=Приблизний активний час залишився
+Estimated finish if uninterrupted=Орієнтовне завершення, якщо безперервно
+Estimated time to stop=Приблизний час зупинки
+Estimated windows left=Орієнтовно залишилося вікон
+Estimates assume one sampling interval Native updates and stopping can take longer=Оцінки передбачають один інтервал вибірки. Нативні оновлення та зупинка можуть тривати довше.
+Expand map=Розгорнути карту
 Export all as CSV=Експортувати все як CSV
 Export matches as CSV=Експорт збігів як CSV
 Export record as JSON=Експортуйте запис як JSON
+Extended range=Розширений діапазон перевірки
 Failed=Не вдалося
+Fallback monitor=Запасний монітор
+Fewer than three comparable checks=Менше трьох порівнянних перевірок
 Filters=Фільтри
+Finish estimates=Закінчити оцінки
+Fit selection=Показати весь вибраний діапазон
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Журнал флеш-пам’яті збільшує кількість записів на флеш-пам’ять. Плюс зберігає поточний журнал і один повернутий журнал. Використовуйте флеш-реєстрацію лише під час збору діагностики.
 Flash only=Лише Flash
 Following drives overheated=Наступні диски перегрілися
 Friday=П'ятниця
+Full array=Увесь масив
+Full checks with matching size and correction mode Layout unknown=Повні перевірки з відповідністю розміру та режимом корекції. Макет невідомий.
+Full checks with matching size, layout and correction mode=Повні перевірки з відповідністю розміру, компонування та режиму корекції
 High disk temperatures can shutdown server=Висока температура диска може вимкнути сервер
+Historical log entries=Історичні записи журналу
+Historical speed=Історична швидкість
 History=історія
+How this estimate was calculated=Як розраховувалась ця оцінка
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=Якщо спостерігач за кінцевими точками недоступний, запланований монітор перевіряє прогрес. Живий статус показує, який метод використовується.
 Inactive time=Час неактивності
 Incompatible options=Несумісні варіанти
 Inconsisten state information - Restart requested but no progress file=Неузгоджена інформація про стан - запит на перезапуск, але файл прогресу відсутній
+Incorrect=Невірно
+Increment details=Збільшити деталі
 Increment frequency=Збільшити частоту
 Increment pause time=Збільшити час паузи
+Increment paused=Етап призупинено
 Increment resume time=Збільшити час відновлення
 Increment window=Збільшити вікно
 Increments=Прирости
 Interrupted=Перерваний
+Interrupted or canceled checks=Перервані або скасовані перевірки
 Invalid check range=Недійсний контрольний діапазон
 Invalid schedule=Недійсний розклад
 Invalid timestamp=Недійсна позначка часу
+Jump to sector=Перейдіть до сектора
 Last 12 months=Останні 12 місяців
 Last 30 days=Останні 30 днів
 Last 6 months=Останні 6 місяців
@@ -126,25 +210,37 @@ Last observed sector=Останній спостережуваний секто�
 Last passed parity check=Остання перевірка парності
 Last restart=Останній перезапуск
 Latest change=Остання зміна
+Leave blank to keep the saved password=Залиште поле порожнім, щоб зберегти збережений пароль
 Legacy=Старий формат
 Legacy records included=Включено старих записів
 Loading schedule preview=Попередній перегляд розкладу завантаження
+Mail delivery is unavailable Check PHP and curl on the server=Надсилання електронної пошти недоступне. Перевірте PHP і curl на сервері.
 Malformed record=Неправильний запис
 Manual=Інструкція
 Manual pause=Ручна пауза
 Manually paused=Призупинено вручну
 Manually resumed=Відновлено вручну
+Margin on each side=Поле з кожного боку
+Mark Unraid version changes=Позначати зміни версії Unraid
 Measurements=Вимірювання
+Median speed=Середня швидкість
 Method used to specify start and stop points=Метод, який використовується для визначення точок початку та зупинки
+Missing readings=Відсутні показання
 Monday=понеділок
+Monitor interval=Інтервал моніторингу
 Multiple increments=Кілька приростів
 Native array state unavailable=Стан рідного масиву недоступний
+Native check command failed=Помилка команди рідної перевірки
 Native command did not reach the requested state=Рідна команда не досягла потрібного стану
 Native start accepted, awaiting confirmation=Нативний запуск прийнято, очікується підтвердження
 Native status=Рідний статус
+Nearby sectors up to 128 MiB apart are grouped together=Прилеглі сектори розміром до 128 МіБ групуються разом.
+Newest first=Спочатку найновіші
 Next=Далі
+Next eligible window=Наступне придатне вікно
+Next reported sector=Наступний звітний сектор
 Next scheduled window=Наступне заплановане вікно
-No.=немає
+No.=Ні
 No Parity disk present=Немає диска парності
 No action outstanding=Немає невиконаних дій
 No action specified=Дії не вказано
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=Жодна оп�
 No array operation in progress but restart information saved=Жодна операція з масивом не виконується, але інформацію про перезапуск збережено
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=Під час завершення операції з масивом на сервері не виконується жодна перевірка. З міркувань безпеки, якщо ви вимкнете цей параметр під час виконання операції з масивом, завершення роботи буде скасовано.
 No comparable checks=Немає порівнянних перевірок
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=Не знайдено сумісних повних перевірок парності. Для історії потрібна успішна перевірка з відповідним розміром і записаним часом виконання.
 No confirmed Plus stop=Немає підтвердженої зупинки Plus
 No matching history rows=Немає відповідних рядків історії
+No matching sectors=Немає відповідних секторів
 No parity check entries found in syslog=У системному журналі не знайдено записів перевірки парності
 No parity check history present=Немає історії перевірки парності
 No parity present, so no automatic parity check=Немає паритету, тому немає автоматичної перевірки парності
 No restart information present=Немає інформації про перезапуск
+No saved Assistant checks=Немає збережених перевірок Асистента
 No upcoming schedule edges=Немає майбутніх меж розкладу
-Non-Correcting=Невиправний
+Non-Correcting=Без виправлення
+Non-correcting check Review disk health and parity history before deciding on a correcting check=Невиправний чек. Перевірте стан диска та історію парності, перш ніж прийняти рішення про перевірку виправлення.
 Not allowed as %s already running=Не допускається як%1$sвже працює
 Not automatic check %s=Не автоматична перевірка (%1$s)
 Not recorded=Не записано
 Notifications not enabled=Сповіщення не ввімкнено
+Observed coverage=Спостережуване покриття
+Observed overrun=Додатково перевірені сектори
+Observed traversal=Спостережений обхід
 Observed wait times=Дотриманий час очікування
+Observed waits may overlap=Спостережувані очікування можуть накладатися
+Occurrences=випадки
+Off.=Вимкнено
+Oldest first=Спочатку найстаріші
+On completion=На завершення
+On completion and at each increment pause=Після завершення та під час кожної паузи
 Only able to start a Read-Check as no parity drive present=Можна запустити перевірку читання лише за відсутності диска парності
 Only able to start a Read-Check due to number of disabled drives=Можливість запустити лише перевірку читання через кількість вимкнених дисків
+Only recent entries are shown=Відображаються лише останні записи
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Відображаються лише записані деталі. Поточний графік не може сказати нам, як почалася попередня операція.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Пошук здійснюється лише в поточному системному журналі. Перезавантаження або ротація журналу може видалити старіші записи. Повторні помилки вимагають подальшого дослідження.
+Open Unraid=відкритий Unraid
+Operation details=Деталі операції
+Operation insights=Інсайти операцій
 Operations=Операції
 Option not currently recognized=Опція наразі не розпізнана
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=Додатково. Ім’я хоста та додатковий порт додають посилання на планувальник до вихідної електронної пошти. Залиште поле порожнім, щоб зберегти адресу конфіденційною.
 Outcome=Результат
+Outside selection=Зовнішній вибір
 Outside the increment window=За вікном приросту
 Outside time slot for running operation type=Поза часовим інтервалом для поточного типу операції
 PAUSED=ПАУЗА
+PDF attachment=PDF вкладення
+PDF technical notes=PDF технічні примітки
+PDF temperatures by drive slot=Температури PDF за гніздом диска
 Parity Check=Перевірка парності
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plusлісозаготівля
 Parity Check Tuning Plus status=Parity Check Tuning Plus статус
 Parity Operation History=Історія операцій паритету
 Parity Sync Data Rebuild=Синхронізація парності / відновлення даних
+Parity check entries from syslog=Записи перевірки парності з системного журналу
 Parity check trends=Тенденції перевірки парності
+Parity disk=Паритетний диск
+Parity disks=Паритетні диски
+Parity drives=Диски парності
 Parity-Check=Перевірка парності
 Parity-Sync=Синхронізація парності
 Partial=Частковий
 Partial check=Часткова перевірка
 Partial check not started=Часткову перевірку не розпочато
+Partial checks completed=Часткові перевірки завершено
+Partial checks with errors=Часткові перевірки з помилками
 Partial parity check %s=Часткова перевірка парності (%1$s)
+Partly selected=Частково вибрано
+Partly traversed=Частково пройдено
 Passed=Пройшов
+Password or app password=Пароль або пароль програми
 Pause=Пауза
 Pause %s=Пауза%1$s
 Pause a running array operation=Призупинити запущену операцію з масивом
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=Призупинення операції очищення диска подовжує час до того, як диск буде успішно додано до масиву та стане готовим до форматування, а потім використано для зберігання даних.  У більшості систем операція очищення диска не впливає негативно на продуктивність, тому зазвичай цей параметр залишають вимкненим.
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=Призупинення операції створення паритету або відновлення несправного диска має певний рівень ризику, оскільки ваш масив не повернеться в захищений стан, доки ця операція не завершиться успішно.   Увімкніть цей параметр, лише якщо операція негативно впливає на використання системи, і вас не турбує додатковий час, який мине, перш ніж система знову перейде в захищений стан.
 Pausing automatic parity check=Призупинення автоматичної перевірки парності
+Peak temperature=Пікова температура
 Percentage=Відсоток
 Percentage endpoints must be between 0 and 100=Відсоткові кінцеві точки мають бути від 0 до 100
 Period=Крапка
 Plus increments are disabled=Плюсові прирости вимкнено
 Plus operation types=Плюс типи операцій
 Plus stop confirmed=Плюс зупинка підтверджена
+Port=Порт
+Position=Позиція
+Possible overrun=Можливий додатковий обсяг даних
+Possible total scanned=Орієнтовний загальний обсяг перевірених даних
+Prepare range=Підготуйте діапазон
+Prepares a new range with corrections off Review it before starting=Готує новий діапазон із вимкненими виправленнями. Перегляньте його перед початком.
+Presets use your start point and turn corrections off Only ranges that fit are available=Попередні налаштування використовують вашу початкову точку та вимикають виправлення. Доступні лише відповідні діапазони.
+Preview email and PDF=Попередній перегляд електронної пошти та PDF
+Preview ready No email was sent=Попередній перегляд готовий. Електронна пошта не надіслана.
+Preview report=Попередній перегляд звіту
 Preview schedule=Розклад попереднього перегляду
 Preview support data=Попередній перегляд даних підтримки
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Попередній перегляд використовує поточні параметри без надсилання чи збереження. Для надсилання використовується збережений одержувач і остання виконана операція.
 Previous=Попередній
+Previous Assistant checks=Попередні перевірки Асистента
+Previous checks=Попередні перевірки
+Previous comparable check=Попередня порівняльна перевірка
+Previous reported sector=Попередній звітний сектор
+Progress=Прогрес
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Прогрес періодично перевіряється. Коротка перевірка може пройти між пробами. Оцінка використовує порівняльні завершені перевірки та виключає паузи та затримки зупинки.
 Range=Діапазон
+Range from start point=Діапазон від початкової точки
+Raw entries=Необроблені записи
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Повторно введіть пароль у разі зміни сервера, порту, безпеки або імені користувача. Залиште обидва поля для входу порожніми для ретрансляції без автентифікації.
 Read Check=Прочитайте перевірку
 Read-Check=Прочитай-Перевір
+Ready=Готовий
+Recent increments=Останні прирости
+Recipient email=Електронна адреса одержувача
+Recommended range=Рекомендований діапазон
 Records loaded=Записи завантажено
 Records skipped=Записи пропущено
+Refresh=Оновити
+Remaining data=Решта даних
+Remove email settings=Видалити налаштування електронної пошти
+Remove the SMTP configuration and saved password=Видалити конфігурацію SMTP і збережений пароль?
+Repeat range=Діапазон повторів
+Repeated temperature pauses were observed Review cooling and the configured limits=Спостерігалися повторні температурні паузи. Перегляньте охолодження та налаштовані обмеження.
+Report identification=Повідомити про ідентифікацію
+Report options=Опції звіту
+Report preview=Попередній перегляд звіту
+Reported sectors in range=Повідомлені сектори в діапазоні
+Request failed Reload the page and try again=Запит не виконано. Перезавантажте сторінку та повторіть спробу.
 Requested end sector=Запитаний кінцевий сектор
+Requested size=Запитуваний розмір
+Requested start sector=Запитаний стартовий сектор
 Requires Unraid 6103 or later=ВимагаєUnraid6.10.3 або новішої версії
 Reset filters=Скинути фільтри
 Reset settings to defaults=Скинути налаштування до значень за замовчуванням
+Reset view=Скинути перегляд
 Restart pending=Очікується перезапуск
 Restart requested - but appears to not be happening=Надійшов запит на перезапуск, але, здається, цього не відбувається
 Restart will not be attempted=Перезапуск не буде зроблено
 Restarted but prior pause could not be restored=Перезапущено, але попередню паузу не вдалося відновити
-Resume=Резюме
-Resume %s=Резюме%1$s
+Resume=Відновити
+Resume %s=Відновити %1$s
 Resume a paused array operation=Відновити призупинену операцію з масивом
 Resume an array operation at=Відновити операцію з масивом на
 Resume array operations on next array start=Відновити операції з масивом під час наступного запуску масиву
+Resume depends on the schedule and all active restrictions clearing=Відновлення залежить від розкладу та зняття всіх активних обмежень.
 Resumed=Відновлено
+Review the result in Unraid Main and History=Перегляньте результат у Unraid Головне та історія.
 Rows per page=Рядків на сторінці
+Running · Automatic stop armed=Біг · Автоматична зупинка на охороні
 Runtime=Час виконання
+SMTP authentication failed Check the username and app password=Помилка автентифікації SMTP. Перевірте ім’я користувача та пароль програми.
+SMTP server=SMTP сервер
+SMTP server accepted the report=Сервер SMTP прийняв звіт.
+SMTP server accepted the test email Check your inbox and PDF attachment=Сервер SMTP прийняв тестовий електронний лист. Перевірте папку "Вхідні" та вкладений PDF-файл.
+Sample data=Зразкові дані
+Sample data only No array operation was started=Лише зразкові дані. Жодна операція з масивом не була розпочата.
 Saturday=Субота
+Save changes before testing=Збережіть зміни перед тестуванням.
+Save email settings=Зберегти налаштування електронної пошти
+Save email settings before sending a test The PDF attachment is optional=Збережіть налаштування електронної пошти перед надсиланням тесту. PDF-додаток необов’язковий.
+Saving results=Збереження результатів
 Schedule preview unavailable=Попередній перегляд розкладу недоступний
 Scheduled=За розкладом
+Search entries=Пошук записів
 Search operations=Пошук за операціями
 Sector Numbers=Номери секторів
 Sector endpoints must be whole numbers within the disk=Кінцеві точки секторів мають бути цілими числами на диску
+Sector number=Номер сектора
 Sectors=Сектори
+Sectors per block=Секторів на блок
+Select group=Виберіть групу
+Select visible=Виберіть видимий
+Selected sectors=Вибрані сектори
+Send last completed report=Надіслати останній завершений звіт
 Send notification=Надіслати сповіщення
 Send notifications for Pause or Resume of increments=Надсилайте сповіщення про призупинення або відновлення кроків
 Send notifications for mover or backup running=Надсилайте сповіщення про те, що запущено переміщення або резервне копіювання
 Send notifications for mover running=Надсилати сповіщення про запущений вантажопідйомник
 Send notifications for temperature related Pause or Resume=Надсилайте сповіщення про призупинення або відновлення, пов’язане з температурою
+Send reports=Надсилайте звіти
+Send test email=Надіслати тестовий електронний лист
+Send the last completed report to the saved recipient=Надіслати останній заповнений звіт збереженому одержувачу?
+Sender email=Електронна пошта відправника
 Server time=Час сервера
 Server will be shutdown when array operation completes=Сервер буде вимкнуто після завершення роботи з масивом
+Set end=Встановити кінець
+Set start=Встановити початок
 Settings could not be activated Check the current schedule and system log=Не вдалося активувати налаштування. Перевірте поточний розклад і системний журнал.
 Settings reset to default values=Налаштування скинуто до значень за замовчуванням
 Settings saved and schedule activated=Налаштування збережено та розклад активовано
+Short range=Малий діапазон перевірки
 Show Sector Numbers=Показати номери секторів
 Show the status of a running parity check=Показати статус запущеної перевірки парності
 Shutdown aborted=Вимкнення перервано
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=Щось н
 Sort by=Сортувати за
 Sort order=Порядок сортування
 Speed=швидкість
+Speed change=Зміна швидкості
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=Швидкість нижча за останнє середнє значення. Перегляньте одночасну активність, охолодження та здоров’я диска, якщо це не зникне.
 Start a correcting parity check=Почніть коригувальну перевірку парності
 Start a non-correcting parity check=Почніть перевірку парності без коригування
 Start a parity check with scheduled settings=Почніть перевірку парності із запланованими налаштуваннями
 Start a partial parity check=Почніть часткову перевірку парності
+Start alignment=Вирівнювання початкового сектора
+Start confirmed=Старт підтверджено
+Start correcting check=Почати перевірку парності з виправленням
 Start date=Дата початку
+Start partial check=Почати часткову перевірку
 Start point for check=Початкова точка для перевірки
 Start the array=Запустіть масив
 Start the array and wait for other array operations to finish=Запустіть масив і дочекайтеся завершення інших операцій з масивом
+Start unconfirmed Check array status before retrying=Початок не підтверджено. Перевірте статус масиву перед повторною спробою.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Почніть з перевірки, що не виправляє. Увімкніть виправлення лише тоді, коли ви маєте намір оновити парність.
 Starting Shutdown=Початок вимкнення
 Status=Статус
+Stop failed Plus will retry while ownership is verified=Не вдалося зупинити. Plus повторить спробу, доки право власності буде підтверджено.
+Stop requested Waiting for native confirmation=Зупинити запит. Очікування нативного підтвердження.
 Stop the array=Зупинити масив
 Successful=Успішний
+Summary=Резюме
 Sunday=неділя
 Syslog and Flash=Syslog і Flash
+Syslog is unavailable=Системний журнал недоступний
 Syslog only=Тільки системний журнал
 System crashed=Збій системи
+TLS verification failed Check the server name, certificate and port=Помилка перевірки TLS. Перевірте назву сервера, сертифікат і порт.
+Target reached Waiting for the monitor=Мета досягнута. Чекаю на монітор.
+Technical sector information=Інформація про технічний сектор
 Temperature=температура
 Temperature Pause and Resume=Температурна пауза та відновлення?
+Temperature summary=Зведення по температурі
+Test report=Звіт про випробування
 Testing=Тестування
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Режим тестування зазвичай використовується лише автором плагіна або під час збору доказів підозрілої помилки в плагіні. Режим тестування дуже багатослівний і генерує багато додаткових записів журналу, тому ви не бажаєте його вмикати, якщо це дійсно необхідно.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Режим тестування створює детальні, часті записи журналу. Використовуйте його лише під час дослідження проблеми.
 The Pause and Resume times cannot be identical=Час паузи та відновлення не може бути ідентичним.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Час паузи та відновлення дасть приріст довжини понад 12 годин, що є незвичним.  Ви впевнені, що це правильний шлях?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Значення «Відновити» має бути більше, ніж значення «Пауза», щоб пов’язані з нагріванням «Пауза» та «Відновлення» працювали правильно, оскільки вони обидва віднімаються від значення попередження про температуру диска під час обчислення бажаної температури.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=TheUnraidДля налаштування сукупної перевірки парності має бути встановлено значення Ні, якщо ви хочете використовуватиParity Check Tuning Plusплагін для запуску операцій з масивами з кроком
+The attached PDF contains the technical report=Доданий PDF містить технічний звіт.
+The check may continue beyond the requested end before Plus can stop it=Перевірка може тривати після завершення запиту, перш ніж Plus зможе її зупинити.
 The end point must be larger than the start=Кінцева точка має бути більшою за початкову
 The following are also available for testing purposes only=Наведені нижче також доступні лише для тестування
+The map covers the aligned range The last block may be smaller=Карта охоплює вирівняний діапазон. Останній блок може бути меншим.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Середня швидкість використовує завершені повні перевірки. Кожна швидкість — це розмір записаного масиву, поділений на активний час.
+The operation failed Review the native status and Unraid system log=Операція не вдалася. Перегляньте рідний статус і Unraid системний журнал.
+The operation finished without reported errors=Операцію завершено без повідомлення про помилки.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Значення, яке ви вказали, виглядає надзвичайно великим, оскільки воно не є абсолютним значенням, а є відносним до значення, зазначеного для рівня попередження про температуру накопичувачів наUnraidрівень
+Thermal pauses=Теплові паузи
+This check writes parity corrections and may continue past the requested end=Ця перевірка записує виправлення парності та може продовжуватися після запитаного кінця.
+This increment has paused The operation is incomplete=Поточний етап призупинено. Операцію ще не завершено.
 This might affect array integrity=Це може вплинути на цілісність масиву
+This range is shorter than the fallback monitor interval Check the live monitoring status=Цей діапазон коротший, ніж інтервал резервного моніторингу. Перевірте стан моніторингу в реальному часі.
+This range may finish between one-second observations The check may continue past your target=Цей діапазон може закінчуватися між односекундними спостереженнями. Перевірка може продовжуватися після вашої цілі.
+This report is unavailable or changed Reload History and try again=Цей звіт недоступний або змінений. Перезавантажте історію та повторіть спробу.
 Thursday=четвер
 Tidy shutdown file not present in %s event=Охайний файл завершення роботи відсутній%1$sподія
+Time breakdown=Розбивка часу
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Час включає можливу затримку вибірки. Додаткові дані оцінюються для одного інтервалу, обмеженого обсягом, що залишився. Власні оновлення та затримки зупинки можуть тривати довше.
 Trigger=Тригер
+Troubleshooting and help=Усунення несправностей і допомога
 Tuesday=вівторок
+Unable to save email settings Check the boot device=Не вдалося зберегти налаштування електронної пошти. Перевірте завантажувальний пристрій.
 Unable to stop array=Не вдалося зупинити масив
 Unavailable=Недоступний
 Unclean shutdown detected=Виявлено нечисте завершення роботи
+Under 1 second=Менше 1 секунди
 Unknown=Невідомий
 Unknown action %s=Невідома дія:%1$s
 Unknown size=Невідомий розмір
+Unobserved=Не спостерігається
+Unraid HTTPS address=Unraid Адреса HTTPS
 Unraid cumulative scheduling controls increments=Unraid кумулятивне планування контролює прирости
 Unraid scheduled check=Unraid планова перевірка
+Unraid server name=Unraid ім'я сервера
+Unraid version=Версія Unraid
 Unrecognized option=Нерозпізнаний варіант
 Unsupported format=Непідтримуваний формат
 Unusually large value=Незвичайно велика вартість?
+Up to 32 historical syslog sectors in the requested range=До 32 історичних секторів системного журналу в запитуваному діапазоні.
 Update cron table entries=Оновити записи таблиці cron
 Updated cron settings are in %s=Оновлені параметри cron доступні%1$s
 Usage=Використання
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=Використовуйте пароль програми, якщо він доступний. Облікові дані зберігаються на завантажувальному пристрої. Захистіть свої флеш-резервні копії.
 Use increments for %s %s=Використовуйте збільшення для%1$s %2$s
 Use increments for Clear operations=Використовуйте прирости для операцій очищення
 Use increments for Parity Sync or Data Rebuild operations=Використовуйте збільшення для операцій синхронізації парності або відновлення даних
+Use new default=Використовувати нове значення за умовчанням
+Use recommended range=Використовуйте рекомендований діапазон
+Username=Ім'я користувача
+Using scheduled correction setting %s=Використання налаштування запланованої корекції: %1$s
 Version=Версія
 Versions Unraid %s, Plugin %s=Версії:Unraid %1$s, Плагін%2$s
+Very small range=Дуже малий діапазон
+Visible sectors=Видимі сектори
+Wait durations=Тривалість очікування
 Wait times are estimates and can overlap=Час очікування є приблизним і може збігатися.
 Waiting=Очікування
 Waiting for=Очікування
 Wednesday=Середа
 Weekly=Щотижня
+What does a parity error mean=Що означає помилка парності?
 Write Corrections to Parity=Запишіть виправлення парності
 Write current settings to syslog=Записати поточні параметри в syslog
-Yes.=так
+Yes.=Так
+Your saved selection matches the old 100-sector default=Ваш збережений вибір відповідає старим 100-секторним стандартним значенням.
+Zoom in=Збільшити
+Zoom out=Зменшити масштаб
 :parityProblemsPlus_check_plug:
-> **Check** запитує часткову перевірку від вирівняного початкового сектора до вказаної кінцевої точки. Установіть для параметра **Записати виправлення** значення **Так**, щоб записати виправлення парності.
->
-> Плюс перевіряє нативний запуск перед тим, як отримати право власності, і перевіряє прогрес під час часткового моніторингу. Підтверджена перевірка може пройти запитаний кінець, перш ніж Plus зможе її зупинити.
+> Плюс перевіряє рідний початок перед моніторингом кінцевої точки. Під час активної перевірки тимчасовий спостерігач пробує прогрес щосекунди. Звичайний частковий монітор забезпечує відкат і повторну спробу. Операція може продовжуватися за межі цілі.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=так
 :end
 
 :parityProblemsPlus_end_plug:
-> Виберіть місце завершення перевірки. Ви можете вказати кінцеву точку як номер сектора або як відсоток від розміру найбільшого диска парності.
->
-> In practice for technical reasons the check may end later than the point you specify as a check is only made once a minute to see if the end point has been reached.
+> Використовуйте більше значення, щоб указати кінцеву точку. Операція може тривати після цієї точки між перевірками виконання.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** є частиною **Parity Check Tuning Plus** плагін.<p/>
-Поточний статус – **ЕКСПЕРИМЕНТАЛЬНИЙ**, і завжди можливо, що цього помічника буде видалено в майбутньому).
-**(вітаються відгуки про основну концепцію та ідеї щодо вдосконалення)**.<p/>
-Ідея полягає в тому, що цього помічника можна використовувати після того, як перевірка парності або перевірка читання повідомить про проблеми та занесе деталі будь-яких проблемних секторів у системний журнал.
-У багатьох випадках такі помилки можуть бути спричинені зовнішніми факторами, такими як кабельна розв’язка чи джерело живлення, а не фактичними дисками.<p/>
-Це також не рідкість, особливо на **Ryzen/ThreadRipper** системи, щоб отримати випадкові помилки парності, якщо оперативна пам’ять розігнана
-(анXMPпрофіль **це** розгін),
-і комбінація материнська плата/ЦП також може накладати обмеження, які є нижчими, ніж здатна підтримувати оперативна пам’ять.<p/>
-If you think you have rectified whatever caused the problems to occur then you can use this assistant to run a partial check over a narrow range to see if the problem still occurs.
-Це може бути набагато швидше, ніж виконувати повну перевірку парності чи перевірку читання, щоб побачити, чи ви вирішили проблему, або запускати розширений дискSMARTтест, щоб перевірити фактичний диск.<p/>
-**ВАЖЛИВО**: цей помічник ніколи не повинен використовуватися як альтернатива запуску повної перевірки парності, якщо ви вважаєте, що проблему вирішено.
+Дослідіть зареєстровані помилки парності у вибраному діапазоні. Після усунення причини запустіть повну перевірку парності.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Якщо натиснути опцію **Показати номери секторів**, буде показано діалогове вікно
-> який витягує записи із системного журналу, які показують будь-які сектори, для яких є будь-який паритет
-> відображається сектор і чи він виправлявся, чи це помилка парності.
+> Перегляньте повідомлення про парність у поточному системному журналі. Записи з попередніх завантажень можуть бути недоступними.
 :end
 
 :parityProblemsPlus_start_plug:
-> Виберіть, звідки потрібно почати перевірку.  Ви можете вказати початкову точку як номер сектора або як відсоток від розміру найбільшого диска парності.
->
-> Зазначення абсолютних секторів, ймовірно, буде особливо корисним, якщо ви вилучили номери секторів із *syslog*, коли вихідна перевірка парності повідомила про помилки в цих секторах. У майбутній версії цього плагіна плагін може бути вдосконалений для автоматичного вилучення таких секторів із *syslog* і надання вам спадного списку, але ця функція ще не реалізована.
->
-> На практиці з технічних причин перевірка може розпочатися трохи раніше, ніж ви вкажете, але це буде лише невелика сума.
+> Введіть початковий сектор, відсоток або зсув потужності. Фактичний початок округлюється до числа, кратного восьми секторам.
 :end
 
 :parityProblemsPlus_type_plug:
-> Виберіть спосіб визначення початкової та кінцевої точок.
->
-> Ймовірно, ви захочете використати абсолютні номери секторів, якщо є ті, які раніше були зазначені в системному журналі як помилкові.
-> Використання абсолютних номерів секторів, як правило, є більш точним і призводить до коротших тестів, але може потребувати більше зусиль для налаштування.
->
-> Альтернативою є використання відсотків. Якщо використовувати відсотки, то номери секторів, які вони представляють, обчислюються як відсотки від найбільшого диска парності.
+> Виберіть сектори, відсотки або одиниці потужності. Введіть зміщення ємності від початку масиву. Початок заокруглює вниз, а кінець заокруглює до цілих секторів. Вибір ємності зберігається як сектори.
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ If you think you have rectified whatever caused the problems to occur then you c
 :end
 
 :parity_tuning_plus_background_plug:
-> Цей параметр актуальний, лише якщо ви ввімкнули параметр «Налаштування»->Системні сповіщення (настійно рекомендується).
->
-> Встановивши для цього параметра значення<strong>так</strong>означає, що вам буде надіслано сповіщення кожного разу
-> час запуску або завершення фонового завдання, наприклад резервного копіювання даних програми або переміщення. Якщо цей варіант
-> установлено, тоді сповіщення надсилається щоразу, коли ці операції починаються або припиняються під час масиву
-> операція активна, навіть якщо ви не встановили її призупинення або відновлення під час
-> такі завдання виконуються. Це може бути корисним, щоб побачити, коли продуктивність масиву
-> операція, швидше за все, погано взаємодіє з фоновим завданням з точки зору продуктивності.
->
->Якщо ви не хочете отримувати такі сповіщення, залиште для цього параметра значення **Ні**.
->Сповіщення надсилається як повідомлення категорії **Notice** до цілей(ів), указаних у *<a href="Settings/Notifications">Налаштування->Налаштування сповіщень</a>*.
+> Повідомляти мене про початок або завершення фонового завдання під час операції з масивом, навіть якщо автоматичне призупинення вимкнено. Налаштувати доставку під <a href="/Settings/Notifications">Налаштування сповіщень</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ If you think you have rectified whatever caused the problems to occur then you c
 :end
 
 :parity_tuning_plus_critical_plug:
-> Це значення вказує, наскільки близько до значення, встановленого для критичного порогу температури диска, температура диска може бути досягнута до того, як ініціюється завершення роботи сервера.
-> Вам може знадобитися невелике позитивне значення, щоб ініціювати паузу ранішеUnraidзбирається надіслати вам сповіщення про досягнення критичного порогу температури для диска.
+> Відніміть це зміщення від критичної температури кожного диска, щоб визначити, коли вимкнути сервер. Додатне зміщення ініціює завершення роботи раніше. Диск із вимкненим критичним обмеженням виключається.
 >
->Якщо для окремого накопичувача було визначено явне порогове значення, використовується це значення.  Якщо ні, буде використано глобальне налаштування.
+> Наприклад, обмеження 55 °C і зсув 3 °C запускають відключення при 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ If you think you have rectified whatever caused the problems to occur then you c
 :parity_tuning_plus_logging_plug:
 > **Базовий** повідомляє про операції та помилки. **Debug** додає внутрішні рішення. **Тестування** додає детальну діагностику та може генерувати часті повідомлення.
 >
-> Системний журнал зберігається в оперативній пам'яті. Тестування також може записати флеш-журнал у каталог плагіна. Крім того, цей журнал обертається на 4 МБ і зберігає один попередній журнал. Використовуйте флеш-реєстрацію лише під час збору діагностики.
+> Для нових установок і за замовчуванням використовується системний журнал. Ви можете вибрати місце призначення на будь-якому рівні реєстрації. Оновлення зберігають ваш збережений вибір. Використовуйте флеш-реєстрацію лише для діагностики. Плагін обертає флеш-журнал на 4 МБ і зберігає одну попередню копію.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ If you think you have rectified whatever caused the problems to occur then you c
 :end
 
 :parity_tuning_plus_notify_plug:
-> Цей параметр актуальний, лише якщо ви ввімкнули опцію «Параметри->Системні сповіщення» (настійно рекомендовано).
->
-> Встановивши для цього параметра значення<strong>так</strong>означає, що вам буде надіслано сповіщення кожного разу, коли плагін призупиняє або відновлює приріст під час операції з масивом.
->
->Якщо ви не хочете отримувати такі сповіщення, залиште для цього параметра значення **Ні**.
->
->Сповіщення, які вважаються лише інформативними, надсилаються як повідомлення категорії **Normal** (зелений) до цілей, указаних у *<a href="Settings/Notifications">Налаштування->Налаштування сповіщень</a>*, хоча для більш важливих використовуватимуться сповіщення типу **Попередження** (помаранчеве) або *Помилка** (червоне), де це здається доречним.
+> Увімкніть сповіщення про паузи та відновлення під час запланованих кроків. Налаштувати доставку під <a href="/Settings/Notifications">Налаштування сповіщень</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ If you think you have rectified whatever caused the problems to occur then you c
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Якщо встановлено значення **Так**, тоді автоматично розпочнеться акуратне завершення роботи сервера, якщо будь-який диск у масиві чи пулах досягне визначеного порогу температури.
-> Температури перевіряються на відповідність пороговим значенням, встановленим для **Критичних** рівнів температури диска. Якщо критичну температуру було визначено для окремого диска (до якого можна отримати доступ, клацнувши диск на вкладці «Головна»), тоді використовується це значення. Якщо не глобальне налаштування (*<a href="Settings/DisplaySettings">Налаштування->Налаштування дисплея</a>) буде використано.
+> Увімкніть автоматичне завершення роботи сервера, коли диск масиву або пулу досягає критичної температури мінус налаштоване зміщення. Перевірте індивідуальні обмеження дисків і глобальні параметри за замовчуванням <a href="/Settings/DisplaySettings">Налаштування дисплея</a>.
 >
->Ця опція призначена для запуску, якщо з якоїсь причини система охолодження системи недостатня або якщо вона якимось чином вийшла з ладу. Ідея полягає в тому, що ви хочете акуратно завершити роботу до того, як диски пошкодяться через перегрів. Вимкнення, яке запускається, функціонально таке ж, як і у випадку натискання кнопки Вимкнення на головній сторінціUnraidGUI. Якщо сповіщення ввімкнено, вам буде надіслано сповіщення про те, що це сталося.
+> Плагін надсилає сповіщення перед вимкненням і знову перевіряє температуру та налаштування через 30 секунд. Під час наступного запуску масиву плагін реєструє попереднє термічне відключення.
 >
->Коли сервер буде запущено знову після такого вимкнення, то під час запуску масиву ви отримаєте сповіщення, що відбулося вимкнення, пов’язане з температурою, якщо ви не знали причини.
->
->**ОБЕРЕЖНО:** Якщо масив зупиняється, коли операція з масивом не завершена, тоді виконується за замовчуваннямUnraidповедінка полягає в тому, що досягнутий прогрес втрачено, і його можна почати лише спочатку.
->
->Якщо ви ввімкнули опцію перезапуску в цьому плагіні *і* завершення роботи є акуратним), тоді буде здійснено спробу перезапустити операцію масиву з попередньої точки.
+> **Обережно**
+> Перервана операція може втратити прогрес. Якщо перезапуск увімкнено, плагін намагається перезапустити придатні операції після повного завершення роботи.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Якщо встановити для цього параметра значення **Так**, ви отримуватимете сповіщення кожного разу, коли плагін призупиняє або відновлює роботу масиву через температуру ваших дисків.<br>Якщо ви не хочете отримувати такі сповіщення, залиште для цього параметра значення **Ні**. Сповіщення надсилається як повідомлення категорії **Notice** до цілей(ів), указаних у *<a href="Settings/Notifications">Налаштування->Налаштування сповіщень</a>*.
+> Якщо встановити для цього параметра значення **Так**, ви отримуватимете сповіщення кожного разу, коли плагін призупиняє або відновлює роботу масиву через температуру ваших дисків.<br>Якщо ви не хочете отримувати такі сповіщення, залиште для цього параметра значення **Ні**. Сповіщення надсилається як повідомлення категорії **Notice** до цілей(ів), указаних у *<a href="/Settings/Notifications">Налаштування->Налаштування сповіщень</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -643,5 +843,4 @@ sec=сек
 sector=сектора
 trigger unknown - assume manual=тригер невідомий - припустимо ручний
 unknown=невідомий
-using scheduled mode of %s=в режимі за розкладом%1$s
 where action is one of=де дія є одним із

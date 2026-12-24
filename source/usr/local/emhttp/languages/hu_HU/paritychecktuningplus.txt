@@ -13,13 +13,21 @@
  outside active period so needs pausing=... aktív időszakon kívül, ezért szünetet kell tartani
  using =... használva
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=A crontab bejegyzésnek 5 szóközzel elválasztott értékkel kell rendelkeznie, amelyek meghatározzák a percet, órát, a hónap napját, a hónapot és a hét napját.  Kattintson a crontab hivatkozásra az érvényes formátumok további részleteiért.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Az eltérés önmagában nem képes azonosítani a hibás lemezt. Ellenőrizze a kábelezést, a tápellátást, a memória stabilitását és a lemez állapotát.
 Action=Akció
 Active=Aktív
+Advanced monitoring and fallback estimates=Speciális megfigyelés és tartalék becslések
+After addressing the cause, run a full parity check to verify the array=Az ok megszüntetése után futtasson egy teljes paritásellenőrzést a tömb ellenőrzéséhez.
 Aligned start sector=Igazított kezdőszektor
+Alignment group=Igazítási csoport
 All=Mind
+All sizes=Minden méret
 Analyze results from an array operation=Egy tömbművelet eredményeinek elemzése
+Another array operation is running=Egy másik tömbművelet fut
 Appears to be a %s array operation=Úgy tűnik, hogy a%1$stömbművelet
-Apply=Alkalmazni
+Apply=Alkalmaz
+Approximate estimate from same-size Unraid checks Correction mode unknown=Hozzávetőleges becslés azonos méretből Unraid ellenőrzi. A javítási mód ismeretlen.
+Array coverage=Tömb lefedettség
 Array has just been started=A tömb most indult el
 Array is being started=A tömb indítása folyamatban van
 Array must be started to use this assistant=Az asszisztens használatához el kell indítani a tömböt
@@ -28,48 +36,86 @@ Array operation completed=A tömbművelet befejeződött
 Array operation not resumed - outside increment window=A tömbművelet nem folytatódott – a növekményablakon kívül
 Array operation restarted=A tömbművelet újraindult
 Array operation will not be restarted=A tömbművelet nem indul újra
+Array sector map=Tömb szektortérkép
 Array shutdown=Tömb leállítás
 Array size is not available=A tömb mérete nem elérhető
+Array state unavailable=A tömb állapota nem érhető el
+Array status=Tömb állapota
 Array stopping=Tömb leállás
 Array stopping while %s was in progress %s=Tömb leállás közben%1$sfolyamatban volt%2$s
 Array stopping Restart will be attempted on next array start=Tömb leállítása: A következő tömbindításkor megkísérli az újraindítást
 Ascending=Emelkedő
+Assistant email events are independent of regular reports All are off by default=Az asszisztens e-mail események függetlenek a rendszeres jelentésektől. Alapértelmezés szerint mindegyik ki van kapcsolva.
+Assistant history is unavailable=A Segéd előzményei nem érhetők el
+At each increment pause=Minden szünetnél
+Attach Assistant PDF=Segéd PDF csatolása
 Automatic=Automatikus
 Automatic parity check pause not configured=Az automatikus paritásellenőrzési szünet nincs konfigurálva
+Automatic stop unconfirmed=Az automatikus leállítás nincs megerősítve
+Automatic stop unconfirmed Check the operation on Main=Az automatikus leállítás nincs megerősítve. Ellenőrizze a működést a Main oldalon.
 Average Speed=Átlagsebesség
 Average increments=Átlagos növekmény
 Average parity check speed=Átlagos paritásellenőrzési sebesség
 Average runtime=Átlagos futási idő
+Awaiting operation confirmation=Várakozás a művelet megerősítésére
 Background activity %s=Háttér tevékenység:%1$s
 Basic=Alapvető
 Before you can set this option to Yes you must first have enabled system notifications=Mielőtt ezt az opciót Igen értékre állíthatja, először engedélyeznie kell a rendszerértesítéseket.
+Block size=Blokkméret
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=A blokkok 512 bájtos logikai szektorokat képviselnek. A térkép nem tudja meghatározni a lemez állapotát.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Mindkét eltolásnak a legalacsonyabb engedélyezett tömblemez figyelmeztetési határérték alatt kell lennie (%1$s °C).
+Byte offset=Byte offset
+Cancel=Mégse
 Cancel a running parity check=Törölje a futó paritásellenőrzést
 Cancel request=Törölje a kérést
 Canceled=Törölve
+Canceled Full coverage was not confirmed=Törölve. A teljes lefedettséget nem erősítették meg.
 Chart metric=Diagram metrika
-Check=Ellenőrizze
-Choose a start point and a larger end point within the disk=Válasszon ki egy kezdőpontot és egy nagyobb végpontot a lemezen belül
+Check preview=Ellenőrizze az előnézetet
+Check running Plus could not initialize tracking=Az ellenőrzés folyamatban van. A Plus nem tudta elindítani a folyamat nyomon követését.
+Check start unconfirmed Verify array status before retrying=Az ellenőrzés indítása nincs megerősítve. Újabb próbálkozás előtt ellenőrizze a tömb állapotát.
+Check the pause in Unraid before resuming manually=Ellenőrizze a szünetet Unraid mielőtt manuálisan folytatná.
+Check the report options, alias and HTTPS address=Ellenőrizze a jelentés beállításait, az álnevet és a HTTPS-címet.
+Check the server, port, email addresses and login details=Ellenőrizze a szervert, a portot, az e-mail címeket és a bejelentkezési adatokat.
+Checkable capacity=Ellenőrizhető kapacitás
+Checks used=Felhasznált ellenőrzések
 Choose sectors or percentages=Válasszon szektorokat vagy százalékokat
 Choose whether to write corrections=Válassza ki, hogy szeretne-e javításokat írni
+Clear Assistant history=A Segéd előzményeinek törlése
+Clear selection=Kiválasztás törlése
 Click to show Array Operations history=Kattintson a tömbműveletek előzményeinek megjelenítéséhez
 Click to show Parity check entries from syslog=Kattintson a paritásellenőrzési bejegyzések megjelenítéséhez a rendszernaplóból
+Close=Bezárás
 Command Line was=Parancssor volt
+Compare similar checks=Hasonlítsa össze a hasonló ellenőrzéseket
 Completed=Befejezve
 Completed full parity checks only Missing values are excluded from averages=Csak teljes paritásellenőrzést teljesített. A hiányzó értékeket a rendszer kizárja az átlagokból.
 Completed partial check %s=Részleges ellenőrzés befejezve (%1$s)
 Completed with errors=Hibákkal fejeződött be
 Configuration=Konfiguráció
-Correcting=Javítás
+Configured=Beállítva
+Connection security=Csatlakozás biztonsága
+Copied=Másolva
+Copy sector=Szektor másolása
+Corrected=Javítva
+Correcting=Javítással
 Correction mode=Javítási mód
+Current restrictions=Jelenlegi korlátozások
 Custom=Egyedi
 Custom Pause and Resume schedules must never occur in the same minute=Az egyéni szüneteltetés és folytatás ütemezések soha nem történhetnek meg ugyanabban a percben.
+Custom alias=Egyéni alias
 Daily=Naponta
+Data drives=Adatmeghajtók
 Data-Rebuild=Adat-újraépítés
 Date=Dátum
 Debug=Hibakeresés
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=A hibakeresési mód célja, hogy a felhasználók érezzék, mikor aktív a beépülő modul. A hibakeresési mód gyakran generálhat további naplóbejegyzéseket a syslog fájlban, ezért ne hagyja aktívan a hibakeresési módot, ha nem érdekli ez az információ.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=A hibakeresési mód további döntéseket rögzít a kiválasztott naplócélhelyen. A hibaelhárítás után térjen vissza az Alapszintűhöz.
 Defaults=Alapértelmezések
+Delete all saved Assistant results=Törli az összes mentett Segéd-találatot?
+Delete result=Eredmény törlése
+Delete this Assistant result=Törli ezt a Segéd-találatot?
 Descending=Csökkenő
+Detailed=Részletes
 Detected a change to the disk configuration=Változást észlelt a lemez konfigurációjában
 Detected disk configuration reset=A lemezkonfiguráció visszaállítása észlelve
 Detected shutdown that was due to following drives reaching critical temperature=Leállást észlelt, ami a következő meghajtók kritikus hőmérsékletének elérése miatt volt
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=Valóban be akar jelentkezni a flas
 Do you really want to pause Automatic checks=Biztosan szünetelteti az automatikus ellenőrzéseket?
 Do you really want to pause Clear operations=Biztosan szünetelteti a törlési műveleteket?
 Done=Kész
+Download PDF=PDF letöltése
 Download support data=Támogatási adatok letöltése
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=Húzza át a blokkokat, mozgasson egy határt, vagy használja a Shift és a nyílbillentyűket. A Prepare range hozzáadja a margót a vizsgált blokkhoz. A térképszerkesztések kikapcsolják a javításokat.
 Drives been above resume temperature threshold for %s minutes=A meghajtók a következőnél meghaladták a folytatási hőmérsékleti küszöbértéket%1$spercben
 Drives cooled down=A meghajtók lehűltek
 ERROR=HIBA
+Each login field is limited to 512 UTF-8 bytes=Minden bejelentkezési mező 512 UTF-8 bájtra korlátozódik.
 Elapsed Time=Eltelt idő
+Email=E-mail
+Email format=E-mail formátum
+Email reports=Jelentések e-mailben
+Email request failed Check the SMTP settings and your web session=Az e-mail kérés sikertelen. Ellenőrizze az SMTP-beállításokat és a webes munkamenetet.
+Email settings are busy Try again shortly=Az e-mail beállítások foglaltak. Próbálja újra rövidesen.
+Email settings changed Reload the page before continuing=Az e-mail beállítások megváltoztak. A folytatás előtt töltse be újra az oldalt.
+Email settings removed=Az e-mail beállítások eltávolítva.
+Email settings saved=Az e-mail beállítások elmentve.
 End date=Befejezés dátuma
 End date must be on or after the start date=A befejező dátumnak a kezdő dátummal azonosnak vagy későbbinek kell lennie.
 End point for check=Az ellenőrzés végpontja
+Endpoint watch=Végpont óra
+Enter a decimal capacity within the array using a decimal point=Adjon meg egy tizedesjegy kapacitást a tömbön belül tizedesvesszővel.
 Error=Hiba
 Error in custom entry=Hiba az egyéni bejegyzésben
 Errors=Hibák
+Errors were reported Review disk health and the operation history=A hibákat jelentették. Tekintse át a lemez állapotát és a műveleti előzményeket.
+Estimated active time=Becsült aktív idő
+Estimated active time left=Becsült aktív idő hátralévő
+Estimated finish if uninterrupted=Becsült befejezés, ha megszakítás nélkül
+Estimated time to stop=A leállás becsült ideje
+Estimated windows left=A becsült ablakok száma hátra van
+Estimates assume one sampling interval Native updates and stopping can take longer=A becslések egy mintavételi intervallumot feltételeznek. A natív frissítések és a leállítás tovább tarthat.
+Expand map=Térkép kibontása
 Export all as CSV=Az összes exportálása CSV-ként
 Export matches as CSV=Egyezések exportálása CSV formátumban
 Export record as JSON=Rekord exportálása JSON-ként
+Extended range=Nagy ellenőrzési tartomány
 Failed=Sikertelen
+Fallback monitor=Tartalék monitor
+Fewer than three comparable checks=Kevesebb mint három hasonló ellenőrzés
 Filters=Szűrők
+Finish estimates=Fejezd be a becsléseket
+Fit selection=Teljes kijelölés megjelenítése
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=A flash naplózás növeli a flash meghajtóra való írások számát. Plusz megtartja az aktuális naplót és egy elforgatott naplót. Csak a diagnosztikai adatok gyűjtése közben használja a flash naplózást.
 Flash only=Csak vaku
 Following drives overheated=A következő meghajtók túlmelegedtek
 Friday=péntek
+Full array=Teljes tömb
+Full checks with matching size and correction mode Layout unknown=Teljes ellenőrzések megfelelő mérettel és korrekciós móddal. Elrendezés ismeretlen.
+Full checks with matching size, layout and correction mode=Teljes ellenőrzések megfelelő mérettel, elrendezéssel és javítási móddal
 High disk temperatures can shutdown server=A magas lemezhőmérséklet leállíthatja a szervert
+Historical log entries=Történelmi naplóbejegyzések
+Historical speed=Történelmi sebesség
 History=Történelem
+How this estimate was calculated=Hogyan számították ki ezt a becslést
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=Ha a végpontfigyelő nem elérhető, az ütemezett figyelő ellenőrzi a folyamatot. Az élő állapot azt mutatja, hogy melyik módszer van használatban.
 Inactive time=Inaktív idő
 Incompatible options=Nem kompatibilis opciók
 Inconsisten state information - Restart requested but no progress file=Inkonzisztens állapotinformációk – Újraindítást kértek, de nincs folyamatfájl
+Incorrect=Helytelen
+Increment details=Részletek növelése
 Increment frequency=Növelési gyakoriság
 Increment pause time=Növelje a szünetidőt
+Increment paused=Szakasz szüneteltetve
 Increment resume time=A folytatási idő növelése
 Increment window=Növelési ablak
 Increments=Növekmények
 Interrupted=Megszakadt
+Interrupted or canceled checks=Megszakított vagy törölt ellenőrzések
 Invalid check range=Érvénytelen ellenőrzési tartomány
 Invalid schedule=Érvénytelen ütemezés
 Invalid timestamp=Érvénytelen időbélyeg
+Jump to sector=Ugrás a szektorra
 Last 12 months=Az elmúlt 12 hónap
 Last 30 days=Az elmúlt 30 nap
 Last 6 months=Az elmúlt 6 hónap
@@ -126,23 +210,35 @@ Last observed sector=Utoljára megfigyelt szektor
 Last passed parity check=Utoljára sikeres paritásellenőrzés
 Last restart=Utolsó újraindítás
 Latest change=Legutóbbi változás
+Leave blank to keep the saved password=Hagyja üresen a mentett jelszó megtartásához
 Legacy=Régi formátum
 Legacy records included=Betöltött régi bejegyzések
 Loading schedule preview=Ütemezés előnézetének betöltése
+Mail delivery is unavailable Check PHP and curl on the server=Az e-mail-küldés nem érhető el. Ellenőrizze a szerveren a PHP és a curl működését.
 Malformed record=Rosszul formázott rekord
 Manual=Kézikönyv
 Manual pause=Kézi szünet
 Manually paused=Manuálisan szüneteltetve
 Manually resumed=Manuálisan folytatva
+Margin on each side=Margó mindkét oldalon
+Mark Unraid version changes=Az Unraid verzióváltásainak jelölése
 Measurements=Mérések
+Median speed=Medián sebesség
 Method used to specify start and stop points=A kezdő- és végpontok megadására használt módszer
+Missing readings=Hiányzó olvasmányok
 Monday=hétfő
+Monitor interval=Monitor intervallum
 Multiple increments=Több növekmény
 Native array state unavailable=A natív tömb állapota nem érhető el
+Native check command failed=A natív ellenőrzési parancs nem sikerült
 Native command did not reach the requested state=A natív parancs nem érte el a kért állapotot
 Native start accepted, awaiting confirmation=Natív indítás elfogadva, megerősítésre vár
 Native status=Natív állapot
+Nearby sectors up to 128 MiB apart are grouped together=A közeli szektorok egymástól legfeljebb 128 MiB távolságra vannak csoportosítva.
+Newest first=Először a legújabb
 Next=Következő
+Next eligible window=Következő jogosult ablak
+Next reported sector=Következő jelentett szektor
 Next scheduled window=Következő ütemezett ablak
 No.=Nem
 No Parity disk present=Nincs paritáslemez
@@ -153,42 +249,75 @@ No array operation in progress=Nincs folyamatban tömbművelet
 No array operation in progress and no restart information saved=Nincs folyamatban tömbművelet, és nincs mentve az újraindítási információ
 No array operation in progress but restart information saved=Nincs folyamatban tömbművelet, de az újraindítási információk elmentve
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=A tömbművelet befejezésekor nem kerül sor annak ellenőrzésére, hogy fut-e más tevékenység a kiszolgálón. Biztonsági intézkedésként, ha egy tömbművelet futása közben kikapcsolja ezt az opciót, akkor a leállítás megszakad.
-No comparable checks=Nincsenek összehasonlítható csekkek
+No comparable checks=Nincsenek összehasonlítható ellenőrzések
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=Nem található kompatibilis teljes paritásellenőrzés. Az előzmények sikeres ellenőrzést igényelnek, megfelelő mérettel és rögzített futási idővel.
 No confirmed Plus stop=Nincs megerősített Plus stop
 No matching history rows=Nincs egyező előzménysor
+No matching sectors=Nincsenek megfelelő szektorok
 No parity check entries found in syslog=Nem található paritásellenőrző bejegyzés a syslogban
 No parity check history present=Nincsenek paritásellenőrzési előzmények
 No parity present, so no automatic parity check=Nincs paritás, így nincs automatikus paritásellenőrzés
 No restart information present=Nincsenek újraindítási információk
+No saved Assistant checks=Nincsenek mentett Segéd-ellenőrzések
 No upcoming schedule edges=Nincs közelgő ütemterv
-Non-Correcting=Nem helyesbítés
+Non-Correcting=Javítás nélkül
+Non-correcting check Review disk health and parity history before deciding on a correcting check=Nem javító ellenőrzés. Tekintse át a lemez állapotát és a paritáselőzményeket, mielőtt a javítási ellenőrzés mellett döntene.
 Not allowed as %s already running=Nem engedélyezett mint%1$smár fut
 Not automatic check %s=Nem automatikus ellenőrzés (%1$s)
 Not recorded=Nincs rögzítve
 Notifications not enabled=Az értesítések nincsenek engedélyezve
+Observed coverage=Megfigyelt lefedettség
+Observed overrun=További ellenőrzött szektorok
+Observed traversal=Megfigyelt bejárás
 Observed wait times=Megfigyelt várakozási idők
+Observed waits may overlap=A megfigyelt várakozások átfedhetik egymást
+Occurrences=Előfordulások
+Off.=Ki
+Oldest first=Először a legidősebb
+On completion=Befejezéskor
+On completion and at each increment pause=Befejezéskor és minden szünetnél
 Only able to start a Read-Check as no parity drive present=Csak az olvasás-ellenőrzést lehet elindítani, mivel nincs paritásmeghajtó
 Only able to start a Read-Check due to number of disabled drives=A letiltott meghajtók száma miatt csak az olvasási ellenőrzést lehet elindítani
+Only recent entries are shown=Csak a legutóbbi bejegyzések jelennek meg
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Only recorded details are shown. A jelenlegi ütemterv nem árulja el, hogyan kezdődött egy korábbi művelet.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Csak az aktuális rendszernaplóban történik a keresés. Az újraindítás vagy a naplóforgatás eltávolíthatja a régebbi bejegyzéseket. Az ismétlődő hibák további vizsgálatot igényelnek.
+Open Unraid=Nyissa meg Unraid
+Operation details=A művelet részletei
+Operation insights=Működési betekintések
 Operations=Műveletek
 Option not currently recognized=Az opció jelenleg nem ismerhető fel
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=Választható. A gazdagépnév és az opcionális port egy ütemező hivatkozást ad a kimenő e-mailekhez. Hagyja üresen, hogy a cím privát maradjon.
 Outcome=Eredmény
+Outside selection=Kiválasztáson kívül
 Outside the increment window=A növekedési ablakon kívül
 Outside time slot for running operation type=Külső időrés a futási típushoz
 PAUSED=SZÜNETELTETT
+PDF attachment=PDF melléklet
+PDF technical notes=PDF technikai megjegyzések
+PDF temperatures by drive slot=PDF hőmérsékletek meghajtónyílásonként
 Parity Check=Paritásellenőrzés
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plusfakitermelés
 Parity Check Tuning Plus status=Parity Check Tuning Plus állapotát
 Parity Operation History=Paritásos működési előzmények
 Parity Sync Data Rebuild=Paritásszinkronizálás / Adatok újraépítése
+Parity check entries from syslog=Paritásellenőrzési bejegyzések a syslogból
 Parity check trends=Paritásellenőrzési trendek
+Parity disk=Paritásos lemez
+Parity disks=Paritásos lemezek
+Parity drives=Paritásos meghajtók
 Parity-Check=Paritás-ellenőrzés
 Parity-Sync=Paritás-szinkronizálás
 Partial=Részleges
 Partial check=Részleges ellenőrzés
 Partial check not started=A részleges ellenőrzés nem indult el
+Partial checks completed=Részleges ellenőrzések befejezve
+Partial checks with errors=Részleges ellenőrzések hibákkal
 Partial parity check %s=Részleges paritásellenőrzés (%1$s)
+Partly selected=Részben kiválasztott
+Partly traversed=Részben bejárva
 Passed=Átment
+Password or app password=Jelszó vagy alkalmazásjelszó
 Pause=Szünet
 Pause %s=Szünet%1$s
 Pause a running array operation=Egy futó tömbművelet szüneteltetése
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=A lemez törlési műveletének szüneteltetése meghosszabbítja azt az időt, amíg a lemez sikeresen hozzáadódik a tömbhöz, és készen áll a formázásra, majd adattárolásra.  A legtöbb rendszeren a lemeztörlés művelet nem befolyásolja hátrányosan a teljesítményt, ezért általában ez az opció le van tiltva.
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=A paritást létrehozó művelet szüneteltetése vagy a meghibásodott lemez újraépítése kockázati szinttel jár, mivel a tömb nem kerül vissza védett állapotba, amíg a művelet sikeresen be nem fejeződik.   Csak akkor engedélyezze ezt az opciót, ha a művelet hátrányosan befolyásolja a rendszer használatát, és nem aggódik amiatt, hogy a rendszer ismét védett állapotba kerül, eltelik a plusz idő.
 Pausing automatic parity check=Az automatikus paritásellenőrzés szünetel
+Peak temperature=Csúcshőmérséklet
 Percentage=Százalék
 Percentage endpoints must be between 0 and 100=A százalékos végpontoknak 0 és 100 között kell lenniük
 Period=Időszak
 Plus increments are disabled=A plusz lépések le vannak tiltva
 Plus operation types=Plusz művelettípusok
 Plus stop confirmed=Plusz stop megerősítve
+Port=Port
+Position=Pozíció
+Possible overrun=Lehetséges többletadat
+Possible total scanned=Az ellenőrzött adatok becsült összmérete
+Prepare range=Készítse elő a tartományt
+Prepares a new range with corrections off Review it before starting=Új tartományt készít a korrekciók kikapcsolásával. Mielőtt elkezdené, tekintse át.
+Presets use your start point and turn corrections off Only ranges that fit are available=Az előre beállított értékek a kezdőpontot használják, és kikapcsolják a korrekciókat. Csak a megfelelő tartományok állnak rendelkezésre.
+Preview email and PDF=E-mail és PDF előnézete
+Preview ready No email was sent=Az előnézet készen áll. Nem küldtek e-mailt.
+Preview report=Jelentés előnézete
 Preview schedule=Előzetes ütemterv
 Preview support data=A támogatási adatok előnézete
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Az Előnézet az aktuális beállításokat használja küldés vagy mentés nélkül. A küldés a mentett címzettet és a legutóbb befejezett műveletet használja.
 Previous=Előző
+Previous Assistant checks=Korábbi Asszisztens-ellenőrzések
+Previous checks=Korábbi ellenőrzések
+Previous comparable check=Korábbi hasonló csekk
+Previous reported sector=Korábban jelentett szektor
+Progress=Haladás
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=A haladásról rendszeres időközönként mintát vesznek. Egy rövid ellenőrzés átadhatja a célt a minták között. A becslés összehasonlítható befejezett ellenőrzéseket használ, és nem tartalmazza a szüneteket és a leállási késéseket.
 Range=Tartomány
+Range from start point=Tartomány a kezdőponttól
+Raw entries=Nyers bejegyzések
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Adja meg újra a jelszót, ha megváltozik a szerver, a port, a biztonság vagy a felhasználónév. Hagyja üresen mindkét bejelentkezési mezőt hitelesítés nélküli közvetítés esetén.
 Read Check=Olvassa el az Ellenőrzést
 Read-Check=Olvasás-ellenőrzés
+Ready=Kész
+Recent increments=Legutóbbi lépések
+Recipient email=Címzett e-mail
+Recommended range=Ajánlott tartomány
 Records loaded=A rekordok betöltve
 Records skipped=A rekordok kimaradtak
+Refresh=Frissítés
+Remaining data=Fennmaradó adatok
+Remove email settings=Távolítsa el az e-mail beállításokat
+Remove the SMTP configuration and saved password=Eltávolítja az SMTP konfigurációt és a mentett jelszót?
+Repeat range=Tartomány ismétlése
+Repeated temperature pauses were observed Review cooling and the configured limits=Ismétlődő hőmérsékleti szünetek figyelhetők meg. Tekintse át a hűtést és a beállított határértékeket.
+Report identification=Jelentés azonosítása
+Report options=Jelentésbeállítások
+Report preview=Jelentés előnézete
+Reported sectors in range=Jelentett szektorok a hatótávolságon belül
+Request failed Reload the page and try again=A kérés sikertelen. Töltse be újra az oldalt, és próbálja újra.
 Requested end sector=Kért végszektor
+Requested size=Kért méret
+Requested start sector=Kért kezdő szektor
 Requires Unraid 6103 or later=MegköveteliUnraid6.10.3 vagy újabb
 Reset filters=Szűrők visszaállítása
 Reset settings to defaults=Állítsa vissza a beállításokat az alapértelmezett értékekre
+Reset view=Nézet visszaállítása
 Restart pending=Újraindítás függőben
 Restart requested - but appears to not be happening=Újraindítás kérve – de úgy tűnik, hogy nem történik meg
 Restart will not be attempted=Az újraindítást nem kísérlik meg
 Restarted but prior pause could not be restored=Újraindítva, de az előző szünetet nem lehetett visszaállítani
 Resume=Folytatás
-Resume %s=Folytatás%1$s
+Resume %s=%1$s folytatása
 Resume a paused array operation=Szüneteltetett tömbművelet folytatása
 Resume an array operation at=Tömbművelet folytatása itt:
 Resume array operations on next array start=A tömbműveletek folytatása a következő tömbindításkor
+Resume depends on the schedule and all active restrictions clearing=A folytatás az ütemtervtől és az összes aktív korlátozás törlésétől függ.
 Resumed=Folytatva
+Review the result in Unraid Main and History=Tekintse át az eredményt Unraid Fő és történelem.
 Rows per page=Sorok oldalanként
+Running · Automatic stop armed=Futás · Automatikus leállítás élesítve
 Runtime=Futásidő
+SMTP authentication failed Check the username and app password=Az SMTP hitelesítés sikertelen. Ellenőrizze a felhasználónevet és az alkalmazás jelszavát.
+SMTP server=SMTP szerver
+SMTP server accepted the report=Az SMTP szerver elfogadta a jelentést.
+SMTP server accepted the test email Check your inbox and PDF attachment=Az SMTP szerver elfogadta a teszt e-mailt. Ellenőrizze a beérkező leveleket és a PDF-mellékletet.
+Sample data=Minta adatok
+Sample data only No array operation was started=Csak mintaadatok. Nem indult el a tömbművelet.
 Saturday=szombat
+Save changes before testing=Mentse el a változtatásokat a tesztelés előtt.
+Save email settings=Mentse el az e-mail beállításokat
+Save email settings before sending a test The PDF attachment is optional=A teszt elküldése előtt mentse az e-mail beállításokat. A PDF melléklet nem kötelező.
+Saving results=Eredmények mentése
 Schedule preview unavailable=Az ütemezés előnézete nem érhető el
 Scheduled=Ütemezett
+Search entries=Bejegyzések keresése
 Search operations=Műveletek keresése
 Sector Numbers=Ágazati számok
 Sector endpoints must be whole numbers within the disk=A szektor végpontjainak egész számoknak kell lenniük a lemezen belül
+Sector number=Ágazati szám
 Sectors=Szektorok
+Sectors per block=Szektorok blokkonként
+Select group=Válasszon csoportot
+Select visible=Válassza a látható lehetőséget
+Selected sectors=Kiválasztott szektorok
+Send last completed report=Az utolsó elkészült jelentés elküldése
 Send notification=Értesítés küldése
 Send notifications for Pause or Resume of increments=Értesítések küldése a növekedés szüneteltetéséről vagy folytatásáról
 Send notifications for mover or backup running=Értesítések küldése a költöztetésről vagy a biztonsági mentésről
 Send notifications for mover running=Értesítések küldése a költöztető futáshoz
 Send notifications for temperature related Pause or Resume=Értesítések küldése a hőmérséklettel kapcsolatos szüneteltetésről vagy folytatásról
+Send reports=Jelentések küldése
+Send test email=Küldj teszt e-mailt
+Send the last completed report to the saved recipient=Elküldi az utolsó elkészült jelentést a mentett címzettnek?
+Sender email=Feladó e-mail
 Server time=Szerveridő
 Server will be shutdown when array operation completes=A szerver leáll, amikor a tömbművelet befejeződik
+Set end=Állítsa be a végét
+Set start=Indítás beállítása
 Settings could not be activated Check the current schedule and system log=A beállításokat nem sikerült aktiválni. Ellenőrizze az aktuális ütemezést és a rendszernaplót.
 Settings reset to default values=A beállítások visszaállnak az alapértelmezett értékekre
 Settings saved and schedule activated=A beállítások mentve és az ütemezés aktiválva
+Short range=Kis ellenőrzési tartomány
 Show Sector Numbers=Szektorszámok megjelenítése
 Show the status of a running parity check=Egy futó paritásellenőrzés állapotának megjelenítése
 Shutdown aborted=A leállítás megszakadt
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=Valami hiba
 Sort by=Rendezés
 Sort order=Rendezési sorrend
 Speed=Sebesség
+Speed change=Sebesség változás
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=A sebesség a legutóbbi medián alatt van. Ha ez továbbra is fennáll, tekintse át az egyidejű tevékenységet, a hűtést és a hajtás egészségét.
 Start a correcting parity check=Indítson el egy javító paritásellenőrzést
 Start a non-correcting parity check=Indítson el egy nem javító paritásellenőrzést
 Start a parity check with scheduled settings=Indítsa el a paritásellenőrzést az ütemezett beállításokkal
 Start a partial parity check=Indítsa el a részleges paritásellenőrzést
+Start alignment=A kezdőszektor igazítása
+Start confirmed=Kezdés megerősítve
+Start correcting check=Paritásellenőrzés indítása javítással
 Start date=Kezdés dátuma
+Start partial check=Indítsa el a részleges ellenőrzést
 Start point for check=Az ellenőrzés kezdőpontja
 Start the array=Indítsa el a tömböt
 Start the array and wait for other array operations to finish=Indítsa el a tömböt, és várja meg, amíg a többi tömbművelet befejeződik
+Start unconfirmed Check array status before retrying=Megerősítetlen indítás. Az újrapróbálkozás előtt ellenőrizze a tömb állapotát.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Kezdje egy nem javító ellenőrzéssel. Csak akkor engedélyezze a javításokat, ha frissíteni kívánja a paritást.
 Starting Shutdown=Leállítás indítása
 Status=Állapot
+Stop failed Plus will retry while ownership is verified=A leállítás nem sikerült. A Plus újra megpróbálja, amíg a tulajdonjog igazolva van.
+Stop requested Waiting for native confirmation=Stop kérve. Várja a natív megerősítést.
 Stop the array=Állítsa le a tömböt
 Successful=Sikeres
+Summary=Összegzés
 Sunday=vasárnap
 Syslog and Flash=Syslog és Flash
+Syslog is unavailable=A Syslog nem érhető el
 Syslog only=Csak Syslog
 System crashed=A rendszer összeomlott
+TLS verification failed Check the server name, certificate and port=A TLS-ellenőrzés nem sikerült. Ellenőrizze a szerver nevét, a tanúsítványt és a portot.
+Target reached Waiting for the monitor=A cél elérve. Várom a monitort.
+Technical sector information=Műszaki ágazati információk
 Temperature=Hőmérséklet
 Temperature Pause and Resume=Hőmérséklet Szünet és folytatás?
+Temperature summary=Hőmérséklet összefoglaló
+Test report=Tesztjelentés
 Testing=Tesztelés
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=A tesztelési módot általában csak a beépülő modul szerzője használja, vagy amikor bizonyítékokat gyűjt a bővítmény feltételezett hibájáról. A tesztelési mód nagyon bőbeszédű, és sok további naplóbejegyzést generál, így nem szeretné engedélyezni, hacsak nem igazán szükséges.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=A tesztelési mód részletes, gyakori naplóbejegyzéseket készít. Csak a probléma kivizsgálásakor használja.
 The Pause and Resume times cannot be identical=A szünet és a folytatás ideje nem lehet azonos.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=A Szünet és Folytatás idők 12 óránál hosszabb növekményt adnának, ami szokatlan.  Biztos vagy benne, hogy ez a helyes út?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=A Folytatás értéknek nagyobbnak kell lennie a Szünet értéknél, hogy a hővel kapcsolatos Szünet és Folytatás megfelelően működjön, mivel mindkettőt levonják a lemez hőmérsékletére vonatkozó figyelmeztetés értékéből a kívánt hőmérséklet kiszámításakor.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=AUnraidA kumulatív paritásellenőrzés beállítását nem értékre kell állítani, ha használni szeretné aParity Check Tuning Plusbeépülő modul a tömbműveletek lépésenkénti futtatásához
+The attached PDF contains the technical report=A csatolt PDF tartalmazza a műszaki jelentést.
+The check may continue beyond the requested end before Plus can stop it=Az ellenőrzés a kért végén is folytatódhat, mielőtt a Plus leállítaná.
 The end point must be larger than the start=A végpontnak nagyobbnak kell lennie, mint a kezdőpont
 The following are also available for testing purposes only=Az alábbiak szintén csak tesztelési célból állnak rendelkezésre
+The map covers the aligned range The last block may be smaller=A térkép lefedi az igazított tartományt. Az utolsó blokk kisebb lehet.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=A mediánsebesség a befejezett teljes ellenőrzéseket használja. Minden sebesség a rögzített tömbméret osztva az aktív idővel.
+The operation failed Review the native status and Unraid system log=A művelet meghiúsult. Tekintse át a natív állapotot és Unraid rendszernapló.
+The operation finished without reported errors=A művelet jelentett hibák nélkül fejeződött be.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Az Ön által megadott érték szokatlanul nagynak tűnik, mivel nem abszolút érték, hanem relatív a meghajtó hőmérséklet-figyelmeztetési szintjéhez megadott értékhez.Unraidszinten
+Thermal pauses=Termikus szünetek
+This check writes parity corrections and may continue past the requested end=Ez az ellenőrzés paritáskorrekciókat ír, és a kért vég után is folytatódhat.
+This increment has paused The operation is incomplete=Az aktuális szakasz szünetel. A művelet még nem fejeződött be.
 This might affect array integrity=Ez befolyásolhatja a tömb integritását
+This range is shorter than the fallback monitor interval Check the live monitoring status=Ez a tartomány rövidebb, mint a tartalék figyelési intervallum. Ellenőrizze az élő megfigyelés állapotát.
+This range may finish between one-second observations The check may continue past your target=Ez a tartomány egy másodperces megfigyelések között érhet véget. Az ellenőrzés a célon túl is folytatódhat.
+This report is unavailable or changed Reload History and try again=Ez a jelentés nem érhető el vagy módosult. Töltse be újra az előzményeket, és próbálja újra.
 Thursday=csütörtök
 Tidy shutdown file not present in %s event=A rendezett leállítási fájl nincs benne%1$sesemény
+Time breakdown=Időbeli lebontás
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Az idők egy lehetséges mintavételi késleltetést tartalmaznak. A további adatok becslése egy intervallumra vonatkozik, amelyet a fennmaradó kapacitás korlátoz. A natív frissítések és a leállítási késések tovább tarthatnak.
 Trigger=Kioldó
+Troubleshooting and help=Hibaelhárítás és segítség
 Tuesday=kedd
+Unable to save email settings Check the boot device=Nem sikerült menteni az e-mail beállításokat. Ellenőrizze a rendszerindító eszközt.
 Unable to stop array=Nem lehet leállítani a tömböt
 Unavailable=Nem elérhető
 Unclean shutdown detected=Tiszta leállás észlelve
+Under 1 second=1 másodperc alatt
 Unknown=Ismeretlen
 Unknown action %s=Ismeretlen művelet:%1$s
 Unknown size=Ismeretlen méret
+Unobserved=Meg nem figyelve
+Unraid HTTPS address=Unraid HTTPS-cím
 Unraid cumulative scheduling controls increments=Unraid kumulatív ütemezés vezérli a növekményt
 Unraid scheduled check=Unraid ütemezett ellenőrzés
+Unraid server name=Unraid szerver neve
+Unraid version=Unraid-verzió
 Unrecognized option=Ismeretlen opció
 Unsupported format=Nem támogatott formátum
 Unusually large value=Szokatlanul nagy érték?
+Up to 32 historical syslog sectors in the requested range=Legfeljebb 32 korábbi syslog szektor a kért tartományban.
 Update cron table entries=Frissítse a cron tábla bejegyzéseit
 Updated cron settings are in %s=Megérkeztek a frissített cron beállítások%1$s
 Usage=Használat
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=Használjon alkalmazásjelszót, ha elérhető. A hitelesítő adatok a rendszerindító eszközön tárolódnak. Védje flash biztonsági másolatait.
 Use increments for %s %s=Használjon növekményt a%1$s %2$s
 Use increments for Clear operations=Használjon lépésközt a törlési műveletekhez
 Use increments for Parity Sync or Data Rebuild operations=Használjon növekményt a Parity Sync vagy Data Rebuild műveletekhez
+Use new default=Új alapértelmezett használata
+Use recommended range=Használja az ajánlott tartományt
+Username=Felhasználónév
+Using scheduled correction setting %s=Ütemezett korrekciós beállítás használata: %1$s
 Version=Verzió
 Versions Unraid %s, Plugin %s=Verziók:Unraid %1$s, Plugin%2$s
+Very small range=Nagyon kis tartomány
+Visible sectors=Látható szektorok
+Wait durations=Várakozási időtartamok
 Wait times are estimates and can overlap=A várakozási idők becsült értékek, és átfedhetik egymást.
 Waiting=Várakozás
 Waiting for=Várakozás
 Wednesday=szerda
 Weekly=Hetente
+What does a parity error mean=Mit jelent a paritási hiba?
 Write Corrections to Parity=Írjon javításokat a paritásra
 Write current settings to syslog=Írja be az aktuális beállításokat a syslogba
 Yes.=Igen
+Your saved selection matches the old 100-sector default=A mentett kijelölés megegyezik a régi 100 szektoros alapértelmezett értékkel.
+Zoom in=Nagyítás
+Zoom out=Kicsinyítés
 :parityProblemsPlus_check_plug:
-> A **Check** részleges ellenőrzést kér az igazított kezdőszektortól a megadott végpontig. A paritásjavítások írásához állítsa a **Write Corrections** beállítást **Igen** értékre.
->
-> A Plus ellenőrzi a natív indulást, mielőtt átveszi a tulajdonjogot, és ellenőrzi a folyamatot a részleges figyelési időközönként. A megerősített ellenőrzés áthaladhat a kért végén, mielőtt a Plus leállítaná.
+> A Plus ellenőrzi a natív kezdetet a végpont figyelése előtt. Az aktív ellenőrzés során egy ideiglenes figyelő másodpercenként mintát vesz. A szokásos Részleges monitor visszaállítást és újrapróbálkozást biztosít. A művelet a célon túl is folytatódhat.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=Igen
 :end
 
 :parityProblemsPlus_end_plug:
-> Válassza ki, hol szeretné befejezni a csekket. A végpontot megadhatja szektorszámként vagy a legnagyobb paritású lemez méretének százalékában.
->
-> Gyakorlatilag technikai okokból előfordulhat, hogy az ellenőrzés később fejeződik be, mint az Ön által ellenőrzésként megadott pont, percenként csak egyszer kerül sor annak ellenőrzésére, hogy elérték-e a végpontot.
+> Használjon nagyobb értéket a végpont megadásához. A művelet ezen a ponton túl is folytatódhat a folyamatellenőrzések között.
 :end
 
 :parityProblemsPlus_intro_plug:
-A **Parity Check Tuning Plus Assistant** része a **Parity Check Tuning Plus** plugin.<p/>
-A jelenlegi állapot **KÍSÉRLETI**, és mindig lehetséges, hogy ezt az asszisztenst a jövőben eltávolítják).
-**(várjuk a visszajelzéseket az alapkoncepcióról és a fejlesztési ötletekről)**.<p/>
-Az ötlet az, hogy ez az asszisztens akkor használható, ha egy paritásellenőrzés vagy olvasási ellenőrzés jelezte a problémákat, és naplózta a problémás szektorok részleteit a rendszernaplóba.
-Sok esetben az ilyen hibákat külső tényezők okozhatják, mint például a kábelezés vagy a tápegység, nem pedig a tényleges lemezek.<p/>
-Ez sem ritka, különösen **Ryzen/ThreadRipper** alapú rendszerek, hogy véletlenszerű paritási hibákat kapjanak, ha a RAM túl van hajtva
-(anXMPa profil **egy** túlóra),
-és az alaplap/CPU kombináció is olyan korlátokat írhat elő, amelyek alacsonyabbak, mint amennyit a RAM képes támogatni.<p/>
-Ha úgy gondolja, hogy elhárította a problémákat okozó okokat, akkor ezzel az asszisztenssel egy szűk tartományban részleges ellenőrzést hajthat végre annak megállapítására, hogy a probléma továbbra is fennáll-e.
-Ez sokkal gyorsabb lehet, mintha egy teljes paritásellenőrzést vagy olvasási ellenőrzést kellene futtatnia annak megállapításához, hogy megoldotta-e a problémát, vagy egy kiterjesztett lemezt kellene futtatnia.SMARTteszt a tényleges lemez teszteléséhez.<p/>
-**FONTOS**: Ezt az asszisztenst soha nem szabad a teljes paritásellenőrzés alternatívájaként használni, ha úgy gondolja, hogy a probléma megoldódott.
+Vizsgálja meg a jelentett paritáshibákat egy kiválasztott tartományban. Az ok megszüntetése után futtasson egy teljes paritásellenőrzést.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Ha rákattint a **Szektorszámok megjelenítése** lehetőségre, megjelenik egy párbeszédpanel
-> amely kivonja azokat a bejegyzéseket a rendszernaplóból, amelyek olyan szektorokat mutattak, amelyekhez bármilyen paritás tartozik
-> szektor jelenik meg, és hogy a javítás alatt áll-e, vagy paritási hiba.
+> Tekintse át a paritásüzeneteket az aktuális rendszernaplóban. Előfordulhat, hogy a korábbi rendszerindításokból származó bejegyzések nem érhetők el.
 :end
 
 :parityProblemsPlus_start_plug:
-> Válassza ki, honnan szeretné elindítani az ellenőrzést.  A kezdőpont megadható szektorszámként vagy a legnagyobb paritású lemez méretének százalékában.
->
-> Az abszolút szektorok megadása valószínűleg különösen akkor hasznos, ha a szektorszámokat a *syslog*-ból kinyerte, amikor az eredeti paritásellenőrzés hibákat jelentett ezekben a szektorokban. A beépülő modul egy jövőbeni verziójában a beépülő modult úgy lehet továbbfejleszteni, hogy automatikusan kivonja az ilyen szektorokat a *syslog*-ból, és egy legördülő listát jelenítsen meg, de ez a funkció még nincs megvalósítva.
->
-> Gyakorlatilag technikai okokból az ellenőrzés valamivel korábban kezdődhet, mint az Ön által megadott pont, de ez csak kis mértékben lesz.
+> Adjon meg egy kezdő szektort, százalékot vagy kapacitáseltolást. A tényleges kezdet nyolc szektor többszörösére kerekedik le.
 :end
 
 :parityProblemsPlus_type_plug:
-> Válassza ki a kezdő- és végpont megadásának módját.
->
-> Valószínűleg abszolút szektorszámokat szeretne használni, ha vannak olyanok, amelyek korábban hibaként szerepeltek a rendszernaplóban.
-> Az abszolút szektorszámok használata általában pontosabb, és rövidebb tesztekhez vezet, de több erőfeszítést igényel a beállítás.
->
-> Az alternatíva a százalékok használata. Ha százalékokat használunk, akkor az általuk képviselt szektorszámok a legnagyobb paritású lemez százalékaként kerülnek kiszámításra.
+> Válasszon szektorokat, százalékokat vagy kapacitásegységeket. Adja meg a kapacitáseltolásokat a tömb elejétől. Az eleje lefelé, a vége pedig egész szektorokra kerekedik fel. A kapacitáskiválasztások szektorokként kerülnek mentésre.
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Ez sokkal gyorsabb lehet, mintha egy teljes paritásellenőrzést vagy olvasási
 :end
 
 :parity_tuning_plus_background_plug:
-> Ez az opció csak akkor releváns, ha engedélyezte a Beállítások->Rendszerértesítések opciót (nagyon ajánlott).
->
-> Ennek az opciónak a beállítása<strong>Igen</strong>azt jelenti, hogy minden alkalommal értesítést kap
-> amikor egy háttérfeladat, például az Appdata Backup vagy a Mover elindul vagy befejeződik. Ha ez a lehetőség
-> be van állítva, akkor a rendszer értesítést küld, amikor ezek a műveletek egy tömb alatt elindulnak vagy leállnak
-> művelet akkor is aktív, ha nem állította be a művelet szüneteltetését vagy folytatását közben
-> ilyen feladatok futnak. Ez hasznos lehet a tömb teljesítményének meghatározásában
-> a művelet valószínűleg rosszul működik a háttérfeladattal a teljesítmény szempontjából.
->
->Ha nem szeretne ilyen értesítéseket kapni, hagyja ezt a lehetőséget **Nem** értékre állítva.
->Az értesítés **Megjegyzés** kategóriaüzenetként kerül elküldésre a * alatt megadott célpont(ok)nak.<a href="Settings/Notifications">Beállítások->Értesítési beállítások</a>*.
+> Értesítést kérek, ha egy háttérfeladat elindul vagy befejeződik egy tömbművelet során, még akkor is, ha az automatikus szüneteltetés le van tiltva. Konfigurálja a szállítást a alatt <a href="/Settings/Notifications">Értesítési beállítások</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Ez sokkal gyorsabb lehet, mintha egy teljes paritásellenőrzést vagy olvasási
 :end
 
 :parity_tuning_plus_critical_plug:
-> Ez az érték azt jelzi, hogy a lemez hőmérséklete milyen közel érhető el a kritikus lemezhőmérséklet küszöbértékéhez beállított értékhez, mielőtt a kiszolgáló leállítása elindulna.
-> Előfordulhat, hogy egy kis pozitív érték kiváltja a szünetetUnraidértesítést küld Önnek arról, hogy a lemez hőmérsékleti kritikus küszöbértékét elérte.
+> Vonja le ezt az eltolást az egyes meghajtók kritikus hőmérsékletéből, hogy meghatározza, mikor kell leállítani a kiszolgálót. A pozitív eltolás korábban kiváltja a leállást. A letiltott kritikus határértékkel rendelkező meghajtó kizárt.
 >
->Ha egy egyedi meghajtóhoz explicit küszöbértéket határoztak meg, akkor ez az érték.  Ha nem, a rendszer a globális beállítást használja.
+> Például egy 55 °C-os határérték és egy 3 °C-os eltolás kiold 52 °C-on.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Ez sokkal gyorsabb lehet, mintha egy teljes paritásellenőrzést vagy olvasási
 :parity_tuning_plus_logging_plug:
 > **Basic** jelenti a műveleteket és a hibákat. A **Debug** belső döntéseket ad hozzá. A **Tesztelés** részletes diagnosztikát ad, és gyakori üzeneteket generálhat.
 >
-> A rendszernaplót a RAM tárolja. A tesztelés egy flash naplót is írhat a plugin könyvtárába. A Plus 4 MiB-tal elforgatja ezt a naplót, és megtart egy korábbi naplót. Csak a diagnosztikai adatok gyűjtése közben használja a flash naplózást.
+> Az új telepítések és az alapértelmezések a rendszernaplót használják. A célt bármelyik naplózási szinten kiválaszthatja. A frissítések megőrzik a mentett választást. A flash naplózást csak diagnosztikára használja. A beépülő modul 4 MiB-tal forgatja a flash naplót, és megtart egy korábbi másolatot.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Ez sokkal gyorsabb lehet, mintha egy teljes paritásellenőrzést vagy olvasási
 :end
 
 :parity_tuning_plus_notify_plug:
-> Ez az opció csak akkor releváns, ha engedélyezte a Beállítások->Rendszerértesítések opciót (erősen ajánlott).
->
-> Ennek az opciónak a beállítása<strong>Igen</strong>azt jelenti, hogy minden alkalommal értesítést kap, amikor a beépülő modul szüneteltet vagy folytat egy növekedést egy tömbművelet során.
->
->Ha nem szeretne ilyen értesítéseket kapni, hagyja ezt a lehetőséget **Nem** értékre állítva.
->
->A csak tájékoztató jellegűnek ítélt értesítések **Normál** (zöld) kategóriájú üzenetként kerülnek elküldésre a *-ban megadott célokra.<a href="Settings/Notifications">Beállítások->Értesítési beállítások</a>*, bár a fontosabbak a **Figyelmeztetés** (narancssárga) vagy *Hiba** (piros) típusú értesítéseket fogják használni, ahol szükségesnek tűnik.
+> Értesítések engedélyezése a szüneteltetésekről és a folytatásokról az ütemezett lépésekben. Konfigurálja a szállítást a alatt <a href="/Settings/Notifications">Értesítési beállítások</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Ez sokkal gyorsabb lehet, mintha egy teljes paritásellenőrzést vagy olvasási
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Ha **Igen**-ra van állítva, akkor automatikusan elindítja a kiszolgáló szabályos leállítását, ha a tömbben vagy a készletekben bármely lemez eléri a meghatározott hőmérsékleti küszöböt.
-> A hőmérsékleteket a rendszer a **Kritikus** lemezhőmérséklet-szintekhez beállított küszöbértékekhez viszonyítja. Ha egy kritikus hőmérsékletet határoztak meg egy egyedi meghajtóhoz (a Fő lapon a meghajtóra kattintva érhető el), akkor ez az érték. Ha nem a globális beállítás (*<a href="Settings/DisplaySettings">Beállítások->Kijelző beállításai</a>) kerül felhasználásra.
+> Engedélyezze az automatikus szerverleállítást, amikor egy tömb- vagy készletmeghajtó eléri a kritikus hőmérsékletét, mínusz a konfigurált eltolás. Ellenőrizze az egyes meghajtók korlátait és a globális alapértelmezett értékeket <a href="/Settings/DisplaySettings">Megjelenítési beállítások</a>.
 >
->Ez az opció akkor aktiválódik, ha a rendszer hűtőrendszere valamilyen okból nem elegendő, vagy ha valamilyen módon meghibásodott. Az ötlet az, hogy rendesen le kell állítani, mielőtt a lemezek megsérülnének a túlmelegedés miatt. A kioldott leállítás funkcionálisan ugyanaz, mint a Leállítás gomb megnyomása esetén a főoldalon.UnraidGUI. Ha az értesítések engedélyezve vannak, akkor a rendszer küld egyet, hogy jelezze, hogy ez megtörtént.
+> A beépülő modul riasztást küld a leállítás előtt, és 30 másodperc elteltével újra ellenőrzi a hőmérsékletet és a beállításokat. A tömb következő indításakor a bővítmény naplózza az előző hőleállítást.
 >
->Amikor egy ilyen leállás után újraindul a szerver, akkor a tömb indításakor értesítést kap, hogy hőmérséklettel kapcsolatos leállás történt, ha nem tudta az okát.
->
->**FIGYELEM:** Ha a tömb leáll, miközben egy tömbművelet nem fejeződött be, akkor az alapértelmezettUnraidviselkedése az, hogy az eddigi fejlődés elveszett, és csak az elejéről lehet újraindítani.
->
->Ha engedélyezte az újraindítási opciót ebben a bővítményben *és* a leállítás egy szabályos leállítás), akkor a rendszer megpróbálja újraindítani a tömbműveletet arról a pontról, ahová korábban eljutott.
+> **Vigyázat**
+> A megszakított művelet előrehaladást veszíthet. Ha az újraindítás engedélyezve van, a beépülő modul megpróbálja újraindítani a megfelelő műveleteket a tiszta leállítás után.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Ha ezt az opciót **Igen**-ra állítja, akkor minden alkalommal értesítést kap, amikor a bővítmény szünetelteti vagy folytatja a tömbműveletet a meghajtók hőmérséklete miatt.<br>Ha nem szeretne ilyen értesítéseket kapni, hagyja ezt a lehetőséget **Nem** értékre állítva. Az értesítés **Megjegyzés** kategóriaüzenetként kerül elküldésre a * alatt megadott célpont(ok)nak.<a href="Settings/Notifications">Beállítások->Értesítési beállítások</a>*.
+> Ha ezt az opciót **Igen**-ra állítja, akkor minden alkalommal értesítést kap, amikor a bővítmény szünetelteti vagy folytatja a tömbműveletet a meghajtók hőmérséklete miatt.<br>Ha nem szeretne ilyen értesítéseket kapni, hagyja ezt a lehetőséget **Nem** értékre állítva. Az értesítés **Megjegyzés** kategóriaüzenetként kerül elküldésre a * alatt megadott célpont(ok)nak.<a href="/Settings/Notifications">Beállítások->Értesítési beállítások</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -629,7 +829,7 @@ exit code=kilépési kód
 finished=kész
 hr=hr
 manual=kézikönyvet
-min=min
+min=perc
 mover=mozgató
 no action taken as appears restart outstanding=nem történt semmilyen intézkedés, mivel az újraindítás folyamatban van
 no array operation in progress=nincs folyamatban tömbművelet
@@ -643,5 +843,4 @@ sec=mp
 sector=szektorban
 trigger unknown - assume manual=trigger ismeretlen – tegyük fel a kézikönyvet
 unknown=ismeretlen
-using scheduled mode of %s=ütemezett mód használatával%1$s
 where action is one of=ahol a cselekvés az egyik

@@ -13,13 +13,21 @@
  outside active period so needs pausing=... خارج از دوره فعال بنابراین نیاز به مکث دارد
  using =... با استفاده از
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=یک ورودی crontab باید دارای 5 مقدار جدا شده با فاصله باشد که دقیقه، ساعت، روز ماه، ماه، روز هفته را تعریف می کند.  برای دریافت جزئیات بیشتر در مورد فرمت های معتبر، روی پیوند crontab کلیک کنید.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=عدم تطابق به تنهایی نمی تواند دیسک معیوب را شناسایی کند. کابل، برق، پایداری حافظه و سلامت دیسک را بررسی کنید.
 Action=اقدام
 Active=فعال
+Advanced monitoring and fallback estimates=نظارت پیشرفته و برآوردهای بازگشتی
+After addressing the cause, run a full parity check to verify the array=پس از رسیدگی به علت، یک بررسی برابری کامل برای تأیید آرایه اجرا کنید.
 Aligned start sector=بخش شروع تراز شده
+Alignment group=گروه تراز
 All=همه
+All sizes=همه سایزها
 Analyze results from an array operation=نتایج حاصل از عملیات آرایه را تجزیه و تحلیل کنید
+Another array operation is running=عملیات آرایه دیگری در حال اجرا است
 Appears to be a %s array operation=به نظر می رسد یک%1$sعملیات آرایه
-Apply=درخواست کنید
+Apply=اعمال
+Approximate estimate from same-size Unraid checks Correction mode unknown=تخمین تقریبی از همان اندازه Unraid چک ها حالت تصحیح ناشناخته
+Array coverage=پوشش آرایه
 Array has just been started=آرایه به تازگی شروع شده است
 Array is being started=آرایه در حال شروع است
 Array must be started to use this assistant=برای استفاده از این دستیار باید آرایه شروع شود
@@ -28,48 +36,86 @@ Array operation completed=عملیات آرایه تکمیل شد
 Array operation not resumed - outside increment window=عملیات آرایه از سر گرفته نشد - پنجره افزایشی بیرونی
 Array operation restarted=عملیات آرایه دوباره شروع شد
 Array operation will not be restarted=عملیات آرایه مجدداً راه اندازی نمی شود
+Array sector map=نقشه سکتور آرایه
 Array shutdown=خاموش شدن آرایه
 Array size is not available=اندازه آرایه در دسترس نیست
+Array state unavailable=وضعیت آرایه در دسترس نیست
+Array status=وضعیت آرایه
 Array stopping=توقف آرایه
 Array stopping while %s was in progress %s=آرایه در حالی که متوقف می شود%1$sدر حال انجام بود%2$s
 Array stopping Restart will be attempted on next array start=توقف آرایه: راه اندازی مجدد در شروع بعدی آرایه انجام خواهد شد
 Ascending=صعودی
+Assistant email events are independent of regular reports All are off by default=رویدادهای ایمیل دستیار مستقل از گزارش‌های معمولی هستند. همه به طور پیش فرض خاموش هستند.
+Assistant history is unavailable=سابقه دستیار در دسترس نیست
+At each increment pause=در هر توقف موقت
+Attach Assistant PDF=PDF Assistant را ضمیمه کنید
 Automatic=خودکار
 Automatic parity check pause not configured=مکث خودکار بررسی برابری پیکربندی نشده است
+Automatic stop unconfirmed=توقف خودکار تأیید نشده است
+Automatic stop unconfirmed Check the operation on Main=توقف خودکار تأیید نشده است. عملکرد Main را بررسی کنید.
 Average Speed=سرعت متوسط
 Average increments=افزایش متوسط
 Average parity check speed=میانگین سرعت بررسی برابری
 Average runtime=میانگین زمان اجرا
+Awaiting operation confirmation=در انتظار تایید عملیات
 Background activity %s=فعالیت پیشینه:%1$s
 Basic=اساسی
 Before you can set this option to Yes you must first have enabled system notifications=قبل از اینکه بتوانید این گزینه را روی بله تنظیم کنید، ابتدا باید اعلان های سیستم را فعال کرده باشید.
+Block size=اندازه بلوک
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=بلوک ها بخش های منطقی 512 بایتی را نشان می دهند. نقشه نمی تواند سلامت دیسک را تعیین کند.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=هر دو انحراف باید کمتر از کمترین حد اخطار دیسک آرایه فعال باشند (%1$s °C).
+Byte offset=بایت افست
+Cancel=لغو کنید
 Cancel a running parity check=لغو بررسی برابری در حال اجرا
 Cancel request=لغو درخواست
 Canceled=لغو شد
+Canceled Full coverage was not confirmed=لغو شد. پوشش کامل تایید نشد.
 Chart metric=متریک نمودار
-Check=بررسی کنید
-Choose a start point and a larger end point within the disk=یک نقطه شروع و یک نقطه پایان بزرگتر را در دیسک انتخاب کنید
+Check preview=پیش نمایش را بررسی کنید
+Check running Plus could not initialize tracking=بررسی در حال اجراست. Plus نتوانست پیگیری پیشرفت را آغاز کند.
+Check start unconfirmed Verify array status before retrying=شروع بررسی تأیید نشد. پیش از تلاش دوباره وضعیت آرایه را بررسی کنید.
+Check the pause in Unraid before resuming manually=مکث را بررسی کنید Unraid قبل از شروع مجدد به صورت دستی
+Check the report options, alias and HTTPS address=گزینه های گزارش، نام مستعار و آدرس HTTPS را بررسی کنید.
+Check the server, port, email addresses and login details=سرور، پورت، آدرس ایمیل و جزئیات ورود را بررسی کنید.
+Checkable capacity=ظرفیت قابل بررسی
+Checks used=بررسی‌های استفاده‌شده
 Choose sectors or percentages=بخش ها یا درصدها را انتخاب کنید
 Choose whether to write corrections=انتخاب کنید که آیا اصلاحات بنویسید یا خیر
+Clear Assistant history=پاک کردن تاریخچه دستیار
+Clear selection=پاک کردن انتخاب
 Click to show Array Operations history=برای نمایش تاریخچه عملیات آرایه کلیک کنید
 Click to show Parity check entries from syslog=برای نمایش ورودی های بررسی برابری از syslog کلیک کنید
+Close=بستن
 Command Line was=خط فرمان بود
+Compare similar checks=چک های مشابه را مقایسه کنید
 Completed=تکمیل شد
 Completed full parity checks only Missing values are excluded from averages=فقط بررسی های کامل برابری کامل شده است. مقادیر از دست رفته از میانگین ها حذف می شوند.
 Completed partial check %s=بررسی جزئی کامل شده (%1$s)
 Completed with errors=با خطا تکمیل شد
 Configuration=پیکربندی
-Correcting=تصحیح
+Configured=پیکربندی شده است
+Connection security=امنیت اتصال
+Copied=کپی شده است
+Copy sector=بخش کپی
+Corrected=تصحیح شد
+Correcting=با اصلاح
 Correction mode=حالت تصحیح
+Current restrictions=محدودیت های فعلی
 Custom=سفارشی
 Custom Pause and Resume schedules must never occur in the same minute=برنامه‌های مکث و ازسرگیری سفارشی هرگز نباید در یک دقیقه انجام شوند.
+Custom alias=نام مستعار سفارشی
 Daily=روزانه
+Data drives=درایوهای داده
 Data-Rebuild=داده-بازسازی
 Date=تاریخ
 Debug=اشکال زدایی
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=حالت اشکال زدایی در نظر گرفته شده است تا به کاربران احساس کنند که چه زمانی افزونه فعال است. حالت اشکال زدایی می تواند ورودی های گزارش اضافی مکرر را در فایل syslog ایجاد کند، بنابراین اگر به این اطلاعات علاقه ندارید، حالت اشکال زدایی را فعال نگذارید.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=حالت اشکال زدایی تصمیمات اضافی را در مقصد گزارش انتخاب شده ثبت می کند. پس از عیب یابی به Basic برگردید.
 Defaults=پیش فرض ها
+Delete all saved Assistant results=همه نتایج ذخیره شده «دستیار» حذف شود؟
+Delete result=حذف نتیجه
+Delete this Assistant result=این نتیجه دستیار حذف شود؟
 Descending=نزولی
+Detailed=به تفصیل
 Detected a change to the disk configuration=تغییری در پیکربندی دیسک شناسایی شد
 Detected disk configuration reset=بازنشانی پیکربندی دیسک شناسایی شد
 Detected shutdown that was due to following drives reaching critical temperature=تشخیص خاموشی که به دلیل رسیدن درایوهای بعدی به دمای بحرانی بود
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=آیا واقعاً می خواهی
 Do you really want to pause Automatic checks=آیا واقعاً می خواهید بررسی های خودکار را متوقف کنید؟
 Do you really want to pause Clear operations=آیا واقعاً می خواهید عملیات Clear را متوقف کنید؟
 Done=انجام شد
+Download PDF=PDF را دانلود کنید
 Download support data=دانلود داده های پشتیبانی
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=روی بلوک‌ها بکشید، یک مرز را جابه‌جا کنید یا از کلیدهای Shift و جهت‌نما استفاده کنید. Prepare range حاشیه اطراف بلوک بازرسی شده را اضافه می کند. ویرایش نقشه اصلاحات را خاموش می کند.
 Drives been above resume temperature threshold for %s minutes=درایوها بالاتر از آستانه دمای از سرگیری بودند%1$sدقیقه
 Drives cooled down=درایوها خنک شدند
 ERROR=خطا
+Each login field is limited to 512 UTF-8 bytes=هر فیلد ورود به سیستم محدود به 512 UTF-8 بایت است.
 Elapsed Time=زمان سپری شده
+Email=ایمیل
+Email format=فرمت ایمیل
+Email reports=گزارش های ایمیل
+Email request failed Check the SMTP settings and your web session=درخواست ایمیل ناموفق بود. تنظیمات SMTP و جلسه وب خود را بررسی کنید.
+Email settings are busy Try again shortly=تنظیمات ایمیل مشغول هستند. به زودی دوباره امتحان کنید.
+Email settings changed Reload the page before continuing=تنظیمات ایمیل تغییر کرد. قبل از ادامه صفحه را دوباره بارگیری کنید.
+Email settings removed=تنظیمات ایمیل حذف شد.
+Email settings saved=تنظیمات ایمیل ذخیره شد.
 End date=تاریخ پایان
 End date must be on or after the start date=تاریخ پایان باید در تاریخ شروع یا بعد از آن باشد.
 End point for check=نقطه پایان برای بررسی
+Endpoint watch=ساعت پایانی
+Enter a decimal capacity within the array using a decimal point=با استفاده از نقطه اعشار، ظرفیت اعشاری را در آرایه وارد کنید.
 Error=خطا
 Error in custom entry=خطا در ورود سفارشی
 Errors=خطاها
+Errors were reported Review disk health and the operation history=خطاها گزارش شد. بررسی سلامت دیسک و تاریخچه عملیات.
+Estimated active time=زمان فعال تخمینی
+Estimated active time left=زمان تخمینی باقی مانده فعال
+Estimated finish if uninterrupted=پایان تخمینی در صورت عدم وقفه
+Estimated time to stop=زمان تخمینی برای توقف
+Estimated windows left=پنجره های تخمینی باقی مانده است
+Estimates assume one sampling interval Native updates and stopping can take longer=برآوردها یک فاصله نمونه گیری را فرض می کنند. به‌روزرسانی‌های بومی و توقف ممکن است بیشتر طول بکشد.
+Expand map=بزرگ کردن نقشه
 Export all as CSV=همه را به صورت CSV صادر کنید
 Export matches as CSV=موارد منطبق را به عنوان CSV صادر کنید
 Export record as JSON=صادرات رکورد به عنوان JSON
+Extended range=محدودهٔ بررسی بزرگ
 Failed=شکست خورد
+Fallback monitor=مانیتور بازگشتی
+Fewer than three comparable checks=کمتر از سه چک قابل مقایسه
 Filters=فیلترها
+Finish estimates=تخمین ها را تمام کنید
+Fit selection=نمایش کل محدودهٔ انتخابی
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=گزارش فلش باعث افزایش نوشتن در درایو فلش می شود. بعلاوه گزارش جاری و یک گزارش چرخش شده را نگه می دارد. فقط در هنگام جمع‌آوری عیب‌یابی از گزارش فلش استفاده کنید.
 Flash only=فقط فلش
 Following drives overheated=درایوهای زیر بیش از حد گرم شدند
 Friday=جمعه
+Full array=کل آرایه
+Full checks with matching size and correction mode Layout unknown=بررسی کامل با اندازه و حالت تصحیح مطابق. چیدمان ناشناخته
+Full checks with matching size, layout and correction mode=بررسی کامل با اندازه، طرح و حالت تصحیح مطابقت
 High disk temperatures can shutdown server=دمای بالای دیسک می تواند سرور را خاموش کند
+Historical log entries=ورودی های ثبت تاریخی
+Historical speed=سرعت تاریخی
 History=تاریخچه
+How this estimate was calculated=این برآورد چگونه محاسبه شد
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=اگر ناظر نقطه پایانی در دسترس نباشد، مانیتور برنامه ریزی شده پیشرفت را بررسی می کند. وضعیت زنده نشان می دهد که کدام روش در حال استفاده است.
 Inactive time=زمان غیر فعال
 Incompatible options=گزینه های ناسازگار
 Inconsisten state information - Restart requested but no progress file=اطلاعات وضعیت ناسازگار - راه اندازی مجدد درخواست شده است اما فایل پیشرفت وجود ندارد
+Incorrect=نادرست است
+Increment details=جزئیات افزایشی
 Increment frequency=فرکانس افزایشی
 Increment pause time=افزایش زمان مکث
+Increment paused=توقف موقت مرحله
 Increment resume time=افزایش زمان از سرگیری
 Increment window=پنجره افزایشی
 Increments=افزایش ها
 Interrupted=قطع شد
+Interrupted or canceled checks=چک های قطع یا لغو شده
 Invalid check range=محدوده بررسی نامعتبر است
 Invalid schedule=برنامه زمانی نامعتبر است
 Invalid timestamp=مهر زمانی نامعتبر است
+Jump to sector=پرش به بخش
 Last 12 months=12 ماه گذشته
 Last 30 days=30 روز گذشته
 Last 6 months=6 ماه گذشته
@@ -126,23 +210,35 @@ Last observed sector=آخرین بخش مشاهده شده
 Last passed parity check=آخرین بررسی برابری تصویب شد
 Last restart=آخرین راه اندازی مجدد
 Latest change=آخرین تغییر
+Leave blank to keep the saved password=برای حفظ رمز عبور ذخیره شده خالی بگذارید
 Legacy=قالب قدیمی
 Legacy records included=سوابق قدیمی موجود
 Loading schedule preview=در حال بارگیری پیش نمایش برنامه
+Mail delivery is unavailable Check PHP and curl on the server=ارسال ایمیل ممکن نیست. PHP و curl را روی سرور بررسی کنید.
 Malformed record=رکورد نادرست
 Manual=دستی
 Manual pause=مکث دستی
 Manually paused=به صورت دستی مکث شد
 Manually resumed=به صورت دستی از سر گرفته شد
+Margin on each side=حاشیه در هر طرف
+Mark Unraid version changes=نمایش تغییرات نسخهٔ Unraid
 Measurements=اندازه گیری ها
+Median speed=سرعت متوسط
 Method used to specify start and stop points=روشی که برای تعیین نقاط شروع و توقف استفاده می شود
+Missing readings=خواندن های از دست رفته
 Monday=دوشنبه
+Monitor interval=فاصله نظارت
 Multiple increments=افزایش چندگانه
 Native array state unavailable=وضعیت آرایه بومی در دسترس نیست
+Native check command failed=دستور چک بومی ناموفق بود
 Native command did not reach the requested state=فرمان بومی به حالت درخواستی نرسید
 Native start accepted, awaiting confirmation=شروع بومی پذیرفته شد، در انتظار تایید
 Native status=وضعیت بومی
+Nearby sectors up to 128 MiB apart are grouped together=بخش های نزدیک تا 128 مگابایت از هم جدا شده اند.
+Newest first=اول جدیدترین
 Next=بعدی
+Next eligible window=پنجره واجد شرایط بعدی
+Next reported sector=بخش گزارش بعدی
 Next scheduled window=پنجره برنامه ریزی شده بعدی
 No.=خیر
 No Parity disk present=دیسک برابری وجود ندارد
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=هیچ عملی�
 No array operation in progress but restart information saved=هیچ عملیات آرایه ای در حال انجام نیست اما اطلاعات راه اندازی مجدد ذخیره شده است
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=هیچ بررسی انجام نمی شود تا ببیند آیا در زمان اتمام عملیات آرایه، فعالیت دیگری در سرور در حال اجرا است یا خیر. به عنوان یک اقدام ایمنی، اگر این گزینه را در حالی که یک عملیات آرایه در حال اجرا است خاموش کنید، خاموش شدن متوقف خواهد شد.
 No comparable checks=بدون چک قابل مقایسه
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=هیچ بررسی برابری کامل سازگاری یافت نشد. تاریخچه نیاز به بررسی موفقیت آمیز با اندازه و زمان اجرا ثبت شده دارد.
 No confirmed Plus stop=توقف پلاس تایید شده وجود ندارد
 No matching history rows=هیچ ردیف تاریخ منطبقی وجود ندارد
+No matching sectors=هیچ بخش منطبقی وجود ندارد
 No parity check entries found in syslog=هیچ ورودی بررسی برابری در syslog یافت نشد
 No parity check history present=سابقه بررسی برابری وجود ندارد
 No parity present, so no automatic parity check=هیچ برابری وجود ندارد، بنابراین بررسی برابری خودکار وجود ندارد
 No restart information present=هیچ اطلاعات راه اندازی مجدد وجود ندارد
+No saved Assistant checks=هیچ بررسی دستیار ذخیره شده ای وجود ندارد
 No upcoming schedule edges=هیچ حاشیه برنامه آینده وجود ندارد
-Non-Correcting=غیر اصلاحی
+Non-Correcting=بدون اصلاح
+Non-correcting check Review disk health and parity history before deciding on a correcting check=چک غیر اصلاحی قبل از تصمیم گیری در مورد بررسی تصحیح، سلامت دیسک و تاریخچه برابری را بررسی کنید.
 Not allowed as %s already running=مجاز نیست به عنوان%1$sدر حال حاضر در حال اجرا
 Not automatic check %s=بررسی خودکار نیست (%1$s)
 Not recorded=ثبت نشده است
 Notifications not enabled=اعلان ها فعال نیست
+Observed coverage=پوشش مشاهده شده
+Observed overrun=سکتورهای اضافی بررسی‌شده
+Observed traversal=پیمایش مشاهده شده
 Observed wait times=زمان انتظار مشاهده شده
+Observed waits may overlap=انتظارهای مشاهده شده ممکن است همپوشانی داشته باشند
+Occurrences=رخدادها
+Off.=خاموش
+Oldest first=اول قدیمی ترین
+On completion=در حال تکمیل
+On completion and at each increment pause=هنگام پایان و در هر توقف موقت
 Only able to start a Read-Check as no parity drive present=فقط می توان یک Read-Check را شروع کرد زیرا درایو برابری وجود ندارد
 Only able to start a Read-Check due to number of disabled drives=فقط به دلیل تعداد درایوهای غیرفعال شده، می توان یک Read-Check را شروع کرد
+Only recent entries are shown=فقط ورودی های اخیر نشان داده می شود
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=فقط جزئیات ضبط شده نشان داده می شود. برنامه فعلی نمی تواند به ما بگوید که یک عملیات قبلی چگونه شروع شده است.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=فقط گزارش سیستم فعلی جستجو می شود. راه‌اندازی مجدد یا چرخش گزارش می‌تواند ورودی‌های قدیمی‌تر را حذف کند. خطاهای مکرر مستلزم بررسی بیشتر است.
+Open Unraid=باز کنید Unraid
+Operation details=جزئیات عملیات
+Operation insights=بینش عملیات
 Operations=عملیات
 Option not currently recognized=گزینه در حال حاضر شناسایی نشده است
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=اختیاری. یک نام میزبان و یک پورت اختیاری یک پیوند Scheduler را به ایمیل خروجی اضافه می کند. برای خصوصی نگه داشتن آدرس، آن را خالی بگذارید.
 Outcome=نتیجه
+Outside selection=انتخاب بیرونی
 Outside the increment window=خارج از پنجره افزایشی
 Outside time slot for running operation type=شکاف زمانی خارج از نوع عملیات در حال اجرا
 PAUSED=مکث شد
+PDF attachment=پیوست PDF
+PDF technical notes=نکات فنی PDF
+PDF temperatures by drive slot=درجه حرارت PDF بر اساس اسلات درایو
 Parity Check=بررسی برابری
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plusچوب بری
 Parity Check Tuning Plus status=Parity Check Tuning Plus وضعیت
 Parity Operation History=تاریخچه عملیات برابری
 Parity Sync Data Rebuild=همگام سازی برابری / بازسازی داده ها
+Parity check entries from syslog=ورودی های بررسی برابری از syslog
 Parity check trends=روند بررسی برابری
+Parity disk=دیسک برابری
+Parity disks=دیسک های برابری
+Parity drives=برابری درایوها
 Parity-Check=برابری-بررسی
 Parity-Sync=برابری-همگام سازی
 Partial=جزئی
 Partial check=بررسی جزئی
 Partial check not started=بررسی جزئی شروع نشده است
+Partial checks completed=بررسی های جزئی تکمیل شد
+Partial checks with errors=بررسی های جزئی با خطا
 Partial parity check %s=بررسی برابری جزئی (%1$s)
+Partly selected=تا حدی انتخاب شده است
+Partly traversed=تا حدی پیموده شده است
 Passed=گذشت
+Password or app password=رمز عبور یا رمز برنامه
 Pause=مکث کنید
 Pause %s=مکث کنید%1$s
 Pause a running array operation=توقف عملیات آرایه در حال اجرا
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=توقف موقت عملیات پاک کردن دیسک، زمان قبل از افزودن موفقیت آمیز دیسک به آرایه و آماده شدن برای قالب بندی و سپس استفاده برای ذخیره سازی داده ها را افزایش می دهد.  در اکثر سیستم‌ها، عملیات پاک کردن دیسک تأثیر منفی بر عملکرد ندارد، بنابراین معمولاً این گزینه غیرفعال می‌شود.
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=توقف عملیاتی که در حال ایجاد برابری یا بازسازی یک دیسک ناموفق است سطحی از خطر را به همراه دارد زیرا آرایه شما تا زمانی که این عملیات با موفقیت کامل نشود، به حالت محافظت شده بر نمی گردد.   فقط در صورتی این گزینه را فعال کنید که این عملیات بر استفاده از سیستم تأثیر منفی می‌گذارد و نگران زمان اضافی نیستید که سیستم یک بار دیگر در حالت محافظت شده قرار می‌گیرد.
 Pausing automatic parity check=توقف بررسی توازن خودکار
+Peak temperature=اوج دما
 Percentage=درصد
 Percentage endpoints must be between 0 and 100=نقاط پایانی درصد باید بین 0 تا 100 باشد
 Period=دوره
 Plus increments are disabled=افزایش اضافه غیرفعال است
 Plus operation types=انواع عملیات پلاس
 Plus stop confirmed=توقف پلاس تایید شد
+Port=بندر
+Position=موقعیت
+Possible overrun=حجم احتمالی داده‌های اضافی
+Possible total scanned=حجم کل تخمینی داده‌های بررسی‌شده
+Prepare range=محدوده را آماده کنید
+Prepares a new range with corrections off Review it before starting=محدوده جدیدی را با اصلاحات خاموش آماده می کند. قبل از شروع آن را مرور کنید.
+Presets use your start point and turn corrections off Only ranges that fit are available=تنظیمات از پیش تعیین شده از نقطه شروع شما استفاده می کنند و اصلاحات را خاموش می کنند. فقط محدوده های مناسب موجود است.
+Preview email and PDF=پیش نمایش ایمیل و PDF
+Preview ready No email was sent=پیش نمایش آماده است. ایمیلی ارسال نشد.
+Preview report=پیش نمایش گزارش
 Preview schedule=برنامه پیش نمایش
 Preview support data=پیش نمایش داده های پشتیبانی
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=پیش نمایش از گزینه های فعلی بدون ارسال یا ذخیره استفاده می کند. ارسال از گیرنده ذخیره شده و آخرین عملیات تکمیل شده استفاده می کند.
 Previous=قبلی
+Previous Assistant checks=دستیار قبلی چک می کند
+Previous checks=چک های قبلی
+Previous comparable check=چک قابل مقایسه قبلی
+Previous reported sector=بخش گزارش شده قبلی
+Progress=پیشرفت
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=پیشرفت به صورت دوره ای نمونه برداری می شود. یک چک کوتاه می تواند هدف خود را بین نمونه ها عبور دهد. برآورد از بررسی‌های تکمیل‌شده مشابه استفاده می‌کند و مکث‌ها و تأخیرهای توقف را حذف نمی‌کند.
 Range=محدوده
+Range from start point=محدوده از نقطه شروع
+Raw entries=ورودی های خام
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=در صورت تغییر سرور، پورت، امنیت یا نام کاربری رمز عبور را دوباره وارد کنید. هر دو فیلد ورود را برای یک رله بدون احراز هویت خالی بگذارید.
 Read Check=چک را بخوانید
 Read-Check=خواندن-بررسی
+Ready=آماده است
+Recent increments=افزایش های اخیر
+Recipient email=ایمیل گیرنده
+Recommended range=محدوده توصیه شده
 Records loaded=سوابق بارگیری شد
 Records skipped=رکوردها نادیده گرفته شدند
+Refresh=تازه کردن
+Remaining data=داده های باقی مانده
+Remove email settings=تنظیمات ایمیل را حذف کنید
+Remove the SMTP configuration and saved password=پیکربندی SMTP و رمز عبور ذخیره شده حذف شود؟
+Repeat range=محدوده تکرار
+Repeated temperature pauses were observed Review cooling and the configured limits=مکث های مکرر دما مشاهده شد. خنک کننده و محدودیت های پیکربندی شده را مرور کنید.
+Report identification=شناسایی را گزارش کنید
+Report options=گزینه های گزارش
+Report preview=پیش‌نمایش گزارش
+Reported sectors in range=بخش های گزارش شده در محدوده
+Request failed Reload the page and try again=درخواست ناموفق بود. صفحه را دوباره بارگیری کنید و دوباره امتحان کنید.
 Requested end sector=بخش پایانی درخواستی
+Requested size=اندازه درخواستی
+Requested start sector=درخواست بخش شروع
 Requires Unraid 6103 or later=نیاز داردUnraid6.10.3 یا بالاتر
 Reset filters=بازنشانی فیلترها
 Reset settings to defaults=تنظیمات را به حالت پیش فرض بازنشانی کنید
+Reset view=بازنشانی نمای
 Restart pending=راه اندازی مجدد در انتظار
 Restart requested - but appears to not be happening=راه‌اندازی مجدد درخواست شد - اما به نظر می‌رسد انجام نمی‌شود
 Restart will not be attempted=راه اندازی مجدد انجام نخواهد شد
 Restarted but prior pause could not be restored=دوباره راه اندازی شد اما مکث قبلی بازیابی نشد
-Resume=رزومه
-Resume %s=رزومه%1$s
+Resume=ادامه
+Resume %s=ادامه %1$s
 Resume a paused array operation=عملیات آرایه متوقف شده را از سر بگیرید
 Resume an array operation at=از سرگیری عملیات آرایه در
 Resume array operations on next array start=از سرگیری عملیات آرایه در شروع آرایه بعدی
+Resume depends on the schedule and all active restrictions clearing=رزومه به برنامه زمانبندی و پاکسازی تمام محدودیت های فعال بستگی دارد.
 Resumed=از سر گرفته شد
+Review the result in Unraid Main and History=نتیجه را در Unraid اصلی و تاریخچه.
 Rows per page=ردیف در هر صفحه
+Running · Automatic stop armed=در حال اجرا · توقف خودکار مسلح
 Runtime=زمان اجرا
+SMTP authentication failed Check the username and app password=احراز هویت SMTP ناموفق بود. نام کاربری و رمز عبور برنامه را بررسی کنید.
+SMTP server=سرور SMTP
+SMTP server accepted the report=سرور SMTP گزارش را پذیرفت.
+SMTP server accepted the test email Check your inbox and PDF attachment=سرور SMTP ایمیل آزمایشی را پذیرفت. صندوق ورودی و پیوست PDF خود را بررسی کنید.
+Sample data=داده های نمونه
+Sample data only No array operation was started=فقط داده های نمونه هیچ عملیات آرایه ای شروع نشد.
 Saturday=شنبه
+Save changes before testing=قبل از تست تغییرات را ذخیره کنید.
+Save email settings=تنظیمات ایمیل را ذخیره کنید
+Save email settings before sending a test The PDF attachment is optional=تنظیمات ایمیل را قبل از ارسال تست ذخیره کنید. پیوست PDF اختیاری است.
+Saving results=ذخیره نتایج
 Schedule preview unavailable=پیش‌نمایش زمان‌بندی در دسترس نیست
 Scheduled=برنامه ریزی شده است
+Search entries=جستجوی ورودی ها
 Search operations=جستجو در عملیات
 Sector Numbers=اعداد بخش
 Sector endpoints must be whole numbers within the disk=نقاط پایانی بخش باید اعداد کامل در داخل دیسک باشند
+Sector number=شماره بخش
 Sectors=بخش ها
+Sectors per block=بخش ها در هر بلوک
+Select group=گروه را انتخاب کنید
+Select visible=قابل مشاهده را انتخاب کنید
+Selected sectors=بخش های انتخاب شده
+Send last completed report=ارسال آخرین گزارش تکمیل شده
 Send notification=ارسال اطلاعیه
 Send notifications for Pause or Resume of increments=اعلان‌هایی را برای توقف یا ازسرگیری افزایش‌ها ارسال کنید
 Send notifications for mover or backup running=ارسال اعلان‌ها برای اجرای حرکت یا پشتیبان
 Send notifications for mover running=ارسال اعلان برای حرکت در حال اجرا
 Send notifications for temperature related Pause or Resume=اعلان‌هایی را برای مکث یا ازسرگیری مربوط به دما ارسال کنید
+Send reports=ارسال گزارش
+Send test email=ارسال ایمیل آزمایشی
+Send the last completed report to the saved recipient=آخرین گزارش تکمیل شده برای گیرنده ذخیره شده ارسال شود؟
+Sender email=ایمیل فرستنده
 Server time=زمان سرور
 Server will be shutdown when array operation completes=سرور با اتمام عملیات آرایه خاموش می شود
+Set end=پایان را تنظیم کنید
+Set start=شروع را تنظیم کنید
 Settings could not be activated Check the current schedule and system log=تنظیمات را نمی توان فعال کرد. برنامه جاری و گزارش سیستم را بررسی کنید.
 Settings reset to default values=تنظیمات به مقادیر پیش فرض بازنشانی می شود
 Settings saved and schedule activated=تنظیمات ذخیره شد و برنامه زمانی فعال شد
+Short range=محدودهٔ بررسی کوچک
 Show Sector Numbers=نمایش اعداد بخش
 Show the status of a running parity check=نمایش وضعیت یک بررسی برابری در حال اجرا
 Shutdown aborted=خاموشی لغو شد
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=مشکلی 
 Sort by=مرتب سازی بر اساس
 Sort order=ترتیب مرتب سازی
 Speed=سرعت
+Speed change=تغییر سرعت
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=سرعت کمتر از میانگین اخیر است. در صورت تداوم این وضعیت، فعالیت همزمان، خنک کردن و سلامت رانندگی را مرور کنید.
 Start a correcting parity check=یک بررسی برابری اصلاحی را شروع کنید
 Start a non-correcting parity check=یک بررسی برابری غیر اصلاحی را شروع کنید
 Start a parity check with scheduled settings=یک بررسی برابری با تنظیمات زمان‌بندی شده شروع کنید
 Start a partial parity check=یک بررسی برابری جزئی را شروع کنید
+Start alignment=هم‌ترازی سکتور آغازین
+Start confirmed=شروع تایید شد
+Start correcting check=شروع بررسی توازن با اصلاح
 Start date=تاریخ شروع
+Start partial check=شروع بررسی جزئی
 Start point for check=نقطه شروع برای بررسی
 Start the array=آرایه را شروع کنید
 Start the array and wait for other array operations to finish=آرایه را راه اندازی کنید و منتظر بمانید تا سایر عملیات آرایه به پایان برسد
+Start unconfirmed Check array status before retrying=شروع تایید نشده قبل از تلاش مجدد وضعیت آرایه را بررسی کنید.
+Start with a non-correcting check Enable corrections only when you intend to update parity=با چک غیر اصلاحی شروع کنید. فقط زمانی که قصد به‌روزرسانی برابری را دارید، اصلاحات را فعال کنید.
 Starting Shutdown=شروع خاموش شدن
 Status=وضعیت
+Stop failed Plus will retry while ownership is verified=توقف ناموفق بود. Plus تا زمانی که مالکیت تأیید شده باشد، دوباره امتحان خواهد کرد.
+Stop requested Waiting for native confirmation=توقف درخواست شده است. در انتظار تایید بومی
 Stop the array=آرایه را متوقف کنید
 Successful=موفق
+Summary=خلاصه
 Sunday=یکشنبه
 Syslog and Flash=Syslog و Flash
+Syslog is unavailable=Syslog در دسترس نیست
 Syslog only=فقط Syslog
 System crashed=سیستم از کار افتاد
+TLS verification failed Check the server name, certificate and port=تأیید TLS انجام نشد. نام سرور، گواهی و پورت را بررسی کنید.
+Target reached Waiting for the monitor=به هدف رسید. منتظر مانیتور
+Technical sector information=اطلاعات بخش فنی
 Temperature=دما
 Temperature Pause and Resume=مکث و از سرگیری دما؟
+Temperature summary=خلاصه دما
+Test report=گزارش تست
 Testing=تست کردن
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=حالت آزمایش معمولاً فقط توسط نویسنده افزونه یا هنگام جمع‌آوری شواهدی مبنی بر وجود اشکال مشکوک در افزونه استفاده می‌شود. حالت تست بسیار پرمخاطب است و ورودی های گزارش اضافی زیادی ایجاد می کند، بنابراین نمی خواهید آن را فعال کنید مگر اینکه واقعاً ضروری باشد.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=حالت تست، ورودی های گزارش دقیق و مکرر را ایجاد می کند. فقط هنگام بررسی یک مشکل از آن استفاده کنید.
 The Pause and Resume times cannot be identical=زمان مکث و از سرگیری نمی تواند یکسان باشد.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=زمان‌های مکث و از سرگیری، بیش از 12 ساعت طول می‌کشد که غیرعادی است.  آیا مطمئن هستید که اینها راه درستی هستند؟
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=مقدار Resume باید بزرگتر از Pause باشد تا Pause و Resume مربوط به گرما به درستی کار کنند زیرا هر دو از مقدار هشدار دمای دیسک در هنگام محاسبه دمای مورد نظر کم می شوند.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=راUnraidاگر می‌خواهید از آن استفاده کنید، تنظیم بررسی برابری تجمعی باید روی No تنظیم شودParity Check Tuning Plusافزونه ای برای اجرای عملیات آرایه به صورت تدریجی
+The attached PDF contains the technical report=فایل پی دی اف پیوست شامل گزارش فنی می باشد.
+The check may continue beyond the requested end before Plus can stop it=قبل از اینکه پلاس بتواند آن را متوقف کند، بررسی ممکن است فراتر از پایان درخواستی ادامه یابد.
 The end point must be larger than the start=نقطه پایان باید بزرگتر از نقطه شروع باشد
 The following are also available for testing purposes only=موارد زیر نیز فقط برای اهداف آزمایشی در دسترس هستند
+The map covers the aligned range The last block may be smaller=نقشه محدوده تراز شده را پوشش می دهد. آخرین بلوک ممکن است کوچکتر باشد.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=سرعت متوسط از بررسی‌های کامل شده استفاده می‌کند. هر سرعت اندازه آرایه ثبت شده تقسیم بر زمان فعال است.
+The operation failed Review the native status and Unraid system log=عملیات شکست خورد. بررسی وضعیت بومی و Unraid گزارش سیستم
+The operation finished without reported errors=عملیات بدون گزارش خطا به پایان رسید.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=مقداری که مشخص کرده‌اید به‌طور غیرعادی بزرگ به نظر می‌رسد، زیرا یک مقدار مطلق نیست، اما نسبت به مقدار مشخص‌شده برای سطح هشدار دما درایوها درUnraidسطح
+Thermal pauses=مکث های حرارتی
+This check writes parity corrections and may continue past the requested end=این چک اصلاحات برابری را می نویسد و ممکن است پس از پایان درخواستی ادامه یابد.
+This increment has paused The operation is incomplete=مرحلهٔ فعلی موقتاً متوقف شده است. عملیات هنوز به پایان نرسیده است.
 This might affect array integrity=این ممکن است بر یکپارچگی آرایه تأثیر بگذارد
+This range is shorter than the fallback monitor interval Check the live monitoring status=این محدوده کوتاهتر از فاصله زمانی مانیتور برگشتی است. وضعیت نظارت زنده را بررسی کنید.
+This range may finish between one-second observations The check may continue past your target=این محدوده ممکن است بین مشاهدات یک ثانیه ای تمام شود. بررسی ممکن است از هدف شما گذشته باشد.
+This report is unavailable or changed Reload History and try again=این گزارش در دسترس نیست یا تغییر کرده است. تاریخچه را دوباره بارگیری کنید و دوباره امتحان کنید.
 Thursday=پنج شنبه
 Tidy shutdown file not present in %s event=فایل خاموش کردن مرتب وجود ندارد%1$sرویداد
+Time breakdown=تقسیم‌بندی زمان
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=زمان ها شامل تاخیر نمونه گیری احتمالی است. داده های اضافی برای یک بازه زمانی تخمین زده می شود که با ظرفیت باقی مانده محدود می شود. به‌روزرسانی‌های داخلی و تأخیرهای توقف ممکن است بیشتر طول بکشد.
 Trigger=ماشه
+Troubleshooting and help=عیب یابی و کمک
 Tuesday=سه شنبه
+Unable to save email settings Check the boot device=تنظیمات ایمیل ذخیره نشد. دستگاه بوت را بررسی کنید.
 Unable to stop array=متوقف کردن آرایه ممکن نیست
 Unavailable=در دسترس نیست
 Unclean shutdown detected=خاموشی ناپاک شناسایی شد
+Under 1 second=زیر 1 ثانیه
 Unknown=ناشناس
 Unknown action %s=اقدام ناشناخته:%1$s
 Unknown size=اندازه نامشخص
+Unobserved=مشاهده نشده است
+Unraid HTTPS address=Unraid آدرس HTTPS
 Unraid cumulative scheduling controls increments=Unraid زمان‌بندی تجمعی افزایش‌ها را کنترل می‌کند
 Unraid scheduled check=Unraid چک برنامه ریزی شده
+Unraid server name=Unraid نام سرور
+Unraid version=نسخهٔ Unraid
 Unrecognized option=گزینه ناشناخته
 Unsupported format=قالب پشتیبانی نشده
 Unusually large value=ارزش غیر معمول بزرگ؟
+Up to 32 historical syslog sectors in the requested range=حداکثر 32 بخش ثبت سیستم تاریخی در محدوده درخواستی.
 Update cron table entries=ورودی های جدول cron را به روز کنید
 Updated cron settings are in %s=تنظیمات cron به‌روزرسانی شده است%1$s
 Usage=استفاده
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=در صورت وجود از رمز عبور برنامه استفاده کنید. اعتبارنامه ها در دستگاه بوت ذخیره می شوند. از بک آپ های فلش خود محافظت کنید.
 Use increments for %s %s=استفاده از افزایش برای%1$s %2$s
 Use increments for Clear operations=برای عملیات Clear از افزایش ها استفاده کنید
 Use increments for Parity Sync or Data Rebuild operations=از افزایش برای عملیات Parity Sync یا Data Rebuild استفاده کنید
+Use new default=از پیش فرض جدید استفاده کنید
+Use recommended range=از محدوده توصیه شده استفاده کنید
+Username=نام کاربری
+Using scheduled correction setting %s=استفاده از تنظیمات اصلاح برنامه ریزی شده: %1$s
 Version=نسخه
 Versions Unraid %s, Plugin %s=نسخه ها:Unraid %1$s، افزونه%2$s
+Very small range=برد خیلی کم
+Visible sectors=بخش های قابل مشاهده
+Wait durations=مدت زمان انتظار
 Wait times are estimates and can overlap=زمان‌های انتظار تخمینی هستند و می‌توانند همپوشانی داشته باشند.
 Waiting=در انتظار
 Waiting for=در انتظار
 Wednesday=چهارشنبه
 Weekly=هفتگی
+What does a parity error mean=خطای برابری به چه معناست؟
 Write Corrections to Parity=تصحیحات برابری را بنویسید
 Write current settings to syslog=تنظیمات فعلی را در syslog بنویسید
 Yes.=بله
+Your saved selection matches the old 100-sector default=انتخاب ذخیره شده شما با پیش فرض 100 بخش قدیمی مطابقت دارد.
+Zoom in=بزرگ‌نمایی
+Zoom out=کوچک‌نمایی
 :parityProblemsPlus_check_plug:
-> **Check** یک بررسی جزئی از بخش شروع تراز شده از طریق نقطه پایانی مشخص شده درخواست می کند. برای نوشتن اصلاحات برابری **Write Corrections** را روی **Yes** قرار دهید.
->
-> بعلاوه قبل از تصاحب مالکیت، شروع بومی را تأیید می کند و پیشرفت را در بازه زمانی مانیتور جزئی بررسی می کند. قبل از اینکه پلاس بتواند آن را متوقف کند، یک چک تأیید شده ممکن است از پایان درخواستی عبور کند.
+> Plus قبل از نظارت بر نقطه پایانی شروع بومی را تأیید می کند. در طول یک بررسی فعال، یک ناظر موقت در هر ثانیه پیشرفت را نشان می دهد. مانیتور جزئی معمولی امکان بازگشت مجدد و امتحان مجدد را فراهم می کند. ممکن است عملیات فراتر از هدف ادامه یابد.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=بله
 :end
 
 :parityProblemsPlus_end_plug:
-> جایی را که می‌خواهید چک به پایان برسد را انتخاب کنید. می توانید نقطه پایانی را به عنوان یک عدد بخش یا به عنوان درصدی از اندازه بزرگترین دیسک برابری مشخص کنید.
->
-> در عمل به دلایل فنی، بررسی ممکن است دیرتر از نقطه ای که شما مشخص کرده اید به پایان برسد، زیرا چک فقط یک بار در دقیقه انجام می شود تا ببیند آیا به نقطه پایان رسیده است یا خیر.
+> برای تعیین نقطه پایانی از یک مقدار بزرگتر استفاده کنید. عملیات ممکن است فراتر از این نقطه بین بررسی های پیشرفت ادامه یابد.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** بخشی از ** استParity Check Tuning Plus** افزونه.<p/>
-وضعیت فعلی **تجربی** است و همیشه این امکان وجود دارد که این دستیار در آینده حذف شود.
-**(بازخورد در مورد مفهوم اولیه و ایده های بهبود استقبال می شود)**.<p/>
-ایده این است که این دستیار می تواند پس از بررسی برابری یا بررسی خواندن مشکلاتی که گزارش کرده و جزئیات هر بخش مشکلی را در syslog ثبت کرده است، استفاده شود.
-در بسیاری از موارد چنین خطاهایی می تواند به دلیل عوامل خارجی مانند کابل کشی یا منبع تغذیه باشد تا دیسک های واقعی.<p/>
-همچنین غیر معمول نیست، به ویژه در **Ryzen/ThreadRipper** سیستم های مبتنی بر، برای دریافت خطاهای برابری تصادفی در صورت اورکلاک شدن RAM
-(یکXMPنمایه **** اورکلاک است)،
-و ترکیب مادربرد/CPU نیز ممکن است محدودیت‌هایی را اعمال کند که کمتر از آن چیزی است که RAM قادر به پشتیبانی آن است.<p/>
-اگر فکر می‌کنید هر چیزی را که باعث بروز مشکلات شده است را اصلاح کرده‌اید، می‌توانید از این دستیار برای بررسی جزئی در محدوده‌ای باریک استفاده کنید تا ببینید آیا مشکل همچنان وجود دارد یا خیر.
-این می تواند بسیار سریعتر از اجرای یک بررسی برابری کامل یا خواندن چک برای دیدن اینکه آیا مشکل را حل کرده اید یا اجرای یک دیسک گستردهSMARTتست برای تست دیسک واقعی<p/>
-**مهم**: وقتی فکر می کنید مشکل حل شده است، هرگز نباید از این دستیار به عنوان جایگزینی برای اجرای بررسی برابری کامل استفاده شود.
+خطاهای برابری گزارش شده را در یک محدوده انتخابی بررسی کنید. پس از رفع علت، یک بررسی برابری کامل انجام دهید.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> هنگامی که روی گزینه **نمایش اعداد بخش** کلیک می کنید، کادر محاوره ای نمایش داده می شود
-> که ورودی‌هایی را از syslog استخراج می‌کند که بخش‌هایی را که برای آنها برابری وجود دارد نشان داده‌اند
-> بخش نمایش داده می شود و اینکه آیا آن در حال تصحیح است یا یک خطای برابری است.
+> پیام های برابری را در گزارش سیستم فعلی بررسی کنید. ورودی‌های چکمه‌های قبلی ممکن است در دسترس نباشند.
 :end
 
 :parityProblemsPlus_start_plug:
-> انتخاب کنید که چک از کجا شروع شود.  شما می توانید نقطه شروع را به عنوان یک عدد بخش یا به عنوان درصدی از اندازه بزرگترین دیسک برابری مشخص کنید.
->
-> زمانی که اعداد بخش را از *syslog* استخراج کرده باشید، زمانی که بررسی برابری اصلی خطاهای آن بخش ها را گزارش می کند، احتمالاً مشخص کردن بخش های مطلق کاربرد خاصی دارد. در نسخه بعدی این افزونه، افزونه ممکن است برای استخراج خودکار چنین بخش‌هایی از *syslog* بهبود یابد و فهرست کشویی به شما ارائه شود، اما این ویژگی هنوز اجرا نشده است.
->
-> در عمل به دلایل فنی، بررسی ممکن است کمی زودتر از نقطه ای که شما مشخص کرده اید شروع شود، اما این فقط با مقدار کمی خواهد بود.
+> بخش شروع، درصد یا ظرفیت جبران را وارد کنید. شروع واقعی به مضربی از هشت بخش کاهش می یابد.
 :end
 
 :parityProblemsPlus_type_plug:
-> راهی را که می خواهید نقطه شروع و پایان را مشخص کنید انتخاب کنید.
->
-> اگر اعدادی وجود داشته باشند که قبلاً در syslog به عنوان یک خطا فهرست شده اند، احتمالاً می خواهید از اعداد بخش مطلق استفاده کنید.
-> استفاده از اعداد بخش مطلق تمایل به دقیق‌تر بودن دارد و منجر به آزمایش‌های کوتاه‌تر می‌شود، اما می‌تواند تلاش بیشتری برای تنظیم داشته باشد.
->
-> جایگزین استفاده از درصد است. هنگام استفاده از درصدها، اعداد بخش که اینها را نشان می دهند به عنوان درصدهای بزرگترین دیسک برابری محاسبه می شوند.
+> بخش ها، درصدها یا واحدهای ظرفیت را انتخاب کنید. جابجایی ظرفیت را از ابتدای آرایه وارد کنید. شروع به پایین و پایان به کل بخش ها می رسد. ظرفیت انتخابی به عنوان بخش ذخیره می شود.
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Yes.=بله
 :end
 
 :parity_tuning_plus_background_plug:
-> این گزینه تنها زمانی مناسب است که گزینه Settings->System Notifications را فعال کرده باشید (به شدت توصیه می شود).
->
-> تنظیم این گزینه روی<strong>بله</strong>به این معنی است که هر بار یک اعلان برای شما ارسال می شود
-> زمانی که یک کار پس زمینه مانند پشتیبان گیری Appdata یا Mover شروع یا تکمیل شود. اگر این گزینه
-> تنظیم می شود، سپس هر زمان که این عملیات در یک آرایه شروع یا متوقف شود، اعلان ارسال می شود
-> حتی اگر عملیات را برای توقف موقت یا از سرگیری تنظیم نکرده باشید، عملیات فعال است
-> چنین وظایفی در حال اجرا هستند. این می تواند برای دیدن زمان عملکرد آرایه مفید باشد
-> این عملیات احتمالاً از نظر عملکرد با کار پس‌زمینه تعامل بدی دارد.
->
->اگر ترجیح می‌دهید چنین اعلان‌هایی را دریافت نکنید، این گزینه را روی **خیر** بگذارید.
->اعلان به عنوان یک پیام طبقه بندی **اطلاعیه** به هدف(های) مشخص شده در زیر * ارسال می شود.<a href="Settings/Notifications">تنظیمات -> تنظیمات اعلان</a>*.
+> هنگامی که یک کار پس‌زمینه در طول عملیات آرایه شروع یا به پایان می‌رسد، به من اطلاع داده شود، حتی اگر توقف خودکار غیرفعال باشد. تحویل را در زیر پیکربندی کنید <a href="/Settings/Notifications">تنظیمات اعلان</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Yes.=بله
 :end
 
 :parity_tuning_plus_critical_plug:
-> این مقدار نشان می‌دهد که دمای یک دیسک تا چه حد به مقدار تنظیم‌شده برای آستانه دمای بحرانی دیسک اجازه می‌دهد قبل از شروع خاموش شدن سرور به آن برسد.
-> ممکن است بخواهید یک مقدار مثبت کوچک برای شروع مکث قبل از آن باشدUnraidمی تواند برای شما یک اعلان ارسال کند مبنی بر اینکه آستانه بحرانی دما برای یک دیسک رسیده است.
+> برای تعیین زمان خاموش کردن سرور، این افست را از دمای بحرانی هر درایو کم کنید. یک افست مثبت باعث خاموش شدن زودتر می شود. درایو با محدودیت بحرانی غیرفعال مستثنی است.
 >
->اگر یک آستانه صریح برای یک درایو جداگانه تعریف شده باشد، این مقدار استفاده شده است.  در غیر این صورت از تنظیمات جهانی استفاده خواهد شد.
+> به عنوان مثال، محدودیت 55 درجه سانتیگراد و خاموش شدن ماشه 3 درجه سانتیگراد در دمای 52 درجه سانتیگراد.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Yes.=بله
 :parity_tuning_plus_logging_plug:
 > **Basic** عملیات و خطاها را گزارش می دهد. **اشکال زدایی** تصمیمات داخلی را اضافه می کند. **تست** تشخیص دقیق اضافه می کند و می تواند پیام های مکرر ایجاد کند.
 >
-> گزارش سیستم در RAM نگهداری می شود. آزمایش همچنین می تواند یک گزارش فلش در فهرست پلاگین بنویسد. Plus آن لاگ را با 4 مگابایت می چرخاند و یک گزارش قبلی را نگه می دارد. فقط در هنگام جمع‌آوری عیب‌یابی از گزارش فلش استفاده کنید.
+> نصب‌های جدید و پیش‌فرض‌ها از گزارش سیستم استفاده می‌کنند. شما می توانید مقصد را در هر سطح ورود به سیستم انتخاب کنید. به روز رسانی ها انتخاب ذخیره شده شما را حفظ می کنند. از ثبت فلش فقط برای تشخیص استفاده کنید. این افزونه گزارش فلش را با 4 مگابایت می چرخاند و یک نسخه قبلی را نگه می دارد.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Yes.=بله
 :end
 
 :parity_tuning_plus_notify_plug:
-> این گزینه تنها زمانی مناسب است که گزینه Settings->System Notifications را فعال کرده باشید (به شدت توصیه می شود).
->
-> تنظیم این گزینه روی<strong>بله</strong>به این معنی است که هر بار که افزونه در طول عملیات آرایه افزایشی را متوقف یا از سر می گیرد، یک اعلان برای شما ارسال می شود.
->
->اگر ترجیح می‌دهید چنین اعلان‌هایی را دریافت نکنید، این گزینه را روی **خیر** بگذارید.
->
->اعلان‌هایی که صرفاً آموزنده تلقی می‌شوند به‌عنوان یک پیام دسته‌بندی **عادی** (سبز) به اهداف مشخص‌شده در زیر ارسال می‌شوند.<a href="Settings/Notifications">تنظیمات -> تنظیمات اعلان</a>*، اگرچه موارد مهم تر از اعلان های نوع **هشدار** (نارنجی) یا *خطا** (قرمز) در جایی که مناسب به نظر می رسد استفاده می کنند.
+> اعلان‌ها را برای مکث و از سرگیری در طول افزایش‌های برنامه‌ریزی‌شده فعال کنید. تحویل را در زیر پیکربندی کنید <a href="/Settings/Notifications">تنظیمات اعلان</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Yes.=بله
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> اگر روی **بله** تنظیم شود، اگر هر دیسکی در آرایه یا استخرها به آستانه دمای تعریف شده برسد، به طور خودکار خاموش شدن مرتب سرور را شروع کنید.
-> دماها در برابر آستانه های تعیین شده برای سطوح دمای دیسک **بحرانی** بررسی می شوند. اگر دمای بحرانی برای یک درایو جداگانه تعریف شده باشد (با کلیک روی درایو در برگه اصلی به آن دسترسی پیدا کنید) این مقدار استفاده شده است. اگر تنظیم جهانی نیست (*<a href="Settings/DisplaySettings">تنظیمات->تنظیمات نمایش</a>) استفاده خواهد شد.
+> هنگامی که یک آرایه یا درایو استخر به دمای بحرانی خود منهای افست پیکربندی شده می رسد، خاموش شدن خودکار سرور را فعال کنید. محدودیت‌های درایو جداگانه و پیش‌فرض‌های جهانی را در زیر بررسی کنید <a href="/Settings/DisplaySettings">تنظیمات نمایش</a>.
 >
->در صورتی که به دلایلی سیستم خنک کننده سیستم کافی نباشد یا به نحوی از کار افتاده باشد، این گزینه فعال می شود. ایده این است که شما می‌خواهید قبل از اینکه دیسک‌ها به دلیل داغ شدن بیش از حد آسیب ببینند، یک خاموش کردن مرتب انجام دهید. خاموشی که راه‌اندازی می‌شود از نظر عملکردی مشابه با فشار دادن دکمه Shutdown در صفحه اصلی است.Unraidرابط کاربری گرافیکی. اگر اعلان‌ها فعال هستند، یک اعلان برای شما ارسال می‌شود که نشان دهد این اتفاق افتاده است.
+> این افزونه قبل از خاموش شدن یک هشدار ارسال می کند و بعد از 30 ثانیه دوباره دما و تنظیم را بررسی می کند. هنگامی که آرایه بعدی شروع می شود، افزونه خاموش شدن حرارتی قبلی را ثبت می کند.
 >
->هنگامی که سرور پس از چنین خاموشی مجدداً راه اندازی می شود، پس از راه اندازی آرایه به شما اطلاع داده می شود که در صورت عدم اطلاع از دلیل، خاموش شدن مربوط به دما اتفاق افتاده است.
->
->**احتیاط:** اگر آرایه متوقف شود در حالی که یک عملیات آرایه ناقص است، پیش فرض استUnraidرفتار این است که پیشرفت تا کنون از بین رفته است و فقط می توان آن را از ابتدا شروع کرد.
->
->اگر گزینه راه‌اندازی مجدد را در این افزونه فعال کرده باشید *و* خاموش شدن یک خاموشی مرتب است) در این صورت تلاش می‌شود تا عملیات آرایه از نقطه‌ای که قبلاً به آن رسیده بود، مجدداً راه‌اندازی شود.
+> **احتیاط**
+> یک عملیات قطع شده ممکن است پیشرفت خود را از دست بدهد. اگر راه‌اندازی مجدد فعال باشد، افزونه تلاش می‌کند تا عملیات واجد شرایط را پس از خاموش شدن تمیز مجدداً راه‌اندازی کند.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> تنظیم این گزینه روی **Yes** به این معنی است که هر بار که افزونه به دلیل دمای درایوهای شما عملیات آرایه را متوقف یا از سر می گیرد، یک اعلان برای شما ارسال می شود.<br>اگر ترجیح می‌دهید چنین اعلان‌هایی را دریافت نکنید، این گزینه را روی **خیر** بگذارید. اعلان به عنوان یک پیام طبقه بندی **اطلاعیه** به هدف(های) مشخص شده در زیر * ارسال می شود.<a href="Settings/Notifications">تنظیمات -> تنظیمات اعلان</a>*.
+> تنظیم این گزینه روی **Yes** به این معنی است که هر بار که افزونه به دلیل دمای درایوهای شما عملیات آرایه را متوقف یا از سر می گیرد، یک اعلان برای شما ارسال می شود.<br>اگر ترجیح می‌دهید چنین اعلان‌هایی را دریافت نکنید، این گزینه را روی **خیر** بگذارید. اعلان به عنوان یک پیام طبقه بندی **اطلاعیه** به هدف(های) مشخص شده در زیر * ارسال می شود.<a href="/Settings/Notifications">تنظیمات -> تنظیمات اعلان</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -643,5 +843,4 @@ sec=ثانیه
 sector=بخش
 trigger unknown - assume manual=ماشه ناشناخته - فرض کنید دستی
 unknown=ناشناخته
-using scheduled mode of %s=با استفاده از حالت برنامه ریزی شده%1$s
 where action is one of=که در آن عمل یکی از

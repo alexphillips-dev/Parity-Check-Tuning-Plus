@@ -173,8 +173,10 @@ class Regressions(unittest.TestCase):
         }
         function pctWithStateLock($file,$run){return $run();}
         function pctLoadConfig(){return [];}
+        function pctCurrentDispatch($dispatch){return true;}
         function pctResumeAllowed($explicit,$owner){return $explicit;}
         function parityTuningPlusPartial(){return false;}
+        function pctProgressTracksCurrentRun($state){return true;}
         function parityTuningPlusProgressWrite($type){}
         function parityTuningPlusLoggerTesting($s){}
         function parityTuningPlusDeleteFile($p){}
@@ -183,7 +185,7 @@ class Regressions(unittest.TestCase):
         $var=['mdState'=>'STARTED','mdResync'=>'1','mdResyncPos'=>'100','sbSynced'=>'100','sbSynced2'=>'101',
               'mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
         $parityTuningPlusActive=true;$parityTuningPlusPaused=false;
-        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.php',['parityTuningPlusPause','parityTuningPlusResume','pctObservedResume','pctClearPauseMarkers']));
+        eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.php',['parityTuningPlusPause','parityTuningPlusResume','pctObservedResume','pctClearPauseMarkers','pctDispatchTransition']));
         eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.background.php',['pctPauseOperation','pctPauseIdentity']));
         eval('namespace PctTest;'.\pctFixtureFunctions($base.'/parity.check.tuning.plus.helpers.php',['pctMdCommand']));
         parityTuningPlusPause('mover',false);parityTuningPlusResume(false,true,pctPauseIdentity($var));

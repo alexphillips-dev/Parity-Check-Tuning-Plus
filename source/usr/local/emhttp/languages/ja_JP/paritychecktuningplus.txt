@@ -13,13 +13,21 @@
  outside active period so needs pausing=...アクティブ期間外のため一時停止が必要
  using =...を使用して
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=crontab エントリには、分、時間、日、月、曜日を定義する 5 つの値をスペースで区切って指定する必要があります。  crontab リンクをクリックすると、有効な形式の詳細が表示されます。
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=不一致だけでは、障害のあるディスクを特定できません。ケーブル接続、電源、メモリの安定性、ディスクの状態を確認します。
 Action=アクション
 Active=アクティブ
+Advanced monitoring and fallback estimates=高度なモニタリングとフォールバック推定
+After addressing the cause, run a full parity check to verify the array=原因を解決した後、完全なパリティ チェックを実行してアレイを検証します。
 Aligned start sector=整列された開始セクター
+Alignment group=アライメントグループ
 All=すべて
+All sizes=すべてのサイズ
 Analyze results from an array operation=配列演算の結果を分析する
+Another array operation is running=別の配列操作が実行中です
 Appears to be a %s array operation=のように見えます%1$s配列演算
-Apply=申し込む
+Apply=適用
+Approximate estimate from same-size Unraid checks Correction mode unknown=同一サイズからのおおよその見積り Unraid チェック。補正モードが不明。
+Array coverage=アレイのカバレッジ
 Array has just been started=アレイは開始されたばかりです
 Array is being started=アレイが開始されています
 Array must be started to use this assistant=このアシスタントを使用するにはアレイを開始する必要があります
@@ -28,48 +36,86 @@ Array operation completed=配列操作が完了しました
 Array operation not resumed - outside increment window=配列操作が再開されません - 増分ウィンドウの外にあります
 Array operation restarted=アレイ操作が再開されました
 Array operation will not be restarted=アレイの操作は再開されません
+Array sector map=アレイセクターマップ
 Array shutdown=アレイのシャットダウン
 Array size is not available=配列サイズは使用できません
+Array state unavailable=アレイ状態を利用できません
+Array status=アレイのステータス
 Array stopping=アレイの停止
 Array stopping while %s was in progress %s=アレイの停止中%1$s進行中だった%2$s
 Array stopping Restart will be attempted on next array start=アレイ停止中: 次回のアレイ起動時に再起動が試行されます
 Ascending=昇順
+Assistant email events are independent of regular reports All are off by default=アシスタントの電子メール イベントは、通常のレポートから独立しています。デフォルトではすべてオフになっています。
+Assistant history is unavailable=アシスタントの履歴は利用できません
+At each increment pause=一時停止のたびに
+Attach Assistant PDF=アシスタント PDF を添付
 Automatic=自動
 Automatic parity check pause not configured=自動パリティチェック一時停止が設定されていません
+Automatic stop unconfirmed=自動停止未確認
+Automatic stop unconfirmed Check the operation on Main=自動停止は未確認です。メインで動作を確認してください。
 Average Speed=平均速度
 Average increments=平均増分
 Average parity check speed=平均パリティチェック速度
 Average runtime=平均実行時間
+Awaiting operation confirmation=動作確認待ち
 Background activity %s=バックグラウンドアクティビティ:%1$s
 Basic=基本
 Before you can set this option to Yes you must first have enabled system notifications=このオプションを「はい」に設定するには、まずシステム通知を有効にする必要があります。
+Block size=ブロックサイズ
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=ブロックは 512 バイトの論理セクターを表します。マップではディスクの健全性を判断できません。
+Both offsets must be below the lowest enabled array disk warning limit %s °C=両方のオフセットは、有効なアレイ ディスクの警告制限の最小値を下回っている必要があります (%1$s °C).
+Byte offset=バイトオフセット
+Cancel=キャンセル
 Cancel a running parity check=実行中のパリティ チェックをキャンセルする
 Cancel request=リクエストのキャンセル
 Canceled=キャンセルされました
+Canceled Full coverage was not confirmed=キャンセル。完全なカバレッジは確認されていません。
 Chart metric=チャートメトリクス
-Check=チェックする
-Choose a start point and a larger end point within the disk=ディスク内の開始点とより大きな終了点を選択してください
+Check preview=プレビューを確認する
+Check running Plus could not initialize tracking=チェックは実行中です。Plus は進捗の追跡を開始できませんでした。
+Check start unconfirmed Verify array status before retrying=チェックの開始を確認できませんでした。再試行する前にアレイの状態を確認してください。
+Check the pause in Unraid before resuming manually=一時停止を確認してください Unraid 手動で再開する前に。
+Check the report options, alias and HTTPS address=レポート オプション、エイリアス、HTTPS アドレスを確認します。
+Check the server, port, email addresses and login details=サーバー、ポート、電子メール アドレス、ログインの詳細を確認します。
+Checkable capacity=確認できる容量
+Checks used=使用したチェック数
 Choose sectors or percentages=セクターまたはパーセンテージを選択してください
 Choose whether to write corrections=訂正を書くかどうかを選択してください
+Clear Assistant history=アシスタントの履歴をクリアする
+Clear selection=選択をクリア
 Click to show Array Operations history=クリックして配列操作の履歴を表示します
 Click to show Parity check entries from syslog=クリックすると、syslog のパリティ チェック エントリが表示されます
+Close=閉じる
 Command Line was=以前のコマンドラインは
+Compare similar checks=類似したチェックを比較する
 Completed=完了しました
 Completed full parity checks only Missing values are excluded from averages=完全なパリティ チェックのみが完了しました。欠損値は平均から除外されます。
 Completed partial check %s=部分チェック完了（%1$s)
 Completed with errors=エラーありで完了しました
 Configuration=構成
-Correcting=修正中
+Configured=設定済み
+Connection security=接続のセキュリティ
+Copied=コピーされました
+Copy sector=セクタのコピー
+Corrected=修正しました
+Correcting=修正あり
 Correction mode=補正モード
+Current restrictions=現在の制限事項
 Custom=カスタム
 Custom Pause and Resume schedules must never occur in the same minute=カスタムの一時停止と再開のスケジュールは、決して同じ分間に発生してはなりません。
+Custom alias=カスタムエイリアス
 Daily=毎日
+Data drives=データドライブ
 Data-Rebuild=データ再構築
 Date=日付
 Debug=デバッグ
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=デバッグ モードは、プラグインがアクティブになっているときの感覚をユーザーに提供することを目的としています。デバッグ モードでは、syslog ファイルに追加のログ エントリが頻繁に生成される可能性があるため、この情報に興味がない場合はデバッグ モードをアクティブのままにしないでください。
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=デバッグ モードでは、選択したログの保存先に追加の決定が記録されます。トラブルシューティング後は基本に戻ります。
 Defaults=デフォルト
+Delete all saved Assistant results=保存されているアシスタントの結果をすべて削除しますか?
+Delete result=結果の削除
+Delete this Assistant result=このアシスタントの結果を削除しますか?
 Descending=降順
+Detailed=詳細
 Detected a change to the disk configuration=ディスク構成の変更を検出しました
 Detected disk configuration reset=ディスク構成のリセットが検出されました
 Detected shutdown that was due to following drives reaching critical temperature=後続のドライブが臨界温度に達したことによるシャットダウンを検出しました
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=本当にフラッシュドライ�
 Do you really want to pause Automatic checks=本当に自動チェックを一時停止しますか?
 Do you really want to pause Clear operations=本当にクリア操作を一時停止しますか?
 Done=完了
+Download PDF=PDFをダウンロード
 Download support data=サポートデータのダウンロード
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=ブロック間をドラッグするか、境界を移動するか、Shift キーと矢印キーを使用します。範囲を準備すると、検査されたブロックの周囲にマージンが追加されます。マップを編集すると補正がオフになります。
 Drives been above resume temperature threshold for %s minutes=ドライブが再開温度しきい値を超えている%1$s分
 Drives cooled down=ドライブが冷えた
 ERROR=エラー
+Each login field is limited to 512 UTF-8 bytes=各ログインフィールドは 512 UTF-8 バイトに制限されています。
 Elapsed Time=経過時間
+Email=電子メール
+Email format=メール形式
+Email reports=電子メールレポート
+Email request failed Check the SMTP settings and your web session=電子メールリクエストが失敗しました。 SMTP 設定と Web セッションを確認してください。
+Email settings are busy Try again shortly=メール設定がビジー状態です。しばらくしてからもう一度お試しください。
+Email settings changed Reload the page before continuing=メール設定が変更されました。続行する前にページを再読み込みしてください。
+Email settings removed=メール設定が削除されました。
+Email settings saved=メール設定が保存されました。
 End date=終了日
 End date must be on or after the start date=終了日は開始日以降である必要があります。
 End point for check=チェックの終点
+Endpoint watch=エンドポイント監視
+Enter a decimal capacity within the array using a decimal point=配列内の容量を小数点を使用して入力します。
 Error=エラー
 Error in custom entry=カスタムエントリのエラー
 Errors=エラー
+Errors were reported Review disk health and the operation history=エラーが報告されました。ディスクの健全性と操作履歴を確認します。
+Estimated active time=推定アクティブ時間
+Estimated active time left=推定残りアクティブ時間
+Estimated finish if uninterrupted=中断がなければ推定終了時間
+Estimated time to stop=停止までの推定時間
+Estimated windows left=残りの推定ウィンドウ数
+Estimates assume one sampling interval Native updates and stopping can take longer=推定では 1 つのサンプリング間隔を想定しています。ネイティブの更新と停止にはさらに時間がかかる場合があります。
+Expand map=地図を拡大する
 Export all as CSV=すべてCSVとしてエクスポート
 Export matches as CSV=一致を CSV としてエクスポート
 Export record as JSON=レコードをJSONとしてエクスポート
+Extended range=広いチェック範囲
 Failed=失敗しました
+Fallback monitor=フォールバックモニター
+Fewer than three comparable checks=比較可能なチェックが 3 つ未満
 Filters=フィルター
+Finish estimates=見積もりを完了する
+Fit selection=選択範囲全体を表示
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=フラッシュ ロギングにより、フラッシュ ドライブへの書き込みが増加します。 Plus は現在のログと 1 つのローテーションされたログを保持します。フラッシュ ロギングは、診断の収集中​​にのみ使用してください。
 Flash only=フラッシュのみ
 Following drives overheated=次のドライブが過熱しました
 Friday=金曜日
+Full array=アレイ全体
+Full checks with matching size and correction mode Layout unknown=マッチングサイズと補正モードで完全チェック。レイアウト不明。
+Full checks with matching size, layout and correction mode=サイズ、レイアウト、修正モードを一致させて完全チェック
 High disk temperatures can shutdown server=ディスク温度が高いとサーバーがシャットダウンする可能性があります
+Historical log entries=履歴ログエントリ
+Historical speed=歴史的な速度
 History=歴史
+How this estimate was calculated=この推定値の計算方法
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=エンドポイント ウォッチャーが使用できない場合は、スケジュールされたモニターが進行状況をチェックします。ライブステータスには、どのメソッドが使用されているかが表示されます。
 Inactive time=非アクティブ時間
 Incompatible options=互換性のないオプション
 Inconsisten state information - Restart requested but no progress file=状態情報が矛盾しています - 再起動が要求されましたが、進行状況ファイルがありません
+Incorrect=不正解
+Increment details=インクリメントの詳細
 Increment frequency=インクリメント周波数
 Increment pause time=一時停止時間を増やす
+Increment paused=現在の区間は一時停止中です
 Increment resume time=再開時間を増やす
 Increment window=インクリメントウィンドウ
 Increments=増分
 Interrupted=中断されました
+Interrupted or canceled checks=中断またはキャンセルされたチェック
 Invalid check range=チェック範囲が無効です
 Invalid schedule=無効なスケジュール
 Invalid timestamp=無効なタイムスタンプ
+Jump to sector=セクターにジャンプ
 Last 12 months=過去 12 か月
 Last 30 days=過去 30 日間
 Last 6 months=過去6ヶ月
@@ -126,23 +210,35 @@ Last observed sector=最後に観察されたセクター
 Last passed parity check=最後にパスしたパリティ チェック
 Last restart=最後の再起動
 Latest change=最新の変更点
+Leave blank to keep the saved password=保存したパスワードを保持するには空白のままにしてください
 Legacy=旧形式
 Legacy records included=旧形式の記録数
 Loading schedule preview=スケジュールのプレビューを読み込み中
+Mail delivery is unavailable Check PHP and curl on the server=メールを送信できません。サーバーの PHP と curl を確認してください。
 Malformed record=不正な形式のレコード
 Manual=マニュアル
 Manual pause=手動一時停止
 Manually paused=手動で一時停止しました
 Manually resumed=手動で再開
+Margin on each side=両側の余白
+Mark Unraid version changes=Unraid のバージョン変更を表示
 Measurements=測定
+Median speed=中央速度
 Method used to specify start and stop points=開始点と終了点を指定する方法
+Missing readings=測定値の欠落
 Monday=月曜日
+Monitor interval=監視間隔
 Multiple increments=複数の増分
 Native array state unavailable=ネイティブのアレイ状態が利用不可
+Native check command failed=ネイティブチェックコマンドが失敗しました
 Native command did not reach the requested state=ネイティブ コマンドが要求された状態に達しませんでした
 Native start accepted, awaiting confirmation=ネイティブ開始が受け入れられ、確認を待っています
 Native status=ネイティブステータス
+Nearby sectors up to 128 MiB apart are grouped together=最大 128 MiB 離れた近くのセクターがグループ化されます。
+Newest first=新しい順
 Next=次へ
+Next eligible window=次の対象期間
+Next reported sector=次に報告されるセクター
 Next scheduled window=次にスケジュールされたウィンドウ
 No.=いいえ
 No Parity disk present=パリティディスクが存在しません
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=進行中のア�
 No array operation in progress but restart information saved=進行中のアレイ操作はありませんが、再起動情報は保存されました
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=アレイ操作の完了時に、サーバー上で他のアクティビティが実行されているかどうかのチェックは行われません。安全対策として、アレイ操作の実行中にこのオプションをオフにすると、シャットダウンは中止されます。
 No comparable checks=比較可能なチェックはありません
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=互換性のある完全なパリティ チェックが見つかりません。履歴には、サイズと記録された実行時間が一致するチェックが成功する必要があります。
 No confirmed Plus stop=プラスストップは確認されていません
 No matching history rows=一致する履歴行がありません
+No matching sectors=一致するセクターがありません
 No parity check entries found in syslog=syslog にパリティ チェック エントリが見つかりません
 No parity check history present=パリティチェック履歴がありません
 No parity present, so no automatic parity check=パリティが存在しないため、自動パリティ チェックは行われません
 No restart information present=再起動情報が存在しません
+No saved Assistant checks=保存されたアシスタント チェックはありません
 No upcoming schedule edges=今後のスケジュールのエッジはありません
-Non-Correcting=非修正
+Non-Correcting=修正なし
+Non-correcting check Review disk health and parity history before deciding on a correcting check=無修正チェック。修正チェックを決定する前に、ディスクの健全性とパリティ履歴を確認してください。
 Not allowed as %s already running=次のようには許可されません%1$sすでに実行中
 Not automatic check %s=自動チェックではありません(%1$s)
 Not recorded=記録なし
 Notifications not enabled=通知が有効になっていません
+Observed coverage=観測対象範囲
+Observed overrun=終了位置を超えて確認したセクター数
+Observed traversal=観察されたトラバース
 Observed wait times=観察された待ち時間
+Observed waits may overlap=観察された待機は重複する可能性があります
+Occurrences=出来事
+Off.=オフ
+Oldest first=古い順
+On completion=完成時
+On completion and at each increment pause=完了時と一時停止のたびに
 Only able to start a Read-Check as no parity drive present=パリティドライブが存在しないため、読み取りチェックのみを開始できます
 Only able to start a Read-Check due to number of disabled drives=無効なドライブの数により、読み取りチェックのみを開始できます
+Only recent entries are shown=最近のエントリのみが表示されます
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=記録された詳細のみが表示されます。現在のスケジュールでは、以前の作戦がどのように開始されたのかを知ることはできません。
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=現在のシステム ログのみが検索されます。再起動またはログのローテーションにより、古いエントリが削除される可能性があります。エラーが繰り返される場合は、さらなる調査が必要です。
+Open Unraid=開く Unraid
+Operation details=操作の詳細
+Operation insights=運用に関する洞察
 Operations=運営
 Option not currently recognized=オプションは現在認識されていません
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=オプション。ホスト名とオプションのポートにより、送信電子メールにスケジューラ リンクが追加されます。アドレスを非公開にするには、空白のままにします。
 Outcome=結果
+Outside selection=外部選抜
 Outside the increment window=増分ウィンドウの外側
 Outside time slot for running operation type=実行中の操作タイプの時間帯外
 PAUSED=一時停止中
+PDF attachment=PDF添付ファイル
+PDF technical notes=PDF テクニカル ノート
+PDF temperatures by drive slot=ドライブスロットごとの PDF 温度
 Parity Check=パリティチェック
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plusロギング
 Parity Check Tuning Plus status=Parity Check Tuning Plus ステータス
 Parity Operation History=パリティ演算履歴
 Parity Sync Data Rebuild=パリティ同期/データ再構築
+Parity check entries from syslog=syslog からのパリティ チェック エントリ
 Parity check trends=パリティチェックの傾向
+Parity disk=パリティディスク
+Parity disks=パリティディスク
+Parity drives=パリティドライブ
 Parity-Check=パリティチェック
 Parity-Sync=パリティ同期
 Partial=部分的
 Partial check=部分チェック
 Partial check not started=部分的なチェックが開始されていません
+Partial checks completed=部分的なチェックが完了しました
+Partial checks with errors=エラーのある部分的なチェック
 Partial parity check %s=部分的なパリティ チェック (%1$s)
+Partly selected=一部選択済み
+Partly traversed=部分的に通過
 Passed=合格
+Password or app password=パスワードまたはアプリのパスワード
 Pause=一時停止
 Pause %s=一時停止%1$s
 Pause a running array operation=実行中のアレイ操作を一時停止する
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=ディスクのクリア操作を一時停止すると、ディスクがアレイに正常に追加され、フォーマットの準備が整い、データの保存に使用できるようになるまでの時間が長くなります。  ほとんどのシステムでは、ディスクのクリア操作はパフォーマンスに悪影響を及ぼさないため、通常、このオプションは無効のままにしておきます。
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=パリティの構築または障害が発生したディスクの再構築を行う操作を一時停止すると、この操作が正常に完了するまでアレイが保護された状態に戻らないため、ある程度のリスクが伴います。   操作がシステムの使用に悪影響を及ぼし、システムが再び保護状態になるまでに余分な時間がかかることを気にしない場合にのみ、このオプションを有効にしてください。
 Pausing automatic parity check=自動パリティチェックを一時停止する
+Peak temperature=ピーク温度
 Percentage=パーセンテージ
 Percentage endpoints must be between 0 and 100=割合のエンドポイントは 0 ～ 100 の範囲にする必要があります
 Period=期間
 Plus increments are disabled=プラス増分は無効です
 Plus operation types=プラス操作タイプ
 Plus stop confirmed=プラスストップ確認済み
+Port=港
+Position=ポジション
+Possible overrun=追加でスキャンされる可能性のあるデータ量
+Possible total scanned=推定スキャン総量
+Prepare range=範囲を準備する
+Prepares a new range with corrections off Review it before starting=補正をオフにして新しい範囲を準備します。始める前に見直してください。
+Presets use your start point and turn corrections off Only ranges that fit are available=プリセットは開始点を使用し、補正をオフにします。適合する範囲のみが使用可能です。
+Preview email and PDF=電子メールと PDF をプレビューする
+Preview ready No email was sent=プレビューの準備ができました。電子メールは送信されませんでした。
+Preview report=プレビューレポート
 Preview schedule=プレビュースケジュール
 Preview support data=サポート データのプレビュー
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=プレビューでは、送信または保存せずに現在のオプションが使用されます。送信には、保存された受信者と最後に完了した操作が使用されます。
 Previous=前へ
+Previous Assistant checks=以前のアシスタントのチェック
+Previous checks=以前のチェック
+Previous comparable check=以前の比較可能なチェック
+Previous reported sector=以前に報告されたセクター
+Progress=進捗状況
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=進行状況は定期的にサンプリングされます。短いチェックでは、サンプル間でターゲットを渡すことができます。この推定では、比較可能な完了したチェックを使用し、一時停止と停止の遅延は除外しています。
 Range=範囲
+Range from start point=開始点からの範囲
+Raw entries=生のエントリ
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=サーバー、ポート、セキュリティ、またはユーザー名が変更された場合は、パスワードを再入力します。認証なしでリレーする場合は、両方のログイン フィールドを空のままにしておきます。
 Read Check=読み取りチェック
 Read-Check=読み取りチェック
+Ready=準備完了
+Recent increments=最近の増分
+Recipient email=受信者の電子メール
+Recommended range=推奨範囲
 Records loaded=レコードがロードされました
 Records skipped=スキップされたレコード
+Refresh=リフレッシュ
+Remaining data=残りのデータ
+Remove email settings=メール設定を削除する
+Remove the SMTP configuration and saved password=SMTP 設定と保存されたパスワードを削除しますか?
+Repeat range=リピート範囲
+Repeated temperature pauses were observed Review cooling and the configured limits=温度の一時停止が繰り返し観察されました。冷却と設定された制限を確認します。
+Report identification=レポートの識別
+Report options=レポートオプション
+Report preview=レポートのプレビュー
+Reported sectors in range=報告された範囲内のセクター
+Request failed Reload the page and try again=リクエストは失敗しました。ページをリロードして、もう一度お試しください。
 Requested end sector=要求されたエンドセクター
+Requested size=ご希望のサイズ
+Requested start sector=要求された開始セクター
 Requires Unraid 6103 or later=必要なものUnraid6.10.3以降
 Reset filters=フィルターをリセットする
 Reset settings to defaults=設定をデフォルトにリセットする
+Reset view=ビューをリセット
 Restart pending=再起動保留中
 Restart requested - but appears to not be happening=再起動が要求されましたが、再起動が行われていないようです
 Restart will not be attempted=再起動は試行されません
 Restarted but prior pause could not be restored=再起動しましたが、前の一時停止を復元できませんでした
 Resume=再開
-Resume %s=再開%1$s
+Resume %s=%1$s を再開
 Resume a paused array operation=一時停止したアレイ操作を再開する
 Resume an array operation at=で配列操作を再開します。
 Resume array operations on next array start=次回のアレイ開始時にアレイ操作を再開する
+Resume depends on the schedule and all active restrictions clearing=再開はスケジュールとすべてのアクティブな制限の解除に応じて異なります。
 Resumed=再開しました
+Review the result in Unraid Main and History=結果を確認します Unraid メインと歴史。
 Rows per page=ページあたりの行数
+Running · Automatic stop armed=運転中・自動停止アームあり
 Runtime=ランタイム
+SMTP authentication failed Check the username and app password=SMTP認証に失敗しました。ユーザー名とアプリのパスワードを確認してください。
+SMTP server=SMTPサーバー
+SMTP server accepted the report=SMTP サーバーはレポートを受け入れました。
+SMTP server accepted the test email Check your inbox and PDF attachment=SMTP サーバーがテスト電子メールを受け入れました。受信箱と PDF 添付ファイルを確認してください。
+Sample data=サンプルデータ
+Sample data only No array operation was started=サンプルデータのみ。配列操作は開始されませんでした。
 Saturday=土曜日
+Save changes before testing=テストする前に変更を保存します。
+Save email settings=メール設定を保存する
+Save email settings before sending a test The PDF attachment is optional=テストを送信する前に電子メール設定を保存します。 PDF の添付はオプションです。
+Saving results=結果の保存
 Schedule preview unavailable=スケジュールのプレビューは利用できません
 Scheduled=予定されている
+Search entries=検索エントリ
 Search operations=操作を検索
 Sector Numbers=セクター番号
 Sector endpoints must be whole numbers within the disk=セクターのエンドポイントはディスク内の整数でなければなりません
+Sector number=セクタ番号
 Sectors=セクター
+Sectors per block=ブロックあたりのセクター数
+Select group=グループを選択
+Select visible=表示を選択
+Selected sectors=選択されたセクター
+Send last completed report=最後に完了したレポートを送信する
 Send notification=通知を送信する
 Send notifications for Pause or Resume of increments=増分の一時停止または再開の通知を送信する
 Send notifications for mover or backup running=ムーバーまたはバックアップの実行に関する通知を送信する
 Send notifications for mover running=ムーバーの実行に関する通知を送信する
 Send notifications for temperature related Pause or Resume=温度関連の一時停止または再開に関する通知を送信する
+Send reports=レポートの送信
+Send test email=テストメールを送信する
+Send the last completed report to the saved recipient=最後に完了したレポートを保存した受信者に送信しますか?
+Sender email=送信者の電子メール
 Server time=サーバー時間
 Server will be shutdown when array operation completes=アレイ操作が完了するとサーバーがシャットダウンされます
+Set end=セットエンド
+Set start=スタートを設定する
 Settings could not be activated Check the current schedule and system log=設定を有効にできませんでした。現在のスケジュールとシステムログを確認してください。
 Settings reset to default values=設定がデフォルト値にリセットされる
 Settings saved and schedule activated=設定が保存され、スケジュールが有効化されました
+Short range=狭いチェック範囲
 Show Sector Numbers=セクタ番号を表示
 Show the status of a running parity check=実行中のパリティ チェックのステータスを表示する
 Shutdown aborted=シャットダウンが中止されました
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=何かが�
 Sort by=並べ替え順
 Sort order=並べ替え順序
 Speed=速度
+Speed change=速度変更
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=速度は最近の中央値を下回っています。これが続く場合は、同時アクティビティ、冷却、およびドライブの健全性を確認してください。
 Start a correcting parity check=パリティチェックの修正を開始します
 Start a non-correcting parity check=非訂正パリティチェックを開始します
 Start a parity check with scheduled settings=スケジュールされた設定でパリティ チェックを開始する
 Start a partial parity check=部分パリティチェックを開始する
+Start alignment=開始セクターの位置合わせ
+Start confirmed=開始確認済み
+Start correcting check=修正ありでパリティチェックを開始
 Start date=開始日
+Start partial check=部分チェックを開始
 Start point for check=チェックの開始点
 Start the array=アレイを開始する
 Start the array and wait for other array operations to finish=アレイを開始し、他のアレイ操作が完了するまで待ちます
+Start unconfirmed Check array status before retrying=起動未確認。再試行する前にアレイのステータスを確認してください。
+Start with a non-correcting check Enable corrections only when you intend to update parity=修正なしのチェックから始めます。パリティを更新する場合にのみ、修正を有効にします。
 Starting Shutdown=シャットダウンの開始
 Status=ステータス
+Stop failed Plus will retry while ownership is verified=停止に失敗しました。 Plus は所有権が確認されている間に再試行します。
+Stop requested Waiting for native confirmation=停止が要求されました。ネイティブの確認を待っています。
 Stop the array=アレイを停止する
 Successful=成功しました
+Summary=概要
 Sunday=日曜日
 Syslog and Flash=Syslogとフラッシュ
+Syslog is unavailable=Syslog が利用できない
 Syslog only=Syslogのみ
 System crashed=システムがクラッシュしました
+TLS verification failed Check the server name, certificate and port=TLS検証に失敗しました。サーバー名、証明書、ポートを確認してください。
+Target reached Waiting for the monitor=目標を達成しました。モニター待ちです。
+Technical sector information=技術分野の情報
 Temperature=温度
 Temperature Pause and Resume=温度の一時停止と再開?
+Temperature summary=温度の概要
+Test report=試験報告書
 Testing=テスト
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=テスト モードは通常、プラグインの作成者によって、またはプラグインのバグの疑いの証拠を収集する場合にのみ使用されます。テスト モードは非常に冗長であり、大量の追加ログ エントリが生成されるため、本当に必要な場合を除き、有効にしないでください。
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=テスト モードでは、詳細なログ エントリが頻繁に生成されます。問題を調査する場合にのみ使用してください。
 The Pause and Resume times cannot be identical=一時停止時間と再開時間を同じにすることはできません。
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=一時停止時間と再開時間の増分の長さは 12 時間を超えますが、これは異例です。  これらが正しい方法だと確信していますか?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=熱関連の一時停止と再開が正しく機能するには、再開の値が一時停止の値より大きい必要があります。これは、希望の温度を計算するときに両方の一時停止と再開がディスク温度の警告値から差し引かれるためです。
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=のUnraid累積パリティ チェックを使用する場合は、[累積パリティ チェック] 設定を [いいえ] に設定する必要があります。Parity Check Tuning Plus配列操作を段階的に実行するプラグイン
+The attached PDF contains the technical report=添付の PDF には技術レポートが含まれています。
+The check may continue beyond the requested end before Plus can stop it=Plus がチェックを停止する前に、要求された終了を超えてチェックが続行される可能性があります。
 The end point must be larger than the start=終点は始点より大きくなければなりません
 The following are also available for testing purposes only=以下はテスト目的のみで使用可能です
+The map covers the aligned range The last block may be smaller=マップは整列された範囲をカバーします。最後のブロックはさらに小さくなる可能性があります。
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=中央値の速度は、完了した完全なチェックを使用します。各速度は、記録されたアレイ サイズをアクティブ時間で割ったものです。
+The operation failed Review the native status and Unraid system log=操作は失敗しました。ネイティブステータスを確認し、 Unraid システムログ。
+The operation finished without reported errors=操作はエラーが報告されることなく終了しました。
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=指定した値は絶対値ではなく、ドライブの温度警告レベルに指定された相対値であるため、異常に大きいように見えます。Unraidレベル
+Thermal pauses=熱による一時停止
+This check writes parity corrections and may continue past the requested end=このチェックはパリティ修正を書き込み、要求された終了を超えて続行される可能性があります。
+This increment has paused The operation is incomplete=現在の区間は一時停止中です。処理はまだ完了していません。
 This might affect array integrity=これはアレイの整合性に影響する可能性があります
+This range is shorter than the fallback monitor interval Check the live monitoring status=この範囲はフォールバック監視間隔よりも短くなります。ライブ監視ステータスを確認します。
+This range may finish between one-second observations The check may continue past your target=この範囲は、1 秒間の観測の間に終了する場合があります。チェックは目標を超えて継続される可能性があります。
+This report is unavailable or changed Reload History and try again=このレポートは利用できないか変更されています。履歴をリロードして再試行してください。
 Thursday=木曜日
 Tidy shutdown file not present in %s event=Tidy シャットダウン ファイルが存在しません%1$sイベント
+Time breakdown=時間の内訳
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=時間にはサンプリング遅延の可能性が含まれます。追加データは 1 つの間隔で推定され、残りの容量によって制限されます。ネイティブの更新と停止の遅延にはさらに時間がかかる場合があります。
 Trigger=トリガー
+Troubleshooting and help=トラブルシューティングとヘルプ
 Tuesday=火曜日
+Unable to save email settings Check the boot device=メール設定を保存できません。起動デバイスを確認してください。
 Unable to stop array=アレイを停止できません
 Unavailable=利用不可
 Unclean shutdown detected=不正なシャットダウンが検出されました
+Under 1 second=1秒未満
 Unknown=不明
 Unknown action %s=不明なアクション:%1$s
 Unknown size=不明なサイズ
+Unobserved=未観測
+Unraid HTTPS address=Unraid HTTPSアドレス
 Unraid cumulative scheduling controls increments=Unraid 累積スケジュール制御の増分
 Unraid scheduled check=Unraid 定期チェック
+Unraid server name=Unraid サーバー名
+Unraid version=Unraid バージョン
 Unrecognized option=認識されないオプション
 Unsupported format=サポートされていない形式
 Unusually large value=異常に大きな値ですか?
+Up to 32 historical syslog sectors in the requested range=要求された範囲内の最大 32 の履歴 syslog セクター。
 Update cron table entries=cron テーブルのエントリを更新する
 Updated cron settings are in %s=更新された cron 設定は次のとおりです%1$s
 Usage=使用法
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=利用可能な場合はアプリ パスワードを使用します。資格情報はブートデバイスに保存されます。フラッシュ バックアップを保護します。
 Use increments for %s %s=増分を使用する%1$s %2$s
 Use increments for Clear operations=クリア操作にインクリメントを使用する
 Use increments for Parity Sync or Data Rebuild operations=パリティ同期またはデータ再構築操作に増分を使用する
+Use new default=新しいデフォルトを使用する
+Use recommended range=推奨範囲を使用する
+Username=ユーザー名
+Using scheduled correction setting %s=スケジュールの修正設定を使用：%1$s
 Version=バージョン
 Versions Unraid %s, Plugin %s=バージョン:Unraid %1$s、プラグイン%2$s
+Very small range=非常に狭い範囲
+Visible sectors=可視セクター
+Wait durations=待機時間
 Wait times are estimates and can overlap=待ち時間は推定値であり、重複する可能性があります。
 Waiting=待っています
 Waiting for=待っています
 Wednesday=水曜日
 Weekly=毎週
+What does a parity error mean=パリティエラーとは何を意味しますか?
 Write Corrections to Parity=パリティへの書き込み修正
 Write current settings to syslog=現在の設定を syslog に書き込みます
 Yes.=はい
+Your saved selection matches the old 100-sector default=保存した選択内容は、古い 100 セクターのデフォルトと一致します。
+Zoom in=ズームイン
+Zoom out=ズームアウト
 :parityProblemsPlus_check_plug:
-> **Check** は、整列された開始セクターから指定されたエンドポイントまでの部分的なチェックを要求します。パリティ訂正を書き込むには、**書き込み訂正**を**はい**に設定します。
->
-> Plus は、所有権を取得する前にネイティブの開始を検証し、部分監視間隔で進行状況をチェックします。確認済みチェックは、Plus が停止する前に要求された終了を通過する可能性があります。
+> Plus は、エンドポイントを監視する前にネイティブの開始を検証します。アクティブなチェック中、一時的なウォッチャーは進行状況を毎秒サンプリングします。通常の部分モニターはフォールバックと再試行を提供します。目標を超えて操作が継続される可能性があります。
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=はい
 :end
 
 :parityProblemsPlus_end_plug:
-> チェックを終了する場所を選択します。エンドポイントは、セクター番号または最大パリティ ディスクのサイズのパーセンテージとして指定できます。
->
-> 実際には、技術的な理由により、エンドポイントに到達したかどうかを確認するチェックは 1 分に 1 回しか行われないため、チェックは指定したポイントよりも遅く終了する場合があります。
+> 終点を指定するには、より大きな値を使用します。この時点を超えて、進行状況チェックの間に操作が続行される場合があります。
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** は ** の一部ですParity Check Tuning Plus** プラグイン。<p/>
-現在のステータスは **実験中** であり、このアシスタントは将来削除される可能性が常にあります)。
-**(基本的なコンセプトや改善のアイデアについてのフィードバックは歓迎されます)**。<p/>
-このアシスタントは、パリティ チェックまたは読み取りチェックで問題が報告され、問題のあるセクタの詳細が syslog に記録された後に使用できるという考えです。
-多くの場合、このようなエラーは、実際のディスクではなく、ケーブル配線や電源などの外部要因が原因である可能性があります。<p/>
-特に ** では、それも珍しいことではありません。Ryzen/ThreadRipper** ベースのシステムでは、RAM がオーバークロックされている場合にランダムなパリティ エラーが発生します
-(XMPプロファイル ** はオーバークロックです)、
-また、マザーボードと CPU の組み合わせによっては、RAM がサポートできるよりも低い制限が課される場合もあります。<p/>
-問題の原因を修正したと思われる場合は、このアシスタントを使用して狭い範囲で部分的なチェックを実行し、問題が引き続き発生するかどうかを確認できます。
-これは、完全なパリティ チェックや読み取りチェックを実行して問題が解決したかどうかを確認したり、ディスク拡張を実行したりするよりもはるかに高速です。SMARTtest 実際のディスクをテストします。<p/>
-**重要**: 問題が解決したと思われる場合は、完全なパリティ チェックを実行する代わりに、このアシスタントを決して使用しないでください。
+選択した範囲で報告されたパリティ エラーを調査します。原因を解決した後、完全なパリティ チェックを実行します。
 :end
 
 :parityProblemsPlus_sectors_plug:
-> **セクター番号を表示** オプションをクリックすると、ダイアログが表示されます。
-> syslog から、パリティのあるセクタを示すエントリを抽出します。
-> セクタが表示され、それが修正されているか、パリティ エラーであるかが表示されます。
+> 現在のシステム ログ内のパリティ メッセージを確認します。以前のブーツからのエントリは利用できない場合があります。
 :end
 
 :parityProblemsPlus_start_plug:
-> チェックを開始する場所を選択します。  開始点は、セクター番号または最大パリティ ディスクのサイズのパーセンテージとして指定できます。
->
-> 絶対セクタの指定は、元のパリティ チェックでそれらのセクタのエラーが報告されたときに、*syslog* からセクタ番号を抽出した場合に特に役立ちます。このプラグインの将来のバージョンでは、*syslog* からそのようなセクターを自動的に抽出し、ドロップダウン リストを提供するようにプラグインが強化される可能性がありますが、この機能はまだ実装されていません。
->
-> 実際には、技術的な理由により、指定した時点よりわずかに早くチェックが開始される場合がありますが、これはわずかな量にすぎません。
+> 開始セクター、パーセンテージ、または容量オフセットを入力します。実際のスタートは 8 セクターの倍数に切り捨てられます。
 :end
 
 :parityProblemsPlus_type_plug:
-> 開始点と終了点を指定する方法を選択します。
->
-> 以前にエラーとして syslog にリストされているセクター番号がある場合は、絶対セクター番号を使用することをお勧めします。
-> 絶対セクタ番号を使用すると、より正確になり、テスト時間が短縮される傾向がありますが、セットアップに労力がかかる可能性があります。
->
-> 代わりにパーセンテージを使用することもできます。パーセンテージを使用する場合、これらが表すセクター番号は、最大パリティ ディスクのパーセンテージとして計算されます。
+> セクター、パーセンテージ、または容量単位を選択します。配列の先頭からの容量オフセットを入力します。開始は切り捨てられ、終了はセクタ全体に切り上げられます。容量の選択はセクターとして保存されます。
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Yes.=はい
 :end
 
 :parity_tuning_plus_background_plug:
-> このオプションは、[設定] -> [システム通知] オプションを有効にした場合にのみ関係します (強く推奨)。
->
-> このオプションを次のように設定すると、<strong>はい</strong>通知が毎回送信されることを意味します
-> Appdata バックアップやムーバーなどのバックグラウンド タスクが開始または完了する時間。このオプションの場合
-> が設定されている場合、アレイの実行中にこれらの操作が開始または停止されるたびに通知が送信されます。
-> 操作を一時停止または再開するように設定していなくても、操作はアクティブになります。
-> そのようなタスクが実行されています。これは、アレイのパフォーマンスがいつ低下するかを確認するのに役立ちます。
-> この操作は、パフォーマンスの点でバックグラウンド タスクと悪影響を及ぼしている可能性があります。
->
->このような通知を受け取りたくない場合は、このオプションを **いいえ** に設定したままにしてください。
->通知は、**通知** カテゴリ メッセージとして * で指定されたターゲットに送信されます。<a href="Settings/Notifications">設定 -> 通知設定</a>*.
+> 自動一時停止が無効になっている場合でも、配列操作中にバックグラウンド タスクが開始または終了すると通知を受け取ります。以下で配信を設定します <a href="/Settings/Notifications">通知設定</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Yes.=はい
 :end
 
 :parity_tuning_plus_critical_plug:
-> この値は、サーバーのシャットダウンがトリガーされる前に、ディスクの温度が到達できる限界ディスク温度しきい値にどの程度近づくかを示します。
-> 前に一時停止をトリガーするには、小さな正の値が必要な場合があります。Unraidディスクの温度が重大なしきい値に達したことを知らせる通知が送信されます。
+> 各ドライブの臨界温度からこのオフセットを減算して、サーバーをいつシャットダウンするかを決定します。正のオフセットを指定すると、より早くシャットダウンがトリガーされます。クリティカル制限が無効になっているドライブは除外されます。
 >
->個別のドライブに対して明示的なしきい値が定義されている場合、これが使用される値です。  そうでない場合は、グローバル設定が使用されます。
+> たとえば、55 °C の制限と 3 °C のオフセットにより、52 °C でシャットダウンがトリガーされます。
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Yes.=はい
 :parity_tuning_plus_logging_plug:
 > **基本** は操作とエラーを報告します。 **デバッグ** は内部決定を追加します。 **テスト** では詳細な診断が追加され、頻繁にメッセージが生成される場合があります。
 >
-> システムログはRAMに保持されます。テストでは、プラグイン ディレクトリにフラッシュ ログを書き込むこともできます。 Plus はそのログを 4 MiB でローテーションし、前のログを 1 つ保持します。フラッシュ ロギングは、診断の収集中​​にのみ使用してください。
+> 新規インストールとデフォルトではシステム ログが使用されます。任意のログ レベルで宛先を選択できます。更新では、保存した選択内容が保持されます。フラッシュ ロギングは診断目的のみに使用してください。プラグインはフラッシュ ログを 4 MiB でローテーションし、以前のコピーを 1 つ保持します。
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Yes.=はい
 :end
 
 :parity_tuning_plus_notify_plug:
-> このオプションは、[設定] -> [システム通知] オプションを有効にした場合にのみ関係します (強く推奨)。
->
-> このオプションを次のように設定すると、<strong>はい</strong>これは、プラグインが配列操作中に増分を一時停止または再開するたびに通知が送信されることを意味します。
->
->このような通知を受け取りたくない場合は、このオプションを **いいえ** に設定したままにしてください。
->
->単なる情報と見なされる通知は、**通常** (緑色) カテゴリ メッセージとして * で指定されたターゲットに送信されます。<a href="Settings/Notifications">設定 -> 通知設定</a>* ただし、より重要なものは、適切と思われる場合、**警告** (オレンジ) または *エラー** (赤色) タイプの通知を使用します。
+> スケジュールされた増分中の一時停止と再開の通知を有効にします。以下で配信を設定します <a href="/Settings/Notifications">通知設定</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Yes.=はい
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> **Yes** に設定すると、アレイまたはプール内のいずれかのディスクが定義された温度しきい値に達した場合に、サーバーの適切なシャットダウンが自動的に開始されます。
-> 温度は、**クリティカル** ディスク温度レベルに設定されたしきい値と比較してチェックされます。個々のドライブに対して限界温度が定義されている場合 ([メイン] タブでドライブをクリックしてアクセス)、これが使用される値です。グローバル設定ではない場合 (*<a href="Settings/DisplaySettings">設定 -> 表示設定</a>）が使用されます。
+> アレイまたはプール ドライブが、設定されたオフセットを差し引いた臨界温度に達したときに、自動サーバー シャットダウンを有効にします。個々のドライブの制限とグローバルのデフォルトを確認します。 <a href="/Settings/DisplaySettings">表示設定</a>.
 >
->このオプションは、何らかの理由でシステムの冷却システムが不十分である場合、または何らかの方法で障害が発生した場合にトリガーされることを目的としています。過熱によりディスクが損傷する前に、適切なシャットダウンを実行したいという考えがあります。トリガーされるシャットダウンは、機能的には、メイン ページのシャットダウン ボタンを押した場合と同じです。UnraidGUI。通知が有効になっている場合は、これが発生したことを示す通知が送信されます。
+> プラグインはシャットダウン前にアラートを送信し、30 秒後に温度と設定を再度チェックします。次にアレイが起動すると、プラグインは前回のサーマル シャットダウンを記録します。
 >
->このようなシャットダウン後にサーバーが再度起動され、アレイが起動されると、理由がわからなかった場合に備えて、温度に関連したシャットダウンが発生したことが通知されます。
->
->**注意:** アレイ操作が不完全な間にアレイが停止した場合、デフォルトのUnraidこの動作では、これまでの進行状況が失われ、最初からやり直すことしかできません。
->
->このプラグインで再起動オプションを有効にしており、*かつ* シャットダウンが適切なシャットダウンである場合は、以前に到達した時点からアレイ操作を再起動しようとします。
+> **注意**
+> 操作が中断されると、進行状況が失われる可能性があります。再起動が有効な場合、プラグインはクリーン シャットダウン後に対象となる操作を再起動しようとします。
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> このオプションを **はい** に設定すると、ドライブの温度によりプラグインがアレイ操作を一時停止または再開するたびに通知が送信されます。<br>このような通知を受け取りたくない場合は、このオプションを **いいえ** に設定したままにしてください。通知は、**通知** カテゴリ メッセージとして * で指定されたターゲットに送信されます。<a href="Settings/Notifications">設定 -> 通知設定</a>*.
+> このオプションを **はい** に設定すると、ドライブの温度によりプラグインがアレイ操作を一時停止または再開するたびに通知が送信されます。<br>このような通知を受け取りたくない場合は、このオプションを **いいえ** に設定したままにしてください。通知は、**通知** カテゴリ メッセージとして * で指定されたターゲットに送信されます。<a href="/Settings/Notifications">設定 -> 通知設定</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -643,5 +843,4 @@ sec=秒
 sector=セクター
 trigger unknown - assume manual=トリガーが不明 - 手動であると仮定します
 unknown=不明
-using scheduled mode of %s=のスケジュールされたモードを使用する%1$s
 where action is one of=ここでアクションは次のいずれかです

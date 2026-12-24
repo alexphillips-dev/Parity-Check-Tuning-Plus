@@ -35,6 +35,33 @@ function pctDiskEntries(array $disks) {
     return $entries;
 }
 
+// A later change to native limits can make saved offsets impossible. Preserve
+// a reachable pause and use the usual 3/8 °C offsets where they still fit.
+function pctHeatThresholds($limit, array $config) {
+    if ($limit <= 0) return [null, null];
+    $pause = $limit - (float)($config['parityTuningPlusHeatHigh'] ?? 3);
+    $resume = $limit - (float)($config['parityTuningPlusHeatLow'] ?? 8);
+    if ($pause <= 0) $pause = $limit > 3 ? $limit - 3 : $limit;
+    if ($resume <= 0 || $resume >= $pause) {
+        $resume = $limit > 8 && $limit - 8 <= $pause - 1 ? $limit - 8 : $pause - min(1, $pause / 2);
+    }
+    return [$pause, $resume];
+}
+
+function pctMinimumHeatLimit() {
+    [$disks, $display] = pctTemperatureInputs();
+    if (!is_array($display)) return false;
+    $limits = [];
+    foreach (pctDiskEntries(is_array($disks) ? $disks : []) as $name => $disk) {
+        if (!preg_match('/^(?:parity[0-9]*|disk[0-9]+)$/D', (string)$name)) continue;
+        $limits[] = pctDiskTemperatureLimit($disk, $display, 'hotTemp');
+    }
+    // An offline array can expose no slots. Use the configured global warning.
+    if (!$limits) $limits[] = pctDiskTemperatureLimit([], $display, 'hotTemp');
+    $limits = array_filter($limits, static function ($limit) { return $limit > 0; });
+    return $limits ? min($limits) : null;
+}
+
 function pctArrayTemperatures($disks, array $display, array $config) {
     $result = ['hot' => [], 'warm' => [], 'unknown' => false];
     $arrayName = '/^(?:parity[0-9]*|disk[0-9]+)$/D';
@@ -48,14 +75,14 @@ function pctArrayTemperatures($disks, array $display, array $config) {
         if (!preg_match($arrayName, (string)$name)) continue;
         $seen = true;
         if (($disk['temp'] ?? null) === '*') continue;
-        $limit = pctDiskTemperatureLimit($disk, $display, 'hotTemp');
-        if ($limit <= 0) continue;
+        [$pause, $resume] = pctHeatThresholds(pctDiskTemperatureLimit($disk, $display, 'hotTemp'), $config);
+        if ($pause === null) continue;
         $temperature = pctDiskTemperature($disk);
         if ($temperature === null) {
             $result['unknown'] = true;
-        } elseif ($temperature >= $limit - (float)($config['parityTuningPlusHeatHigh'] ?? 3)) {
+        } elseif ($temperature >= $pause) {
             $result['hot'][$name] = $temperature;
-        } elseif ($temperature > $limit - (float)($config['parityTuningPlusHeatLow'] ?? 8)) {
+        } elseif ($temperature > $resume) {
             $result['warm'][$name] = $temperature;
         }
     }
@@ -81,13 +108,26 @@ function pctReadArrayTemperatures(array $config) {
     return $result;
 }
 
+function pctCriticalOffsetValid($offset) {
+    [$disks, $display] = pctTemperatureInputs();
+    if (!is_array($display)) return false;
+    $entries = pctDiskEntries(is_array($disks) ? $disks : []);
+    foreach ($entries ?: [[]] as $disk) {
+        $limit = pctDiskTemperatureLimit($disk, $display, 'maxTemp');
+        if ($limit > 0 && (float)$offset >= $limit) return false;
+    }
+    return true;
+}
+
 function pctCriticalTemperatureDrives(array $disks, array $display, $offset) {
     $critical = [];
     foreach (pctDiskEntries($disks) as $name => $disk) {
         $temperature = pctDiskTemperature($disk);
         if ($temperature === null) continue;
         $limit = pctDiskTemperatureLimit($disk, $display, 'maxTemp');
-        if ($limit > 0 && $temperature >= $limit - (float)$offset) $critical[$name] = $temperature;
+        // A changed per-drive limit can invalidate a previously safe offset.
+        $threshold = (float)$offset < $limit ? $limit - (float)$offset : $limit;
+        if ($limit > 0 && $temperature >= $threshold) $critical[$name] = $temperature;
     }
     return $critical;
 }

@@ -29,6 +29,10 @@ if (!defined('PCT_PLUS_READ_ONLY')) define('PCT_PLUS_READ_ONLY', true);
 require_once "/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php";
 require_once PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.status.php';
 $pctSnapshot = pctStatusSnapshot(pctScheduleNow());
+$pctHeatLimit = pctMinimumHeatLimit();
+$pctHeatWarning = $pctHeatLimit > 0
+    ? sprintf(pctT('Both offsets must be below the lowest enabled array disk warning limit (%s °C).'), $pctHeatLimit)
+    : '';
 $pctSupport = json_encode($pctSnapshot, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
 $days   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
@@ -42,18 +46,13 @@ function initialiseParityTuningPlus(form) {
 
 <? parityTuningPlusLoggerTesting("Parity Check Tuning Plus settings page being displayed");?>
   
-  // Force options that require parity to be present to the 'No' valueset to 
-  // or Cumulative at Unraid level as then plugin cannot handle increments
-  // ... and then also hide them
-  <? if ($parityTuningPlusNoParity || $parityTuningPlusCumulative):?>
-	form.parityTuningPlusRecon.value = "0";
-	form.parityTuningPlusClear.value = "0";
-  <?else:?>
-  	document.getElementById('parityTuningPlusClearDisplay').style.display  = "inline";
-	document.getElementById('parityTuningPlusReconDisplay').style.display  = "inline";
-  <?endif;?>
+  // Disabled switches retain their saved choice but do not participate in Apply or preview.
+  for (const [type, enabled] of Object.entries(<?=json_encode(pctScheduleEligibility())?>)) {
+    const name = 'parityTuningPlus' + type;
+    form.elements[name].disabled = !enabled;
+    document.getElementById(name + 'Display').style.display = enabled ? 'inline' : 'none';
+  }
 
-  // Force options that cannot be used if Cumulative set to Yes to 'No'
   <? if ($parityTuningPlusCumulative):?>  
     // Give warning if user has just activated Cumulative mode at Unraid level
 	if	(form.parityTuningPlusScheduled.value == "1") {
@@ -61,18 +60,11 @@ function initialiseParityTuningPlus(form) {
 			  text: <?=pctJ('The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments')?>,
 			  icon: "error"});
 	}
-	form.parityTuningPlusScheduled.value="0";
-	form.parityTuningPlusAutomatic.value="0";
-	form.parityTuningPlusManual.value="0";
-  <?else:?>
-	document.getElementById('parityTuningPlusScheduledDisplay').style.display  = "inline";
-	document.getElementById('parityTuningPlusAutomaticDisplay').style.display  = "inline";
-	document.getElementById('parityTuningPlusManualDisplay').style.display  = "inline";
   <?endif;?>
   
   // Backup option cannot be used if plugin not installed
   <? if ($parityTuningPlusNoBackup):?>
-     form.parityTuningPlusBackup.value = "0";
+     form.parityTuningPlusBackup.disabled = true;
   <?else:?>
   	 document.getElementById('parityTuningPlusBackupDisplay').style.display  = "inline";
   <?endif;?>
@@ -84,11 +76,7 @@ function initialiseParityTuningPlus(form) {
 // Fields to be enabled/disabled or hidden/shown as appropriate and any forced values for fields
 
 function presetParityTuningPlus(form) {
-  if ((form.parityTuningPlusManual.value == '0')
-  && (form.parityTuningPlusScheduled.value == '0')
-  && (form.parityTuningPlusAutomatic.value == '0')
-  && (form.parityTuningPlusClear.value == '0')
-  && (form.parityTuningPlusRecon.value == '0')) {
+  if (!plusIncrementsEnabled(form)) {
     document.getElementById('parityTuningPlusIncrementDisplay').style.display = "none"; 
   } else {
     document.getElementById('parityTuningPlusIncrementDisplay').style.display = "inline"; 
@@ -117,10 +105,6 @@ function presetParityTuningPlus(form) {
 	}	 
   }
 
-  // Hide Notifications for background tasks unless being monitored
-  document.getElementById('parityTuningPlusBackgroundDisplay').style.display  = 
-  ((form.parityTuningPlusMover.value == "0") && (form.parityTuningPlusBackup.value == "0")) ? "none":"inline";
-
   // Hide heat temperature setting unless monitoring heat for pause/resume 
   document.getElementById('parityTuningPlusHeatDisplay').style.display = 
   (form.parityTuningPlusHeat.value == "0" ? "none" : "inline");
@@ -128,18 +112,6 @@ function presetParityTuningPlus(form) {
   // Hide crtial heat temperature shutdown setting unless heat for shutdown
   document.getElementById('parityTuningPlusCriticalDisplay').style.display = (form.parityTuningPlusHeatShutdown.value == "0" ? "none" : "inline");
   checkCustomOptions(form, false);
-  
-  switch (form.parityTuningPlusLogging.value) {
-	case "0": // Basic
-	case "1": // Debug
-		// Only allow logging to flash drive in Testing Mode
-		form.parityTuningPlusLogTarget.value = "0";	
-		form.parityTuningPlusLogTarget.style.display = "none";
-		break;
-  	case "2": // Testing
-		form.parityTuningPlusLogTarget.style.display = "inline";
-		break;
-  }
 }
 
 function confirmReconYes(form) {
@@ -164,13 +136,14 @@ $(document).ready(function(){
 });
 
 function normalizedCron(value) {
-    if (/[\r\n\x00]/.test(value)) return false;
-    const {bounds, names, part: pattern} = <?=json_encode(pctCronGrammar(), JSON_HEX_TAG)?>;
+    if (value.length > 256 || /[\r\n\x00]/.test(value)) return false;
+    const {bounds, names, part: pattern, alias} = <?=json_encode(pctCronGrammar(), JSON_HEX_TAG)?>;
     const fields = value.replace(/^[ \t]+|[ \t]+$/g, '').toLowerCase().split(/[ \t]+/);
     if (fields.length !== bounds.length) return false;
     const partPattern = new RegExp('^' + pattern + '$(?![\\s\\S])');
     for (let index=0; index<fields.length; index++) {
-        for (const [name, number] of Object.entries(names[index])) fields[index] = fields[index].split(name).join(number);
+        fields[index] = fields[index].replace(new RegExp(alias, 'g'), (_, prefix, name) =>
+            prefix + (names[index][name] ?? name));
         for (const part of fields[index].split(',')) {
             const match = part.match(partPattern);
             if (!match || (match[2] && (+match[2]<1 || +match[2]>bounds[index][1]))) return false;
@@ -183,22 +156,60 @@ function normalizedCron(value) {
     return fields.join(' ');
 }
 
+// Mirror the server's expanded sets and day-of-month/weekday rule, including Sunday 7.
+function plusCronOverlap(first, second) {
+    const bounds = <?=json_encode(pctCronGrammar()['bounds'])?>;
+    function expand(expression) {
+        return expression.split(' ').map((field, index) => {
+            const values = new Set();
+            for (const part of field.split(',')) {
+                const [range, step = '1'] = part.split('/');
+                const [low, high = low] = range === '*' ? bounds[index] : range.split('-').map(Number);
+                for (let n = low; n <= high; n += Number(step)) values.add(index === 4 && n === 7 ? 0 : n);
+            }
+            return values;
+        });
+    }
+    function matches(fields, day, weekday) {
+        const dom = fields[2].has(day), dow = fields[4].has(weekday);
+        return fields[2].size === 31 || fields[4].size === 7 ? dom && dow : dom || dow;
+    }
+    const a = expand(first), b = expand(second);
+    if (![0,1].every(index => [...a[index]].some(n => b[index].has(n)))) return false;
+    for (const month of a[3]) {
+        if (!b[3].has(month)) continue;
+        const days = new Date(Date.UTC(2000, month, 0)).getUTCDate();
+        for (let day = 1; day <= days; day++) {
+            for (let weekday = 0; weekday < 7; weekday++) {
+                if (matches(a, day, weekday) && matches(b, day, weekday)) return true;
+            }
+        }
+    }
+    return false;
+}
+
+function plusIncrementsEnabled(form) {
+    return ['Manual','Scheduled','Automatic','Clear','Recon'].some(key=>!form['parityTuningPlus'+key].disabled && form['parityTuningPlus'+key].value==='1');
+}
+
 function checkCustomOptions(form, showDialog = true) {
-    const increments = ['Manual','Scheduled','Automatic','Clear','Recon'].some(key=>form['parityTuningPlus'+key].value==='1');
     const apply = form.elements['#apply'];
-    if (!increments) {
+    if (!plusIncrementsEnabled(form)) {
         apply.disabled = false;
         return true;
     }
     if (form.parityTuningPlusFrequency.value !== '1') return checkTimeRange(form, showDialog);
     const pause = normalizedCron(form.parityTuningPlusPauseCustom.value);
     const resume = normalizedCron(form.parityTuningPlusResumeCustom.value);
-    const valid = pause !== false && resume !== false && pause !== resume;
+    const possible = pause !== false && resume !== false && plusCronOverlap(pause, pause) && plusCronOverlap(resume, resume);
+    const valid = possible && !plusCronOverlap(pause, resume);
     apply.disabled = !valid;
     if (showDialog && (pause === false || resume === false)) {
         swal({title: <?=pctJ('Error in custom entry')?>,
               text: <?=pctJ('A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week.  Click on the crontab link to get more details on valid formats.')?>,
               icon:"error"});
+    } else if (showDialog && !possible) {
+        swal({title: <?=pctJ('Invalid schedule')?>, icon: 'error'});
     } else if (showDialog && !valid) {
         swal({title: <?=pctJ('Pause and Resume times?')?>,
               text: <?=pctJ('Custom Pause and Resume schedules must never occur in the same minute.')?>, icon: 'error'});
@@ -249,12 +260,28 @@ function checkHeatVeryLarge(value) {
 }
 
 function checkHeatLow(form) {
-  var difference = form.parityTuningPlusHeatLow.value - form.parityTuningPlusHeatHigh.value;
-  if (difference < 1 ) {
-    swal({title: <?=pctJ('Temperature Pause and Resume?')?>,
-          text:<?=pctJ('The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature')?>,
-          icon:"warning"});
+  if (form.parityTuningPlusHeat.value === '0') return true;
+  const pause = form.parityTuningPlusHeatHigh.value;
+  const resume = form.parityTuningPlusHeatLow.value;
+  const decimal = /^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/;
+  // Compare the same whole and fractional parts as pctHeatOffsetsValid().
+  if (decimal.test(pause) && decimal.test(resume) && pause.length <= 256 && resume.length <= 256) {
+    const limit = <?=json_encode($pctHeatLimit)?>;
+    if (limit > 0 && Math.max(Number(pause), Number(resume)) >= limit) {
+      swal({title:<?=pctJ('Temperature Pause and Resume?')?>,
+            text:<?=json_encode($pctHeatWarning, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)?>,
+            icon:'warning'});
+      return false;
     }
+    const [high, highFraction=''] = pause.split('.');
+    const [low, lowFraction=''] = resume.split('.');
+    const gap = BigInt(low) - BigInt(high);
+    if (gap > 1 || (gap === BigInt(1) && lowFraction.replace(/0+$/, '') >= highFraction.replace(/0+$/, ''))) return true;
+  }
+  swal({title: <?=pctJ('Temperature Pause and Resume?')?>,
+        text:<?=pctJ('The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature')?>,
+        icon:"warning"});
+  return false;
 }
 
 function checkAutomaticMode (form) {
@@ -279,13 +306,13 @@ function checkLoggingMode (form) {
             break;
     case "1":
             swal({title: <?=pctJ('Do you really want Debug logging mode?')?>,
-            text:<?=pctJ('Debug mode is intended to give users a feel for when the plugin is active . Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information.')?>,
+            text:<?=pctJ('Debug mode records additional decisions in the selected log destination. Return to Basic after troubleshooting.')?>,
             icon:"warning"});
             break;
 
     case "2":
             swal({title: <?=pctJ('Do you really want Testing logging mode?')?>,
-            text:<?=pctJ('Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin . Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary.')?>,
+            text:<?=pctJ('Testing mode produces detailed, frequent log entries. Use it only while investigating a problem.')?>,
             icon:"warning"});
             break;
     } // end switch
@@ -310,12 +337,28 @@ function parityTuningPlusHistory() {
 	  openChanges("parity_history", <?=pctJ('Parity Operation History')?>, "phistory");
 	} else {
 	  // Native history dialog fallback for older supported hosts.
-	  openBox('/webGui/include/ParityHistory.php','Parity Operation History',600,900,false,'dd');
+	  openBox('/webGui/include/ParityHistory.php',<?=pctJ('Parity Operation History')?>,600,900,false,'dd');
 	}
 }
 
-function parityTuningPlusSettings(form) {
-    return Object.fromEntries(Array.from(new FormData(form)).filter(([name]) => name.startsWith('parityTuningPlus')));
+function parityTuningPlusSettings(form, scheduleOnly = false) {
+    const settings = Object.fromEntries(Array.from(new FormData(form)).filter(([name]) => name.startsWith('parityTuningPlus')));
+    if (!plusIncrementsEnabled(form) || form.parityTuningPlusFrequency.value !== '1') {
+        delete settings.parityTuningPlusResumeCustom;
+        delete settings.parityTuningPlusPauseCustom;
+    }
+    if (scheduleOnly) {
+        const scheduleField = new RegExp(<?=json_encode(PARITY_TUNING_PLUS_SCHEDULE_FIELDS)?>);
+        for (const key of Object.keys(settings)) {
+            if (!scheduleField.test(key)) delete settings[key];
+        }
+        return settings;
+    }
+    if (form.parityTuningPlusHeatShutdown.value === '0') delete settings.parityTuningPlusHeatCritical;
+    if (form.parityTuningPlusHeat.value === '0') {
+        for (const suffix of ['High','Low','Notify']) delete settings['parityTuningPlusHeat'+suffix];
+    }
+    return settings;
 }
 
 async function previewParityTuningPlus(form) {
@@ -331,14 +374,14 @@ async function previewParityTuningPlus(form) {
         native: <?=pctJ('Unraid cumulative scheduling controls increments')?>,
         disabled: <?=pctJ('Plus increments are disabled')?>, invalid: <?=pctJ('Invalid schedule')?>
     };
-    const settings = JSON.stringify(parityTuningPlusSettings(form));
+    const settings = JSON.stringify(parityTuningPlusSettings(form, true));
     try {
         const query = new URLSearchParams({settings});
         const response = await fetch('/plugins/parity.check.tuning.plus/parity.check.tuning.plus.preview.php?' + query,
             {credentials: 'same-origin', cache: 'no-store'});
         if (!response.ok && response.status !== 422) throw new Error();
         const preview = await response.json();
-        if (settings !== JSON.stringify(parityTuningPlusSettings(form))) {
+        if (settings !== JSON.stringify(parityTuningPlusSettings(form, true))) {
             view.textContent = '';
             return;
         }
@@ -370,7 +413,7 @@ function submitParityTuningPlus(form, event) {
     form.elements['#arg[1]'].value = defaults ? 'defaults' : 'apply-settings';
     form.elements['#arg[2]'].value = '';
     if (defaults) return true;
-    if (!checkCustomOptions(form)) return false;
+    if (!checkCustomOptions(form) || !checkHeatLow(form)) return false;
     form.elements['#arg[2]'].value = JSON.stringify(parityTuningPlusSettings(form));
     return true;
 }
@@ -533,7 +576,7 @@ $(function() {
   <select name="parityTuningPlusResumeMinute" 
           size="1" class="narrow"
 		  onChange="checkTimeRange(this.form)">
-<?for ($d=0; $d<=55; $d+=5):?>
+<?for ($d=0; $d<60; $d++):?>
       <?=mk_option($parityTuningPlusCfg['parityTuningPlusResumeMinute'], strval($d), sprintf("%02d", $d)) . "\n"?>
 <?endfor;?>
   </select> &nbsp;&nbsp;HH:MM</span>
@@ -570,7 +613,7 @@ $(function() {
     <select name="parityTuningPlusPauseMinute"
             size="1" class="narrow"
 			onChange="checkTimeRange(this.form)">
-<?for ($d=0; $d<=55; $d+=5):?>
+<?for ($d=0; $d<60; $d++):?>
           <?=mk_option($parityTuningPlusCfg['parityTuningPlusPauseMinute'], strval($d), sprintf("%02d", $d)) . "\n"?>
 <?endfor;?>
     </select> &nbsp;&nbsp;HH:MM</span>
@@ -624,7 +667,7 @@ $(function() {
 
 </div> <!-- parityTuningPlusBackupDisplay -->
 
-<div id="parityTuningPlusBackgroundDisplay" markdown="1" style="display:none">
+<div id="parityTuningPlusBackgroundDisplay" markdown="1" style="display:inline">
 <?=pctH($parityTuningPlusNoBackup ? 'Send notifications for mover running' : 'Send notifications for mover or backup running')?>:
 : <select name="parityTuningPlusBackground" 
           size="1" class="narrow"
@@ -648,6 +691,10 @@ $(function() {
 <?=pctHelp('parity_tuning_plus_hot_plug')?>
 
 <div id="parityTuningPlusHeatDisplay" markdown="1" style="display:none">
+
+<?if ($pctHeatLimit > 0 && (float)$parityTuningPlusCfg['parityTuningPlusHeatLow'] >= $pctHeatLimit):?>
+<p class="warning" role="alert"><?=pctEscape($pctHeatWarning)?></p>
+<?endif;?>
 
 <?=pctH('Pause an array operation at')?>:
 : <span><input name="parityTuningPlusHeatHigh" 
@@ -759,7 +806,8 @@ $(function() {
 
 <?endif;?>
 
+</form>
+
+<?php require PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.mail.view.php'; ?>
 
 <span style="float:right"><?=pctEscape($parityTuningPlusVersion)?></span>
-
-</form>

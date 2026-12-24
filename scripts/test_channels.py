@@ -61,6 +61,45 @@ class Channels(unittest.TestCase):
             packaging.build(channel,dry_run=True,root=self.root)
             self.assertEqual(self.snapshot(),before)
 
+    def test_builder_and_publication_agree_on_version_and_require_install_action(self):
+        import re
+        from check_publish_files import allowed_path
+        valid = self.manifest.read_text()
+        for version in ('2099.10.01', '2099.10.01.', '2099.10.01.01.extra', '2099.1.01.01', '2099.10.01.01'):
+            with self.subTest(version=version):
+                candidate = re.sub(r'<!ENTITY version "[^"]+">', f'<!ENTITY version "{version}">', valid)
+                allowed = allowed_path(f'archives/{packaging.PLUGIN}-{version}.txz')
+                self.assertEqual(allowed, version == '2099.10.01.01')
+                if allowed:
+                    for channel in ('dev', 'main'):
+                        manifest = packaging.channel_manifest(candidate, channel)
+                        self.assertEqual(packaging.manifest_channel(manifest, channel), channel)
+                else:
+                    with self.assertRaises(ValueError):
+                        packaging.manifest_channel(candidate)
+        action = ' Run="upgradepkg --install-new"'
+        self.assertIn(action, valid)
+        for replacement in ('', ' Run="upgradepkg"'):
+            self.manifest.write_text(valid.replace(action, replacement))
+            before = self.snapshot()
+            with self.assertRaises(ValueError):
+                packaging.build('dev', root=self.root)
+            self.assertEqual(before, self.snapshot())
+
+    def test_checksum_sidecars_bind_digest_to_exact_archive(self):
+        from check_branding import validate_sidecar
+        archive = self.root/'candidate.txz'
+        for algorithm in ('md5','sha256'):
+            digest = hashlib.new(algorithm, b'test').hexdigest()
+            path = archive.with_suffix('.'+algorithm)
+            line = f'{digest}  {archive.name}\n'.encode()
+            path.write_bytes(line)
+            validate_sidecar(archive, algorithm, digest)
+            for damaged in (line.replace(b'candidate', b'wrong'), line+line, line.strip(), line.replace(b'  ', b' ')):
+                path.write_bytes(damaged)
+                with self.assertRaises(AssertionError):
+                    validate_sidecar(archive, algorithm, digest)
+
     def test_mixed_or_foreign_channel_urls_fail_before_artifact_changes(self):
         packaging.build('dev',root=self.root)
         valid = self.manifest.read_text()

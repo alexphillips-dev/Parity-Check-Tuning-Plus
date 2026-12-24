@@ -4,4 +4,6 @@ These files are retained verbatim from the official `unraid/webgui` repository f
 
 The tests use these parsers to exercise Unraid's translation-before-evaluation order and native Markdown form rendering. `default-base.css` exercises the host's responsive definition-list grid in the Settings layout checks. The verbatim `monitor` supplies its parity-notification section to isolated completion tests with captured delivery. They do not constitute a full Unraid host installation.
 
+The SMTP regression runs the POST validation block from Unraid 7.4.1's `local_prepend.php` before dispatching the real handler. The harness supplies an isolated state file and replaces host logging. The original fixture stays byte-identical.
+
 The installation tests invoke Unraid 7.4.1's `StartCommand.php` with a fixed `parity_history` request against a temporary plugin tree. Native include files and configuration are simulated.

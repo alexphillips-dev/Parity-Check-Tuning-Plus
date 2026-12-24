@@ -2,6 +2,7 @@
 from pathlib import PurePosixPath
 
 PLUGIN = 'parity.check.tuning.plus'
+VERSION_PATTERN = r'[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+'
 
 
 def validate_members(members):

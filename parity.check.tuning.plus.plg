@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.22.02">
+<!ENTITY version "2026.12.23.21">
 <!ENTITY branch "main">
-<!ENTITY md5 "9eace99146f688f5168ef436066b51cf">
-<!ENTITY sha256 "d66256c65c2e0550e1df35e486b50b09e45602953b621b9d8fa18fe5432817d2">
+<!ENTITY md5 "25904cfa1e034240124b2101d615b015">
+<!ENTITY sha256 "7b0060a5ae65d34585486716b49e42289d52111da24e471ba1a90d92ce46ba72">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,19 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.21
+
+- Start CLI and scheduled checks once and wait up to 30 seconds for progress. Distinguish command failures, unconfirmed starts and tracking problems.
+- Filter History, trends, summaries and matching CSV exports by size and recorded Unraid version. Show version changes without guessing older values.
+- Preserve native timestamps, errors, disk identity and pause durations. Keep partial results separate from full checks and avoid hiding native failures.
+- Add optional SMTP reports for completions, increments and Assistant events. Preview HTML and printable PDFs, send a test, and regenerate recent reports.
+- Review progress, pause reasons, temperature samples, performance comparisons and increment timelines. Choose report detail, attachments and server identification.
+- Preview Assistant ranges in sectors, percentages or storage units. Use non-correcting presets, historical speed estimates, stop warnings and a live interactive sector map.
+- Search logged sectors, confirm writes per web request, track progress and compare the last 25 Assistant results. A check can pass the requested endpoint.
+- Protect pause ownership, restart checkpoints and partial bounds. Validate custom schedules and temperature offsets. Require verified clean completion before completion shutdown.
+- Improve settings, notifications, translations and responsive layouts across all four themes. New installations and Defaults use syslog. New Assistant ranges default to 10 GiB.
+- Update through Plugins and hard-refresh the webGUI. Existing Plus preferences, saved ranges and History are retained. Automatic email starts disabled.
+
 ### 2026.12.22.02
 
 - Show dated four-field Unraid History records with a Legacy badge. Explain skipped records and missing details. Keep entries without error counts out of full parity check trends.
@@ -437,9 +450,9 @@ if [ -f "&historyPath;" ]; then
 elif [ -f /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php ]; then
   install_hook /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php "$plugin_dir/&plugin;.history.php"
 fi
-"$plugin_dir/&plugin;.php" config
+PCT_PLUS_INSTALL_VERSION="&version;" "$plugin_dir/&plugin;.php" config
 echo "&version;" &gt; "$plugin_dir/&plugin;.version"
-rm -f "$config_dir/&plugin;.stopping"
+# Only the array lifecycle can confirm a stop or a subsequent successful start.
 trap - EXIT
 echo "Parity Check Tuning Plus &version; installed."
 </INLINE>

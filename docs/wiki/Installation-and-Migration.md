@@ -1,6 +1,6 @@
 # Installation and migration
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
 
 ## Channel install URLs
 
@@ -16,7 +16,7 @@ Development (`dev`, for development updates):
 https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/dev/parity.check.tuning.plus.plg
 ```
 
-Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its branch keeps future update checks and matching archive downloads on the selected channel. Stable version 2026.12.22.02 is available through the `main` URL.
+Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its branch keeps future update checks and matching archive downloads on the selected channel. Stable version 2026.12.23.21 is available through the `main` URL.
 
 ## Before installation
 
@@ -38,9 +38,9 @@ Recreate settings through the UI. Do not copy old restart, progress, temperature
 1. Preflight checks inspect conflicts before changing hooks.
 2. The installer checks the downloaded archive against its pinned SHA256.
 3. The package installs Plus files and native catalogs.
-4. Post-install preserves native backups, installs the Plus hooks, and creates the CLI link.
-5. Fresh defaults are copied only if the Plus configuration does not exist.
-6. The runtime version is written and `config` generates cron state.
+4. Fresh defaults are copied only if the Plus configuration does not exist.
+5. Post-install preserves native backups, creates the CLI link and installs the Plus hooks.
+6. The installer supplies the incoming version while `config` generates cron state. It writes the installed version after configuration succeeds.
 
 ## Updating Plus
 

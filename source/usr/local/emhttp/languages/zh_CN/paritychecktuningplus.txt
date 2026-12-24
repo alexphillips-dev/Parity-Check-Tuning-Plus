@@ -13,13 +13,21 @@
  outside active period so needs pausing=...在活跃期之外，因此需要暂停
  using =...使用
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=crontab 条目应该有 5 个空格分隔的值，定义分钟、小时、月份中的某一天、月份、星期几。  单击 crontab 链接以获取有关有效格式的更多详细信息。
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=仅凭不匹配无法识别故障磁盘。检查布线、电源、内存稳定性和磁盘运行状况。
 Action=行动
 Active=活跃
+Advanced monitoring and fallback estimates=高级监控和后备估计
+After addressing the cause, run a full parity check to verify the array=解决原因后，运行完整奇偶校验来验证阵列。
 Aligned start sector=对齐起始扇区
+Alignment group=对齐组
 All=全部
+All sizes=所有容量
 Analyze results from an array operation=分析数组操作的结果
+Another array operation is running=另一个数组操作正在运行
 Appears to be a %s array operation=似乎是一个%1$s数组操作
-Apply=申请
+Apply=应用
+Approximate estimate from same-size Unraid checks Correction mode unknown=相同尺寸的近似估计 Unraid 检查。校正模式未知。
+Array coverage=阵列覆盖范围
 Array has just been started=阵列刚刚启动
 Array is being started=阵列正在启动
 Array must be started to use this assistant=必须启动数组才能使用此助手
@@ -28,48 +36,86 @@ Array operation completed=数组操作完成
 Array operation not resumed - outside increment window=数组操作未恢复 - 在增量窗口之外
 Array operation restarted=数组操作重新启动
 Array operation will not be restarted=数组操作不会重新启动
+Array sector map=阵列扇区图
 Array shutdown=阵列关闭
 Array size is not available=数组大小不可用
+Array state unavailable=数组状态不可用
+Array status=阵列状态
 Array stopping=阵列停止
 Array stopping while %s was in progress %s=阵列停止同时%1$s正在进行中%2$s
 Array stopping Restart will be attempted on next array start=阵列停止：将在下次阵列启动时尝试重新启动
 Ascending=升序
+Assistant email events are independent of regular reports All are off by default=助理电子邮件事件独立于定期报告。默认情况下全部关闭。
+Assistant history is unavailable=助理历史记录不可用
+At each increment pause=每次暂停时
+Attach Assistant PDF=附上助手 PDF
 Automatic=自动
 Automatic parity check pause not configured=未配置自动奇偶校验暂停
+Automatic stop unconfirmed=自动停止未确认
+Automatic stop unconfirmed Check the operation on Main=自动停止未经确认。检查Main 上的操作。
 Average Speed=平均速度
 Average increments=平均增量
 Average parity check speed=平均奇偶校验速度
 Average runtime=平均运行时间
+Awaiting operation confirmation=等待操作确认
 Background activity %s=后台活动：%1$s
 Basic=基础
 Before you can set this option to Yes you must first have enabled system notifications=您必须先启用系统通知，然后才能将此选项设置为“是”。
+Block size=块大小
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=块代表 512 字节的逻辑扇区。该映射无法确定磁盘运行状况。
+Both offsets must be below the lowest enabled array disk warning limit %s °C=两个偏移量必须低于启用的最低阵列磁盘警告限制 (%1$s °C).
+Byte offset=字节偏移量
+Cancel=取消
 Cancel a running parity check=取消正在运行的奇偶校验
 Cancel request=取消请求
 Canceled=取消
+Canceled Full coverage was not confirmed=取消。未确认全面覆盖。
 Chart metric=图表指标
-Check=检查
-Choose a start point and a larger end point within the disk=在磁盘内选择一个起点和一个较大的终点
+Check preview=检查预览
+Check running Plus could not initialize tracking=检查正在进行。Plus 无法开始跟踪进度。
+Check start unconfirmed Verify array status before retrying=无法确认检查是否已启动。请先查看阵列状态，再决定是否重试。
+Check the pause in Unraid before resuming manually=检查暂停时间 Unraid 在手动恢复之前。
+Check the report options, alias and HTTPS address=检查报告选项、别名和 HTTPS 地址。
+Check the server, port, email addresses and login details=检查服务器、端口、电子邮件地址和登录详细信息。
+Checkable capacity=可检查容量
+Checks used=采用的校验次数
 Choose sectors or percentages=选择部门或百分比
 Choose whether to write corrections=选择是否写入更正
+Clear Assistant history=清除助理历史记录
+Clear selection=清除选择
 Click to show Array Operations history=单击可显示阵列操作历史记录
 Click to show Parity check entries from syslog=单击可显示 syslog 中的奇偶校验条目
+Close=关闭
 Command Line was=命令行是
+Compare similar checks=比较类似的检查
 Completed=已完成
 Completed full parity checks only Missing values are excluded from averages=仅完成完整奇偶校验。缺失值被排除在平均值之外。
 Completed partial check %s=已完成部分检查（%1$s)
 Completed with errors=已完成但有错误
 Configuration=配置
-Correcting=纠正
+Configured=已配置
+Connection security=连接安全
+Copied=已复制
+Copy sector=复制扇区
+Corrected=已更正
+Correcting=修正错误
 Correction mode=校正方式
+Current restrictions=目前的限制
 Custom=定制
 Custom Pause and Resume schedules must never occur in the same minute=自定义暂停和恢复计划绝不能在同一分钟内发生。
+Custom alias=自定义别名
 Daily=每日
+Data drives=Data drives
 Data-Rebuild=数据重建
 Date=日期
 Debug=调试
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=调试模式旨在让用户了解插件何时处于活动状态。调试模式可以在系统日志文件中频繁生成附加日志条目，因此如果您对此信息不感兴趣，请不要使调试模式处于活动状态。
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=调试模式在选定的日志目标中记录其他决策。故障排除后返回基本模式。
 Defaults=默认值
+Delete all saved Assistant results=删除所有已保存的 Google 助理结果？
+Delete result=删除结果
+Delete this Assistant result=删除此 Google 助理结果吗？
 Descending=降序
+Detailed=详细
 Detected a change to the disk configuration=检测到磁盘配置发生更改
 Detected disk configuration reset=检测到磁盘配置重置
 Detected shutdown that was due to following drives reaching critical temperature=检测到由于后续驱动器达到临界温度而导致的关闭
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=您确实要登录到闪存驱动�
 Do you really want to pause Automatic checks=您真的要暂停自动检查吗？
 Do you really want to pause Clear operations=您确实要暂停清除操作吗？
 Done=完成
+Download PDF=下载PDF
 Download support data=下载支持数据
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=跨块拖动、移动边界或使用 Shift 和箭头键。准备范围在检查块周围添加边距。地图编辑会关闭更正。
 Drives been above resume temperature threshold for %s minutes=驱动器高于恢复温度阈值的时间%1$s分钟
 Drives cooled down=驱动器冷却
 ERROR=错误
+Each login field is limited to 512 UTF-8 bytes=每个登录字段的长度限制为 512 UTF-8 字节。
 Elapsed Time=经过时间
+Email=电子邮件
+Email format=电子邮件格式
+Email reports=电子邮件报告
+Email request failed Check the SMTP settings and your web session=电子邮件请求失败。检查 SMTP 设置和您的 Web 会话。
+Email settings are busy Try again shortly=电子邮件设置正忙。稍后再试。
+Email settings changed Reload the page before continuing=电子邮件设置已更改。在继续之前重新加载页面。
+Email settings removed=电子邮件设置已删除。
+Email settings saved=电子邮件设置已保存。
 End date=结束日期
 End date must be on or after the start date=结束日期必须在开始日期或之后。
 End point for check=检查终点
+Endpoint watch=端点监视
+Enter a decimal capacity within the array using a decimal point=使用小数点输入数组内的小数容量。
 Error=错误
 Error in custom entry=自定义输入错误
 Errors=错误
+Errors were reported Review disk health and the operation history=报告了错误。查看磁盘健康状况和操作历史记录。
+Estimated active time=预计活跃时间
+Estimated active time left=预计剩余活跃时间
+Estimated finish if uninterrupted=如果不间断的话预计完成
+Estimated time to stop=预计停止时间
+Estimated windows left=Estimated windows left
+Estimates assume one sampling interval Native updates and stopping can take longer=估计值假设一个采样间隔。本机更新和停止可能需要更长时间。
+Expand map=展开地图
 Export all as CSV=全部导出为 CSV
 Export matches as CSV=将匹配导出为 CSV
 Export record as JSON=将记录导出为 JSON
+Extended range=较大的扫描范围
 Failed=失败
+Fallback monitor=回退监视器
+Fewer than three comparable checks=可供比较的校验不足三次
 Filters=过滤器
+Finish estimates=完成估算
+Fit selection=显示整个选区
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=闪存日志记录会增加对闪存驱动器的写入。 Plus 保留当前日志和一份轮换日志。仅在收集诊断信息时使用闪存日志记录。
 Flash only=仅闪光灯
 Following drives overheated=跟随驱动器过热
 Friday=周五
+Full array=整个阵列
+Full checks with matching size and correction mode Layout unknown=全面检查匹配尺寸和校正模式。布局未知。
+Full checks with matching size, layout and correction mode=全面检查匹配尺寸、布局和校正模式
 High disk temperatures can shutdown server=高磁盘温度可能会导致服务器关闭
+Historical log entries=历史日志条目
+Historical speed=历史速度
 History=历史
+How this estimate was calculated=这个估计是如何计算的
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=如果端点观察程序不可用，则计划的监视器将检查进度。实时状态显示正在使用哪种方法。
 Inactive time=不活跃时间
 Incompatible options=不兼容的选项
 Inconsisten state information - Restart requested but no progress file=状态信息不一致 - 请求重新启动但没有进度文件
+Incorrect=不正确
+Increment details=增量详情
 Increment frequency=增加频率
 Increment pause time=增加暂停时间
+Increment paused=当前阶段已暂停
 Increment resume time=增加恢复时间
 Increment window=增量窗口
 Increments=增量
 Interrupted=被打断
+Interrupted or canceled checks=校验被中断或取消
 Invalid check range=检查范围无效
 Invalid schedule=时间表无效
 Invalid timestamp=时间戳无效
+Jump to sector=跳转至扇区
 Last 12 months=过去 12 个月
 Last 30 days=过去 30 天
 Last 6 months=过去 6 个月
@@ -126,23 +210,35 @@ Last observed sector=最后观察到的扇区
 Last passed parity check=最后通过奇偶校验
 Last restart=上次重启
 Latest change=最新变化
+Leave blank to keep the saved password=留空以保留保存的密码
 Legacy=旧格式
 Legacy records included=已包含的旧记录
 Loading schedule preview=加载时间表预览
+Mail delivery is unavailable Check PHP and curl on the server=无法发送电子邮件。请检查服务器上的 PHP 和 curl。
 Malformed record=格式错误的记录
 Manual=手册
 Manual pause=手动暂停
 Manually paused=手动暂停
 Manually resumed=手动恢复
+Margin on each side=两侧边距
+Mark Unraid version changes=标记 Unraid 版本变化
 Measurements=测量值
+Median speed=中位速度
 Method used to specify start and stop points=用于指定起点和终点的方法
+Missing readings=Missing readings
 Monday=星期一
+Monitor interval=监测间隔
 Multiple increments=多次增量
 Native array state unavailable=本机阵列状态不可用
+Native check command failed=本机检查命令失败
 Native command did not reach the requested state=本机命令未达到请求的状态
 Native start accepted, awaiting confirmation=本机启动已接受，正在等待确认
 Native status=本地身份
+Nearby sectors up to 128 MiB apart are grouped together=相距最多 128 MiB 的附近扇区被分组在一起。
+Newest first=最新的优先
 Next=下一步
+Next eligible window=下一个符合条件的窗口
+Next reported sector=下一个报告的部门
 Next scheduled window=下一个预定窗口
 No.=否
 No Parity disk present=不存在奇偶校验磁盘
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=没有正在进�
 No array operation in progress but restart information saved=没有正在进行的阵列操作，但已保存重启信息
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=阵列操作完成时，不会检查服务器上是否有任何其他活动正在运行。作为一项安全措施，如果您在阵列操作运行时关闭此选项，则关闭将中止。
 No comparable checks=没有类似的检查
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=未找到兼容的完整奇偶校验。历史需要成功检查匹配的大小和记录的运行时间。
 No confirmed Plus stop=未确认加站
 No matching history rows=没有匹配的历史行
+No matching sectors=没有匹配的扇区
 No parity check entries found in syslog=在系统日志中找不到奇偶校验条目
 No parity check history present=不存在奇偶校验历史记录
 No parity present, so no automatic parity check=不存在奇偶校验，因此没有自动奇偶校验
 No restart information present=不存在重启信息
+No saved Assistant checks=没有保存的助理检查
 No upcoming schedule edges=没有即将到来的时间表边缘
-Non-Correcting=不纠正
+Non-Correcting=不修正
+Non-correcting check Review disk health and parity history before deciding on a correcting check=非更正检查。在决定进行纠正检查之前，请检查磁盘运行状况和奇偶校验历史记录。
 Not allowed as %s already running=不允许作为%1$s已经运行
 Not automatic check %s=不自动检查（%1$s)
 Not recorded=未记录
 Notifications not enabled=通知未启用
+Observed coverage=观察覆盖范围
+Observed overrun=额外扫描的扇区数
+Observed traversal=观察遍历
 Observed wait times=观察到的等待时间
+Observed waits may overlap=观察到的等待可能会重叠
+Occurrences=发生次数
+Off.=关闭
+Oldest first=最老的在前
+On completion=完成时
+On completion and at each increment pause=完成时和每次暂停时
 Only able to start a Read-Check as no parity drive present=由于不存在奇偶校验驱动器，因此只能启动读取检查
 Only able to start a Read-Check due to number of disabled drives=由于禁用驱动器的数量，只能启动读取检查
+Only recent entries are shown=仅显示最近的条目
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=仅显示记录的详细信息。当前的时间表无法告诉我们早期的行动是如何开始的。
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=仅搜索当前系统日志。重新启动或日志轮换可以删除旧条目。重复的错误值得进一步调查。
+Open Unraid=打开 Unraid
+Operation details=操作详情
+Operation insights=运营洞察
 Operations=运营
 Option not currently recognized=目前无法识别选项
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=可选。主机名和可选端口将调度程序链接添加到外发电子邮件。留空以保持地址的私密性。
 Outcome=结果
+Outside selection=外部选择
 Outside the increment window=在增量窗口之外
 Outside time slot for running operation type=运行操作类型的外部时段
 PAUSED=暂停
+PDF attachment=PDF附件
+PDF technical notes=PDF 技术说明
+PDF temperatures by drive slot=按驱动器插槽划分的 PDF 温度
 Parity Check=奇偶校验
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus记录
 Parity Check Tuning Plus status=Parity Check Tuning Plus 状态
 Parity Operation History=奇偶校验操作历史
 Parity Sync Data Rebuild=奇偶校验同步/数据重建
+Parity check entries from syslog=系统日志中的奇偶校验条目
 Parity check trends=奇偶校验趋势
+Parity disk=奇偶校验盘
+Parity disks=奇偶校验磁盘
+Parity drives=Parity drives
 Parity-Check=奇偶校验
 Parity-Sync=奇偶校验同步
 Partial=部分
 Partial check=部分检查
 Partial check not started=部分检查未开始
+Partial checks completed=部分检查已完成
+Partial checks with errors=部分检查有错误
 Partial parity check %s=部分奇偶校验（%1$s)
+Partly selected=部分选定
+Partly traversed=部分穿越
 Passed=通过
+Password or app password=密码或应用程序密码
 Pause=暂停
 Pause %s=暂停%1$s
 Pause a running array operation=暂停正在运行的数组操作
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=暂停磁盘清除操作可以延长磁盘成功添加到阵列并准备格式化并用于数据存储之前的时间。  在大多数系统上，磁盘清除操作不会对性能产生不利影响，因此通常会禁用此选项。
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=暂停正在构建奇偶校验或重建故障磁盘的操作存在一定程度的风险，因为在该操作成功完成之前，您的阵列不会回到受保护状态。   仅当操作对系统使用产生不利影响并且您不担心系统再次处于受保护状态之前会花费额外的时间时，才启用此选项。
 Pausing automatic parity check=暂停自动奇偶校验
+Peak temperature=Peak temperature
 Percentage=百分比
 Percentage endpoints must be between 0 and 100=百分比端点必须介于 0 到 100 之间
 Period=期间
 Plus increments are disabled=加增量被禁用
 Plus operation types=加操作类型
 Plus stop confirmed=加站已确认
+Port=港口
+Position=职位
+Possible overrun=可能额外扫描的数据量
+Possible total scanned=预计扫描数据总量
+Prepare range=准备范围
+Prepares a new range with corrections off Review it before starting=准备一个新的范围并关闭修正。开始之前先回顾一下。
+Presets use your start point and turn corrections off Only ranges that fit are available=预设使用您的起点并关闭校正。仅提供适合的范围。
+Preview email and PDF=预览电子邮件和 PDF
+Preview ready No email was sent=预览准备就绪。没有发送电子邮件。
+Preview report=预览报告
 Preview schedule=预览时间表
 Preview support data=预览支持数据
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=预览使用当前选项而不发送或保存。发送时使用保存的收件人和最近完成的操作。
 Previous=上一页
+Previous Assistant checks=以前的助理检查
+Previous checks=之前的检查
+Previous comparable check=以前的可比检查
+Previous reported sector=先前报告的行业
+Progress=进展
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=定期对进度进行采样。简短的检查可以在样本之间传递其目标。该估算使用可比较的已完成检查，不包括暂停和停止延迟。
 Range=范围
-Read Check=阅读支票
+Range from start point=从起点开始的范围
+Raw entries=原始条目
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=如果服务器、端口、安全性或用户名发生更改，请重新输入密码。将两个登录字段留空，以进行无需身份验证的中继。
+Read Check=读取检查
 Read-Check=读检查
+Ready=准备好
+Recent increments=最近的增量
+Recipient email=收件人电子邮件
+Recommended range=推荐范围
 Records loaded=记录已加载
 Records skipped=已跳过的记录
+Refresh=刷新
+Remaining data=剩余数据
+Remove email settings=删除电子邮件设置
+Remove the SMTP configuration and saved password=删除 SMTP 配置和保存的密码吗？
+Repeat range=重复范围
+Repeated temperature pauses were observed Review cooling and the configured limits=观察到重复的温度暂停。检查冷却和配置的限制。
+Report identification=报告鉴定
+Report options=报告选项
+Report preview=报告预览
+Reported sectors in range=报告范围内的行业
+Request failed Reload the page and try again=请求失败。重新加载页面并重试。
 Requested end sector=请求的结束扇区
+Requested size=要求尺寸
+Requested start sector=请求的起始扇区
 Requires Unraid 6103 or later=需要Unraid6.10.3 或更高版本
 Reset filters=重置过滤器
 Reset settings to defaults=将设置重置为默认值
+Reset view=重置视图
 Restart pending=重启待定
 Restart requested - but appears to not be happening=请求重新启动 - 但似乎没有发生
 Restart will not be attempted=不会尝试重新启动
 Restarted but prior pause could not be restored=已重新启动但无法恢复之前的暂停
-Resume=简历
-Resume %s=简历%1$s
+Resume=继续
+Resume %s=继续 %1$s
 Resume a paused array operation=恢复暂停的数组操作
 Resume an array operation at=恢复数组操作
 Resume array operations on next array start=在下一个数组开始时恢复数组操作
+Resume depends on the schedule and all active restrictions clearing=恢复取决于时间表和所有有效限制的清除。
 Resumed=恢复
+Review the result in Unraid Main and History=查看结果 Unraid 主要和历史。
 Rows per page=每页行数
+Running · Automatic stop armed=运行·自动停止布防
 Runtime=运行时
+SMTP authentication failed Check the username and app password=SMTP 验证失败。检查用户名和应用程序密码。
+SMTP server=SMTP服务器
+SMTP server accepted the report=SMTP 服务器已接受报告。
+SMTP server accepted the test email Check your inbox and PDF attachment=SMTP 服务器接受测试电子邮件。检查您的收件箱和 PDF 附件。
+Sample data=样本数据
+Sample data only No array operation was started=仅示例数据。没有启动数组操作。
 Saturday=星期六
+Save changes before testing=测试前保存更改。
+Save email settings=保存电子邮件设置
+Save email settings before sending a test The PDF attachment is optional=在发送测试之前保存电子邮件设置。 PDF 附件是可选的。
+Saving results=保存结果
 Schedule preview unavailable=计划预览不可用
 Scheduled=预定
+Search entries=搜索条目
 Search operations=搜索操作
 Sector Numbers=扇区编号
 Sector endpoints must be whole numbers within the disk=扇区端点必须是磁盘内的整数
+Sector number=扇区号
 Sectors=部门
+Sectors per block=每个块的扇区数
+Select group=选择组
+Select visible=选择可见
+Selected sectors=选定的行业
+Send last completed report=发送最后完成的报告
 Send notification=发送通知
 Send notifications for Pause or Resume of increments=发送暂停或恢复增量的通知
 Send notifications for mover or backup running=发送移动程序或备份运行的通知
 Send notifications for mover running=发送移动器运行通知
 Send notifications for temperature related Pause or Resume=发送与温度相关的暂停或恢复通知
+Send reports=发送报告
+Send test email=发送测试电子邮件
+Send the last completed report to the saved recipient=将最后完成的报告发送给保存的收件人？
+Sender email=发件人电子邮件
 Server time=服务器时间
 Server will be shutdown when array operation completes=阵列操作完成后服务器将关闭
+Set end=设定结束
+Set start=设置开始
 Settings could not be activated Check the current schedule and system log=无法激活设置。检查当前计划和系统日志。
 Settings reset to default values=设置重置为默认值
 Settings saved and schedule activated=保存设置并激活计划
+Short range=较小的扫描范围
 Show Sector Numbers=显示扇区号
 Show the status of a running parity check=显示正在运行的奇偶校验的状态
 Shutdown aborted=关机中止
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=出了问�
 Sort by=排序依据
 Sort order=排序顺序
 Speed=速度
+Speed change=变速
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=速度低于最近的中位数。如果这种情况持续存在，请检查并发活动、冷却和驱动器运行状况。
 Start a correcting parity check=开始纠正奇偶校验
 Start a non-correcting parity check=启动非纠正奇偶校验
 Start a parity check with scheduled settings=使用预定设置启动奇偶校验
 Start a partial parity check=启动部分奇偶校验
+Start alignment=起始扇区对齐
+Start confirmed=开始确认
+Start correcting check=开始奇偶校验并修正错误
 Start date=开始日期
+Start partial check=开始部分检查
 Start point for check=检查起点
 Start the array=启动阵列
 Start the array and wait for other array operations to finish=启动数组并等待其他数组操作完成
+Start unconfirmed Check array status before retrying=开始未确认。重试之前检查阵列状态。
+Start with a non-correcting check Enable corrections only when you intend to update parity=从非纠正检查开始。仅当您打算更新奇偶校验时才启用更正。
 Starting Shutdown=开始关机
 Status=状态
+Stop failed Plus will retry while ownership is verified=停止失败。 Plus 将在验证所有权时重试。
+Stop requested Waiting for native confirmation=要求停止。等待本机确认。
 Stop the array=停止阵列
 Successful=成功
+Summary=总结
 Sunday=周日
 Syslog and Flash=系统日志和闪存
+Syslog is unavailable=系统日志不可用
 Syslog only=仅系统日志
 System crashed=系统崩溃
+TLS verification failed Check the server name, certificate and port=TLS 验证失败。检查服务器名称、证书和端口。
+Target reached Waiting for the monitor=目标达到了。等待监视器。
+Technical sector information=技术部门信息
 Temperature=温度
 Temperature Pause and Resume=温度暂停和恢复？
+Temperature summary=温度汇总
+Test report=检测报告
 Testing=测试
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=测试模式通常仅由插件作者使用或在收集插件中可疑错误的证据时使用。测试模式非常冗长，并会生成大量额外的日志条目，因此除非确实有必要，否则您不希望启用它。
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=测试模式会生成详细、频繁的日志条目。仅在调查问题时使用它。
 The Pause and Resume times cannot be identical=暂停和恢复时间不能相同。
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=暂停和恢复时间的增量长度将超过 12 小时，这是不寻常的。  您确定这些方法是正确的吗？
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=恢复值必须大于暂停值，以便与热量相关的暂停和恢复正常工作，因为在计算所需温度时，它们都会从磁盘温度警告值中减去
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=的Unraid如果您想使用累积奇偶校验设置，则必须将其设置为否Parity Check Tuning Plus用于增量运行数组操作的插件
+The attached PDF contains the technical report=随附的 PDF 包含技术报告。
+The check may continue beyond the requested end before Plus can stop it=在 Plus 停止检查之前，检查可能会继续超出所请求的结束时间。
 The end point must be larger than the start=终点必须大于起点
 The following are also available for testing purposes only=以下也仅用于测试目的
+The map covers the aligned range The last block may be smaller=地图覆盖了对齐的范围。最后一个块可能更小。
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=中位速度使用已完成的全面检查。每个速度是记录的阵列大​​小除以活动时间。
+The operation failed Review the native status and Unraid system log=操作失败。查看本机状态并 Unraid 系统日志。
+The operation finished without reported errors=操作完成，没有报告错误。
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=您指定的值似乎异常大，因为它不是绝对值，而是相对于为驱动器温度警告级别指定的值Unraid水平
+Thermal pauses=Thermal pauses
+This check writes parity corrections and may continue past the requested end=该检查写入奇偶校验更正，并且可能会继续超过所请求的末尾。
+This increment has paused The operation is incomplete=当前阶段已暂停。操作尚未完成。
 This might affect array integrity=这可能会影响阵列完整性
+This range is shorter than the fallback monitor interval Check the live monitoring status=此范围比回退监视间隔短。查看实时监控状态。
+This range may finish between one-second observations The check may continue past your target=该范围可能在一秒的观察之间结束。检查可能会继续超过您的目标。
+This report is unavailable or changed Reload History and try again=该报告不可用或已更改。重新加载历史记录并重试。
 Thursday=星期四
 Tidy shutdown file not present in %s event=整洁的关闭文件不存在于%1$s事件
+Time breakdown=时间分布
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=时间包括可能的采样延迟。额外数据是针对一个时间间隔进行估计的，受剩余容量的限制。本机更新和停止延迟可能需要更长的时间。
 Trigger=触发
+Troubleshooting and help=故障排除和帮助
 Tuesday=星期二
+Unable to save email settings Check the boot device=无法保存电子邮件设置。检查启动设备。
 Unable to stop array=无法停止阵列
 Unavailable=不可用
 Unclean shutdown detected=检测到非正常关机
+Under 1 second=1秒以内
 Unknown=未知
 Unknown action %s=未知动作：%1$s
 Unknown size=尺寸未知
+Unobserved=未观察到的
+Unraid HTTPS address=Unraid HTTPS地址
 Unraid cumulative scheduling controls increments=Unraid 累积调度控制增量
 Unraid scheduled check=Unraid 定期检查
+Unraid server name=Unraid 服务器名称
+Unraid version=Unraid 版本
 Unrecognized option=无法识别的选项
 Unsupported format=不支持的格式
 Unusually large value=价值异常之大？
+Up to 32 historical syslog sectors in the requested range=请求范围内最多 32 个历史系统日志扇区。
 Update cron table entries=更新 cron 表条目
 Updated cron settings are in %s=更新的 cron 设置位于%1$s
 Usage=用途
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=如果可用，请使用应用程序密码。凭据存储在启动设备上。保护您的闪存备份。
 Use increments for %s %s=使用增量%1$s %2$s
 Use increments for Clear operations=使用增量进行清除操作
 Use increments for Parity Sync or Data Rebuild operations=使用增量进行奇偶校验同步或数据重建操作
+Use new default=使用新的默认值
+Use recommended range=使用推荐范围
+Username=用户名
+Using scheduled correction setting %s=使用计划校正设置： %1$s
 Version=版本
 Versions Unraid %s, Plugin %s=版本：Unraid %1$s, 插件%2$s
+Very small range=范围非常小
+Visible sectors=可见部门
+Wait durations=等待时间
 Wait times are estimates and can overlap=等待时间为估计值，可能会重叠。
 Waiting=等待
 Waiting for=等待
 Wednesday=星期三
 Weekly=每周
+What does a parity error mean=奇偶校验错误是什么意思？
 Write Corrections to Parity=写入奇偶校验更正
 Write current settings to syslog=将当前设置写入系统日志
-Yes.=是的
+Yes.=是
+Your saved selection matches the old 100-sector default=您保存的选择与旧的 100 扇区默认值一致。
+Zoom in=放大
+Zoom out=缩小
 :parityProblemsPlus_check_plug:
-> **Check** 请求从对齐的起始扇区到指定端点进行部分检查。将 **Write Corrections** 设置为 **Yes** 以写入奇偶校验更正。
->
-> Plus 在取得所有权之前验证本机启动，并以部分监视间隔检查进度。已确认的检查可能会在 Plus 停止之前通过所请求的结束。
+> Plus 在监视端点之前验证本机启动。在主动检查期间，临时观察者每秒都会采样进度。常规的部分监视器提供回退和重试。操作可能会超出目标继续进行。
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=是的
 :end
 
 :parityProblemsPlus_end_plug:
-> 选择您想要结束检查的位置。您可以将结束点指定为扇区号或最大奇偶校验磁盘大小的百分比。
->
-> 实际上，由于技术原因，检查可能会晚于您指定的点结束，因为每分钟仅进行一次检查以查看是否已达到终点。
+> 使用较大的值来指定终点。操作可能会在进度检查之间继续超出此点。
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** 是 ** 的一部分Parity Check Tuning Plus** 插件。<p/>
-当前状态是**实验**，并且该助手将来有可能被删除）。
-**（欢迎就基本概念和改进想法提供反馈）**。<p/>
-这个想法是，可以在奇偶校验或读取检查报告问题并将任何问题扇区的详细信息记录到系统日志后使用该助手。
-在许多情况下，此类错误可能是由于外部因素（例如布线或电源）而不是实际磁盘造成的。<p/>
-这也并不罕见，特别是在**Ryzen/ThreadRipper** 基于系统，如果 RAM 超频，则会出现随机奇偶校验错误
-（一个XMP配置文件**是**超频），
-并且主板/CPU 组合也可能施加低于 RAM 能够支持的限制。<p/>
-如果您认为您已经纠正了导致问题发生的任何原因，那么您可以使用此助手在一个狭窄的范围内运行部分检查，以查看问题是否仍然出现。
-这比必须运行完整奇偶校验或读取检查来查看是否已解决问题或运行磁盘扩展要快得多SMARTtest 测试实际磁盘。<p/>
-**重要**：一旦您认为问题已得到解决，则决不能使用此助手来替代运行完整奇偶校验。
+调查选定范围内报告的奇偶校验错误。解决原因后，运行完整的奇偶校验。
 :end
 
 :parityProblemsPlus_sectors_plug:
-> 当您单击“**显示扇区号**”选项时，将显示一个对话框
-> 从系统日志中提取条目，这些条目显示了任何奇偶校验的任何扇区
-> 显示扇区以及它是否正在被纠正或者是奇偶校验错误。
+> 查看当前系统日志中的奇偶校验消息。早期启动的条目可能不可用。
 :end
 
 :parityProblemsPlus_start_plug:
-> 选择您希望从何处开始检查。  您可以将起始点指定为扇区号或最大奇偶校验磁盘大小的百分比。
->
-> 当您从 *syslog* 中提取扇区号且原始奇偶校验报告报告这些扇区上的错误时，指定绝对扇区可能特别有用。在此插件的未来版本中，该插件可能会得到增强，以自动从 *syslog* 中提取此类扇区，并为您提供一个下拉列表，但此功能尚未实现。
->
-> 在实践中，由于技术原因，检查可能会比您指定的点稍早开始，但这只会是一小部分。
+> 输入起始扇区、百分比或容量偏移。实际的起始值向下舍入为八个扇区的倍数。
 :end
 
 :parityProblemsPlus_type_plug:
-> 选择您想要指定起点和终点的方式。
->
-> 如果系统日志中之前已将某些扇区号列为错误，您可能需要使用绝对扇区号。
-> 使用绝对扇区数往往更精确，测试时间更短，但设置起来可能会更费力。
->
-> 另一种方法是使用百分比。当使用百分比时，这些代表的扇区号将被计算为最大奇偶校验磁盘的百分比。
+> 选择扇区、百分比或容量单位。输入从数组开头开始的容量偏移量。开头向下舍入，结尾向上舍入到整个扇区。容量选择保存为扇区。
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Yes.=是的
 :end
 
 :parity_tuning_plus_background_plug:
-> 仅当您启用了“设置”->“系统通知”选项（强烈推荐）时，此选项才相关。
->
-> 将此选项设置为<strong>是的</strong>意味着您将每隔
-> 后台任务（例如应用程序数据备份或移动器）启动或完成的时间。如果这个选项
-> 设置后，只要这些操作在数组中开始或停止，就会发送通知
-> 即使您未将操作设置为暂停或恢复，操作仍处于活动状态
-> 此类任务正在运行。这有助于查看阵列的性能
-> 就性能而言，操作可能与后台任务交互不良。
->
->如果您不想收到此类通知，请将此选项设置为**否**。
->通知作为 **通知** 类别消息发送到 * 下指定的目标<a href="Settings/Notifications">设置->通知设置</a>*.
+> 当后台任务在阵列操作期间启动或完成时通知我，即使自动暂停已禁用。配置下交付 <a href="/Settings/Notifications">通知设置</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Yes.=是的
 :end
 
 :parity_tuning_plus_critical_plug:
-> 该值指示在触发服务器关闭之前允许磁盘温度达到与为关键磁盘温度阈值设置的值的接近程度。
-> 您可能需要一个小的正值来触发之前的暂停Unraid向您发送通知，告知磁盘已达到温度临界阈值。
+> 从每个驱动器的临界温度中减去此偏移量，以确定何时关闭服务器。正偏移量会更早触发关闭。排除禁用关键限制的驱动器。
 >
->如果已为单个驱动器定义了明确的阈值，则这就是所使用的值。  如果不是，将使用全局设置。
+> 例如，55 °C 限制和 3 °C 偏移会在 52 °C 时触发关闭。
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Yes.=是的
 :parity_tuning_plus_logging_plug:
 > **基本**报告操作和错误。 **调试**添加内部决策。 **测试**添加了详细的诊断并可以生成频繁的消息。
 >
-> 系统日志保存在 RAM 中。测试也可以在插件目录下写入flash日志。 Plus 以 4 MiB 的速度轮换该日志并保留一份先前的日志。仅在收集诊断信息时使用闪存日志记录。
+> 新安装和默认安装使用系统日志。您可以选择任何日志记录级别的目标。更新会保留您保存的选择。仅将闪存日志记录用于诊断。该插件以 4 MiB 的速度轮换闪存日志并保留一份先前的副本。
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Yes.=是的
 :end
 
 :parity_tuning_plus_notify_plug:
-> 仅当您启用了“设置”->“系统通知”选项（强烈推荐）时，此选项才相关。
->
-> 将此选项设置为<strong>是的</strong>意味着每次插件在数组操作期间暂停或恢复增量时，您都会收到通知。
->
->如果您不想收到此类通知，请将此选项设置为**否**。
->
->被视为仅提供信息的通知将作为 **正常**（绿色）类别消息发送到 * 下指定的目标<a href="Settings/Notifications">设置->通知设置</a>*，尽管更重要的通知会在适当的情况下使用 **警告**（橙色）或 *错误**（红色）类型通知。
+> 在计划的增量期间启用暂停和恢复通知。配置下交付 <a href="/Settings/Notifications">通知设置</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Yes.=是的
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> 如果设置为**是**，则在阵列或池中的任何磁盘达到定义的温度阈值时，自动启动服务器的整齐关闭。
-> 根据为 **关键** 磁盘温度级别设置的阈值检查温度。如果已为单个驱动器定义了临界温度（通过单击“主要”选项卡中的驱动器进行访问），则这就是所使用的值。如果不是全局设置（*<a href="Settings/DisplaySettings">设置->显示设置</a>）将被使用。
+> 当阵列或池驱动器达到其临界温度减去配置的偏移量时，启用服务器自动关闭。检查各个驱动器限制和全局默认值 <a href="/Settings/DisplaySettings">显示设置</a>.
 >
->如果由于某种原因系统的冷却系统不足或以某种方式发生故障，则将触发此选项。这个想法是，您希望在磁盘因过热而损坏之前彻底关闭。触发的关机在功能上与按主页面上的关机按钮的情况相同。Unraid图形用户界面。如果启用了通知，则会向您发送一条通知以表明已发生这种情况。
+> 该插件在关闭前发送警报，并在 30 秒后再次检查温度和设置。当阵列下次启动时，插件会记录之前的热关闭。
 >
->当服务器在此类关闭后再次启动时，当阵列启动时，您将收到通知，发生与温度相关的关闭，以防您不知道原因。
->
->**注意：** 如果在数组操作未完成时停止数组，则默认值Unraid行为是到目前为止的进度都丢失了，只能从头开始。
->
->如果您在此插件中启用了重新启动选项*并且*关闭是一次整洁的关闭），那么将尝试从之前到达的位置重新启动阵列操作。
+> **注意事项**
+> 中断的操作可能会丢失进度。如果启用重新启动，插件会在干净关闭后尝试重新启动符合条件的操作。
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> 将此选项设置为**是**意味着每次插件因驱动器温度而暂停或恢复阵列操作时，您都会收到通知。<br>如果您不想收到此类通知，请将此选项设置为**否**。通知作为 **通知** 类别消息发送到 * 下指定的目标<a href="Settings/Notifications">设置->通知设置</a>*.
+> 将此选项设置为**是**意味着每次插件因驱动器温度而暂停或恢复阵列操作时，您都会收到通知。<br>如果您不想收到此类通知，请将此选项设置为**否**。通知作为 **通知** 类别消息发送到 * 下指定的目标<a href="/Settings/Notifications">设置->通知设置</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -643,5 +843,4 @@ sec=秒
 sector=部门
 trigger unknown - assume manual=触发未知 - 假设手动
 unknown=未知
-using scheduled mode of %s=使用预定模式%1$s
 where action is one of=其中行动是其中之一

@@ -13,13 +13,21 @@
  outside active period so needs pausing=... în afara perioadei active, așa că necesită pauză
  using =... folosind
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=O intrare crontab ar trebui să aibă 5 valori separate prin spațiu, care definesc minutele, ora, ziua lunii, luna și ziua săptămânii.  Faceți clic pe linkul crontab pentru a obține mai multe detalii despre formatele valide.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=O nepotrivire singură nu poate identifica un disc defect. Verificați cablarea, alimentarea, stabilitatea memoriei și starea discului.
 Action=Acțiune
 Active=Activ
+Advanced monitoring and fallback estimates=Monitorizare avansată și estimări de rezervă
+After addressing the cause, run a full parity check to verify the array=După abordarea cauzei, executați o verificare completă a parității pentru a verifica matricea.
 Aligned start sector=Sector de pornire aliniat
+Alignment group=Grup de aliniere
 All=Toate
+All sizes=Toate dimensiunile
 Analyze results from an array operation=Analizați rezultatele unei operații cu matrice
+Another array operation is running=Se execută o altă operație de matrice
 Appears to be a %s array operation=Pare a fi un%1$soperare matrice
-Apply=Aplicați
+Apply=Aplică
+Approximate estimate from same-size Unraid checks Correction mode unknown=Estimare aproximativă de la aceeași dimensiune Unraid verificări. Mod de corectare necunoscut.
+Array coverage=Acoperire matrice
 Array has just been started=Array tocmai a început
 Array is being started=Array este pornit
 Array must be started to use this assistant=Array trebuie pornit pentru a utiliza acest asistent
@@ -28,48 +36,86 @@ Array operation completed=Operațiunea matricei s-a încheiat
 Array operation not resumed - outside increment window=Operațiunea matricei nu a fost reluată - în afara ferestrei de incrementare
 Array operation restarted=Operațiunea matricei a fost repornită
 Array operation will not be restarted=Operarea matricei nu va fi repornită
+Array sector map=Harta sectorului de matrice
 Array shutdown=Închiderea matricei
 Array size is not available=Dimensiunea matricei nu este disponibilă
+Array state unavailable=Starea matricei nu este disponibilă
+Array status=Starea matricei
 Array stopping=Array se oprește
 Array stopping while %s was in progress %s=Array se oprește în timp ce%1$sera în curs%2$s
 Array stopping Restart will be attempted on next array start=Oprirea matricei: Repornirea va fi încercată la următoarea pornire a matricei
 Ascending=Crescatoare
+Assistant email events are independent of regular reports All are off by default=Evenimentele de e-mail ale Asistentului sunt independente de rapoartele regulate. Toate sunt dezactivate implicit.
+Assistant history is unavailable=Istoricul asistentului nu este disponibil
+At each increment pause=La fiecare pauză
+Attach Assistant PDF=Atașați PDF-ul Asistentului
 Automatic=automată
 Automatic parity check pause not configured=Pauza de verificare automată a parității nu a fost configurată
+Automatic stop unconfirmed=Oprire automată neconfirmată
+Automatic stop unconfirmed Check the operation on Main=Oprire automată neconfirmată. Verificați funcționarea pe Main.
 Average Speed=Viteza medie
 Average increments=Creșteri medii
 Average parity check speed=Viteza medie de verificare a parității
 Average runtime=Durata medie de rulare
+Awaiting operation confirmation=Se așteaptă confirmarea funcționării
 Background activity %s=Activitate de fundal:%1$s
 Basic=De bază
 Before you can set this option to Yes you must first have enabled system notifications=Înainte de a putea seta această opțiune la Da, trebuie să aveți mai întâi activate notificările de sistem.
+Block size=Dimensiunea blocului
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Blocurile reprezintă sectoare logice de 512 octeți. Harta nu poate determina starea discului.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Ambele decalaje trebuie să fie sub cea mai mică limită de avertizare a discului matrice activată (%1$s °C).
+Byte offset=Byte offset
+Cancel=Anulează
 Cancel a running parity check=Anulați o verificare de paritate în curs de desfășurare
 Cancel request=Anulați cererea
 Canceled=Anulat
+Canceled Full coverage was not confirmed=Anulat. Acoperirea completă nu a fost confirmată.
 Chart metric=Valoarea graficului
-Check=Verificați
-Choose a start point and a larger end point within the disk=Alegeți un punct de început și un punct final mai mare în cadrul discului
+Check preview=Verificați previzualizarea
+Check running Plus could not initialize tracking=Verificarea este în curs. Plus nu a putut începe urmărirea progresului.
+Check start unconfirmed Verify array status before retrying=Pornirea verificării nu a fost confirmată. Verificați starea matricei înainte de a reîncerca.
+Check the pause in Unraid before resuming manually=Verificați pauza Unraid înainte de a relua manual.
+Check the report options, alias and HTTPS address=Verificați opțiunile de raport, aliasul și adresa HTTPS.
+Check the server, port, email addresses and login details=Verificați serverul, portul, adresele de e-mail și detaliile de conectare.
+Checkable capacity=Capacitate verificabilă
+Checks used=Verificări utilizate
 Choose sectors or percentages=Alegeți sectoare sau procente
 Choose whether to write corrections=Alegeți dacă scrieți corecții
+Clear Assistant history=Ștergeți istoricul Asistentului
+Clear selection=Ștergeți selecția
 Click to show Array Operations history=Faceți clic pentru a afișa istoricul operațiunilor Array
 Click to show Parity check entries from syslog=Faceți clic pentru a afișa intrările de verificare a parității din syslog
+Close=Închide
 Command Line was=Linia de comandă a fost
+Compare similar checks=Comparați verificări similare
 Completed=Terminat
 Completed full parity checks only Missing values are excluded from averages=S-au finalizat numai verificări de paritate completă. Valorile lipsă sunt excluse din medii.
 Completed partial check %s=Verificare parțială finalizată (%1$s)
 Completed with errors=Completat cu erori
 Configuration=Configurare
-Correcting=Corectarea
+Configured=Configurat
+Connection security=Securitatea conexiunii
+Copied=Copiat
+Copy sector=Sector de copiere
+Corrected=Corectat
+Correcting=Cu corectare
 Correction mode=Modul de corectare
+Current restrictions=Restricții actuale
 Custom=Personalizat
 Custom Pause and Resume schedules must never occur in the same minute=Programele personalizate de pauză și reluare nu trebuie să apară niciodată în același minut.
+Custom alias=Alias personalizat
 Daily=Zilnic
+Data drives=Unități de date
 Data-Rebuild=Reconstrucție de date
 Date=Data
 Debug=Depanați
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Modul de depanare este menit să ofere utilizatorilor o idee despre când pluginul este activ. Modul de depanare poate genera frecvente intrări suplimentare de jurnal în fișierul syslog, așa că nu lăsați modul de depanare activ dacă nu sunteți interesat de aceste informații.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Modul de depanare înregistrează decizii suplimentare în destinația jurnalului selectată. Reveniți la Basic după depanare.
 Defaults=Valori implicite
+Delete all saved Assistant results=Ștergeți toate rezultatele salvate ale Asistentului?
+Delete result=Șterge rezultatul
+Delete this Assistant result=Ștergeți acest rezultat al Asistentului?
 Descending=Descrescătoare
+Detailed=Detaliat
 Detected a change to the disk configuration=S-a detectat o modificare a configurației discului
 Detected disk configuration reset=Resetarea configurației discului detectat
 Detected shutdown that was due to following drives reaching critical temperature=Oprire detectată din cauza următoarelor unități care au ajuns la temperatura critică
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=Chiar doriți să vă conectați la
 Do you really want to pause Automatic checks=Chiar doriți să întrerupeți verificările automate?
 Do you really want to pause Clear operations=Chiar doriți să întrerupeți operațiunile de ștergere?
 Done=Gata
+Download PDF=Descărcați PDF
 Download support data=Descărcați date de asistență
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=Trageți peste blocuri, mutați o limită sau folosiți Shift și tastele săgeți. Pregătire interval adaugă marja din jurul blocului inspectat. Editările hărții dezactivează corecțiile.
 Drives been above resume temperature threshold for %s minutes=Unitățile au fost peste pragul de temperatură de reluare pentru%1$sminute
 Drives cooled down=Unitățile s-au răcit
 ERROR=EROARE
+Each login field is limited to 512 UTF-8 bytes=Fiecare câmp de conectare este limitat la 512 UTF-8 octeți.
 Elapsed Time=Timp scurs
+Email=E-mail
+Email format=Format de e-mail
+Email reports=Rapoarte prin e-mail
+Email request failed Check the SMTP settings and your web session=Solicitarea prin e-mail a eșuat. Verificați setările SMTP și sesiunea dvs. web.
+Email settings are busy Try again shortly=Setările de e-mail sunt ocupate. Încercați din nou în scurt timp.
+Email settings changed Reload the page before continuing=Setările de e-mail au fost modificate. Reîncărcați pagina înainte de a continua.
+Email settings removed=Setările de e-mail au fost eliminate.
+Email settings saved=Setările de e-mail au fost salvate.
 End date=Data de încheiere
 End date must be on or after the start date=Data de încheiere trebuie să fie la sau după data de începere.
 End point for check=Punct final pentru verificare
+Endpoint watch=Ceas final
+Enter a decimal capacity within the array using a decimal point=Introduceți o capacitate zecimală în cadrul matricei folosind un punct zecimal.
 Error=Eroare
 Error in custom entry=Eroare la intrarea personalizată
 Errors=Erori
+Errors were reported Review disk health and the operation history=Au fost raportate erori. Examinați starea discului și istoricul operațiunilor.
+Estimated active time=Timp de activitate estimat
+Estimated active time left=Timp activ estimat rămas
+Estimated finish if uninterrupted=Finisaj estimat dacă este neîntrerupt
+Estimated time to stop=Timp estimat pentru oprire
+Estimated windows left=Ferestre estimate rămase
+Estimates assume one sampling interval Native updates and stopping can take longer=Estimările presupun un interval de eșantionare. Actualizările native și oprirea pot dura mai mult.
+Expand map=Extinde harta
 Export all as CSV=Exportați totul ca CSV
 Export matches as CSV=Exportați potrivirile ca CSV
 Export record as JSON=Exportați înregistrarea ca JSON
+Extended range=Interval extins de verificare
 Failed=A eșuat
+Fallback monitor=Monitor de rezervă
+Fewer than three comparable checks=Mai puțin de trei verificări comparabile
 Filters=Filtre
+Finish estimates=Terminați estimările
+Fit selection=Afișează întreaga selecție
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Înregistrarea flash crește numărul de scrieri pe unitatea flash. Plus păstrează jurnalul curent și unul rotit. Utilizați înregistrarea flash numai în timp ce colectați diagnostice.
 Flash only=Doar flash
 Following drives overheated=Unitățile următoare s-au supraîncălzit
 Friday=vineri
+Full array=Întreaga matrice
+Full checks with matching size and correction mode Layout unknown=Verificări complete cu dimensiunea potrivită și modul de corecție. Aspect necunoscut.
+Full checks with matching size, layout and correction mode=Verificări complete cu dimensiunea, aspectul și modul de corecție potrivite
 High disk temperatures can shutdown server=Temperaturile ridicate ale discului pot închide serverul
+Historical log entries=Intrări istorice în jurnal
+Historical speed=Viteza istorica
 History=istorie
+How this estimate was calculated=Cum a fost calculată această estimare
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=Dacă observatorul punctului final nu este disponibil, monitorul programat verifică progresul. Starea live arată ce metodă este utilizată.
 Inactive time=Timp inactiv
 Incompatible options=Opțiuni incompatibile
 Inconsisten state information - Restart requested but no progress file=Informații de stare incoerente - Repornire solicitată, dar nu există fișier de progres
+Incorrect=Incorect
+Increment details=Detalii sporite
 Increment frequency=Creșterea frecvenței
 Increment pause time=Creșteți timpul de pauză
+Increment paused=Etapă în pauză
 Increment resume time=Creșteți timpul de reluare
 Increment window=Fereastra de creștere
 Increments=Creșteri
 Interrupted=Întrerupt
+Interrupted or canceled checks=Cecurile întrerupte sau anulate
 Invalid check range=Interval de verificare nevalid
 Invalid schedule=Program nevalid
 Invalid timestamp=Marca temporală nevalidă
+Jump to sector=Sari la sector
 Last 12 months=Ultimele 12 luni
 Last 30 days=Ultimele 30 de zile
 Last 6 months=Ultimele 6 luni
@@ -126,23 +210,35 @@ Last observed sector=Ultimul sector observat
 Last passed parity check=Ultima verificare de paritate a trecut
 Last restart=Ultima repornire
 Latest change=Ultima modificare
+Leave blank to keep the saved password=Lăsați necompletat pentru a păstra parola salvată
 Legacy=Format vechi
 Legacy records included=Înregistrări vechi incluse
 Loading schedule preview=Se încarcă previzualizarea programului
+Mail delivery is unavailable Check PHP and curl on the server=Trimiterea e-mailurilor nu este disponibilă. Verificați PHP și curl pe server.
 Malformed record=Înregistrare incorectă
 Manual=Manual
 Manual pause=Pauza manuala
 Manually paused=Întrerupt manual
 Manually resumed=Reluat manual
+Margin on each side=Marja pe fiecare parte
+Mark Unraid version changes=Marchează schimbările de versiune Unraid
 Measurements=Măsurătorile
+Median speed=Viteza medie
 Method used to specify start and stop points=Metodă utilizată pentru a specifica punctele de pornire și oprire
+Missing readings=Lecturi lipsesc
 Monday=luni
+Monitor interval=Intervalul de monitorizare
 Multiple increments=Creșteri multiple
 Native array state unavailable=Starea matricei native nu este disponibilă
+Native check command failed=Comanda de verificare nativă a eșuat
 Native command did not reach the requested state=Comanda nativă nu a ajuns în starea solicitată
 Native start accepted, awaiting confirmation=Început nativ acceptat, așteaptă confirmarea
 Native status=Statutul nativ
+Nearby sectors up to 128 MiB apart are grouped together=Sectoarele din apropiere sunt grupate la o distanță de până la 128 MiB.
+Newest first=Cel mai nou primul
 Next=În continuare
+Next eligible window=Următoarea fereastră eligibilă
+Next reported sector=Următorul sector raportat
 Next scheduled window=Următoarea fereastră programată
 No.=Nu
 No Parity disk present=Nu există disc de paritate
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=Nicio operațiun
 No array operation in progress but restart information saved=Nicio operațiune de matrice în curs, dar informațiile de repornire au fost salvate
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=Nu este efectuată nicio verificare pentru a vedea dacă există vreo altă activitate care rulează pe server în momentul finalizării operațiunii de matrice. Ca măsură de siguranță, dacă dezactivați această opțiune în timp ce o operație de matrice rulează, atunci oprirea va fi anulată.
 No comparable checks=Fără verificări comparabile
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=Nu s-au găsit verificări de paritate completă compatibile. Istoricul necesită o verificare cu succes cu dimensiunea potrivită și durata de rulare înregistrată.
 No confirmed Plus stop=Nicio oprire Plus confirmată
 No matching history rows=Niciun rând de istoric care se potrivește
+No matching sectors=Nu există sectoare care se potrivesc
 No parity check entries found in syslog=Nu s-au găsit intrări de verificare a parității în syslog
 No parity check history present=Nu există istoric de verificare a parității
 No parity present, so no automatic parity check=Nu există paritate, deci nu există verificare automată a parității
 No restart information present=Nu există informații de repornire prezente
+No saved Assistant checks=Nu au fost salvate verificări ale Asistentului
 No upcoming schedule edges=Fără margini de program viitoare
-Non-Correcting=Necorectiv
+Non-Correcting=Fără corectare
+Non-correcting check Review disk health and parity history before deciding on a correcting check=Verificare necorectivă. Examinați starea discului și istoricul de paritate înainte de a decide asupra unei verificări de corectare.
 Not allowed as %s already running=Nu este permis ca%1$srulează deja
 Not automatic check %s=Verificare nu automată (%1$s)
 Not recorded=Neînregistrat
 Notifications not enabled=Notificările nu sunt activate
+Observed coverage=Acoperire observată
+Observed overrun=Sectoare suplimentare verificate
+Observed traversal=Parcurs observat
 Observed wait times=Timpii de așteptare respectați
+Observed waits may overlap=Așteptările observate se pot suprapune
+Occurrences=Apariții
+Off.=Oprit
+Oldest first=Cel mai vechi mai întâi
+On completion=La finalizare
+On completion and at each increment pause=La finalizare și la fiecare pauză
 Only able to start a Read-Check as no parity drive present=Poate porni o verificare de citire numai deoarece nu există o unitate de paritate
 Only able to start a Read-Check due to number of disabled drives=Poate porni o verificare de citire numai din cauza numărului de unități dezactivate
+Only recent entries are shown=Sunt afișate doar intrările recente
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Sunt afișate doar detaliile înregistrate. Programul actual nu ne poate spune cum a început o operațiune anterioară.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Se caută doar jurnalul curent al sistemului. O repornire sau o rotație a jurnalului poate elimina intrările mai vechi. Erorile repetate justifică investigații suplimentare.
+Open Unraid=Deschide Unraid
+Operation details=Detalii de operare
+Operation insights=Informații despre operațiuni
 Operations=Operațiuni
 Option not currently recognized=Opțiune nu este recunoscută în prezent
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=Opțional. Un nume de gazdă și un port opțional adaugă un link Scheduler la e-mailul de ieșire. Lăsați necompletat pentru a păstra adresa privată.
 Outcome=Rezultatul
+Outside selection=Selectia din afara
 Outside the increment window=În afara ferestrei de creștere
 Outside time slot for running operation type=Interval orar exterior pentru tipul de operare de rulare
 PAUSED=PAUZĂ
+PDF attachment=PDF atașat
+PDF technical notes=Note tehnice PDF
+PDF temperatures by drive slot=Temperaturi PDF în funcție de slotul unității
 Parity Check=Verificarea parității
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plusexploatare forestieră
 Parity Check Tuning Plus status=Parity Check Tuning Plus starea
 Parity Operation History=Istoricul operațiunilor de paritate
 Parity Sync Data Rebuild=Sincronizare paritate / Reconstrucție de date
+Parity check entries from syslog=Intrări de verificare a parității din syslog
 Parity check trends=Tendințe de verificare a parității
+Parity disk=disc de paritate
+Parity disks=Discuri de paritate
+Parity drives=Unități de paritate
 Parity-Check=Verificare de paritate
 Parity-Sync=Sincronizare paritate
 Partial=Parțial
 Partial check=Verificare parțială
 Partial check not started=Verificarea parțială nu a început
+Partial checks completed=Verificări parțiale finalizate
+Partial checks with errors=Verificări parțiale cu erori
 Partial parity check %s=Verificare parțială parțială (%1$s)
+Partly selected=Parțial selectat
+Partly traversed=Parțial străbătut
 Passed=A trecut
+Password or app password=Parolă sau parola aplicației
 Pause=Pauză
 Pause %s=Pauză%1$s
 Pause a running array operation=Întrerupeți o operație de matrice care rulează
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=Întreruperea unui disc Operația de ștergere prelungește timpul înainte ca discul să fie adăugat cu succes în matrice și să devină gata pentru formatare și apoi utilizat pentru stocarea datelor.  Pe majoritatea sistemelor, o operațiune de ștergere a discului nu afectează negativ performanța, așa că de obicei această opțiune este lăsată dezactivată.
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=Întreruperea unei operațiuni care creează paritatea sau reconstruirea unui disc eșuat are un nivel de risc, deoarece matricea dvs. nu este din nou într-o stare protejată până când această operație se finalizează cu succes.   Activați această opțiune numai dacă operațiunea afectează în mod negativ utilizarea sistemului și nu sunteți îngrijorat de timpul suplimentar care va trece înainte ca sistemul să fie din nou într-o stare protejată.
 Pausing automatic parity check=Întreruperea verificării automate a parității
+Peak temperature=Temperatura de vârf
 Percentage=Procent
 Percentage endpoints must be between 0 and 100=Punctele finale procentuale trebuie să fie între 0 și 100
 Period=Perioada
 Plus increments are disabled=Creșterile plus sunt dezactivate
 Plus operation types=Plus tipuri de operații
 Plus stop confirmed=Plus stop confirmat
+Port=Port
+Position=Poziție
+Possible overrun=Volum suplimentar posibil de date
+Possible total scanned=Volumul total estimat de date verificate
+Prepare range=Pregătiți gama
+Prepares a new range with corrections off Review it before starting=Pregătește o nouă gamă cu corecțiile dezactivate. Revizuiește-l înainte de a începe.
+Presets use your start point and turn corrections off Only ranges that fit are available=Presetări folosesc punctul de pornire și dezactivează corecțiile. Sunt disponibile doar gamele care se potrivesc.
+Preview email and PDF=Previzualizare e-mail și PDF
+Preview ready No email was sent=Previzualizare gata. Nu a fost trimis niciun e-mail.
+Preview report=Previzualizare raport
 Preview schedule=Previzualizează programul
 Preview support data=Previzualizează datele de asistență
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Previzualizare utilizează opțiunile curente fără a trimite sau salva. Expedierea folosește destinatarul salvat și cea mai recentă operațiune finalizată.
 Previous=Anterior
+Previous Assistant checks=Verificări anterioare ale Asistentului
+Previous checks=Verificări anterioare
+Previous comparable check=Verificare comparabilă anterioară
+Previous reported sector=Sectorul raportat anterior
+Progress=Progres
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Progresul este eșantionat periodic. O scurtă verificare își poate trece ținta între mostre. Estimarea folosește verificări comparabile finalizate și exclude pauzele și întârzierile de oprire.
 Range=Gama
+Range from start point=Interval de la punctul de pornire
+Raw entries=Intrări brute
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Reintroduceți parola dacă serverul, portul, securitatea sau numele de utilizator se modifică. Lăsați ambele câmpuri de conectare goale pentru o retransmitere fără autentificare.
 Read Check=Citiți Verificare
 Read-Check=Citire-Verificare
+Ready=Gata
+Recent increments=Creșteri recente
+Recipient email=E-mailul destinatarului
+Recommended range=Interval recomandat
 Records loaded=Înregistrările au fost încărcate
 Records skipped=Înregistrările au fost sărite
+Refresh=Reîmprospătați
+Remaining data=Datele rămase
+Remove email settings=Eliminați setările de e-mail
+Remove the SMTP configuration and saved password=Eliminați configurația SMTP și parola salvată?
+Repeat range=Repetați intervalul
+Repeated temperature pauses were observed Review cooling and the configured limits=Au fost observate pauze repetate de temperatură. Examinați răcirea și limitele configurate.
+Report identification=Identificarea raportului
+Report options=Opțiuni de raportare
+Report preview=Previzualizarea raportului
+Reported sectors in range=Sectoare raportate în interval
+Request failed Reload the page and try again=Solicitarea a eșuat. Reîncărcați pagina și încercați din nou.
 Requested end sector=Sector final solicitat
+Requested size=Dimensiunea solicitata
+Requested start sector=Sector de pornire solicitat
 Requires Unraid 6103 or later=NecesităUnraid6.10.3 sau o versiune ulterioară
 Reset filters=Resetați filtrele
 Reset settings to defaults=Resetați setările la valorile implicite
+Reset view=Resetați vizualizarea
 Restart pending=Reporniți în așteptare
 Restart requested - but appears to not be happening=Repornirea solicitată - dar pare să nu se întâmple
 Restart will not be attempted=Repornirea nu va fi încercată
 Restarted but prior pause could not be restored=Repornit, dar pauza anterioară nu a putut fi restabilită
-Resume=Reluați
-Resume %s=Reluați%1$s
+Resume=Reluare
+Resume %s=Reluare %1$s
 Resume a paused array operation=Reluați o operație de matrice întreruptă
 Resume an array operation at=Reluați o operație de matrice la
 Resume array operations on next array start=Reluați operațiunile cu matrice la următoarea pornire a matricei
+Resume depends on the schedule and all active restrictions clearing=Reluarea depinde de program și de ștergerea tuturor restricțiilor active.
 Resumed=Reluat
+Review the result in Unraid Main and History=Examinați rezultatul în Unraid Principal și Istorie.
 Rows per page=Rânduri pe pagină
+Running · Automatic stop armed=Funcționare · Oprire automată armată
 Runtime=Timp de rulare
+SMTP authentication failed Check the username and app password=Autentificarea SMTP a eșuat. Verificați numele de utilizator și parola aplicației.
+SMTP server=Server SMTP
+SMTP server accepted the report=Serverul SMTP a acceptat raportul.
+SMTP server accepted the test email Check your inbox and PDF attachment=Serverul SMTP a acceptat e-mailul de testare. Verificați-vă căsuța de e-mail și atașamentul PDF.
+Sample data=Date mostre
+Sample data only No array operation was started=Numai date eșantion. Nu a fost începută nicio operațiune de matrice.
 Saturday=Sambata
+Save changes before testing=Salvați modificările înainte de testare.
+Save email settings=Salvați setările de e-mail
+Save email settings before sending a test The PDF attachment is optional=Salvați setările de e-mail înainte de a trimite un test. Atașarea PDF este opțională.
+Saving results=Salvarea rezultatelor
 Schedule preview unavailable=Previzualizarea programului nu este disponibilă
 Scheduled=Programat
+Search entries=Căutați intrări
 Search operations=Caută operațiuni
 Sector Numbers=Numerele Sectorului
 Sector endpoints must be whole numbers within the disk=Punctele finale ale sectorului trebuie să fie numere întregi în interiorul discului
+Sector number=Numărul sectorului
 Sectors=Sectoare
+Sectors per block=Sectoare pe bloc
+Select group=Selectați grupul
+Select visible=Selectați vizibil
+Selected sectors=Sectoare selectate
+Send last completed report=Trimite ultimul raport finalizat
 Send notification=Trimite o notificare
 Send notifications for Pause or Resume of increments=Trimiteți notificări pentru Pauză sau Reluare a creșterilor
 Send notifications for mover or backup running=Trimiteți notificări pentru mutarea sau rularea de rezervă
 Send notifications for mover running=Trimiteți notificări pentru rularea mutatorului
 Send notifications for temperature related Pause or Resume=Trimiteți notificări pentru pauză sau reluare legate de temperatură
+Send reports=Trimite rapoarte
+Send test email=Trimite e-mail de test
+Send the last completed report to the saved recipient=Trimiteți ultimul raport finalizat destinatarului salvat?
+Sender email=E-mailul expeditorului
 Server time=Ora serverului
 Server will be shutdown when array operation completes=Serverul va fi oprit la finalizarea operațiunii matricei
+Set end=Setează sfârșitul
+Set start=Setează startul
 Settings could not be activated Check the current schedule and system log=Setările nu au putut fi activate. Verificați programul curent și jurnalul de sistem.
 Settings reset to default values=Setările revin la valorile implicite
 Settings saved and schedule activated=Setări salvate și programare activată
+Short range=Interval mic de verificare
 Show Sector Numbers=Afișați numerele de sector
 Show the status of a running parity check=Afișați starea unei verificări de paritate în curs de desfășurare
 Shutdown aborted=Oprirea a fost anulată
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=Ceva greși
 Sort by=Sortați după
 Sort order=Ordinea de sortare
 Speed=Viteza
+Speed change=Schimbarea vitezei
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=Viteza este sub mediana recentă. Examinați activitatea concomitentă, răcirea și starea de sănătate a conducerii dacă aceasta persistă.
 Start a correcting parity check=Începeți o verificare a parității corectoare
 Start a non-correcting parity check=Începeți o verificare de paritate fără corecție
 Start a parity check with scheduled settings=Începeți o verificare de paritate cu setările programate
 Start a partial parity check=Începeți o verificare parțială a parității
+Start alignment=Alinierea sectorului inițial
+Start confirmed=Start confirmat
+Start correcting check=Începe verificarea parității cu corectare
 Start date=Data de începere
+Start partial check=Începeți verificarea parțială
 Start point for check=Punctul de pornire pentru verificare
 Start the array=Porniți matricea
 Start the array and wait for other array operations to finish=Porniți matricea și așteptați ca celelalte operațiuni ale matricei să se termine
+Start unconfirmed Check array status before retrying=Începe neconfirmat. Verificați starea matricei înainte de a reîncerca.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Începeți cu o verificare necorectivă. Activați corecțiile numai atunci când intenționați să actualizați paritatea.
 Starting Shutdown=Începeți oprirea
 Status=Stare
+Stop failed Plus will retry while ownership is verified=Oprirea a eșuat. Plus va încerca din nou în timp ce calitatea de proprietar este confirmată.
+Stop requested Waiting for native confirmation=Stop solicitat. Se așteaptă confirmarea nativă.
 Stop the array=Opriți matricea
 Successful=De succes
+Summary=Rezumat
 Sunday=duminica
 Syslog and Flash=Syslog și Flash
+Syslog is unavailable=Syslog este indisponibil
 Syslog only=Doar Syslog
 System crashed=Sistemul s-a prăbușit
+TLS verification failed Check the server name, certificate and port=Verificarea TLS a eșuat. Verificați numele serverului, certificatul și portul.
+Target reached Waiting for the monitor=Ținta atinsă. Astept monitorul.
+Technical sector information=Informații sectoriale tehnice
 Temperature=Temperatura
 Temperature Pause and Resume=Pauza și reluarea temperaturii?
+Temperature summary=Rezumatul temperaturii
+Test report=Raport de testare
 Testing=Testare
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Modul de testare este utilizat în mod normal numai de către autorul pluginului sau atunci când se adună dovezi ale unei erori suspectate în plugin. Modul de testare este foarte pronunțat și generează o mulțime de intrări suplimentare de jurnal, așa că nu doriți să fie activat decât dacă este cu adevărat necesar.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Modul de testare produce intrări detaliate, frecvente în jurnal. Utilizați-l numai în timp ce investigați o problemă.
 The Pause and Resume times cannot be identical=Timpul de pauză și de reluare nu poate fi identic.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Timpul de pauză și de reluare ar da o durată de creștere de mai mult de 12 ore, ceea ce este neobișnuit.  Ești sigur că acestea sunt drumul corect?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Valoarea Reluare trebuie să fie mai mare decât cea Pauză pentru ca Pauză și Reluare legate de căldură să funcționeze corect, deoarece ambele sunt scăzute din valoarea de avertizare a temperaturii discului atunci când se calculează temperatura dorită.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=TheUnraidSetarea Verificare paritate cumulativă trebuie să fie setată la Nu dacă doriți să utilizațiParity Check Tuning Plusplugin pentru a rula operațiunile Array în trepte
+The attached PDF contains the technical report=PDF-ul atasat contine raportul tehnic.
+The check may continue beyond the requested end before Plus can stop it=Verificarea poate continua dincolo de finalul solicitat înainte ca Plus să o poată opri.
 The end point must be larger than the start=Punctul final trebuie să fie mai mare decât începutul
 The following are also available for testing purposes only=Următoarele sunt, de asemenea, disponibile doar în scopuri de testare
+The map covers the aligned range The last block may be smaller=Harta acoperă intervalul aliniat. Ultimul bloc poate fi mai mic.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Viteza mediană utilizează verificări complete finalizate. Fiecare viteză este dimensiunea matricei înregistrată împărțită la timpul activ.
+The operation failed Review the native status and Unraid system log=Operația a eșuat. Examinați statutul nativ și Unraid jurnalul de sistem.
+The operation finished without reported errors=Operațiunea s-a încheiat fără erori raportate.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Valoarea pe care ați specificat-o pare neobișnuit de mare, deoarece nu este o valoare absolută, ci este relativă la valoarea specificată pentru nivelul de avertizare de temperatură a unităților laUnraidnivel
+Thermal pauses=Pauze termice
+This check writes parity corrections and may continue past the requested end=Această verificare scrie corecții de paritate și poate continua după sfârșitul solicitat.
+This increment has paused The operation is incomplete=Etapa curentă este în pauză. Operațiunea nu s-a încheiat încă.
 This might affect array integrity=Acest lucru ar putea afecta integritatea matricei
+This range is shorter than the fallback monitor interval Check the live monitoring status=Acest interval este mai scurt decât intervalul de monitorizare de rezervă. Verificați starea monitorizării în direct.
+This range may finish between one-second observations The check may continue past your target=Acest interval se poate termina între observații de o secundă. Verificarea poate continua dincolo de ținta dvs.
+This report is unavailable or changed Reload History and try again=Acest raport este indisponibil sau modificat. Reîncărcați istoricul și încercați din nou.
 Thursday=joi
 Tidy shutdown file not present in %s event=Fișierul de închidere ordonat nu este prezent în%1$seveniment
+Time breakdown=Defalcarea timpului
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Timpurile includ o posibilă întârziere a eșantionării. Datele suplimentare sunt estimate pentru un interval, limitate de capacitatea rămasă. Actualizările native și întârzierile de oprire pot dura mai mult.
 Trigger=Declanșator
+Troubleshooting and help=Depanare și ajutor
 Tuesday=marți
+Unable to save email settings Check the boot device=Nu se pot salva setările de e-mail. Verificați dispozitivul de pornire.
 Unable to stop array=Nu se poate opri matricea
 Unavailable=Indisponibil
 Unclean shutdown detected=S-a detectat o oprire necurată
+Under 1 second=Sub 1 secundă
 Unknown=Necunoscut
 Unknown action %s=Acțiune necunoscută:%1$s
 Unknown size=Dimensiune necunoscută
+Unobserved=Neobservat
+Unraid HTTPS address=Unraid adresa HTTPS
 Unraid cumulative scheduling controls increments=Unraid programarea cumulativă controlează incrementele
 Unraid scheduled check=Unraid verificare programată
+Unraid server name=Unraid numele serverului
+Unraid version=Versiune Unraid
 Unrecognized option=Opțiune nerecunoscută
 Unsupported format=Format neacceptat
 Unusually large value=Valoare neobișnuit de mare?
+Up to 32 historical syslog sectors in the requested range=Până la 32 de sectoare syslog istorice în intervalul solicitat.
 Update cron table entries=Actualizați intrările din tabelul cron
 Updated cron settings are in %s=Setările cron actualizate sunt în%1$s
 Usage=Utilizare
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=Folosiți o parolă pentru aplicație atunci când este disponibilă. Acreditările sunt stocate pe dispozitivul de pornire. Protejați-vă backup-urile flash.
 Use increments for %s %s=Utilizați incremente pentru%1$s %2$s
 Use increments for Clear operations=Utilizați incremente pentru operațiunile de ștergere
 Use increments for Parity Sync or Data Rebuild operations=Utilizați incremente pentru operațiunile Parity Sync sau Data Rebuild
+Use new default=Utilizați noul implicit
+Use recommended range=Utilizați intervalul recomandat
+Username=Nume de utilizator
+Using scheduled correction setting %s=Folosind setarea de corecție programată: %1$s
 Version=Versiune
 Versions Unraid %s, Plugin %s=Versiuni:Unraid %1$s, Plugin%2$s
+Very small range=Gamă foarte mică
+Visible sectors=Sectoare vizibile
+Wait durations=Durate de așteptare
 Wait times are estimates and can overlap=Timpii de așteptare sunt estimări și se pot suprapune.
 Waiting=în aşteptare
 Waiting for=Așteptând
 Wednesday=miercuri
 Weekly=Săptămânal
+What does a parity error mean=Ce înseamnă o eroare de paritate?
 Write Corrections to Parity=Scrieți corecții la paritate
 Write current settings to syslog=Scrieți setările curente în syslog
 Yes.=Da
+Your saved selection matches the old 100-sector default=Selecția dvs. salvată se potrivește cu vechiul prestabilit de 100 de sectoare.
+Zoom in=Măriți
+Zoom out=Micșorați
 :parityProblemsPlus_check_plug:
-> **Verificare** solicită o verificare parțială de la sectorul de început aliniat prin punctul final specificat. Setați **Write Corrections** la **Yes** pentru a scrie corecții de paritate.
->
-> Plus verifică pornirea nativă înainte de a prelua proprietatea și verifică progresul la intervalul de monitorizare parțială. O verificare confirmată poate trece de finalul solicitat înainte ca Plus să o poată opri.
+> Plus verifică startul nativ înainte de a monitoriza punctul final. În timpul unei verificări active, eșantioanele de observator temporar progresează în fiecare secundă. Monitorul parțial obișnuit oferă rezervă și reîncercare. Operația poate continua dincolo de țintă.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=Da
 :end
 
 :parityProblemsPlus_end_plug:
-> Selectați unde doriți să se încheie verificarea. Puteți specifica punctul final fie ca număr de sector, fie ca procent din dimensiunea celui mai mare disc de paritate.
->
-> În practică, din motive tehnice, verificarea se poate încheia mai târziu decât punctul pe care îl specificați, deoarece verificarea se face doar o dată pe minut pentru a vedea dacă punctul final a fost atins.
+> Utilizați o valoare mai mare pentru a specifica punctul final. Operațiunea poate continua dincolo de acest punct între verificările de progres.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** face parte din **Parity Check Tuning Plus** plugin.<p/>
-Starea actuală este **EXPERIMENTAL** și este întotdeauna posibil ca acest asistent să fie eliminat în viitor).
-**(Fedback-ul este binevenit cu privire la conceptul de bază și ideile de îmbunătățire)**.<p/>
-Ideea este că acest asistent poate fi folosit după ce o verificare de paritate sau de citire a raportat probleme și a înregistrat detaliile oricăror sectoare cu probleme în syslog.
-În multe cazuri, astfel de erori se pot datora unor factori externi, cum ar fi cablarea sau sursa de alimentare, mai degrabă decât discurile reale.<p/>
-De asemenea, nu este neobișnuit, în special pe **Ryzen/ThreadRipper** sisteme bazate, pentru a obține erori aleatoare de paritate dacă memoria RAM este overclockată
-(unXMPprofilul **este** un overclock),
-iar combinația placa de bază/CPU poate impune și limite mai mici decât este capabilă să le suporte RAM.<p/>
-Dacă credeți că ați rectificat orice a cauzat problemele, atunci puteți utiliza acest asistent pentru a efectua o verificare parțială într-un interval restrâns pentru a vedea dacă problema persistă.
-Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare completă a parității sau a citirii pentru a vedea dacă ați rezolvat problema sau pentru a rula un disc extinsSMARTtest pentru a testa discul real.<p/>
-**IMPORTANT**: Acest asistent nu ar trebui să fie utilizat niciodată ca alternativă la executarea unei verificări de paritate completă, odată ce credeți că problema a fost rezolvată.
+Investigați erorile de paritate raportate într-un interval selectat. După abordarea cauzei, executați o verificare completă a parității.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Când faceți clic pe opțiunea **Afișați numerele sectorului**, va fi afișat dialogul a
-> care extrage intrări din syslog care au arătat orice sectoare pentru care orice paritate
-> este afișat sectorul și dacă acesta a fost corectat sau este o eroare de paritate.
+> Examinați mesajele de paritate din jurnalul curent al sistemului. Este posibil ca intrările de la boot-uri anterioare să nu fie disponibile.
 :end
 
 :parityProblemsPlus_start_plug:
-> Selectați de unde doriți să înceapă verificarea.  Puteți specifica punctul de pornire fie ca număr de sector, fie ca procent din dimensiunea celui mai mare disc de paritate.
->
-> Specificarea sectoarelor absolute este probabil să fie de folos în special atunci când ați extras numerele de sector din *syslog* când verificarea inițială a parității a raportat erori pe acele sectoare. Într-o versiune viitoare a acestui plugin, pluginul poate fi îmbunătățit pentru a extrage automat astfel de sectoare din *syslog* și a vă oferi o listă derulantă, dar această caracteristică nu este încă implementată.
->
-> În practică, din motive tehnice, verificarea poate începe puțin mai devreme decât punctul pe care îl specificați, dar aceasta va fi doar cu o sumă mică.
+> Introduceți un sector de pornire, un procent sau o compensare a capacității. Începutul real se rotunjește în jos la un multiplu de opt sectoare.
 :end
 
 :parityProblemsPlus_type_plug:
-> Selectați modul în care doriți să specificați punctele de început și de sfârșit.
->
-> Este posibil să doriți să utilizați numere de sector absolute dacă există unele care au fost enumerate anterior în syslog ca fiind o eroare.
-> Utilizarea numerelor absolute de sector tinde să fie mai precisă și să conducă la teste mai scurte, dar poate fi mai efort de configurat.
->
-> Alternativa este folosirea procentelor. Când se utilizează procente, numerele de sector pe care acestea le reprezintă sunt calculate ca procente ale discului cu cea mai mare paritate.
+> Alegeți sectoare, procente sau unități de capacitate. Introduceți compensații de capacitate de la începutul matricei. Începutul se rotunjește în jos, iar sfârșitul se rotunjește în sectoare întregi. Selecțiile de capacitate sunt salvate ca sectoare.
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 :end
 
 :parity_tuning_plus_background_plug:
-> Această opțiune este relevantă numai dacă ați activat opțiunea Setări->Notificări de sistem (foarte recomandat).
->
-> Setarea acestei opțiuni la<strong>Da</strong>înseamnă că vi se va trimite o notificare fiecare
-> momentul în care pornește sau se finalizează o activitate de fundal, cum ar fi Appdata Backup sau mutatorul. Dacă această opțiune
-> este setat, apoi notificarea este trimisă ori de câte ori aceste operațiuni pornesc sau se opresc în timpul unei matrice
-> operațiunea este activă chiar dacă nu ați setat operația să fie întreruptă sau reluată în timp ce
-> astfel de sarcini rulează. Acest lucru poate fi util pentru a vedea când performanța matricei
-> operațiunea este probabil să interacționeze prost cu sarcina de fundal în ceea ce privește performanța.
->
->Dacă preferați să nu primiți astfel de notificări, lăsați această opțiune setată la **Nu**.
->Notificarea este trimisă ca mesaj din categoria **Notice** către ținta(țințele) specificată(e) sub *<a href="Settings/Notifications">Setări->Setări de notificare</a>*.
+> Anunțați-mă când începe sau se termină o activitate de fundal în timpul unei operațiuni de matrice, chiar dacă întreruperea automată este dezactivată. Configurați livrarea sub <a href="/Settings/Notifications">Setări de notificare</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 :end
 
 :parity_tuning_plus_critical_plug:
-> Această valoare indică cât de aproape de valoarea setată pentru pragul de temperatură critică a discului este permisă atingerea temperaturii unui disc înainte de declanșarea unei închideri a serverului.
-> Poate doriți o mică valoare pozitivă pentru a declanșa pauza înainteUnraidajunge să vă trimită o notificare că pragul critic de temperatură a fost atins pentru un disc.
+> Scădeți acest decalaj din temperatura critică a fiecărei unități pentru a determina când să închideți serverul. O compensare pozitivă declanșează oprirea mai devreme. O unitate cu o limită critică dezactivată este exclusă.
 >
->Dacă a fost definit un prag explicit pentru o unitate individuală, atunci aceasta este valoarea utilizată.  Dacă nu, se va folosi setarea globală.
+> De exemplu, o limită de 55 °C și o compensare de 3 °C declanșează oprirea la 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 :parity_tuning_plus_logging_plug:
 > **De bază** raportează operațiuni și erori. **Depanare** adaugă decizii interne. **Testarea** adaugă diagnostice detaliate și poate genera mesaje frecvente.
 >
-> Jurnalul de sistem este păstrat în RAM. Testarea poate scrie, de asemenea, un jurnal flash în directorul pluginului. Plus rotește acel jurnal la 4 MiB și păstrează un jurnal anterior. Utilizați înregistrarea flash numai în timp ce colectați diagnostice.
+> Noile instalări și valorile implicite folosesc jurnalul de sistem. Puteți alege destinația la orice nivel de înregistrare. Actualizările vă păstrează alegerea salvată. Utilizați înregistrarea flash numai pentru diagnosticare. Pluginul rotește jurnalul flash la 4 MiB și păstrează o copie anterioară.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 :end
 
 :parity_tuning_plus_notify_plug:
-> Această opțiune este relevantă doar dacă ați activat opțiunea Setări->Notificări de sistem (foarte recomandat).
->
-> Setarea acestei opțiuni la<strong>Da</strong>înseamnă că vi se va trimite o notificare de fiecare dată când pluginul întrerupe sau reia o creștere în timpul unei operațiuni de matrice.
->
->Dacă preferați să nu primiți astfel de notificări, lăsați această opțiune setată la **Nu**.
->
->Notificările care sunt considerate a fi doar informative sunt trimise ca mesaj de categorie **Normal** (verde) către țintele specificate la *<a href="Settings/Notifications">Setări->Setări de notificare</a>*, deși cele mai importante vor folosi notificările de tip **Avertisment** (portocaliu) sau *Eroare** (roșu) acolo unde se pare că este cazul.
+> Activați notificările pentru pauze și reluări în timpul incrementelor programate. Configurați livrarea sub <a href="/Settings/Notifications">Setări de notificare</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Acest lucru poate fi mult mai rapid decât a trebui să rulați o verificare com
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Dacă este setată la **Da**, atunci începe automat o închidere ordonată a serverului dacă orice disc din matrice sau pool-uri atinge pragul de temperatură definit.
-> Temperaturile sunt verificate în raport cu pragurile setate pentru nivelurile de temperatură **critice** ale discului. Dacă a fost definită o temperatură critică pentru o unitate individuală (accesată făcând clic pe unitate în fila Principal), atunci aceasta este valoarea utilizată. Dacă nu setarea globală (*<a href="Settings/DisplaySettings">Setări->Setări afișare</a>) vor fi folosite.
+> Activați oprirea automată a serverului atunci când o unitate de matrice sau de grup atinge temperatura sa critică minus offset-ul configurat. Verificați limitele individuale ale unității și valorile implicite globale mai jos <a href="/Settings/DisplaySettings">Setări de afișare</a>.
 >
->Această opțiune este destinată să fie declanșată dacă, dintr-un anumit motiv, sistemul de răcire al sistemului este insuficient sau dacă a eșuat într-un fel. Ideea este că doriți să faceți o oprire ordonată înainte ca discurile să fie deteriorate din cauza supraîncălzirii. Oprirea care este declanșată este funcțional aceeași ca și în cazul apăsării butonului Shutdown de pe pagina principală aUnraidGUI. Dacă notificările sunt activate, vi se trimite una pentru a indica faptul că acest lucru s-a întâmplat.
+> Pluginul trimite o alertă înainte de oprire și verifică temperaturile și setarea din nou după 30 de secunde. La următoarea pornire a matricei, pluginul înregistrează oprirea termică anterioară.
 >
->Când serverul este pornit din nou după o astfel de închidere, atunci când matricea este pornită, veți fi anunțat că a avut loc o oprire legată de temperatură în cazul în care nu cunoașteți motivul.
->
->**ATENȚIE:** Dacă matricea este oprită în timp ce o operație de matrice este incompletă, atunci cea implicităUnraidcomportamentul este că progresul de până acum este pierdut și nu poate fi repornit decât de la început.
->
->Dacă ați activat opțiunea de repornire în acest plugin *și* închiderea este o închidere ordonată), atunci se va încerca să reporniți operația matricei din punctul în care a ajuns anterior.
+> **Atenție**
+> O operațiune întreruptă poate pierde progresul. Dacă repornirea este activată, pluginul încearcă să repornească operațiunile eligibile după o oprire curată.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Setarea acestei opțiuni la **Da** înseamnă că vi se va trimite o notificare de fiecare dată când pluginul întrerupe sau reia o operațiune de matrice din cauza temperaturii unităților dvs.<br>Dacă preferați să nu primiți astfel de notificări, lăsați această opțiune setată la **Nu**. Notificarea este trimisă ca mesaj din categoria **Notice** către ținta(țințele) specificată(e) sub *<a href="Settings/Notifications">Setări->Setări de notificare</a>*.
+> Setarea acestei opțiuni la **Da** înseamnă că vi se va trimite o notificare de fiecare dată când pluginul întrerupe sau reia o operațiune de matrice din cauza temperaturii unităților dvs.<br>Dacă preferați să nu primiți astfel de notificări, lăsați această opțiune setată la **Nu**. Notificarea este trimisă ca mesaj din categoria **Notice** către ținta(țințele) specificată(e) sub *<a href="/Settings/Notifications">Setări->Setări de notificare</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -643,5 +843,4 @@ sec=sec
 sector=sector
 trigger unknown - assume manual=declanșare necunoscut - presupuneți manual
 unknown=necunoscut
-using scheduled mode of %s=folosind modul programat de%1$s
 where action is one of=unde acţiunea este una dintre

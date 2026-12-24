@@ -1,12 +1,12 @@
 # Parity Check Tuning Plus
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01** · Maintainer: **alexphillips-dev**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20** · Maintainer: **alexphillips-dev**
 
 Parity Check Tuning Plus manages the execution of long-running Unraid array operations. It can apply scheduled increments, coordinate pauses around mover/backup activity, monitor temperature conditions, and extend operation history. The assistant can investigate a selected range after parity-error sectors have been identified.
 
 Support and troubleshooting: [Unraid forum thread](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). Structured bugs and feature requests: [GitHub Issues](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues).
 
-The [latest stable release](Release-Notes#2026122202-stable) brings early records into [Parity History](Parity-History), remembers page size and improves detection of scheduled checks.
+The [latest stable release](Release-Notes#2026122321-stable) adds [History filters by size and Unraid version](Parity-History), optional [email and PDF reports](Background-Tasks-and-Notifications#email-reports) and an [interactive sector map](Parity-Assistant). It also improves check startup, scheduling, restart recovery and shutdown safeguards.
 
 ## Start here
 
@@ -38,7 +38,7 @@ The [latest stable release](Release-Notes#2026122202-stable) brings early record
 - [Release notes](Release-Notes)
 - [FAQ](FAQ)
 
-Stable installations follow `main` and development installations follow `dev`. Read the [full release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.22.02.md) for the changes since the previous stable version.
+Stable installations follow `main` and development installations follow `dev`. Read the [full release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.23.21.md) for the changes since the previous stable version.
 
 The [release validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) records fixture, browser, package, and live-host evidence by version.
 

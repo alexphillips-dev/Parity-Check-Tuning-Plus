@@ -1,6 +1,145 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+
+## 2026.12.23.21 stable
+
+- Start CLI and scheduled checks once and wait up to 30 seconds for progress. Distinguish command failures, unconfirmed starts and tracking problems.
+- Filter History, trends, summaries and matching CSV exports by size and recorded Unraid version. Show version changes without guessing older values.
+- Preserve native timestamps, errors, disk identity and pause durations. Keep partial results separate from full checks and avoid hiding native failures.
+- Add optional SMTP reports for completions, increments and Assistant events. Preview HTML and printable PDFs, send a test, and regenerate recent reports.
+- Review progress, pause reasons, temperature samples, performance comparisons and increment timelines. Choose report detail, attachments and server identification.
+- Preview Assistant ranges in sectors, percentages or storage units. Use non-correcting presets, historical speed estimates, stop warnings and a live interactive sector map.
+- Search logged sectors, confirm writes per web request, track progress and compare the last 25 Assistant results. A check can pass the requested endpoint.
+- Protect pause ownership, restart checkpoints and partial bounds. Validate custom schedules and temperature offsets. Require verified clean completion before completion shutdown.
+- Improve settings, notifications, translations and responsive layouts across all four themes. New installations and Defaults use syslog. New Assistant ranges default to 10 GiB.
+- Update through Plugins and hard-refresh the webGUI. Existing Plus preferences, saved ranges and History are retained. Automatic email starts disabled.
+
+[Full stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.23.21.md)
+
+## 2026.12.23.20 development
+
+- Plus checks operation ownership before resuming or stopping work and requires a verified clean result for completion shutdown. Inspect **Main** if the Assistant cannot confirm a start or stop.
+- [Assistant](Parity-Assistant) percentage calculations, marker navigation and progress reporting now respect exact boundaries. Hand-edited CLI corrections require a literal `1`.
+- [History](Parity-History) preserves native failures and uses the original disk layout for comparisons when available. Email and PDF agree at the 15% slowdown threshold.
+- Review the temperature offsets, schedule and logging destination after upgrading. Existing preferences stay in place. New installations and Defaults use syslog.
+- [Read the complete development notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/releases/2026.12.23.20.md).
+
+## 2026.12.23.19 development
+
+The Assistant now shows **Technical sector information** and the interactive sector map directly below the timing summary for any valid range. The aligned start, requested end and correction mode appear above the grid. You can still expand the map for a larger view.
+
+## 2026.12.23.18 development
+
+- Open **Technical sector information** in the [Assistant](Parity-Assistant) to inspect a map of logical sectors. Zoom, jump, expand or navigate historical P/Q entries. The legend distinguishes alignment, selection and the previous range.
+- Drag across blocks, adjust a boundary or use Shift and the arrow keys. Range edits turn corrections off and leave starting the check to you.
+- During a verified run, compare the observed position with the requested stop. The map shows data traversed and cannot diagnose disk health.
+- Completed Assistant emails and PDF reports include a static sector map when a usable position was recorded. Historical log markers are separate from the native error count.
+
+## 2026.12.23.17 development
+
+- The [Assistant](Parity-Assistant) recognizes a saved range matching the old 100-sector default and offers a 10 GiB preview when it fits. Suggestions use historical speed and the fallback monitor interval. They prepare a non-correcting range without starting the check.
+- Short scan times now show **Under 1 second** with the millisecond estimate underneath. The endpoint watcher summary shows estimated stop time, possible total scanned and extra data.
+- Expand the preview to inspect individual historical checks, fallback estimates and exact sector information. The zoomed scale explains how it relates to the full array. Any change to the aligned start remains visible.
+
+## 2026.12.23.16 development
+
+- The [Assistant](Parity-Assistant) accepts decimal MB, GB and TB and binary MiB, GiB and TiB alongside sectors and percentages. The 1, 10, 50 and 100 GiB shortcuts prepare a non-correcting range from your start point.
+- Fresh configurations select 10 GiB. Updates preserve saved boundaries, including the old 100-sector selection.
+- Compare the selected size with total capacity, expand the historical speed calculation and see subsecond estimates in milliseconds. Short ranges carry a warning when a check could pass the endpoint between observations.
+- A temporary watcher samples a verified Assistant run about once per second. The configured monitor remains available for recovery. The preview estimates extra data for both intervals. Native updates and stop delays can take longer.
+
+## 2026.12.23.15 development
+
+- The [Assistant](Parity-Assistant) shows full-array coverage separately from a magnified sector range. A selection of 100 sectors is 51.2 kB. Very small coverage appears as `<0.001%`.
+- Estimates prefer full checks matching layout, size and correction mode. Older Plus results and native same-size checks can supply a fallback. The preview reports how many checks contributed and flags missing layout or correction information.
+- The Assistant follows Black, White, Gray and Azure across the form, live status, results and dialogs.
+
+## 2026.12.23.14 development
+
+- Review the requested sectors, aligned start, array coverage and estimated active time before sending a check. The web form defaults to non-correcting and requires confirmation for writes.
+- Search for repeated P or Q errors, group nearby sectors and prepare a range with a margin. Preparing a range leaves the array idle.
+- Follow the observed position, error count, elapsed time and stop status. Plus checks the current capacity and blocks new requests while the array is stopping.
+- Keep up to 25 Assistant results separately from full History. Compare earlier matching checks, download a technical PDF or delete saved results.
+- Enable specific Assistant emails and optional PDF attachments under Email reports. All Assistant delivery options start disabled.
+
+See [Parity Assistant](Parity-Assistant) and [Email reports](Background-Tasks-and-Notifications#email-reports).
+
+## 2026.12.23.13 development
+
+- Keep [Assistant](Parity-Assistant) ranges when the first matching observation arrives late. Remember percentage inputs after reopening.
+- Keep recorded errors through counter resets. Check completion identity before shutdown or suppressing native notifications. Preserve restart positions across repeated stop events and report checkpoint write failures.
+- Wait for cooling when heat overlaps backup or mover. Confirm delayed pause times against the same operation. Ignore old [schedule](Scheduling) callbacks after Apply.
+- Distinguish active time from time spent paused before a cancellation or failure. Preserve later native failures in [History](Parity-History) and compare older reports when a matching size is available.
+- Accept exact one-degree decimal gaps. Ignore hidden Custom entries in Daily and Weekly modes. Close previews with Escape after clicking the email. Collapsing Email reports cancels a pending preview.
+
+Hard-refresh the webGUI after updating. Existing settings are retained.
+
+## 2026.12.23.12 development
+
+[Preview email and PDF](Background-Tasks-and-Notifications#email-reports) opens in a dialog. Switch tabs to inspect the message and attachment, move between pages, zoom or download the PDF. Closing the preview returns you to the settings. Hard-refresh the webGUI after updating.
+
+## 2026.12.23.11 development
+
+Preview a sample or recent History result without SMTP. Customize the email and PDF, then send the last completed report to the saved recipient after confirmation.
+
+See pause reasons, conditional estimates and comparisons with similar checks. The detailed PDF adds timelines, speeds, sampled temperatures and technical notes. Individual drive slots, server identification and an HTTPS link are optional. Hard-refresh the webGUI after updating.
+
+## 2026.12.23.10 development
+
+[Email reports](Background-Tasks-and-Notifications#email-reports) and PDF attachments now show the outcome, progress and active share of elapsed time together with the technical measurements. Late native pause times correct runtime in History and reports.
+
+Hard-refresh after updating. An older settings page prompts you to reload if the saved configuration changed. Pending reports are skipped when their settings change. The form checks login field sizes and distinguishes busy settings, storage faults and unavailable mail transport.
+
+## 2026.12.23.09 development
+
+The [email settings](Background-Tasks-and-Notifications#email-reports) buttons and feedback now line up with the center of the recipient field, including when buttons wrap. Hard-refresh the webGUI after updating.
+
+## 2026.12.23.08 development
+
+Unraid validates the session token before passing web requests to the plugin. Plus now accepts those requests while checking its own header. [Email settings](Background-Tasks-and-Notifications#email-reports) can be saved, tested and removed again. The buttons and messages are centered across the panel. A rejected HTTP request shows its status code.
+
+After updating, hard-refresh the page and re-enter any settings that failed to save. A successful save enables **Send test email** even when automatic delivery is **Off**.
+
+## 2026.12.23.07 development
+
+The [Assistant](Parity-Assistant) keeps its original range after a verified native resume. [History](Parity-History) excludes matching partial results, unknown actions and invalid dates from full-check statistics. Reports retain active time and errors across external pauses and resumes.
+
+Completion shutdown requires an error-free result and a final check after the warning. [Critical temperature](Temperature-Management) offsets must leave a positive threshold. Plus rejects conflicting restart evidence and preserves startup classification across monitor calls.
+
+[Settings](Settings-Reference) preserve hidden preferences and exact minutes. [Custom schedules](Scheduling) reject impossible dates and overlapping times. Status reports pending native state as unknown, identifies Q parity syncs and lists temperature when missing readings block automatic resume.
+
+## 2026.12.23.06 development
+
+A new scheduled check keeps its pause policy while the previous [email report](Background-Tasks-and-Notifications#email-reports) is in transit. Plus captures the first increment when a backup or mover immediately pauses work. Reports retain higher observed error counts and use the same elapsed time as History.
+
+Restart rejects positions beyond the saved progress checkpoint. The [Assistant](Parity-Assistant) checks the endpoint on the first confirmed observation and waits for consistent finish information. [History](Parity-History) keeps unrelated records separate and reflects late native errors, cancellations and failures.
+
+Short stepped ranges work in [custom schedules](Scheduling). Turning off all increments preserves saved custom expressions. Preview uses server time. Critical temperature checks run before schedule processing.
+
+## 2026.12.23.05 development
+
+The **Email reports** arrow lines up with the **History** button when the section is open or closed. The SMTP fields keep their existing layout.
+
+## 2026.12.23.04 development
+
+Find [Email reports](Background-Tasks-and-Notifications#email-reports) below History. The centered dropdown uses Scheduler's responsive field layout. Saved settings and delivery behavior are unchanged.
+
+## 2026.12.23.03 development
+
+Opt into [email reports](Background-Tasks-and-Notifications#email-reports) after a tracked operation, at each increment pause or both. Send a sample to test SMTP, the formatted email and the PDF. Protect saved credentials and flash backups.
+
+## 2026.12.23.02 development
+
+Plus now confirms a consistent start and checks that the original request still owns the operation. A later manual check keeps its own schedule. A [tracking warning](CLI-Reference#confirmed-native-transitions) means the check is running. Leave it running and inspect its status.
+
+[Parity History](Parity-History) preserves unreadable metadata for recovery and uses the recorded size when a successful check clears its size at the end. Canceled checks no longer use the full size to calculate speed. Changing marker visibility or expanding filters retains the selected measurement.
+
+## 2026.12.23.01 development
+
+[CLI checks](CLI-Reference#confirmed-native-transitions) and scheduled starts now allow up to 30 seconds for native progress to appear. A CLI warning distinguishes unconfirmed startup from a failed command. Check status before retrying.
+
+[Parity History](Parity-History#compare-parity-checks) links the size and Unraid version filters to results, summaries, trends and matching downloads. New operations record observed versions. Older entries retain their original details.
 
 ## 2026.12.22.02 stable
 

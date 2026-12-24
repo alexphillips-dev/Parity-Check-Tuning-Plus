@@ -12,7 +12,7 @@ import shutil
 import tarfile
 import tempfile
 import xml.etree.ElementTree as ET
-from validate_package import validate_members
+from validate_package import VERSION_PATTERN, validate_members
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = "parity.check.tuning.plus"
@@ -24,8 +24,10 @@ RUNTIME_FILES = {
     'ParityCheckTuningPlusUtilities.page', 'README.md', 'default.cfg',
     *(f'event/{event}' for event in ('array_started', 'started', 'starting', 'stopped', 'stopping', 'stopping_array')),
     *(f'{PLUGIN}.{suffix}' for suffix in (
-        'assistant.php', 'background.php', 'completion.php', 'entries.php', 'helpers.php', 'history.php',
+        'assistant.php', 'assistant.export.php', 'assistant.history.php', 'assistant.history.view.php',
+        'assistant.report.php', 'assistant.syslog.php', 'assistant.log.php', 'assistant.map.php', 'assistant.status.php', 'assistant.view.php', 'range.php', 'background.php', 'completion.php', 'entries.php', 'helpers.php', 'history.php',
         'history.store.php', 'history.view.php', 'i18n.php', 'mdcmd', 'notify.php', 'php', 'preview.php', 'schedule.php',
+        'insights.php', 'report.history.php', 'trace.php', 'pdf.php', 'mail.php', 'mail.view.php', 'report.php', 'smtp.php',
         'status.php', 'svg', 'temperature.php', 'wait.php',
     )),
 }
@@ -80,7 +82,7 @@ def manifest_channel(text, expected=None):
     if expected is not None and channel != expected:
         raise ValueError(f'Manifest channel mismatch: expected {expected}, found {channel}')
     version = xml.attrib.get('version', '')
-    if not re.fullmatch(r'[0-9]{4}\.[0-9]{2}\.[0-9]{2}(?:\.[0-9]+)?', version):
+    if not re.fullmatch(VERSION_PATTERN, version):
         raise ValueError('Invalid plugin version')
     base = f'https://raw.githubusercontent.com/{REPOSITORY}/{channel}/'
     if xml.attrib.get('name') != PLUGIN or xml.attrib.get('pluginURL') != base+f'{PLUGIN}.plg':
@@ -88,6 +90,7 @@ def manifest_channel(text, expected=None):
     downloads = xml.findall('FILE/URL')
     package = xml.findall('FILE[@Name]')
     if (len(downloads) != 1 or len(package) != 1
+            or package[0].get('Run') != 'upgradepkg --install-new'
             or package[0].find('URL') is not downloads[0]
             or downloads[0].text != base+f'archives/{PLUGIN}-{version}.txz'
             or package[0].attrib['Name'] != f'/boot/config/plugins/{PLUGIN}/{PLUGIN}-{version}.txz'):

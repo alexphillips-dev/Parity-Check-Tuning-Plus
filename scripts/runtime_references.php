@@ -1,11 +1,19 @@
 <?php
 // Tokenize owned runtime code without executing host entry points.
 $files = array_merge(glob($argv[1].'/*.php'), glob($argv[1].'/*.page'));
-$inventory = []; $definitions = [];
+$inventory = []; $definitions = []; $views = [];
 foreach ($files as $file) {
     $tokens = array_values(array_filter(token_get_all(file_get_contents($file)), static function ($token) {
         return !is_array($token) || !in_array($token[0], [T_WHITESPACE,T_COMMENT,T_DOC_COMMENT], true);
     }));
+    // Keep only template output. PHP symbols, strings and comments are
+    // unrelated to the JavaScript inserted in a page or a view fragment.
+    $view = '';
+    foreach ($tokens as $token) {
+        if (!is_array($token) || $token[0] !== T_INLINE_HTML) continue;
+        $view .= str_repeat("\n", $token[2] - 1 - substr_count($view, "\n")) . $token[1];
+    }
+    if ($view !== '') $views[basename($file)] = $view;
     $spans = [];
     foreach ($tokens as $index => $token) {
         if (!is_array($token) || $token[0] !== T_FUNCTION || !is_array($tokens[$index+1] ?? null)
@@ -50,4 +58,4 @@ foreach ($inventory as $item) {
         }
     }
 }
-echo json_encode(['definitions'=>$definitions,'edges'=>$edges,'roots'=>$roots]);
+echo json_encode(['definitions'=>$definitions,'edges'=>$edges,'roots'=>$roots,'views'=>(object)$views]);

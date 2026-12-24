@@ -13,13 +13,21 @@
  outside active period so needs pausing=... aktif sürenin dışında olduğundan duraklatılması gerekiyor
  using =... kullanarak 
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=Bir crontab girişi, dakikayı, saati, ayın gününü, ayı ve haftanın gününü tanımlayan, boşluklarla ayrılmış 5 değere sahip olmalıdır.  Geçerli formatlar hakkında daha fazla ayrıntı almak için crontab bağlantısını tıklayın.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Bir uyumsuzluk tek başına hatalı bir diski tanımlayamaz. Kabloları, gücü, bellek kararlılığını ve disk sağlığını kontrol edin.
 Action=Eylem
 Active=Aktif
+Advanced monitoring and fallback estimates=Gelişmiş izleme ve geri dönüş tahminleri
+After addressing the cause, run a full parity check to verify the array=Nedeni belirledikten sonra diziyi doğrulamak için tam eşlik kontrolü çalıştırın.
 Aligned start sector=Hizalanmış başlangıç sektörü
+Alignment group=Hizalama grubu
 All=Hepsi
+All sizes=Tüm boyutlar
 Analyze results from an array operation=Bir dizi işleminin sonuçlarını analiz edin
+Another array operation is running=Başka bir dizi işlemi çalışıyor
 Appears to be a %s array operation=Bir şey gibi görünüyor %1$s dizi işlemi
 Apply=Uygula
+Approximate estimate from same-size Unraid checks Correction mode unknown=Aynı boyuttan yaklaşık tahmin Unraid kontrol eder. Düzeltme modu bilinmiyor.
+Array coverage=Dizi kapsamı
 Array has just been started=Dizi yeni başlatıldı
 Array is being started=Dizi başlatılıyor
 Array must be started to use this assistant=Bu asistanı kullanabilmek için dizi başlatılmalıdır
@@ -28,48 +36,86 @@ Array operation completed=Dizi işlemi tamamlandı
 Array operation not resumed - outside increment window=Dizi işlemi sürdürülmüyor - artış penceresinin dışında
 Array operation restarted=Dizi işlemi yeniden başlatıldı
 Array operation will not be restarted=Dizi işlemi yeniden başlatılmayacak
+Array sector map=Dizi sektörü haritası
 Array shutdown=Dizi kapatma
 Array size is not available=Dizi boyutu kullanılamıyor
+Array state unavailable=Dizi durumu kullanılamıyor
+Array status=Dizi durumu
 Array stopping=Dizi durdurma
 Array stopping while %s was in progress %s=Dizi dururken %1$s devam ediyordu %2$s
 Array stopping Restart will be attempted on next array start=Dizi durduruluyor: Bir sonraki dizi başlangıcında yeniden başlatma denenecek
 Ascending=Artan
+Assistant email events are independent of regular reports All are off by default=Asistan e-posta etkinlikleri normal raporlardan bağımsızdır. Hepsi varsayılan olarak kapalıdır.
+Assistant history is unavailable=Asistan geçmişi kullanılamıyor
+At each increment pause=Her duraklamada
+Attach Assistant PDF=Asistan PDF'sini Ekle
 Automatic=Otomatik
 Automatic parity check pause not configured=Otomatik eşlik kontrolü duraklatma yapılandırılmadı
+Automatic stop unconfirmed=Otomatik durdurma onaylanmadı
+Automatic stop unconfirmed Check the operation on Main=Otomatik durdurma onaylanmadı. Ana'daki çalışmayı kontrol edin.
 Average Speed=Ortalama Hız
 Average increments=Ortalama artışlar
 Average parity check speed=Ortalama parite kontrol hızı
 Average runtime=Ortalama çalışma süresi
+Awaiting operation confirmation=İşlem onayı bekleniyor
 Background activity %s=Arka plan etkinliği: %1$s
 Basic=Temel
 Before you can set this option to Yes you must first have enabled system notifications=Bu seçeneği Evet olarak ayarlamadan önce sistem bildirimlerini etkinleştirmiş olmanız gerekir.
+Block size=Blok boyutu
+Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Bloklar 512 baytlık mantıksal sektörleri temsil eder. Harita disk sağlığını belirleyemiyor.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Her iki ofset de etkinleştirilmiş en düşük dizi disk uyarı sınırının altında olmalıdır (%1$s °C).
+Byte offset=Bayt ofseti
+Cancel=İptal
 Cancel a running parity check=Çalışan bir eşlik kontrolünü iptal etme
 Cancel request=İsteği iptal et
 Canceled=İptal edildi
+Canceled Full coverage was not confirmed=İptal edildi. Tam kapsam doğrulanmadı.
 Chart metric=Grafik metriği
-Check=Kontrol et
-Choose a start point and a larger end point within the disk=Disk içinde bir başlangıç noktası ve daha büyük bir bitiş noktası seçin
+Check preview=Önizlemeyi kontrol et
+Check running Plus could not initialize tracking=Denetim devam ediyor. Plus ilerlemeyi izlemeye başlayamadı.
+Check start unconfirmed Verify array status before retrying=Denetimin başladığı doğrulanamadı. Yeniden denemeden önce dizinin durumunu kontrol edin.
+Check the pause in Unraid before resuming manually=Duraklatmayı kontrol edin Unraid Manuel olarak devam etmeden önce.
+Check the report options, alias and HTTPS address=Rapor seçeneklerini, takma adı ve HTTPS adresini kontrol edin.
+Check the server, port, email addresses and login details=Sunucuyu, bağlantı noktasını, e-posta adreslerini ve oturum açma ayrıntılarını kontrol edin.
+Checkable capacity=Kontrol edilebilir kapasite
+Checks used=Kullanılan denetimler
 Choose sectors or percentages=Sektörleri veya yüzdeleri seçin
 Choose whether to write corrections=Düzeltme yazıp yazmayacağınızı seçin
+Clear Assistant history=Asistan geçmişini temizle
+Clear selection=Seçimi temizle
 Click to show Array Operations history=Dizi İşlemleri geçmişini göstermek için tıklayın
 Click to show Parity check entries from syslog=Sistem günlüğünden Eşlik kontrolü girişlerini göstermek için tıklayın
+Close=Kapat
 Command Line was=Komut Satırı (önceki değeri)
+Compare similar checks=Benzer çekleri karşılaştırın
 Completed=Tamamlandı
 Completed full parity checks only Missing values are excluded from averages=Yalnızca tam eşlik kontrolleri tamamlandı. Eksik değerler ortalamaların dışında bırakılır.
 Completed partial check %s=Kısmi kontrol tamamlandı (%1$s)
 Completed with errors=Hatalarla tamamlandı
 Configuration=Yapılandırma
-Correcting=Düzeltiliyor
+Configured=Yapılandırılmış
+Connection security=Bağlantı güvenliği
+Copied=Kopyalandı
+Copy sector=Sektörü kopyala
+Corrected=Düzeltildi
+Correcting=Düzeltmeli
 Correction mode=Düzeltme modu
+Current restrictions=Mevcut kısıtlamalar
 Custom=Özel
 Custom Pause and Resume schedules must never occur in the same minute=Özel Duraklatma ve Devam Ettirme programları hiçbir zaman aynı dakika içinde gerçekleşmemelidir.
+Custom alias=Özel takma ad
 Daily=Günlük
+Data drives=Veri sürücüleri
 Data-Rebuild=Veri Yeniden Oluşturma
 Date=Tarih
 Debug=Hata ayıklama
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Hata ayıklama modunun amacı, kullanıcılara eklentinin ne zaman aktif olduğu konusunda fikir vermektir. Hata ayıklama modu, sistem günlüğü dosyasında sık sık ek günlük girişleri oluşturabilir; bu nedenle, bu bilgilerle ilgilenmiyorsanız hata ayıklama modunu etkin bırakmayın.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Hata ayıklama modu, seçilen günlük hedefindeki ek kararları kaydeder. Sorun giderme sonrasında Temel'e dönün.
 Defaults=Varsayılanlar
+Delete all saved Assistant results=Kaydedilen tüm Asistan sonuçları silinsin mi?
+Delete result=Sonucu sil
+Delete this Assistant result=Bu Asistan sonucu silinsin mi?
 Descending=Azalan
+Detailed=Detaylı
 Detected a change to the disk configuration=Disk yapılandırmasında bir değişiklik algılandı
 Detected disk configuration reset=Algılanan disk yapılandırmasının sıfırlanması
 Detected shutdown that was due to following drives reaching critical temperature=Aşağıdaki sürücülerin kritik sıcaklığa ulaşması nedeniyle algılanan kapanma
@@ -83,40 +129,78 @@ Do you really want to log to the flash drive=Gerçekten flash sürücüde oturum
 Do you really want to pause Automatic checks=Otomatik kontrolleri gerçekten duraklatmak istiyor musunuz?
 Do you really want to pause Clear operations=Temizleme işlemlerini gerçekten duraklatmak istiyor musunuz?
 Done=Bitti
+Download PDF=PDF'yi indir
 Download support data=Destek verilerini indirin
+Drag across blocks, move a boundary or use Shift and arrow keys Prepare range adds the margin around the inspected block Map edits turn corrections off=Bloklar arasında sürükleyin, sınırı taşıyın veya Shift ve ok tuşlarını kullanın. Hazırlama aralığı, denetlenen bloğun çevresine kenar boşluğu ekler. Harita düzenlemeleri düzeltmeleri kapatır.
 Drives been above resume temperature threshold for %s minutes=Sürücüler, devam etme sıcaklığı eşiğinin üzerinde kaldı %1$s dakika
 Drives cooled down=Sürücüler soğudu
 ERROR=HATA
+Each login field is limited to 512 UTF-8 bytes=Her oturum açma alanı 512 UTF-8 bayt ile sınırlıdır.
 Elapsed Time=Geçen Süre
+Email=E-posta
+Email format=E-posta biçimi
+Email reports=Raporları e-postayla gönderin
+Email request failed Check the SMTP settings and your web session=E-posta isteği başarısız oldu. SMTP ayarlarını ve web oturumunuzu kontrol edin.
+Email settings are busy Try again shortly=E-posta ayarları meşgul. Kısa süre sonra tekrar deneyin.
+Email settings changed Reload the page before continuing=E-posta ayarları değiştirildi. Devam etmeden önce sayfayı yeniden yükleyin.
+Email settings removed=E-posta ayarları kaldırıldı.
+Email settings saved=E-posta ayarları kaydedildi.
 End date=Bitiş tarihi
 End date must be on or after the start date=Bitiş tarihi başlangıç tarihiyle aynı veya ondan sonra olmalıdır.
 End point for check=Kontrol için son nokta
+Endpoint watch=Uç nokta izleme
+Enter a decimal capacity within the array using a decimal point=Ondalık nokta kullanarak diziye bir ondalık sayı kapasitesi girin.
 Error=Hata
 Error in custom entry=Özel girişte hata
 Errors=Hatalar
+Errors were reported Review disk health and the operation history=Hatalar bildirildi. Disk sağlığını ve işlem geçmişini inceleyin.
+Estimated active time=Tahmini aktif süre
+Estimated active time left=Kalan tahmini aktif süre
+Estimated finish if uninterrupted=Kesintisiz olması durumunda tahmini bitiş
+Estimated time to stop=Tahmini durma süresi
+Estimated windows left=Kalan tahmini pencere sayısı
+Estimates assume one sampling interval Native updates and stopping can take longer=Tahminler bir örnekleme aralığını varsayar. Yerel güncellemeler ve durdurulması daha uzun sürebilir.
+Expand map=Haritayı genişlet
 Export all as CSV=Tümünü CSV olarak dışa aktar
 Export matches as CSV=Eşleşmeleri CSV olarak dışa aktar
 Export record as JSON=Kaydı JSON olarak dışa aktar
+Extended range=Geniş tarama aralığı
 Failed=Başarısız
+Fallback monitor=Geri dönüş monitörü
+Fewer than three comparable checks=Üçten az karşılaştırılabilir kontrol
 Filters=Filtreler
+Finish estimates=Tahminleri bitir
+Fit selection=Seçimin tamamını göster
 Flash logging increases writes to the flash drive Plus keeps the current log and one rotated log Use flash logging only while collecting diagnostics=Flash günlüğü, flash sürücüye yazma işlemlerini artırır. Ayrıca mevcut günlüğü ve bir döndürülmüş günlüğü tutar. Flaş günlük kaydını yalnızca tanılama bilgilerini toplarken kullanın.
 Flash only=Yalnızca flaş
 Following drives overheated=Aşağıdaki sürücüler aşırı ısındı
 Friday=Cuma
+Full array=Tüm dizi
+Full checks with matching size and correction mode Layout unknown=Eşleşen boyut ve düzeltme moduyla tam kontroller. Düzen bilinmiyor.
+Full checks with matching size, layout and correction mode=Eşleşen boyut, düzen ve düzeltme moduyla tam kontroller
 High disk temperatures can shutdown server=Yüksek disk sıcaklıkları sunucuyu kapatabilir
+Historical log entries=Geçmiş günlük girişleri
+Historical speed=Tarihsel hız
 History=Tarih
+How this estimate was calculated=Bu tahmin nasıl hesaplandı?
+If the endpoint watcher is unavailable, the scheduled monitor checks progress Live status shows which method is in use=Uç nokta izleyicisi kullanılamıyorsa, zamanlanan izleyici ilerlemeyi kontrol eder. Canlı durum, hangi yöntemin kullanımda olduğunu gösterir.
 Inactive time=Etkin olmayan süre
 Incompatible options=Uyumsuz seçenekler
 Inconsisten state information - Restart requested but no progress file=Tutarsız durum bilgileri - Yeniden başlatma istendi ancak ilerleme dosyası yok
+Incorrect=Yanlış
+Increment details=Artış ayrıntıları
 Increment frequency=Artış frekansı
 Increment pause time=Duraklatma süresini artırın
+Increment paused=Bölüm duraklatıldı
 Increment resume time=Devam etme süresini artırın
 Increment window=Artış penceresi
 Increments=Artışlar
 Interrupted=Kesintiye uğradı
+Interrupted or canceled checks=Kesintiye uğrayan veya iptal edilen çekler
 Invalid check range=Geçersiz kontrol aralığı
 Invalid schedule=Geçersiz program
 Invalid timestamp=Geçersiz zaman damgası
+Jump to sector=Sektöre atla
 Last 12 months=Son 12 ay
 Last 30 days=Son 30 gün
 Last 6 months=Son 6 ay
@@ -126,23 +210,35 @@ Last observed sector=Son gözlemlenen sektör
 Last passed parity check=Son geçirilen eşlik kontrolü
 Last restart=Son yeniden başlatma
 Latest change=Son değişiklik
+Leave blank to keep the saved password=Kaydedilen şifreyi korumak için boş bırakın
 Legacy=Eski biçim
 Legacy records included=Eski kayıtlar dahil
 Loading schedule preview=Program önizlemesi yükleniyor
+Mail delivery is unavailable Check PHP and curl on the server=E-posta gönderilemiyor. Sunucudaki PHP ve curl yapılandırmasını kontrol edin.
 Malformed record=Hatalı biçimlendirilmiş kayıt
 Manual=Manuel
 Manual pause=Manuel duraklatma
 Manually paused=Manuel olarak duraklatıldı
 Manually resumed=Manuel olarak devam ettirildi
+Margin on each side=Her iki tarafta marj
+Mark Unraid version changes=Unraid sürüm değişikliklerini işaretle
 Measurements=Ölçümler
+Median speed=Medyan hız
 Method used to specify start and stop points=Başlangıç ve bitiş noktalarını belirtmek için kullanılan yöntem
+Missing readings=Eksik okumalar
 Monday=Pazartesi
+Monitor interval=İzleme aralığı
 Multiple increments=Çoklu artışlar
 Native array state unavailable=Yerel dizi durumu kullanılamıyor
+Native check command failed=Yerel kontrol komutu başarısız oldu
 Native command did not reach the requested state=Yerel komut istenen duruma ulaşmadı
 Native start accepted, awaiting confirmation=Yerel başlangıç kabul edildi, onay bekleniyor
 Native status=Yerel durum
+Nearby sectors up to 128 MiB apart are grouped together=Birbirinden 128 MiB'a kadar olan yakındaki sektörler birlikte gruplandırılmıştır.
+Newest first=Önce en yeni
 Next=Sonraki
+Next eligible window=Sonraki uygun pencere
+Next reported sector=Sonraki rapor edilen sektör
 Next scheduled window=Sonraki zamanlanmış pencere
 No.=Hayır
 No Parity disk present=Eşlik diski yok
@@ -154,41 +250,74 @@ No array operation in progress and no restart information saved=Devam eden dizi 
 No array operation in progress but restart information saved=Devam eden dizi işlemi yok ancak yeniden başlatma bilgileri kaydedildi
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=Dizi işlemi tamamlandığında sunucuda çalışan başka bir aktivitenin olup olmadığına dair herhangi bir kontrol yapılmaz. Bir güvenlik önlemi olarak, bir dizi işlemi çalışırken bu seçeneği kapatırsanız kapatma işlemi iptal edilecektir.
 No comparable checks=Karşılaştırılabilir kontrol yok
+No compatible full parity checks found History needs a successful check with matching size and recorded runtime=Uyumlu tam eşlik kontrolü bulunamadı. Geçmişin eşleşen boyut ve kaydedilen çalışma süresiyle başarılı bir kontrole ihtiyacı var.
 No confirmed Plus stop=Onaylanmış Plus durağı yok
 No matching history rows=Eşleşen geçmiş satırı yok
+No matching sectors=Eşleşen sektör yok
 No parity check entries found in syslog=Sistem günlüğünde eşlik kontrolü girişi bulunamadı
 No parity check history present=Eşlik kontrolü geçmişi yok
 No parity present, so no automatic parity check=Eşlik mevcut değil, dolayısıyla otomatik eşlik kontrolü de yok
 No restart information present=Yeniden başlatma bilgisi mevcut değil
+No saved Assistant checks=Kaydedilmiş Asistan kontrolü yok
 No upcoming schedule edges=Yaklaşan program sınırı yok
-Non-Correcting=Düzeltilemez
+Non-Correcting=Düzeltmesiz
+Non-correcting check Review disk health and parity history before deciding on a correcting check=Düzeltmeyen kontrol. Düzeltme kontrolüne karar vermeden önce disk sağlığını ve eşlik geçmişini inceleyin.
 Not allowed as %s already running=Olarak izin verilmiyor %1$s zaten çalışıyor
 Not automatic check %s=Otomatik kontrol değil (%1$s)
 Not recorded=Kaydedilmedi
 Notifications not enabled=Bildirimler etkinleştirilmedi
+Observed coverage=Gözlemlenen kapsam
+Observed overrun=Kontrol edilen ek sektörler
+Observed traversal=Gözlemlenen geçiş
 Observed wait times=Gözlenen bekleme süreleri
+Observed waits may overlap=Gözlemlenen beklemeler çakışabilir
+Occurrences=Olaylar
+Off.=Kapalı
+Oldest first=Önce en eski
+On completion=Tamamlandığında
+On completion and at each increment pause=Tamamlandığında ve her duraklamada
 Only able to start a Read-Check as no parity drive present=Eşlik sürücüsü mevcut olmadığından yalnızca Okuma Kontrolü başlatılabilir
 Only able to start a Read-Check due to number of disabled drives=Devre dışı bırakılan sürücülerin sayısı nedeniyle yalnızca Okuma Kontrolü başlatılabiliyor
+Only recent entries are shown=Yalnızca son girişler gösteriliyor
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Yalnızca kayıtlı ayrıntılar gösterilir. Mevcut program bize daha önceki bir operasyonun nasıl başladığını anlatamaz.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Yalnızca geçerli sistem günlüğü aranır. Yeniden başlatma veya günlük döndürme, eski girişleri kaldırabilir. Tekrarlanan hatalar daha fazla araştırmayı gerektirir.
+Open Unraid=Açık Unraid
+Operation details=Operasyon ayrıntıları
+Operation insights=Operasyon bilgileri
 Operations=Operasyonlar
 Option not currently recognized=Seçenek şu anda tanınmıyor
+Optional A hostname and optional port add a Scheduler link to outgoing email Leave blank to keep the address private=İsteğe bağlı. Ana bilgisayar adı ve isteğe bağlı bağlantı noktası, giden e-postaya bir Zamanlayıcı bağlantısı ekler. Adresin gizli kalması için boş bırakın.
 Outcome=Sonuç
+Outside selection=Dış seçim
 Outside the increment window=Artış penceresinin dışında
 Outside time slot for running operation type=Çalıştırma işlemi türü için dış zaman dilimi
 PAUSED=DURAKLATILDI
+PDF attachment=PDF eki
+PDF technical notes=PDF teknik notlar
+PDF temperatures by drive slot=Sürücü yuvasına göre PDF sıcaklıkları
 Parity Check=Parite Kontrolü
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus günlüğe kaydetme
 Parity Check Tuning Plus status=Parity Check Tuning Plus durum
 Parity Operation History=Parite İşlem Geçmişi
 Parity Sync Data Rebuild=Eşlik Senkronizasyonu / Verilerin Yeniden Oluşturulması
+Parity check entries from syslog=Sistem günlüğünden eşlik kontrolü girişleri
 Parity check trends=Parite kontrolü trendleri
+Parity disk=Eşlik diski
+Parity disks=Eşlik diskleri
+Parity drives=Parite sürücüleri
 Parity-Check=Parite Kontrolü
 Parity-Sync=Eşlik Senkronizasyonu
 Partial=Kısmi
 Partial check=Kısmi kontrol
 Partial check not started=Kısmi kontrol başlatılmadı
+Partial checks completed=Kısmi kontroller tamamlandı
+Partial checks with errors=Hatalı kısmi kontroller
 Partial parity check %s=Kısmi eşlik kontrolü (%1$s)
+Partly selected=Kısmen seçilmiş
+Partly traversed=Kısmen geçildi
 Passed=Geçti
+Password or app password=Şifre veya uygulama şifresi
 Pause=Duraklat
 Pause %s=Duraklat %1$s
 Pause a running array operation=Çalışan bir dizi işlemini duraklatın
@@ -205,53 +334,119 @@ Pausing an automatic parity check after an unclean shutdown extends the time bef
 Pausing an disk Clear operation extends the time before the disk is successfully added to the array and becomes ready for formatting and then used for data storage On most systems a disk Clear operation does not adversely affect performance so typically this option is left disabled=Disk Temizleme işleminin duraklatılması, diskin diziye başarıyla eklenmesi, biçimlendirme için hazır hale gelmesi ve ardından veri depolama için kullanılmasından önceki süreyi uzatır.  Çoğu sistemde disk Temizleme işlemi performansı olumsuz etkilemez, bu nedenle genellikle bu seçenek devre dışı bırakılır.
 Pausing an operation that is building parity or rebuilding a failed disk has a level of risk as your array is not back in a protected state until this operation completes successfully Only enable this option if the operation is adversely affecting system use and you are not worried about the extra time that will elapse before the system is once again in a protected state=Eşlik oluşturan veya arızalı bir diski yeniden oluşturan bir işlemi duraklatmak, bu işlem başarılı bir şekilde tamamlanana kadar diziniz korumalı duruma geri dönmediğinden bir düzeyde risk taşır.   Bu seçeneği yalnızca işlemin sistem kullanımını olumsuz etkilemesi durumunda etkinleştirin ve sistem bir kez daha korumalı duruma geçmeden önce geçecek ekstra süre konusunda endişelenmiyorsanız.
 Pausing automatic parity check=Otomatik eşlik kontrolünü duraklatma
+Peak temperature=Tepe sıcaklığı
 Percentage=Yüzde
 Percentage endpoints must be between 0 and 100=Yüzde bitiş noktaları 0 ile 100 arasında olmalıdır
 Period=Dönem
 Plus increments are disabled=Artı artışları devre dışı bırakıldı
 Plus operation types=Artı işlem türleri
 Plus stop confirmed=Artı durdurma onaylandı
+Port=Liman
+Position=Pozisyon
+Possible overrun=Olası ek veri miktarı
+Possible total scanned=Taranacak tahmini toplam veri miktarı
+Prepare range=Aralığı hazırla
+Prepares a new range with corrections off Review it before starting=Düzeltmelerin kapalı olduğu yeni bir aralık hazırlar. Başlamadan önce gözden geçirin.
+Presets use your start point and turn corrections off Only ranges that fit are available=Ön ayarlar başlangıç noktanızı kullanır ve düzeltmeleri kapatır. Yalnızca uygun aralıklar mevcuttur.
+Preview email and PDF=E-postayı ve PDF'yi önizleyin
+Preview ready No email was sent=Önizleme hazır. Hiçbir e-posta gönderilmedi.
+Preview report=Raporu önizleyin
 Preview schedule=Önizleme programı
 Preview support data=Destek verilerini önizleyin
+Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Önizleme, göndermeden veya kaydetmeden geçerli seçenekleri kullanır. Gönderme, kaydedilen alıcıyı ve en son tamamlanan işlemi kullanır.
 Previous=Önceki
+Previous Assistant checks=Önceki Asistan kontrolleri
+Previous checks=Önceki kontroller
+Previous comparable check=Önceki karşılaştırılabilir kontrol
+Previous reported sector=Daha önce rapor edilen sektör
+Progress=İlerleme
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=İlerleme periyodik olarak örneklenir. Kısa bir kontrol, numuneler arasında hedefini geçebilir. Tahmin, karşılaştırılabilir tamamlanmış kontrolleri kullanır ve duraklamaları ve durma gecikmelerini hariç tutar.
 Range=Aralık
+Range from start point=Başlangıç noktasından itibaren aralık
+Raw entries=Ham girişler
+Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Sunucu, port, güvenlik veya kullanıcı adı değişirse şifreyi tekrar girin. Kimlik doğrulaması olmayan bir geçiş için her iki oturum açma alanını da boş bırakın.
 Read Check=Kontrol Oku
 Read-Check=Oku-Kontrol Et
+Ready=Hazır
+Recent increments=Son artışlar
+Recipient email=Alıcı e-postası
+Recommended range=Önerilen aralık
 Records loaded=Kayıtlar yüklendi
 Records skipped=Kayıtlar atlandı
+Refresh=Yenile
+Remaining data=Kalan veriler
+Remove email settings=E-posta ayarlarını kaldır
+Remove the SMTP configuration and saved password=SMTP yapılandırması ve kayıtlı şifre kaldırılsın mı?
+Repeat range=Tekrar aralığı
+Repeated temperature pauses were observed Review cooling and the configured limits=Tekrarlanan sıcaklık duraklamaları gözlendi. Soğutmayı ve yapılandırılan sınırları inceleyin.
+Report identification=Rapor tanımlama
+Report options=Rapor seçenekleri
+Report preview=Rapor önizlemesi
+Reported sectors in range=Aralıkta rapor edilen sektörler
+Request failed Reload the page and try again=İstek başarısız oldu. Sayfayı yeniden yükleyip tekrar deneyin.
 Requested end sector=Talep edilen son sektör
+Requested size=İstenilen boyut
+Requested start sector=Talep edilen başlangıç sektörü
 Requires Unraid 6103 or later=gerektirir Unraid 6.10.3 veya üstü
 Reset filters=Filtreleri sıfırla
 Reset settings to defaults=Ayarları varsayılanlara sıfırla
+Reset view=Görünümü sıfırla
 Restart pending=Beklemede yeniden başlat
 Restart requested - but appears to not be happening=Yeniden başlatma istendi - ancak gerçekleşmiyor gibi görünüyor
 Restart will not be attempted=Yeniden başlatma denenmeyecek
 Restarted but prior pause could not be restored=Yeniden başlatıldı ancak önceki duraklatma geri yüklenemedi
 Resume=Devam et
-Resume %s=Devam et %1$s
+Resume %s=%1$s işlemine devam et
 Resume a paused array operation=Duraklatılmış bir dizi işlemini sürdürme
 Resume an array operation at=Bir dizi işlemini şurada sürdürün:
 Resume array operations on next array start=Bir sonraki dizi başlangıcında dizi işlemlerini sürdür
+Resume depends on the schedule and all active restrictions clearing=Devam etme, programa ve tüm aktif kısıtlamaların kaldırılmasına bağlıdır.
 Resumed=Devam edildi
+Review the result in Unraid Main and History=Sonucu inceleyin Unraid Ana ve Tarih.
 Rows per page=Sayfa başına satır
+Running · Automatic stop armed=Çalışıyor · Otomatik durdurma devreye girdi
 Runtime=Çalışma zamanı
+SMTP authentication failed Check the username and app password=SMTP kimlik doğrulaması başarısız oldu. Kullanıcı adını ve uygulama şifresini kontrol edin.
+SMTP server=SMTP sunucusu
+SMTP server accepted the report=SMTP sunucusu raporu kabul etti.
+SMTP server accepted the test email Check your inbox and PDF attachment=SMTP sunucusu test e-postasını kabul etti. Gelen kutunuzu ve PDF ekinizi kontrol edin.
+Sample data=Örnek veriler
+Sample data only No array operation was started=Yalnızca örnek veriler. Hiçbir dizi işlemi başlatılmadı.
 Saturday=cumartesi
+Save changes before testing=Test etmeden önce değişiklikleri kaydedin.
+Save email settings=E-posta ayarlarını kaydet
+Save email settings before sending a test The PDF attachment is optional=Testi göndermeden önce e-posta ayarlarını kaydedin. PDF eki isteğe bağlıdır.
+Saving results=Sonuçlar kaydediliyor
 Schedule preview unavailable=Plan önizlemesi kullanılamıyor
 Scheduled=planlanmış
+Search entries=Girişleri arayın
 Search operations=İşlemlerde ara
 Sector Numbers=Sektör Numaraları
 Sector endpoints must be whole numbers within the disk=Sektör uç noktaları disk içindeki tam sayılar olmalıdır
+Sector number=Sektör numarası
 Sectors=Sektörler
+Sectors per block=Blok başına sektörler
+Select group=Grup seç
+Select visible=Görünür olanı seç
+Selected sectors=Seçilen sektörler
+Send last completed report=Tamamlanan son raporu gönder
 Send notification=Bildirim gönder
 Send notifications for Pause or Resume of increments=Artışların Duraklatılması veya Devam Ettirilmesi için bildirim gönderme
 Send notifications for mover or backup running=Taşıyıcı veya yedeklemenin çalıştırılması için bildirim gönder
 Send notifications for mover running=Taşıyıcının çalışması için bildirim gönder
 Send notifications for temperature related Pause or Resume=Sıcaklıkla ilgili Duraklatma veya Devam Etme için bildirim gönderme
+Send reports=Rapor gönder
+Send test email=Test e-postası gönder
+Send the last completed report to the saved recipient=Son tamamlanan rapor kayıtlı alıcıya gönderilsin mi?
+Sender email=Gönderenin e-postası
 Server time=Sunucu zamanı
 Server will be shutdown when array operation completes=Dizi işlemi tamamlandığında sunucu kapatılacak
+Set end=Sonu ayarla
+Set start=Başlangıcı ayarla
 Settings could not be activated Check the current schedule and system log=Ayarlar etkinleştirilemedi. Mevcut programı ve sistem günlüğünü kontrol edin.
 Settings reset to default values=Ayarlar varsayılan değerlere sıfırlandı
 Settings saved and schedule activated=Ayarlar kaydedildi ve program etkinleştirildi
+Short range=Dar tarama aralığı
 Show Sector Numbers=Sektör Numaralarını Göster
 Show the status of a running parity check=Çalışan bir eşlik kontrolünün durumunu göster
 Shutdown aborted=Kapatma iptal edildi
@@ -264,69 +459,118 @@ Something wrong restart information present without progress present=Yanlış bi
 Sort by=Sırala
 Sort order=Sıralama düzeni
 Speed=Hız
+Speed change=Hız değişimi
+Speed is below the recent median Review concurrent activity, cooling and drive health if this persists=Hız son ortalamanın altında. Bu durum devam ederse eşzamanlı etkinliği, soğutmayı ve sürücü sağlığını inceleyin.
 Start a correcting parity check=Düzeltici eşlik kontrolü başlatın
 Start a non-correcting parity check=Düzeltmeyen bir eşlik kontrolü başlatın
 Start a parity check with scheduled settings=Zamanlanmış ayarlarla eşlik kontrolü başlatın
 Start a partial parity check=Kısmi eşlik kontrolü başlat
+Start alignment=Başlangıç sektörü hizalaması
+Start confirmed=Başlangıç onaylandı
+Start correcting check=Düzeltmeli eşlik denetimi başlat
 Start date=Başlangıç tarihi
+Start partial check=Kısmi kontrolü başlat
 Start point for check=Kontrol için başlangıç noktası
 Start the array=Diziyi başlat
 Start the array and wait for other array operations to finish=Diziyi başlatın ve diğer dizi işlemlerinin bitmesini bekleyin
+Start unconfirmed Check array status before retrying=Onaylanmadan başlayın. Yeniden denemeden önce dizi durumunu kontrol edin.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Düzeltmeyen bir kontrolle başlayın. Düzeltmeleri yalnızca eşliği güncellemek istediğinizde etkinleştirin.
 Starting Shutdown=Kapatmayı Başlatma
 Status=Durum
+Stop failed Plus will retry while ownership is verified=Durdurma başarısız oldu. Plus, sahiplik doğrulanırken yeniden deneyecek.
+Stop requested Waiting for native confirmation=Durdurma istendi. Yerel onay bekleniyor.
 Stop the array=Diziyi durdur
 Successful=Başarılı
+Summary=Özet
 Sunday=Pazar
 Syslog and Flash=Sistem Günlüğü ve Flash
+Syslog is unavailable=Sistem günlüğü kullanılamıyor
 Syslog only=Yalnızca sistem günlüğü
 System crashed=Sistem çöktü
+TLS verification failed Check the server name, certificate and port=TLS doğrulaması başarısız oldu. Sunucu adını, sertifikayı ve bağlantı noktasını kontrol edin.
+Target reached Waiting for the monitor=Hedefe ulaşıldı. Monitörü bekliyorum.
+Technical sector information=Teknik sektör bilgileri
 Temperature=Sıcaklık
 Temperature Pause and Resume=Sıcaklık Duraklatma ve Devam Etme?
+Temperature summary=Sıcaklık özeti
+Test report=Test raporu
 Testing=Test etme
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Test modu normalde yalnızca eklenti yazarı tarafından veya eklentide şüpheli bir hatanın kanıtını toplarken kullanılır. Test modu çok ayrıntılıdır ve çok sayıda ek günlük girişi oluşturur, bu nedenle gerçekten gerekli olmadıkça etkinleştirilmesini istemezsiniz.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Test modu ayrıntılı, sık günlük girişleri üretir. Bunu yalnızca bir sorunu araştırırken kullanın.
 The Pause and Resume times cannot be identical=Duraklatma ve Sürdürme süreleri aynı olamaz.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Duraklatma ve Devam Etme süreleri, alışılmadık bir şekilde 12 saatten fazla bir artış süresi verecektir.  Bunların doğru yol olduğundan emin misin?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=İstenilen sıcaklık hesaplanırken her ikisi de disk sıcaklığı uyarı değerinden çıkarıldığından, ısıyla ilgili Duraklat ve Devam ettir işlemlerinin doğru çalışması için Sürdür değeri Duraklat değerinden büyük olmalıdır.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments= Unraid kullanmak istiyorsanız Kümülatif Parite Kontrolü ayarının Hayır olarak ayarlanması gerekir. Parity Check Tuning Plus Array işlemlerini artışlarla çalıştırmak için eklenti
+The attached PDF contains the technical report=Ekteki PDF teknik raporu içermektedir.
+The check may continue beyond the requested end before Plus can stop it=Plus durdurmadan önce kontrol istenen son noktadan sonra da devam edebilir.
 The end point must be larger than the start=Bitiş noktası başlangıçtan daha büyük olmalıdır
 The following are also available for testing purposes only=Aşağıdakiler yalnızca test amaçlı olarak da mevcuttur
+The map covers the aligned range The last block may be smaller=Harita hizalanmış aralığı kapsar. Son blok daha küçük olabilir.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Ortalama hız, tamamlanmış tam kontrolleri kullanır. Her hız, kaydedilen dizi boyutunun aktif süreye bölünmesiyle elde edilir.
+The operation failed Review the native status and Unraid system log=İşlem başarısız oldu. Yerel durumu inceleyin ve Unraid sistem günlüğü.
+The operation finished without reported errors=İşlem, rapor edilen hatalar olmadan tamamlandı.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Belirttiğiniz değer, mutlak bir değer olmayıp, sürücünün Sıcaklık Uyarı düzeyi için belirtilen değere göre olduğundan alışılmadık derecede büyük görünüyor. Unraid seviye
+Thermal pauses=Termal duraklamalar
+This check writes parity corrections and may continue past the requested end=Bu kontrol eşlik düzeltmelerini yazar ve istenen sondan sonra da devam edebilir.
+This increment has paused The operation is incomplete=Geçerli bölüm duraklatıldı. İşlem henüz tamamlanmadı.
 This might affect array integrity=Bu, dizi bütünlüğünü etkileyebilir
+This range is shorter than the fallback monitor interval Check the live monitoring status=Bu aralık, geri dönüş izleme aralığından daha kısadır. Canlı izleme durumunu kontrol edin.
+This range may finish between one-second observations The check may continue past your target=Bu aralık bir saniyelik gözlemler arasında sona erebilir. Kontrol hedefinizin ötesine geçerek devam edebilir.
+This report is unavailable or changed Reload History and try again=Bu rapor mevcut değil veya değiştirilmiş. Geçmişi yeniden yükleyin ve tekrar deneyin.
 Thursday=perşembe
 Tidy shutdown file not present in %s event=Düzenli kapatma dosyası mevcut değil %1$s olay
+Time breakdown=Zaman dökümü
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Süreler olası bir örnekleme gecikmesini içerir. Ekstra veriler, kalan kapasiteyle sınırlı olacak şekilde bir aralık için tahmin edilir. Yerel güncellemeler ve durdurma gecikmeleri daha uzun sürebilir.
 Trigger=Tetikleyici
+Troubleshooting and help=Sorun giderme ve yardım
 Tuesday=Salı
+Unable to save email settings Check the boot device=E-posta ayarları kaydedilemiyor. Önyükleme aygıtını kontrol edin.
 Unable to stop array=Dizi durdurulamıyor
 Unavailable=Kullanılamıyor
 Unclean shutdown detected=Temiz olmayan kapatma algılandı
+Under 1 second=1 saniyeden kısa
 Unknown=Bilinmiyor
 Unknown action %s=Bilinmeyen eylem: %1$s
 Unknown size=Bilinmeyen boyut
+Unobserved=gözlemlenmemiş
+Unraid HTTPS address=Unraid HTTPS adresi
 Unraid cumulative scheduling controls increments=Unraid kümülatif planlama kontrol artışları
 Unraid scheduled check=Unraid planlanmış kontrol
+Unraid server name=Unraid sunucu adı
+Unraid version=Unraid sürümü
 Unrecognized option=Tanınmayan seçenek
 Unsupported format=Desteklenmeyen biçim
 Unusually large value=Alışılmadık derecede büyük bir değer mi?
+Up to 32 historical syslog sectors in the requested range=İstenilen aralıkta 32'ye kadar geçmiş sistem günlüğü sektörü.
 Update cron table entries=Cron tablosu girişlerini güncelle
 Updated cron settings are in %s=Güncellenmiş cron ayarları şurada %1$s
 Usage=Kullanım
+Use an app password when available Credentials are stored on the boot device Protect your flash backups=Mümkün olduğunda bir uygulama şifresi kullanın. Kimlik bilgileri önyükleme aygıtında saklanır. Flaş yedeklemelerinizi koruyun.
 Use increments for %s %s=Şunun için artışları kullan: %1$s %2$s
 Use increments for Clear operations=Temizleme işlemleri için artışları kullan
 Use increments for Parity Sync or Data Rebuild operations=Eşlik Senkronizasyonu veya Veri Yeniden Oluşturma işlemleri için artışları kullanın
+Use new default=Yeni varsayılanı kullan
+Use recommended range=Önerilen aralığı kullan
+Username=Kullanıcı adı
+Using scheduled correction setting %s=Zamanlanmış düzeltme ayarını kullanma: %1$s
 Version=Sürüm
 Versions Unraid %s, Plugin %s=Sürümler: Unraid %1$s, Eklenti %2$s
+Very small range=Çok küçük aralık
+Visible sectors=Görünür sektörler
+Wait durations=Bekleme süreleri
 Wait times are estimates and can overlap=Bekleme süreleri tahminidir ve çakışabilir.
 Waiting=Bekliyor
 Waiting for=Bekleniyor
 Wednesday=Çarşamba
 Weekly=Haftalık
+What does a parity error mean=Eşlik hatası ne anlama gelir?
 Write Corrections to Parity=Parite Düzeltmelerini Yaz
 Write current settings to syslog=Geçerli ayarları sistem günlüğüne yaz
 Yes.=Evet
+Your saved selection matches the old 100-sector default=Kaydedilen seçiminiz eski 100 sektör varsayılanıyla eşleşiyor.
+Zoom in=Yakınlaştır
+Zoom out=Uzaklaştır
 :parityProblemsPlus_check_plug:
-> **Kontrol**, hizalanmış başlangıç sektöründen belirtilen uç noktaya kadar kısmi bir kontrol ister. Eşlik düzeltmelerini yazmak için **Yazma Düzeltmeleri**'ni **Evet** olarak ayarlayın.
->
-> Plus, sahipliği almadan önce yerel başlangıcı doğrular ve Kısmi izleme aralığında ilerlemeyi kontrol eder. Onaylanmış bir kontrol, Plus'ın durdurmasından önce istenen son aşamaya geçebilir.
+> Plus, uç noktayı izlemeden önce yerel başlangıcı doğrular. Aktif bir kontrol sırasında, geçici bir izleyici her saniye ilerlemeyi örnekler. Normal Kısmi monitör, geri dönüş ve yeniden deneme sağlar. Operasyon hedefin ötesinde devam edebilir.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -335,46 +579,23 @@ Yes.=Evet
 :end
 
 :parityProblemsPlus_end_plug:
-> Kontrolün bitmesini istediğiniz yeri seçin. Bitiş noktasını sektör numarası olarak veya en büyük eşlik diskinin boyutunun yüzdesi olarak belirtebilirsiniz.
->
-> Uygulamada teknik nedenlerden dolayı kontrol, belirttiğiniz noktadan daha geç bitebilir, çünkü kontrol yalnızca dakikada bir kez bitiş noktasına ulaşılıp ulaşılmadığını görmek için yapılır.
+> Bitiş noktasını belirtmek için daha büyük bir değer kullanın. İşlem, ilerleme kontrolleri arasında bu noktadan sonra da devam edebilir.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** bir parçasıdır **Parity Check Tuning Plus** eklenti.<p/>
-Mevcut durum **DENEYSEL**'dir ve bu asistanın gelecekte kaldırılması her zaman mümkündür).  
-**(temel konsept ve iyileştirme fikirlerine ilişkin geri bildirim memnuniyetle karşılanır)**.<p/>
-Buradaki fikir, bu asistanın, bir eşlik kontrolü veya okuma kontrolünün sorunları rapor etmesinden ve sorunlu sektörlerin ayrıntılarını sistem günlüğüne kaydetmesinden sonra kullanılabilmesidir.  
-Çoğu durumda bu tür hatalar, gerçek disklerden ziyade kablolama veya güç kaynağı gibi harici faktörlerden kaynaklanabilir.<p/>
-Aynı zamanda nadir değildir, özellikle **Ryzen/ThreadRipper** tabanlı sistemler, RAM hız aşırtma işlemine tabi tutulduğunda rastgele eşlik hataları almak için
-(bir XMP profil **bir hız aşırtmadır**),  
-ve anakart/CPU kombinasyonu da RAM'in destekleyebileceğinden daha düşük sınırlar getirebilir.<p/>
-Sorunların oluşmasına neden olan şeyi düzelttiğinizi düşünüyorsanız, bu asistanı kullanarak sorunun hala devam edip etmediğini görmek için dar bir aralıkta kısmi bir kontrol gerçekleştirebilirsiniz.  
-Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya okuma kontrolü yapmaktan veya genişletilmiş bir disk çalıştırmaktan çok daha hızlı olabilir. SMART Gerçek diski test etmek için test edin.<p/>
-**ÖNEMLİ**: Bu yardımcı, sorunun çözüldüğünü düşündüğünüzde asla tam eşlik kontrolü çalıştırmanın alternatifi olarak kullanılmamalıdır.
+Seçilen bir aralıkta bildirilen eşlik hatalarını araştırın. Nedeni belirledikten sonra tam bir eşlik kontrolü yapın.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> **Sektör Numaralarını Göster** seçeneğine tıkladığınızda bir iletişim kutusu gösterilecektir.
-> sistem günlüğünden herhangi bir paritenin olduğu sektörleri gösteren girişleri çıkaran sistem
-> sektörün düzeltilip düzeltilmediği veya eşlik hatası olup olmadığı görüntülenir.
+> Mevcut sistem günlüğündeki eşlik mesajlarını inceleyin. Önceki önyüklemelerdeki girişler kullanılamayabilir.
 :end
 
 :parityProblemsPlus_start_plug:
-> Denetimin nereden başlatılmasını istediğinizi seçin.  Başlangıç ​​noktasını sektör numarası olarak veya en büyük eşlik diskinin boyutunun yüzdesi olarak belirtebilirsiniz.
->
-> Orijinal eşlik denetimi bu sektörlerde hatalar bildirdiğinde *syslog'dan* sektör numaralarını çıkardığınızda, mutlak sektörleri belirtmek muhtemelen özellikle yararlı olacaktır. Bu eklentinin gelecekteki bir sürümünde eklenti, bu tür sektörleri *syslog'dan* otomatik olarak çıkaracak ve size bir açılır liste verecek şekilde geliştirilebilir, ancak bu özellik henüz uygulanmamıştır.
->
-> Uygulamada teknik nedenlerden dolayı kontrol belirttiğiniz noktadan biraz daha erken başlayabilir, ancak bu yalnızca küçük bir miktarda olacaktır.
+> Bir başlangıç sektörü, yüzdesi veya kapasite farkı girin. Gerçek başlangıç ​​sekiz sektörün katlarına yuvarlanır.
 :end
 
 :parityProblemsPlus_type_plug:
-> Başlangıç ve bitiş noktalarını belirlemek istediğiniz yöntemi seçin.
->
-> Daha önce sistem günlüğünde hata olarak listelenmiş olanlar varsa mutlak sektör numaralarını kullanmak isteyebilirsiniz.
-> Mutlak sektör numaralarının kullanılması daha kesin olma eğilimindedir ve testlerin daha kısa sürmesine yol açar, ancak kurulumu daha fazla çaba gerektirebilir.
->
-> Alternatif yüzde kullanmaktır. Yüzdeler kullanıldığında bunların temsil ettiği sektör numaraları en büyük eşlik diskinin yüzdeleri olarak hesaplanır.
+> Sektörleri, yüzdeleri veya kapasite birimlerini seçin. Dizinin başından itibaren kapasite farklarını girin. Başlangıç ​​aşağı yuvarlanır ve bitiş tüm sektörlere yuvarlanır. Kapasite seçimleri sektörler halinde kaydedilir.
 :end
 
 :parity_tuning_plus_allops_plug:
@@ -395,17 +616,7 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 :end
 
 :parity_tuning_plus_background_plug:
-> Bu seçenek yalnızca Ayarlar->Sistem Bildirimleri seçeneğini etkinleştirdiyseniz geçerlidir (şiddetle tavsiye edilir).
->
-> Bu seçeneği şu şekilde ayarlamak <strong>Evet</strong> her seferinde bir bildirim gönderileceğiniz anlamına gelir
-> Appdata Backup veya taşıyıcı gibi bir arka plan görevinin başladığı veya tamamlandığı zaman. Eğer bu seçenek
-> ayarlandıktan sonra bir dizi çalışırken bu işlemler başladığında veya durduğunda bildirim gönderilir.
-> işlemi duraklatılacak veya devam ettirilecek şekilde ayarlamamış olsanız bile işlem etkindir.
-> bu tür görevler çalışıyor. Bu, dizinin performansının ne zaman ortaya çıktığını görmenize yardımcı olmak açısından yararlı olabilir.
-> Operasyonun performans açısından arka plandaki görevle kötü etkileşime girmesi muhtemeldir.
->
->Bu tür bildirimleri almak istemiyorsanız bu seçeneği **Hayır** olarak bırakın.
->Bildirim, * altında belirtilen hedef(ler)e **Bildirim** kategorisi mesajı olarak gönderilir.<a href="Settings/Notifications">Ayarlar->Bildirim Ayarları</a>*.
+> Otomatik duraklatma devre dışı olsa bile, bir dizi işlemi sırasında bir arka plan görevi başladığında veya bittiğinde bana haber ver. Teslimatı altında yapılandırın <a href="/Settings/Notifications">Bildirim Ayarları</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -431,10 +642,9 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 :end
 
 :parity_tuning_plus_critical_plug:
-> Bu değer, sunucunun kapatılması tetiklenmeden önce bir diskin sıcaklığının Kritik Disk Sıcaklığı Eşiği için ayarlanan değere ne kadar yakın olmasına izin verildiğini gösterir.
-> Önce duraklatmayı tetiklemek için küçük bir pozitif değer isteyebilirsiniz. Unraid size bir disk için kritik sıcaklık eşiğine ulaşıldığına dair bir bildirim göndermeye başlar.
+> Sunucunun ne zaman kapatılacağını belirlemek için bu farkı her sürücünün kritik sıcaklığından çıkarın. Pozitif bir ofset kapanmayı daha erken tetikler. Devre dışı bırakılmış kritik sınırı olan bir sürücü hariç tutulur.
 >
->Bireysel bir sürücü için açık bir eşik tanımlanmışsa bu durumda kullanılan değer budur.  Aksi takdirde genel ayar kullanılacaktır.
+> Örneğin, 55 °C sınırı ve 3 °C ofset, 52 °C'de kapatmayı tetikler.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -505,7 +715,7 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 :parity_tuning_plus_logging_plug:
 > **Temel** işlemleri ve hataları bildirir. **Hata ayıklama** dahili kararlar ekler. **Test etme** ayrıntılı teşhisler ekler ve sık sık mesaj oluşturulabilir.
 >
-> Sistem günlüğü RAM'de tutulur. Test ayrıca eklenti dizinine bir flash günlüğü yazabilir. Plus, bu günlüğü 4 MiB'de döndürür ve önceki bir günlüğü tutar. Flaş günlük kaydını yalnızca tanılama bilgilerini toplarken kullanın.
+> Yeni kurulumlar ve Varsayılanlar sistem günlüğünü kullanır. Hedefi herhangi bir günlük kaydı düzeyinde seçebilirsiniz. Güncellemeler kayıtlı seçiminizi korur. Flaş günlük kaydını yalnızca tanılama amacıyla kullanın. Eklenti, flaş günlüğünü 4 MiB'de döndürür ve önceki bir kopyayı saklar.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -533,13 +743,7 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 :end
 
 :parity_tuning_plus_notify_plug:
-> Bu seçenek yalnızca Ayarlar->Sistem Bildirimleri seçeneğini etkinleştirdiyseniz geçerlidir (şiddetle tavsiye edilir).
->
-> Bu seçeneği şu şekilde ayarlamak <strong>Evet</strong> eklentinin bir dizi işlemi sırasında bir artışı Duraklattığı veya Devam Ettirdiği her seferde size bir bildirim gönderileceği anlamına gelir.
->
->Bu tür bildirimleri almak istemiyorsanız bu seçeneği **Hayır** olarak bırakın.
->
->Sadece bilgilendirme amaçlı olduğu düşünülen bildirimler * altında belirtilen hedeflere **Normal** (yeşil) kategori mesajı olarak gönderilir.<a href="Settings/Notifications">Ayarlar->Bildirim Ayarları</a>*, ancak daha önemli olanlar uygun görüldüğünde **Uyarı** (turuncu) veya *Hata** (kırmızı) türü bildirimleri kullanacaktır.
+> Planlanan artışlar sırasında duraklatmalar ve devam ettirmeler için bildirimleri etkinleştirin. Teslimatı altında yapılandırın <a href="/Settings/Notifications">Bildirim Ayarları</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -578,20 +782,16 @@ Bu, sorunu çözüp çözmediğinizi görmek için tam eşlik kontrolü veya oku
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> **Evet** olarak ayarlanırsa dizideki veya havuzlardaki herhangi bir disk tanımlanan sıcaklık eşiğine ulaşırsa sunucunun düzenli bir şekilde kapatılması otomatik olarak başlatılır.
-> Sıcaklıklar, **Kritik** disk sıcaklığı seviyeleri için ayarlanan eşiklere göre kontrol edilir. Bireysel bir sürücü için Kritik sıcaklık tanımlanmışsa (Ana sekmesinde sürücüye tıklanarak erişilir), kullanılan değer budur. Genel ayar değilse (*<a href="Settings/DisplaySettings">Ayarlar->Ekran Ayarları</a>) kullanılacaktır.
+> Bir dizi veya havuz sürücüsü kritik sıcaklığı eksi yapılandırılmış ofset değerine ulaştığında sunucunun otomatik kapanmasını etkinleştirin. Bireysel sürücü limitlerini ve genel varsayılanları kontrol edin. <a href="/Settings/DisplaySettings">Ekran Ayarları</a>.
 >
->Bu seçeneğin, sistemin soğutma sisteminin herhangi bir nedenle yetersiz kalması veya herhangi bir şekilde arızalanması durumunda tetiklenmesi amaçlanmaktadır. Buradaki fikir, disklerin aşırı ısınma nedeniyle hasar görmesinden önce düzenli bir kapatma yapmak istemenizdir. Tetiklenen kapatma, işlevsel olarak Ana Sayfadaki Kapatma düğmesine basılmasıyla aynıdır. Unraid GUI. Bildirimler etkinse, bunun gerçekleştiğini belirten bir bildirim gönderilir.
+> Eklenti kapanmadan önce bir uyarı gönderir ve 30 saniye sonra sıcaklıkları ve ayarları tekrar kontrol eder. Dizi bir sonraki başlatıldığında eklenti önceki termal kapatmayı günlüğe kaydeder.
 >
->Böyle bir kapatmanın ardından sunucu tekrar başlatıldığında, dizi başlatıldığında, sebebinin farkında olmamanız durumunda sıcaklıkla ilgili bir kapanmanın meydana geldiği konusunda bilgilendirileceksiniz.
->
->**DİKKAT:** Dizi işlemi tamamlanmamışken dizi durdurulursa, varsayılan Unraid davranış şu ana kadar kaydedilen ilerlemenin kaybolması ve yalnızca baştan başlatılabilmesidir.  
->
->Bu eklentide yeniden başlatma seçeneğini etkinleştirdiyseniz *ve* kapatma düzenli bir kapatmadır), o zaman dizi işlemini daha önce ulaştığı noktadan yeniden başlatma girişiminde bulunulacaktır.
+> **Dikkat**
+> Kesintiye uğrayan bir işlem ilerlemeyi kaybedebilir. Yeniden başlatma etkinleştirilirse eklenti, temiz bir kapatmanın ardından uygun işlemleri yeniden başlatmayı dener.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Bu seçeneği **Evet** olarak ayarlamak, sürücülerinizin sıcaklığı nedeniyle eklentinin bir dizi işlemini Duraklattığı veya Devam Ettirdiği her seferde size bir bildirim gönderileceği anlamına gelir.<br>Bu tür bildirimleri almak istemiyorsanız bu seçeneği **Hayır** olarak bırakın. Bildirim, * altında belirtilen hedef(ler)e **Bildirim** kategorisi mesajı olarak gönderilir.<a href="Settings/Notifications">Ayarlar->Bildirim Ayarları</a>*.
+> Bu seçeneği **Evet** olarak ayarlamak, sürücülerinizin sıcaklığı nedeniyle eklentinin bir dizi işlemini Duraklattığı veya Devam Ettirdiği her seferde size bir bildirim gönderileceği anlamına gelir.<br>Bu tür bildirimleri almak istemiyorsanız bu seçeneği **Hayır** olarak bırakın. Bildirim, * altında belirtilen hedef(ler)e **Bildirim** kategorisi mesajı olarak gönderilir.<a href="/Settings/Notifications">Ayarlar->Bildirim Ayarları</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -643,5 +843,4 @@ sec=saniye
 sector=sektör
 trigger unknown - assume manual=tetikleyici bilinmiyor - kılavuzu varsayalım
 unknown=bilinmiyor
-using scheduled mode of %s=zamanlanmış modunu kullanarak %1$s
 where action is one of=eylemin aşağıdakilerden biri olduğu yer

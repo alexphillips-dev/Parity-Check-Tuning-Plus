@@ -1,6 +1,15 @@
 {
   "cron": [
     ["*/5 2-5 * JAN mon-fri", "*/5 2-5 * 1 1-5"],
+    ["5 0 * janfeb sunmon", false],
+    ["5 0 * janfeb mon", false],
+    ["5 0 * jan sunmon", false],
+    ["5 0 * 1feb mon", false],
+    ["5 0 * jan2 mon", false],
+    ["5 0 * */jan *", false],
+    ["5 0 * * mon-fri/tue", false],
+    ["5 0 * JAN-feb,dec mon-wed/2,FRI", "5 0 * 1-2,12 1-3/2,5"],
+    ["5 0 * jan-6/2 2-sat", "5 0 * 1-6/2 2-6"],
     [" \t0 0 29 FEB 7\t", "0 0 29 2 7"],
     ["59 23 31 12 6", "59 23 31 12 6"],
     ["60 * * * *", false],

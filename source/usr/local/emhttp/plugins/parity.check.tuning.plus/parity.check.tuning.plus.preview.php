@@ -13,7 +13,7 @@ $candidate = $parityTuningPlusCfg;
 if ($request !== null) {
     $values = is_string($request) && strlen($request) <= 4096 ? json_decode($request, true) : false;
     $defaults = parse_ini_file(PARITY_TUNING_PLUS_DEFAULTS_FILE, false, INI_SCANNER_RAW);
-    $updates = is_array($values) && is_array($defaults) ? pctSettingsInput($values, $defaults, $candidate) : false;
+    $updates = is_array($values) && is_array($defaults) ? pctSettingsInput($values, $defaults, $candidate, true) : false;
     if ($updates === false) {
         http_response_code(422);
         echo '{"state":"invalid"}';
@@ -23,8 +23,8 @@ if ($request !== null) {
 }
 $preview = pctSchedulePreview($candidate, $parityTuningPlusCumulative, $now);
 $native = pctNativeNextCheck($now);
-$preview['native_start'] = $native === null ? null : date('Y-m-d H:i T', $native);
+$preview['native_start'] = $native === null ? null : $now->setTimestamp($native)->format('Y-m-d H:i T');
 $preview['timezone'] = $now->getTimezone()->getName();
-foreach ($preview['events'] as &$event) $event['display'] = date('Y-m-d H:i T', $event['time']);
+foreach ($preview['events'] as &$event) $event['display'] = $now->setTimestamp($event['time'])->format('Y-m-d H:i T');
 unset($event);
 echo json_encode($preview);
