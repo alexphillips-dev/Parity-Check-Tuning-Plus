@@ -13,14 +13,18 @@
  outside active period so needs pausing=...di luar masa aktif jadi perlu jeda
  using =... menggunakan
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=Entri crontab harus memiliki 5 nilai yang dipisahkan spasi yang menentukan menit, jam, hari dalam sebulan, bulan, hari dalam seminggu.  Klik tautan crontab untuk mendapatkan detail lebih lanjut tentang format yang valid.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Ketidakcocokan saja tidak dapat mengidentifikasi disk yang rusak. Periksa kabel, daya, stabilitas memori, dan kesehatan disk.
 Action=Tindakan
 Active=Aktif
+After addressing the cause, run a full parity check to verify the array=Setelah mengatasi penyebabnya, jalankan pemeriksaan paritas penuh untuk memverifikasi array.
 Aligned start sector=Sektor awal yang selaras
 All=Semua
 All sizes=Semua ukuran
 Analyze results from an array operation=Analisis hasil dari operasi array
+Another array operation is running=Operasi array lain sedang berjalan
 Appears to be a %s array operation=Tampaknya a%1$soperasi susunan
 Apply=Terapkan
+Array coverage=Cakupan susunan
 Array has just been started=Array baru saja dimulai
 Array is being started=Array sedang dimulai
 Array must be started to use this assistant=Array harus dimulai untuk menggunakan asisten ini
@@ -31,34 +35,45 @@ Array operation restarted=Operasi array dimulai kembali
 Array operation will not be restarted=Operasi array tidak akan dimulai ulang
 Array shutdown=Penutupan susunan
 Array size is not available=Ukuran array tidak tersedia
+Array state unavailable=Status array tidak tersedia
+Array status=Status susunan
 Array stopping=Array berhenti
 Array stopping while %s was in progress %s=Array berhenti sementara%1$ssedang berlangsung%2$s
 Array stopping Restart will be attempted on next array start=Penghentian larik: Mulai ulang akan dilakukan pada permulaan larik berikutnya
 Ascending=Naik
+Assistant email events are independent of regular reports All are off by default=Peristiwa email Asisten tidak bergantung pada laporan reguler. Semua tidak aktif secara default.
+Assistant history is unavailable=Histori Asisten tidak tersedia
 At each increment pause=Pada setiap jeda
+Attach Assistant PDF=Lampirkan Asisten PDF
 Automatic=Otomatis
 Automatic parity check pause not configured=Jeda pemeriksaan paritas otomatis tidak dikonfigurasi
+Automatic stop unconfirmed=Berhenti otomatis belum dikonfirmasi
+Automatic stop unconfirmed Check the operation on Main=Berhenti otomatis belum dikonfirmasi. Periksa pengoperasian di Utama.
 Average Speed=Kecepatan Rata-Rata
 Average increments=Kenaikan rata-rata
 Average parity check speed=Kecepatan pemeriksaan paritas rata-rata
 Average runtime=Waktu proses rata-rata
+Awaiting operation confirmation=Menunggu konfirmasi operasi
 Background activity %s=Aktivitas latar belakang:%1$s
 Basic=Dasar
 Before you can set this option to Yes you must first have enabled system notifications=Sebelum Anda dapat mengatur opsi ini ke Ya, Anda harus mengaktifkan notifikasi sistem terlebih dahulu.
+Cancel=Batalkan
 Cancel a running parity check=Batalkan pemeriksaan paritas yang sedang berjalan
 Cancel request=Batalkan permintaan
 Canceled=Dibatalkan
 Canceled Full coverage was not confirmed=Dibatalkan. Cakupan penuh belum dikonfirmasi.
 Chart metric=Metrik bagan
-Check=Periksa
+Check preview=Periksa pratinjau
 Check running Plus could not initialize tracking=Pemeriksaan sedang berjalan. Plus tidak dapat memulai pemantauan kemajuan.
 Check start unconfirmed Verify array status before retrying=Mulainya pemeriksaan belum dikonfirmasi. Periksa status larik sebelum mencoba lagi.
 Check the pause in Unraid before resuming manually=Periksa jeda Unraid sebelum melanjutkan secara manual.
 Check the report options, alias and HTTPS address=Periksa opsi laporan, alias, dan alamat HTTPS.
 Check the server, port, email addresses and login details=Periksa server, port, alamat email, dan detail login.
-Choose a start point and a larger end point within the disk=Pilih titik awal dan titik akhir yang lebih besar di dalam disk
+Checkable capacity=Kapasitas yang dapat diperiksa
 Choose sectors or percentages=Pilih sektor atau persentase
 Choose whether to write corrections=Pilih apakah akan menulis koreksi
+Clear Assistant history=Hapus riwayat Asisten
+Clear selection=Hapus pilihan
 Click to show Array Operations history=Klik untuk menampilkan riwayat Operasi Array
 Click to show Parity check entries from syslog=Klik untuk menampilkan entri pemeriksaan paritas dari syslog
 Close=Tutup
@@ -71,6 +86,9 @@ Completed with errors=Selesai dengan kesalahan
 Configuration=Konfigurasi
 Configured=Dikonfigurasi
 Connection security=Keamanan koneksi
+Copied=Disalin
+Copy sector=Salin sektor
+Corrected=Dikoreksi
 Correcting=Memperbaiki
 Correction mode=Modus koreksi
 Current restrictions=Pembatasan saat ini
@@ -84,6 +102,9 @@ Date=Tanggal
 Debug=Men-debug
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Mode debug dimaksudkan untuk memberikan gambaran kepada pengguna saat plugin aktif. Mode debug dapat sering menghasilkan entri log tambahan di file syslog, jadi jangan biarkan mode debug aktif jika Anda tidak tertarik dengan informasi ini.
 Defaults=Default
+Delete all saved Assistant results=Hapus semua hasil Asisten yang disimpan?
+Delete result=Hapus hasil
+Delete this Assistant result=Hapus hasil Asisten ini?
 Descending=Menurun
 Detailed=Terperinci
 Detected a change to the disk configuration=Mendeteksi perubahan pada konfigurasi disk
@@ -121,6 +142,7 @@ Error=Kesalahan
 Error in custom entry=Kesalahan dalam entri khusus
 Errors=Kesalahan
 Errors were reported Review disk health and the operation history=Kesalahan dilaporkan. Tinjau kesehatan disk dan riwayat operasi.
+Estimated active time=Perkiraan waktu aktif
 Estimated active time left=Perkiraan sisa waktu aktif
 Estimated finish if uninterrupted=Perkiraan selesai jika tidak ada gangguan
 Estimated windows left=Perkiraan jendela tersisa
@@ -136,10 +158,12 @@ Flash only=Hanya lampu kilat
 Following drives overheated=Drive berikut terlalu panas
 Friday=Jumat
 High disk temperatures can shutdown server=Suhu disk yang tinggi dapat mematikan server
+Historical speed=Kecepatan historis
 History=Sejarah
 Inactive time=Waktu tidak aktif
 Incompatible options=Opsi yang tidak kompatibel
 Inconsisten state information - Restart requested but no progress file=Informasi status tidak konsisten - Mulai ulang diminta tetapi tidak ada file kemajuan
+Incorrect=Salah
 Increment details=Detail kenaikan
 Increment frequency=Frekuensi kenaikan
 Increment pause time=Tingkatkan waktu jeda
@@ -148,6 +172,7 @@ Increment resume time=Tingkatkan waktu melanjutkan
 Increment window=Jendela kenaikan
 Increments=Peningkatan
 Interrupted=Terganggu
+Interrupted or canceled checks=Cek terputus atau dibatalkan
 Invalid check range=Rentang pemeriksaan tidak valid
 Invalid schedule=Jadwal tidak valid
 Invalid timestamp=Stempel waktu tidak valid
@@ -170,18 +195,22 @@ Manual=petunjuk
 Manual pause=Jeda manual
 Manually paused=Dijeda secara manual
 Manually resumed=Dilanjutkan secara manual
+Margin on each side=Margin di setiap sisi
 Mark Unraid version changes=Tandai perubahan versi Unraid
 Measurements=Pengukuran
 Median speed=Kecepatan rata-rata
 Method used to specify start and stop points=Metode yang digunakan untuk menentukan titik awal dan akhir
 Missing readings=Bacaan yang hilang
 Monday=Senin
+Monitor interval=Interval pemantauan
 Multiple increments=Beberapa peningkatan
 Native array state unavailable=Status array asli tidak tersedia
 Native check command failed=Perintah pemeriksaan asli gagal
 Native command did not reach the requested state=Perintah asli tidak mencapai keadaan yang diminta
 Native start accepted, awaiting confirmation=Awal asli diterima, menunggu konfirmasi
 Native status=Status asli
+Nearby sectors up to 128 MiB apart are grouped together=Sektor-sektor terdekat yang terpisah hingga 128 MiB dikelompokkan bersama.
+Newest first=Yang terbaru dulu
 Next=Selanjutnya
 Next eligible window=Jendela berikutnya yang memenuhi syarat
 Next scheduled window=Jendela terjadwal berikutnya
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=Tidak ada pemeriksaan yang sebanding
 No confirmed Plus stop=Tidak ada pemberhentian Plus yang dikonfirmasi
 No matching history rows=Tidak ada baris riwayat yang cocok
+No matching sectors=Tidak ada sektor yang cocok
 No parity check entries found in syslog=Tidak ada entri pemeriksaan paritas yang ditemukan di syslog
 No parity check history present=Tidak ada riwayat pemeriksaan paritas
 No parity present, so no automatic parity check=Tidak ada paritas, jadi tidak ada pemeriksaan paritas otomatis
 No restart information present=Tidak ada informasi restart
+No saved Assistant checks=Tidak ada pemeriksaan Asisten yang disimpan
 No upcoming schedule edges=Tidak ada batas jadwal yang akan datang
 Non-Correcting=Tidak Mengoreksi
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Pemeriksaan yang tidak mengoreksi. Tinjau kesehatan disk dan riwayat paritas sebelum memutuskan pemeriksaan koreksi.
@@ -208,14 +239,19 @@ Not allowed as %s already running=Tidak diperbolehkan sebagai%1$ssudah berjalan
 Not automatic check %s=Bukan pemeriksaan otomatis (%1$s)
 Not recorded=Tidak tercatat
 Notifications not enabled=Notifikasi tidak diaktifkan
+Observed coverage=Cakupan yang diamati
 Observed wait times=Waktu tunggu yang diamati
 Observed waits may overlap=Penantian yang diamati mungkin tumpang tindih
+Occurrences=Kejadian
 Off.=Mati
+Oldest first=Yang tertua terlebih dahulu
 On completion=Setelah selesai
 On completion and at each increment pause=Saat selesai dan pada setiap jeda
 Only able to start a Read-Check as no parity drive present=Hanya dapat memulai Baca-Periksa karena tidak ada drive paritas
 Only able to start a Read-Check due to number of disabled drives=Hanya dapat memulai Baca-Periksa karena jumlah drive yang dinonaktifkan
+Only recent entries are shown=Hanya entri terbaru yang ditampilkan
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Hanya detail rekaman yang ditampilkan. Jadwal saat ini tidak dapat memberi tahu kita bagaimana operasi sebelumnya dimulai.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Hanya log sistem saat ini yang dicari. Reboot atau rotasi log dapat menghapus entri lama. Kesalahan yang berulang memerlukan penyelidikan lebih lanjut.
 Open Unraid=Buka Unraid
 Operation details=Detail operasi
 Operation insights=Wawasan operasi
@@ -230,17 +266,23 @@ PDF attachment=Lampiran PDF
 PDF technical notes=Catatan teknis PDF
 PDF temperatures by drive slot=Suhu PDF berdasarkan slot drive
 Parity Check=Pemeriksaan Paritas
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Pluspencatatan
 Parity Check Tuning Plus status=Parity Check Tuning Plus status
 Parity Operation History=Sejarah Operasi Paritas
 Parity Sync Data Rebuild=Sinkronisasi Paritas / Pembuatan Ulang Data
+Parity check entries from syslog=Entri pemeriksaan paritas dari syslog
 Parity check trends=Tren pemeriksaan paritas
+Parity disk=Disk paritas
+Parity disks=Disk paritas
 Parity drives=Penggerak paritas
 Parity-Check=Periksa Paritas
 Parity-Sync=Sinkronisasi Paritas
 Partial=Sebagian
 Partial check=Pemeriksaan sebagian
 Partial check not started=Pemeriksaan sebagian tidak dimulai
+Partial checks completed=Pemeriksaan sebagian selesai
+Partial checks with errors=Pemeriksaan sebagian dengan kesalahan
 Partial parity check %s=Pemeriksaan paritas parsial (%1$s)
 Passed=Lulus
 Password or app password=Kata sandi atau kata sandi aplikasi
@@ -269,6 +311,7 @@ Plus operation types=Ditambah jenis operasi
 Plus stop confirmed=Ditambah berhenti dikonfirmasi
 Port=Pelabuhan
 Position=Posisi
+Prepare range=Siapkan jangkauan
 Preview email and PDF=Pratinjau email dan PDF
 Preview ready No email was sent=Pratinjau siap. Tidak ada email yang dikirim.
 Preview report=Pratinjau laporan
@@ -276,24 +319,35 @@ Preview schedule=Jadwal pratinjau
 Preview support data=Pratinjau data dukungan
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Pratinjau menggunakan opsi saat ini tanpa mengirim atau menyimpan. Pengiriman menggunakan penerima yang disimpan dan operasi terakhir yang diselesaikan.
 Previous=Sebelumnya
+Previous Assistant checks=Pemeriksaan Asisten sebelumnya
 Previous checks=Pemeriksaan sebelumnya
+Previous comparable check=Cek sebanding sebelumnya
 Progress=Kemajuan
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Kemajuan diambil sampelnya secara berkala. Pemeriksaan singkat dapat melewati targetnya antar sampel. Perkiraan tersebut menggunakan pemeriksaan selesai yang sebanding dan tidak termasuk jeda dan penundaan penghentian.
 Range=Jangkauan
+Raw entries=Entri mentah
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Masukkan kembali kata sandi jika server, port, keamanan atau nama pengguna berubah. Biarkan kedua kolom login kosong untuk relai tanpa autentikasi.
 Read Check=Baca Periksa
 Read-Check=Baca-Periksa
+Ready=Siap
 Recent increments=Peningkatan baru-baru ini
 Recipient email=Email penerima
 Records loaded=Catatan dimuat
 Records skipped=Catatan dilewati
+Refresh=Segarkan
 Remaining data=Data yang tersisa
 Remove email settings=Hapus pengaturan email
 Remove the SMTP configuration and saved password=Hapus konfigurasi SMTP dan kata sandi yang disimpan?
+Repeat range=Rentang pengulangan
 Repeated temperature pauses were observed Review cooling and the configured limits=Jeda suhu berulang diamati. Tinjau pendinginan dan batas yang dikonfigurasi.
 Report identification=Identifikasi laporan
 Report options=Opsi laporan
 Report preview=Pratinjau laporan
+Reported sectors in range=Sektor yang dilaporkan dalam jangkauan
+Request failed Reload the page and try again=Permintaan gagal. Muat ulang halaman dan coba lagi.
 Requested end sector=Sektor akhir yang diminta
+Requested size=Ukuran yang diminta
+Requested start sector=Sektor awal yang diminta
 Requires Unraid 6103 or later=MembutuhkanUnraid6.10.3 atau lebih baru
 Reset filters=Setel ulang filter
 Reset settings to defaults=Reset pengaturan ke default
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=Lanjutan ter
 Resumed=Dilanjutkan
 Review the result in Unraid Main and History=Tinjau hasilnya di Unraid Utama dan Sejarah.
 Rows per page=Baris per halaman
+Running · Automatic stop armed=Berjalan · Otomatis berhenti bersenjata
 Runtime=Waktu proses
 SMTP authentication failed Check the username and app password=Otentikasi SMTP gagal. Periksa nama pengguna dan kata sandi aplikasi.
 SMTP server=server SMTP
@@ -321,12 +376,17 @@ Saturday=Sabtu
 Save changes before testing=Simpan perubahan sebelum pengujian.
 Save email settings=Simpan pengaturan email
 Save email settings before sending a test The PDF attachment is optional=Simpan pengaturan email sebelum mengirim tes. Lampiran PDF bersifat opsional.
+Saving results=Menyimpan hasil
 Schedule preview unavailable=Pratinjau jadwal tidak tersedia
 Scheduled=Dijadwalkan
+Search entries=Entri pencarian
 Search operations=Cari operasi
 Sector Numbers=Nomor Sektor
 Sector endpoints must be whole numbers within the disk=Titik akhir sektor harus berupa bilangan bulat di dalam disk
 Sectors=Sektor
+Select group=Pilih grup
+Select visible=Pilih terlihat
+Selected sectors=Sektor yang dipilih
 Send last completed report=Kirim laporan terakhir yang diselesaikan
 Send notification=Kirim pemberitahuan
 Send notifications for Pause or Resume of increments=Kirim pemberitahuan untuk Jeda atau Lanjutkan kenaikan
@@ -360,20 +420,29 @@ Start a correcting parity check=Mulai pemeriksaan paritas yang mengoreksi
 Start a non-correcting parity check=Mulai pemeriksaan paritas yang tidak mengoreksi
 Start a parity check with scheduled settings=Mulai pemeriksaan paritas dengan pengaturan terjadwal
 Start a partial parity check=Mulai pemeriksaan paritas parsial
+Start confirmed=Mulai dikonfirmasi
+Start correcting check=Mulai perbaiki pemeriksaan
 Start date=Tanggal mulai
+Start partial check=Mulai pemeriksaan sebagian
 Start point for check=Titik awal untuk pemeriksaan
 Start the array=Mulai susunannya
 Start the array and wait for other array operations to finish=Mulai array dan tunggu hingga operasi array lainnya selesai
+Start unconfirmed Check array status before retrying=Mulai tanpa konfirmasi. Periksa status array sebelum mencoba lagi.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Mulailah dengan pemeriksaan yang tidak mengoreksi. Aktifkan koreksi hanya jika Anda ingin memperbarui paritas.
 Starting Shutdown=Memulai Shutdown
 Status=Status
+Stop failed Plus will retry while ownership is verified=Berhenti gagal. Plus akan mencoba lagi saat kepemilikan diverifikasi.
+Stop requested Waiting for native confirmation=Berhenti diminta. Menunggu konfirmasi asli.
 Stop the array=Hentikan susunannya
 Successful=Berhasil
 Summary=Ringkasan
 Sunday=Minggu
 Syslog and Flash=Syslog dan Flash
+Syslog is unavailable=Syslog tidak tersedia
 Syslog only=Hanya syslog
 System crashed=Sistem mogok
 TLS verification failed Check the server name, certificate and port=Verifikasi TLS gagal. Periksa nama server, sertifikat, dan port.
+Target reached Waiting for the monitor=Target tercapai. Menunggu monitornya.
 Temperature=Suhu
 Temperature Pause and Resume=Jeda Suhu dan Lanjutkan?
 Temperature summary=Ringkasan suhu
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Nilai Lanjutkan harus lebih besar daripada nilai Jeda agar Jeda dan Lanjutkan terkait panas dapat berfungsi dengan benar karena keduanya dikurangi dari nilai peringatan suhu disk saat menghitung suhu yang diinginkan
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=ItuUnraidPengaturan Pemeriksaan Paritas Kumulatif harus diatur ke Tidak jika Anda ingin menggunakanParity Check Tuning Plusplugin untuk menjalankan operasi Array secara bertahap
 The attached PDF contains the technical report=PDF terlampir berisi laporan teknis.
+The check may continue beyond the requested end before Plus can stop it=Pemeriksaan dapat berlanjut melampaui batas yang diminta sebelum Plus dapat menghentikannya.
 The end point must be larger than the start=Titik akhir harus lebih besar dari titik awal
 The following are also available for testing purposes only=Berikut ini juga tersedia untuk tujuan pengujian saja
 The operation failed Review the native status and Unraid system log=Operasi gagal. Tinjau status asli dan Unraid catatan sistem.
 The operation finished without reported errors=Operasi selesai tanpa kesalahan yang dilaporkan.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Nilai yang Anda tentukan tampak luar biasa besar karena ini bukan nilai absolut namun relatif terhadap nilai yang ditentukan untuk tingkat Peringatan Suhu drive padaUnraidtingkat
 Thermal pauses=Jeda termal
+This check writes parity corrections and may continue past the requested end=Pemeriksaan ini menulis koreksi paritas dan dapat berlanjut melewati akhir yang diminta.
 This increment has paused The operation is incomplete=Segmen saat ini dijeda. Operasi belum selesai.
 This might affect array integrity=Hal ini mungkin mempengaruhi integritas array
 This report is unavailable or changed Reload History and try again=Laporan ini tidak tersedia atau diubah. Muat ulang Riwayat dan coba lagi.
@@ -398,6 +469,7 @@ Thursday=Kamis
 Tidy shutdown file not present in %s event=File shutdown yang rapi tidak ada di%1$sacara
 Time breakdown=Rincian waktu
 Trigger=Pemicu
+Troubleshooting and help=Pemecahan masalah dan bantuan
 Tuesday=Selasa
 Unable to save email settings Check the boot device=Tidak dapat menyimpan pengaturan email. Periksa perangkat boot.
 Unable to stop array=Tidak dapat menghentikan susunan
@@ -414,6 +486,7 @@ Unraid version=Versi Unraid
 Unrecognized option=Opsi tidak dikenal
 Unsupported format=Formatnya tidak didukung
 Unusually large value=Nilai yang luar biasa besar?
+Up to 32 historical syslog sectors in the requested range=Hingga 32 sektor syslog historis dalam rentang yang diminta.
 Update cron table entries=Perbarui entri tabel cron
 Updated cron settings are in %s=Pengaturan cron yang diperbarui sudah masuk%1$s
 Usage=Penggunaan
@@ -431,6 +504,7 @@ Waiting=Menunggu
 Waiting for=Menunggu
 Wednesday=Rabu
 Weekly=Mingguan
+What does a parity error mean=Apa yang dimaksud dengan kesalahan paritas?
 Write Corrections to Parity=Tulis Koreksi Paritas
 Write current settings to syslog=Tulis pengaturan saat ini ke syslog
 Yes.=Ya
@@ -448,46 +522,23 @@ Zoom out=Perkecil
 :end
 
 :parityProblemsPlus_end_plug:
-> Pilih di mana Anda ingin pemeriksaan diakhiri. Anda dapat menentukan titik akhir sebagai nomor sektor atau sebagai persentase ukuran disk paritas terbesar.
->
-> Dalam praktiknya, karena alasan teknis, pemeriksaan mungkin berakhir lebih lambat dari titik yang Anda tentukan karena pemeriksaan hanya dilakukan satu menit sekali untuk melihat apakah titik akhir telah tercapai.
+> Gunakan nilai yang lebih besar untuk menentukan titik akhir. Operasi dapat berlanjut melampaui titik ini di antara pemeriksaan kemajuan.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** adalah bagian dari **Parity Check Tuning Plus** plugin.<p/>
-Status saat ini adalah **EKSPERIMENTAL** dan selalu ada kemungkinan bahwa asisten ini dapat dihapus di masa mendatang).
-**(umpan balik diterima mengenai konsep dasar dan ide untuk perbaikan)**.<p/>
-Idenya adalah bahwa asisten ini dapat digunakan setelah pemeriksaan paritas atau pemeriksaan baca melaporkan masalah dan mencatat rincian sektor masalah apa pun ke syslog.
-Dalam banyak kasus, kesalahan tersebut bisa disebabkan oleh faktor eksternal seperti kabel atau catu daya, bukan karena disk sebenarnya.<p/>
-Hal ini juga tidak jarang terjadi, terutama di **Ryzen/ThreadRipper** sistem berbasis, untuk mendapatkan kesalahan paritas acak jika RAM di-overclock
-(sebuahXMPprofil **adalah** overclock),
-dan kombinasi motherboard/CPU juga dapat menerapkan batasan yang lebih rendah dari kemampuan RAM untuk mendukungnya.<p/>
-Jika Anda merasa telah memperbaiki apa pun yang menyebabkan masalah tersebut terjadi, maka Anda dapat menggunakan asisten ini untuk menjalankan pemeriksaan sebagian dalam rentang sempit untuk melihat apakah masalah masih terjadi.
-Ini bisa jauh lebih cepat daripada harus menjalankan pemeriksaan paritas penuh atau pemeriksaan baca untuk melihat apakah Anda telah menyelesaikan masalah atau menjalankan disk yang diperluas.SMARTtest untuk menguji disk sebenarnya.<p/>
-**PENTING**: Asisten ini tidak boleh digunakan sebagai alternatif untuk menjalankan pemeriksaan paritas penuh setelah Anda merasa masalahnya telah teratasi.
+Selidiki kesalahan paritas yang dilaporkan dalam rentang yang dipilih. Setelah mengatasi penyebabnya, jalankan pemeriksaan paritas penuh.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Saat Anda mengklik opsi **Tampilkan Nomor Sektor** maka dialog akan ditampilkan
-> yang mengekstrak entri dari syslog yang telah menunjukkan sektor apa pun yang memiliki paritas apa pun
-> sektor ditampilkan dan apakah sedang diperbaiki atau merupakan kesalahan paritas.
+> Tinjau pesan paritas di log sistem saat ini. Entri dari boot sebelumnya mungkin tidak tersedia.
 :end
 
 :parityProblemsPlus_start_plug:
-> Pilih dari mana Anda ingin pemeriksaan dimulai.  Anda dapat menentukan titik awal sebagai nomor sektor atau sebagai persentase ukuran disk paritas terbesar.
->
-> Menentukan sektor absolut kemungkinan akan berguna ketika Anda telah mengekstrak nomor sektor dari *syslog* ketika pemeriksaan paritas asli melaporkan kesalahan pada sektor tersebut. Dalam versi mendatang dari plugin ini, plugin ini dapat ditingkatkan untuk secara otomatis mengekstrak sektor-sektor tersebut dari *syslog* dan memberi Anda daftar drop-down tetapi fitur ini belum diterapkan.
->
-> Dalam praktiknya, karena alasan teknis, pemeriksaan mungkin dimulai sedikit lebih awal dari titik yang Anda tentukan, namun jumlahnya hanya sedikit.
+> Pilih sektor atau persentase pertama. Awal sebenarnya dibulatkan ke bawah ke kelipatan terdekat dari delapan sektor.
 :end
 
 :parityProblemsPlus_type_plug:
-> Pilih cara yang Anda inginkan untuk menentukan titik awal dan akhir.
->
-> Anda mungkin ingin menggunakan nomor sektor absolut jika ada nomor yang sebelumnya terdaftar di syslog sebagai kesalahan.
-> Penggunaan nomor sektor absolut cenderung lebih tepat dan menghasilkan pengujian yang lebih singkat, namun membutuhkan lebih banyak upaya untuk menyiapkannya.
->
-> Alternatifnya adalah dengan menggunakan persentase. Bila menggunakan persentase maka nomor sektor yang diwakilinya dihitung sebagai persentase dari disk paritas terbesar.
+> Gunakan sektor untuk lokasi log yang tepat atau persentase untuk sebagian kecil dari array. Pergantian unit mempertahankan jangkauan.
 :end
 
 :parity_tuning_plus_allops_plug:

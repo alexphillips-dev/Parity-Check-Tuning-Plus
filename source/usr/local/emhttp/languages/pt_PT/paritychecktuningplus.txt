@@ -13,14 +13,18 @@
  outside active period so needs pausing=... fora do período ativo, pelo que necessita de uma pausa
  using =... utilizando
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=Uma entrada crontab deve ter 5 valores separados por espaço definindo minutos, hora, dia do mês, mês, dia da semana.  Clique no link crontab para obter mais detalhes sobre os formatos válidos.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Uma incompatibilidade por si só não consegue identificar um disco defeituoso. Verifique a cablagem, a alimentação, a estabilidade da memória e a integridade do disco.
 Action=Ação
 Active=Ativo
+After addressing the cause, run a full parity check to verify the array=Depois de abordar a causa, execute uma verificação completa de paridade para verificar a matriz.
 Aligned start sector=Setor inicial alinhado
 All=Todos
 All sizes=Todos os tamanhos
 Analyze results from an array operation=Analisar resultados de uma operação de array
+Another array operation is running=Outra operação de array está a ser executada
 Appears to be a %s array operation=Parece ser um%1$soperação de matriz
 Apply=Aplicar
+Array coverage=Cobertura da matriz
 Array has just been started=O Array acabou de ser iniciado
 Array is being started=A matriz está a ser iniciada
 Array must be started to use this assistant=O array deve ser iniciado para utilizar este assistente
@@ -31,34 +35,45 @@ Array operation restarted=Operação de matriz reiniciada
 Array operation will not be restarted=A operação do array não será reiniciada
 Array shutdown=Desligamento da matriz
 Array size is not available=O tamanho da matriz não está disponível
+Array state unavailable=Estado da matriz indisponível
+Array status=Estado da matriz
 Array stopping=Paragem de matriz
 Array stopping while %s was in progress %s=Matriz parando enquanto%1$sestava em curso%2$s
 Array stopping Restart will be attempted on next array start=Paragem do array: a reinicialização será tentada na próxima inicialização do array
 Ascending=Ascendente
+Assistant email events are independent of regular reports All are off by default=Os eventos de correio eletrónico do assistente são independentes dos relatórios regulares. Todos estão desativados por defeito.
+Assistant history is unavailable=O histórico do Assistente não está disponível
 At each increment pause=A cada pausa
+Attach Assistant PDF=Anexar PDF do Assistente
 Automatic=Automático
 Automatic parity check pause not configured=Pausa automática na verificação de paridade não configurada
+Automatic stop unconfirmed=Paragem automática não confirmada
+Automatic stop unconfirmed Check the operation on Main=Paragem automática não confirmada. Verifique o funcionamento no Main.
 Average Speed=Velocidade média
 Average increments=Incrementos médios
 Average parity check speed=Velocidade média de verificação de paridade
 Average runtime=Tempo médio de execução
+Awaiting operation confirmation=Aguarda confirmação da operação
 Background activity %s=Atividade em segundo plano:%1$s
 Basic=Básico
 Before you can set this option to Yes you must first have enabled system notifications=Antes de poder definir esta opção para Sim, deve primeiro ter ativado as notificações do sistema.
+Cancel=Cancelar
 Cancel a running parity check=Cancelar uma verificação de paridade em execução
 Cancel request=Cancelar pedido
 Canceled=Cancelado
 Canceled Full coverage was not confirmed=Cancelado. A cobertura total não foi confirmada.
 Chart metric=Métrica do gráfico
-Check=Verifique
+Check preview=Verifique a visualização
 Check running Plus could not initialize tracking=Verificação em curso. O Plus não conseguiu iniciar o acompanhamento do progresso.
 Check start unconfirmed Verify array status before retrying=Não foi possível confirmar o início da verificação. Verifique o estado do array antes de tentar novamente.
 Check the pause in Unraid before resuming manually=Verifique a pausa em Unraid antes de retomar manualmente.
 Check the report options, alias and HTTPS address=Verifique as opções de relatório, alias e endereço HTTPS.
 Check the server, port, email addresses and login details=Verifique o servidor, a porta, os endereços de e-mail e os dados de início de sessão.
-Choose a start point and a larger end point within the disk=Escolha um ponto inicial e um ponto final maior dentro do disco
+Checkable capacity=Capacidade verificável
 Choose sectors or percentages=Escolha setores ou percentagens
 Choose whether to write corrections=Escolha se pretende escrever correções
+Clear Assistant history=Limpar histórico do Assistente
+Clear selection=Limpar seleção
 Click to show Array Operations history=Clique para mostrar o histórico de operações do array
 Click to show Parity check entries from syslog=Clique para mostrar as entradas de verificação de paridade do syslog
 Close=Fechar
@@ -71,6 +86,9 @@ Completed with errors=Concluído com erros
 Configuration=Configuração
 Configured=Configurado
 Connection security=Segurança de ligação
+Copied=Copiado
+Copy sector=Copiar setor
+Corrected=Corrigido
 Correcting=Corrigindo
 Correction mode=Modo de correção
 Current restrictions=Restrições atuais
@@ -84,6 +102,9 @@ Date=Data
 Debug=Depurar
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=O modo de depuração tem como objetivo dar aos utilizadores uma ideia de quando o plugin está ativo. O modo de depuração pode gerar entradas de registo adicionais frequentes no ficheiro syslog, por isso não deixe o modo de depuração ativo se não estiver interessado nesta informação.
 Defaults=Padrões
+Delete all saved Assistant results=Apagar todos os resultados guardados do Assistente?
+Delete result=Apagar resultado
+Delete this Assistant result=Apagar este resultado do Assistente?
 Descending=Descendente
 Detailed=Detalhado
 Detected a change to the disk configuration=Detetou uma alteração na configuração do disco
@@ -121,6 +142,7 @@ Error=Erro
 Error in custom entry=Erro na entrada personalizada
 Errors=Erros
 Errors were reported Review disk health and the operation history=Erros foram relatados. Reveja a integridade do disco e o histórico de operações.
+Estimated active time=Tempo ativo estimado
 Estimated active time left=Tempo ativo restante estimado
 Estimated finish if uninterrupted=Conclusão estimada se ininterrupta
 Estimated windows left=Janelas estimadas restantes
@@ -136,10 +158,12 @@ Flash only=Somente flash
 Following drives overheated=Seguintes unidades sobreaquecidas
 Friday=Sexta-feira
 High disk temperatures can shutdown server=As altas temperaturas do disco podem desligar o servidor
+Historical speed=Velocidade histórica
 History=História
 Inactive time=Tempo inativo
 Incompatible options=Opções incompatíveis
 Inconsisten state information - Restart requested but no progress file=Informação de estado inconsistente – reinicialização solicitada, mas sem ficheiro de progresso
+Incorrect=Incorreto
 Increment details=Detalhes do incremento
 Increment frequency=Frequência de incremento
 Increment pause time=Aumentar o tempo de pausa
@@ -148,6 +172,7 @@ Increment resume time=Aumentar o tempo de retoma
 Increment window=Janela de incremento
 Increments=Incrementos
 Interrupted=Interrompido
+Interrupted or canceled checks=Cheques interrompidos ou anulados
 Invalid check range=Intervalo de verificação inválido
 Invalid schedule=Agendamento inválido
 Invalid timestamp=Carimbo de data/hora inválido
@@ -170,18 +195,22 @@ Manual=Manuais
 Manual pause=Pausa manual
 Manually paused=Pausado manualmente
 Manually resumed=Reiniciado manualmente
+Margin on each side=Margem de cada lado
 Mark Unraid version changes=Assinalar alterações da versão do Unraid
 Measurements=Medições
 Median speed=Velocidade média
 Method used to specify start and stop points=Método utilizado para especificar pontos de início e paragem
 Missing readings=Leituras ausentes
 Monday=Segunda-feira
+Monitor interval=Intervalo de monitorização
 Multiple increments=Vários incrementos
 Native array state unavailable=Estado da matriz nativa indisponível
 Native check command failed=Falha no comando de verificação nativa
 Native command did not reach the requested state=O comando nativo não atingiu o estado solicitado
 Native start accepted, awaiting confirmation=Início nativo aceite, aguardando confirmação
 Native status=Estatuto nativo
+Nearby sectors up to 128 MiB apart are grouped together=Os setores próximos com até 128 MiB de distância estão agrupados.
+Newest first=O mais novo primeiro
 Next=Próximo
 Next eligible window=Próxima janela qualificada
 Next scheduled window=Próxima janela agendada
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=Não há verificações comparáveis
 No confirmed Plus stop=Nenhuma paragem Plus confirmada
 No matching history rows=Nenhuma linha de histórico correspondente
+No matching sectors=Nenhum setor correspondente
 No parity check entries found in syslog=Nenhuma entrada de verificação de paridade encontrada no syslog
 No parity check history present=Nenhum histórico de verificação de paridade presente
 No parity present, so no automatic parity check=Nenhuma paridade presente, portanto, nenhuma verificação automática de paridade
 No restart information present=Nenhuma informação de reinicialização presente
+No saved Assistant checks=Nenhuma verificação guardada do Assistente
 No upcoming schedule edges=Sem limites de programação futuros
 Non-Correcting=Não Corretivo
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Verificação sem correção. Reveja a integridade do disco e o histórico de paridade antes de decidir sobre uma verificação de correção.
@@ -208,14 +239,19 @@ Not allowed as %s already running=Não permitido como%1$sjá está em execução
 Not automatic check %s=Verificação não automática (%1$s)
 Not recorded=Não registado
 Notifications not enabled=Notificações não ativadas
+Observed coverage=Cobertura observada
 Observed wait times=Tempos de espera observados
 Observed waits may overlap=As esperas observadas podem sobrepor-se
+Occurrences=Ocorrências
 Off.=Desligado
+Oldest first=Mais antigo primeiro
 On completion=Na conclusão
 On completion and at each increment pause=Ao concluir e a cada pausa
 Only able to start a Read-Check as no parity drive present=Só é possível iniciar uma verificação de leitura porque não existe nenhuma unidade de paridade presente
 Only able to start a Read-Check due to number of disabled drives=Só é possível iniciar uma verificação de leitura devido ao número de unidades desativadas
+Only recent entries are shown=Apenas as entradas recentes são mostradas
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Apenas os detalhes registados são mostrados. O cronograma atual não nos pode dizer como começou uma operação anterior.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Apenas o registo atual do sistema é pesquisado. Uma reinicialização ou rotação de registos pode remover entradas mais antigas. Erros repetidos justificam uma investigação mais aprofundada.
 Open Unraid=Abrir Unraid
 Operation details=Detalhes da operação
 Operation insights=Insights de operação
@@ -230,17 +266,23 @@ PDF attachment=Anexo PDF
 PDF technical notes=Notas técnicas em PDF
 PDF temperatures by drive slot=Temperaturas PDF por slot de unidade
 Parity Check=Verificação de paridade
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plusregisto
 Parity Check Tuning Plus status=Parity Check Tuning Plus estado
 Parity Operation History=Histórico das operações de paridade
 Parity Sync Data Rebuild=Sincronização de paridade/reconstrução de dados
+Parity check entries from syslog=Entradas de verificação de paridade do syslog
 Parity check trends=Tendências de verificação de paridade
+Parity disk=Disco de paridade
+Parity disks=Discos de paridade
 Parity drives=Unidades de paridade
 Parity-Check=Verificação de paridade
 Parity-Sync=Sincronização de paridade
 Partial=Parcial
 Partial check=Verificação parcial
 Partial check not started=Verificação parcial não iniciada
+Partial checks completed=Verificações parciais concluídas
+Partial checks with errors=Verificações parciais com erros
 Partial parity check %s=Verificação de paridade parcial (%1$s)
 Passed=Aprovado
 Password or app password=Palavra-passe ou senha do aplicativo
@@ -269,6 +311,7 @@ Plus operation types=Mais tipos de operação
 Plus stop confirmed=Mais paragem confirmada
 Port=Porto
 Position=Posição
+Prepare range=Preparar intervalo
 Preview email and PDF=Visualizar e-mail e PDF
 Preview ready No email was sent=Visualização pronta. Nenhum e-mail foi enviado.
 Preview report=Visualizar relatório
@@ -276,24 +319,35 @@ Preview schedule=Programação de visualização
 Preview support data=Visualizar dados de suporte
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=A pré-visualização utiliza as opções atuais sem enviar ou guardar. O envio utiliza o destinatário guardado e a última operação concluída.
 Previous=Anterior
+Previous Assistant checks=Verificações anteriores do Assistente
 Previous checks=Verificações anteriores
+Previous comparable check=Verificação comparável anterior
 Progress=Progresso
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=O progresso é amostrado periodicamente. Uma breve verificação pode passar o seu alvo entre amostras. A estimativa utiliza verificações concluídas comparáveis ​​e exclui pausas e atrasos de paragem.
 Range=Alcance
+Raw entries=Entradas brutas
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Introduza novamente a palavra-passe se o servidor, a porta, a segurança ou o nome de utilizador forem alterados. Deixe ambos os campos de início de sessão vazios para uma retransmissão sem autenticação.
 Read Check=Verificação de leitura
 Read-Check=Verificação de leitura
+Ready=Pronto
 Recent increments=Incrementos recentes
 Recipient email=E-mail do destinatário
 Records loaded=Registos carregados
 Records skipped=Registos ignorados
+Refresh=Atualizar
 Remaining data=Dados restantes
 Remove email settings=Remover definições de e-mail
 Remove the SMTP configuration and saved password=Remover a configuração SMTP e a palavra-passe guardada?
+Repeat range=Intervalo de repetição
 Repeated temperature pauses were observed Review cooling and the configured limits=Foram observadas pausas repetidas de temperatura. Reveja o arrefecimento e os limites configurados.
 Report identification=Identificação do relatório
 Report options=Opções de relatório
 Report preview=Visualização do relatório
+Reported sectors in range=Setores reportados no intervalo
+Request failed Reload the page and try again=Falha na solicitação. Atualize a página e tente novamente.
 Requested end sector=Setor final solicitado
+Requested size=Tamanho solicitado
+Requested start sector=Setor inicial solicitado
 Requires Unraid 6103 or later=RequerUnraid6.10.3 ou posterior
 Reset filters=Redefinir filtros
 Reset settings to defaults=Redefinir as configurações para os padrões
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=A retoma dep
 Resumed=Retomada
 Review the result in Unraid Main and History=Reveja o resultado em Unraid Principal e História.
 Rows per page=Linhas por página
+Running · Automatic stop armed=Em execução · Paragem automática armada
 Runtime=Tempo de execução
 SMTP authentication failed Check the username and app password=A autenticação SMTP falhou. Verifique o nome de utilizador e a palavra-passe da aplicação.
 SMTP server=Servidor SMTP
@@ -321,12 +376,17 @@ Saturday=Sábado
 Save changes before testing=Guarde as alterações antes de testar.
 Save email settings=Guardar as definições de e-mail
 Save email settings before sending a test The PDF attachment is optional=Guarde as definições de e-mail antes de enviar um teste. O anexo em PDF é opcional.
+Saving results=Guardar resultados
 Schedule preview unavailable=Visualização da programação indisponível
 Scheduled=Agendado
+Search entries=Entradas de pesquisa
 Search operations=Pesquisar operações
 Sector Numbers=Números do setor
 Sector endpoints must be whole numbers within the disk=Os pontos finais do sector devem ser números inteiros no disco
 Sectors=Setores
+Select group=Selecione o grupo
+Select visible=Selecione visível
+Selected sectors=Setores selecionados
 Send last completed report=Enviar último relatório preenchido
 Send notification=Enviar notificação
 Send notifications for Pause or Resume of increments=Envie notificações para pausa ou retoma de incrementos
@@ -360,20 +420,29 @@ Start a correcting parity check=Iniciar uma verificação de paridade corretiva
 Start a non-correcting parity check=Iniciar uma verificação de paridade sem correção
 Start a parity check with scheduled settings=Inicie uma verificação de paridade com as definições agendadas
 Start a partial parity check=Iniciar uma verificação de paridade parcial
+Start confirmed=Início confirmado
+Start correcting check=Comece a corrigir a verificação
 Start date=Data de início
+Start partial check=Iniciar verificação parcial
 Start point for check=Ponto de partida para verificação
 Start the array=Inicie a matriz
 Start the array and wait for other array operations to finish=Inicie o array e aguarde a conclusão de outras operações do array
+Start unconfirmed Check array status before retrying=Comece não confirmado. Verifique o estado da matriz antes de tentar novamente.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Comece com uma verificação sem correção. Active as correções apenas quando pretender atualizar a paridade.
 Starting Shutdown=Iniciando o desligamento
 Status=Estado
+Stop failed Plus will retry while ownership is verified=Parar falhou. O Plus tentará novamente enquanto a propriedade for verificada.
+Stop requested Waiting for native confirmation=Paragem solicitada. Aguarda confirmação nativa.
 Stop the array=Pare a matriz
 Successful=Bem sucedido
 Summary=Resumo
 Sunday=domingo
 Syslog and Flash=Syslog e Flash
+Syslog is unavailable=O syslog não está disponível
 Syslog only=Apenas syslog
 System crashed=Sistema travou
 TLS verification failed Check the server name, certificate and port=A verificação de TLS falhou. Verifique o nome do servidor, o certificado e a porta.
+Target reached Waiting for the monitor=Meta alcançada. Aguardar pelo monitor.
 Temperature=Temperatura
 Temperature Pause and Resume=Pausa e retoma da temperatura?
 Temperature summary=Resumo de temperatura
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=O valor de Resume deve ser superior ao de Pause para que a Pausa e o Resume relacionados com o calor funcionem corretamente, uma vez que ambos são subtraídos do valor de aviso da temperatura do disco ao calcular a temperatura desejada
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=OUnraidA definição Verificação de paridade cumulativa deve ser definida para Não se pretender utilizar oParity Check Tuning Plusplugin para executar operações de arrays em incrementos
 The attached PDF contains the technical report=O PDF anexo contém o relatório técnico.
+The check may continue beyond the requested end before Plus can stop it=A verificação pode continuar para além do final solicitado antes que o Plus a possa interromper.
 The end point must be larger than the start=O ponto final deve ser maior que o ponto inicial
 The following are also available for testing purposes only=Os seguintes itens também estão disponíveis apenas para fins de teste
 The operation failed Review the native status and Unraid system log=A operação falhou. Reveja o estatuto nativo e Unraid registo do sistema.
 The operation finished without reported errors=A operação foi concluída sem erros reportados.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=O valor que especificou parece invulgarmente grande, uma vez que não é um valor absoluto, mas é relativo ao valor especificado para o nível de aviso de temperatura das unidades no nívelUnraidnível
 Thermal pauses=Pausas térmicas
+This check writes parity corrections and may continue past the requested end=Esta verificação grava as correções de paridade e pode continuar após o término solicitado.
 This increment has paused The operation is incomplete=A etapa atual está em pausa. A operação ainda não terminou.
 This might affect array integrity=Isto pode afetar a integridade da matriz
 This report is unavailable or changed Reload History and try again=Este relatório não está disponível ou foi alterado. Recarregue o histórico e tente novamente.
@@ -398,6 +469,7 @@ Thursday=Quinta-feira
 Tidy shutdown file not present in %s event=Ficheiro de desligamento organizado não presente no%1$sevento
 Time breakdown=Divisão de tempo
 Trigger=Gatilho
+Troubleshooting and help=Resolução de problemas e ajuda
 Tuesday=Terça-feira
 Unable to save email settings Check the boot device=Não foi possível guardar as definições de e-mail. Verifique o dispositivo de arranque.
 Unable to stop array=Não é possível parar a matriz
@@ -414,6 +486,7 @@ Unraid version=Versão do Unraid
 Unrecognized option=Opção não reconhecida
 Unsupported format=Formato não suportado
 Unusually large value=Valor invulgarmente grande?
+Up to 32 historical syslog sectors in the requested range=Até 32 setores históricos de syslog no intervalo solicitado.
 Update cron table entries=Atualizar entradas da tabela cron
 Updated cron settings are in %s=As definições atualizadas do cron estão em%1$s
 Usage=Uso
@@ -431,6 +504,7 @@ Waiting=Esperando
 Waiting for=Esperando por
 Wednesday=Quarta-feira
 Weekly=Semanalmente
+What does a parity error mean=O que significa um erro de paridade?
 Write Corrections to Parity=Escrever correções para a paridade
 Write current settings to syslog=Grave as configurações atuais no syslog
 Yes.=Sim
@@ -448,46 +522,23 @@ Zoom out=Diminuir zoom
 :end
 
 :parityProblemsPlus_end_plug:
-> Selecione onde pretende que a verificação seja terminada. Pode especificar o ponto final como um número de sector ou como uma percentagem do tamanho do maior disco de paridade.
->
-> Na prática, por razões técnicas, a verificação pode terminar mais tarde do que o ponto especificado, uma vez que a verificação só é feita uma vez por minuto para ver se o ponto final foi atingido.
+> Utilize um valor mais elevado para especificar o ponto final. A operação pode continuar para além deste ponto entre as verificações de progresso.
 :end
 
 :parityProblemsPlus_intro_plug:
-O **Parity Check Tuning Plus Assistant** faz parte do **Parity Check Tuning Plus** plug-in.<p/>
-O estado atual é **EXPERIMENTAL** e é sempre possível que este assistente seja removido no futuro).
-**(o feedback é bem-vindo sobre o conceito básico e ideias para melhorias)**.<p/>
-A ideia é que este assistente possa ser utilizado após uma verificação de paridade ou verificação de leitura reportar problemas e registar os detalhes de quaisquer sectores com problemas no syslog.
-Em muitos casos, estes erros podem ser causados por fatores externos, como cablagem ou fonte de alimentação, e não pelos próprios discos.<p/>
-Também não é incomum, especialmente em **Ryzen/ThreadRipper** sistemas baseados, para obter erros de paridade aleatórios se a RAM estiver com overclock
-(umXMPperfil **é** um overclock),
-e a combinação motherboard/CPU pode também impor limites inferiores aos que a RAM é capaz de suportar.<p/>
-Se acha que corrigiu o que causou os problemas, pode utilizar este assistente para executar uma verificação parcial num intervalo estreito para ver se o problema ainda ocorre.
-Isto pode ser muito mais rápido do que executar uma verificação de paridade completa ou uma verificação de leitura para ver se resolveu o problema ou executar um disco estendidoSMARTtest para testar o disco real.<p/>
-**IMPORTANTE**: Este assistente nunca deve ser utilizado como alternativa à execução de uma verificação de paridade completa quando se pensa que o problema foi resolvido.
+Investigue os erros de paridade reportados num intervalo selecionado. Depois de abordar a causa, execute uma verificação completa de paridade.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Ao clicar na opção **Mostrar números de sector** então será mostrada uma caixa de diálogo
-> que extrai entradas do syslog que mostraram quaisquer setores para os quais qualquer paridade
-> setor é apresentado e se estava a ser corrigido ou é um erro de paridade.
+> Reveja as mensagens de paridade no registo atual do sistema. As entradas de arranques anteriores podem estar indisponíveis.
 :end
 
 :parityProblemsPlus_start_plug:
-> Selecione a partir do local onde pretende que a verificação seja iniciada.  Pode especificar o ponto de partida como um número de sector ou como uma percentagem do tamanho do maior disco de paridade.
->
-> A especificação de setores absolutos será provavelmente de particular utilidade quando tiver extraído os números dos setores do *syslog* quando a verificação de paridade original reportou erros nesses setores. Numa versão futura deste plugin, o plugin poderá ser melhorado para extrair automaticamente estes setores do *syslog* e fornecer uma lista suspensa, mas esta funcionalidade ainda não foi implementada.
->
-> Na prática, por razões técnicas, a verificação pode começar um pouco antes do ponto especificado, mas será apenas por um pequeno valor.
+> Escolha o primeiro setor ou percentagem. O início real é arredondado para o múltiplo mais próximo de oito setores.
 :end
 
 :parityProblemsPlus_type_plug:
-> Selecione a forma como pretende especificar os pontos inicial e final.
->
-> É provável que queira utilizar números absolutos de sector se houver algum que tenha sido listado anteriormente no syslog como sendo um erro.
-> A utilização de números absolutos do setor tende a ser mais precisa e leva a testes mais curtos, mas pode ser mais trabalhoso de configurar.
->
-> A alternativa é usar percentagens. Quando se utilizam percentagens, os números dos setores que representam são calculados como percentagens do maior disco de paridade.
+> Utilize setores para localizações precisas de registos ou percentagens para uma fração da matriz. A troca de unidades preserva o alcance.
 :end
 
 :parity_tuning_plus_allops_plug:

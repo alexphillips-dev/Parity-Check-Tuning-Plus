@@ -69,7 +69,23 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
             (output/name).write_text(result.stdout,encoding='utf-8',newline='\n')
             cases.append({'locale':code,'canonical':canonical,'kind':kind,'file':name,
                           'rtl':metadata['locales'][canonical]['rtl'],
-                          'expected':{key:catalog[key] for key in ['Check','Done','Do you really want Debug logging mode?','Increment frequency','Method used to specify start and stop points','sector','percent','Action','Scheduled','Non-Correcting','Read-Check']}})
+                          'expected':{key:catalog[key] for key in ['Start partial check','Done','Do you really want Debug logging mode?','Increment frequency','Method used to specify start and stop points','sector','percent','Action','Scheduled','Non-Correcting','Read-Check']}})
+    # A separate multi-result Assistant page keeps the original legacy fixture intact.
+    history=fixture.config/f'{fixture.plugin.name}.partial-result'
+    legacy=history.read_bytes()
+    common=dict(startSector=8,endSector=100,lastSector=104,correct=False,stopConfirmed=True,
+                outcome='finished',errors=0,size=1000,monitor=1,sectors=[16,24],version='7.2.0',
+                startedAt=1793700000,completedAt=1793700100,duration=100,requestedStart=9)
+    sample=dict(common,id='a'*32,archive=[
+        dict(common,id='b'*32,errors=3,startedAt=1793699000,completedAt=1793699200,duration=200),
+        dict(common,id='c'*32,errors=5,size=2000,startedAt=1793698000,completedAt=1793698100,duration=100)])
+    history.write_text(json.dumps(sample))
+    result=subprocess.run(['php','-d','short_open_tag=1',str(ROOT/'tests/render_page.php'),'en_US',
+                           'Parity.check.tuning.plus.problems.page','/Tools/Parity.check.tuning.plus.problems'],
+                          env=dict(os.environ,PCT_PLUS_FIXTURE=str(fixture.root)),capture_output=True,text=True,encoding='utf-8')
+    if result.returncode or result.stderr:raise RuntimeError(result.stdout+result.stderr)
+    (output/'en_US-assistant-history.html').write_text(result.stdout,encoding='utf-8',newline='\n')
+    history.write_bytes(legacy)
     # Render saved integration preferences while the corresponding controls are unavailable.
     fixture.cfg.write_text('parityTuningPlusResumeMinute="17"\nparityTuningPlusBackup="1"\n'
                            'parityTuningPlusScheduled="1"\nparityTuningPlusHeatShutdown="1"\n')

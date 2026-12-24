@@ -101,6 +101,11 @@ async function main() {
           await mail.locator('[name=security]').selectOption('tls');
           assert.equal(await mail.locator('[name=port]').inputValue(),'465');
           await mail.locator('[name=events]').selectOption('both');
+          const alerts=mail.locator('#pct-mail-options select[name^=partial]');
+          assert.deepEqual(await alerts.evaluateAll(nodes=>nodes.map(node=>node.value)),Array(6).fill('0'));
+          await mail.locator('#pct-mail-options').evaluate(el=>el.open=true);
+          await mail.locator('[name=partialErrors]').selectOption('1');
+          await mail.locator('#pct-mail-options').evaluate(el=>el.open=false);
           for (const [key,value] of Object.entries({host:'smtp.example.com',username:'fixture',password:'sample',
             from:'array@example.com',to:'recipient@example.com'})) await mail.locator('[name='+key+']').fill(value);
           for (const name of ['username','password']) {
@@ -133,6 +138,7 @@ async function main() {
             assert.match(request.url,/parity\.check\.tuning\.plus\.smtp\.php$/);
           }
           assert.equal(requests[0].data.events,'both');
+          assert.equal(requests[0].data.partialErrors,'1');
           assert.equal(requests[0].data.revision,'none');
           assert.deepEqual(requests[1].data,{action:'test',csrf_token:'fixture',revision:'new-revision'});
           assert.deepEqual(requests[2].data,{action:'remove',csrf_token:'fixture',revision:'new-revision'});
@@ -248,6 +254,7 @@ async function main() {
         assert.equal(await page.locator('form').getAttribute('dir'),item.rtl?'rtl':'ltr');
         assert.equal(await page.locator('[data-pct-help]').count(),7);
         assert.equal(await page.locator('select[name="parityProblemPlusType"]').inputValue(),'sector');
+        assert.equal(await page.locator('#Apply').inputValue(),item.expected['Start partial check']);
         assert.equal(await page.locator('#Apply').isEnabled(),true);
         await page.locator('select[name="parityProblemPlusType"]').selectOption('percent');
         assert.equal(await page.locator('#parityProblemPlusPercentStart').isVisible(),true);
@@ -258,9 +265,32 @@ async function main() {
         assert.equal(await page.locator('#Apply').isEnabled(),true);
         if (item.locale==='en_US') {
           assert.match(await page.locator('.pct-range-preview').innerText(),/Aligned start sector: 200/);
+          assert.match(await page.locator('#pa-coverage').innerText(),/10%/);
+          assert.equal(await page.locator('#pa-span').innerText(),'102.4 kB');
+          assert.equal(await page.locator('#pa-estimate').innerText(),'Unavailable');
           await page.getByText('Last Assistant result',{exact:true}).click();
           assert.match(await page.locator('details[open]').innerText(),/Last observed sector:\s*104/);
           assert.match(await page.locator('details[open]').innerText(),/Plus stop confirmed/);
+          await page.setContent(html,{waitUntil:'domcontentloaded'});
+          await page.evaluate(()=>new Promise(resolve=>$(resolve)));
+          assert.deepEqual(await page.evaluate(()=>{
+            const f = document.forms[0];
+            f.parityProblemPlusCorrect.value='1';
+            document.dispatchEvent(new CustomEvent('pct-sectors',{detail:[75,80,83,83,400,401]}));
+            return [pctPrepareRange(83,400),pctRangeValues(f),pctPrepareRange(2000,2010)];
+          }),[true,{start:83,end:400,aligned:80,correct:false},false]);
+          assert.match(await page.locator('#pa-hits').innerText(),/1 \/ 5/);
+          await require('./assistant-log.cjs')(page);
+          await page.setContent(html,{waitUntil:'domcontentloaded'});
+          await page.evaluate(()=>new Promise(resolve=>$(resolve)));
+          await require('./assistant-history.cjs')(page);
+          await page.setContent(html,{waitUntil:'domcontentloaded'});
+          await page.evaluate(()=>new Promise(resolve=>$(resolve)));
+          await require('./assistant-range.cjs')(page);
+          await page.locator('select[name="parityProblemPlusType"]').selectOption('percent');
+          await page.locator('[name="parityProblemPlusStartPercent"]').fill('10');
+          await page.locator('[name="parityProblemPlusEndPercent"]').fill('20');
+          await page.evaluate(()=>{window.fetch = async () => ({ok:true,json:async()=>({status:1})});});
           const request = await page.evaluate(() => {
             const form = document.getElementById('parityProblemPlusPage');
             let request;
@@ -279,6 +309,36 @@ async function main() {
           assert.equal(request.parityProblemPlusStartPercent,'10');
           assert.equal(request.parityProblemPlusEndPercent,'20');
           assert.equal(request.parityProblemPlusCorrect,'0');
+          assert.equal(request.expectedSectors,2000);
+          assert.match(request.requestId,/^[0-9a-f]{32}$/);
+          await page.waitForFunction(()=>document.querySelector('#pct-request').textContent.includes('not started'));
+          await page.goto('about:blank');
+          await page.setContent(html,{waitUntil:'domcontentloaded'});
+          await page.evaluate(()=>new Promise(resolve=>$(resolve)));
+          for (const legacy of [false,true]) {
+            if (legacy) await page.evaluate(()=>{document.querySelector('#pct-confirm').showModal=undefined;});
+            await page.locator('[name="parityProblemPlusCorrect"]').selectOption('1');
+            await page.locator('#Apply').click();
+            assert.ok(await page.locator('#pct-confirm[open]').isVisible());
+            assert.match(await page.locator('#pct-confirm').innerText(), /writes parity corrections/);
+            assert.equal(await page.locator('[name="#arg[2]"]').inputValue(),'');
+            await page.keyboard.press('Escape');
+            assert.equal(await page.evaluate(()=>document.activeElement.id),'Apply');
+          }
+          await page.evaluate(()=>{
+            window.requests=[];
+            document.forms[0].addEventListener('submit',e=>{
+              if (!e.defaultPrevented) requests.push(JSON.parse(e.target.elements['#arg[2]'].value));
+              e.preventDefault();
+            });
+          });
+          await page.locator('#Apply').click();
+          await page.locator('#pct-confirm [data-confirm]').click();
+          await page.evaluate(()=>document.forms[0].requestSubmit());
+          assert.deepEqual(await page.evaluate(()=>requests.map(r=>r.parityProblemPlusCorrect)),['1']);
+          await page.goto('about:blank');
+          await page.setContent(html,{waitUntil:'domcontentloaded'});
+          await page.evaluate(()=>new Promise(resolve=>$(resolve)));
           const rangeResults = await page.evaluate(cases => {
             const form = document.getElementById('parityProblemPlusPage');
             return cases.map(([type,first,last,correct]) => {
@@ -292,6 +352,7 @@ async function main() {
             });
           }, validation.partial);
           assert.deepEqual(rangeResults, validation.partial.map(row => row[4]), 'Browser Assistant bounds match the server fixture');
+          await page.locator('select[name="parityProblemPlusType"]').selectOption('percent');
           await page.locator('select[name="parityProblemPlusCorrect"]').selectOption('0');
         }
         await page.locator('[name="parityProblemPlusEndPercent"]').fill('101');
@@ -299,7 +360,7 @@ async function main() {
         assert.equal(await page.locator('#Apply').isDisabled(),true);
         if (item.locale==='en_US') {
           const activeHtml=html.replace('var pctProblemActive = false;', 'var pctProblemActive = true;')
-            .replace('<head>','<head><script>window.pctRefreshTimers=[];window.pctNativeTimeout=window.setTimeout.bind(window);window.setTimeout=(callback,delay,...args)=>{if(delay===30000){window.pctRefreshTimers.push({name:callback.name,delay});return 0;}return window.pctNativeTimeout(callback,delay,...args);};</script>');
+            .replace('<head>','<head><script>window.liveState={state:"running",details:{id:1,start:80,end:400,position:240,elapsed:30,correct:false,errors:7}};window.fetch=async()=>({ok:true,json:async()=>window.liveState});</script>');
           await page.setContent(activeHtml,{waitUntil:'domcontentloaded'});
           await page.evaluate(() => new Promise(resolve => $(resolve)));
           assert.equal(await page.evaluate(()=>pctProblemActive),true);
@@ -307,18 +368,17 @@ async function main() {
             assert.equal(await page.locator(`[name="parityProblemPlus${name}"]`).isDisabled(),true,'Active assistant must disable '+name);
           }
           assert.equal(await page.locator('#Apply').isDisabled(),true,'Active assistant cannot start another check');
-          assert.deepEqual(await page.evaluate(()=>pctRefreshTimers),[{name:'refreshPage',delay:30000}]);
-          const popupCalls=await page.evaluate(()=>{
-            const calls=[];
-            myWin=null;
-            positionPopup();
-            myWin={moveBy:(left,top)=>calls.push(['move',left,top]),focus:()=>calls.push(['focus'])};
-            positionPopup();
-            return calls;
-          });
-          assert.equal(popupCalls[0][0],'move');
-          assert.deepEqual(popupCalls[1],['focus']);
-          await page.evaluate(()=>{window.setTimeout=window.pctNativeTimeout;delete window.pctNativeTimeout;});
+          assert.equal(await page.locator('#pa-progress').evaluate(el=>el.value),50);
+          assert.equal(await page.locator('#pa-errors').innerText(),'7');
+          assert.match(await page.locator('#pa-stage').innerText(),/Automatic stop armed/);
+          await page.evaluate(()=>{liveState.state='paused';});
+          await page.locator('#pa-refresh').click();
+          assert.equal(await page.locator('#pa-stage').innerText(),'Paused');
+          await page.evaluate(()=>{window.liveState={state:'uncertain'};});
+          await page.locator('#pa-refresh').click();
+          assert.equal(await page.locator('#pa-metrics').isVisible(),false);
+          assert.match(await page.locator('#pa-stage').innerText(),/stop unconfirmed/);
+          await page.goto('about:blank');
         }
       } else if (item.kind==='assistant-stopped') {
         assert.ok(await page.evaluate(()=>totalSectors>0));

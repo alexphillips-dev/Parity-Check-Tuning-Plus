@@ -13,14 +13,18 @@
  outside active period so needs pausing=... ārpus aktīvā perioda, tāpēc nepieciešama pauze
  using =... izmantojot
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=Crontab ierakstam ir jābūt 5 ar atstarpi atdalītām vērtībām, kas nosaka minūtes, stundu, mēneša dienu, mēnesi, nedēļas dienu.  Noklikšķiniet uz saites crontab, lai iegūtu sīkāku informāciju par derīgajiem formātiem.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Neatbilstība vien nevar identificēt bojātu disku. Pārbaudiet kabeļus, jaudu, atmiņas stabilitāti un diska stāvokli.
 Action=Darbība
 Active=Aktīvs
+After addressing the cause, run a full parity check to verify the array=Pēc iemesla novēršanas palaidiet pilnu paritātes pārbaudi, lai pārbaudītu masīvu.
 Aligned start sector=Izlīdzināts sākuma sektors
 All=Visi
 All sizes=Visi izmēri
 Analyze results from an array operation=Analizējiet masīva darbības rezultātus
+Another array operation is running=Notiek cita masīva darbība
 Appears to be a %s array operation=Šķiet, ka a%1$smasīva darbība
 Apply=Pieteikties
+Array coverage=Masīva pārklājums
 Array has just been started=Masīvs ir tikko sākts
 Array is being started=Masīvs tiek palaists
 Array must be started to use this assistant=Lai izmantotu šo palīgu, ir jāuzsāk masīvs
@@ -31,34 +35,45 @@ Array operation restarted=Masīva darbība ir restartēta
 Array operation will not be restarted=Masīva darbība netiks restartēta
 Array shutdown=Masīva izslēgšana
 Array size is not available=Masīva lielums nav pieejams
+Array state unavailable=Masīva stāvoklis nav pieejams
+Array status=Masīva statuss
 Array stopping=Masīva apstāšanās
 Array stopping while %s was in progress %s=Masīvs apstājas, kamēr%1$sbija procesā%2$s
 Array stopping Restart will be attempted on next array start=Masīva apturēšana: nākamajā masīva sākumā tiks mēģināts restartēt
 Ascending=Augošā
+Assistant email events are independent of regular reports All are off by default=Asistenta e-pasta notikumi ir neatkarīgi no regulāriem pārskatiem. Pēc noklusējuma visi ir izslēgti.
+Assistant history is unavailable=Asistenta vēsture nav pieejama
 At each increment pause=Katrā pauzē
+Attach Assistant PDF=Pievienojiet palīga PDF
 Automatic=Automātiski
 Automatic parity check pause not configured=Automātiskās paritātes pārbaudes pauze nav konfigurēta
+Automatic stop unconfirmed=Automātiskā apturēšana nav apstiprināta
+Automatic stop unconfirmed Check the operation on Main=Automātiskā apturēšana nav apstiprināta. Pārbaudiet darbību galvenajā.
 Average Speed=Vidējais ātrums
 Average increments=Vidējais pieaugums
 Average parity check speed=Vidējais paritātes pārbaudes ātrums
 Average runtime=Vidējais izpildlaiks
+Awaiting operation confirmation=Gaida darbības apstiprinājumu
 Background activity %s=Fona darbība:%1$s
 Basic=Pamata
 Before you can set this option to Yes you must first have enabled system notifications=Lai šo opciju varētu iestatīt uz Jā, vispirms ir jāiespējo sistēmas paziņojumi.
+Cancel=Atcelt
 Cancel a running parity check=Atceliet notiekošo paritātes pārbaudi
 Cancel request=Atcelt pieprasījumu
 Canceled=Atcelts
 Canceled Full coverage was not confirmed=Atcelts. Pilns pārklājums netika apstiprināts.
 Chart metric=Diagrammas metrika
-Check=Pārbaudiet
+Check preview=Pārbaudiet priekšskatījumu
 Check running Plus could not initialize tracking=Notiek pārbaude. Plus nevarēja sākt sekot pārbaudes gaitai.
 Check start unconfirmed Verify array status before retrying=Pārbaudes sākums nav apstiprināts. Pirms atkārtota mēģinājuma pārbaudiet masīva statusu.
 Check the pause in Unraid before resuming manually=Pārbaudiet pauzi Unraid pirms atsākt manuāli.
 Check the report options, alias and HTTPS address=Pārbaudiet pārskata opcijas, aizstājvārdu un HTTPS adresi.
 Check the server, port, email addresses and login details=Pārbaudiet serveri, portu, e-pasta adreses un pieteikšanās informāciju.
-Choose a start point and a larger end point within the disk=Izvēlieties sākuma punktu un lielāku beigu punktu diskā
+Checkable capacity=Pārbaudāma ietilpība
 Choose sectors or percentages=Izvēlieties sektorus vai procentus
 Choose whether to write corrections=Izvēlieties, vai rakstīt labojumus
+Clear Assistant history=Notīrīt Asistenta vēsturi
+Clear selection=Notīrīt atlasi
 Click to show Array Operations history=Noklikšķiniet, lai parādītu masīva operāciju vēsturi
 Click to show Parity check entries from syslog=Noklikšķiniet, lai parādītu paritātes pārbaudes ierakstus no syslog
 Close=Aizvērt
@@ -71,6 +86,9 @@ Completed with errors=Pabeigts ar kļūdām
 Configuration=Konfigurācija
 Configured=Konfigurēts
 Connection security=Savienojuma drošība
+Copied=Kopēts
+Copy sector=Kopēšanas sektors
+Corrected=Labots
 Correcting=Labot
 Correction mode=Korekcijas režīms
 Current restrictions=Pašreizējie ierobežojumi
@@ -84,6 +102,9 @@ Date=Datums
 Debug=Atkļūdošana
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Atkļūdošanas režīms ir paredzēts, lai sniegtu lietotājiem sajūtu, kad spraudnis ir aktīvs. Atkļūdošanas režīms var bieži ģenerēt papildu žurnāla ierakstus syslog failā, tāpēc neatstājiet atkļūdošanas režīmu aktīvu, ja šī informācija jūs neinteresē.
 Defaults=Noklusējumi
+Delete all saved Assistant results=Vai dzēst visus saglabātos Asistenta rezultātus?
+Delete result=Dzēst rezultātu
+Delete this Assistant result=Vai dzēst šo Asistenta rezultātu?
 Descending=Dilstoša
 Detailed=Detalizēti
 Detected a change to the disk configuration=Konstatētas izmaiņas diska konfigurācijā
@@ -121,6 +142,7 @@ Error=Kļūda
 Error in custom entry=Kļūda pielāgotajā ierakstā
 Errors=Kļūdas
 Errors were reported Review disk health and the operation history=Tika ziņots par kļūdām. Pārskatiet diska stāvokli un darbību vēsturi.
+Estimated active time=Paredzamais aktīvais laiks
 Estimated active time left=Aptuvenais atlikušais aktīvais laiks
 Estimated finish if uninterrupted=Paredzamā apdare, ja tā ir nepārtraukta
 Estimated windows left=Paredzamie atlikušie logi
@@ -136,10 +158,12 @@ Flash only=Tikai zibspuldze
 Following drives overheated=Sekojošie diski pārkarsuši
 Friday=piektdiena
 High disk temperatures can shutdown server=Augsta diska temperatūra var izslēgt serveri
+Historical speed=Vēsturiskais ātrums
 History=Vēsture
 Inactive time=Neaktīvs laiks
 Incompatible options=Nesaderīgas opcijas
 Inconsisten state information - Restart requested but no progress file=Nekonsekventa stāvokļa informācija — pieprasīta restartēšana, bet nav norises faila
+Incorrect=Nepareizi
 Increment details=Palieliniet detaļas
 Increment frequency=Biežuma palielināšana
 Increment pause time=Palieliniet pauzes laiku
@@ -148,6 +172,7 @@ Increment resume time=Palieliniet atsākšanas laiku
 Increment window=Palielināšanas logs
 Increments=Pieaugumi
 Interrupted=Pārtrauca
+Interrupted or canceled checks=Pārtrauktas vai atceltas pārbaudes
 Invalid check range=Nederīgs pārbaudes diapazons
 Invalid schedule=Nederīgs grafiks
 Invalid timestamp=Nederīgs laikspiedols
@@ -170,18 +195,22 @@ Manual=Rokasgrāmata
 Manual pause=Manuāla pauze
 Manually paused=Manuāli apturēts
 Manually resumed=Manuāli atsākta
+Margin on each side=Robeža katrā pusē
 Mark Unraid version changes=Atzīmēt Unraid versijas izmaiņas
 Measurements=Mērījumi
 Median speed=Vidējais ātrums
 Method used to specify start and stop points=Metode, ko izmanto, lai norādītu sākuma un beigu punktus
 Missing readings=Trūkst rādījumu
 Monday=pirmdiena
+Monitor interval=Monitoringa intervāls
 Multiple increments=Vairāki pieaugumi
 Native array state unavailable=Vietējais masīva stāvoklis nav pieejams
 Native check command failed=Vietējās pārbaudes komanda neizdevās
 Native command did not reach the requested state=Vietējā komanda nesasniedza pieprasīto stāvokli
 Native start accepted, awaiting confirmation=Vietējais sākums pieņemts, gaida apstiprinājumu
 Native status=Sākotnējais statuss
+Nearby sectors up to 128 MiB apart are grouped together=Tuvumā esošie sektori ar attālumu līdz 128 MiB ir sagrupēti kopā.
+Newest first=Jaunākie vispirms
 Next=Tālāk
 Next eligible window=Nākamais piemērotais logs
 Next scheduled window=Nākamais ieplānotais logs
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=Nav salīdzināmu čeku
 No confirmed Plus stop=Nav apstiprināta Plus pietura
 No matching history rows=Nav atbilstošu vēstures rindu
+No matching sectors=Nav atbilstošu sektoru
 No parity check entries found in syslog=Syslog nav atrasts neviens paritātes pārbaudes ieraksts
 No parity check history present=Nav paritātes pārbaudes vēstures
 No parity present, so no automatic parity check=Nav paritātes, tāpēc nav automātiskas paritātes pārbaudes
 No restart information present=Nav restartēšanas informācijas
+No saved Assistant checks=Nav saglabātu Asistenta čeku
 No upcoming schedule edges=Nav gaidāmu grafiku malu
 Non-Correcting=Nekoriģējošs
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Nekoriģējoša pārbaude. Pirms izlemjat veikt labošanas pārbaudi, pārskatiet diska stāvokli un paritātes vēsturi.
@@ -208,14 +239,19 @@ Not allowed as %s already running=Nav atļauts kā%1$sjau darbojas
 Not automatic check %s=Nav automātiska pārbaude (%1$s)
 Not recorded=Nav ierakstīts
 Notifications not enabled=Paziņojumi nav iespējoti
+Observed coverage=Novērots pārklājums
 Observed wait times=Novērotie gaidīšanas laiki
 Observed waits may overlap=Novērotās gaidīšanas laiks var pārklāties
+Occurrences=Atgadījumi
 Off.=Izslēgts
+Oldest first=Vecākais vispirms
 On completion=Pēc pabeigšanas
 On completion and at each increment pause=Pēc pabeigšanas un katrā pauzē
 Only able to start a Read-Check as no parity drive present=Var sākt tikai lasīšanas pārbaudi, jo nav paritātes diska
 Only able to start a Read-Check due to number of disabled drives=Atspējoto disku skaita dēļ var sākt tikai lasīšanas pārbaudi
+Only recent entries are shown=Tiek rādīti tikai jaunākie ieraksti
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Tiek parādīta tikai ierakstītā informācija. Pašreizējais grafiks nevar mums pastāstīt, kā sākās agrāka darbība.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Tiek meklēts tikai pašreizējā sistēmas žurnāls. Atsāknēšana vai žurnāla rotācija var noņemt vecākus ierakstus. Atkārtotas kļūdas prasa turpmāku izmeklēšanu.
 Open Unraid=Atvērt Unraid
 Operation details=Sīkāka informācija par darbību
 Operation insights=Darbības ieskati
@@ -230,17 +266,23 @@ PDF attachment=PDF pielikums
 PDF technical notes=PDF tehniskās piezīmes
 PDF temperatures by drive slot=PDF temperatūra pēc diska slota
 Parity Check=Paritātes pārbaude
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plusmežizstrāde
 Parity Check Tuning Plus status=Parity Check Tuning Plus statusu
 Parity Operation History=Paritātes operāciju vēsture
 Parity Sync Data Rebuild=Paritātes sinhronizācija / datu atjaunošana
+Parity check entries from syslog=Paritātes pārbaudes ieraksti no syslog
 Parity check trends=Paritātes pārbaudes tendences
+Parity disk=Paritātes disks
+Parity disks=Paritātes diski
 Parity drives=Paritātes diski
 Parity-Check=Paritātes pārbaude
 Parity-Sync=Paritātes sinhronizācija
 Partial=Daļēja
 Partial check=Daļēja pārbaude
 Partial check not started=Daļēja pārbaude nav sākta
+Partial checks completed=Daļējas pārbaudes pabeigtas
+Partial checks with errors=Daļējas pārbaudes ar kļūdām
 Partial parity check %s=Daļēja paritātes pārbaude (%1$s)
 Passed=Nokārtots
 Password or app password=Parole vai lietotnes parole
@@ -269,6 +311,7 @@ Plus operation types=Plus darbības veidi
 Plus stop confirmed=Plus pietura apstiprināta
 Port=Osta
 Position=Pozīcija
+Prepare range=Sagatavojiet diapazonu
 Preview email and PDF=Priekšskatiet e-pastu un PDF
 Preview ready No email was sent=Priekšskatījums gatavs. E-pasts netika nosūtīts.
 Preview report=Pārskata priekšskatījums
@@ -276,24 +319,35 @@ Preview schedule=Priekšskatījuma grafiks
 Preview support data=Priekšskatiet atbalsta datus
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Priekšskatījums izmanto pašreizējās opcijas, nenosūtot vai nesaglabājot. Sūtīšanai tiek izmantots saglabātais adresāts un pēdējā pabeigtā darbība.
 Previous=Iepriekšējais
+Previous Assistant checks=Iepriekšējās Asistenta pārbaudes
 Previous checks=Iepriekšējās pārbaudes
+Previous comparable check=Iepriekšējā salīdzināmā pārbaude
 Progress=Progress
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Periodiski tiek ņemti paraugi no progresa. Īsa pārbaude var sasniegt mērķi starp paraugiem. Aprēķins izmanto salīdzināmas pabeigtās pārbaudes un neietver pauzes un apturēšanas aizkavi.
 Range=Diapazons
+Raw entries=Neapstrādāti ieraksti
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Atkārtoti ievadiet paroli, ja mainās serveris, ports, drošība vai lietotājvārds. Atstājiet abus pieteikšanās laukus tukšus relejam bez autentifikācijas.
 Read Check=Izlasiet pārbaudi
 Read-Check=Lasīt-pārbaudīt
+Ready=Gatavs
 Recent increments=Nesenie pieaugumi
 Recipient email=Adresāta e-pasts
 Records loaded=Ieraksti ielādēti
 Records skipped=Izlaistie ieraksti
+Refresh=Atsvaidzināt
 Remaining data=Atlikušie dati
 Remove email settings=Noņemiet e-pasta iestatījumus
 Remove the SMTP configuration and saved password=Vai noņemt SMTP konfigurāciju un saglabāto paroli?
+Repeat range=Atkārtojiet diapazonu
 Repeated temperature pauses were observed Review cooling and the configured limits=Tika novērotas atkārtotas temperatūras pauzes. Pārskatiet dzesēšanu un konfigurētos ierobežojumus.
 Report identification=Ziņojuma identifikācija
 Report options=Ziņojuma opcijas
 Report preview=Pārskata priekšskatījums
+Reported sectors in range=Pārskatā norādītās nozares diapazonā
+Request failed Reload the page and try again=Pieprasījums neizdevās. Atkārtoti ielādējiet lapu un mēģiniet vēlreiz.
 Requested end sector=Pieprasītais gala sektors
+Requested size=Pieprasītais izmērs
+Requested start sector=Pieprasītais sākuma sektors
 Requires Unraid 6103 or later=NepieciešamsUnraid6.10.3 vai jaunāka versija
 Reset filters=Atiestatīt filtrus
 Reset settings to defaults=Atiestatīt iestatījumus uz noklusējuma iestatījumiem
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=Atsākšana 
 Resumed=Atsākta
 Review the result in Unraid Main and History=Pārskatiet rezultātu iekšā Unraid Galvenā un vēsture.
 Rows per page=Rindas lapā
+Running · Automatic stop armed=Darbojas · Automātiskā apstāšanās ieslēgta
 Runtime=Izpildes laiks
 SMTP authentication failed Check the username and app password=SMTP autentifikācija neizdevās. Pārbaudiet lietotājvārdu un lietotnes paroli.
 SMTP server=SMTP serveris
@@ -321,12 +376,17 @@ Saturday=sestdiena
 Save changes before testing=Pirms testēšanas saglabājiet izmaiņas.
 Save email settings=Saglabājiet e-pasta iestatījumus
 Save email settings before sending a test The PDF attachment is optional=Pirms testa nosūtīšanas saglabājiet e-pasta iestatījumus. PDF pielikums nav obligāts.
+Saving results=Rezultātu saglabāšana
 Schedule preview unavailable=Grafika priekšskatījums nav pieejams
 Scheduled=Plānots
+Search entries=Meklēt ierakstus
 Search operations=Meklēt darbības
 Sector Numbers=Sektoru numuri
 Sector endpoints must be whole numbers within the disk=Sektora galapunktiem diskā jābūt veseliem skaitļiem
 Sectors=Sektori
+Select group=Izvēlieties grupu
+Select visible=Atlasiet redzamo
+Selected sectors=Izvēlētās nozares
 Send last completed report=Nosūtīt pēdējo pabeigto pārskatu
 Send notification=Nosūtīt paziņojumu
 Send notifications for Pause or Resume of increments=Nosūtiet paziņojumus, lai apturētu vai atsāktu pieaugumu
@@ -360,20 +420,29 @@ Start a correcting parity check=Sāciet koriģējošu paritātes pārbaudi
 Start a non-correcting parity check=Sāciet nekoriģējošu paritātes pārbaudi
 Start a parity check with scheduled settings=Sāciet paritātes pārbaudi ar ieplānotiem iestatījumiem
 Start a partial parity check=Sāciet daļēju paritātes pārbaudi
+Start confirmed=Sākums apstiprināts
+Start correcting check=Sāciet labot pārbaudi
 Start date=Sākuma datums
+Start partial check=Sāciet daļēju pārbaudi
 Start point for check=Pārbaudes sākuma punkts
 Start the array=Sāciet masīvu
 Start the array and wait for other array operations to finish=Sāciet masīvu un gaidiet, līdz tiks pabeigtas citas masīva darbības
+Start unconfirmed Check array status before retrying=Sākt neapstiprināti. Pirms atkārtotas mēģinājuma pārbaudiet masīva statusu.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Sāciet ar nekoriģējošu pārbaudi. Iespējojiet labojumus tikai tad, ja plānojat atjaunināt paritāti.
 Starting Shutdown=Izslēgšanas sākšana
 Status=Statuss
+Stop failed Plus will retry while ownership is verified=Apturēšana neizdevās. Plus mēģinās vēlreiz, kamēr īpašumtiesības tiks pārbaudītas.
+Stop requested Waiting for native confirmation=Pieprasīta apstāšanās. Gaida vietējo apstiprinājumu.
 Stop the array=Apturiet masīvu
 Successful=Veiksmīgi
 Summary=Kopsavilkums
 Sunday=svētdiena
 Syslog and Flash=Syslog un Flash
+Syslog is unavailable=Syslog nav pieejams
 Syslog only=Tikai Syslog
 System crashed=Sistēma avarēja
 TLS verification failed Check the server name, certificate and port=TLS verifikācija neizdevās. Pārbaudiet servera nosaukumu, sertifikātu un portu.
+Target reached Waiting for the monitor=Mērķis sasniegts. Gaidu monitoru.
 Temperature=Temperatūra
 Temperature Pause and Resume=Temperatūra Pauzēt un atsākt?
 Temperature summary=Temperatūras kopsavilkums
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Atsākšanas vērtībai ir jābūt lielākai par Pause vērtību, lai ar karstumu saistītās Pauze un Atsākšana darbotos pareizi, jo tās abas tiek atņemtas no diska temperatūras brīdinājuma vērtības, aprēķinot vēlamo temperatūru.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=TheUnraidKumulatīvās paritātes pārbaudes iestatījumam jābūt iestatītam uz Nē, ja vēlaties izmantotParity Check Tuning Plusspraudnis, lai palaistu masīva darbības ar soli
 The attached PDF contains the technical report=Pievienotajā PDF failā ir tehniskais ziņojums.
+The check may continue beyond the requested end before Plus can stop it=Pārbaude var turpināties pēc pieprasītā beigām, pirms Plus to var apturēt.
 The end point must be larger than the start=Beigu punktam jābūt lielākam par sākumu
 The following are also available for testing purposes only=Tālāk norādītie ir pieejami tikai testēšanas nolūkiem
 The operation failed Review the native status and Unraid system log=Operācija neizdevās. Pārskatiet vietējo statusu un Unraid sistēmas žurnāls.
 The operation finished without reported errors=Darbība tika pabeigta bez ziņotām kļūdām.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Jūsu norādītā vērtība šķiet neparasti liela, jo tā nav absolūta vērtība, bet ir saistīta ar vērtību, kas norādīta diskdziņa temperatūras brīdinājuma līmenimUnraidlīmenī
 Thermal pauses=Termiskās pauzes
+This check writes parity corrections and may continue past the requested end=Šī pārbaude ieraksta paritātes labojumus un var turpināties pēc pieprasītā beigām.
 This increment has paused The operation is incomplete=Pašreizējais posms ir īslaicīgi apturēts. Darbība vēl nav pabeigta.
 This might affect array integrity=Tas var ietekmēt masīva integritāti
 This report is unavailable or changed Reload History and try again=Šis pārskats nav pieejams vai ir mainīts. Atkārtoti ielādējiet vēsturi un mēģiniet vēlreiz.
@@ -398,6 +469,7 @@ Thursday=ceturtdiena
 Tidy shutdown file not present in %s event=Sakārtots izslēgšanas fails nav atrodams%1$snotikumu
 Time breakdown=Laika sadalījums
 Trigger=Sprūda
+Troubleshooting and help=Problēmu novēršana un palīdzība
 Tuesday=otrdiena
 Unable to save email settings Check the boot device=Nevar saglabāt e-pasta iestatījumus. Pārbaudiet sāknēšanas ierīci.
 Unable to stop array=Nevar apturēt masīvu
@@ -414,6 +486,7 @@ Unraid version=Unraid versija
 Unrecognized option=Neatpazīta opcija
 Unsupported format=Neatbalstīts formāts
 Unusually large value=Neparasti liela vērtība?
+Up to 32 historical syslog sectors in the requested range=Līdz 32 vēsturiskiem syslog sektoriem pieprasītajā diapazonā.
 Update cron table entries=Atjauniniet cron tabulas ierakstus
 Updated cron settings are in %s=Ir atjaunināti cron iestatījumi%1$s
 Usage=Lietošana
@@ -431,6 +504,7 @@ Waiting=Gaida
 Waiting for=Gaida
 Wednesday=trešdiena
 Weekly=Iknedēļas
+What does a parity error mean=Ko nozīmē paritātes kļūda?
 Write Corrections to Parity=Uzrakstiet paritātes labojumus
 Write current settings to syslog=Ierakstiet pašreizējos iestatījumus sistēmas žurnālā
 Yes.=Jā
@@ -448,46 +522,23 @@ Zoom out=Tālināt
 :end
 
 :parityProblemsPlus_end_plug:
-> Atlasiet, kur vēlaties beigt čeku. Beigu punktu var norādīt kā sektora numuru vai procentos no lielākās paritātes diska lieluma.
->
-> Praksē tehnisku iemeslu dēļ pārbaude var beigties vēlāk nekā jūsu norādītais punkts, lai pārbaudītu, vai ir sasniegts beigu punkts, pārbaude tiek veikta tikai reizi minūtē.
+> Izmantojiet lielāku vērtību, lai norādītu beigu punktu. Darbība var turpināties pēc šī punkta starp progresa pārbaudēm.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** ir daļa no **Parity Check Tuning Plus** spraudnis.<p/>
-Pašreizējais statuss ir **EKSPERIMENTĀLS**, un vienmēr ir iespējams, ka nākotnē šis palīgs tiks noņemts).
-**(Atsauksmes par pamatkoncepciju un uzlabošanas idejām tiek gaidītas)**.<p/>
-Ideja ir tāda, ka šo palīgu var izmantot pēc tam, kad paritātes pārbaude vai lasīšanas pārbaude ir ziņojusi par problēmām un reģistrējusi visu problēmu sektoru informāciju sistēmas žurnālā.
-Daudzos gadījumos šādas kļūdas var izraisīt ārēji faktori, piemēram, kabeļi vai barošanas avots, nevis faktiskie diski.<p/>
-Tas arī nav nekas neparasts, jo īpaši vietnē **Ryzen/ThreadRipper** balstītas sistēmas, lai iegūtu nejaušas paritātes kļūdas, ja RAM ir pārspīlēta
-(anXMPprofils **ir** overclock),
-un mātesplates/CPU kombinācija var arī noteikt ierobežojumus, kas ir zemāki nekā RAM spēj atbalstīt.<p/>
-Ja domājat, ka esat novērsis visu, kas izraisīja problēmas, varat izmantot šo palīgu, lai veiktu daļēju pārbaudi šaurā diapazonā, lai noskaidrotu, vai problēma joprojām pastāv.
-Tas var būt daudz ātrāk, nekā jāveic pilna paritātes pārbaude vai lasīšanas pārbaude, lai noskaidrotu, vai problēma ir atrisināta, vai palaist pagarinātu disku.SMARTtests, lai pārbaudītu faktisko disku.<p/>
-**SVARĪGI**! Šo palīgu nekad nevajadzētu izmantot kā alternatīvu pilnas paritātes pārbaudes veikšanai, ja uzskatāt, ka problēma ir atrisināta.
+Izpētiet ziņotās paritātes kļūdas atlasītajā diapazonā. Pēc iemesla novēršanas palaidiet pilnu paritātes pārbaudi.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Noklikšķinot uz opcijas **Rādīt sektoru numurus**, tiks parādīts dialoglodziņš
-> kas izvelk ierakstus no syslog, kas ir parādījuši visus sektorus, kuriem ir kāda paritāte
-> tiek parādīts sektors un vai tas tika labots vai ir paritātes kļūda.
+> Pārskatiet paritātes ziņojumus pašreizējā sistēmas žurnālā. Ieraksti no iepriekšējām sāknēšanas reizēm var nebūt pieejami.
 :end
 
 :parityProblemsPlus_start_plug:
-> Atlasiet, no kurienes vēlaties sākt pārbaudi.  Sākumpunktu var norādīt kā sektora numuru vai procentos no lielākās paritātes diska lieluma.
->
-> Absolūto sektoru norādīšana, visticamāk, būs īpaši noderīga, ja esat ieguvis sektoru numurus no *syslog*, kad sākotnējā paritātes pārbaude ziņoja par kļūdām šajos sektoros. Nākamajā šī spraudņa versijā spraudnis var tikt uzlabots, lai automātiski izvilktu šādus sektorus no *syslog* un parādītu nolaižamo sarakstu, taču šī funkcija vēl nav ieviesta.
->
-> Praksē tehnisku iemeslu dēļ pārbaude var sākties nedaudz agrāk par jūsu norādīto punktu, taču tas būs tikai nedaudz.
+> Izvēlieties pirmo sektoru vai procentuālo daļu. Faktiskais sākums tiek noapaļots uz leju līdz tuvākajam astoņu sektoru reizinājumam.
 :end
 
 :parityProblemsPlus_type_plug:
-> Izvēlieties veidu, kādā vēlaties norādīt sākuma un beigu punktu.
->
-> Jūs, visticamāk, vēlēsities izmantot absolūtos sektoru skaitļus, ja ir tādi, kas iepriekš sistēmas žurnālā ir norādīti kā kļūda.
-> Absolūto sektoru skaitļu izmantošana parasti ir precīzāka un rada īsākus testus, taču to iestatīšana var būt lielāka piepūle.
->
-> Alternatīva ir izmantot procentus. Lietojot procentus, to pārstāvētie sektoru skaitļi tiek aprēķināti procentos no lielākās paritātes diska.
+> Izmantojiet sektorus precīzām žurnālu atrašanās vietām vai procentus masīva daļai. Ierīču pārslēgšana saglabā diapazonu.
 :end
 
 :parity_tuning_plus_allops_plug:

@@ -1,6 +1,6 @@
 # Architecture
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.13**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.14**
 
 ## Runtime responsibilities
 
@@ -13,6 +13,9 @@
 | `parity.check.tuning.plus.temperature.php` | Shared native-compatible temperature inheritance and critical classification. |
 | `parity.check.tuning.plus.background.php` | PID detection and coordinated background pause ownership. |
 | `parity.check.tuning.plus.assistant.php` | Serialized Assistant starts and endpoint monitoring against observed native state. |
+| `range.php`, `assistant.view.php`, `assistant.status.php` (plugin suffixes) | Unit conversion, check preview, confirmation and read-only polling. |
+| `assistant.syslog.php`, `entries.php`, `assistant.log.php` (plugin suffixes) | Bounded log scans, filtering and range preparation. |
+| `assistant.history.php`, `assistant.history.view.php`, `assistant.export.php`, `assistant.report.php` (plugin suffixes) | Bounded history, comparisons, protected actions, PDF and optional SMTP reports. |
 | `parity.check.tuning.plus.history.store.php` | Private history annotations merged with the native log for the History view. |
 | `parity.check.tuning.plus.i18n.php` | Offline locale lookup, encoding, help, and version validation. |
 | `Legacy.php` | Conditional native parser/Markdown compatibility when native translation support is unavailable. |

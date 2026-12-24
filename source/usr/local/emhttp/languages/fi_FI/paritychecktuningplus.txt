@@ -13,14 +13,18 @@
  outside active period so needs pausing=... aktiivisen ajanjakson ulkopuolella, joten tarvitsee tauon
  using =... käyttämällä
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=crontab-merkinnässä tulee olla 5 välilyönnillä erotettua arvoa, jotka määrittelevät minuutit, tunnit, kuukauden päivät, kuukaudet ja viikonpäivät.  Napsauta crontab-linkkiä saadaksesi lisätietoja kelvollisista muodoista.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Pelkkä yhteensopimattomuus ei voi tunnistaa viallista levyä. Tarkista kaapelointi, virta, muistin vakaus ja levyn kunto.
 Action=Toiminta
 Active=Aktiivinen
+After addressing the cause, run a full parity check to verify the array=Kun olet korjannut syyn, suorita täydellinen pariteettitarkistus taulukon tarkistamiseksi.
 Aligned start sector=Tasattu aloitussektori
 All=Kaikki
 All sizes=Kaikki koot
 Analyze results from an array operation=Analysoi taulukkooperaation tulokset
+Another array operation is running=Toinen taulukkotoiminto on käynnissä
 Appears to be a %s array operation=Näyttää olevan a%1$smatriisin toiminta
 Apply=Käytä
+Array coverage=Array kattavuus
 Array has just been started=Array on juuri alkanut
 Array is being started=Array käynnistetään
 Array must be started to use this assistant=Array on käynnistettävä, jotta voit käyttää tätä avustajaa
@@ -31,34 +35,45 @@ Array operation restarted=Taulukon toiminta aloitettiin uudelleen
 Array operation will not be restarted=Ryhmätoimintoa ei käynnistetä uudelleen
 Array shutdown=Array sammutus
 Array size is not available=Taulukon kokoa ei ole saatavilla
+Array state unavailable=Taulukon tila ei saatavilla
+Array status=Taulukon tila
 Array stopping=Joukko pysähtyy
 Array stopping while %s was in progress %s=Joukko pysähtyy hetkeksi%1$soli käynnissä%2$s
 Array stopping Restart will be attempted on next array start=Taulukon pysäytys: Uudelleenkäynnistystä yritetään seuraavan taulukon käynnistyksen yhteydessä
 Ascending=Nouseva
+Assistant email events are independent of regular reports All are off by default=Assistant-sähköpostitapahtumat ovat riippumattomia säännöllisistä raporteista. Kaikki ovat oletuksena pois päältä.
+Assistant history is unavailable=Assistantin historia ei ole käytettävissä
 At each increment pause=Jokaisella tauolla
+Attach Assistant PDF=Liitä Assistant PDF
 Automatic=Automaattinen
 Automatic parity check pause not configured=Automaattisen pariteetin tarkistuksen taukoa ei ole määritetty
+Automatic stop unconfirmed=Automaattinen pysäytys vahvistamaton
+Automatic stop unconfirmed Check the operation on Main=Automaattinen pysäytys ei vahvistanut. Tarkista toiminta Main.
 Average Speed=Keskinopeus
 Average increments=Keskimääräiset lisäykset
 Average parity check speed=Keskimääräinen pariteettitarkistuksen nopeus
 Average runtime=Keskimääräinen käyttöaika
+Awaiting operation confirmation=Odotetaan toiminnan vahvistusta
 Background activity %s=Taustatoiminta:%1$s
 Basic=Perus
 Before you can set this option to Yes you must first have enabled system notifications=Ennen kuin voit asettaa tämän vaihtoehdon arvoon Kyllä, sinun on ensin otettava järjestelmäilmoitukset käyttöön.
+Cancel=Peruuta
 Cancel a running parity check=Peruuta käynnissä oleva pariteettitarkistus
 Cancel request=Peruuta pyyntö
 Canceled=Peruutettu
 Canceled Full coverage was not confirmed=Peruutettu. Täydellistä kattavuutta ei vahvistettu.
 Chart metric=Kaavion mittari
-Check=Tarkista
+Check preview=Tarkista esikatselu
 Check running Plus could not initialize tracking=Tarkistus on käynnissä. Plus ei voinut aloittaa edistymisen seurantaa.
 Check start unconfirmed Verify array status before retrying=Tarkistuksen käynnistymistä ei vahvistettu. Tarkista levypakan tila ennen uutta yritystä.
 Check the pause in Unraid before resuming manually=Tarkista tauko sisään Unraid ennen kuin jatkat manuaalisesti.
 Check the report options, alias and HTTPS address=Tarkista raportin asetukset, alias ja HTTPS-osoite.
 Check the server, port, email addresses and login details=Tarkista palvelin, portti, sähköpostiosoitteet ja kirjautumistiedot.
-Choose a start point and a larger end point within the disk=Valitse aloituspiste ja suurempi päätepiste levyltä
+Checkable capacity=Tarkistettava kapasiteetti
 Choose sectors or percentages=Valitse sektorit tai prosenttiosuudet
 Choose whether to write corrections=Valitse, kirjoitetaanko korjaukset
+Clear Assistant history=Tyhjennä Assistantin historia
+Clear selection=Tyhjennä valinta
 Click to show Array Operations history=Napsauta näyttääksesi Array Operations -historian
 Click to show Parity check entries from syslog=Napsauta näyttääksesi pariteettitarkistusmerkinnät syslogista
 Close=Sulje
@@ -71,6 +86,9 @@ Completed with errors=Valmistui virheiden kanssa
 Configuration=Kokoonpano
 Configured=Määritetty
 Connection security=Yhteyden suojaus
+Copied=Kopioitu
+Copy sector=Kopioi sektori
+Corrected=Korjattu
 Correcting=Korjataan
 Correction mode=Korjaustila
 Current restrictions=Nykyiset rajoitukset
@@ -84,6 +102,9 @@ Date=Päivämäärä
 Debug=Debug
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Vianetsintätilan tarkoituksena on antaa käyttäjille käsitys siitä, milloin laajennus on aktiivinen. Vianetsintätila voi luoda usein lisälokimerkintöjä syslog-tiedostoon, joten älä jätä virheenkorjaustilaa aktiiviseksi, jos et ole kiinnostunut näistä tiedoista.
 Defaults=Oletukset
+Delete all saved Assistant results=Poistetaanko kaikki tallennetut Assistant-tulokset?
+Delete result=Poista tulos
+Delete this Assistant result=Poistetaanko tämä Assistant-tulos?
 Descending=Laskeva
 Detailed=Yksityiskohtainen
 Detected a change to the disk configuration=Havaittiin muutos levykokoonpanoon
@@ -121,6 +142,7 @@ Error=Virhe
 Error in custom entry=Virhe mukautetussa merkinnässä
 Errors=Virheet
 Errors were reported Review disk health and the operation history=Virheistä ilmoitettiin. Tarkista levyn kunto ja toimintahistoria.
+Estimated active time=Arvioitu aktiivisuusaika
 Estimated active time left=Arvioitu aktiivinen aika jäljellä
 Estimated finish if uninterrupted=Arvioitu viimeistely keskeytyksettä
 Estimated windows left=Arvioidut ikkunat jäljellä
@@ -136,10 +158,12 @@ Flash only=Vain salama
 Following drives overheated=Seuraavat ajot ylikuumenivat
 Friday=Perjantai
 High disk temperatures can shutdown server=Korkea levylämpötila voi sammuttaa palvelimen
+Historical speed=Historiallinen nopeus
 History=Historia
 Inactive time=Ei-aktiivinen aika
 Incompatible options=Yhteensopimattomat vaihtoehdot
 Inconsisten state information - Restart requested but no progress file=Epäjohdonmukaiset tilatiedot - Uudelleenkäynnistystä pyydettiin, mutta ei edistymistiedostoa
+Incorrect=Väärin
 Increment details=Lisätiedot
 Increment frequency=Lisää taajuutta
 Increment pause time=Lisää taukoaikaa
@@ -148,6 +172,7 @@ Increment resume time=Lisää jatkamisaikaa
 Increment window=Lisäysikkuna
 Increments=Lisäykset
 Interrupted=Keskeytetty
+Interrupted or canceled checks=Keskeytyneet tai peruutetut tarkastukset
 Invalid check range=Virheellinen tarkistusalue
 Invalid schedule=Virheellinen aikataulu
 Invalid timestamp=Virheellinen aikaleima
@@ -170,18 +195,22 @@ Manual=Manuaalinen
 Manual pause=Manuaalinen tauko
 Manually paused=Keskeytetty manuaalisesti
 Manually resumed=Jatkettu manuaalisesti
+Margin on each side=Marginaali kummallakin puolella
 Mark Unraid version changes=Merkitse Unraid-version muutokset
 Measurements=Mittaukset
 Median speed=Keskinopeus
 Method used to specify start and stop points=Aloitus- ja lopetuspisteiden määrittämiseen käytetty menetelmä
 Missing readings=Puuttuvat lukemat
 Monday=maanantai
+Monitor interval=Valvontaväli
 Multiple increments=Useita lisäyksiä
 Native array state unavailable=Natiivitaulukon tila ei ole käytettävissä
 Native check command failed=Natiivitarkistuskomento epäonnistui
 Native command did not reach the requested state=Alkuperäinen komento ei saavuttanut pyydettyä tilaa
 Native start accepted, awaiting confirmation=Alkuperäinen aloitus hyväksytty, odottaa vahvistusta
 Native status=Alkuperäinen tila
+Nearby sectors up to 128 MiB apart are grouped together=Läheiset sektorit, joiden etäisyys on enintään 128 MiB, on ryhmitelty yhteen.
+Newest first=Uusin ensin
 Next=Seuraavaksi
 Next eligible window=Seuraava kelvollinen ikkuna
 Next scheduled window=Seuraava ajoitettu ikkuna
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=Ei vertailukelpoisia shekkejä
 No confirmed Plus stop=Ei vahvistettua Plus-pysäkkiä
 No matching history rows=Ei vastaavia historiarivejä
+No matching sectors=Ei vastaavia sektoreita
 No parity check entries found in syslog=Syslogista ei löytynyt pariteettitarkistusmerkintöjä
 No parity check history present=Ei pariteettitarkistushistoriaa
 No parity present, so no automatic parity check=Ei pariteettia, joten ei automaattista pariteetin tarkistusta
 No restart information present=Uudelleenkäynnistystietoja ei ole saatavilla
+No saved Assistant checks=Ei tallennettuja Assistant-tarkistuksia
 No upcoming schedule edges=Ei tulevia aikataulureunoja
 Non-Correcting=Ei-korjaava
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Korjaamaton tarkistus. Tarkista levyn kunto ja pariteettihistoria ennen korjaustarkistuksen tekemistä.
@@ -208,14 +239,19 @@ Not allowed as %s already running=Ei sallittu as%1$sjo käynnissä
 Not automatic check %s=Ei automaattinen tarkistus (%1$s)
 Not recorded=Ei tallennettu
 Notifications not enabled=Ilmoitukset eivät ole käytössä
+Observed coverage=Havaittu kattavuus
 Observed wait times=Odotusajat huomioitu
 Observed waits may overlap=Havaitut odotukset voivat mennä päällekkäin
+Occurrences=Tapahtumia
 Off.=Pois päältä
+Oldest first=Vanhin ensin
 On completion=Valmistuttuaan
 On completion and at each increment pause=Valmistuessa ja jokaisella tauolla
 Only able to start a Read-Check as no parity drive present=Lukutarkistuksen voi käynnistää vain, koska pariteettiasemaa ei ole
 Only able to start a Read-Check due to number of disabled drives=Pystyy käynnistämään vain lukutarkistuksen käytöstä poistettujen asemien määrän vuoksi
+Only recent entries are shown=Vain viimeisimmät merkinnät näytetään
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Vain tallennetut tiedot näytetään. Nykyinen aikataulu ei kerro meille, kuinka aikaisempi toiminta alkoi.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Vain nykyinen järjestelmäloki etsitään. Uudelleenkäynnistys tai lokin kierto voi poistaa vanhemmat merkinnät. Toistuvat virheet vaativat lisätutkimuksia.
 Open Unraid=Avaa Unraid
 Operation details=Toiminnan tiedot
 Operation insights=Käyttönäkemyksiä
@@ -230,17 +266,23 @@ PDF attachment=PDF liite
 PDF technical notes=PDF tekniset huomautukset
 PDF temperatures by drive slot=PDF-lämpötilat asemapaikan mukaan
 Parity Check=Pariteetin tarkistus
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Pluspuunkorjuu
 Parity Check Tuning Plus status=Parity Check Tuning Plus tila
 Parity Operation History=Pariteetin toimintahistoria
 Parity Sync Data Rebuild=Pariteettisynkronointi / tietojen rekonstruointi
+Parity check entries from syslog=Pariteetin tarkistusmerkinnät syslogista
 Parity check trends=Pariteetin tarkistuksen trendit
+Parity disk=Pariteettilevy
+Parity disks=Pariteettilevyt
 Parity drives=Pariteettiasemat
 Parity-Check=Pariteetin tarkistus
 Parity-Sync=Pariteettisynkronointi
 Partial=Osittainen
 Partial check=Osittainen tarkistus
 Partial check not started=Osittaista tarkistusta ei aloitettu
+Partial checks completed=Osittainen tarkastukset suoritettu
+Partial checks with errors=Osittaiset tarkistukset, joissa on virheitä
 Partial parity check %s=Osittainen pariteetin tarkistus (%1$s)
 Passed=Läpäisty
 Password or app password=Salasana tai sovelluksen salasana
@@ -269,6 +311,7 @@ Plus operation types=Plus toimintatyypit
 Plus stop confirmed=Plus pysäkki vahvistettu
 Port=Portti
 Position=asema
+Prepare range=Valmistele alue
 Preview email and PDF=Esikatsele sähköposti ja PDF
 Preview ready No email was sent=Esikatselu valmis. Sähköpostia ei lähetetty.
 Preview report=Esikatseluraportti
@@ -276,24 +319,35 @@ Preview schedule=Esikatselu aikataulu
 Preview support data=Esikatsele tukitietoja
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Esikatselu käyttää nykyisiä vaihtoehtoja lähettämättä tai tallentamatta. Lähetyksessä käytetään tallennettua vastaanottajaa ja viimeisintä suoritettua toimintoa.
 Previous=Edellinen
+Previous Assistant checks=Aiemmat Assistant-tarkastukset
 Previous checks=Aiemmat tarkastukset
+Previous comparable check=Edellinen vertailukelpoinen tarkastus
 Progress=Edistyminen
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Edistymisestä otetaan näytteitä ajoittain. Lyhyt tarkistus voi läpäistä tavoitteensa näytteiden välillä. Arvio käyttää vertailukelpoisia suoritettuja tarkistuksia eikä sisällä taukoja ja pysäytysviiveitä.
 Range=Alue
+Raw entries=Raaka merkinnät
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Anna salasana uudelleen, jos palvelin, portti, suojaus tai käyttäjätunnus muuttuu. Jätä molemmat kirjautumiskentät tyhjiksi välitykselle ilman todennusta.
 Read Check=Lue Tarkista
 Read-Check=Lue-Tarkista
+Ready=Valmis
 Recent increments=Viimeaikaiset lisäykset
 Recipient email=Vastaanottajan sähköposti
 Records loaded=Tietueet ladattu
 Records skipped=Ennätykset ohitettu
+Refresh=Päivitä
 Remaining data=Jäljellä olevat tiedot
 Remove email settings=Poista sähköpostiasetukset
 Remove the SMTP configuration and saved password=Poistetaanko SMTP-määritys ja tallennettu salasana?
+Repeat range=Toista alue
 Repeated temperature pauses were observed Review cooling and the configured limits=Toistuvia lämpötilataukoja havaittiin. Tarkista jäähdytys ja määritetyt rajat.
 Report identification=Ilmoita tunniste
 Report options=Raporttivaihtoehdot
 Report preview=Raportin esikatselu
+Reported sectors in range=Raportoidut sektorit vaihteluvälillä
+Request failed Reload the page and try again=Pyyntö epäonnistui. Lataa sivu uudelleen ja yritä uudelleen.
 Requested end sector=Pyydetty loppusektori
+Requested size=Pyydetty koko
+Requested start sector=Pyydetty aloitussektori
 Requires Unraid 6103 or later=VaatiiUnraid6.10.3 tai uudempi
 Reset filters=Nollaa suodattimet
 Reset settings to defaults=Palauta asetukset oletusasetuksiin
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=Jatka riippu
 Resumed=Jatkettiin
 Review the result in Unraid Main and History=Tarkista tulos sisään Unraid Pääasia ja historia.
 Rows per page=Rivit per sivu
+Running · Automatic stop armed=Käynnissä · Automaattinen pysäytys viritetty
 Runtime=Suoritusaika
 SMTP authentication failed Check the username and app password=SMTP-todennus epäonnistui. Tarkista käyttäjänimi ja sovelluksen salasana.
 SMTP server=SMTP-palvelin
@@ -321,12 +376,17 @@ Saturday=lauantai
 Save changes before testing=Tallenna muutokset ennen testausta.
 Save email settings=Tallenna sähköpostiasetukset
 Save email settings before sending a test The PDF attachment is optional=Tallenna sähköpostiasetukset ennen testin lähettämistä. PDF-liite on valinnainen.
+Saving results=Tulosten tallentaminen
 Schedule preview unavailable=Aikataulun esikatselu ei ole käytettävissä
 Scheduled=Aikataulutettu
+Search entries=Hae merkintöjä
 Search operations=Hae toimintoja
 Sector Numbers=Sektorinumerot
 Sector endpoints must be whole numbers within the disk=Sektorin päätepisteiden on oltava kokonaislukuja levyn sisällä
 Sectors=Sektorit
+Select group=Valitse ryhmä
+Select visible=Valitse näkyvä
+Selected sectors=Valitut alat
 Send last completed report=Lähetä viimeinen valmis raportti
 Send notification=Lähetä ilmoitus
 Send notifications for Pause or Resume of increments=Lähetä ilmoituksia lisäyksen keskeyttämisestä tai jatkamisesta
@@ -360,20 +420,29 @@ Start a correcting parity check=Aloita korjaava pariteetin tarkistus
 Start a non-correcting parity check=Aloita korjaamaton pariteetin tarkistus
 Start a parity check with scheduled settings=Aloita pariteetin tarkistus ajoitetuilla asetuksilla
 Start a partial parity check=Aloita osittainen pariteettitarkistus
+Start confirmed=Aloitus vahvistettu
+Start correcting check=Aloita tarkistuksen korjaaminen
 Start date=Aloituspäivämäärä
+Start partial check=Aloita osittainen tarkistus
 Start point for check=Tarkastuksen aloituspiste
 Start the array=Aloita joukko
 Start the array and wait for other array operations to finish=Käynnistä taulukko ja odota, että muut taulukkotoiminnot päättyvät
+Start unconfirmed Check array status before retrying=Aloita vahvistamaton. Tarkista taulukon tila ennen kuin yrität uudelleen.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Aloita korjaamattomalla tarkistuksella. Ota korjaukset käyttöön vain, kun aiot päivittää pariteetin.
 Starting Shutdown=Käynnistetään sammutus
 Status=Tila
+Stop failed Plus will retry while ownership is verified=Pysäytys epäonnistui. Plus yrittää uudelleen, kun omistajuus on vahvistettu.
+Stop requested Waiting for native confirmation=Pysäytys pyydetty. Odotetaan alkuperäisen vahvistusta.
 Stop the array=Pysäytä joukko
 Successful=Onnistui
 Summary=Yhteenveto
 Sunday=sunnuntai
 Syslog and Flash=Syslog ja Flash
+Syslog is unavailable=Syslog ei ole käytettävissä
 Syslog only=Vain syslog
 System crashed=Järjestelmä kaatui
 TLS verification failed Check the server name, certificate and port=TLS-vahvistus epäonnistui. Tarkista palvelimen nimi, varmenne ja portti.
+Target reached Waiting for the monitor=Tavoite saavutettu. Monitoria odotellessa.
 Temperature=Lämpötila
 Temperature Pause and Resume=Lämpötila tauko ja jatkaminen?
 Temperature summary=Lämpötilan yhteenveto
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Jatka-arvon on oltava suurempi kuin Tauko-arvon, jotta lämpöön liittyvät tauko- ja jatkamistoiminnot toimivat oikein, koska ne molemmat vähennetään levyn lämpötilan varoitusarvosta haluttua lämpötilaa laskettaessa.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=TheUnraidKumulatiivisen pariteettitarkistuksen asetuksena on oltava Ei, jos haluat käyttääParity Check Tuning Plusplugin suorittaa Array-operaatioita portaittain
 The attached PDF contains the technical report=Liitteenä oleva PDF sisältää teknisen raportin.
+The check may continue beyond the requested end before Plus can stop it=Tarkistus voi jatkua pyydetyn lopun jälkeen ennen kuin Plus voi pysäyttää sen.
 The end point must be larger than the start=Loppupisteen on oltava suurempi kuin aloituspiste
 The following are also available for testing purposes only=Seuraavat ovat myös saatavilla vain testaustarkoituksiin
 The operation failed Review the native status and Unraid system log=Operaatio epäonnistui. Tarkista alkuperäinen tila ja Unraid järjestelmäloki.
 The operation finished without reported errors=Toiminto päättyi ilman raportoituja virheitä.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Määrittämäsi arvo vaikuttaa epätavallisen suurelta, koska se ei ole absoluuttinen arvo, vaan on suhteellinen taajuusmuuttajien lämpötilavaroitustasolle määritettyyn arvoon.Unraidtasolla
 Thermal pauses=Terminen taukoja
+This check writes parity corrections and may continue past the requested end=Tämä tarkistus kirjoittaa pariteettikorjauksia ja voi jatkua pyydetyn lopun jälkeen.
 This increment has paused The operation is incomplete=Nykyinen jakso on tauolla. Toiminto on vielä kesken.
 This might affect array integrity=Tämä saattaa vaikuttaa taulukon eheyteen
 This report is unavailable or changed Reload History and try again=Tämä raportti ei ole saatavilla tai sitä on muutettu. Lataa historia uudelleen ja yritä uudelleen.
@@ -398,6 +469,7 @@ Thursday=Torstai
 Tidy shutdown file not present in %s event=Siisti sammutustiedosto ei sisällä%1$stapahtuma
 Time breakdown=Ajan jakautuminen
 Trigger=Liipaisin
+Troubleshooting and help=Vianetsintä ja apua
 Tuesday=Tiistai
 Unable to save email settings Check the boot device=Sähköpostiasetuksia ei voi tallentaa. Tarkista käynnistyslaite.
 Unable to stop array=Matriisia ei voi pysäyttää
@@ -414,6 +486,7 @@ Unraid version=Unraid-versio
 Unrecognized option=Tuntematon vaihtoehto
 Unsupported format=Ei tuettu muoto
 Unusually large value=Epätavallisen suuri arvo?
+Up to 32 historical syslog sectors in the requested range=Jopa 32 historiallista syslog-sektoria pyydetyllä alueella.
 Update cron table entries=Päivitä cron-taulukon merkinnät
 Updated cron settings are in %s=Päivitetyt cron-asetukset ovat käytössä%1$s
 Usage=Käyttö
@@ -431,6 +504,7 @@ Waiting=Odottaa
 Waiting for=Odotetaan
 Wednesday=keskiviikkona
 Weekly=viikoittain
+What does a parity error mean=Mitä pariteettivirhe tarkoittaa?
 Write Corrections to Parity=Kirjoita korjaukset pariteettiin
 Write current settings to syslog=Kirjoita nykyiset asetukset syslogiin
 Yes.=Kyllä
@@ -448,46 +522,23 @@ Zoom out=Loitonna
 :end
 
 :parityProblemsPlus_end_plug:
-> Valitse, mihin haluat sekin päättyvän. Voit määrittää päätepisteen joko sektorinumerona tai prosentteina suurimman pariteettilevyn koosta.
->
-> Käytännössä tarkistus voi teknisistä syistä päättyä myöhemmin kuin tarkistukseksi määrittämäsi piste tehdään vain kerran minuutissa, jotta voidaan nähdä, onko loppupiste saavutettu.
+> Käytä suurempaa arvoa määrittääksesi loppupisteen. Toiminto voi jatkua tämän pisteen jälkeen edistymistarkastusten välillä.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** on osa **Parity Check Tuning Plus** laajennus.<p/>
-Nykyinen tila on **KOKEELLINEN** ja on aina mahdollista, että tämä avustaja poistetaan tulevaisuudessa).
-**(palautetta peruskonseptista ja parannusideoista otetaan mielellään vastaan)**.<p/>
-Ajatuksena on, että tätä avustajaa voidaan käyttää sen jälkeen, kun pariteettitarkistus tai lukutarkistus on raportoinut ongelmista ja kirjannut kaikki ongelmasektorit syslogiin.
-Monissa tapauksissa tällaiset virheet voivat johtua ulkoisista tekijöistä, kuten kaapeloinnista tai virtalähteestä, eikä todellisista levyistä.<p/>
-Se ei ole myöskään harvinaista, varsinkin **Ryzen/ThreadRipper** perustuvat järjestelmät, jotta saadaan satunnaisia pariteettivirheitä, jos RAM ylikellotetaan
-(anXMPprofiili **on** ylikello),
-ja emolevyn/suorittimen yhdistelmä voi myös asettaa rajoituksia, jotka ovat pienempiä kuin RAM pystyy tukemaan.<p/>
-Jos uskot, että olet korjannut ongelmien aiheuttajan, voit käyttää tätä avustajaa suorittamaan osittaisen tarkistuksen kapealla alueella nähdäksesi, esiintyykö ongelma edelleen.
-Tämä voi olla paljon nopeampaa kuin suorittaa täysi pariteettitarkistus tai lukutarkistus nähdäksesi, oletko ratkaissut ongelman, tai suorittaa laajennettu levySMARTtesti testataksesi todellista levyä.<p/>
-**TÄRKEÄÄ**: Tätä avustajaa ei tulisi koskaan käyttää vaihtoehtona täydellisen pariteettitarkistuksen suorittamiselle, kun luulet, että ongelma on ratkaistu.
+Tutki valitun alueen raportoituja pariteettivirheitä. Kun olet korjannut syyn, suorita täydellinen pariteettitarkistus.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Kun napsautat vaihtoehtoa **Näytä sektorinumerot**, näyttöön tulee valintaikkuna
-> joka poimii syslogista merkinnät, jotka ovat osoittaneet sektorit, joilla on pariteetti
-> sektori näkyy ja onko sitä korjattu vai onko kyseessä pariteettivirhe.
+> Tarkista nykyisen järjestelmälokin pariteettiviestit. Aiempien käynnistysten merkinnät eivät ehkä ole käytettävissä.
 :end
 
 :parityProblemsPlus_start_plug:
-> Valitse, mistä haluat tarkastuksen alkavan.  Voit määrittää aloituspisteen joko sektorinumerona tai prosentteina suurimman pariteettilevyn koosta.
->
-> Absoluuttisten sektoreiden määrittäminen on todennäköisesti erityisen hyödyllistä, kun olet poiminut sektorinumerot *syslogista*, kun alkuperäinen pariteettitarkistus ilmoitti virheistä näissä sektoreissa. Tämän laajennuksen tulevassa versiossa laajennusta voidaan parantaa niin, että se purkaa automaattisesti tällaiset sektorit *syslogista* ja antaa sinulle avattavan luettelon, mutta tätä ominaisuutta ei ole vielä otettu käyttöön.
->
-> Käytännössä tarkistus voi teknisistä syistä alkaa hieman aikaisemmin kuin määrität, mutta tämä on vain vähän.
+> Valitse ensimmäinen sektori tai prosenttiosuus. Todellinen alku pyöristetään alaspäin lähimpään kahdeksan sektorin kerrannaiseen.
 :end
 
 :parityProblemsPlus_type_plug:
-> Valitse tapa, jolla haluat määrittää aloitus- ja loppupisteet.
->
-> Haluat todennäköisesti käyttää absoluuttisia sektorinumeroita, jos on sellaisia, jotka on aiemmin lueteltu syslogissa virheiksi.
-> Absoluuttisten sektorilukujen käyttäminen on yleensä tarkempaa ja johtaa lyhyempiin testeihin, mutta voi olla vaikeampaa määrittää.
->
-> Vaihtoehtona on käyttää prosentteja. Prosentteja käytettäessä niiden edustamat sektorinumerot lasketaan prosentteina suurimmasta pariteettilevystä.
+> Käytä sektoreita tarkalle lokin sijainnille tai prosenttiosuuksille taulukon murto-osalle. Yksiköiden vaihtaminen säilyttää kantaman.
 :end
 
 :parity_tuning_plus_allops_plug:

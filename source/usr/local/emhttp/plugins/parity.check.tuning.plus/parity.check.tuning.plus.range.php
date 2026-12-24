@@ -1,0 +1,129 @@
+<?php
+/*
+ * Assistant range controls from the Parity Check Tuning Plus Assistant.
+ * Copyright 2022-2026, Dave Walker (itimpi).
+ * Modified 2026 by alexphillips-dev for Parity Check Tuning Plus.
+ *
+ * This program is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License version 2, as published by the
+ * Free Software Foundation.
+ *
+ * Limetech is given explicit permission to use this code in any way they like.
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ */
+if (!defined('PCT_PLUS_READ_ONLY') || !defined('PCT_PARTIAL_PERCENT_FORMAT')) exit;
+?>
+function setProblemType(form) {
+    for (const unit of ['Sector','Percent']) {
+        const selected = form.parityProblemPlusType.value === unit.toLowerCase();
+        for (const edge of ['Start','End']) {
+            form.querySelector('#parityProblemPlus' + unit + edge).style.display = selected ? 'inline' : 'none';
+        }
+    }
+    return checkStartEnd(form);
+}
+
+function pctRangePercent(sector) {
+    // Integer division keeps adjacent sectors distinct even just below 100%.
+    // At the largest safe array size one sector is still over 10^-14 percent.
+    const size = BigInt(totalSectors);
+    const scale = BigInt(10) ** BigInt(16);
+    const scaled = (BigInt(sector) * BigInt(100) * scale + size / BigInt(2)) / size;
+    const fraction = String(scaled % scale).padStart(16,'0').replace(/0+$/, '');
+    return String(scaled / scale) + (fraction ? '.' + fraction : '');
+}
+
+function pctRangeDraft(form) {
+    if (!pctProblemReady || pctProblemActive || noParity) return {};
+    if (!Number.isSafeInteger(totalSectors) || totalSectors <= 0)
+        return {error:<?=pctJ('Array size is not available')?>};
+    const type = form.parityProblemPlusType.value;
+    if (!['sector','percent'].includes(type))
+        return {error:<?=pctJ('Choose sectors or percentages')?>, invalid:[form.parityProblemPlusType]};
+    const percent = type === 'percent';
+    const inputs = percent ? [form.parityProblemPlusStartPercent, form.parityProblemPlusEndPercent]
+                           : [form.parityProblemPlusStartSector, form.parityProblemPlusEndSector];
+    const other = percent ? [form.parityProblemPlusStartSector, form.parityProblemPlusEndSector]
+                          : [form.parityProblemPlusStartPercent, form.parityProblemPlusEndPercent];
+    const pattern = percent ? <?=json_encode(PCT_PARTIAL_PERCENT_FORMAT)?> : <?=json_encode(PCT_PARTIAL_SECTOR_FORMAT)?>;
+    const format = new RegExp('^' + pattern + '$(?![\\s\\S])');
+    const limit = percent ? 100 : totalSectors;
+    const previous = form.pctRangeState;
+    const edges = inputs.map((input,i) => {
+        const text = input.value;
+        // Unit switches display the other representation of the same endpoint.
+        // Recompute only edited endpoints, including edits made before blur.
+        const prior = previous && previous.size === totalSectors && previous.edges[i];
+        if (prior && prior[type] === text) return prior;
+        const value = Number(text);
+        if (!format.test(text) || !Number.isFinite(value) || value < 0 || value > limit)
+            return {source:type,sector:'',percent:'',[type]:text,invalid:true};
+        if (!percent) return {source:type,sector:text,percent:pctRangePercent(value)};
+        const sector = (i === 0 ? Math.floor : Math.ceil)(value / 100 * totalSectors);
+        return {source:type,sector:String(sector),percent:text};
+    });
+    const [first,last] = edges;
+    const mixed = first.source !== last.source;
+    const untouched = previous && edges.every((edge,i) => previous.edges[i] === edge);
+    const source = untouched ? previous.source : (mixed ? type : first.source);
+    form.pctRangeState = {size:totalSectors,edges,source};
+    other.forEach((input,i) => {input.value = edges[i][percent ? 'sector' : 'percent'];});
+    const invalid = inputs.filter((input,i) => edges[i].invalid);
+    if (invalid.length) return {invalid,error:percent
+        ? <?=pctJ('Percentage endpoints must be between 0 and 100')?>
+        : <?=pctJ('Sector endpoints must be whole numbers within the disk')?>};
+
+    const start = Number(first.sector), end = Number(last.sector);
+    if (end <= start || (source === 'percent' && Number(last.percent) <= Number(first.percent)))
+        return {error:<?=pctJ('The end point must be larger than the start')?>, invalid:[inputs[1]]};
+    // A mixed pair can only be submitted in percentages if the server's
+    // floor/ceil operations reproduce the untouched sector exactly.
+    if (mixed && source === 'percent' && (Math.floor(Number(first.percent)/100*totalSectors) !== start ||
+        Math.ceil(Number(last.percent)/100*totalSectors) !== end)) form.pctRangeState.source = 'sector';
+    const correction = form.parityProblemPlusCorrect.value;
+    if (!['0','1'].includes(correction))
+        return {error:<?=pctJ('Choose whether to write corrections')?>, invalid:[form.parityProblemPlusCorrect]};
+    return {
+        values:{start,end,aligned:start - start % <?=PCT_PARTIAL_SECTOR_ALIGNMENT?>,correct:correction === '1'},
+        request:{parityProblemPlusType:form.pctRangeState.source, parityProblemPlusCorrect:correction,
+            parityProblemPlusStartSector:first.sector, parityProblemPlusEndSector:last.sector,
+            parityProblemPlusStartPercent:first.percent, parityProblemPlusEndPercent:last.percent}
+    };
+}
+
+function pctRangeValues(form) {
+    return pctRangeDraft(form).values || null;
+}
+
+function pctRangeRequest(form) {
+    return pctRangeDraft(form).request || null;
+}
+
+function checkStartEnd(form, showError = false) {
+    const {values, error='', invalid=[]} = pctRangeDraft(form);
+    form.elements['#apply'].disabled = !values;
+    const message = form.querySelector('.pct-range-error');
+    message.textContent = error;
+    message.hidden = !error;
+    for (const input of form.querySelectorAll('[name^="parityProblemPlus"]')) {
+        input.setAttribute('aria-invalid',String(invalid.includes(input)));
+    }
+    const preview = form.querySelector('.pct-range-preview');
+    if (values) {
+        const mode = values.correct ? <?=pctJ('Correcting')?> : <?=pctJ('Non-Correcting')?>;
+        preview.textContent = <?=pctJ('Aligned start sector')?> + ': ' + values.aligned + ' · '
+            + <?=pctJ('Requested end sector')?> + ': ' + values.end + ' · ' + mode;
+    } else {
+        preview.textContent = '';
+        if (showError && invalid.length) invalid[0].focus();
+    }
+    if (form.pctPreview) form.pctPreview(values);
+    return Boolean(values);
+}
+
+function changeProblemStartSector(form) {return checkStartEnd(form);}
+function changeProblemStartPercent(form) {return checkStartEnd(form);}
+function changeProblemEndSector(form) {return checkStartEnd(form);}
+function changeProblemEndPercent(form) {return checkStartEnd(form);}

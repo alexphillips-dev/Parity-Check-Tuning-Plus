@@ -13,14 +13,18 @@
  outside active period so needs pausing=... 활성 기간이 지났으므로 일시중지해야 합니다.
  using =... 사용 중
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=crontab 항목에는 분, 시간, 날짜, 월, 요일을 정의하는 공백으로 구분된 5개의 값이 있어야 합니다.  유효한 형식에 대한 자세한 내용을 보려면 crontab 링크를 클릭하세요.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=불일치만으로는 결함이 있는 디스크를 식별할 수 없습니다. 케이블 연결, 전원, 메모리 안정성 및 디스크 상태를 확인하세요.
 Action=액션
 Active=활성
+After addressing the cause, run a full parity check to verify the array=원인을 해결한 후 전체 패리티 검사를 실행하여 어레이를 확인하십시오.
 Aligned start sector=정렬된 시작 섹터
 All=모두
 All sizes=모든 사이즈
 Analyze results from an array operation=배열 작업 결과 분석
+Another array operation is running=다른 어레이 작업이 실행 중입니다.
 Appears to be a %s array operation=것으로 보인다%1$s배열 작업
 Apply=적용
+Array coverage=어레이 범위
 Array has just been started=어레이가 방금 시작되었습니다.
 Array is being started=어레이가 시작되는 중입니다.
 Array must be started to use this assistant=이 도우미를 사용하려면 어레이를 시작해야 합니다.
@@ -31,34 +35,45 @@ Array operation restarted=어레이 작업이 다시 시작되었습니다.
 Array operation will not be restarted=어레이 작업이 다시 시작되지 않습니다.
 Array shutdown=어레이 종료
 Array size is not available=배열 크기를 사용할 수 없습니다.
+Array state unavailable=어레이 상태를 사용할 수 없음
+Array status=어레이 상태
 Array stopping=어레이 중지
 Array stopping while %s was in progress %s=다음 동안 배열이 중지됩니다.%1$s진행중이었어%2$s
 Array stopping Restart will be attempted on next array start=어레이 중지: 다음 어레이 시작 시 다시 시작이 시도됩니다.
 Ascending=오름차순
+Assistant email events are independent of regular reports All are off by default=어시스턴트 이메일 이벤트는 일반 보고서와 별개입니다. 기본적으로 모두 꺼져 있습니다.
+Assistant history is unavailable=어시스턴트 기록을 사용할 수 없습니다.
 At each increment pause=일시 중지할 때마다
+Attach Assistant PDF=어시스턴트 PDF 첨부
 Automatic=자동
 Automatic parity check pause not configured=자동 패리티 검사 일시중지가 구성되지 않았습니다.
+Automatic stop unconfirmed=자동 정지 미확인
+Automatic stop unconfirmed Check the operation on Main=자동 정지가 확인되지 않았습니다. Main에서 동작을 확인하세요.
 Average Speed=평균 속도
 Average increments=평균 증분
 Average parity check speed=평균 패리티 검사 속도
 Average runtime=평균 런타임
+Awaiting operation confirmation=작업 확인 대기 중
 Background activity %s=백그라운드 활동:%1$s
 Basic=기본
 Before you can set this option to Yes you must first have enabled system notifications=이 옵션을 예로 설정하려면 먼저 시스템 알림을 활성화해야 합니다.
+Cancel=취소
 Cancel a running parity check=실행 중인 패리티 검사 취소
 Cancel request=요청 취소
 Canceled=취소됨
 Canceled Full coverage was not confirmed=취소. 전체 적용 범위가 확인되지 않았습니다.
 Chart metric=차트 측정항목
-Check=확인
+Check preview=미리보기 확인
 Check running Plus could not initialize tracking=검사 중입니다. Plus에서 진행 상황 추적을 시작할 수 없습니다.
 Check start unconfirmed Verify array status before retrying=검사 시작을 확인할 수 없습니다. 다시 시도하기 전에 어레이 상태를 확인하세요.
 Check the pause in Unraid before resuming manually=일시정지 확인 Unraid 수동으로 재개하기 전에.
 Check the report options, alias and HTTPS address=보고서 옵션, 별칭, HTTPS 주소를 확인하세요.
 Check the server, port, email addresses and login details=서버, 포트, 이메일 주소, 로그인 정보를 확인하세요.
-Choose a start point and a larger end point within the disk=디스크 내에서 시작점과 더 큰 끝점을 선택하세요.
+Checkable capacity=확인 가능한 용량
 Choose sectors or percentages=부문 또는 비율을 선택하세요
 Choose whether to write corrections=수정사항 작성 여부를 선택하세요.
+Clear Assistant history=어시스턴트 기록 지우기
+Clear selection=선택 취소
 Click to show Array Operations history=어레이 작업 기록을 보려면 클릭하세요.
 Click to show Parity check entries from syslog=syslog의 패리티 검사 항목을 표시하려면 클릭하세요.
 Close=닫기
@@ -71,6 +86,9 @@ Completed with errors=오류가 있지만 완료됨
 Configuration=구성
 Configured=구성됨
 Connection security=연결 보안
+Copied=복사됨
+Copy sector=복사 부문
+Corrected=수정됨
 Correcting=교정
 Correction mode=교정 모드
 Current restrictions=현재 제한사항
@@ -84,6 +102,9 @@ Date=날짜
 Debug=디버그
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=디버그 모드는 플러그인이 활성화된 시점을 사용자에게 알려주기 위한 것입니다. 디버그 모드는 syslog 파일에 추가 로그 항목을 자주 생성할 수 있으므로 이 정보에 관심이 없으면 디버그 모드를 활성 상태로 두지 마십시오.
 Defaults=기본값
+Delete all saved Assistant results=저장된 어시스턴트 결과를 모두 삭제하시겠습니까?
+Delete result=결과 삭제
+Delete this Assistant result=이 어시스턴트 결과를 삭제하시겠습니까?
 Descending=내림차순
 Detailed=상세한
 Detected a change to the disk configuration=디스크 구성 변경이 감지되었습니다.
@@ -121,6 +142,7 @@ Error=오류
 Error in custom entry=사용자 정의 항목에 오류가 있습니다.
 Errors=오류
 Errors were reported Review disk health and the operation history=오류가 보고되었습니다. 디스크 상태 및 작업 기록을 검토합니다.
+Estimated active time=예상 활동 시간
 Estimated active time left=남은 예상 활동 시간
 Estimated finish if uninterrupted=방해받지 않을 경우 예상 완료 시간
 Estimated windows left=남은 예상 창
@@ -136,10 +158,12 @@ Flash only=플래시만
 Following drives overheated=다음 드라이브가 과열됨
 Friday=금요일
 High disk temperatures can shutdown server=디스크 온도가 높으면 서버가 종료될 수 있음
+Historical speed=역사적 속도
 History=역사
 Inactive time=비활성 시간
 Incompatible options=호환되지 않는 옵션
 Inconsisten state information - Restart requested but no progress file=일관성 없는 상태 정보 - 다시 시작이 요청되었지만 진행 파일이 없습니다.
+Incorrect=잘못된
 Increment details=증분 세부정보
 Increment frequency=증분 빈도
 Increment pause time=일시정지 시간 증가
@@ -148,6 +172,7 @@ Increment resume time=재개 시간 증가
 Increment window=증분 창
 Increments=증분
 Interrupted=중단됨
+Interrupted or canceled checks=중단되거나 취소된 수표
 Invalid check range=잘못된 검사 범위
 Invalid schedule=잘못된 일정
 Invalid timestamp=잘못된 타임스탬프
@@ -170,18 +195,22 @@ Manual=매뉴얼
 Manual pause=수동 일시중지
 Manually paused=수동으로 일시중지됨
 Manually resumed=수동으로 재개됨
+Margin on each side=각 측면의 여백
 Mark Unraid version changes=Unraid 버전 변경 표시
 Measurements=측정
 Median speed=중앙 속도
 Method used to specify start and stop points=시작 및 중지 지점을 지정하는 데 사용되는 방법
 Missing readings=누락된 판독값
 Monday=월요일
+Monitor interval=모니터 간격
 Multiple increments=여러 증분
 Native array state unavailable=기본 어레이 상태를 사용할 수 없음
 Native check command failed=기본 확인 명령이 실패했습니다.
 Native command did not reach the requested state=기본 명령이 요청된 상태에 도달하지 못했습니다.
 Native start accepted, awaiting confirmation=기본 시작이 승인되었으며 확인을 기다리는 중입니다.
 Native status=기본 상태
+Nearby sectors up to 128 MiB apart are grouped together=최대 128MiB 떨어진 인근 섹터가 함께 그룹화됩니다.
+Newest first=최신순
 Next=다음
 Next eligible window=다음 적격 기간
 Next scheduled window=다음 예약 기간
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=비교 가능한 수표 없음
 No confirmed Plus stop=확인된 플러스 중지 없음
 No matching history rows=일치하는 기록 행이 없습니다.
+No matching sectors=일치하는 섹터가 없습니다.
 No parity check entries found in syslog=syslog에서 패리티 검사 항목을 찾을 수 없습니다.
 No parity check history present=패리티 검사 기록이 없습니다.
 No parity present, so no automatic parity check=패리티가 없으므로 자동 패리티 검사가 없습니다.
 No restart information present=다시 시작 정보가 없습니다.
+No saved Assistant checks=저장된 어시스턴트 확인이 없습니다.
 No upcoming schedule edges=예정된 일정 가장자리가 없습니다.
 Non-Correcting=비수정
 Non-correcting check Review disk health and parity history before deciding on a correcting check=비수정 수표. 수정 검사를 결정하기 전에 디스크 상태 및 패리티 기록을 검토하십시오.
@@ -208,14 +239,19 @@ Not allowed as %s already running=다음과 같이 허용되지 않음%1$s이미
 Not automatic check %s=자동 확인이 아님(%1$s)
 Not recorded=기록 없음
 Notifications not enabled=알림이 활성화되지 않았습니다.
+Observed coverage=관찰된 범위
 Observed wait times=관찰된 대기 시간
 Observed waits may overlap=관찰된 대기 시간이 겹칠 수 있음
+Occurrences=발생
 Off.=끄기
+Oldest first=오래된 것부터
 On completion=완료 시
 On completion and at each increment pause=완료 시 및 일시 중지할 때마다
 Only able to start a Read-Check as no parity drive present=패리티 드라이브가 없으므로 읽기 확인만 시작할 수 있습니다.
 Only able to start a Read-Check due to number of disabled drives=비활성화된 드라이브 수로 인해 읽기 확인만 시작할 수 있습니다.
+Only recent entries are shown=최근 항목만 표시됩니다.
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=녹화된 세부정보만 표시됩니다. 현재 일정으로는 이전 작업이 어떻게 시작되었는지 알 수 없습니다.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=현재 시스템 로그만 검색됩니다. 재부팅하거나 로그 교체를 수행하면 이전 항목이 제거될 수 있습니다. 오류가 반복되면 추가 조사가 필요합니다.
 Open Unraid=열기 Unraid
 Operation details=작업 세부 정보
 Operation insights=운영 인사이트
@@ -230,17 +266,23 @@ PDF attachment=PDF 첨부
 PDF technical notes=PDF 기술 노트
 PDF temperatures by drive slot=드라이브 슬롯별 PDF 온도
 Parity Check=패리티 검사
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus로깅
 Parity Check Tuning Plus status=Parity Check Tuning Plus 상태
 Parity Operation History=패리티 작업 내역
 Parity Sync Data Rebuild=패리티 동기화/데이터 재구축
+Parity check entries from syslog=syslog의 패리티 검사 항목
 Parity check trends=패리티 검사 동향
+Parity disk=패리티 디스크
+Parity disks=패리티 디스크
 Parity drives=패리티 드라이브
 Parity-Check=패리티 검사
 Parity-Sync=패리티 동기화
 Partial=부분
 Partial check=부분 점검
 Partial check not started=부분 검사가 시작되지 않았습니다.
+Partial checks completed=부분 점검 완료
+Partial checks with errors=오류가 있는 부분 검사
 Partial parity check %s=부분 패리티 검사(%1$s)
 Passed=합격
 Password or app password=비밀번호 또는 앱 비밀번호
@@ -269,6 +311,7 @@ Plus operation types=플러스 작업 유형
 Plus stop confirmed=플러스스톱 확정
 Port=항구
 Position=위치
+Prepare range=범위를 준비하십시오
 Preview email and PDF=이메일 및 PDF 미리보기
 Preview ready No email was sent=미리보기가 준비되었습니다. 이메일이 전송되지 않았습니다.
 Preview report=보고서 미리보기
@@ -276,24 +319,35 @@ Preview schedule=미리보기 일정
 Preview support data=지원 데이터 미리보기
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=미리보기에서는 보내거나 저장하지 않고 현재 옵션을 사용합니다. 전송에는 저장된 수신자와 최근 완료된 작업이 사용됩니다.
 Previous=이전
+Previous Assistant checks=이전 어시스턴트 확인
 Previous checks=이전 점검
+Previous comparable check=이전 비교 검사
 Progress=진행상황
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=진행 상황은 주기적으로 샘플링됩니다. 짧은 검사를 통해 샘플 간에 목표를 전달할 수 있습니다. 추정치는 유사한 완료된 점검을 사용하며 일시 중지 및 중지 지연을 제외합니다.
 Range=범위
+Raw entries=원시 항목
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=서버, 포트, 보안, 사용자 이름이 변경된 경우 비밀번호를 다시 입력하세요. 인증 없이 릴레이하려면 두 로그인 필드를 모두 비워 두세요.
 Read Check=읽기 확인
 Read-Check=읽기-확인
+Ready=준비
 Recent increments=최근 증분
 Recipient email=수신자 이메일
 Records loaded=로드된 레코드
 Records skipped=건너뛴 기록
+Refresh=새로고침
 Remaining data=남은 데이터
 Remove email settings=이메일 설정 제거
 Remove the SMTP configuration and saved password=SMTP 구성과 저장된 비밀번호를 삭제하시겠습니까?
+Repeat range=반복 범위
 Repeated temperature pauses were observed Review cooling and the configured limits=반복적인 온도 정지가 관찰되었습니다. 냉각 및 구성된 제한을 검토합니다.
 Report identification=신고 식별
 Report options=보고서 옵션
 Report preview=보고서 미리보기
+Reported sectors in range=범위 내 보고된 섹터
+Request failed Reload the page and try again=요청이 실패했습니다. 페이지를 새로고침하고 다시 시도하세요.
 Requested end sector=요청된 최종 섹터
+Requested size=요청사이즈
+Requested start sector=요청된 시작 섹터
 Requires Unraid 6103 or later=필요하다Unraid6.10.3 이상
 Reset filters=필터 재설정
 Reset settings to defaults=설정을 기본값으로 재설정
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=재개는 �
 Resumed=재개됨
 Review the result in Unraid Main and History=결과를 검토하세요. Unraid 메인과 역사.
 Rows per page=페이지당 행 수
+Running · Automatic stop armed=달리기 · 자동정지 무장
 Runtime=런타임
 SMTP authentication failed Check the username and app password=SMTP 인증에 실패했습니다. 사용자 이름과 앱 비밀번호를 확인하세요.
 SMTP server=SMTP 서버
@@ -321,12 +376,17 @@ Saturday=토요일
 Save changes before testing=테스트하기 전에 변경 사항을 저장하십시오.
 Save email settings=이메일 설정 저장
 Save email settings before sending a test The PDF attachment is optional=테스트를 보내기 전에 이메일 설정을 저장하세요. PDF 첨부는 선택사항입니다.
+Saving results=결과 저장
 Schedule preview unavailable=일정 미리보기를 사용할 수 없습니다.
 Scheduled=예정됨
+Search entries=항목 검색
 Search operations=작업 검색
 Sector Numbers=섹터 번호
 Sector endpoints must be whole numbers within the disk=섹터 끝점은 디스크 내의 정수여야 합니다.
 Sectors=분야
+Select group=그룹 선택
+Select visible=공개 선택
+Selected sectors=선택된 부문
 Send last completed report=마지막으로 완료된 보고서 보내기
 Send notification=알림 보내기
 Send notifications for Pause or Resume of increments=증분 일시 중지 또는 재개에 대한 알림 보내기
@@ -360,20 +420,29 @@ Start a correcting parity check=패리티 수정 검사 시작
 Start a non-correcting parity check=비수정 패리티 검사 시작
 Start a parity check with scheduled settings=예약된 설정으로 패리티 검사 시작
 Start a partial parity check=부분 패리티 검사 시작
+Start confirmed=시작이 확인되었습니다
+Start correcting check=교정 점검 시작
 Start date=시작일
+Start partial check=부분 점검 시작
 Start point for check=점검 시작점
 Start the array=어레이 시작
 Start the array and wait for other array operations to finish=어레이를 시작하고 다른 어레이 작업이 완료될 때까지 기다립니다.
+Start unconfirmed Check array status before retrying=미확인으로 시작합니다. 다시 시도하기 전에 어레이 상태를 확인하십시오.
+Start with a non-correcting check Enable corrections only when you intend to update parity=비수정 수표로 시작하십시오. 패리티를 업데이트하려는 경우에만 수정을 활성화하십시오.
 Starting Shutdown=종료 시작
 Status=상태
+Stop failed Plus will retry while ownership is verified=중지하지 못했습니다. Plus는 소유권이 확인되는 동안 다시 시도합니다.
+Stop requested Waiting for native confirmation=중지를 요청했습니다. 네이티브 확인을 기다리고 있습니다.
 Stop the array=어레이 중지
 Successful=성공
 Summary=요약
 Sunday=일요일
 Syslog and Flash=Syslog 및 플래시
+Syslog is unavailable=Syslog를 사용할 수 없습니다.
 Syslog only=Syslog 전용
 System crashed=시스템 충돌
 TLS verification failed Check the server name, certificate and port=TLS 확인에 실패했습니다. 서버 이름, 인증서, 포트를 확인하세요.
+Target reached Waiting for the monitor=목표에 도달했습니다. 모니터를 기다리고 있습니다.
 Temperature=온도
 Temperature Pause and Resume=온도 일시 정지 및 재개?
 Temperature summary=온도 요약
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=원하는 온도를 계산할 때 디스크 온도 경고 값에서 둘 다 차감되므로 열 관련 일시 중지 및 재개가 올바르게 작동하려면 재개 값이 일시 중지 값보다 커야 합니다.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=는Unraid누적 패리티 검사 설정을 사용하려면 아니요로 설정해야 합니다.Parity Check Tuning Plus배열 작업을 증분 방식으로 실행하는 플러그인
 The attached PDF contains the technical report=첨부된 PDF에는 기술 보고서가 포함되어 있습니다.
+The check may continue beyond the requested end before Plus can stop it=Plus가 중지하기 전에 요청된 종료 이후에도 검사가 계속될 수 있습니다.
 The end point must be larger than the start=끝점은 시작점보다 커야 합니다.
 The following are also available for testing purposes only=다음은 테스트 목적으로만 사용할 수도 있습니다.
 The operation failed Review the native status and Unraid system log=작업이 실패했습니다. 기본 상태를 검토하고 Unraid 시스템 로그.
 The operation finished without reported errors=보고된 오류 없이 작업이 완료되었습니다.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=지정한 값은 절대값이 아니라 드라이브의 온도 경고 수준에 대해 지정된 값에 상대적이므로 비정상적으로 큰 것 같습니다.Unraid레벨
 Thermal pauses=열 일시 중지
+This check writes parity corrections and may continue past the requested end=이 검사는 패리티 수정 사항을 기록하고 요청된 끝을 지나 계속될 수 있습니다.
 This increment has paused The operation is incomplete=현재 구간이 일시 중지되었습니다. 작업이 아직 완료되지 않았습니다.
 This might affect array integrity=이는 어레이 무결성에 영향을 미칠 수 있습니다.
 This report is unavailable or changed Reload History and try again=이 보고서는 사용할 수 없거나 변경되었습니다. 기록을 다시 로드하고 다시 시도하세요.
@@ -398,6 +469,7 @@ Thursday=목요일
 Tidy shutdown file not present in %s event=깔끔한 종료 파일이 없습니다.%1$s이벤트
 Time breakdown=시간 내역
 Trigger=트리거
+Troubleshooting and help=문제 해결 및 도움말
 Tuesday=화요일
 Unable to save email settings Check the boot device=이메일 설정을 저장할 수 없습니다. 부팅 장치를 확인하십시오.
 Unable to stop array=스토리지를 중지할 수 없습니다.
@@ -414,6 +486,7 @@ Unraid version=Unraid 버전
 Unrecognized option=인식할 수 없는 옵션
 Unsupported format=지원되지 않는 형식
 Unusually large value=비정상적으로 큰 가치?
+Up to 32 historical syslog sectors in the requested range=요청된 범위에는 최대 32개의 기록 syslog 섹터가 있습니다.
 Update cron table entries=cron 테이블 항목 업데이트
 Updated cron settings are in %s=업데이트된 크론 설정이 있습니다.%1$s
 Usage=사용법
@@ -431,6 +504,7 @@ Waiting=대기 중
 Waiting for=기다리는 중
 Wednesday=수요일
 Weekly=주간
+What does a parity error mean=패리티 오류는 무엇을 의미합니까?
 Write Corrections to Parity=패리티에 대한 수정 쓰기
 Write current settings to syslog=현재 설정을 syslog에 기록
 Yes.=예
@@ -448,46 +522,23 @@ Zoom out=축소
 :end
 
 :parityProblemsPlus_end_plug:
-> 검사를 종료할 위치를 선택하세요. 끝점을 섹터 번호 또는 가장 큰 패리티 디스크 크기의 백분율로 지정할 수 있습니다.
->
-> 실제로 기술적인 이유로 인해 검사는 사용자가 지정한 지점보다 늦게 종료될 수 있습니다. 검사는 종료 지점에 도달했는지 확인하기 위해 1분에 한 번만 수행되기 때문입니다.
+> 끝점을 지정하려면 더 큰 값을 사용하십시오. 진행률 확인 사이에 이 지점 이후에도 작업이 계속될 수 있습니다.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant**는 **의 일부입니다.Parity Check Tuning Plus** 플러그인.<p/>
-현재 상태는 **실험적**이며 이 어시스턴트는 나중에 제거될 수 있습니다.)
-**(기본 개념과 개선 아이디어에 대한 피드백을 환영합니다)**.<p/>
-아이디어는 패리티 검사 또는 읽기 검사에서 문제를 보고하고 문제 섹터의 세부 정보를 syslog에 기록한 후에 이 보조자를 사용할 수 있다는 것입니다.
-많은 경우 이러한 오류는 실제 디스크가 아닌 케이블 연결이나 전원 공급 장치와 같은 외부 요인으로 인해 발생할 수 있습니다.<p/>
-특히 **에서는 드문 일이 아닙니다.Ryzen/ThreadRipper** RAM이 오버클럭된 경우 임의의 패리티 오류가 발생하는 기반 시스템
-(XMP프로필 **은** 오버클럭입니다),
-마더보드/CPU 조합은 RAM이 지원할 수 있는 것보다 낮은 제한을 부과할 수도 있습니다.<p/>
-문제 발생 원인을 모두 해결했다고 생각되면 이 도우미를 사용하여 좁은 범위에 걸쳐 부분 검사를 실행하여 문제가 여전히 발생하는지 확인할 수 있습니다.
-이는 문제가 해결되었는지 확인하기 위해 전체 패리티 검사나 읽기 검사를 실행하거나 디스크 확장을 실행하는 것보다 훨씬 빠를 수 있습니다.SMARTtest 실제 디스크를 테스트합니다.<p/>
-**중요**: 문제가 해결되었다고 생각되면 이 도우미를 전체 패리티 검사 실행의 대안으로 사용해서는 안 됩니다.
+선택한 범위에서 보고된 패리티 오류를 조사합니다. 원인을 해결한 후 전체 패리티 검사를 실행하십시오.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> **Show Sector Numbers** 옵션을 클릭하면 대화 상자가 표시됩니다.
-> 패리티가 있는 모든 섹터를 표시하는 syslog에서 항목을 추출합니다.
-> 섹터가 표시되고 수정 중인지 패리티 오류인지 여부가 표시됩니다.
+> 현재 시스템 로그에서 패리티 메시지를 검토합니다. 이전 부팅의 항목을 사용하지 못할 수도 있습니다.
 :end
 
 :parityProblemsPlus_start_plug:
-> 검사를 시작할 위치를 선택하세요.  시작점을 섹터 번호 또는 가장 큰 패리티 디스크 크기의 백분율로 지정할 수 있습니다.
->
-> 원래 패리티 검사에서 해당 섹터에 대한 오류를 보고했을 때 *syslog*에서 섹터 번호를 추출한 경우 절대 섹터를 지정하는 것이 특히 유용할 수 있습니다. 이 플러그인의 향후 버전에서는 *syslog*에서 해당 섹터를 자동으로 추출하고 드롭다운 목록을 제공하도록 플러그인이 향상될 수 있지만 이 기능은 아직 구현되지 않았습니다.
->
-> 실제로 기술적인 이유로 검사는 지정한 지점보다 약간 일찍 시작될 수 있지만 그 양은 아주 적습니다.
+> 첫 번째 부문이나 비율을 선택하세요. 실제 시작은 8개 섹터의 가장 가까운 배수로 내림됩니다.
 :end
 
 :parityProblemsPlus_type_plug:
-> 시작점과 끝점을 지정하려는 방식을 선택합니다.
->
-> 이전에 syslog에 오류로 나열된 항목이 있는 경우 절대 섹터 번호를 사용하고 싶을 가능성이 높습니다.
-> 절대 섹터 번호를 사용하면 더 정확하고 테스트 시간이 단축되는 경향이 있지만 설정하는 데 더 많은 노력이 필요할 수 있습니다.
->
-> 대안은 백분율을 사용하는 것입니다. 백분율을 사용하는 경우 이것이 나타내는 섹터 번호는 가장 큰 패리티 디스크의 백분율로 계산됩니다.
+> 정확한 로그 위치 또는 배열의 일부에 대한 비율을 확인하려면 섹터를 사용하세요. 단위를 전환하면 범위가 유지됩니다.
 :end
 
 :parity_tuning_plus_allops_plug:

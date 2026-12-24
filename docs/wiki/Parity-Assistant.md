@@ -1,31 +1,35 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.13**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.14**
 
-Find the assistant under **Tools > Parity Check Tuning Plus**. Use it to investigate a selected range after parity/read-check problems have been reported. It does not replace a complete parity check after the underlying problem is addressed.
+On **dev**, open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
 
-## Controls
+## Choose a range
 
-| Control | Purpose |
-| --- | --- |
-| Method | Sector numbers or percentages, saved independently of correction choice. |
-| Start point | Beginning of the requested range. |
-| End point | Must exceed the start and remain within the reported size. |
-| Write corrections | Choose correcting or non-correcting operation. |
-| Show Sector Numbers | Open matching kernel parity entries from syslog. |
-| Check | Submit when client validation permits it. |
+1. Check the array status. A start requires an idle, started array with parity, a known size and readable Assistant history. Wait for any pending start, restart or array stop to finish.
+2. Enter sector numbers or percentages. Both endpoints must fit the device and the end must exceed the start. The browser keeps the selection when switching units. The server recomputes percentage bounds against current capacity, rounding the start down and the end up.
+3. Check the map, size and coverage. The native offset aligns down to a multiple of eight 512-byte sectors. A request from sector 83 to 400 starts at 80 and targets 400. The map and estimated work include the extra three sectors.
+4. Leave **Write Corrections to Parity** off for diagnosis. Choosing a correcting run requires a separate confirmation and can change parity. The web form saves the range only after native confirmation, with correction off for next time. The [CLI](CLI-Reference) uses the stored policy, including a previously saved correcting setting.
 
-The array must be eligible and started, another array operation must not be active, and a usable size must be reported. Missing size is rejected rather than guessed.
+## Investigate logged sectors
 
-Review the aligned start sector, requested end sector, and correction mode in the form before choosing **Check**. After the run, open **Last Assistant result** to see the requested range, outcome, errors when available, and the last observed sector. **Plus stop confirmed** means the stop command succeeded and the matching native operation became terminal. A naturally completed, canceled, or interrupted run can have a different outcome.
+**Show Sector Numbers** opens a dialog. Search entries, filter by P or Q and incorrect or corrected status, or sort by sector, log order or occurrence count. Nearby sectors up to 128 MiB apart are grouped together. Select the sectors to investigate, choose a margin on each side and click **Prepare range**. Review the non-correcting proposal before starting it. This action alone sends no array command.
 
-## Sector mode
+The scan uses the last 2 MiB of the current syslog, skips lines longer than 4096 bytes and keeps up to 500 matching entries. Older lines may have rotated away. Raw entries are escaped for display and may contain private system details. Only a sample of up to 32 distinct sector numbers within the requested range is kept with a run. It represents earlier log evidence. The error count comes from native observations during the check.
 
-Endpoints are non-negative whole numbers within bounds. The starting offset aligns down to a multiple of eight 512-byte sectors. Starting at sector 9 therefore uses aligned sector 8.
+## Read the preview and live status
 
-## Percentage mode
+Historical speed is the median from eligible full checks matching the array layout, size and correction mode. An unavailable estimate means there is insufficient comparable data. Estimated active time excludes pauses and delays before a stop.
 
-Use valid numbers between 0 and 100, with end greater than start. The backend computes actual bounds from array size rather than trusting stale browser-converted sector fields.
+During a run the page polls read-only status. Live speed requires two suitable running samples. Review the position, elapsed time, error count and stop status. Refreshing status does not issue an array command. The monitor runs separately and can pass the selected end before it requests a stop.
+
+## Review a result
+
+Expand **Last Assistant result** or an earlier row to see the original request, aligned start, outcome and last observed position. **Plus stop confirmed** indicates a successful stop request and a matching terminal observation. A naturally completed check can finish without it. The elapsed duration includes pauses when start and finish times are known. Unavailable measurements are left unknown.
+
+The Assistant keeps up to 25 results separately from full [History](Parity-History). A comparison uses an earlier retained finished result with the same size, aligned start, end and correction mode. This does not establish that every disk is unchanged. Use **Download PDF** without configuring SMTP. **Delete result** and **Clear Assistant history** require confirmation and affect only these diagnostic results. If history becomes unavailable, preserve the file for investigation before making changes.
+
+For optional event emails and a separate attachment switch, see [Email reports](Background-Tasks-and-Notifications#email-reports-on-dev). All Assistant email options default to off.
 
 ## Backend checks
 
@@ -40,10 +44,6 @@ On dev, Plus records the native action along with the original size, mode and bo
 Partial monitoring defaults to once per minute. The operation can pass the requested endpoint before the next observation and stop request. The selected end is not an exact physical I/O cutoff.
 
 A correcting check writes parity corrections. Choose deliberately and understand the array state. Logged sectors alone do not identify whether the cause is a disk, cable, power, memory, or another subsystem.
-
-## Popup
-
-Kernel messages are escaped literal text, with machine values kept LTR where appropriate. HTML-looking log text cannot execute as markup. A blocked popup should not crash the assistant.
 
 ## Failure and update behavior
 

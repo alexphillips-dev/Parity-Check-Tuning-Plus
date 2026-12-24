@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.13**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.14**
 
 ## Locations
 
@@ -38,8 +38,8 @@ These use the `parity.check.tuning.plus.` prefix in the state directory.
 | `background.lock` | Serializes background-state handling. |
 | `completion.lock` | Serializes history/notification analysis and matching native finish requests. |
 | `completion.json` | Confirmed browser-summary receipt with native start, end, status, category, reported errors, and creation time. |
-| `partial` | Validated running partial range. |
-| `partial-result` | Latest Assistant result and last observed sector. |
+| `partial` | Validated running range, native ownership, monitor interval and observed error and position checkpoints. The temporary request receipt lives in `/var/run/parity.check.tuning.plus.assistant-request`. |
+| `partial-result` | Up to 25 Assistant results in 64 KiB. The latest result remains at the top level. Previous results are in `archive`. |
 | `restart-result`, `waits` | Latest restart outcome and observed wait times for the matching journal. |
 | `hot`, `critical` | Temperature state. The heat pause records its kernel identity. |
 | `stopping`, `tidy` | Lifecycle observations. |

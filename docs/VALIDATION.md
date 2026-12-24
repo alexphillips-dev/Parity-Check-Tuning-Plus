@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.14
+
+The four sequential Assistant stages passed 329, 331, 332 and 343 isolated Linux tests. The final packaged build passed 347 tests with no skips. Each stage and the final browser run passed 228 browser cases, 975 native layouts and 16 History dialogs. The final render also exercised a separate multi-result Assistant fixture. Windows and Linux produced identical package bytes and manifests. All 602 comparisons with the pinned original passed.
+
+Synthetic tests covered exact range selection, stale capacity, one-time corrections, paused and delayed starts, array stop, native identity changes, uncertain stops, history write retries, clock rollback, comparison and deletion. A local TLS receiver captured HTML, text and PDF reports. Stop retries produced one alert. The checks also verified that Assistant results stayed separate from full History and completion shutdown.
+
+Live Unraid installation, native driver timing, real hardware and external mail delivery remain manual acceptance items. Locale checks covered structure, markup, placeholders and rendering. They do not establish translation quality in every language.
+
 ## Development release 2026.12.23.13
 
 The final isolated Linux run passed 318 tests without skips. Chromium exercised 228 routes, 975 settings layouts and 16 History dialogs. The browser also saved and reloaded SMTP settings, generated previews, canceled a send and delivered HTML and PDF reports through a local TLS listener. The original plugin comparison covered 602 cases.

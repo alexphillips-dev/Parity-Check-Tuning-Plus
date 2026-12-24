@@ -13,14 +13,18 @@
  outside active period so needs pausing=... zunaj aktivnega obdobja, zato je potrebna pavza
  using =... uporabo
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=Vnos v crontab mora imeti 5 s presledki ločenih vrednosti, ki določajo minute, uro, dan v mesecu, mesec, dan v tednu.  Kliknite povezavo crontab za več podrobnosti o veljavnih formatih.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Samo neujemanje ne more identificirati okvarjenega diska. Preverite kable, napajanje, stabilnost pomnilnika in zdravje diska.
 Action=Akcija
 Active=Aktiven
+After addressing the cause, run a full parity check to verify the array=Ko odpravite vzrok, zaženite popolno paritetno preverjanje, da preverite polje.
 Aligned start sector=Poravnan začetni sektor
 All=Vse
 All sizes=Vse velikosti
 Analyze results from an array operation=Analizirajte rezultate matrične operacije
+Another array operation is running=Izvaja se druga operacija polja
 Appears to be a %s array operation=Zdi se, da je a%1$sdelovanje polja
 Apply=Prijavite se
+Array coverage=Pokritost niza
 Array has just been started=Array je bil pravkar zagnan
 Array is being started=Matrika se zaganja
 Array must be started to use this assistant=Za uporabo tega pomočnika je treba Array zagnati
@@ -31,34 +35,45 @@ Array operation restarted=Delovanje polja se je znova zagnalo
 Array operation will not be restarted=Delovanje polja se ne bo znova zagnalo
 Array shutdown=Zaustavitev polja
 Array size is not available=Velikost niza ni na voljo
+Array state unavailable=Stanje matrike ni na voljo
+Array status=Stanje polja
 Array stopping=Zaustavitev niza
 Array stopping while %s was in progress %s=Niz se ustavi med%1$sje bil v teku%2$s
 Array stopping Restart will be attempted on next array start=Zaustavitev matrike: Ob naslednjem zagonu matrike bo poskus ponovnega zagona
 Ascending=Naraščajoče
+Assistant email events are independent of regular reports All are off by default=E-poštni dogodki pomočnika so neodvisni od rednih poročil. Vsi so privzeto izklopljeni.
+Assistant history is unavailable=Zgodovina Pomočnika ni na voljo
 At each increment pause=Ob vsakem premoru
+Attach Assistant PDF=Priložite PDF pomočnika
 Automatic=Samodejno
 Automatic parity check pause not configured=Samodejna zaustavitev preverjanja paritete ni konfigurirana
+Automatic stop unconfirmed=Samodejna zaustavitev ni potrjena
+Automatic stop unconfirmed Check the operation on Main=Samodejna zaustavitev ni potrjena. Preverite delovanje na Main.
 Average Speed=Povprečna hitrost
 Average increments=Povprečni prirastki
 Average parity check speed=Povprečna hitrost preverjanja paritete
 Average runtime=Povprečni čas delovanja
+Awaiting operation confirmation=Čakanje na potrditev operacije
 Background activity %s=Dejavnost v ozadju:%1$s
 Basic=Osnovno
 Before you can set this option to Yes you must first have enabled system notifications=Preden lahko to možnost nastavite na Da, morate najprej omogočiti sistemska obvestila.
+Cancel=Prekliči
 Cancel a running parity check=Prekliči tekoče paritetno preverjanje
 Cancel request=Prekliči zahtevo
 Canceled=Preklicano
 Canceled Full coverage was not confirmed=Preklicano. Popolna pokritost ni bila potrjena.
 Chart metric=Meritev grafikona
-Check=Preverite
+Check preview=Preverite predogled
 Check running Plus could not initialize tracking=Preverjanje poteka. Plus ni mogel začeti spremljati napredka.
 Check start unconfirmed Verify array status before retrying=Začetek preverjanja ni potrjen. Pred ponovnim poskusom preverite stanje polja.
 Check the pause in Unraid before resuming manually=Preverite premor Unraid preden ročno nadaljujete.
 Check the report options, alias and HTTPS address=Preverite možnosti poročila, vzdevek in naslov HTTPS.
 Check the server, port, email addresses and login details=Preverite strežnik, vrata, e-poštne naslove in podatke za prijavo.
-Choose a start point and a larger end point within the disk=Izberite začetno točko in večjo končno točko znotraj diska
+Checkable capacity=Preverljiva zmogljivost
 Choose sectors or percentages=Izberite sektorje ali odstotke
 Choose whether to write corrections=Izberite, ali želite pisati popravke
+Clear Assistant history=Počisti zgodovino Pomočnika
+Clear selection=Počisti izbiro
 Click to show Array Operations history=Kliknite za prikaz zgodovine operacij polja
 Click to show Parity check entries from syslog=Kliknite za prikaz vnosov preverjanja parnosti iz sistemskega dnevnika
 Close=Zapri
@@ -71,6 +86,9 @@ Completed with errors=Dokončano z napakami
 Configuration=Konfiguracija
 Configured=Konfigurirano
 Connection security=Varnost povezave
+Copied=Kopirano
+Copy sector=Kopiraj sektor
+Corrected=Popravljeno
 Correcting=Popravljanje
 Correction mode=Način popravka
 Current restrictions=Trenutne omejitve
@@ -84,6 +102,9 @@ Date=Datum
 Debug=Odpravljanje napak
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Način za odpravljanje napak naj bi uporabnikom dal občutek, kdaj je vtičnik aktiven. Način za odpravljanje napak lahko ustvari pogoste dodatne vnose v dnevnik v datoteki syslog, zato načina za odpravljanje napak ne pustite aktivnega, če vas te informacije ne zanimajo.
 Defaults=Privzete nastavitve
+Delete all saved Assistant results=Želite izbrisati vse shranjene rezultate Pomočnika?
+Delete result=Izbriši rezultat
+Delete this Assistant result=Želite izbrisati ta rezultat Pomočnika?
 Descending=Sestopanje
 Detailed=Podrobno
 Detected a change to the disk configuration=Zaznana sprememba konfiguracije diska
@@ -121,6 +142,7 @@ Error=Napaka
 Error in custom entry=Napaka pri vnosu po meri
 Errors=Napake
 Errors were reported Review disk health and the operation history=Prijavljene so bile napake. Preglejte stanje diska in zgodovino delovanja.
+Estimated active time=Ocenjeni aktivni čas
 Estimated active time left=Ocenjeni preostali aktivni čas
 Estimated finish if uninterrupted=Predvideni konec, če ni prekinitev
 Estimated windows left=Ocenjena preostala okna
@@ -136,10 +158,12 @@ Flash only=Samo Flash
 Following drives overheated=Naslednji pogoni so se pregreli
 Friday=Petek
 High disk temperatures can shutdown server=Visoke temperature diska lahko zaustavijo strežnik
+Historical speed=Zgodovinska hitrost
 History=Zgodovina
 Inactive time=Neaktiven čas
 Incompatible options=Nezdružljive možnosti
 Inconsisten state information - Restart requested but no progress file=Neskladne informacije o stanju – zahtevan je ponovni zagon, vendar ni datoteke napredka
+Incorrect=Nepravilno
 Increment details=Povečaj podrobnosti
 Increment frequency=Povečaj frekvenco
 Increment pause time=Povečaj čas premora
@@ -148,6 +172,7 @@ Increment resume time=Povečaj čas nadaljevanja
 Increment window=Povečaj okno
 Increments=Prirastki
 Interrupted=Prekinjeno
+Interrupted or canceled checks=Prekinjeni ali preklicani pregledi
 Invalid check range=Neveljaven kontrolni obseg
 Invalid schedule=Neveljaven urnik
 Invalid timestamp=Neveljaven časovni žig
@@ -170,18 +195,22 @@ Manual=Priročnik
 Manual pause=Ročna pavza
 Manually paused=Ročno zaustavljeno
 Manually resumed=Ročno nadaljevanje
+Margin on each side=Rob na vsaki strani
 Mark Unraid version changes=Označi spremembe različice Unraid
 Measurements=Meritve
 Median speed=Srednja hitrost
 Method used to specify start and stop points=Metoda, ki se uporablja za določanje začetnih in končnih točk
 Missing readings=Manjkajoči odčitki
 Monday=ponedeljek
+Monitor interval=Monitor interval
 Multiple increments=Več prirastkov
 Native array state unavailable=Stanje izvorne matrike ni na voljo
 Native check command failed=Izvorni ukaz za preverjanje ni uspel
 Native command did not reach the requested state=Izvorni ukaz ni dosegel zahtevanega stanja
 Native start accepted, awaiting confirmation=Izvorni začetek sprejet, čaka na potrditev
 Native status=Domači status
+Nearby sectors up to 128 MiB apart are grouped together=Bližnji sektorji do 128 MiB narazen so združeni.
+Newest first=Najprej najnovejše
 Next=Naprej
 Next eligible window=Naslednje primerno okno
 Next scheduled window=Naslednje načrtovano okno
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=Ni primerljivih pregledov
 No confirmed Plus stop=Ni potrjenega Plus postanka
 No matching history rows=Ni ustreznih vrstic zgodovine
+No matching sectors=Ni ustreznih sektorjev
 No parity check entries found in syslog=V sistemskem dnevniku ni bilo najdenih vnosov za preverjanje parnosti
 No parity check history present=Zgodovina preverjanja paritete ni prisotna
 No parity present, so no automatic parity check=Pariteta ni prisotna, zato ni samodejnega preverjanja paritete
 No restart information present=Podatkov o ponovnem zagonu ni
+No saved Assistant checks=Ni shranjenih pregledov Pomočnika
 No upcoming schedule edges=Ni prihajajočih robov urnika
 Non-Correcting=Nepopravljajoče
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Nepopravni pregled. Preglejte stanje diska in zgodovino paritete, preden se odločite za popravljalni pregled.
@@ -208,14 +239,19 @@ Not allowed as %s already running=Ni dovoljeno kot%1$sže teče
 Not automatic check %s=Ni samodejnega preverjanja (%1$s)
 Not recorded=Ni zabeleženo
 Notifications not enabled=Obvestila niso omogočena
+Observed coverage=Opazovano pokritost
 Observed wait times=Upoštevane čakalne dobe
 Observed waits may overlap=Opazovana čakanja se lahko prekrivajo
+Occurrences=Pojavi
 Off.=Izključeno
+Oldest first=Najprej najstarejši
 On completion=Ob zaključku
 On completion and at each increment pause=Ob zaključku in ob vsakem premoru
 Only able to start a Read-Check as no parity drive present=Preverjanje branja je mogoče zagnati samo, če ni paritetnega pogona
 Only able to start a Read-Check due to number of disabled drives=Preverjanje branja je mogoče zagnati samo zaradi števila onemogočenih pogonov
+Only recent entries are shown=Prikazani so samo zadnji vnosi
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Prikazane so samo zabeležene podrobnosti. Trenutni urnik nam ne more povedati, kako se je prejšnja operacija začela.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Išče se samo trenutni sistemski dnevnik. Ponovni zagon ali rotacija dnevnika lahko odstrani starejše vnose. Ponavljajoče se napake zahtevajo nadaljnjo preiskavo.
 Open Unraid=Odpri Unraid
 Operation details=Podrobnosti delovanja
 Operation insights=Vpogled v delovanje
@@ -230,17 +266,23 @@ PDF attachment=PDF priloga
 PDF technical notes=PDF tehnične opombe
 PDF temperatures by drive slot=PDF temperature glede na režo pogona
 Parity Check=Preverjanje paritete
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plussečnja
 Parity Check Tuning Plus status=Parity Check Tuning Plus stanje
 Parity Operation History=Zgodovina delovanja paritete
 Parity Sync Data Rebuild=Parity Sync / Obnova podatkov
+Parity check entries from syslog=Vnosi za preverjanje parnosti iz sistemskega dnevnika
 Parity check trends=Trendi preverjanja paritete
+Parity disk=Paritetni disk
+Parity disks=Paritetni diski
 Parity drives=Paritetni pogoni
 Parity-Check=Paritetno preverjanje
 Parity-Sync=Parity-Sync
 Partial=Delno
 Partial check=Delni pregled
 Partial check not started=Delno preverjanje se ni začelo
+Partial checks completed=Delna preverjanja zaključena
+Partial checks with errors=Delni pregledi z napakami
 Partial parity check %s=Delno preverjanje paritete (%1$s)
 Passed=opravljeno
 Password or app password=Geslo ali geslo za aplikacijo
@@ -269,6 +311,7 @@ Plus operation types=Plus vrste operacij
 Plus stop confirmed=Plus stop potrjena
 Port=Pristanišče
 Position=Položaj
+Prepare range=Pripravite območje
 Preview email and PDF=Predogled e-pošte in PDF-ja
 Preview ready No email was sent=Predogled pripravljen. E-pošta ni bila poslana.
 Preview report=Predogled poročila
@@ -276,24 +319,35 @@ Preview schedule=Razpored predogleda
 Preview support data=Predogled podpornih podatkov
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Predogled uporablja trenutne možnosti brez pošiljanja ali shranjevanja. Pošiljanje uporablja shranjenega prejemnika in zadnjo dokončano operacijo.
 Previous=Prejšnja
+Previous Assistant checks=Prejšnji Pomočnik preverja
 Previous checks=Prejšnji pregledi
+Previous comparable check=Prejšnji primerljivi pregled
 Progress=Napredek
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Napredek se redno vzorči. Kratko preverjanje lahko doseže svoj cilj med vzorci. Ocena uporablja primerljive opravljene preglede in ne vključuje premorov in zamud pri ustavljanju.
 Range=Razpon
+Raw entries=Neobdelani vnosi
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Znova vnesite geslo, če se spremeni strežnik, vrata, varnost ali uporabniško ime. Pustite obe polji za prijavo prazni za rele brez avtentikacije.
 Read Check=Preberite Preverite
 Read-Check=Preberi-Preveri
+Ready=pripravljena
 Recent increments=Nedavna povečanja
 Recipient email=E-pošta prejemnika
 Records loaded=Zapisi naloženi
 Records skipped=Zapisi preskočeni
+Refresh=Osveži
 Remaining data=Preostali podatki
 Remove email settings=Odstranite nastavitve e-pošte
 Remove the SMTP configuration and saved password=Odstraniti konfiguracijo SMTP in shranjeno geslo?
+Repeat range=Ponovi obseg
 Repeated temperature pauses were observed Review cooling and the configured limits=Opaženi so bili ponavljajoči se temperaturni premori. Preglejte hlajenje in konfigurirane meje.
 Report identification=Prijavi identifikacijo
 Report options=Možnosti poročila
 Report preview=Predogled poročila
+Reported sectors in range=Sporočeni sektorji v dosegu
+Request failed Reload the page and try again=Zahteva ni uspela. Ponovno naložite stran in poskusite znova.
 Requested end sector=Zahtevani končni sektor
+Requested size=Zahtevana velikost
+Requested start sector=Zahtevan začetni sektor
 Requires Unraid 6103 or later=ZahtevaUnraid6.10.3 ali novejši
 Reset filters=Ponastavi filtre
 Reset settings to defaults=Ponastavi nastavitve na privzete
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=Nadaljevanje
 Resumed=Nadaljevan
 Review the result in Unraid Main and History=Preglejte rezultat v Unraid Glavni in Zgodovina.
 Rows per page=Vrstic na stran
+Running · Automatic stop armed=Teče · Samodejna zaustavitev aktivirana
 Runtime=Runtime
 SMTP authentication failed Check the username and app password=Preverjanje pristnosti SMTP ni uspelo. Preverite uporabniško ime in geslo za aplikacijo.
 SMTP server=strežnik SMTP
@@ -321,12 +376,17 @@ Saturday=sobota
 Save changes before testing=Pred testiranjem shranite spremembe.
 Save email settings=Shranite e-poštne nastavitve
 Save email settings before sending a test The PDF attachment is optional=Preden pošljete test, shranite e-poštne nastavitve. PDF priloga ni obvezna.
+Saving results=Shranjevanje rezultatov
 Schedule preview unavailable=Predogled razporeda ni na voljo
 Scheduled=Načrtovano
+Search entries=Išči vnose
 Search operations=Poišči opravila
 Sector Numbers=Številke sektorjev
 Sector endpoints must be whole numbers within the disk=Končne točke sektorjev morajo biti cela števila na disku
 Sectors=Sektorji
+Select group=Izberite skupino
+Select visible=Izberite vidno
+Selected sectors=Izbrani sektorji
 Send last completed report=Pošlji zadnje zaključeno poročilo
 Send notification=Pošlji obvestilo
 Send notifications for Pause or Resume of increments=Pošiljanje obvestil za premor ali nadaljevanje korakov
@@ -360,20 +420,29 @@ Start a correcting parity check=Začnite preverjanje popravljalne paritete
 Start a non-correcting parity check=Začnite preverjanje paritete brez popravljanja
 Start a parity check with scheduled settings=Začnite preverjanje paritete z načrtovanimi nastavitvami
 Start a partial parity check=Začnite delno paritetno preverjanje
+Start confirmed=Začetek potrjen
+Start correcting check=Začnite popravljati ček
 Start date=Začetni datum
+Start partial check=Začni delno preverjanje
 Start point for check=Začetna točka za preverjanje
 Start the array=Zaženite niz
 Start the array and wait for other array operations to finish=Zaženite matriko in počakajte, da se druge operacije matrike končajo
+Start unconfirmed Check array status before retrying=Začetek nepotrjen. Pred ponovnim poskusom preverite stanje polja.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Začnite s pregledom brez popravkov. Omogočite popravke le, če nameravate posodobiti pariteto.
 Starting Shutdown=Začetek zaustavitve
 Status=Stanje
+Stop failed Plus will retry while ownership is verified=Ustavitev ni uspela. Plus bo poskusil znova, medtem ko bo lastništvo preverjeno.
+Stop requested Waiting for native confirmation=Zahtevana ustavitev. Čakanje na izvorno potrditev.
 Stop the array=Ustavi niz
 Successful=Uspešno
 Summary=Povzetek
 Sunday=nedelja
 Syslog and Flash=Syslog in Flash
+Syslog is unavailable=Sistemski dnevnik ni na voljo
 Syslog only=Samo sistemski dnevnik
 System crashed=Sistem se je zrušil
 TLS verification failed Check the server name, certificate and port=Preverjanje TLS ni uspelo. Preverite ime strežnika, potrdilo in vrata.
+Target reached Waiting for the monitor=Cilj dosežen. Čakam na monitor.
 Temperature=Temperatura
 Temperature Pause and Resume=Temperatura Premor in nadaljevanje?
 Temperature summary=Povzetek temperature
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Vrednost za nadaljevanje mora biti večja od vrednosti za premor, da lahko premor in nadaljevanje, povezana s toploto, delujeta pravilno, saj se pri izračunu želene temperature obe odštejeta od vrednosti opozorila o temperaturi diska.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=TheUnraidNastavitev Kumulativno preverjanje parnosti mora biti nastavljena na Ne, če želite uporabitiParity Check Tuning Plusvtičnik za izvajanje operacij polja v korakih
 The attached PDF contains the technical report=Priložen PDF vsebuje tehnično poročilo.
+The check may continue beyond the requested end before Plus can stop it=Preverjanje se lahko nadaljuje po zahtevanem koncu, preden ga lahko Plus ustavi.
 The end point must be larger than the start=Končna točka mora biti večja od začetne
 The following are also available for testing purposes only=Naslednji so prav tako na voljo samo za namene testiranja
 The operation failed Review the native status and Unraid system log=Operacija ni uspela. Preglejte izvorni status in Unraid sistemski dnevnik.
 The operation finished without reported errors=Operacija se je končala brez prijavljenih napak.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Vrednost, ki ste jo določili, se zdi nenavadno velika, saj ni absolutna vrednost, ampak je relativna glede na vrednost, navedeno za raven opozorila o temperaturi pogonov naUnraidravni
 Thermal pauses=Termične pavze
+This check writes parity corrections and may continue past the requested end=To preverjanje zapiše paritetne popravke in se lahko nadaljuje po zahtevanem koncu.
 This increment has paused The operation is incomplete=Trenutni odsek je začasno ustavljen. Postopek še ni končan.
 This might affect array integrity=To lahko vpliva na celovitost niza
 This report is unavailable or changed Reload History and try again=To poročilo ni na voljo ali spremenjeno. Ponovno naloži zgodovino in poskusi znova.
@@ -398,6 +469,7 @@ Thursday=četrtek
 Tidy shutdown file not present in %s event=Urejena datoteka za zaustavitev ni v%1$sdogodek
 Time breakdown=Časovna razčlenitev
 Trigger=Sprožilec
+Troubleshooting and help=Odpravljanje težav in pomoč
 Tuesday=torek
 Unable to save email settings Check the boot device=E-poštnih nastavitev ni mogoče shraniti. Preverite zagonsko napravo.
 Unable to stop array=Matrike ni mogoče ustaviti
@@ -414,6 +486,7 @@ Unraid version=Različica Unraid
 Unrecognized option=Neprepoznana možnost
 Unsupported format=Nepodprta oblika
 Unusually large value=Nenavadno velika vrednost?
+Up to 32 historical syslog sectors in the requested range=Do 32 zgodovinskih sektorjev sistemskega dnevnika v zahtevanem obsegu.
 Update cron table entries=Posodobite vnose v tabeli cron
 Updated cron settings are in %s=Posodobljene nastavitve cron so na voljo%1$s
 Usage=Uporaba
@@ -431,6 +504,7 @@ Waiting=Čakanje
 Waiting for=Čakanje na
 Wednesday=sreda
 Weekly=Tedensko
+What does a parity error mean=Kaj pomeni paritetna napaka?
 Write Corrections to Parity=Napišite popravke paritete
 Write current settings to syslog=Zapišite trenutne nastavitve v syslog
 Yes.=ja
@@ -448,46 +522,23 @@ Zoom out=Pomanjšaj
 :end
 
 :parityProblemsPlus_end_plug:
-> Izberite, kje želite, da se preverjanje zaključi. Končno točko lahko določite kot številko sektorja ali kot odstotek velikosti največjega paritetnega diska.
->
-> V praksi se lahko zaradi tehničnih razlogov preverjanje konča pozneje kot točka, ki jo določite, saj se preverjanje izvede samo enkrat na minuto, da se preveri, ali je končna točka dosežena.
+> Za določitev končne točke uporabite večjo vrednost. Operacija se lahko nadaljuje po tej točki med preverjanji napredka.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** je del **Parity Check Tuning Plus** vtičnik.<p/>
-Trenutno stanje je **POSKUSNO** in vedno je možno, da bo ta pomočnik v prihodnosti odstranjen).
-**(povratne informacije o osnovnem konceptu in idejah za izboljšave so dobrodošle)**.<p/>
-Ideja je, da se ta pomočnik lahko uporabi potem, ko paritetno preverjanje ali preverjanje branja poroča o težavah in podrobnosti vseh problematičnih sektorjev zabeleži v sistemski dnevnik.
-V mnogih primerih so takšne napake lahko posledica zunanjih dejavnikov, kot so kabli ali napajalnik, ne pa dejanskih diskov.<p/>
-Prav tako ni neobičajno, zlasti na **Ryzen/ThreadRipper** sistemi, ki temeljijo na naključnih paritetnih napakah, če je RAM overclockiran
-(anXMPprofil **je** overclock),
-in kombinacija matične plošče/CPE lahko naloži tudi omejitve, ki so nižje od tistih, ki jih lahko podpira RAM.<p/>
-Če menite, da ste odpravili tisto, kar je povzročilo težave, potem lahko s tem pomočnikom izvedete delno preverjanje v ozkem obsegu, da vidite, ali se težava še vedno pojavlja.
-To je lahko veliko hitreje, kot če bi morali zagnati popolno paritetno preverjanje ali preverjanje branja, da vidite, ali ste odpravili težavo, ali zagnati razširjen diskSMARTpreizkusite dejanski disk.<p/>
-**POMEMBNO**: Tega pomočnika ne smete nikoli uporabljati kot alternativo izvajanju popolnega paritetnega preverjanja, ko menite, da je težava odpravljena.
+Raziščite poročane napake paritete v izbranem obsegu. Ko odpravite vzrok, zaženite popolno paritetno preverjanje.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Ko kliknete možnost **Pokaži številke sektorjev**, se prikaže pogovorno okno
-> ki ekstrahira vnose iz sistemskega dnevnika, ki so pokazali vse sektorje, za katere je določena pariteta
-> prikazan sektor in ali je bil popravljen ali gre za paritetno napako.
+> Preglejte sporočila o pariteti v trenutnem sistemskem dnevniku. Vnosi iz prejšnjih zagonov morda niso na voljo.
 :end
 
 :parityProblemsPlus_start_plug:
-> Izberite, od koder želite, da se preverjanje začne.  Začetno točko lahko določite kot številko sektorja ali kot odstotek velikosti največjega paritetnega diska.
->
-> Določanje absolutnih sektorjev bo verjetno še posebej uporabno, če ste izvlekli številke sektorjev iz *syslog*, ko je prvotno preverjanje paritete poročalo o napakah v teh sektorjih. V prihodnji različici tega vtičnika bo morda izboljšan za samodejno ekstrahiranje takšnih sektorjev iz *syslog* in vam ponudi spustni seznam, vendar ta funkcija še ni implementirana.
->
-> V praksi se lahko zaradi tehničnih razlogov preverjanje začne nekoliko prej od točke, ki jo določite, vendar bo to le za majhen znesek.
+> Izberite prvi sektor ali odstotek. Dejanski začetek je zaokrožen navzdol na najbližji večkratnik osmih sektorjev.
 :end
 
 :parityProblemsPlus_type_plug:
-> Izberite način, kako želite določiti začetno in končno točko.
->
-> Verjetno boste želeli uporabiti absolutne številke sektorjev, če obstajajo tisti, ki so bili prej navedeni v sistemskem dnevniku kot napaka.
-> Uporaba absolutnih številk sektorjev je običajno bolj natančna in vodi do krajših testov, vendar lahko nastavitev zahteva več truda.
->
-> Druga možnost je uporaba odstotkov. Pri uporabi odstotkov se številke sektorjev, ki jih predstavljajo, izračunajo kot odstotki največjega paritetnega diska.
+> Uporabite sektorje za natančne lokacije dnevnika ali odstotke za del matrike. Preklopne enote ohranjajo obseg.
 :end
 
 :parity_tuning_plus_allops_plug:

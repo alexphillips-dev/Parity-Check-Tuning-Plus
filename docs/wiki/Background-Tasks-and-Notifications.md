@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.13**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.14**
 
 ## Email reports on dev
 
@@ -11,7 +11,9 @@
 
 If another tab saves or removes the settings, reload this page to review the current recipient before continuing. Each save creates a new revision. Plus skips reports waiting for dispatch if that revision changes. Delivery already in progress uses the original destination.
 
-**On completion** sends the result after Plus saves a tracked operation to History, including cancellations and recorded failures. **At each increment pause** sends cumulative progress when Plus observes a running segment become paused, including manual pauses. **Both** enables both events. Resume, restart bookkeeping and partial Assistant checks do not trigger separate reports. Native Unraid notifications remain independent and can arrive alongside these emails.
+**On completion** sends the result after Plus saves a tracked operation to History, including cancellations and recorded failures. **At each increment pause** sends cumulative progress when Plus observes a running segment become paused, including manual pauses. **Both** enables both events. Resume, restart bookkeeping and partial Assistant checks do not trigger those full-operation reports. Native Unraid notifications remain independent and can arrive alongside these emails.
+
+Under **Report options**, the [Assistant](Parity-Assistant) has separate switches for completed runs, errors, interruptions or cancellations, rejected starts and unconfirmed automatic stops. Each defaults to off. **Attach Assistant PDF** controls only these messages. A completed run with errors sends a single report when either matching option is enabled. The full-operation schedule can remain **Off** while these alerts are enabled. Disable all five event switches to stop Assistant emails while keeping the SMTP configuration. Reports exclude raw syslog text.
 
 On dev, verified native pauses and resumes are recorded regardless of the parent process. When the first observation is already paused, a coherent native start and pause contribute to the final duration and error count. An increment email requires an observed running segment and a native finish time later than its start. A later confirmed pause takes precedence over the initial observation time when calculating runtime.
 

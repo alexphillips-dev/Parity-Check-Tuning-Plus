@@ -13,14 +13,18 @@
  outside active period so needs pausing=... সক্রিয় সময়ের বাইরে তাই বিরতি প্রয়োজন
  using =... ব্যবহার করে
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=একটি crontab এন্ট্রিতে মিনিট, ঘন্টা, মাসের দিন, মাস, সপ্তাহের দিন সংজ্ঞায়িত করে 5টি স্থান-বিচ্ছিন্ন মান থাকতে হবে।  বৈধ বিন্যাসে আরও বিশদ পেতে crontab লিঙ্কে ক্লিক করুন।
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=একটি অমিল একা একটি ত্রুটিপূর্ণ ডিস্ক সনাক্ত করতে পারে না. ক্যাবলিং, পাওয়ার, মেমরির স্থায়িত্ব এবং ডিস্কের স্বাস্থ্য পরীক্ষা করুন।
 Action=অ্যাকশন
 Active=সক্রিয়
+After addressing the cause, run a full parity check to verify the array=কারণটি সমাধান করার পরে, অ্যারে যাচাই করতে একটি সম্পূর্ণ প্যারিটি চেক চালান।
 Aligned start sector=প্রান্তিককৃত স্টার্ট সেক্টর
 All=সব
 All sizes=সব মাপ
 Analyze results from an array operation=একটি অ্যারে অপারেশন থেকে ফলাফল বিশ্লেষণ
+Another array operation is running=আরেকটি অ্যারে অপারেশন চলছে
 Appears to be a %s array operation=একটি %1$s অ্যারে অপারেশন বলে মনে হচ্ছে৷
 Apply=আবেদন করুন
+Array coverage=অ্যারে কভারেজ
 Array has just been started=অ্যারে সবে শুরু হয়েছে
 Array is being started=অ্যারে শুরু হচ্ছে
 Array must be started to use this assistant=এই সহকারী ব্যবহার করার জন্য অ্যারে শুরু করতে হবে
@@ -31,34 +35,45 @@ Array operation restarted=অ্যারে অপারেশন পুনর�
 Array operation will not be restarted=অ্যারে অপারেশন পুনরায় আরম্ভ করা হবে না
 Array shutdown=অ্যারে শাটডাউন
 Array size is not available=অ্যারের আকার উপলব্ধ নয়
+Array state unavailable=অ্যারে অবস্থা অনুপলব্ধ৷
+Array status=অ্যারের অবস্থা
 Array stopping=অ্যারে থামছে
 Array stopping while %s was in progress %s=অ্যারে থেমে যাচ্ছে যখন %1$s প্রগতিতে ছিল %2$s
 Array stopping Restart will be attempted on next array start=অ্যারে স্টপিং: পরবর্তী অ্যারে শুরুতে রিস্টার্ট করার চেষ্টা করা হবে
 Ascending=আরোহী
+Assistant email events are independent of regular reports All are off by default=সহকারী ইমেল ইভেন্টগুলি নিয়মিত রিপোর্ট থেকে স্বাধীন। সব ডিফল্টরূপে বন্ধ.
+Assistant history is unavailable=সহকারীর ইতিহাস অনুপলব্ধ
 At each increment pause=প্রতিটি বিরতিতে
+Attach Assistant PDF=সহকারী পিডিএফ সংযুক্ত করুন
 Automatic=স্বয়ংক্রিয়
 Automatic parity check pause not configured=স্বয়ংক্রিয় প্যারিটি চেক পজ কনফিগার করা হয়নি
+Automatic stop unconfirmed=স্বয়ংক্রিয় স্টপ অনিশ্চিত
+Automatic stop unconfirmed Check the operation on Main=স্বয়ংক্রিয় স্টপ অনিশ্চিত. মেইন অপারেশন চেক করুন.
 Average Speed=গড় গতি
 Average increments=গড় বৃদ্ধি
 Average parity check speed=গড় সমতা চেক গতি
 Average runtime=গড় রানটাইম
+Awaiting operation confirmation=অপারেশন নিশ্চিতকরণের জন্য অপেক্ষা করছে
 Background activity %s=পটভূমি কার্যকলাপ: %1$s
 Basic=মৌলিক
 Before you can set this option to Yes you must first have enabled system notifications=আপনি এই বিকল্পটি হ্যাঁতে সেট করার আগে আপনাকে অবশ্যই প্রথমে সিস্টেম বিজ্ঞপ্তিগুলি সক্ষম করতে হবে৷
+Cancel=বাতিল করুন
 Cancel a running parity check=চলমান সমতা চেক বাতিল করুন
 Cancel request=অনুরোধ বাতিল করুন
 Canceled=বাতিল
 Canceled Full coverage was not confirmed=বাতিল সম্পূর্ণ কভারেজ নিশ্চিত করা হয়নি.
 Chart metric=চার্ট মেট্রিক
-Check=চেক করুন
+Check preview=পূর্বরূপ পরীক্ষা করুন
 Check running Plus could not initialize tracking=পরীক্ষা চলছে। Plus অগ্রগতি পর্যবেক্ষণ শুরু করতে পারেনি।
 Check start unconfirmed Verify array status before retrying=পরীক্ষা শুরু হয়েছে কিনা নিশ্চিত করা যায়নি। আবার চেষ্টা করার আগে অ্যারের স্থিতি যাচাই করুন।
 Check the pause in Unraid before resuming manually=বিরতি পরীক্ষা করুন Unraid ম্যানুয়ালি পুনরায় শুরু করার আগে।
 Check the report options, alias and HTTPS address=রিপোর্ট বিকল্প, উপনাম এবং HTTPS ঠিকানা চেক করুন.
 Check the server, port, email addresses and login details=সার্ভার, পোর্ট, ইমেল ঠিকানা এবং লগইন বিবরণ পরীক্ষা করুন.
-Choose a start point and a larger end point within the disk=ডিস্কের মধ্যে একটি স্টার্ট পয়েন্ট এবং একটি বড় শেষ পয়েন্ট চয়ন করুন
+Checkable capacity=পরীক্ষাযোগ্য ক্ষমতা
 Choose sectors or percentages=সেক্টর বা শতাংশ নির্বাচন করুন
 Choose whether to write corrections=সংশোধন লিখতে কিনা চয়ন করুন
+Clear Assistant history=সহকারীর ইতিহাস সাফ করুন
+Clear selection=নির্বাচন পরিষ্কার করুন
 Click to show Array Operations history=অ্যারে অপারেশন ইতিহাস দেখাতে ক্লিক করুন
 Click to show Parity check entries from syslog=syslog থেকে প্যারিটি চেক এন্ট্রি দেখানোর জন্য ক্লিক করুন
 Close=বন্ধ
@@ -71,6 +86,9 @@ Completed with errors=ত্রুটি সহ সম্পূর্ণ
 Configuration=কনফিগারেশন
 Configured=কনফিগার করা হয়েছে
 Connection security=সংযোগ নিরাপত্তা
+Copied=কপি করা হয়েছে
+Copy sector=কপি সেক্টর
+Corrected=সংশোধন করা হয়েছে
 Correcting=সংশোধন করছে
 Correction mode=সংশোধন মোড
 Current restrictions=বর্তমান বিধিনিষেধ
@@ -84,6 +102,9 @@ Date=তারিখ
 Debug=ডিবাগ
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=ডিবাগ মোড ব্যবহারকারীদের প্লাগইন সক্রিয় থাকার জন্য একটি অনুভূতি প্রদান করার উদ্দেশ্যে করা হয়েছে৷ ডিবাগ মোড syslog ফাইলে ঘন ঘন অতিরিক্ত লগ এন্ট্রি তৈরি করতে পারে তাই আপনি এই তথ্যে আগ্রহী না হলে ডিবাগ মোড সক্রিয় রাখবেন না।
 Defaults=ডিফল্ট
+Delete all saved Assistant results=সমস্ত সংরক্ষিত সহকারী ফলাফল মুছবেন?
+Delete result=ফলাফল মুছুন
+Delete this Assistant result=এই অ্যাসিস্ট্যান্টের ফলাফল মুছবেন?
 Descending=অবরোহী
 Detailed=বিস্তারিত
 Detected a change to the disk configuration=ডিস্ক কনফিগারেশনে একটি পরিবর্তন সনাক্ত করা হয়েছে
@@ -121,6 +142,7 @@ Error=ত্রুটি
 Error in custom entry=কাস্টম এন্ট্রিতে ত্রুটি
 Errors=ত্রুটি
 Errors were reported Review disk health and the operation history=ত্রুটি রিপোর্ট করা হয়েছে. ডিস্ক স্বাস্থ্য এবং অপারেশন ইতিহাস পর্যালোচনা.
+Estimated active time=আনুমানিক সক্রিয় সময়
 Estimated active time left=আনুমানিক সক্রিয় সময় বাকি
 Estimated finish if uninterrupted=নিরবচ্ছিন্ন থাকলে আনুমানিক সমাপ্তি
 Estimated windows left=আনুমানিক জানালা বাকি আছে
@@ -136,10 +158,12 @@ Flash only=শুধুমাত্র ফ্ল্যাশ
 Following drives overheated=নিম্নলিখিত ড্রাইভ অতিরিক্ত উত্তপ্ত
 Friday=শুক্রবার
 High disk temperatures can shutdown server=উচ্চ ডিস্ক তাপমাত্রা সার্ভার বন্ধ করতে পারে
+Historical speed=ঐতিহাসিক গতি
 History=ইতিহাস
 Inactive time=নিষ্ক্রিয় সময়
 Incompatible options=বেমানান বিকল্প
 Inconsisten state information - Restart requested but no progress file=অসামঞ্জস্যপূর্ণ রাজ্য তথ্য - পুনরায় চালু করার অনুরোধ করা হয়েছে কিন্তু কোনো অগ্রগতি ফাইল নেই
+Incorrect=ভুল
 Increment details=বৃদ্ধি বিবরণ
 Increment frequency=ফ্রিকোয়েন্সি বৃদ্ধি
 Increment pause time=বিরতি সময় বৃদ্ধি
@@ -148,6 +172,7 @@ Increment resume time=জীবনবৃত্তান্তের সময়
 Increment window=ইনক্রিমেন্ট উইন্ডো
 Increments=ইনক্রিমেন্ট
 Interrupted=বাধাপ্রাপ্ত
+Interrupted or canceled checks=বিঘ্নিত বা বাতিল চেক
 Invalid check range=অবৈধ চেক পরিসীমা
 Invalid schedule=অবৈধ সময়সূচী
 Invalid timestamp=অবৈধ টাইমস্ট্যাম্প
@@ -170,18 +195,22 @@ Manual=ম্যানুয়াল
 Manual pause=ম্যানুয়াল বিরতি
 Manually paused=ম্যানুয়ালি পজ করা হয়েছে
 Manually resumed=ম্যানুয়ালি আবার শুরু হয়েছে
+Margin on each side=প্রতিটি পাশে মার্জিন
 Mark Unraid version changes=Unraid সংস্করণের পরিবর্তন চিহ্নিত করুন
 Measurements=পরিমাপ
 Median speed=মাঝারি গতি
 Method used to specify start and stop points=স্টার্ট এবং স্টপ পয়েন্ট নির্দিষ্ট করতে ব্যবহৃত পদ্ধতি
 Missing readings=অনুপস্থিত পড়া
 Monday=সোমবার
+Monitor interval=মনিটর ব্যবধান
 Multiple increments=একাধিক ইনক্রিমেন্ট
 Native array state unavailable=নেটিভ অ্যারে অবস্থা অনুপলব্ধ৷
 Native check command failed=নেটিভ চেক কমান্ড ব্যর্থ হয়েছে৷
 Native command did not reach the requested state=নেটিভ কমান্ড অনুরোধ করা অবস্থায় পৌঁছায়নি
 Native start accepted, awaiting confirmation=নেটিভ শুরু গৃহীত, নিশ্চিতকরণের অপেক্ষায়
 Native status=নেটিভ স্ট্যাটাস
+Nearby sectors up to 128 MiB apart are grouped together=128 MiB পর্যন্ত আশেপাশের সেক্টরগুলিকে একত্রিত করা হয়েছে।
+Newest first=নতুন প্রথম
 Next=পরবর্তী
 Next eligible window=পরবর্তী যোগ্য উইন্ডো
 Next scheduled window=পরবর্তী নির্ধারিত উইন্ডো
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=কোন তুলনামূলক চেক
 No confirmed Plus stop=কোন নিশ্চিত প্লাস স্টপ
 No matching history rows=ইতিহাসের কোনো সারি নেই
+No matching sectors=কোন মিল সেক্টর
 No parity check entries found in syslog=syslog এ কোন সমতা চেক এন্ট্রি পাওয়া যায় নি
 No parity check history present=কোন সমতা চেক ইতিহাস উপস্থিত নেই
 No parity present, so no automatic parity check=কোনো সমতা নেই, তাই কোনো স্বয়ংক্রিয় সমতা পরীক্ষা নেই
 No restart information present=রিস্টার্টের কোনো তথ্য নেই
+No saved Assistant checks=কোনো সেভ করা অ্যাসিস্ট্যান্ট চেক নেই
 No upcoming schedule edges=কোন আসন্ন সময়সূচী প্রান্ত
 Non-Correcting=অ-সংশোধনী
 Non-correcting check Review disk health and parity history before deciding on a correcting check=অ-সংশোধনী চেক। একটি সংশোধনী পরীক্ষা করার সিদ্ধান্ত নেওয়ার আগে ডিস্ক স্বাস্থ্য এবং সমতা ইতিহাস পর্যালোচনা করুন।
@@ -208,14 +239,19 @@ Not allowed as %s already running=%1$s ইতিমধ্যে চলমান 
 Not automatic check %s=স্বয়ংক্রিয় চেক নয় (%1$s)
 Not recorded=রেকর্ড করা হয়নি
 Notifications not enabled=বিজ্ঞপ্তি সক্রিয় করা হয়নি
+Observed coverage=পর্যবেক্ষণ কভারেজ
 Observed wait times=অপেক্ষার সময় পর্যবেক্ষণ করা হয়েছে
 Observed waits may overlap=পর্যবেক্ষণ করা অপেক্ষা ওভারল্যাপ হতে পারে
+Occurrences=ঘটনা
 Off.=বন্ধ
+Oldest first=প্রাচীনতম প্রথম
 On completion=সমাপ্তির উপর
 On completion and at each increment pause=শেষ হলে এবং প্রতিটি বিরতিতে
 Only able to start a Read-Check as no parity drive present=প্যারিটি ড্রাইভ উপস্থিত না থাকায় শুধুমাত্র রিড-চেক শুরু করতে সক্ষম
 Only able to start a Read-Check due to number of disabled drives=অক্ষম ড্রাইভের সংখ্যার কারণে শুধুমাত্র একটি রিড-চেক শুরু করতে সক্ষম
+Only recent entries are shown=শুধুমাত্র সাম্প্রতিক এন্ট্রি দেখানো হয়
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=শুধুমাত্র রেকর্ড করা বিবরণ দেখানো হয়. বর্তমান সময়সূচী আমাদের বলতে পারে না কিভাবে আগের অপারেশন শুরু হয়েছিল।
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=শুধুমাত্র বর্তমান সিস্টেম লগ অনুসন্ধান করা হয়. একটি রিবুট বা লগ ঘূর্ণন পুরানো এন্ট্রি মুছে ফেলতে পারে। বারবার ত্রুটি আরও তদন্তের পরোয়ানা.
 Open Unraid=খোলা Unraid
 Operation details=অপারেশন বিবরণ
 Operation insights=অপারেশন অন্তর্দৃষ্টি
@@ -230,17 +266,23 @@ PDF attachment=পিডিএফ সংযুক্তি
 PDF technical notes=পিডিএফ প্রযুক্তিগত নোট
 PDF temperatures by drive slot=ড্রাইভ স্লট দ্বারা পিডিএফ তাপমাত্রা
 Parity Check=প্যারিটি চেক
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus লগিং
 Parity Check Tuning Plus status=Parity Check Tuning Plus অবস্থা
 Parity Operation History=প্যারিটি অপারেশন ইতিহাস
 Parity Sync Data Rebuild=প্যারিটি সিঙ্ক/ডেটা রিবিল্ড
+Parity check entries from syslog=syslog থেকে প্যারিটি চেক এন্ট্রি
 Parity check trends=সমতা চেক প্রবণতা
+Parity disk=প্যারিটি ডিস্ক
+Parity disks=প্যারিটি ডিস্ক
 Parity drives=প্যারিটি ড্রাইভ
 Parity-Check=প্যারিটি-চেক
 Parity-Sync=প্যারিটি-সিঙ্ক
 Partial=আংশিক
 Partial check=আংশিক চেক
 Partial check not started=আংশিক চেক শুরু হয়নি
+Partial checks completed=আংশিক চেক সম্পন্ন হয়েছে
+Partial checks with errors=ত্রুটি সহ আংশিক চেক
 Partial parity check %s=আংশিক সমতা পরীক্ষা (%1$s)
 Passed=পাস করেছে
 Password or app password=পাসওয়ার্ড বা অ্যাপ পাসওয়ার্ড
@@ -269,6 +311,7 @@ Plus operation types=প্লাস অপারেশন প্রকার
 Plus stop confirmed=প্লাস স্টপ নিশ্চিত
 Port=বন্দর
 Position=অবস্থান
+Prepare range=পরিসীমা প্রস্তুত করুন
 Preview email and PDF=পূর্বরূপ ইমেল এবং PDF
 Preview ready No email was sent=পূর্বরূপ প্রস্তুত. কোন ইমেইল পাঠানো হয়নি.
 Preview report=পূর্বরূপ প্রতিবেদন
@@ -276,24 +319,35 @@ Preview schedule=পূর্বরূপ সময়সূচী
 Preview support data=সমর্থন তথ্য পূর্বরূপ
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=প্রিভিউ পাঠানো বা সংরক্ষণ না করে বর্তমান বিকল্পগুলি ব্যবহার করে। পাঠানো সংরক্ষিত প্রাপক এবং সর্বশেষ সম্পন্ন অপারেশন ব্যবহার করে।
 Previous=আগের
+Previous Assistant checks=পূর্ববর্তী সহকারী পরীক্ষা করে
 Previous checks=পূর্ববর্তী চেক
+Previous comparable check=পূর্ববর্তী তুলনীয় চেক
 Progress=অগ্রগতি
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=অগ্রগতি পর্যায়ক্রমে নমুনা করা হয়. একটি সংক্ষিপ্ত চেক নমুনার মধ্যে তার লক্ষ্য পাস করতে পারেন. অনুমান তুলনামূলক সম্পন্ন চেক ব্যবহার করে এবং বিরতি এবং বিলম্ব বন্ধ করে।
 Range=পরিসর
+Raw entries=কাঁচা এন্ট্রি
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=সার্ভার, পোর্ট, নিরাপত্তা বা ব্যবহারকারীর নাম পরিবর্তন হলে পাসওয়ার্ডটি পুনরায় লিখুন। প্রমাণীকরণ ছাড়া একটি রিলে জন্য উভয় লগইন ক্ষেত্র খালি ছেড়ে দিন।
 Read Check=চেক পড়ুন
 Read-Check=পড়ুন-চেক করুন
+Ready=প্রস্তুত
 Recent increments=সাম্প্রতিক বৃদ্ধি
 Recipient email=প্রাপকের ইমেল
 Records loaded=রেকর্ড লোড
 Records skipped=রেকর্ড এড়িয়ে গেছে
+Refresh=রিফ্রেশ
 Remaining data=অবশিষ্ট তথ্য
 Remove email settings=ইমেল সেটিংস সরান
 Remove the SMTP configuration and saved password=SMTP কনফিগারেশন এবং সংরক্ষিত পাসওয়ার্ড সরান?
+Repeat range=পুনরাবৃত্তি পরিসীমা
 Repeated temperature pauses were observed Review cooling and the configured limits=বারবার তাপমাত্রায় বিরতি লক্ষ্য করা গেছে। কুলিং এবং কনফিগার করা সীমা পর্যালোচনা করুন।
 Report identification=রিপোর্ট শনাক্তকরণ
 Report options=প্রতিবেদনের বিকল্প
 Report preview=প্রতিবেদনের পূর্বরূপ
+Reported sectors in range=সীমার মধ্যে রিপোর্ট করা সেক্টর
+Request failed Reload the page and try again=অনুরোধ ব্যর্থ হয়েছে. পৃষ্ঠাটি পুনরায় লোড করুন এবং আবার চেষ্টা করুন।
 Requested end sector=অনুরোধ করা শেষ সেক্টর
+Requested size=অনুরোধ করা আকার
+Requested start sector=সেক্টর শুরু করার জন্য অনুরোধ করা হয়েছে
 Requires Unraid 6103 or later=Unraid 6.10.3 বা তার পরে প্রয়োজন
 Reset filters=ফিল্টার রিসেট করুন
 Reset settings to defaults=ডিফল্টে সেটিংস রিসেট করুন
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=সারস
 Resumed=আবার শুরু হয়েছে
 Review the result in Unraid Main and History=ফলাফল পর্যালোচনা করুন Unraid প্রধান এবং ইতিহাস।
 Rows per page=প্রতি পৃষ্ঠায় সারি
+Running · Automatic stop armed=চলমান · স্বয়ংক্রিয় স্টপ সশস্ত্র
 Runtime=রানটাইম
 SMTP authentication failed Check the username and app password=SMTP প্রমাণীকরণ ব্যর্থ হয়েছে৷ ব্যবহারকারীর নাম এবং অ্যাপ পাসওয়ার্ড চেক করুন।
 SMTP server=SMTP সার্ভার
@@ -321,12 +376,17 @@ Saturday=শনিবার
 Save changes before testing=পরীক্ষার আগে পরিবর্তনগুলি সংরক্ষণ করুন।
 Save email settings=ইমেল সেটিংস সংরক্ষণ করুন
 Save email settings before sending a test The PDF attachment is optional=একটি পরীক্ষা পাঠানোর আগে ইমেল সেটিংস সংরক্ষণ করুন. পিডিএফ সংযুক্তি ঐচ্ছিক।
+Saving results=ফলাফল সংরক্ষণ
 Schedule preview unavailable=শিডিউল পূর্বরূপ অনুপলব্ধ
 Scheduled=নির্ধারিত
+Search entries=অনুসন্ধান এন্ট্রি
 Search operations=অপারেশন খুঁজুন
 Sector Numbers=সেক্টর নম্বর
 Sector endpoints must be whole numbers within the disk=সেক্টর এন্ডপয়েন্ট অবশ্যই ডিস্কের মধ্যে পূর্ণ সংখ্যা হতে হবে
 Sectors=সেক্টর
+Select group=গ্রুপ নির্বাচন করুন
+Select visible=দৃশ্যমান নির্বাচন করুন
+Selected sectors=নির্বাচিত সেক্টর
 Send last completed report=শেষ সম্পূর্ণ রিপোর্ট পাঠান
 Send notification=বিজ্ঞপ্তি পাঠান
 Send notifications for Pause or Resume of increments=বৃদ্ধির বিরতি বা পুনরায় শুরু করার জন্য বিজ্ঞপ্তি পাঠান
@@ -360,20 +420,29 @@ Start a correcting parity check=একটি সংশোধন সমতা চ
 Start a non-correcting parity check=একটি অ-সংশোধিত সমতা চেক শুরু করুন
 Start a parity check with scheduled settings=নির্ধারিত সেটিংস সহ একটি সমতা পরীক্ষা শুরু করুন
 Start a partial parity check=একটি আংশিক সমতা পরীক্ষা শুরু করুন
+Start confirmed=শুরু নিশ্চিত
+Start correcting check=চেক সংশোধন শুরু করুন
 Start date=শুরুর তারিখ
+Start partial check=আংশিক চেক শুরু করুন
 Start point for check=চেকের জন্য স্টার্ট পয়েন্ট
 Start the array=অ্যারে শুরু করুন
 Start the array and wait for other array operations to finish=অ্যারে শুরু করুন এবং অন্যান্য অ্যারে অপারেশন শেষ হওয়ার জন্য অপেক্ষা করুন
+Start unconfirmed Check array status before retrying=অনিশ্চিত শুরু করুন। পুনরায় চেষ্টা করার আগে অ্যারের স্থিতি পরীক্ষা করুন।
+Start with a non-correcting check Enable corrections only when you intend to update parity=একটি অ-সংশোধনী চেক দিয়ে শুরু করুন। আপনি যখন সমতা আপডেট করতে চান শুধুমাত্র তখনই সংশোধন সক্ষম করুন৷
 Starting Shutdown=শাটডাউন শুরু হচ্ছে
 Status=স্ট্যাটাস
+Stop failed Plus will retry while ownership is verified=স্টপ ব্যর্থ হয়েছে. মালিকানা যাচাই করা হলে প্লাস আবার চেষ্টা করবে।
+Stop requested Waiting for native confirmation=থামার অনুরোধ করা হলো। নেটিভ নিশ্চিতকরণের জন্য অপেক্ষা করছি।
 Stop the array=অ্যারে বন্ধ করুন
 Successful=সফল
 Summary=সারাংশ
 Sunday=রবিবার
 Syslog and Flash=Syslog এবং Flash
+Syslog is unavailable=Syslog অনুপলব্ধ
 Syslog only=শুধুমাত্র Syslog
 System crashed=সিস্টেম ক্র্যাশ হয়েছে
 TLS verification failed Check the server name, certificate and port=TLS যাচাইকরণ ব্যর্থ হয়েছে৷ সার্ভারের নাম, সার্টিফিকেট এবং পোর্ট চেক করুন।
+Target reached Waiting for the monitor=লক্ষ্যে পৌঁছেছে। মনিটরের জন্য অপেক্ষা করছি।
 Temperature=তাপমাত্রা
 Temperature Pause and Resume=তাপমাত্রা বিরতি এবং পুনরায় শুরু?
 Temperature summary=তাপমাত্রার সারাংশ
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=তাপ সম্পর্কিত বিরতি এবং পুনঃসূচনা সঠিকভাবে কাজ করার জন্য পুনঃসূচনা মান অবশ্যই বিরতি একের চেয়ে বেশি হতে হবে কারণ পছন্দসই তাপমাত্রা গণনা করার সময় উভয়ই ডিস্ক তাপমাত্রা সতর্কতা মান থেকে বিয়োগ করা হয়।
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=Unraid ক্রমবর্ধমান প্যারিটি চেক সেটিংটি অবশ্যই না তে সেট করতে হবে যদি আপনি Parity Check Tuning Plus প্লাগইনটি ইনক্রিমেন্টে অ্যারে অপারেশন চালাতে চান
 The attached PDF contains the technical report=সংযুক্ত পিডিএফে প্রযুক্তিগত প্রতিবেদন রয়েছে।
+The check may continue beyond the requested end before Plus can stop it=প্লাস এটি বন্ধ করার আগে চেক অনুরোধ করা শেষের বাইরে চলতে পারে।
 The end point must be larger than the start=শেষ বিন্দু শুরু থেকে বড় হতে হবে
 The following are also available for testing purposes only=নিম্নলিখিত শুধুমাত্র পরীক্ষার উদ্দেশ্যে উপলব্ধ
 The operation failed Review the native status and Unraid system log=অপারেশন ব্যর্থ হয়েছে। দেশীয় অবস্থা পর্যালোচনা করুন এবং Unraid সিস্টেম লগ।
 The operation finished without reported errors=রিপোর্ট করা ত্রুটি ছাড়াই অপারেশন শেষ হয়েছে।
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=আপনি যে মানটি নির্দিষ্ট করেছেন তা অস্বাভাবিকভাবে বড় বলে মনে হচ্ছে কারণ এটি একটি পরম মান নয় তবে Unraid স্তরে ড্রাইভের তাপমাত্রা সতর্কতা স্তরের জন্য নির্দিষ্ট মানের সাথে আপেক্ষিক
 Thermal pauses=তাপীয় বিরতি
+This check writes parity corrections and may continue past the requested end=এই চেকটি সমতা সংশোধন করে এবং অনুরোধ করা শেষের পরে চলতে পারে।
 This increment has paused The operation is incomplete=বর্তমান ধাপ সাময়িকভাবে থেমেছে। কাজটি এখনও শেষ হয়নি।
 This might affect array integrity=এটি অ্যারের অখণ্ডতাকে প্রভাবিত করতে পারে
 This report is unavailable or changed Reload History and try again=এই রিপোর্ট অনুপলব্ধ বা পরিবর্তিত. ইতিহাস পুনরায় লোড করুন এবং আবার চেষ্টা করুন।
@@ -398,6 +469,7 @@ Thursday=বৃহস্পতিবার
 Tidy shutdown file not present in %s event=পরিপাটি শাটডাউন ফাইল %1$s ইভেন্টে উপস্থিত নেই৷
 Time breakdown=সময়ের বিভাজন
 Trigger=ট্রিগার
+Troubleshooting and help=সমস্যা সমাধান এবং সাহায্য
 Tuesday=মঙ্গলবার
 Unable to save email settings Check the boot device=ইমেল সেটিংস সংরক্ষণ করতে অক্ষম. বুট ডিভাইস চেক করুন।
 Unable to stop array=অ্যারে থামাতে অক্ষম
@@ -414,6 +486,7 @@ Unraid version=Unraid সংস্করণ
 Unrecognized option=অচেনা বিকল্প
 Unsupported format=অসমর্থিত বিন্যাস
 Unusually large value=অস্বাভাবিক বড় মান?
+Up to 32 historical syslog sectors in the requested range=অনুরোধ করা পরিসরে 32টি পর্যন্ত ঐতিহাসিক syslog সেক্টর।
 Update cron table entries=ক্রন টেবিল এন্ট্রি আপডেট করুন
 Updated cron settings are in %s=আপডেট করা ক্রোন সেটিংস %1$s এ রয়েছে
 Usage=ব্যবহার
@@ -431,6 +504,7 @@ Waiting=অপেক্ষা করছে
 Waiting for=অপেক্ষা করছে
 Wednesday=বুধবার
 Weekly=সাপ্তাহিক
+What does a parity error mean=একটি সমতা ত্রুটি মানে কি?
 Write Corrections to Parity=প্যারিটিতে সংশোধন লিখুন
 Write current settings to syslog=syslog এ বর্তমান সেটিংস লিখুন
 Yes.=হ্যাঁ
@@ -448,46 +522,23 @@ Zoom out=জুম আউট করুন
 :end
 
 :parityProblemsPlus_end_plug:
-> আপনি যেখানে চেক শেষ করতে চান তা নির্বাচন করুন। আপনি শেষ বিন্দুটিকে একটি সেক্টর নম্বর হিসাবে বা বৃহত্তম প্যারিটি ডিস্কের আকারের শতাংশ হিসাবে নির্দিষ্ট করতে পারেন।
->
-> অনুশীলনে প্রযুক্তিগত কারণে চেকটি আপনার নির্দিষ্ট পয়েন্টের চেয়ে পরে শেষ হতে পারে যেটি আপনি চেক হিসাবে নির্দিষ্ট করেছেন তা শেষ পয়েন্টে পৌঁছেছে কিনা তা দেখার জন্য মিনিটে একবার করা হয়।
+> শেষ বিন্দু নির্দিষ্ট করতে একটি বড় মান ব্যবহার করুন। অগ্রগতি চেকের মধ্যে এই বিন্দুর বাইরেও অপারেশন চলতে পারে।
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant_** হল **Parity Check Tuning Plus_** প্লাগইনের অংশ।<p/>
-বর্তমান স্ট্যাটাসটি **পরীক্ষামূলক** এবং ভবিষ্যতে এই সহকারীকে সরিয়ে দেওয়া সবসময় সম্ভব)।
-**(উন্নতির জন্য মৌলিক ধারণা এবং ধারণার উপর প্রতিক্রিয়া স্বাগত জানাই)**।<p/>
-ধারণাটি হল যে এই সহকারীকে প্যারিটি চেক বা রিড চেক সমস্যা রিপোর্ট করার পরে ব্যবহার করা যেতে পারে এবং syslog এ যেকোন সমস্যা সেক্টরের বিশদ লগ ইন করে।
-অনেক ক্ষেত্রে এই ধরনের ত্রুটিগুলি প্রকৃত ডিস্কের পরিবর্তে তারের বা পাওয়ার সাপ্লাইয়ের মতো বাহ্যিক কারণগুলির কারণে হতে পারে।<p/>
-এটাও অস্বাভাবিক কিছু নয়, বিশেষ করে **Ryzen/ThreadRipper_** ভিত্তিক সিস্টেমে, যদি RAM ওভারক্লক করা থাকে তাহলে র্যান্ডম প্যারিটি ত্রুটি পাওয়া যায়
-(একটি XMP প্রোফাইল ** হল** একটি ওভারক্লক),
-এবং মাদারবোর্ড/সিপিইউ সংমিশ্রণ সীমা আরোপ করতে পারে যা RAM সমর্থন করতে সক্ষম তার চেয়ে কম।<p/>
-আপনি যদি মনে করেন যে সমস্যাগুলি ঘটার কারণে আপনি সংশোধন করেছেন তাহলে আপনি এই সহকারী ব্যবহার করে একটি সংকীর্ণ পরিসরে একটি আংশিক চেক চালাতে পারেন যে সমস্যাটি এখনও ঘটে কিনা।
-আপনি সমস্যাটি সমাধান করেছেন কিনা বা প্রকৃত ডিস্ক পরীক্ষা করার জন্য একটি ডিস্ক এক্সটেন্ডেড SMART পরীক্ষা চালানোর জন্য এটি একটি সম্পূর্ণ প্যারিটি চেক চালানো বা পড়ার চেক চালানোর চেয়ে অনেক দ্রুত হতে পারে।<p/>
-**গুরুত্বপূর্ণ**: সমস্যাটি সমাধান হয়ে গেছে বলে মনে করলে এই সহকারীকে কখনই সম্পূর্ণ প্যারিটি চেক চালানোর বিকল্প হিসেবে ব্যবহার করা উচিত নয়।
+একটি নির্বাচিত পরিসরে রিপোর্ট করা সমতা ত্রুটিগুলি তদন্ত করুন৷ কারণটি সমাধান করার পরে, একটি সম্পূর্ণ সমতা পরীক্ষা চালান।
 :end
 
 :parityProblemsPlus_sectors_plug:
-> আপনি যখন **Sector Numbers দেখান** অপশনে ক্লিক করবেন তখন একটি ডায়ালগ দেখা যাবে
-> যেটি syslog থেকে এন্ট্রি বের করে যা কোনো সেক্টর দেখায় যার জন্য কোনো সমতা
-> সেক্টর প্রদর্শিত হয় এবং এটি সংশোধন করা হচ্ছে নাকি সমতা ত্রুটি।
+> বর্তমান সিস্টেম লগে সমতা বার্তা পর্যালোচনা করুন। আগের বুট থেকে এন্ট্রি অনুপলব্ধ হতে পারে.
 :end
 
 :parityProblemsPlus_start_plug:
-> আপনি কোথা থেকে চেক শুরু করতে চান তা নির্বাচন করুন।  আপনি একটি সেক্টর নম্বর হিসাবে বা বৃহত্তম প্যারিটি ডিস্কের আকারের শতাংশ হিসাবে স্টার্ট পয়েন্ট নির্দিষ্ট করতে পারেন।
->
-> যখন আপনি *syslog* থেকে সেক্টর নম্বরগুলি বের করেন তখন পরম সেক্টরগুলি নির্দিষ্ট করা বিশেষভাবে কাজে লাগতে পারে যখন মূল প্যারিটি চেক সেই সেক্টরগুলিতে ত্রুটিগুলি রিপোর্ট করে। এই প্লাগইনের একটি ভবিষ্যত সংস্করণে প্লাগইনটিকে *syslog* থেকে স্বয়ংক্রিয়ভাবে এই ধরনের সেক্টরগুলি বের করার জন্য উন্নত করা যেতে পারে এবং আপনাকে একটি ড্রপ ডাউন তালিকা দিতে পারে কিন্তু এই বৈশিষ্ট্যটি এখনও বাস্তবায়িত হয়নি।
->
-> অনুশীলনে প্রযুক্তিগত কারণে চেকটি আপনার নির্দিষ্ট করা পয়েন্টের থেকে কিছুটা আগে শুরু হতে পারে, তবে এটি শুধুমাত্র অল্প পরিমাণে হবে।
+> প্রথম সেক্টর বা শতাংশ নির্বাচন করুন। প্রকৃত সূচনা আটটি সেক্টরের নিকটতম মাল্টিপল ডাউন করা হয়।
 :end
 
 :parityProblemsPlus_type_plug:
-> আপনি যেভাবে শুরু এবং শেষ বিন্দু নির্দিষ্ট করতে চান তা নির্বাচন করুন।
->
-> আপনি সম্ভবত পরম সেক্টর নম্বরগুলি ব্যবহার করতে চান যদি এমন কিছু থাকে যা আগে একটি ত্রুটি হিসাবে syslog এ তালিকাভুক্ত করা হয়েছে৷
-> নিখুঁত সেক্টর নম্বর ব্যবহার করা আরও সুনির্দিষ্ট হতে থাকে এবং সংক্ষিপ্ত পরীক্ষার দিকে পরিচালিত করে তবে সেট আপ করার জন্য আরও প্রচেষ্টা হতে পারে।
->
-> বিকল্প শতাংশ ব্যবহার করা হয়. শতাংশ ব্যবহার করার সময় এই প্রতিনিধিত্বকারী সেক্টর সংখ্যাগুলি বৃহত্তম প্যারিটি ডিস্কের শতাংশ হিসাবে গণনা করা হয়।
+> অ্যারের একটি ভগ্নাংশের জন্য সুনির্দিষ্ট লগ অবস্থান বা শতাংশের জন্য সেক্টর ব্যবহার করুন। স্যুইচিং ইউনিট পরিসীমা সংরক্ষণ করে।
 :end
 
 :parity_tuning_plus_allops_plug:

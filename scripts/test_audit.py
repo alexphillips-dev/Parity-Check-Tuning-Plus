@@ -1413,7 +1413,7 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
             "    while not (root/'release-native').exists() and time.monotonic()<deadline: time.sleep(.01)"))
         assistant=self.host.plugin/f'{PLUGIN}.assistant.php'
         source=assistant.read_text()
-        callback='function pctStartPartial(array $cfg) {'
+        callback='function pctStartPartial(array $cfg, $saveSettings = false) {'
         guard="if (getenv('PCT_OTHER_SUBMIT')) touch("+json.dumps(str(self.root/'other-entered'))+");"
         assistant.write_text(source.replace(callback,callback+'\n    '+guard))
         self.configure({'parityProblemPlusStartSector':'8','parityProblemPlusEndSector':'200'})
@@ -1439,6 +1439,8 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
             finally:
                 (self.root/'release-native').touch()
         self.assertEqual(json.loads(self.marker('partial').read_text())['endSector'],400)
+        self.assertIn('parityProblemPlusEndSector="400"', self.host.cfg.read_text())
+        self.assertNotIn('parityProblemPlusEndSector="600"', self.host.cfg.read_text())
         self.native_state(mdResyncPos=220)
         self.host.command('monitor')
         self.assertFalse(self.marker('partial').exists())

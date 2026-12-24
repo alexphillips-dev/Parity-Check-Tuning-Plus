@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.13">
+<!ENTITY version "2026.12.23.14">
 <!ENTITY branch "dev">
-<!ENTITY md5 "95efae3217c3f4c81e5e76d78ec38757">
-<!ENTITY sha256 "384f95521cb2c99b061a590959b5d2ca29fa0fce1c40d693ab1841c6223580ca">
+<!ENTITY md5 "0ae4fef815d064000464c4a847054581">
+<!ENTITY sha256 "b165d6f1020b6f8a08c1d6f0382432205341802391198575d9dca13363da08cd">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,14 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.14
+
+- Preview Assistant ranges, aligned starts, coverage and estimated active time. Confirm parity writes separately for each web request.
+- Search and group logged sectors, then prepare a non-correcting range. Follow verified progress, errors and automatic stop status.
+- Review the last 25 Assistant results, compare matching checks and download technical PDFs. Choose optional Assistant alerts and attachments under Email reports.
+- Block starts during array shutdown. Preserve progress through reporting retries and avoid duplicate stop alerts.
+- Hard-refresh the webGUI after updating. Saved Plus settings are retained.
+
 ### 2026.12.23.13
 
 - Keep verified Assistant bounds through delayed starts and pauses. Preserve accepted percentage settings after reopening.

@@ -7,8 +7,11 @@ const PCT_PARTIAL_SECTOR_FORMAT = '(0|[1-9][0-9]*)';
 const PCT_PARTIAL_PERCENT_FORMAT = '(?=.{1,40}$)(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)';
 const PCT_PARTIAL_SECTOR_ALIGNMENT = 8;
 
+require_once __DIR__ . '/parity.check.tuning.plus.assistant.history.php';
+require_once __DIR__ . '/parity.check.tuning.plus.assistant.syslog.php';
+
 /** Validate submitted values independently of the browser before invoking mdcmd. */
-function pctPartialCheckRange(array $cfg, $totalSectors) {
+function pctPartialCheckRange(array $cfg, $totalSectors, &$requestedStart = null) {
     $totalSectors = (int)$totalSectors;
     if ($totalSectors <= 0) throw new InvalidArgumentException('Array size is not available');
     $type = $cfg['parityProblemPlusType'] ?? '';
@@ -45,6 +48,7 @@ function pctPartialCheckRange(array $cfg, $totalSectors) {
     $correct = $cfg['parityProblemPlusCorrect'] ?? '';
     $correct = is_scalar($correct) ? (string)$correct : '';
     if (!in_array($correct, ['0', '1'], true)) throw new InvalidArgumentException('Choose whether to write corrections');
+    $requestedStart = $start;
     return ['startSector' => $start - ($start % PCT_PARTIAL_SECTOR_ALIGNMENT), 'endSector' => $end, 'correct' => $correct === '1'];
 }
 
@@ -54,6 +58,17 @@ function pctPartialState() {
     foreach (['startSector','endSector'] as $key) {
         if (!is_int($range[$key] ?? null) || $range[$key] < 0) return false;
     }
+    foreach (['lastSector','errors','startedAt'] as $key) {
+        if (isset($range[$key]) && (!is_int($range[$key]) || $range[$key] < 0)) unset($range[$key]);
+    }
+    foreach (['stopAccepted','stopFailed','stopAlerted'] as $key) {
+        if (isset($range[$key]) && !is_bool($range[$key])) unset($range[$key]);
+    }
+    // Optional report data must never invalidate ownership or block finalization.
+    if (isset($range['monitor']) && (!is_int($range['monitor']) || $range['monitor'] < 1 || $range['monitor'] > 59)) unset($range['monitor']);
+    if (isset($range['version']) && !pctValidatedVersion($range['version'])) unset($range['version']);
+    if (isset($range['sectors']) && !pctAssistantSectorList($range)) unset($range['sectors']);
+    if (isset($range['lastSector']) && is_int($range['size'] ?? null) && $range['lastSector'] > $range['size'] * 2) unset($range['lastSector']);
     return $range['startSector'] % PCT_PARTIAL_SECTOR_ALIGNMENT === 0 && $range['endSector'] > $range['startSector'] ? $range : false;
 }
 
@@ -61,7 +76,7 @@ function pctCanStartPartial() {
     global $parityTuningPlusStarted, $parityTuningPlusActive, $parityTuningPlusNoParity, $parityTuningPlusSize, $var;
     return $parityTuningPlusStarted && !$parityTuningPlusActive && (int)$var['mdResync'] === 0 && !$parityTuningPlusNoParity
         && $parityTuningPlusSize > 0 && $parityTuningPlusSize <= intdiv(PHP_INT_MAX, 2)
-        && !is_file(PARITY_TUNING_PLUS_RESTART_FILE);
+        && !is_file(PARITY_TUNING_PLUS_RESTART_FILE) && !is_file(PARITY_TUNING_PLUS_STOPPING_FILE);
 }
 
 function pctWritePartialState(array $range) {
@@ -103,6 +118,7 @@ function pctPartialTerminal(array $range, array $var) {
 }
 
 function pctPartialNotStarted() {
+    pctQueueAssistantMail(['outcome'=>'notStarted']);
     sendNotification(pctT('Partial check not started'), pctT('Start the array and wait for other array operations to finish'), 'warning');
 }
 
@@ -112,23 +128,29 @@ function pctDiscardStoppedPartial() {
         $state = @parse_ini_file(PARITY_TUNING_PLUS_EMHTTP_VAR_FILE, false, INI_SCANNER_RAW);
         if (($state['mdState'] ?? null) !== 'STOPPED') return false;
         $range = pctPartialState();
-        if ($range && isset($range['kernelStart'])) pctStorePartialResult($range, 'interrupted', false);
+        if ($range && isset($range['kernelStart']) && !pctStorePartialResult($range, 'interrupted', false)) return false;
         return parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_PARTIAL_FILE);
     }, true);
 }
 
 // Internal mdcmd callbacks skip partial.lock because they run inside the native command.
-function pctStartPartial(array $cfg) {
-    return pctWithStateLock(PARITY_TUNING_PLUS_FILE_PREFIX . 'partial.lock', static function () use ($cfg) {
+function pctStartPartial(array $cfg, $saveSettings = false) {
+    return pctWithStateLock(PARITY_TUNING_PLUS_FILE_PREFIX . 'partial.lock', static function () use ($cfg, $saveSettings) {
         global $parityTuningPlusSize, $var;
         loadVars();
-        if (!pctCanStartPartial() || parityTuningPlusPartial()) {
+        pctReadPartialResult($historyAvailable);
+        if (!$historyAvailable || !pctCanStartPartial() || parityTuningPlusPartial()
+            || ($saveSettings && array_key_exists('expectedSectors', $cfg)
+                && !in_array($cfg['expectedSectors'], [$parityTuningPlusSize * 2, (string)($parityTuningPlusSize * 2)], true))) {
             pctPartialNotStarted();
             return false;
         }
         try {
-            $range = pctPartialCheckRange($cfg, $parityTuningPlusSize * 2);
+            $range = pctPartialCheckRange($cfg, $parityTuningPlusSize * 2, $requestedStart);
+            $range['requestedStart'] = $requestedStart;
+            $range['size'] = $parityTuningPlusSize;
         } catch (InvalidArgumentException $error) {
+            pctQueueAssistantMail(['outcome'=>'notStarted']);
             sendNotification(pctT('Partial check not started'), pctT($error->getMessage()), 'warning');
             return false;
         }
@@ -139,7 +161,9 @@ function pctStartPartial(array $cfg) {
                 return false;
             }
         }
-        $range['size'] = $parityTuningPlusSize;
+        $range['sectors'] = pctAssistantSectors($range);
+        $range['monitor'] = (int)$GLOBALS['parityTuningPlusCfg']['parityTuningPlusMonitorPartial'];
+        $range['version'] = pctValidatedVersion($GLOBALS['parityTuningPlusUnraidVersion']);
         $range['issuedAt'] = time();
         $range['previousStart'] = (int)$var['sbSynced2'] > 0 ? (int)$var['sbSynced'] : 0;
         if (!pctWritePartialState($range) || !updateCronEntries()) {
@@ -168,7 +192,9 @@ function pctStartPartial(array $cfg) {
             && (int)$native['sbSynced'] > $range['previousStart']
             && pctPartialNativeMatches($range, $native)) {
             $range['observedStart'] = (int)$native['sbSynced'];
+            $range['startedAt'] = $range['observedStart'];
             $range['action'] = $native['mdResyncAction'];
+            if ($saveSettings) $range['preferences'] = pctAssistantPreferences($cfg);
             if (!pctWritePartialState($range)) return false;
         }
         loadVars();
@@ -185,12 +211,9 @@ function pctConfirmPartialStart(array $range) {
     if ($matchingStart) {
         // emhttp may first publish this driver receipt after a pause or even after termination.
         $range['kernelStart'] = $range['observedStart'];
-        if (pctPartialTerminal($range, $var)) {
-            $range['action'] = $range['action'] ?? $var['mdResyncAction'];
-            return pctFinishPartial($range);
-        }
+        $terminal = pctPartialTerminal($range, $var);
         // A contradictory snapshot of this exact start must not arm a full-check shutdown.
-        if (!pctPartialNativeMatches($range, $var)) return false;
+        if (!$terminal && !pctPartialNativeMatches($range, $var)) return false;
     } elseif (!$parityTuningPlusActive && time() - $range['issuedAt'] < 30) {
         return false;
     } else {
@@ -200,14 +223,19 @@ function pctConfirmPartialStart(array $range) {
         pctPartialNotStarted();
         return false;
     }
-    $range['action'] = $var['mdResyncAction'];
-    $range['lastSector'] = (int)$var['mdResyncPos'] * 2;
-    if ((int)$var['mdResync'] === 0) {
+    $range['action'] = $range['action'] ?? $var['mdResyncAction'];
+    $range = pctPartialObservation($range, $var);
+    if (!$terminal && (int)$var['mdResync'] === 0) {
         $range['pausedAt'] = (int)$var['sbSynced2'];
         $range['pausedPosition'] = (int)$var['mdResyncPos'];
     }
-    unset($range['issuedAt'], $range['previousStart'], $range['observedStart']);
+    $preferences = $range['preferences'] ?? null;
+    unset($range['issuedAt'], $range['previousStart'], $range['observedStart'], $range['preferences']);
     if (!pctWritePartialState($range)) return false;
+    if (is_array($preferences) && !pctSaveAssistantSettings($preferences, $range)) {
+        parityTuningPlusLogger('Assistant check confirmed but preferences could not be saved');
+    }
+    if ($terminal) return pctFinishPartial($range);
     pctSetOperationTrigger('PARTIAL');
     parityTuningPlusProgressWrite('PARTIAL', PARITY_TUNING_PLUS_PROGRESS_FILE, $var);
     $mode = $range['correct'] ? pctT('Correcting') : pctT('Non-Correcting');
@@ -269,7 +297,8 @@ function pctMonitorPartial($resumeDispatch = null, $newCheckDispatch = null) {
         if ($range && pctPartialTerminal($range, $var)) return pctFinishPartial($range);
         if ($range && isset($range['kernelStart']) && $parityTuningPlusActive && pctPartialNativeMatches($range, $var)) {
             if (pctPartialMatchesIdentity($range, $var) && (int)$var['mdResync'] === 0) {
-                $paused = ['pausedAt'=>(int)$var['sbSynced2'], 'pausedPosition'=>(int)$var['mdResyncPos']] + $range;
+                $paused = ['pausedAt'=>(int)$var['sbSynced2'], 'pausedPosition'=>(int)$var['mdResyncPos']]
+                    + pctPartialObservation($range, $var);
                 if ($paused !== $range) pctWritePartialState($paused);
                 return false;
             }
@@ -277,7 +306,8 @@ function pctMonitorPartial($resumeDispatch = null, $newCheckDispatch = null) {
                 $resumed = $resumeDispatch ? pctRebindPartial($range, $resumeDispatch) : false;
                 // Hold an ambiguous continuation without stopping it or claiming a full check.
                 if (!$resumed) {
-                    if (!isset($range['pausedAt'])) pctWritePartialState(['pausedAt'=>0] + $range);
+                    if (!isset($range['pausedAt'])) $range['pausedAt'] = 0;
+                    pctAlertPartialStop($range);
                     return false;
                 }
                 $range = $resumed;
@@ -287,7 +317,9 @@ function pctMonitorPartial($resumeDispatch = null, $newCheckDispatch = null) {
         if (!$range || !pctPartialMatchesIdentity($range, $var)
             || ($parityTuningPlusActive && !pctPartialNativeMatches($range, $var))) {
             if (!parityTuningPlusProgressSave(true)) return false;
-            if ($range && isset($range['pausedAt'])) pctStorePartialResult($range, 'interrupted', false);
+            // Keep the marker for retry only when it cannot obscure a replacement operation.
+            if ($range && isset($range['kernelStart']) && !pctStorePartialResult($range, 'interrupted', false)
+                && !$parityTuningPlusActive) return false;
             parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_PARTIAL_FILE);
             updateCronEntries();
             return false;
@@ -296,42 +328,88 @@ function pctMonitorPartial($resumeDispatch = null, $newCheckDispatch = null) {
     });
 }
 
+// Only called on verified observations of this operation. Never sum cumulative counters.
+function pctPartialObservation(array $range, array $var) {
+    foreach (['lastSector', 'errors'] as $key) {
+        if (!is_int($range[$key] ?? null) || $range[$key] < 0) unset($range[$key]);
+    }
+    if ((int)$var['mdResyncPos'] > 0) {
+        $range['lastSector'] = max((int)$var['mdResyncPos'] * 2, $range['lastSector'] ?? 0);
+    }
+    // A stale finish from an earlier run can carry that run's error count.
+    if ((int)$var['sbSynced2'] === 0 || (int)$var['sbSynced2'] >= (int)$var['sbSynced']) {
+        $range['errors'] = max((int)$var['sbSyncErrs'], $range['errors'] ?? 0);
+    }
+    return $range;
+}
+
+function pctCheckpointPartial(array $snapshot) {
+    pctWithStateLock(PARITY_TUNING_PLUS_FILE_PREFIX . 'partial.lock', static function () use ($snapshot) {
+        $range = pctPartialOwner($snapshot);
+        if (!$range) return;
+        $updated = pctPartialObservation($range, $snapshot);
+        if ($updated !== $range) pctWritePartialState($updated);
+    });
+}
+
 // The caller holds partial.lock and has confirmed the same native operation.
 function pctCheckPartialBound(array $range) {
     global $var, $parityTuningPlusStateValid, $parityTuningPlusActive;
     if (!$parityTuningPlusActive || pctPartialState() !== $range) return false;
     $position = (int)$var['mdResyncPos'] * 2;
-    if ($position > ($range['lastSector'] ?? -1)) {
-        $updated = $range;
-        $updated['lastSector'] = $position;
-        if (pctWritePartialState($updated)) $range = $updated;
-    }
+    $updated = pctPartialObservation($range, $var);
+    if ($updated !== $range && pctWritePartialState($updated)) $range = $updated;
     if ($position < $range['endSector']) return false;
 
     exec(pctMdCommand('nocheck', $var), $output, $status);
     if ($status === 0) {
         $range['lastSector'] = max($position, $range['lastSector'] ?? 0);
         $range['stopAccepted'] = true;
+        unset($range['stopFailed']);
         pctWritePartialState($range);
+    } elseif (empty($range['stopFailed'])) {
+        $range['stopFailed'] = true;
+        if (!empty($range['stopAlerted'])) pctWritePartialState($range);
+        else pctAlertPartialStop($range);
     }
     loadVars(3);
-    if (!$parityTuningPlusStateValid || !pctPartialTerminal($range, $var)) return false;
+    if (!$parityTuningPlusStateValid || !pctPartialTerminal($range, $var)) {
+        if ($status === 0) pctAlertPartialStop($range);
+        return false;
+    }
     return pctFinishPartial($range);
+}
+
+// Alert once per observed incident. Keep retrying only under verified ownership.
+function pctAlertPartialStop(array $range) {
+    if (!empty($range['stopAlerted'])) return;
+    $range['stopAlerted'] = true;
+    if (pctWritePartialState($range)) pctQueueAssistantMail(['outcome'=>'stopUnconfirmed'] + $range);
 }
 
 function pctFinishPartial(array $range) {
     global $var;
     $status = (int)$var['sbSyncExit'];
-    $errors = (int)$var['sbSyncErrs'];
+    // A deferred History write may be retried after the native error counter resets.
+    $updated = pctPartialObservation($range, $var);
+    if ($updated !== $range) pctWritePartialState($updated);
+    $range = $updated;
+    $errors = $range['errors'];
     $mode = $range['correct'] ? pctT('Correcting') : pctT('Non-Correcting');
     $complete = $status === 0 || ($status === -4 && !empty($range['stopAccepted']));
     // Native History may be appended after this callback. Keep the raw log untouched.
     $finish = (int)$var['sbSynced2'];
     if (!empty($range['action']) && !pctStoreHistoryAnnotation('partial:' . $finish . '|' . $range['action'],
         ['partial' => true, 'size' => $range['size']])) return false;
-    if (parityTuningPlusProgressWrite('PARTIAL STOP') === false || !parityTuningPlusProgressSave()) return false;
-    pctStorePartialResult($range, $complete ? 'finished' : ($status === -4 ? 'canceled' : 'error'),
-        !empty($range['stopAccepted']), $errors);
+    // A retry after an archive write failure must preserve the full saved journal.
+    $tail = explode('|', (string)pctLastProgressLine(PARITY_TUNING_PLUS_PROGRESS_SAVE));
+    if (is_file(PARITY_TUNING_PLUS_PROGRESS_FILE) || $tail[0] !== 'PARTIAL STOP'
+        || (int)($tail[3] ?? 0) !== $range['kernelStart'] || (int)($tail[4] ?? 0) !== $finish) {
+        if (parityTuningPlusProgressWrite('PARTIAL STOP', PARITY_TUNING_PLUS_PROGRESS_FILE, $var) === false
+            || !parityTuningPlusProgressSave()) return false;
+    }
+    if (!pctStorePartialResult($range, $complete ? 'finished' : ($status === -4 ? 'canceled' : 'error'),
+        !empty($range['stopAccepted']), $finish)) return false;
     $subject = $complete ? sprintf(pctT('Completed partial check (%s)'), $mode)
                          : ($status === -4 ? pctT('canceled') : pctT('exit code') . ' ' . $status);
     sendNotification($subject, pctPartialRangeText($range) . ' ' . pctT('Errors') . ' ' . $errors,
@@ -341,27 +419,44 @@ function pctFinishPartial(array $range) {
     return true;
 }
 
-function pctStorePartialResult(array $range, $outcome, $stopped, $errors = null) {
-    $result = [
-        'startSector' => $range['startSector'], 'endSector' => $range['endSector'], 'correct' => $range['correct'],
-        'lastSector' => $range['lastSector'] ?? null, 'outcome' => $outcome, 'stopConfirmed' => (bool)$stopped,
-        'errors' => $errors,
-    ];
-    if (!pctAtomicStateWrite(PARITY_TUNING_PLUS_FILE_PREFIX . 'partial-result', json_encode($result))) {
-        parityTuningPlusLogger('Unable to save the Assistant result');
+function pctPartialResultMetadata(array $result, $archived = false) {
+    $requested = $result['requestedStart'] ?? null;
+    $result['requestedStart'] = is_int($requested) && $requested >= $result['startSector']
+        && $requested - $result['startSector'] < PCT_PARTIAL_SECTOR_ALIGNMENT
+        && $requested < $result['endSector'] ? $requested : null;
+    foreach (['startedAt', 'completedAt'] as $key) {
+        $stamp = $result[$key] ?? null;
+        $result[$key] = is_int($stamp) && $stamp > 0 && ($archived || $stamp <= time()) ? $stamp : null;
     }
+    if ($result['outcome'] === 'interrupted' || $result['completedAt'] <= $result['startedAt']) {
+        $result['completedAt'] = null;
+    }
+    $result['duration'] = isset($result['startedAt'], $result['completedAt'])
+        ? $result['completedAt'] - $result['startedAt'] : null;
+    return $result;
 }
 
-function pctReadPartialResult() {
-    $result = json_decode((string)@file_get_contents(PARITY_TUNING_PLUS_FILE_PREFIX . 'partial-result'), true);
-    if (!is_array($result) || !is_bool($result['correct'] ?? null) || !is_bool($result['stopConfirmed'] ?? null)
-        || !in_array($result['outcome'] ?? null, ['finished', 'canceled', 'error', 'interrupted'], true)) return null;
-    foreach (['startSector', 'endSector', 'lastSector', 'errors'] as $key) {
-        if (!array_key_exists($key, $result)) return null;
-        if (($key === 'lastSector' || $key === 'errors') && $result[$key] === null) continue;
-        if (!is_int($result[$key]) || $result[$key] < 0) return null;
+function pctStorePartialResult(array $range, $outcome, $stopped, $completedAt = null) {
+    $result = pctPartialResultMetadata([
+        'startSector' => $range['startSector'], 'endSector' => $range['endSector'], 'correct' => $range['correct'],
+        'lastSector' => $range['lastSector'] ?? null, 'outcome' => $outcome, 'stopConfirmed' => (bool)$stopped,
+        'errors' => $range['errors'] ?? null, 'requestedStart' => $range['requestedStart'] ?? null,
+        'startedAt' => $range['startedAt'] ?? null, 'completedAt' => $completedAt,
+    ]);
+    $result += ['size'=>$range['size'] ?? null, 'monitor'=>$range['monitor'] ?? null,
+        'sectors'=>$range['sectors'] ?? [], 'version'=>$range['version'] ?? null];
+    $saved = pctAppendAssistantResult($result, $inserted);
+    if (!$saved) {
+        parityTuningPlusLogger('Unable to save the Assistant result');
+        return false;
     }
-    return $result['startSector'] < $result['endSector'] ? $result : null;
+    if ($inserted) pctQueueAssistantMail($saved);
+    return true;
+}
+
+function pctReadPartialResult(&$available = null) {
+    $history = pctAssistantHistory($available);
+    return $history[0] ?? null;
 }
 
 function pctPartialRangeText(array $range) {

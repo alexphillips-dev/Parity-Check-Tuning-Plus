@@ -630,6 +630,83 @@ register_shutdown_function(static function () {
         self.assertEqual(segments[0]['number'],2)
         self.assertAlmostEqual(segments[0]['speed'],500*1024/300/1e6)
 
+    def test_assistant_delivery_is_opt_in_preserves_history_and_limits_log_evidence(self):
+        a = self.a
+        a.configure({'parityTuningPlusShutdown':'1','parityProblemPlusStartSector':'83','parityProblemPlusEndSector':'400'})
+        a.host.write(a.root/'var/log/syslog',''.join(
+            f'private-value kernel: md: recovery thread: P incorrect, sector={sector}\n'
+            for sector in [70, 81, 90, 90, 101, 400]))
+        self.post('save','saved',events='off',partialErrors='1',partialFinished='1',partialPdf='1')
+        a.host.command('partial')
+        a.native_state(mdResyncPos=220,sbSyncErrs=5)
+        a.host.command('monitor')
+        result = json.loads(a.marker('partial-result').read_text())
+        self.assertEqual((result['errors'],result['sectors']), (5,[90,101]))
+        self.assertNotIn('private-value',a.marker('partial-result').read_text())
+        self.assertTrue(result['stopConfirmed'])
+        self.assertFalse(a.marker('partial').exists())
+        self.assertFalse((a.root/'shutdown-calls').exists())
+        self.assertFalse(a.host.history_rows())
+        a.host.command('monitor')
+        self.assertEqual(len(self.server.messages),1)
+        message = self.server.messages[0]
+        self.assertIn('Completed with errors',str(message['Subject']))
+        pdf, = message.iter_attachments()
+        self.assertTrue(pdf.get_filename().startswith('parity-assistant-'))
+        raw = pdf.get_payload(decode=True)
+        self.assertTrue(raw.startswith(b'%PDF-1.4'))
+        for part in [message.get_body(('plain',)),message.get_body(('html',)),pdf]:
+            body = part.get_payload(decode=True)
+            self.assertNotIn(b'private-value',body)
+            self.assertNotIn(self.settings['password'].encode(),body)
+            self.assertNotIn(b'FIXTURE',body)
+        self.assertIn('<table',message.get_body(('html',)).get_content())
+
+    def test_assistant_alerts_are_separate_and_stop_retry_is_deduplicated(self):
+        a = self.a
+        self.post('save','saved',events='off',partialStop='1',partialFailed='1',partialInterrupted='1')
+        a.configure({'parityProblemPlusStartSector':'80','parityProblemPlusEndSector':'400'})
+        a.host.command('partial')
+        a.host.command('partial',expected_status=1)
+        self.assertEqual(len(self.server.messages),1)
+        self.assertIn('not started',str(self.server.messages[0]['Subject']))
+        native=a.root/'usr/local/sbin/mdcmd'
+        original=native.read_text()
+        native.write_text('#!/bin/sh\nexit 1\n')
+        a.native_state(mdResyncPos=201)
+        for _ in range(2):
+            a.host.command('monitor')
+        self.assertEqual(len(self.server.messages),2)
+        self.assertIn('stop unconfirmed',str(self.server.messages[-1]['Subject']))
+        native.write_text(original)
+        a.host.command('cancel')
+        self.assertEqual(len(self.server.messages),3)
+        self.assertIn('Canceled',str(self.server.messages[-1]['Subject']))
+        for message in self.server.messages:
+            self.assertFalse(list(message.iter_attachments()))
+
+
+    def test_accepted_stop_without_confirmation_alerts_only_once(self):
+        a = self.a
+        self.post('save','saved',events='off',partialStop='1')
+        a.configure({'parityProblemPlusStartSector':'80','parityProblemPlusEndSector':'400'})
+        a.host.command('partial')
+        native=a.root/'usr/local/sbin/mdcmd'
+        original=native.read_text()
+        a.native_state(mdResyncPos=201)
+        for status in (0,0,1,1):
+            native.write_text(f'#!/bin/sh\nexit {status}\n')
+            a.host.command('monitor')
+            marker=json.loads(a.marker('partial').read_text())
+            self.assertTrue(marker['stopAlerted'])
+            self.assertEqual(marker.get('stopFailed',False),bool(status))
+            self.assertEqual(len(self.server.messages),1)
+        self.assertIn('stop unconfirmed',str(self.server.messages[0]['Subject']))
+        native.write_text(original)
+        a.host.command('monitor')
+        self.assertFalse(a.marker('partial').exists())
+        self.assertEqual(len(self.server.messages),1)
+
     def test_settings_storage_csrf_and_secret_isolation(self):
         a = self.a
         file = a.marker('smtp.json')

@@ -13,14 +13,18 @@
  outside active period so needs pausing=... uden for aktiv periode, så det er nødvendigt at holde pause
  using =... bruger
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=En crontab-indgang skal have 5 mellemrumsadskilte værdier, der definerer minutter, time, dag i måneden, måned, ugedag.  Klik på crontab-linket for at få flere detaljer om gyldige formater.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Et mismatch alene kan ikke identificere en defekt disk. Tjek kabler, strøm, hukommelsesstabilitet og disksundhed.
 Action=Handling
 Active=Aktiv
+After addressing the cause, run a full parity check to verify the array=Efter at have rettet årsagen, skal du køre en fuld paritetskontrol for at bekræfte arrayet.
 Aligned start sector=Afstemt startsektor
 All=Alle
 All sizes=Alle størrelser
 Analyze results from an array operation=Analyser resultater fra en array-operation
+Another array operation is running=En anden array-handling kører
 Appears to be a %s array operation=Ser ud til at være en %1$s array-operation
 Apply=Ansøg
+Array coverage=Array dækning
 Array has just been started=Array er lige startet
 Array is being started=Array er ved at blive startet
 Array must be started to use this assistant=Array skal startes for at bruge denne assistent
@@ -31,34 +35,45 @@ Array operation restarted=Array-drift genstartet
 Array operation will not be restarted=Array-drift vil ikke blive genstartet
 Array shutdown=Array lukning
 Array size is not available=Array-størrelse er ikke tilgængelig
+Array state unavailable=Array-tilstand er ikke tilgængelig
+Array status=Array status
 Array stopping=Array stopper
 Array stopping while %s was in progress %s=Array stopper, mens %1$s var i gang %2$s
 Array stopping Restart will be attempted on next array start=Array-stop: Genstart vil blive forsøgt ved næste array-start
 Ascending=Stigende
+Assistant email events are independent of regular reports All are off by default=Assistent-e-mailbegivenheder er uafhængige af regelmæssige rapporter. Alle er slået fra som standard.
+Assistant history is unavailable=Assistent-historikken er ikke tilgængelig
 At each increment pause=Ved hver pause
+Attach Assistant PDF=Vedhæft Assistant PDF
 Automatic=Automatisk
 Automatic parity check pause not configured=Pause for automatisk paritetskontrol er ikke konfigureret
+Automatic stop unconfirmed=Automatisk stop ubekræftet
+Automatic stop unconfirmed Check the operation on Main=Automatisk stop ubekræftet. Kontroller driften på Main.
 Average Speed=Gennemsnitshastighed
 Average increments=Gennemsnitlige stigninger
 Average parity check speed=Gennemsnitlig paritetskontrolhastighed
 Average runtime=Gennemsnitlig køretid
+Awaiting operation confirmation=Afventer operationsbekræftelse
 Background activity %s=Baggrundsaktivitet: %1$s
 Basic=Grundlæggende
 Before you can set this option to Yes you must first have enabled system notifications=Før du kan indstille denne indstilling til Ja, skal du først have aktiveret systemmeddelelser.
+Cancel=Annuller
 Cancel a running parity check=Annuller en løbende paritetskontrol
 Cancel request=Annuller anmodning
 Canceled=Annulleret
 Canceled Full coverage was not confirmed=Annulleret. Fuld dækning blev ikke bekræftet.
 Chart metric=Diagrammetrik
-Check=Tjek
+Check preview=Tjek forhåndsvisning
 Check running Plus could not initialize tracking=Kontrollen kører. Plus kunne ikke starte overvågningen af forløbet.
 Check start unconfirmed Verify array status before retrying=Kontrollens start blev ikke bekræftet. Tjek arrayets status, før du prøver igen.
 Check the pause in Unraid before resuming manually=Tjek pausen ind Unraid før den genoptages manuelt.
 Check the report options, alias and HTTPS address=Tjek rapportindstillingerne, alias og HTTPS-adresse.
 Check the server, port, email addresses and login details=Tjek server, port, e-mail-adresser og loginoplysninger.
-Choose a start point and a larger end point within the disk=Vælg et startpunkt og et større slutpunkt på disken
+Checkable capacity=Kontrollerbar kapacitet
 Choose sectors or percentages=Vælg sektorer eller procenter
 Choose whether to write corrections=Vælg om du vil skrive rettelser
+Clear Assistant history=Ryd assistenthistorik
+Clear selection=Ryd markering
 Click to show Array Operations history=Klik for at vise Array Operations-historikken
 Click to show Parity check entries from syslog=Klik for at vise paritetskontrolposter fra syslog
 Close=Luk
@@ -71,6 +86,9 @@ Completed with errors=Fuldført med fejl
 Configuration=Konfiguration
 Configured=Konfigureret
 Connection security=Forbindelsessikkerhed
+Copied=Kopieret
+Copy sector=Kopier sektor
+Corrected=Rettet
 Correcting=Retter
 Correction mode=Korrektionstilstand
 Current restrictions=Nuværende restriktioner
@@ -84,6 +102,9 @@ Date=Dato
 Debug=Debug
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Debug-tilstand er beregnet til at give brugerne en fornemmelse af, hvornår plugin'et er aktivt. Fejlretningstilstand kan generere hyppige yderligere logposter i syslog-filen, så lad ikke fejlfindingstilstand være aktiv, hvis du ikke er interesseret i disse oplysninger.
 Defaults=Standarder
+Delete all saved Assistant results=Vil du slette alle gemte Assistent-resultater?
+Delete result=Slet resultat
+Delete this Assistant result=Vil du slette dette Assistent-resultat?
 Descending=Faldende
 Detailed=Detaljeret
 Detected a change to the disk configuration=Registrerede en ændring af diskkonfigurationen
@@ -121,6 +142,7 @@ Error=Fejl
 Error in custom entry=Fejl i tilpasset indtastning
 Errors=Fejl
 Errors were reported Review disk health and the operation history=Der blev rapporteret fejl. Gennemgå diskens tilstand og driftshistorikken.
+Estimated active time=Estimeret aktiv tid
 Estimated active time left=Estimeret aktiv tid tilbage
 Estimated finish if uninterrupted=Estimeret finish, hvis uafbrudt
 Estimated windows left=Anslåede vinduer tilbage
@@ -136,10 +158,12 @@ Flash only=Kun flash
 Following drives overheated=Følgende drev er overophedet
 Friday=fredag
 High disk temperatures can shutdown server=Høje disktemperaturer kan lukke serveren
+Historical speed=Historisk hastighed
 History=Historie
 Inactive time=Inaktiv tid
 Incompatible options=Inkompatible muligheder
 Inconsisten state information - Restart requested but no progress file=Inkonsistente tilstandsoplysninger - Genstart anmodet om, men ingen statusfil
+Incorrect=Forkert
 Increment details=Forøg detaljer
 Increment frequency=Forøg frekvensen
 Increment pause time=Øg pausetiden
@@ -148,6 +172,7 @@ Increment resume time=Øg genoptagelsestiden
 Increment window=Forøg vinduet
 Increments=Inkrementer
 Interrupted=Afbrudt
+Interrupted or canceled checks=Afbrudte eller annullerede checks
 Invalid check range=Ugyldigt kontrolområde
 Invalid schedule=Ugyldig tidsplan
 Invalid timestamp=Ugyldigt tidsstempel
@@ -170,18 +195,22 @@ Manual=Manual
 Manual pause=Manuel pause
 Manually paused=Manuelt sat på pause
 Manually resumed=Manuelt genoptaget
+Margin on each side=Margin på hver side
 Mark Unraid version changes=Markér ændringer i Unraid-versionen
 Measurements=Målinger
 Median speed=Medianhastighed
 Method used to specify start and stop points=Metode, der bruges til at angive start- og stoppunkter
 Missing readings=Manglende aflæsninger
 Monday=mandag
+Monitor interval=Overvåg interval
 Multiple increments=Flere trin
 Native array state unavailable=Native array-tilstand er ikke tilgængelig
 Native check command failed=Native check-kommando mislykkedes
 Native command did not reach the requested state=Native kommando nåede ikke den anmodede tilstand
 Native start accepted, awaiting confirmation=Native start accepteret, afventer bekræftelse
 Native status=Indfødt status
+Nearby sectors up to 128 MiB apart are grouped together=Nærliggende sektorer med op til 128 MiB fra hinanden er grupperet sammen.
+Newest first=Nyeste først
 Next=Næste
 Next eligible window=Næste kvalificerede vindue
 Next scheduled window=Næste planlagte vindue
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=Ingen sammenlignelige kontroller
 No confirmed Plus stop=Intet bekræftet Plus-stop
 No matching history rows=Ingen matchende historikrækker
+No matching sectors=Ingen matchende sektorer
 No parity check entries found in syslog=Ingen paritetskontrolposter fundet i syslog
 No parity check history present=Ingen paritetskontrolhistorik til stede
 No parity present, so no automatic parity check=Ingen paritet til stede, så ingen automatisk paritetskontrol
 No restart information present=Ingen genstartsinformation til stede
+No saved Assistant checks=Ingen gemte Assistent-tjek
 No upcoming schedule edges=Ingen kommende tidsplankanter
 Non-Correcting=Ikke korrigerende
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Ikke-korrigerende kontrol. Gennemgå diskens tilstand og paritetshistorik, før du beslutter dig for et korrigerende tjek.
@@ -208,14 +239,19 @@ Not allowed as %s already running=Ikke tilladt, da %1$s allerede kører
 Not automatic check %s=Ikke automatisk kontrol (%1$s)
 Not recorded=Ikke registreret
 Notifications not enabled=Notifikationer er ikke aktiveret
+Observed coverage=Observeret dækning
 Observed wait times=Observerede ventetider
 Observed waits may overlap=Observerede ventetider kan overlappe hinanden
+Occurrences=Hændelser
 Off.=Fra
+Oldest first=Ældste først
 On completion=Ved færdiggørelse
 On completion and at each increment pause=Ved afslutning og ved hver pause
 Only able to start a Read-Check as no parity drive present=Kun i stand til at starte et Read-Check, da der ikke er et paritetsdrev til stede
 Only able to start a Read-Check due to number of disabled drives=Kun i stand til at starte et læsetjek på grund af antallet af deaktiverede drev
+Only recent entries are shown=Kun seneste poster vises
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Kun registrerede detaljer vises. Den aktuelle tidsplan kan ikke fortælle os, hvordan en tidligere operation startede.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Der søges kun i den aktuelle systemlog. En genstart eller logrotation kan fjerne ældre poster. Gentagne fejl kræver yderligere undersøgelse.
 Open Unraid=Åbn Unraid
 Operation details=Handlingsdetaljer
 Operation insights=Driftsindsigt
@@ -230,17 +266,23 @@ PDF attachment=PDF vedhæftet fil
 PDF technical notes=Tekniske noter i pdf
 PDF temperatures by drive slot=PDF-temperaturer efter drevslot
 Parity Check=Paritetskontrol
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus logning
 Parity Check Tuning Plus status=Parity Check Tuning Plus status
 Parity Operation History=Paritetsdriftshistorie
 Parity Sync Data Rebuild=Paritetssynkronisering / Datagenopbygning
+Parity check entries from syslog=Paritetskontrolposter fra syslog
 Parity check trends=Paritetstjek-tendenser
+Parity disk=Paritetsdisk
+Parity disks=Paritetsdiske
 Parity drives=Paritetsdrev
 Parity-Check=Paritetskontrol
 Parity-Sync=Paritet-synkronisering
 Partial=Delvis
 Partial check=Delvis kontrol
 Partial check not started=Delvis kontrol ikke startet
+Partial checks completed=Delvis kontrol gennemført
+Partial checks with errors=Delvis kontrol med fejl
 Partial parity check %s=Delvis paritetskontrol (%1$s)
 Passed=Bestået
 Password or app password=Adgangskode eller app-adgangskode
@@ -269,6 +311,7 @@ Plus operation types=Plus operationstyper
 Plus stop confirmed=Plus stop bekræftet
 Port=Havn
 Position=Stilling
+Prepare range=Forbered rækkevidde
 Preview email and PDF=Forhåndsvisning af e-mail og PDF
 Preview ready No email was sent=Forhåndsvisning klar. Der blev ikke sendt nogen e-mail.
 Preview report=Forhåndsvisning af rapport
@@ -276,24 +319,35 @@ Preview schedule=Forhåndsvisning af tidsplan
 Preview support data=Forhåndsvisning af supportdata
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Forhåndsvisning bruger de aktuelle muligheder uden at sende eller gemme. Afsendelse bruger den gemte modtager og senest gennemførte handling.
 Previous=Forrige
+Previous Assistant checks=Tidligere assistent-tjek
 Previous checks=Tidligere kontrol
+Previous comparable check=Tidligere sammenlignelig kontrol
 Progress=Fremskridt
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Der tages jævnligt stikprøver af fremskridt. En kort kontrol kan passere sit mål mellem prøverne. Estimatet bruger sammenlignelige gennemførte kontroller og udelukker pauser og stopforsinkelser.
 Range=Rækkevidde
+Raw entries=Rå poster
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Indtast adgangskoden igen, hvis serveren, porten, sikkerheden eller brugernavnet ændres. Lad begge login-felter være tomme for et relæ uden godkendelse.
 Read Check=Læs Check
 Read-Check=Læs-tjek
+Ready=Klar
 Recent increments=Seneste stigninger
 Recipient email=Modtager e-mail
 Records loaded=Optegnelser indlæst
 Records skipped=Rekorder sprunget over
+Refresh=Opdater
 Remaining data=Resterende data
 Remove email settings=Fjern e-mail-indstillinger
 Remove the SMTP configuration and saved password=Vil du fjerne SMTP-konfigurationen og den gemte adgangskode?
+Repeat range=Gentag rækkevidde
 Repeated temperature pauses were observed Review cooling and the configured limits=Gentagne temperaturpauser blev observeret. Gennemgå køling og de konfigurerede grænser.
 Report identification=Rapport identifikation
 Report options=Indberetningsmuligheder
 Report preview=Forhåndsvisning af rapport
+Reported sectors in range=Rapporterede sektorer inden for rækkevidde
+Request failed Reload the page and try again=Anmodningen mislykkedes. Genindlæs siden, og prøv igen.
 Requested end sector=Anmodet slutsektor
+Requested size=Ønsket størrelse
+Requested start sector=Anmodet startsektor
 Requires Unraid 6103 or later=Kræver Unraid 6.10.3 eller nyere
 Reset filters=Nulstil filtre
 Reset settings to defaults=Nulstil indstillingerne til standardindstillingerne
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=Genoptag afh
 Resumed=Genoptaget
 Review the result in Unraid Main and History=Gennemgå resultatet i Unraid Hoved og Historie.
 Rows per page=Rækker pr. side
+Running · Automatic stop armed=Kører · Automatisk stop tilkoblet
 Runtime=Runtime
 SMTP authentication failed Check the username and app password=SMTP-godkendelse mislykkedes. Tjek brugernavnet og app-adgangskoden.
 SMTP server=SMTP-server
@@ -321,12 +376,17 @@ Saturday=lørdag
 Save changes before testing=Gem ændringer før test.
 Save email settings=Gem e-mail-indstillinger
 Save email settings before sending a test The PDF attachment is optional=Gem e-mail-indstillinger, før du sender en test. PDF-vedhæftet fil er valgfrit.
+Saving results=Gemmer resultater
 Schedule preview unavailable=Planlæg forhåndsvisning er ikke tilgængelig
 Scheduled=Planlagt
+Search entries=Søg poster
 Search operations=Søg i handlinger
 Sector Numbers=Sektornumre
 Sector endpoints must be whole numbers within the disk=Sektorendepunkter skal være hele tal på disken
 Sectors=Sektorer
+Select group=Vælg gruppe
+Select visible=Vælg synlig
+Selected sectors=Udvalgte sektorer
 Send last completed report=Send sidste afsluttede rapport
 Send notification=Send besked
 Send notifications for Pause or Resume of increments=Send meddelelser om pause eller genoptagelse af trin
@@ -360,20 +420,29 @@ Start a correcting parity check=Start en korrigerende paritetskontrol
 Start a non-correcting parity check=Start en ikke-korrigerende paritetskontrol
 Start a parity check with scheduled settings=Start et paritetstjek med planlagte indstillinger
 Start a partial parity check=Start en delvis paritetskontrol
+Start confirmed=Start bekræftet
+Start correcting check=Begynd at rette tjek
 Start date=Startdato
+Start partial check=Start delvis kontrol
 Start point for check=Startpunkt for kontrol
 Start the array=Start arrayet
 Start the array and wait for other array operations to finish=Start arrayet, og vent på, at andre array-operationer er færdige
+Start unconfirmed Check array status before retrying=Start ubekræftet. Kontroller array-status, før du prøver igen.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Start med en ikke-korrigerende kontrol. Aktiver kun rettelser, når du har til hensigt at opdatere paritet.
 Starting Shutdown=Starter nedlukning
 Status=Status
+Stop failed Plus will retry while ownership is verified=Stop mislykkedes. Plus vil prøve igen, mens ejerskabet er bekræftet.
+Stop requested Waiting for native confirmation=Stop anmodet. Venter på indfødt bekræftelse.
 Stop the array=Stop arrayet
 Successful=Vellykket
 Summary=Resumé
 Sunday=søndag
 Syslog and Flash=Syslog og Flash
+Syslog is unavailable=Syslog er ikke tilgængelig
 Syslog only=Kun Syslog
 System crashed=System styrtede ned
 TLS verification failed Check the server name, certificate and port=TLS-bekræftelse mislykkedes. Tjek servernavnet, certifikatet og porten.
+Target reached Waiting for the monitor=Mål nået. Venter på monitoren.
 Temperature=Temperatur
 Temperature Pause and Resume=Pause og genoptage temperatur?
 Temperature summary=Temperaturoversigt
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Genoptag-værdien skal være større end Pause-værdien, for at den varmerelaterede Pause og Genoptag fungerer korrekt, da de begge trækkes fra diskens temperaturadvarselsværdi, når den ønskede temperatur beregnes
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=Indstillingen Unraid kumulativ paritetskontrol skal indstilles til Nej, hvis du vil bruge pluginnet Parity Check Tuning Plus til at køre Array-operationer i trin
 The attached PDF contains the technical report=Den vedhæftede PDF indeholder den tekniske rapport.
+The check may continue beyond the requested end before Plus can stop it=Kontrollen kan fortsætte ud over den anmodede ende, før Plus kan stoppe den.
 The end point must be larger than the start=Slutpunktet skal være større end starten
 The following are also available for testing purposes only=Følgende er også kun tilgængelige til testformål
 The operation failed Review the native status and Unraid system log=Handlingen mislykkedes. Gennemgå den oprindelige status og Unraid systemlog.
 The operation finished without reported errors=Operationen blev afsluttet uden rapporterede fejl.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Den værdi, du har angivet, virker usædvanlig stor, da den ikke er en absolut værdi, men er relativ til den værdi, der er angivet for drevets temperaturadvarselsniveau på Unraid-niveauet
 Thermal pauses=Termiske pauser
+This check writes parity corrections and may continue past the requested end=Denne kontrol skriver paritetskorrektioner og kan fortsætte efter den ønskede ende.
 This increment has paused The operation is incomplete=Den aktuelle delkørsel er sat på pause. Handlingen er endnu ikke afsluttet.
 This might affect array integrity=Dette kan påvirke array-integriteten
 This report is unavailable or changed Reload History and try again=Denne rapport er ikke tilgængelig eller ændret. Genindlæs historik, og prøv igen.
@@ -398,6 +469,7 @@ Thursday=torsdag
 Tidy shutdown file not present in %s event=Ryddig nedlukningsfil findes ikke i %1$s begivenhed
 Time breakdown=Tidsfordeling
 Trigger=Udløser
+Troubleshooting and help=Fejlfinding og hjælp
 Tuesday=tirsdag
 Unable to save email settings Check the boot device=E-mail-indstillingerne kunne ikke gemmes. Tjek bootenheden.
 Unable to stop array=Ude af stand til at stoppe array
@@ -414,6 +486,7 @@ Unraid version=Unraid-version
 Unrecognized option=Ukendt mulighed
 Unsupported format=Ikke-understøttet format
 Unusually large value=Usædvanlig stor værdi?
+Up to 32 historical syslog sectors in the requested range=Op til 32 historiske syslog-sektorer i det ønskede område.
 Update cron table entries=Opdater indgange i cron-tabel
 Updated cron settings are in %s=Opdaterede cron-indstillinger er i %1$s
 Usage=Brug
@@ -431,6 +504,7 @@ Waiting=Venter
 Waiting for=Venter på
 Wednesday=onsdag
 Weekly=Ugentligt
+What does a parity error mean=Hvad betyder en paritetsfejl?
 Write Corrections to Parity=Skriv rettelser til paritet
 Write current settings to syslog=Skriv aktuelle indstillinger til syslog
 Yes.=Ja
@@ -448,46 +522,23 @@ Zoom out=Zoom ud
 :end
 
 :parityProblemsPlus_end_plug:
-> Vælg, hvor du ønsker, at kontrollen skal afsluttes. Du kan angive slutpunktet som enten et sektornummer eller som en procentdel af størrelsen på den største paritetsdisk.
->
-> I praksis kan kontrollen af tekniske årsager slutte senere end det punkt, du angiver, da en kontrol kun foretages én gang i minuttet for at se, om slutpunktet er nået.
+> Brug en større værdi til at angive slutpunktet. Operationen kan fortsætte efter dette punkt mellem fremskridtstjek.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** er en del af **Parity Check Tuning Plus** plugin.<p/>
-Den nuværende status er **EKSPERIMENTEL** og det er altid muligt, at denne assistent kan blive fjernet i fremtiden).
-**(feedback modtages med kyshånd om det grundlæggende koncept og ideer til forbedringer)**.<p/>
-Ideen er, at denne assistent kan bruges efter en paritetskontrol eller læsetjek har rapporteret problemer og logget detaljerne for eventuelle problemsektorer til sysloggen.
-I mange tilfælde kan sådanne fejl skyldes eksterne faktorer såsom kabler eller strømforsyning snarere end de faktiske diske.<p/>
-Det er heller ikke ualmindeligt, især på **Ryzen/ThreadRipper** baserede systemer, at få tilfældige paritetsfejl, hvis RAM'en er overclocket
-(en XMP profil **er** en overclocking),
-og bundkort/CPU-kombinationen kan også pålægge grænser, der er lavere end RAM'en er i stand til at understøtte.<p/>
-Hvis du mener, at du har rettet det, der forårsagede problemerne, kan du bruge denne assistent til at køre en delvis kontrol over et snævert område for at se, om problemet stadig opstår.
-Dette kan være meget hurtigere end at skulle køre en fuld paritetskontrol eller læsekontrol for at se, om du har løst problemet, eller at køre en diskudvidet SMART-test for at teste den faktiske disk.<p/>
-**VIGTIGT**: Denne assistent bør aldrig bruges som et alternativ til at køre et fuldt paritetstjek, når du tror, problemet er løst.
+Undersøg rapporterede paritetsfejl i et udvalgt område. Efter at have rettet årsagen, kør en fuld paritetskontrol.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Når du klikker på muligheden for at **Vis sektornumre**, vil en dialog blive vist
-> der udtrækker indgange fra syslog'en, der har vist alle sektorer med nogen paritet
-> sektoren vises, og om den blev rettet eller er en paritetsfejl.
+> Gennemgå paritetsmeddelelser i den aktuelle systemlog. Indgange fra tidligere støvler kan være utilgængelige.
 :end
 
 :parityProblemsPlus_start_plug:
-> Vælg, hvor du ønsker, at kontrollen skal startes fra.  Du kan angive startpunktet som enten et sektornummer eller som en procentdel af størrelsen på den største paritetsdisk.
->
-> Angivelse af absolutte sektorer vil sandsynligvis være særlig nyttig, når du har udtrukket sektornumrene fra *syslog*, når den oprindelige paritetskontrol rapporterede fejl på disse sektorer. I en fremtidig version af dette plugin kan plugin'et blive forbedret til automatisk at udtrække sådanne sektorer fra *syslog* og give dig en rulleliste, men denne funktion er endnu ikke implementeret.
->
-> I praksis kan kontrollen af tekniske årsager starte lidt tidligere end det punkt, du angiver, men det vil kun være et lille beløb.
+> Vælg den første sektor eller procentdel. Den faktiske start rundes ned til nærmeste multiplum af otte sektorer.
 :end
 
 :parityProblemsPlus_type_plug:
-> Vælg den måde, du vil angive start- og slutpunkter.
->
-> Du vil sandsynligvis gerne bruge absolutte sektortal, hvis der er dem, der tidligere har været opført i sysloggen som værende en fejl.
-> Brug af absolutte sektortal har en tendens til at være mere præcist og føre til kortere test, men det kan være en større indsats at sætte op.
->
-> Alternativet er at bruge procenter. Når du bruger procenter, beregnes de sektornumre, disse repræsenterer, som procenter af den største paritetsdisk.
+> Brug sektorer til præcise logplaceringer eller procenter for en brøkdel af arrayet. Skifteenheder bevarer rækkevidden.
 :end
 
 :parity_tuning_plus_allops_plug:

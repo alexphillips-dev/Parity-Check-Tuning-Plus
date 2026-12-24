@@ -38,7 +38,9 @@ function pctMailValidate(array $input, array $saved = []) {
 
 function pctMailOptionDefaults() {
     return ['identity'=>'off','alias'=>'','format'=>'detailed','pdf'=>'detailed','compare'=>'1','depth'=>'5',
-        'segments'=>'1','thermal'=>'1','drives'=>'0','waits'=>'1','eta'=>'1','appendix'=>'1','link'=>''];
+        'segments'=>'1','thermal'=>'1','drives'=>'0','waits'=>'1','eta'=>'1','appendix'=>'1','link'=>'',
+        'partialFinished'=>'0','partialErrors'=>'0','partialInterrupted'=>'0','partialFailed'=>'0',
+        'partialStop'=>'0','partialPdf'=>'0'];
 }
 
 // Shared by previews and delivery. Never derive links from the inbound Host header.
@@ -94,11 +96,23 @@ function pctMailSettings(&$revision = null) {
 function pctMailMessage(array $mail, array $report) {
     $mixed = 'pct-'.bin2hex(random_bytes(16));
     $alternative = 'pct-'.bin2hex(random_bytes(16));
-    $report = pctReportEnrich($report,$mail);
-    $identity = $report['identity'];
-    $subject = ($identity !== '' ? '['.$identity.'] ' : '').$report['title'].' | '.$report['label'];
-    if ($report['event'] === 'increment') $subject .= ' #'.$report['increments'].' | '.$report['percent'];
-    if ($report['event'] !== 'test') $subject .= ' | '.pctT('Errors').' '.$report['errors'].' | '.$report['metrics'][0][2];
+    if ($report['event'] === 'assistant') {
+        require_once __DIR__.'/parity.check.tuning.plus.assistant.report.php';
+        $record = $report['record'];
+        $identity = pctReportIdentity($mail);
+        $subject = ($identity !== '' ? '['.$identity.'] ' : '').pctT('Partial check').' | '.$report['label'];
+        if (isset($record['errors'])) $subject .= ' | '.pctT('Errors').' '.$record['errors'];
+        $parts = ['plain'=>pctAssistantText($record,$mail),'html'=>pctAssistantHtml($record,$mail)];
+        $pdf = ($mail['partialPdf'] ?? '0') === '1' ? pctAssistantPdf($record,$mail) : null;
+    } else {
+        $report = pctReportEnrich($report,$mail);
+        $identity = $report['identity'];
+        $subject = ($identity !== '' ? '['.$identity.'] ' : '').$report['title'].' | '.$report['label'];
+        if ($report['event'] === 'increment') $subject .= ' #'.$report['increments'].' | '.$report['percent'];
+        if ($report['event'] !== 'test') $subject .= ' | '.pctT('Errors').' '.$report['errors'].' | '.$report['metrics'][0][2];
+        $parts = ['plain'=>pctReportText($report),'html'=>pctReportHtml($report)];
+        $pdf = $report['pdf'] === 'off' ? null : pctReportPdf($report);
+    }
     $subject .= ' | Parity Check Tuning Plus';
     $encoded = [];
     // Keep encoded words under the MIME line limit without splitting a UTF-8 sequence.
@@ -110,15 +124,15 @@ function pctMailMessage(array $mail, array $report) {
         'Content-Type: multipart/mixed; boundary="'.$mixed.'"', '', '--'.$mixed,
         'Content-Type: multipart/alternative; boundary="'.$alternative.'"', ''];
     $body = implode("\r\n",$headers)."\r\n";
-    foreach (['plain'=>pctReportText($report),'html'=>pctReportHtml($report)] as $type=>$text) {
+    foreach ($parts as $type=>$text) {
         $body .= "--$alternative\r\nContent-Type: text/$type; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
             .chunk_split(base64_encode($text));
     }
-    if ($report['pdf'] === 'off') return $body."--$alternative--\r\n--$mixed--\r\n";
+    if ($pdf === null) return $body."--$alternative--\r\n--$mixed--\r\n";
     $file = ($identity !== '' ? str_replace(' ','-',$identity).'-' : '').'parity-'.$report['event'].'-'.pctScheduleNow($report['end'])->format('Ymd-His').'.pdf';
     return $body."--$alternative--\r\n--$mixed\r\nContent-Type: application/pdf; name=\"$file\"\r\n"
         ."Content-Disposition: attachment; filename=\"$file\"\r\nContent-Transfer-Encoding: base64\r\n\r\n"
-        .chunk_split(base64_encode(pctReportPdf($report)))."--$mixed--\r\n";
+        .chunk_split(base64_encode($pdf))."--$mixed--\r\n";
 }
 
 // curl reads its private configuration from stdin. No mail data enters argv, the shell or the web root.
@@ -192,6 +206,31 @@ function pctMailIncrement(array $records, $revision) {
     $report['revision'] = $revision;
     // The caller may still hold the transition, background or completion lock.
     register_shutdown_function('pctMailDeliver',$report);
+}
+
+// Assistant mail is opt-in and independent of the full-operation event selector.
+// Capture a revision, never SMTP credentials. Flush only after releasing operation locks.
+function pctQueueAssistantMail(array $record) {
+    $mail = pctMailSettings($revision);
+    if (!$mail) return;
+    $options = [
+        'notStarted'=>['partialFailed',pctT('Partial check not started')],
+        'stopUnconfirmed'=>['partialStop',pctT('Automatic stop unconfirmed. Check the operation on Main.')],
+        'canceled'=>['partialInterrupted',pctT('Canceled')],
+        'interrupted'=>['partialInterrupted',pctT('Interrupted')],
+        'error'=>['partialErrors',pctT('Error')],
+        'finished'=>['partialFinished',pctT('finished')],
+    ];
+    if (!isset($options[$record['outcome']])) return;
+    [$flag,$label] = $options[$record['outcome']];
+    $enabled = ($mail[$flag] ?? '0') === '1';
+    if ($record['outcome'] === 'finished' && ($record['errors'] ?? 0) > 0) {
+        $enabled = $enabled || ($mail['partialErrors'] ?? '0') === '1';
+        $label = pctT('Completed with errors');
+    }
+    if (!$enabled) return;
+    register_shutdown_function('pctMailDeliver', ['event'=>'assistant','revision'=>$revision,
+        'label'=>$label,'end'=>$record['completedAt'] ?? time(),'record'=>$record]);
 }
 
 function pctMailDeliver(array $report) {

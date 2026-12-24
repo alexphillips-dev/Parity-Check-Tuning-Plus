@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.13`
+**Development release:** `2026.12.23.14`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -17,6 +17,8 @@ Stable releases are published on `main`. Read the [current stable release notes]
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.14 development release](docs/releases/2026.12.23.14.md) adds Assistant range previews, searchable parity sectors, live progress, saved comparisons, PDF exports and optional alerts.
 
 The [2026.12.23.13 development release](docs/releases/2026.12.23.13.md) protects delayed Assistant starts, keeps recorded errors through counter resets, and checks restart and completion evidence. It also fixes overlapping cooling holds, stale schedule callbacks, History timing, settings validation and report previews.
 
@@ -86,7 +88,7 @@ The `2026.11.04.02` [original-plugin comparison](docs/UPSTREAM-COMPATIBILITY.md)
 | Temperature handling | Optional pause/resume thresholds relative to Unraid warning temperatures, plus a separately controlled critical-temperature shutdown option. |
 | Restart attempts | Optional inherited support for resuming eligible operations after an array stop/start or reboot, subject to saved state and disk-identity checks. Owner-reported host acceptance is recorded separately from synthetic evidence. |
 | Parity history | Inspect timing, increments and waits. Search, sort and export operations, or compare full parity checks. |
-| Assistant | Sector/percentage range selection, server-side validation, and a popup showing matching kernel parity messages. |
+| Assistant | Range preview, searchable parity sectors, live progress, last 25 results, PDF export and optional alerts on dev. |
 | CLI | `parity.check.plus` exposes status and operation controls. |
 | Languages | 42 bundled offline catalogs, three native locale aliases, and RTL presentation for Arabic, Persian, and Hebrew. |
 
@@ -177,17 +179,13 @@ Critical-temperature shutdown is a separate option and is disabled by default. C
 
 ## Assistant and partial checks
 
-The assistant accepts sector numbers or percentages. The backend independently validates the selected method, numeric bounds, ordering, array size/state, and correction option before issuing `mdcmd`.
+On dev, open **Tools → Parity Check Tuning Plus**. Enter sectors or percentages, or use **Show Sector Numbers** to filter P/Q messages and prepare a non-correcting range. The Assistant reads up to the last 2 MiB of the current syslog and displays at most 500 matches. The dialog can show raw local entries. Keep these private.
 
-On dev, a verified native resume carries the original range forward. If a paused check changes identity without enough evidence, inspect the native operation. Plus withholds automatic stopping and full-check reporting until it can distinguish the continuation from a replacement.
+Review the aligned start, end, size and array coverage. The estimated active time uses comparable full checks where available. Starts align down to eight 512-byte sectors. The server validates the bounds, correction mode, current array size and eligibility again. The web form requires separate confirmation for parity writes and saves corrections off after a confirmed start. The CLI uses saved preferences, including an existing correction setting.
 
-Each running marker records the native start captured by the command wrapper and the array size. A start without a matching native observation leaves no partial owner or automatic stop. A failed stop remains eligible for retry. Start and completion notifications use the stored range and correction policy.
+The default monitor interval is one minute. Work may continue beyond the requested end between observations. Plus retains the original bounds through a verified pause and resume, retries failed stops while ownership matches and checks the terminal state. If automatic stopping is uncertain, inspect the operation on **Main**. A partial check does not replace a full verification after addressing a problem.
 
-Starting sectors are aligned down to a multiple of eight 512-byte sectors. The validated end sector is stored with the running partial check. Changing configuration later does not move that stored stop boundary.
-
-The default partial-check monitor runs once per minute, so stopping can occur beyond the requested endpoint. Partial checks are diagnostic tools and do not replace a complete parity check after the underlying problem is addressed. Writing corrections changes parity; choose that option deliberately.
-
-The sector popup shows matching kernel parity messages as escaped literal text. Hostnames, timestamps, sector numbers, and other machine data are not translated.
+Expand a saved result to review observed errors, timing and the last observed sector. Download a PDF, delete a result or clear the separate Assistant history. Up to 25 results are retained. The [Assistant guide](docs/wiki/Parity-Assistant.md) explains comparisons, alerts and recovery.
 
 ## CLI
 
@@ -218,7 +216,7 @@ Status is read-only. Operation commands verify the expected native outcome befor
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-Dev includes 42 canonical catalogs with 507 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
+Dev includes 42 canonical catalogs with 581 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 
@@ -250,7 +248,7 @@ Temperatures are sampled in Celsius by array slot. First, peak and latest descri
 
 History previews use up to 25 recent compatible Plus results. The last 10 tracked operations retain detailed measurements for up to 128 recent increments each. Older records can lack coverage, temperature, timing or layout data. The plugin keeps the original History rows. Removing email settings does not delete History.
 
-Detailed messages include progress, timing, average speed, errors, trigger, action, versions and native status. The email and printable A4 sheet show the proportion of elapsed time spent running. Elapsed time uses the first start and final finish. The error count preserves the highest observed checkpoint or matching native History count across increments. The localized HTML and plain text share data with an English technical PDF. Completion includes tracked cancellations and failures saved to History. The Assistant's partial checks are excluded. This independent channel can coexist with native Unraid notifications.
+Detailed messages include progress, timing, average speed, errors, trigger, action, versions and native status. The email and printable A4 sheet show the proportion of elapsed time spent running. Elapsed time uses the first start and final finish. The error count preserves the highest observed checkpoint or matching native History count across increments. The localized HTML and plain text share data with an English technical PDF. Completion includes tracked cancellations and failures saved to History. Assistant checks have separate opt-in events and an independent PDF switch under **Report options**. Turning off the full-check schedule leaves any selected Assistant events enabled. This independent channel can coexist with native Unraid notifications.
 
 Use HTTPS for settings. The password is recoverable on the boot device. Protect flash backups and use **Remove email settings** to delete the configuration. See [setup and limitations](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Background-Tasks-and-Notifications#email-reports-on-dev).
 

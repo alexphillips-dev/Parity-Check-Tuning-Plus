@@ -13,14 +13,18 @@
  outside active period so needs pausing=... นอกช่วงใช้งานจึงต้องหยุดชั่วคราว
  using =... กำลังใช้
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=รายการ crontab ควรมีค่าที่คั่นด้วยช่องว่าง 5 ค่า ซึ่งกำหนดนาที ชั่วโมง วันของเดือน เดือน วันในสัปดาห์  คลิกที่ลิงค์ crontab เพื่อดูรายละเอียดเพิ่มเติมเกี่ยวกับรูปแบบที่ถูกต้อง
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=ความไม่ตรงกันเพียงอย่างเดียวไม่สามารถระบุดิสก์ที่ผิดพลาดได้ ตรวจสอบสายเคเบิล พลังงาน ความเสถียรของหน่วยความจำ และสภาพของดิสก์
 Action=การดำเนินการ
 Active=ใช้งานอยู่
+After addressing the cause, run a full parity check to verify the array=หลังจากแก้ไขสาเหตุแล้ว ให้เรียกใช้การตรวจสอบพาริตีแบบเต็มเพื่อตรวจสอบอาร์เรย์
 Aligned start sector=จัดตำแหน่งภาคเริ่มต้น
 All=ทั้งหมด
 All sizes=ทุกขนาด
 Analyze results from an array operation=วิเคราะห์ผลลัพธ์จากการดำเนินการอาร์เรย์
+Another array operation is running=การดำเนินการอาร์เรย์อื่นกำลังทำงานอยู่
 Appears to be a %s array operation=ดูเหมือนจะเป็นก%1$sการดำเนินการอาร์เรย์
 Apply=สมัคร
+Array coverage=การครอบคลุมอาร์เรย์
 Array has just been started=อาร์เรย์เพิ่งเริ่มต้น
 Array is being started=กำลังเริ่มต้นอาร์เรย์
 Array must be started to use this assistant=ต้องเริ่มอาร์เรย์เพื่อใช้ผู้ช่วยนี้
@@ -31,34 +35,45 @@ Array operation restarted=การดำเนินการอาร์เร
 Array operation will not be restarted=การดำเนินการอาร์เรย์จะไม่ถูกรีสตาร์ท
 Array shutdown=การปิดระบบอาร์เรย์
 Array size is not available=ไม่มีขนาดอาร์เรย์
+Array state unavailable=สถานะอาร์เรย์ไม่พร้อมใช้งาน
+Array status=สถานะอาร์เรย์
 Array stopping=อาร์เรย์หยุด
 Array stopping while %s was in progress %s=อาร์เรย์หยุดในขณะที่%1$sกำลังดำเนินการอยู่%2$s
 Array stopping Restart will be attempted on next array start=การหยุดอาร์เรย์: จะพยายามรีสตาร์ทเมื่อเริ่มอาร์เรย์ครั้งถัดไป
 Ascending=จากน้อยไปมาก
+Assistant email events are independent of regular reports All are off by default=กิจกรรมอีเมลของผู้ช่วยไม่ขึ้นอยู่กับรายงานปกติ ทั้งหมดจะถูกปิดโดยค่าเริ่มต้น
+Assistant history is unavailable=ประวัติผู้ช่วยไม่พร้อมใช้งาน
 At each increment pause=ทุกครั้งที่หยุดชั่วคราว
+Attach Assistant PDF=แนบผู้ช่วย PDF
 Automatic=อัตโนมัติ
 Automatic parity check pause not configured=ไม่ได้กำหนดค่าการหยุดการตรวจสอบพาริตีอัตโนมัติ
+Automatic stop unconfirmed=หยุดอัตโนมัติไม่ได้รับการยืนยัน
+Automatic stop unconfirmed Check the operation on Main=หยุดอัตโนมัติไม่ได้รับการยืนยัน ตรวจสอบการทำงานบน Main
 Average Speed=ความเร็วเฉลี่ย
 Average increments=เพิ่มขึ้นโดยเฉลี่ย
 Average parity check speed=ความเร็วการตรวจสอบความเท่าเทียมกันโดยเฉลี่ย
 Average runtime=รันไทม์เฉลี่ย
+Awaiting operation confirmation=รอการยืนยันการดำเนินการ
 Background activity %s=กิจกรรมเบื้องหลัง:%1$s
 Basic=ขั้นพื้นฐาน
 Before you can set this option to Yes you must first have enabled system notifications=ก่อนที่คุณจะสามารถตั้งค่าตัวเลือกนี้เป็น ใช่ คุณต้องเปิดใช้งานการแจ้งเตือนของระบบก่อน
+Cancel=ยกเลิก
 Cancel a running parity check=ยกเลิกการตรวจสอบพาริตีที่ทำงานอยู่
 Cancel request=ยกเลิกคำขอ
 Canceled=ยกเลิกแล้ว
 Canceled Full coverage was not confirmed=ยกเลิก. ความคุ้มครองทั้งหมดไม่ได้รับการยืนยัน
 Chart metric=ตัวชี้วัดในกราฟ
-Check=ตรวจสอบ
+Check preview=ตรวจสอบตัวอย่าง
 Check running Plus could not initialize tracking=กำลังตรวจสอบ Plus ไม่สามารถเริ่มติดตามความคืบหน้าได้
 Check start unconfirmed Verify array status before retrying=ไม่สามารถยืนยันการเริ่มตรวจสอบได้ โปรดตรวจสอบสถานะอาร์เรย์ก่อนลองอีกครั้ง
 Check the pause in Unraid before resuming manually=ตรวจสอบการหยุดชั่วคราว Unraid ก่อนที่จะดำเนินการต่อด้วยตนเอง
 Check the report options, alias and HTTPS address=ตรวจสอบตัวเลือกรายงาน นามแฝง และที่อยู่ HTTPS
 Check the server, port, email addresses and login details=ตรวจสอบเซิร์ฟเวอร์ พอร์ต ที่อยู่อีเมล และรายละเอียดการเข้าสู่ระบบ
-Choose a start point and a larger end point within the disk=เลือกจุดเริ่มต้นและจุดสิ้นสุดที่ใหญ่กว่าภายในดิสก์
+Checkable capacity=ความจุที่ตรวจสอบได้
 Choose sectors or percentages=เลือกภาคหรือเปอร์เซ็นต์
 Choose whether to write corrections=เลือกว่าจะเขียนการแก้ไขหรือไม่
+Clear Assistant history=ล้างประวัติผู้ช่วย
+Clear selection=ล้างการเลือก
 Click to show Array Operations history=คลิกเพื่อแสดงประวัติการทำงานของอาร์เรย์
 Click to show Parity check entries from syslog=คลิกเพื่อแสดงรายการตรวจสอบพาริตี้จาก syslog
 Close=ปิด
@@ -71,6 +86,9 @@ Completed with errors=เสร็จสมบูรณ์โดยมีข้�
 Configuration=การกำหนดค่า
 Configured=กำหนดค่าแล้ว
 Connection security=ความปลอดภัยในการเชื่อมต่อ
+Copied=คัดลอกแล้ว
+Copy sector=คัดลอกภาค
+Corrected=แก้ไขแล้ว
 Correcting=กำลังแก้ไข
 Correction mode=โหมดการแก้ไข
 Current restrictions=ข้อจำกัดในปัจจุบัน
@@ -84,6 +102,9 @@ Date=วันที่
 Debug=ดีบัก
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=โหมดแก้ไขข้อบกพร่องมีจุดมุ่งหมายเพื่อให้ผู้ใช้รู้สึกว่าปลั๊กอินทำงานอยู่เมื่อใด โหมดแก้ไขข้อบกพร่องสามารถสร้างรายการบันทึกเพิ่มเติมบ่อยครั้งในไฟล์ syslog ดังนั้นอย่าปล่อยให้โหมดแก้ไขข้อบกพร่องทำงานอยู่หากคุณไม่สนใจข้อมูลนี้
 Defaults=ค่าเริ่มต้น
+Delete all saved Assistant results=ลบผลลัพธ์ Assistant ที่บันทึกไว้ทั้งหมดใช่ไหม
+Delete result=ลบผลลัพธ์
+Delete this Assistant result=ลบผลการค้นหา Assistant นี้ใช่ไหม
 Descending=จากมากไปน้อย
 Detailed=รายละเอียด
 Detected a change to the disk configuration=ตรวจพบการเปลี่ยนแปลงการกำหนดค่าดิสก์
@@ -121,6 +142,7 @@ Error=เกิดข้อผิดพลาด
 Error in custom entry=เกิดข้อผิดพลาดในรายการที่กำหนดเอง
 Errors=ข้อผิดพลาด
 Errors were reported Review disk health and the operation history=มีการรายงานข้อผิดพลาด ตรวจสอบความสมบูรณ์ของดิสก์และประวัติการดำเนินการ
+Estimated active time=เวลาใช้งานโดยประมาณ
 Estimated active time left=เหลือเวลาใช้งานโดยประมาณ
 Estimated finish if uninterrupted=คาดว่าจะเสร็จสิ้นหากไม่หยุดชะงัก
 Estimated windows left=เหลือหน้าต่างโดยประมาณ
@@ -136,10 +158,12 @@ Flash only=แฟลชเท่านั้น
 Following drives overheated=ไดรฟ์ต่อไปนี้มีความร้อนมากเกินไป
 Friday=วันศุกร์
 High disk temperatures can shutdown server=อุณหภูมิดิสก์สูงสามารถปิดเซิร์ฟเวอร์ได้
+Historical speed=ความเร็วทางประวัติศาสตร์
 History=ประวัติศาสตร์
 Inactive time=เวลาที่ไม่ได้ใช้งาน
 Incompatible options=ตัวเลือกที่เข้ากันไม่ได้
 Inconsisten state information - Restart requested but no progress file=ข้อมูลสถานะไม่สอดคล้องกัน - ร้องขอการรีสตาร์ท แต่ไม่มีไฟล์ความคืบหน้า
+Incorrect=ไม่ถูกต้อง
 Increment details=รายละเอียดที่เพิ่มขึ้น
 Increment frequency=ความถี่ที่เพิ่มขึ้น
 Increment pause time=เพิ่มเวลาหยุดชั่วคราว
@@ -148,6 +172,7 @@ Increment resume time=เพิ่มเวลาดำเนินการต�
 Increment window=หน้าต่างที่เพิ่มขึ้น
 Increments=เพิ่มขึ้น
 Interrupted=ขัดจังหวะ
+Interrupted or canceled checks=เช็คถูกขัดจังหวะหรือถูกยกเลิก
 Invalid check range=ช่วงการตรวจสอบไม่ถูกต้อง
 Invalid schedule=กำหนดการไม่ถูกต้อง
 Invalid timestamp=การประทับเวลาไม่ถูกต้อง
@@ -170,18 +195,22 @@ Manual=คู่มือ
 Manual pause=หยุดชั่วคราวด้วยตนเอง
 Manually paused=หยุดชั่วคราวด้วยตนเอง
 Manually resumed=ดำเนินการต่อด้วยตนเอง
+Margin on each side=ขอบในแต่ละด้าน
 Mark Unraid version changes=ทำเครื่องหมายการเปลี่ยนเวอร์ชัน Unraid
 Measurements=การวัด
 Median speed=ความเร็วเฉลี่ย
 Method used to specify start and stop points=วิธีที่ใช้ในการระบุจุดเริ่มต้นและจุดสิ้นสุด
 Missing readings=ขาดการอ่าน
 Monday=วันจันทร์
+Monitor interval=ตรวจสอบช่วงเวลา
 Multiple increments=เพิ่มขึ้นหลายขั้น
 Native array state unavailable=สถานะอาร์เรย์ดั้งเดิมไม่พร้อมใช้งาน
 Native check command failed=คำสั่งตรวจสอบดั้งเดิมล้มเหลว
 Native command did not reach the requested state=คำสั่งดั้งเดิมไม่ถึงสถานะที่ร้องขอ
 Native start accepted, awaiting confirmation=ยอมรับการเริ่มต้นแบบเนทิฟแล้ว กำลังรอการยืนยัน
 Native status=สถานะพื้นเมือง
+Nearby sectors up to 128 MiB apart are grouped together=เซกเตอร์ใกล้เคียงที่อยู่ห่างกันไม่เกิน 128 MiB ถูกจัดกลุ่มไว้ด้วยกัน
+Newest first=ใหม่ล่าสุดก่อน
 Next=ถัดไป
 Next eligible window=หน้าต่างที่มีสิทธิ์ถัดไป
 Next scheduled window=หน้าต่างกำหนดการถัดไป
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=ไม่มีการตรวจสอบเปรียบเทียบ
 No confirmed Plus stop=ไม่มีการหยุดแบบพลัสที่ยืนยันแล้ว
 No matching history rows=ไม่มีแถวประวัติที่ตรงกัน
+No matching sectors=ไม่มีภาคที่ตรงกัน
 No parity check entries found in syslog=ไม่พบรายการตรวจสอบความเท่าเทียมกันใน syslog
 No parity check history present=ไม่มีประวัติการตรวจสอบความเท่าเทียมกัน
 No parity present, so no automatic parity check=ไม่มีความเท่าเทียมกัน ดังนั้นจึงไม่มีการตรวจสอบความเท่าเทียมกันโดยอัตโนมัติ
 No restart information present=ไม่มีข้อมูลการรีสตาร์ท
+No saved Assistant checks=ไม่มีการตรวจสอบ Assistant ที่บันทึกไว้
 No upcoming schedule edges=ไม่มีขอบกำหนดการที่จะเกิดขึ้น
 Non-Correcting=ไม่แก้ไข
 Non-correcting check Review disk health and parity history before deciding on a correcting check=เช็คไม่ตรง. ตรวจสอบความสมบูรณ์ของดิสก์และประวัติพาริตีก่อนตัดสินใจตรวจสอบที่ถูกต้อง
@@ -208,14 +239,19 @@ Not allowed as %s already running=ไม่อนุญาติให้เป�
 Not automatic check %s=ไม่ใช่การตรวจสอบอัตโนมัติ (%1$s)
 Not recorded=ไม่ได้บันทึก
 Notifications not enabled=ไม่ได้เปิดใช้งานการแจ้งเตือน
+Observed coverage=ความคุ้มครองที่สังเกตได้
 Observed wait times=สังเกตเวลารอ
 Observed waits may overlap=การรอที่สังเกตอาจทับซ้อนกัน
+Occurrences=การเกิดขึ้น
 Off.=ปิด
+Oldest first=เก่าแก่ที่สุดก่อน
 On completion=เมื่อเสร็จสิ้น
 On completion and at each increment pause=เมื่อเสร็จสิ้นและทุกครั้งที่หยุดชั่วคราว
 Only able to start a Read-Check as no parity drive present=สามารถเริ่มอ่าน-ตรวจสอบได้เท่านั้นเนื่องจากไม่มีไดรฟ์พาริตี
 Only able to start a Read-Check due to number of disabled drives=สามารถเริ่มอ่าน-ตรวจสอบได้เนื่องจากจำนวนไดรฟ์ที่ถูกปิดใช้งาน
+Only recent entries are shown=แสดงเฉพาะรายการล่าสุดเท่านั้น
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=แสดงเฉพาะรายละเอียดที่บันทึกไว้เท่านั้น กำหนดการปัจจุบันไม่สามารถบอกเราได้ว่าการดำเนินการก่อนหน้านี้เริ่มต้นอย่างไร
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=ค้นหาเฉพาะบันทึกระบบปัจจุบันเท่านั้น การรีบูตหรือการหมุนเวียนบันทึกสามารถลบรายการที่เก่ากว่าได้ ข้อผิดพลาดซ้ำๆ จะทำให้ต้องมีการตรวจสอบเพิ่มเติม
 Open Unraid=เปิด Unraid
 Operation details=รายละเอียดการดำเนินงาน
 Operation insights=ข้อมูลเชิงลึกการดำเนินงาน
@@ -230,17 +266,23 @@ PDF attachment=ไฟล์แนบ PDF
 PDF technical notes=บันทึกทางเทคนิค PDF
 PDF temperatures by drive slot=อุณหภูมิ PDF ตามช่องไดรฟ์
 Parity Check=การตรวจสอบความเท่าเทียมกัน
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plusการบันทึก
 Parity Check Tuning Plus status=Parity Check Tuning Plus สถานะ
 Parity Operation History=ประวัติการดำเนินการพาริตี
 Parity Sync Data Rebuild=Parity Sync / สร้างข้อมูลใหม่
+Parity check entries from syslog=รายการตรวจสอบพาริตีจาก syslog
 Parity check trends=แนวโน้มการตรวจสอบความเท่าเทียมกัน
+Parity disk=พาริตีดิสก์
+Parity disks=พาริตี้ดิสก์
 Parity drives=ไดรฟ์พาริตี
 Parity-Check=Parity-ตรวจสอบ
 Parity-Sync=Parity-ซิงค์
 Partial=บางส่วน
 Partial check=การตรวจสอบบางส่วน
 Partial check not started=การตรวจสอบบางส่วนไม่ได้เริ่มต้น
+Partial checks completed=การตรวจสอบบางส่วนเสร็จสมบูรณ์
+Partial checks with errors=การตรวจสอบบางส่วนที่มีข้อผิดพลาด
 Partial parity check %s=การตรวจสอบความเท่าเทียมกันบางส่วน (%1$s)
 Passed=ผ่านไป
 Password or app password=รหัสผ่านหรือรหัสผ่านสำหรับแอป
@@ -269,6 +311,7 @@ Plus operation types=บวกกับประเภทการดำเน�
 Plus stop confirmed=บวกหยุดยืนยัน
 Port=ท่าเรือ
 Position=ตำแหน่ง
+Prepare range=เตรียมระยะ
 Preview email and PDF=ดูตัวอย่างอีเมลและ PDF
 Preview ready No email was sent=พร้อมแสดงตัวอย่างแล้ว ไม่มีการส่งอีเมล
 Preview report=ดูตัวอย่างรายงาน
@@ -276,24 +319,35 @@ Preview schedule=ดูตัวอย่างกำหนดการ
 Preview support data=ดูตัวอย่างข้อมูลสนับสนุน
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=การแสดงตัวอย่างใช้ตัวเลือกปัจจุบันโดยไม่ต้องส่งหรือบันทึก การส่งใช้ผู้รับที่บันทึกไว้และการดำเนินการที่เสร็จสมบูรณ์ล่าสุด
 Previous=ก่อนหน้า
+Previous Assistant checks=การตรวจสอบผู้ช่วยก่อนหน้า
 Previous checks=การตรวจสอบก่อนหน้า
+Previous comparable check=การตรวจสอบเปรียบเทียบก่อนหน้า
 Progress=ความคืบหน้า
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=มีการสุ่มตัวอย่างความคืบหน้าเป็นระยะ การตรวจสอบสั้นๆ สามารถผ่านเป้าหมายระหว่างตัวอย่างได้ การประมาณการใช้การตรวจสอบที่เสร็จสมบูรณ์และเปรียบเทียบได้ และไม่รวมการหยุดชั่วคราวและการหยุดความล่าช้า
 Range=พิสัย
+Raw entries=รายการดิบ
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=ป้อนรหัสผ่านอีกครั้งหากเซิร์ฟเวอร์ พอร์ต ความปลอดภัย หรือชื่อผู้ใช้เปลี่ยนแปลง ปล่อยช่องเข้าสู่ระบบทั้งสองช่องว่างไว้สำหรับการส่งต่อที่ไม่มีการตรวจสอบสิทธิ์
 Read Check=อ่านเช็ค
 Read-Check=อ่าน-ตรวจสอบ
+Ready=พร้อม
 Recent increments=เพิ่มขึ้นล่าสุด
 Recipient email=อีเมลผู้รับ
 Records loaded=โหลดบันทึกแล้ว
 Records skipped=บันทึกข้ามไป
+Refresh=รีเฟรช
 Remaining data=ข้อมูลที่เหลืออยู่
 Remove email settings=ลบการตั้งค่าอีเมล
 Remove the SMTP configuration and saved password=ลบการกำหนดค่า SMTP และรหัสผ่านที่บันทึกไว้หรือไม่
+Repeat range=ทำซ้ำช่วง
 Repeated temperature pauses were observed Review cooling and the configured limits=สังเกตการหยุดอุณหภูมิชั่วคราวซ้ำแล้วซ้ำอีก ตรวจสอบการระบายความร้อนและขีดจำกัดที่กำหนดค่าไว้
 Report identification=รายงานการระบุตัวตน
 Report options=ตัวเลือกรายงาน
 Report preview=รายงานตัวอย่าง
+Reported sectors in range=ภาคส่วนที่รายงานในช่วง
+Request failed Reload the page and try again=คำขอล้มเหลว โหลดหน้านี้ซ้ำแล้วลองอีกครั้ง
 Requested end sector=ภาคส่วนท้ายที่ร้องขอ
+Requested size=ขนาดที่ขอ
+Requested start sector=ภาคเริ่มต้นที่ร้องขอ
 Requires Unraid 6103 or later=ต้องใช้Unraid6.10.3 หรือใหม่กว่า
 Reset filters=รีเซ็ตตัวกรอง
 Reset settings to defaults=รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้น
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=เรซู
 Resumed=ดำเนินการต่อ
 Review the result in Unraid Main and History=ตรวจสอบผลลัพธ์ใน Unraid หลักและประวัติศาสตร์
 Rows per page=แถวต่อหน้า
+Running · Automatic stop armed=วิ่ง · ติดอาวุธหยุดอัตโนมัติ
 Runtime=รันไทม์
 SMTP authentication failed Check the username and app password=การรับรองความถูกต้อง SMTP ล้มเหลว ตรวจสอบชื่อผู้ใช้และรหัสผ่านสำหรับแอป
 SMTP server=เซิร์ฟเวอร์ SMTP
@@ -321,12 +376,17 @@ Saturday=วันเสาร์
 Save changes before testing=บันทึกการเปลี่ยนแปลงก่อนการทดสอบ
 Save email settings=บันทึกการตั้งค่าอีเมล
 Save email settings before sending a test The PDF attachment is optional=บันทึกการตั้งค่าอีเมลก่อนที่จะส่งการทดสอบ ไฟล์แนบ PDF เป็นทางเลือก
+Saving results=กำลังบันทึกผลลัพธ์
 Schedule preview unavailable=ดูตัวอย่างกำหนดการไม่พร้อมใช้งาน
 Scheduled=กำหนดเวลาแล้ว
+Search entries=ค้นหารายการ
 Search operations=ค้นหาการดำเนินการ
 Sector Numbers=หมายเลขเซกเตอร์
 Sector endpoints must be whole numbers within the disk=จุดสิ้นสุดของเซกเตอร์ต้องเป็นตัวเลขทั้งหมดภายในดิสก์
 Sectors=ภาคส่วน
+Select group=เลือกกลุ่ม
+Select visible=เลือกมองเห็นได้
+Selected sectors=ภาคที่เลือก
 Send last completed report=ส่งรายงานที่เสร็จสมบูรณ์ล่าสุด
 Send notification=ส่งการแจ้งเตือน
 Send notifications for Pause or Resume of increments=ส่งการแจ้งเตือนสำหรับการหยุดชั่วคราวหรือดำเนินการเพิ่มต่อ
@@ -360,20 +420,29 @@ Start a correcting parity check=เริ่มการตรวจสอบก
 Start a non-correcting parity check=เริ่มการตรวจสอบพาริตีที่ไม่แก้ไข
 Start a parity check with scheduled settings=เริ่มการตรวจสอบพาริตีด้วยการตั้งค่าที่กำหนดเวลาไว้
 Start a partial parity check=เริ่มการตรวจสอบความเท่าเทียมกันบางส่วน
+Start confirmed=เริ่มยืนยันแล้ว
+Start correcting check=เริ่มแก้ไขการตรวจสอบ
 Start date=วันที่เริ่มต้น
+Start partial check=เริ่มการตรวจสอบบางส่วน
 Start point for check=จุดเริ่มต้นการตรวจสอบ
 Start the array=เริ่มต้นอาร์เรย์
 Start the array and wait for other array operations to finish=เริ่มต้นอาร์เรย์และรอให้การดำเนินการอาร์เรย์อื่นเสร็จสิ้น
+Start unconfirmed Check array status before retrying=เริ่มไม่ได้รับการยืนยัน ตรวจสอบสถานะอาร์เรย์ก่อนที่จะลองอีกครั้ง
+Start with a non-correcting check Enable corrections only when you intend to update parity=เริ่มต้นด้วยการตรวจสอบที่ไม่แก้ไข เปิดใช้งานการแก้ไขเฉพาะเมื่อคุณตั้งใจจะอัปเดตความเท่าเทียมกัน
 Starting Shutdown=กำลังเริ่มการปิดระบบ
 Status=สถานะ
+Stop failed Plus will retry while ownership is verified=หยุดล้มเหลว Plus จะลองอีกครั้งในขณะที่ยืนยันความเป็นเจ้าของแล้ว
+Stop requested Waiting for native confirmation=หยุดร้องขอแล้ว รอการยืนยันจากเจ้าของภาษา
 Stop the array=หยุดอาร์เรย์
 Successful=ประสบความสำเร็จ
 Summary=สรุป
 Sunday=วันอาทิตย์
 Syslog and Flash=Syslog และแฟลช
+Syslog is unavailable=Syslog ไม่พร้อมใช้งาน
 Syslog only=Syslog เท่านั้น
 System crashed=ระบบขัดข้อง
 TLS verification failed Check the server name, certificate and port=การตรวจสอบ TLS ล้มเหลว ตรวจสอบชื่อเซิร์ฟเวอร์ ใบรับรอง และพอร์ต
+Target reached Waiting for the monitor=บรรลุเป้าหมายแล้ว รอมอนิเตอร์ครับ.
 Temperature=อุณหภูมิ
 Temperature Pause and Resume=อุณหภูมิหยุดชั่วคราวและดำเนินการต่อ?
 Temperature summary=สรุปอุณหภูมิ
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=ค่า Resume ต้องมากกว่าค่า Pause เพื่อให้การ Pause และ Resume ที่เกี่ยวข้องกับความร้อนทำงานได้อย่างถูกต้อง เนื่องจากทั้งคู่ถูกลบออกจากค่าเตือนอุณหภูมิของดิสก์เมื่อคำนวณอุณหภูมิที่ต้องการ
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=ที่Unraidการตั้งค่า Cumulative Parity Check ต้องตั้งค่าเป็น No หากคุณต้องการใช้Parity Check Tuning Plusปลั๊กอินเพื่อรันการดำเนินการ Array ทีละน้อย
 The attached PDF contains the technical report=PDF ที่แนบมามีรายงานทางเทคนิค
+The check may continue beyond the requested end before Plus can stop it=การตรวจสอบอาจดำเนินต่อไปเกินจุดสิ้นสุดที่ร้องขอก่อนที่ Plus จะสามารถหยุดได้
 The end point must be larger than the start=จุดสิ้นสุดต้องมีขนาดใหญ่กว่าจุดเริ่มต้น
 The following are also available for testing purposes only=ข้อมูลต่อไปนี้มีไว้เพื่อการทดสอบเท่านั้น
 The operation failed Review the native status and Unraid system log=การดำเนินการล้มเหลว ตรวจสอบสถานะดั้งเดิมและ Unraid บันทึกระบบ
 The operation finished without reported errors=การดำเนินการเสร็จสิ้นโดยไม่มีการรายงานข้อผิดพลาด
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=ค่าที่คุณระบุดูเหมือนมีขนาดใหญ่ผิดปกติเนื่องจากไม่ใช่ค่าสัมบูรณ์ แต่สัมพันธ์กับค่าที่ระบุสำหรับระดับการเตือนอุณหภูมิของไดรฟ์ที่Unraidระดับ
 Thermal pauses=หยุดความร้อนชั่วคราว
+This check writes parity corrections and may continue past the requested end=เช็คนี้เขียนการแก้ไขพาริตีและอาจดำเนินต่อไปเลยจุดสิ้นสุดที่ร้องขอ
 This increment has paused The operation is incomplete=ช่วงปัจจุบันหยุดชั่วคราว การดำเนินการยังไม่เสร็จสิ้น
 This might affect array integrity=ซึ่งอาจส่งผลต่อความสมบูรณ์ของอาร์เรย์
 This report is unavailable or changed Reload History and try again=รายงานนี้ไม่พร้อมใช้งานหรือมีการเปลี่ยนแปลง โหลดประวัติซ้ำแล้วลองอีกครั้ง
@@ -398,6 +469,7 @@ Thursday=วันพฤหัสบดี
 Tidy shutdown file not present in %s event=ไม่มีไฟล์การปิดระบบที่เป็นระเบียบเรียบร้อย%1$sเหตุการณ์
 Time breakdown=การแบ่งเวลา
 Trigger=ทริกเกอร์
+Troubleshooting and help=การแก้ไขปัญหาและความช่วยเหลือ
 Tuesday=วันอังคาร
 Unable to save email settings Check the boot device=ไม่สามารถบันทึกการตั้งค่าอีเมลได้ ตรวจสอบอุปกรณ์บู๊ต
 Unable to stop array=ไม่สามารถหยุดอาร์เรย์ได้
@@ -414,6 +486,7 @@ Unraid version=เวอร์ชัน Unraid
 Unrecognized option=ตัวเลือกที่ไม่รู้จัก
 Unsupported format=รูปแบบที่ไม่รองรับ
 Unusually large value=มีมูลค่ามากผิดปกติ?
+Up to 32 historical syslog sectors in the requested range=เซ็กเตอร์บันทึกระบบในอดีตสูงสุด 32 รายการในช่วงที่ร้องขอ
 Update cron table entries=อัปเดตรายการตาราง cron
 Updated cron settings are in %s=อัปเดตการตั้งค่า cron แล้ว%1$s
 Usage=การใช้งาน
@@ -431,6 +504,7 @@ Waiting=กำลังรอ
 Waiting for=กำลังรออยู่ครับ
 Wednesday=วันพุธ
 Weekly=รายสัปดาห์
+What does a parity error mean=ข้อผิดพลาดของพาริตีหมายถึงอะไร
 Write Corrections to Parity=เขียนการแก้ไขเพื่อความเท่าเทียมกัน
 Write current settings to syslog=เขียนการตั้งค่าปัจจุบันไปที่ syslog
 Yes.=ใช่
@@ -448,46 +522,23 @@ Zoom out=ซูมออก
 :end
 
 :parityProblemsPlus_end_plug:
-> เลือกตำแหน่งที่คุณต้องการให้เช็คสิ้นสุด คุณสามารถระบุจุดสิ้นสุดเป็นหมายเลขเซกเตอร์หรือเป็นเปอร์เซ็นต์ของขนาดของพาริตีดิสก์ที่ใหญ่ที่สุดได้
->
-> ในทางปฏิบัติด้วยเหตุผลทางเทคนิค การตรวจสอบอาจสิ้นสุดช้ากว่าจุดที่คุณระบุ เนื่องจากการตรวจสอบจะดำเนินการเพียงนาทีละครั้งเพื่อดูว่าถึงจุดสิ้นสุดแล้วหรือไม่
+> ใช้ค่าที่มากขึ้นเพื่อระบุจุดสิ้นสุด การดำเนินการอาจดำเนินต่อไปเกินจุดนี้ระหว่างการตรวจสอบความคืบหน้า
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** เป็นส่วนหนึ่งของ **Parity Check Tuning Plus** ปลั๊กอิน<p/>
-สถานะปัจจุบันคือ **ทดลอง** และเป็นไปได้เสมอว่าผู้ช่วยนี้อาจถูกลบออกในอนาคต)
-**(ยินดีรับข้อเสนอแนะเกี่ยวกับแนวคิดพื้นฐานและแนวคิดสำหรับการปรับปรุง)**<p/>
-แนวคิดก็คือว่าผู้ช่วยนี้สามารถใช้งานได้หลังจากการตรวจสอบพาริตีหรือการตรวจสอบการอ่านได้รายงานปัญหาแล้ว และบันทึกรายละเอียดของเซกเตอร์ปัญหาใดๆ ลงในบันทึกระบบ
-ในหลายกรณี ข้อผิดพลาดดังกล่าวอาจเกิดจากปัจจัยภายนอก เช่น สายเคเบิลหรือแหล่งจ่ายไฟ ไม่ใช่จากดิสก์จริง<p/>
-ก็ไม่ใช่เรื่องแปลกเช่นกัน โดยเฉพาะใน **Ryzen/ThreadRipper** ระบบที่ใช้ เพื่อรับข้อผิดพลาดพาริตีแบบสุ่มหาก RAM ถูกโอเวอร์คล็อก
-(อันXMPโปรไฟล์ **คือ** โอเวอร์คล็อก)
-และการรวมกันของเมนบอร์ด/CPU อาจกำหนดขีดจำกัดที่ต่ำกว่า RAM ที่สามารถรองรับได้<p/>
-หากคุณคิดว่าคุณได้แก้ไขปัญหาใดๆ ก็ตามที่ทำให้เกิดปัญหาแล้ว คุณสามารถใช้ตัวช่วยนี้เพื่อดำเนินการตรวจสอบบางส่วนในช่วงที่แคบเพื่อดูว่าปัญหายังคงเกิดขึ้นหรือไม่
-การดำเนินการนี้อาจเร็วกว่าการเรียกใช้การตรวจสอบพาริตีแบบเต็มหรือการตรวจสอบการอ่านเพื่อดูว่าคุณได้แก้ไขปัญหาแล้วหรือเรียกใช้ดิสก์แบบขยายหรือไม่SMARTทดสอบเพื่อทดสอบดิสก์จริง<p/>
-**สำคัญ**: ไม่ควรใช้ผู้ช่วยนี้เป็นทางเลือกแทนการตรวจสอบความเท่าเทียมกันอย่างสมบูรณ์ เมื่อคุณคิดว่าปัญหาได้รับการแก้ไขแล้ว
+ตรวจสอบข้อผิดพลาดของพาริตีที่รายงานในช่วงที่เลือก หลังจากแก้ไขสาเหตุแล้ว ให้ดำเนินการตรวจสอบความเท่าเทียมกันทั้งหมด
 :end
 
 :parityProblemsPlus_sectors_plug:
-> เมื่อคุณคลิกที่ตัวเลือกเพื่อ **แสดงหมายเลขเซกเตอร์** จากนั้นกล่องโต้ตอบจะปรากฏขึ้น
-> ที่แยกรายการจาก syslog ที่แสดงภาคส่วนใด ๆ ที่เท่าเทียมกัน
-> เซกเตอร์จะปรากฏขึ้นและไม่ว่าจะได้รับการแก้ไขหรือเป็นข้อผิดพลาดของพาริตี
+> ตรวจสอบข้อความพาริตีในบันทึกของระบบปัจจุบัน รายการจากบูทรุ่นก่อนอาจไม่สามารถใช้ได้
 :end
 
 :parityProblemsPlus_start_plug:
-> เลือกตำแหน่งที่คุณต้องการให้เริ่มเช็ค  คุณสามารถระบุจุดเริ่มต้นเป็นหมายเลขเซกเตอร์หรือเป็นเปอร์เซ็นต์ของขนาดของพาริตีดิสก์ที่ใหญ่ที่สุดได้
->
-> การระบุเซกเตอร์แบบสัมบูรณ์มีแนวโน้มว่าจะมีประโยชน์เป็นพิเศษเมื่อคุณแยกหมายเลขเซกเตอร์ออกจาก *syslog* เมื่อการตรวจสอบพาริตีดั้งเดิมรายงานข้อผิดพลาดเกี่ยวกับเซกเตอร์เหล่านั้น ในเวอร์ชันอนาคตของปลั๊กอินนี้ ปลั๊กอินอาจได้รับการปรับปรุงเพื่อแยกเซกเตอร์ดังกล่าวออกจาก *syslog* โดยอัตโนมัติ และให้รายการแบบเลื่อนลงแก่คุณ แต่คุณลักษณะนี้ยังไม่ได้นำมาใช้
->
-> ในทางปฏิบัติด้วยเหตุผลทางเทคนิค การตรวจสอบอาจเริ่มเร็วกว่าจุดที่คุณระบุเล็กน้อย แต่จะเริ่มต้นเพียงเล็กน้อยเท่านั้น
+> เลือกภาคแรกหรือเปอร์เซ็นต์ การเริ่มต้นจริงจะถูกปัดเศษลงเป็นผลคูณที่ใกล้ที่สุดของแปดเซกเตอร์
 :end
 
 :parityProblemsPlus_type_plug:
-> เลือกวิธีที่คุณต้องการระบุจุดเริ่มต้นและจุดสิ้นสุด
->
-> คุณน่าจะต้องการใช้หมายเลขเซกเตอร์แบบสัมบูรณ์หากมีหมายเลขที่เคยระบุไว้ใน syslog ว่าเป็นข้อผิดพลาด
-> การใช้หมายเลขเซกเตอร์สัมบูรณ์มีแนวโน้มที่จะแม่นยำกว่าและนำไปสู่การทดสอบที่สั้นกว่า แต่อาจต้องใช้ความพยายามมากกว่าในการตั้งค่า
->
-> ทางเลือกอื่นคือการใช้เปอร์เซ็นต์ เมื่อใช้เปอร์เซ็นต์ หมายเลขเซกเตอร์ที่เป็นตัวแทนเหล่านี้จะถูกคำนวณเป็นเปอร์เซ็นต์ของพาริตีดิสก์ที่ใหญ่ที่สุด
+> ใช้เซกเตอร์สำหรับตำแหน่งบันทึกที่แม่นยำ หรือใช้เปอร์เซ็นต์สำหรับเศษส่วนของอาร์เรย์ การสลับหน่วยจะรักษาช่วงไว้
 :end
 
 :parity_tuning_plus_allops_plug:

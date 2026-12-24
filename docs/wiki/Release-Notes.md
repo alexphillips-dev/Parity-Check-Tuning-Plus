@@ -1,6 +1,16 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.13**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.14**
+
+## 2026.12.23.14 development
+
+- Review the requested sectors, aligned start, array coverage and estimated active time before sending a check. The web form defaults to non-correcting and requires confirmation for writes.
+- Search for repeated P or Q errors, group nearby sectors and prepare a range with a margin. Preparing a range leaves the array idle.
+- Follow the observed position, error count, elapsed time and stop status. Plus checks the current capacity and blocks new requests while the array is stopping.
+- Keep up to 25 Assistant results separately from full History. Compare earlier matching checks, download a technical PDF or delete saved results.
+- Enable specific Assistant emails and optional PDF attachments under Email reports. All Assistant delivery options start disabled.
+
+See [Parity Assistant](Parity-Assistant) and [Email reports](Background-Tasks-and-Notifications#email-reports-on-dev).
 
 ## 2026.12.23.13 development
 

@@ -13,14 +13,18 @@
  outside active period so needs pausing=... mimo aktivní období, takže potřebuje pauzu
  using =... pomocí
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats=Položka crontab by měla mít 5 hodnot oddělených mezerou definujících minuty, hodinu, den v měsíci, měsíc, den v týdnu.  Kliknutím na odkaz crontab získáte další podrobnosti o platných formátech.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health=Samotná neshoda nemůže identifikovat vadný disk. Zkontrolujte kabeláž, napájení, stabilitu paměti a stav disku.
 Action=Akce
 Active=Aktivní
+After addressing the cause, run a full parity check to verify the array=Po vyřešení příčiny spusťte úplnou kontrolu parity a ověřte pole.
 Aligned start sector=Zarovnaný startovní sektor
 All=všechny
 All sizes=Všechny velikosti
 Analyze results from an array operation=Analyzujte výsledky operace pole
+Another array operation is running=Probíhá další operace pole
 Appears to be a %s array operation=Zdá se, že jde o operaci pole %1$s
 Apply=Použít
+Array coverage=Pokrytí pole
 Array has just been started=Pole bylo právě spuštěno
 Array is being started=Pole se spouští
 Array must be started to use this assistant=Chcete-li používat tohoto asistenta, musí být spuštěno pole
@@ -31,34 +35,45 @@ Array operation restarted=Operace pole byla restartována
 Array operation will not be restarted=Operace pole nebude restartována
 Array shutdown=Vypnutí pole
 Array size is not available=Velikost pole není k dispozici
+Array state unavailable=Stav pole není k dispozici
+Array status=Stav pole
 Array stopping=Zastavení pole
 Array stopping while %s was in progress %s=Pole se zastavuje, zatímco %1$s probíhalo %2$s
 Array stopping Restart will be attempted on next array start=Zastavení pole: Restart bude proveden při příštím spuštění pole
 Ascending=Vzestupně
+Assistant email events are independent of regular reports All are off by default=E-mailové události asistenta jsou nezávislé na pravidelných přehledech. Všechny jsou ve výchozím nastavení vypnuté.
+Assistant history is unavailable=Historie Asistenta není k dispozici
 At each increment pause=Při každém pozastavení
+Attach Assistant PDF=Připojit PDF pomocníka
 Automatic=Automaticky
 Automatic parity check pause not configured=Pozastavení automatické kontroly parity není nakonfigurováno
+Automatic stop unconfirmed=Automatické zastavení nepotvrzeno
+Automatic stop unconfirmed Check the operation on Main=Automatické zastavení nepotvrzeno. Zkontrolujte provoz na Main.
 Average Speed=Průměrná rychlost
 Average increments=Průměrné přírůstky
 Average parity check speed=Průměrná rychlost kontroly parity
 Average runtime=Průměrná doba běhu
+Awaiting operation confirmation=Čeká se na potvrzení operace
 Background activity %s=Aktivita na pozadí: %1$s
 Basic=Základní
 Before you can set this option to Yes you must first have enabled system notifications=Než budete moci nastavit tuto možnost na Ano, musíte nejprve povolit systémová upozornění.
+Cancel=Zrušit
 Cancel a running parity check=Zrušte probíhající kontrolu parity
 Cancel request=Zrušit požadavek
 Canceled=Zrušeno
 Canceled Full coverage was not confirmed=Zrušeno. Plné pokrytí nebylo potvrzeno.
 Chart metric=Metrika grafu
-Check=Zkontrolujte
+Check preview=Zkontrolujte náhled
 Check running Plus could not initialize tracking=Kontrola probíhá. Plus nemohl zahájit sledování průběhu.
 Check start unconfirmed Verify array status before retrying=Spuštění kontroly nebylo potvrzeno. Před dalším pokusem ověřte stav pole.
 Check the pause in Unraid before resuming manually=Zkontrolujte pauzu Unraid před ručním obnovením.
 Check the report options, alias and HTTPS address=Zkontrolujte možnosti sestavy, alias a adresu HTTPS.
 Check the server, port, email addresses and login details=Zkontrolujte server, port, e-mailové adresy a přihlašovací údaje.
-Choose a start point and a larger end point within the disk=Vyberte počáteční bod a větší koncový bod na disku
+Checkable capacity=Kontrolovatelná kapacita
 Choose sectors or percentages=Vyberte sektory nebo procenta
 Choose whether to write corrections=Vyberte, zda chcete psát opravy
+Clear Assistant history=Vymazat historii Asistenta
+Clear selection=Jasný výběr
 Click to show Array Operations history=Kliknutím zobrazíte historii operací pole
 Click to show Parity check entries from syslog=Kliknutím zobrazíte položky kontroly parity ze syslogu
 Close=Zavřít
@@ -71,6 +86,9 @@ Completed with errors=Dokončeno s chybami
 Configuration=Konfigurace
 Configured=Nakonfigurováno
 Connection security=Zabezpečení připojení
+Copied=Zkopírováno
+Copy sector=Kopírovat sektor
+Corrected=Opraveno
 Correcting=Opravování
 Correction mode=Korekční režim
 Current restrictions=Současná omezení
@@ -84,6 +102,9 @@ Date=Datum
 Debug=Ladit
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Režim ladění má uživatelům poskytnout pocit, kdy je plugin aktivní. Režim ladění může generovat časté dodatečné položky protokolu v souboru syslog, takže pokud vás tyto informace nezajímají, nenechávejte režim ladění aktivní.
 Defaults=Výchozí
+Delete all saved Assistant results=Smazat všechny uložené výsledky Asistenta?
+Delete result=Smazat výsledek
+Delete this Assistant result=Smazat tento výsledek Asistenta?
 Descending=Sestupně
 Detailed=Podrobné
 Detected a change to the disk configuration=Zjištěna změna konfigurace disku
@@ -121,6 +142,7 @@ Error=Chyba
 Error in custom entry=Chyba ve vlastním zadání
 Errors=Chyby
 Errors were reported Review disk health and the operation history=Byly hlášeny chyby. Zkontrolujte stav disku a historii operací.
+Estimated active time=Odhadovaná doba aktivity
 Estimated active time left=Odhadovaný zbývající aktivní čas
 Estimated finish if uninterrupted=Odhadovaný konec, pokud nebude přerušen
 Estimated windows left=Zbývá odhadovaná okna
@@ -136,10 +158,12 @@ Flash only=Pouze blesk
 Following drives overheated=Následující disky se přehřály
 Friday=pátek
 High disk temperatures can shutdown server=Vysoké teploty disku mohou server vypnout
+Historical speed=Historická rychlost
 History=Historie
 Inactive time=Neaktivní doba
 Incompatible options=Nekompatibilní možnosti
 Inconsisten state information - Restart requested but no progress file=Nekonzistentní informace o stavu – Je požadován restart, ale žádný soubor průběhu
+Incorrect=Špatně
 Increment details=Zvyšte podrobnosti
 Increment frequency=Zvyšte frekvenci
 Increment pause time=Zvyšte čas pauzy
@@ -148,6 +172,7 @@ Increment resume time=Zvyšte čas obnovení
 Increment window=Přírůstkové okno
 Increments=Přírůstky
 Interrupted=Přerušeno
+Interrupted or canceled checks=Přerušené nebo zrušené kontroly
 Invalid check range=Neplatný kontrolní rozsah
 Invalid schedule=Neplatný rozvrh
 Invalid timestamp=Neplatné časové razítko
@@ -170,18 +195,22 @@ Manual=Manuál
 Manual pause=Manuální pauza
 Manually paused=Ručně pozastaveno
 Manually resumed=Obnoveno ručně
+Margin on each side=Okraj na každé straně
 Mark Unraid version changes=Označit změny verze Unraid
 Measurements=Měření
 Median speed=Střední rychlost
 Method used to specify start and stop points=Metoda používaná k určení počátečních a koncových bodů
 Missing readings=Chybějící údaje
 Monday=pondělí
+Monitor interval=Interval sledování
 Multiple increments=Vícenásobné zvýšení
 Native array state unavailable=Stav nativního pole není k dispozici
 Native check command failed=Nativní kontrolní příkaz selhal
 Native command did not reach the requested state=Nativní příkaz nedosáhl požadovaného stavu
 Native start accepted, awaiting confirmation=Nativní start přijat, čeká se na potvrzení
 Native status=Nativní stav
+Nearby sectors up to 128 MiB apart are grouped together=Blízké sektory až do vzdálenosti 128 MiB od sebe jsou seskupeny.
+Newest first=Nejdříve nejnovější
 Next=Další
 Next eligible window=Další vhodné okno
 Next scheduled window=Další naplánované okno
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=Žádné srovnatelné kontroly
 No confirmed Plus stop=Žádná potvrzená zastávka Plus
 No matching history rows=Žádné odpovídající řádky historie
+No matching sectors=Žádné odpovídající sektory
 No parity check entries found in syslog=V syslog nebyly nalezeny žádné položky kontroly parity
 No parity check history present=Chybí historie kontroly parity
 No parity present, so no automatic parity check=Žádná parita, takže žádná automatická kontrola parity
 No restart information present=Nejsou k dispozici žádné informace o restartu
+No saved Assistant checks=Žádné uložené kontroly Asistenta
 No upcoming schedule edges=Žádné nadcházející časové limity
 Non-Correcting=Neopravující
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Neopravující kontrola. Před rozhodnutím o opravné kontrole zkontrolujte stav disku a historii parity.
@@ -208,14 +239,19 @@ Not allowed as %s already running=Není povoleno, protože %1$s již běží
 Not automatic check %s=Není automatická kontrola (%1$s)
 Not recorded=Nezaznamenáno
 Notifications not enabled=Oznámení nejsou povolena
+Observed coverage=Pozorované pokrytí
 Observed wait times=Dodržené čekací doby
 Observed waits may overlap=Pozorovaná čekání se mohou překrývat
+Occurrences=Výskyty
 Off.=Vypnuto
+Oldest first=Nejdříve nejstarší
 On completion=Po dokončení
 On completion and at each increment pause=Po dokončení a při každém pozastavení
 Only able to start a Read-Check as no parity drive present=Čtení lze spustit pouze tehdy, když není přítomna žádná paritní jednotka
 Only able to start a Read-Check due to number of disabled drives=Pouze možné spustit kontrolu čtení kvůli počtu zakázaných jednotek
+Only recent entries are shown=Jsou zobrazeny pouze poslední záznamy
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Zobrazí se pouze zaznamenané detaily. Aktuální plán nám nemůže říct, jak začala dřívější operace.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Prohledává se pouze aktuální systémový protokol. Restart nebo rotace protokolu mohou odstranit starší záznamy. Opakované chyby vyžadují další vyšetřování.
 Open Unraid=Otevřít Unraid
 Operation details=Podrobnosti operace
 Operation insights=Přehled operací
@@ -230,17 +266,23 @@ PDF attachment=PDF příloha
 PDF technical notes=Technické poznámky ve formátu PDF
 PDF temperatures by drive slot=Teploty PDF podle slotu jednotky
 Parity Check=Kontrola parity
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus protokolování
 Parity Check Tuning Plus status=Parity Check Tuning Plus stavu
 Parity Operation History=Historie paritních operací
 Parity Sync Data Rebuild=Paritní synchronizace / opětovné sestavení dat
+Parity check entries from syslog=Záznamy kontroly parity ze syslogu
 Parity check trends=Trendy kontroly parity
+Parity disk=Paritní disk
+Parity disks=Paritní disky
 Parity drives=Paritní jednotky
 Parity-Check=Kontrola parity
 Parity-Sync=Paritní synchronizace
 Partial=Částečná
 Partial check=Částečná kontrola
 Partial check not started=Částečná kontrola nebyla zahájena
+Partial checks completed=Částečné kontroly dokončeny
+Partial checks with errors=Částečné kontroly s chybami
 Partial parity check %s=Částečná kontrola parity (%1$s)
 Passed=Prošel
 Password or app password=Heslo nebo heslo aplikace
@@ -269,6 +311,7 @@ Plus operation types=Plus typy operací
 Plus stop confirmed=Plus zastávka potvrzena
 Port=Port
 Position=Pozice
+Prepare range=Připravte rozsah
 Preview email and PDF=Náhled e-mailu a PDF
 Preview ready No email was sent=Náhled připraven. Nebyl odeslán žádný e-mail.
 Preview report=Náhled sestavy
@@ -276,24 +319,35 @@ Preview schedule=Náhled rozvrhu
 Preview support data=Náhled dat podpory
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Náhled používá aktuální možnosti bez odeslání nebo uložení. Odesílání používá uloženého příjemce a poslední dokončenou operaci.
 Previous=Předchozí
+Previous Assistant checks=Předchozí kontroly Asistenta
 Previous checks=Předchozí kontroly
+Previous comparable check=Předchozí srovnatelná kontrola
 Progress=Pokrok
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Průběh je pravidelně vzorkován. Krátká kontrola může projít svým cílem mezi vzorky. Odhad využívá srovnatelné dokončené kontroly a nezahrnuje pauzy a zpoždění zastavení.
 Range=Rozsah
+Raw entries=Syrové záznamy
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Pokud se změní server, port, zabezpečení nebo uživatelské jméno, zadejte heslo znovu. U přenosu bez ověření ponechte obě pole pro přihlášení prázdná.
 Read Check=Přečtěte si Kontrola
 Read-Check=Read-Check
+Ready=Připraveno
 Recent increments=Poslední přírůstky
 Recipient email=E-mail příjemce
 Records loaded=Záznamy načteny
 Records skipped=Záznamy přeskočeny
+Refresh=Obnovit
 Remaining data=Zbývající data
 Remove email settings=Odebrat nastavení e-mailu
 Remove the SMTP configuration and saved password=Odebrat konfiguraci SMTP a uložené heslo?
+Repeat range=Rozsah opakování
 Repeated temperature pauses were observed Review cooling and the configured limits=Byly pozorovány opakované teplotní pauzy. Zkontrolujte chlazení a nakonfigurované limity.
 Report identification=Identifikace zprávy
 Report options=Možnosti přehledu
 Report preview=Náhled přehledu
+Reported sectors in range=Hlášené sektory v dosahu
+Request failed Reload the page and try again=Požadavek se nezdařil. Znovu načtěte stránku a zkuste to znovu.
 Requested end sector=Požadovaný koncový sektor
+Requested size=Požadovaná velikost
+Requested start sector=Požadovaný počáteční sektor
 Requires Unraid 6103 or later=Vyžaduje Unraid 6.10.3 nebo novější
 Reset filters=Resetovat filtry
 Reset settings to defaults=Obnovte výchozí nastavení
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=Obnovení z�
 Resumed=Obnoveno
 Review the result in Unraid Main and History=Zkontrolujte výsledek v Unraid Hlavní a Historie.
 Rows per page=Počet řádků na stránku
+Running · Automatic stop armed=V chodu · Automatické zastavení aktivováno
 Runtime=Doba běhu
 SMTP authentication failed Check the username and app password=Ověření SMTP se nezdařilo. Zkontrolujte uživatelské jméno a heslo aplikace.
 SMTP server=SMTP server
@@ -321,12 +376,17 @@ Saturday=sobota
 Save changes before testing=Před testováním uložte změny.
 Save email settings=Uložte nastavení e-mailu
 Save email settings before sending a test The PDF attachment is optional=Před odesláním testu uložte nastavení e-mailu. Příloha PDF je volitelná.
+Saving results=Ukládání výsledků
 Schedule preview unavailable=Náhled plánu není k dispozici
 Scheduled=Naplánováno
+Search entries=Hledat záznamy
 Search operations=Vyhledat operace
 Sector Numbers=Sektorová čísla
 Sector endpoints must be whole numbers within the disk=Koncové body sektoru musí být celá čísla na disku
 Sectors=Sektory
+Select group=Vyberte skupinu
+Select visible=Vyberte viditelné
+Selected sectors=Vybrané sektory
 Send last completed report=Odeslat poslední dokončenou zprávu
 Send notification=Odeslat oznámení
 Send notifications for Pause or Resume of increments=Odesílat upozornění na pozastavení nebo obnovení přírůstků
@@ -360,20 +420,29 @@ Start a correcting parity check=Spusťte kontrolu opravné parity
 Start a non-correcting parity check=Spusťte neopravující kontrolu parity
 Start a parity check with scheduled settings=Spusťte kontrolu parity s naplánovaným nastavením
 Start a partial parity check=Spusťte kontrolu částečné parity
+Start confirmed=Start potvrzen
+Start correcting check=Začněte opravovat kontrolu
 Start date=Datum zahájení
+Start partial check=Spusťte částečnou kontrolu
 Start point for check=Výchozí bod pro kontrolu
 Start the array=Spusťte pole
 Start the array and wait for other array operations to finish=Spusťte pole a počkejte na dokončení ostatních operací pole
+Start unconfirmed Check array status before retrying=Start nepotvrzený. Před dalším pokusem zkontrolujte stav pole.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Začněte s neopravující kontrolou. Povolte opravy pouze v případě, že chcete aktualizovat paritu.
 Starting Shutdown=Spouštění vypnutí
 Status=Stav
+Stop failed Plus will retry while ownership is verified=Zastavení se nezdařilo. Plus to zkusí znovu, dokud bude vlastnictví ověřeno.
+Stop requested Waiting for native confirmation=Je požadováno zastavení. Čekání na nativní potvrzení.
 Stop the array=Zastavte pole
 Successful=Úspěšné
 Summary=Shrnutí
 Sunday=neděle
 Syslog and Flash=Syslog a Flash
+Syslog is unavailable=Syslog není k dispozici
 Syslog only=Pouze syslog
 System crashed=Systém se zhroutil
 TLS verification failed Check the server name, certificate and port=Ověření TLS se nezdařilo. Zkontrolujte název serveru, certifikát a port.
+Target reached Waiting for the monitor=Cíl dosažen. Čekání na monitor.
 Temperature=Teplota
 Temperature Pause and Resume=Teplotní pauza a obnovení?
 Temperature summary=Shrnutí teploty
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Hodnota Pokračovat musí být větší než Pozastavit, aby funkce Pozastavení a Pokračování související s teplem fungovaly správně, protože se obě odečítají od varovné hodnoty teploty disku při výpočtu požadované teploty.
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=Nastavení kontroly kumulativní parity Unraid musí být nastaveno na Ne, chcete-li použít plugin Parity Check Tuning Plus ke spouštění operací pole v přírůstcích.
 The attached PDF contains the technical report=Technickou zprávu obsahuje přiložené PDF.
+The check may continue beyond the requested end before Plus can stop it=Kontrola může pokračovat i za požadovaným koncem, než ji Plus může zastavit.
 The end point must be larger than the start=Koncový bod musí být větší než začátek
 The following are also available for testing purposes only=Následující jsou také k dispozici pouze pro účely testování
 The operation failed Review the native status and Unraid system log=Operace se nezdařila. Zkontrolujte nativní stav a Unraid systémový protokol.
 The operation finished without reported errors=Operace byla dokončena bez hlášených chyb.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Hodnota, kterou jste zadali, se zdá neobvykle velká, protože nejde o absolutní hodnotu, ale je relativní k hodnotě zadané pro úroveň výstrahy teploty disku na úrovni Unraid
 Thermal pauses=Tepelné pauzy
+This check writes parity corrections and may continue past the requested end=Tato kontrola zapisuje opravy parity a může pokračovat za požadovaný konec.
 This increment has paused The operation is incomplete=Aktuální úsek je pozastaven. Operace ještě neskončila.
 This might affect array integrity=To může ovlivnit integritu pole
 This report is unavailable or changed Reload History and try again=Tento přehled je nedostupný nebo změněn. Znovu načtěte historii a zkuste to znovu.
@@ -398,6 +469,7 @@ Thursday=čtvrtek
 Tidy shutdown file not present in %s event=Upravený soubor vypnutí není přítomen v události %1$s
 Time breakdown=Časový rozpis
 Trigger=Spoušť
+Troubleshooting and help=Odstraňování problémů a pomoc
 Tuesday=úterý
 Unable to save email settings Check the boot device=Nastavení e-mailu nelze uložit. Zkontrolujte spouštěcí zařízení.
 Unable to stop array=Pole nelze zastavit
@@ -414,6 +486,7 @@ Unraid version=Verze Unraid
 Unrecognized option=Nerozpoznaná možnost
 Unsupported format=Nepodporovaný formát
 Unusually large value=Nezvykle velká hodnota?
+Up to 32 historical syslog sectors in the requested range=Až 32 historických sektorů syslog v požadovaném rozsahu.
 Update cron table entries=Aktualizujte položky tabulky cron
 Updated cron settings are in %s=Aktualizovaná nastavení cronu jsou v %1$s
 Usage=Využití
@@ -431,6 +504,7 @@ Waiting=Čekání
 Waiting for=Čekání na
 Wednesday=středa
 Weekly=Týdenní
+What does a parity error mean=Co znamená chyba parity?
 Write Corrections to Parity=Napište opravy do Parity
 Write current settings to syslog=Zapište aktuální nastavení do syslog
 Yes.=Ano
@@ -448,46 +522,23 @@ Zoom out=Oddálit
 :end
 
 :parityProblemsPlus_end_plug:
-> Vyberte, kde chcete, aby kontrola skončila. Koncový bod můžete zadat buď jako číslo sektoru nebo jako procento velikosti disku s největší paritou.
->
-> V praxi z technických důvodů může kontrola skončit později, než je bod, který určíte, protože kontrola se provádí pouze jednou za minutu, aby se zjistilo, zda bylo dosaženo koncového bodu.
+> K určení koncového bodu použijte větší hodnotu. Operace může pokračovat i za tímto bodem mezi kontrolami průběhu.
 :end
 
 :parityProblemsPlus_intro_plug:
-**Parity Check Tuning Plus Assistant** je součástí pluginu **Parity Check Tuning Plus**.<p/>
-Aktuální stav je **EXPERIMENTÁLNÍ** a je vždy možné, že tento asistent může být v budoucnu odstraněn).
-**(uvítáme zpětnou vazbu na základní koncept a nápady na zlepšení)**.<p/>
-Myšlenka je taková, že tohoto asistenta lze použít poté, co kontrola parity nebo kontrola čtení nahlásila problémy a zapsala podrobnosti o všech problémových sektorech do syslogu.
-V mnoha případech mohou být tyto chyby způsobeny spíše vnějšími faktory, jako je kabeláž nebo napájecí zdroj, než skutečné disky.<p/>
-Není také neobvyklé, zejména na systémech založených na **Ryzen/ThreadRipper**, získat náhodné chyby parity, pokud je RAM přetaktována
-(profil XMP **je** přetaktování),
-a kombinace základní deska/CPU může také ukládat limity, které jsou nižší, než je RAM schopná podporovat.<p/>
-Pokud si myslíte, že jste napravili cokoliv, co způsobilo problémy, můžete pomocí tohoto asistenta provést částečnou kontrolu v úzkém rozsahu, abyste zjistili, zda problém přetrvává.
-To může být mnohem rychlejší než nutnost spustit úplnou kontrolu parity nebo kontrolu čtení, abyste zjistili, zda jste problém vyřešili, nebo spustit rozšířený SMART test disku k otestování skutečného disku.<p/>
-**DŮLEŽITÉ**: Tento asistent by nikdy neměl být používán jako alternativa ke spuštění úplné kontroly parity, jakmile si myslíte, že byl problém vyřešen.
+Prozkoumejte hlášené chyby parity ve vybraném rozsahu. Po vyřešení příčiny spusťte úplnou kontrolu parity.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Když kliknete na možnost **Zobrazit čísla sektorů**, zobrazí se dialogové okno a
-> který extrahuje záznamy ze syslogu, které ukázaly všechny sektory s jakoukoli paritou
-> sektor a zda byl opravován nebo jde o chybu parity.
+> Zkontrolujte paritní zprávy v aktuálním systémovém protokolu. Záznamy ze starších bot nemusí být dostupné.
 :end
 
 :parityProblemsPlus_start_plug:
-> Vyberte, odkud má kontrola začít.  Počáteční bod můžete zadat buď jako číslo sektoru nebo jako procento velikosti největšího paritního disku.
->
-> Zadání absolutních sektorů bude pravděpodobně zvláště užitečné, když jste extrahovali čísla sektorů z *syslog*, když původní kontrola parity hlásila chyby v těchto sektorech. V budoucí verzi tohoto pluginu může být plugin vylepšen tak, aby automaticky extrahoval takové sektory z *syslog* a poskytl vám rozevírací seznam, ale tato funkce ještě není implementována.
->
-> V praxi může kontrola z technických důvodů začít o něco dříve, než je bod, který určíte, ale bude to jen o malou částku.
+> Vyberte první sektor nebo procento. Skutečný začátek je zaokrouhlen dolů na nejbližší násobek osmi sektorů.
 :end
 
 :parityProblemsPlus_type_plug:
-> Vyberte způsob, jakým chcete určit počáteční a koncový bod.
->
-> Pravděpodobně budete chtít použít absolutní čísla sektorů, pokud existují čísla, která byla dříve uvedena v syslog jako chybová.
-> Použití absolutních čísel sektorů bývá přesnější a vede ke kratším testům, ale může být náročnější na nastavení.
->
-> Alternativou je použití procent. Při použití procent jsou čísla sektorů, která představují, počítána jako procenta disku s největší paritou.
+> Použijte sektory pro přesné umístění protokolu nebo procenta pro zlomek pole. Spínací jednotky zachovávají dosah.
 :end
 
 :parity_tuning_plus_allops_plug:

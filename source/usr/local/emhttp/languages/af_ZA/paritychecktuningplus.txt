@@ -13,14 +13,18 @@
  outside active period so needs pausing=... buite aktiewe tydperk moet dus pouses
  using =... gebruik
 A crontab entry should have 5 space-separated values defining the minutes, hour, day of the month, month, day of the week Click on the crontab link to get more details on valid formats='n Crontab-inskrywing moet 5 spasie-geskeide waardes hê wat die minute, uur, dag van die maand, maand, dag van die week definieer.  Klik op die crontab-skakel om meer besonderhede oor geldige formate te kry.
+A mismatch alone cannot identify a faulty disk Check cabling, power, memory stability and disk health='n Mispassing alleen kan nie 'n foutiewe skyf identifiseer nie. Gaan bekabeling, krag, geheuestabiliteit en skyfgesondheid na.
 Action=Aksie
 Active=Aktief
+After addressing the cause, run a full parity check to verify the array=Nadat u die oorsaak aangespreek het, voer 'n volle pariteitskontrole uit om die skikking te verifieer.
 Aligned start sector=Belynde beginsektor
 All=Almal
 All sizes=Alle groottes
 Analyze results from an array operation=Ontleed resultate van 'n skikkingsbewerking
+Another array operation is running=Nog 'n skikking-bewerking loop
 Appears to be a %s array operation=Dit blyk 'n %1$s skikking bewerking te wees
 Apply=Doen aansoek
+Array coverage=Skikking dekking
 Array has just been started=Skikking is pas begin
 Array is being started=Skikking word begin
 Array must be started to use this assistant=Skikking moet begin word om hierdie assistent te gebruik
@@ -31,34 +35,45 @@ Array operation restarted=Skikkingsbewerking is herbegin
 Array operation will not be restarted=Skikkingsbewerking sal nie herbegin word nie
 Array shutdown=Skikking afskakel
 Array size is not available=Skikkingsgrootte is nie beskikbaar nie
+Array state unavailable=Skikkingstatus onbeskikbaar
+Array status=Skikking status
 Array stopping=Skikking stop
 Array stopping while %s was in progress %s=Skikking stop terwyl %1$s aan die gang was %2$s
 Array stopping Restart will be attempted on next array start=Skikking stop: Herbegin sal probeer word met die volgende skikking begin
 Ascending=Stygend
+Assistant email events are independent of regular reports All are off by default=Assistent-e-posgeleenthede is onafhanklik van gereelde verslae. Almal is by verstek af.
+Assistant history is unavailable=Assistent-geskiedenis is nie beskikbaar nie
 At each increment pause=By elke onderbreking
+Attach Assistant PDF=Heg Assistent PDF aan
 Automatic=Outomatiese
 Automatic parity check pause not configured=Outomatiese pariteitkontrole-pouse nie opgestel nie
+Automatic stop unconfirmed=Outomatiese stop onbevestig
+Automatic stop unconfirmed Check the operation on Main=Outomatiese stop onbevestig. Gaan die werking op Main na.
 Average Speed=Gemiddelde spoed
 Average increments=Gemiddelde inkremente
 Average parity check speed=Gemiddelde pariteitskontrolespoed
 Average runtime=Gemiddelde looptyd
+Awaiting operation confirmation=Wag op bevestiging van die operasie
 Background activity %s=Agtergrondaktiwiteit: %1$s
 Basic=Basies
 Before you can set this option to Yes you must first have enabled system notifications=Voordat jy hierdie opsie op Ja kan stel, moet jy eers stelselkennisgewings geaktiveer het.
+Cancel=Kanselleer
 Cancel a running parity check=Kanselleer 'n lopende pariteitstjek
 Cancel request=Kanselleer versoek
 Canceled=Gekanselleer
 Canceled Full coverage was not confirmed=Gekanselleer. Volledige dekking is nie bevestig nie.
 Chart metric=Grafiekmetriek
-Check=Kontroleer
+Check preview=Gaan voorskou na
 Check running Plus could not initialize tracking=Die kontrole loop. Plus kon nie vordering begin volg nie.
 Check start unconfirmed Verify array status before retrying=Die begin van die kontrole is nie bevestig nie. Gaan die skikkingstatus na voordat jy weer probeer.
 Check the pause in Unraid before resuming manually=Gaan die pouse in Unraid voordat u handmatig hervat.
 Check the report options, alias and HTTPS address=Gaan die verslagopsies, alias en HTTPS-adres na.
 Check the server, port, email addresses and login details=Gaan die bediener, poort, e-posadresse en aanmeldbesonderhede na.
-Choose a start point and a larger end point within the disk=Kies 'n beginpunt en 'n groter eindpunt binne die skyf
+Checkable capacity=Kontroleerbare kapasiteit
 Choose sectors or percentages=Kies sektore of persentasies
 Choose whether to write corrections=Kies of jy regstellings wil skryf
+Clear Assistant history=Vee Assistent-geskiedenis uit
+Clear selection=Vee keuse uit
 Click to show Array Operations history=Klik om Array Operations-geskiedenis te wys
 Click to show Parity check entries from syslog=Klik om Pariteitkontrole-inskrywings vanaf syslog te wys
 Close=Maak toe
@@ -71,6 +86,9 @@ Completed with errors=Voltooi met foute
 Configuration=Konfigurasie
 Configured=Gekonfigureer
 Connection security=Verbinding sekuriteit
+Copied=Gekopieer
+Copy sector=Kopieer sektor
+Corrected=Reggestel
 Correcting=Regstel
 Correction mode=Regstellingsmodus
 Current restrictions=Huidige beperkings
@@ -84,6 +102,9 @@ Date=Datum
 Debug=Ontfout
 Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Ontfoutmodus is bedoel om gebruikers 'n gevoel te gee vir wanneer die inprop aktief is. Ontfoutmodus kan gereelde bykomende loginskrywings in die syslog-lêer genereer, so moenie ontfoutmodus aktief laat as jy nie in hierdie inligting belangstel nie.
 Defaults=Verstek
+Delete all saved Assistant results=Vee alle gestoorde Assistent-resultate uit?
+Delete result=Vee resultaat uit
+Delete this Assistant result=Vee hierdie Assistent-resultaat uit?
 Descending=Dalend
 Detailed=Gedetailleerd
 Detected a change to the disk configuration=Bespeur 'n verandering aan die skyfkonfigurasie
@@ -121,6 +142,7 @@ Error=Fout
 Error in custom entry=Fout in gepasmaakte inskrywing
 Errors=Foute
 Errors were reported Review disk health and the operation history=Foute is aangemeld. Hersien skyfgesondheid en die operasiegeskiedenis.
+Estimated active time=Geskatte aktiewe tyd
 Estimated active time left=Geskatte aktiewe tyd oor
 Estimated finish if uninterrupted=Geskatte afwerking indien ononderbroke
 Estimated windows left=Geskatte vensters oor
@@ -136,10 +158,12 @@ Flash only=Slegs flits
 Following drives overheated=Volgende aandrywers het oorverhit
 Friday=Vrydag
 High disk temperatures can shutdown server=Hoë skyftemperature kan bediener afsluit
+Historical speed=Historiese spoed
 History=Geskiedenis
 Inactive time=Onaktiewe tyd
 Incompatible options=Onversoenbare opsies
 Inconsisten state information - Restart requested but no progress file=Inkonsekwente staatinligting - Herbegin versoek maar geen vorderinglêer nie
+Incorrect=Verkeerd
 Increment details=Verhoog besonderhede
 Increment frequency=Verhoog frekwensie
 Increment pause time=Verhoog pousetyd
@@ -148,6 +172,7 @@ Increment resume time=Verhoog hervat tyd
 Increment window=Verhoog venster
 Increments=Inkremente
 Interrupted=Onderbreek
+Interrupted or canceled checks=Onderbreek of gekanselleer tjeks
 Invalid check range=Ongeldige kontrolereeks
 Invalid schedule=Ongeldige skedule
 Invalid timestamp=Ongeldige tydstempel
@@ -170,18 +195,22 @@ Manual=Handleiding
 Manual pause=Handmatige pouse
 Manually paused=Handmatig onderbreek
 Manually resumed=Handmatig hervat
+Margin on each side=Marge aan elke kant
 Mark Unraid version changes=Merk veranderinge in die Unraid-weergawe
 Measurements=Mates
 Median speed=Mediaan spoed
 Method used to specify start and stop points=Metode wat gebruik word om begin- en stoppunte te spesifiseer
 Missing readings=Ontbrekende lesings
 Monday=Maandag
+Monitor interval=Monitor interval
 Multiple increments=Veelvuldige inkremente
 Native array state unavailable=Oorspronklike skikkingstaat nie beskikbaar nie
 Native check command failed=Inheemse kontrole-opdrag het misluk
 Native command did not reach the requested state=Inheemse bevel het nie die gevraagde toestand bereik nie
 Native start accepted, awaiting confirmation=Inheemse begin aanvaar, wag op bevestiging
 Native status=Inheemse status
+Nearby sectors up to 128 MiB apart are grouped together=Nabygeleë sektore tot 128 MiB uitmekaar word saam gegroepeer.
+Newest first=Nuutste eerste
 Next=Volgende
 Next eligible window=Volgende geskikte venster
 Next scheduled window=Volgende geskeduleerde venster
@@ -197,10 +226,12 @@ No check is made to see if there is any other activity running on the server at 
 No comparable checks=Geen vergelykbare tjeks nie
 No confirmed Plus stop=Geen bevestigde Plus-stop nie
 No matching history rows=Geen ooreenstemmende geskiedenisrye nie
+No matching sectors=Geen ooreenstemmende sektore nie
 No parity check entries found in syslog=Geen pariteitkontrole-inskrywings gevind in syslog nie
 No parity check history present=Geen pariteitstjekgeskiedenis teenwoordig nie
 No parity present, so no automatic parity check=Geen pariteit teenwoordig nie, dus geen outomatiese pariteitkontrole nie
 No restart information present=Geen herbegin inligting teenwoordig nie
+No saved Assistant checks=Geen gestoorde Assistent-tjeks nie
 No upcoming schedule edges=Geen komende skedule rande
 Non-Correcting=Nie-regstellend
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Nie-korrigerende tjek. Hersien skyfgesondheid en pariteitsgeskiedenis voordat jy op 'n regstellende tjek besluit.
@@ -208,14 +239,19 @@ Not allowed as %s already running=Nie toegelaat nie aangesien %1$s reeds loop
 Not automatic check %s=Nie outomatiese kontrole nie (%1$s)
 Not recorded=Nie aangeteken nie
 Notifications not enabled=Kennisgewings nie geaktiveer nie
+Observed coverage=Waargenome dekking
 Observed wait times=Waargeneem wagtye
 Observed waits may overlap=Waargenome wagte kan oorvleuel
+Occurrences=Voorvalle
 Off.=Af
+Oldest first=Oudste eerste
 On completion=By voltooiing
 On completion and at each increment pause=By voltooiing en elke onderbreking
 Only able to start a Read-Check as no parity drive present=Kan slegs 'n leeskontrole begin aangesien geen pariteitsaandrywing teenwoordig is nie
 Only able to start a Read-Check due to number of disabled drives=Kan slegs 'n leeskontrole begin as gevolg van die aantal gedeaktiveerde aandrywers
+Only recent entries are shown=Slegs onlangse inskrywings word gewys
 Only recorded details are shown The current schedule cannot tell us how an earlier operation started=Slegs aangetekende besonderhede word gewys. Die huidige skedule kan ons nie vertel hoe 'n vroeëre operasie begin het nie.
+Only the current system log is searched A reboot or log rotation can remove older entries Repeated errors warrant further investigation=Slegs die huidige stelsellogboek word deursoek. 'n Herlaai of log-rotasie kan ouer inskrywings verwyder. Herhaalde foute regverdig verdere ondersoek.
 Open Unraid=Maak oop Unraid
 Operation details=Besonderhede van die bewerking
 Operation insights=Operasie insigte
@@ -230,17 +266,23 @@ PDF attachment=PDF-aanhegsel
 PDF technical notes=PDF tegniese notas
 PDF temperatures by drive slot=PDF-temperature volgens dryfgleuf
 Parity Check=Pariteitskontrole
+Parity Check Tuning Plus Assistant=Parity Check Tuning Plus Assistant
 Parity Check Tuning Plus logging=Parity Check Tuning Plus aanteken
 Parity Check Tuning Plus status=Parity Check Tuning Plus status
 Parity Operation History=Pariteit Operasie Geskiedenis
 Parity Sync Data Rebuild=Pariteitsinkronisering / Dataherbou
+Parity check entries from syslog=Pariteitkontrole-inskrywings vanaf syslog
 Parity check trends=Pariteit kontrole tendense
+Parity disk=Pariteitskyf
+Parity disks=Pariteitskywe
 Parity drives=Pariteit dryf
 Parity-Check=Pariteit-kontrole
 Parity-Sync=Pariteit-sinkronisering
 Partial=Gedeeltelik
 Partial check=Gedeeltelike kontrole
 Partial check not started=Gedeeltelike kontrole nie begin nie
+Partial checks completed=Gedeeltelike tjeks voltooi
+Partial checks with errors=Gedeeltelike kontrole met foute
 Partial parity check %s=Gedeeltelike pariteitskontrole (%1$s)
 Passed=Geslaag
 Password or app password=Wagwoord of programwagwoord
@@ -269,6 +311,7 @@ Plus operation types=Plus tipes operasie
 Plus stop confirmed=Plus stop bevestig
 Port=Port
 Position=Posisie
+Prepare range=Berei reeks voor
 Preview email and PDF=Voorskou e-pos en PDF
 Preview ready No email was sent=Voorskou gereed. Geen e-pos is gestuur nie.
 Preview report=Voorskou verslag
@@ -276,24 +319,35 @@ Preview schedule=Voorskou skedule
 Preview support data=Voorskou ondersteuningsdata
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=Voorskou gebruik die huidige opsies sonder om te stuur of te stoor. Stuur gebruik die gestoorde ontvanger en jongste voltooide bewerking.
 Previous=Vorige
+Previous Assistant checks=Vorige Assistent-tjeks
 Previous checks=Vorige tjeks
+Previous comparable check=Vorige vergelykbare tjek
 Progress=Vordering
+Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Vordering word periodiek gemonster. 'n Kort tjek kan sy teiken tussen monsters slaag. Die skatting gebruik vergelykbare voltooide tjeks en sluit pouses en stopvertragings uit.
 Range=Reeks
+Raw entries=Rou inskrywings
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Voer die wagwoord weer in as die bediener, poort, sekuriteit of gebruikersnaam verander. Laat beide aanmeldvelde leeg vir 'n aflos sonder verifikasie.
 Read Check=Lees Check
 Read-Check=Lees-kontroleer
+Ready=Gereed
 Recent increments=Onlangse inkremente
 Recipient email=Ontvanger e-pos
 Records loaded=Rekords gelaai
 Records skipped=Rekords oorgeslaan
+Refresh=Verfris
 Remaining data=Oorblywende data
 Remove email settings=Verwyder e-posinstellings
 Remove the SMTP configuration and saved password=Verwyder die SMTP-konfigurasie en gestoorde wagwoord?
+Repeat range=Herhaal reeks
 Repeated temperature pauses were observed Review cooling and the configured limits=Herhaalde temperatuurpouses is waargeneem. Hersien verkoeling en die gekonfigureerde limiete.
 Report identification=Rapporteer identifikasie
 Report options=Rapporteer opsies
 Report preview=Verslagvoorskou
+Reported sectors in range=Gerapporteerde sektore binne reeks
+Request failed Reload the page and try again=Versoek het misluk. Herlaai die bladsy en probeer weer.
 Requested end sector=Versoek eindsektor
+Requested size=Aangevraagde grootte
+Requested start sector=Aansoek om beginsektor
 Requires Unraid 6103 or later=Vereis Unraid 6.10.3 of later
 Reset filters=Stel filters terug
 Reset settings to defaults=Stel instellings terug na verstek
@@ -310,6 +364,7 @@ Resume depends on the schedule and all active restrictions clearing=Hervat hang 
 Resumed=Hervat
 Review the result in Unraid Main and History=Hersien die resultaat in Unraid Hoof en Geskiedenis.
 Rows per page=Rye per bladsy
+Running · Automatic stop armed=Hardloop · Outomatiese stop gewapen
 Runtime=Looptyd
 SMTP authentication failed Check the username and app password=SMTP-stawing het misluk. Gaan die gebruikernaam en programwagwoord na.
 SMTP server=SMTP-bediener
@@ -321,12 +376,17 @@ Saturday=Saterdag
 Save changes before testing=Stoor veranderinge voor toets.
 Save email settings=Stoor e-posinstellings
 Save email settings before sending a test The PDF attachment is optional=Stoor e-posinstellings voordat jy 'n toets stuur. Die PDF-aanhegsel is opsioneel.
+Saving results=Stoor resultate
 Schedule preview unavailable=Skedulevoorskou is nie beskikbaar nie
 Scheduled=Geskeduleer
+Search entries=Soek inskrywings
 Search operations=Soek bewerkings
 Sector Numbers=Sektornommers
 Sector endpoints must be whole numbers within the disk=Sektor eindpunte moet heelgetalle binne die skyf wees
 Sectors=Sektore
+Select group=Kies groep
+Select visible=Kies sigbaar
+Selected sectors=Geselekteerde sektore
 Send last completed report=Stuur laaste voltooide verslag
 Send notification=Stuur kennisgewing
 Send notifications for Pause or Resume of increments=Stuur kennisgewings vir pouse of hervat van inkremente
@@ -360,20 +420,29 @@ Start a correcting parity check=Begin 'n regstellende pariteitstoets
 Start a non-correcting parity check=Begin 'n nie-korrigerende pariteitstoets
 Start a parity check with scheduled settings=Begin 'n pariteitskontrole met geskeduleerde instellings
 Start a partial parity check=Begin 'n gedeeltelike pariteitskontrole
+Start confirmed=Begin bevestig
+Start correcting check=Begin om tjek reg te stel
 Start date=Begin datum
+Start partial check=Begin gedeeltelike kontrole
 Start point for check=Beginpunt vir kontrole
 Start the array=Begin die skikking
 Start the array and wait for other array operations to finish=Begin die skikking en wag vir ander skikkingsbewerkings om klaar te maak
+Start unconfirmed Check array status before retrying=Begin onbevestig. Gaan skikkingstatus na voordat jy weer probeer.
+Start with a non-correcting check Enable corrections only when you intend to update parity=Begin met 'n nie-korrigerende tjek. Aktiveer regstellings slegs wanneer jy van plan is om pariteit op te dateer.
 Starting Shutdown=Begin afskakeling
 Status=Status
+Stop failed Plus will retry while ownership is verified=Stop het misluk. Plus sal weer probeer terwyl eienaarskap geverifieer is.
+Stop requested Waiting for native confirmation=Stop versoek. Wag vir inheemse bevestiging.
 Stop the array=Stop die skikking
 Successful=Suksesvol
 Summary=Opsomming
 Sunday=Sondag
 Syslog and Flash=Syslog en Flash
+Syslog is unavailable=Syslog is nie beskikbaar nie
 Syslog only=Slegs Syslog
 System crashed=Stelsel het omgeval
 TLS verification failed Check the server name, certificate and port=TLS-verifikasie het misluk. Gaan die bedienernaam, sertifikaat en poort na.
+Target reached Waiting for the monitor=Teiken bereik. Wag vir die monitor.
 Temperature=Temperatuur
 Temperature Pause and Resume=Temperatuur pouse en hervat?
 Temperature summary=Temperatuur opsomming
@@ -385,12 +454,14 @@ The Pause and Resume times would give an increment length of more than 12 hours 
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Die Hervat-waarde moet groter as die Pouse-een wees vir die hitteverwante Pouse en Hervat om korrek te werk, aangesien hulle albei van die skyftemperatuurwaarskuwingswaarde afgetrek word wanneer die verlangde temperatuur bereken word
 The Unraid Cumulative Parity Check setting must be set to No if you want to use the Parity Check Tuning Plus plugin to run Array operations in increments=Die Unraid Kumulatiewe Pariteitskontrole-instelling moet op Nee gestel word as jy die Parity Check Tuning Plus-inprop wil gebruik om Array-bewerkings in inkremente uit te voer
 The attached PDF contains the technical report=Die aangehegte PDF bevat die tegniese verslag.
+The check may continue beyond the requested end before Plus can stop it=Die tjek kan verder as die verlangde einde voortgaan voordat Plus dit kan stop.
 The end point must be larger than the start=Die eindpunt moet groter as die begin wees
 The following are also available for testing purposes only=Die volgende is ook slegs vir toetsdoeleindes beskikbaar
 The operation failed Review the native status and Unraid system log=Die operasie het misluk. Hersien die inheemse status en Unraid stelsel log.
 The operation finished without reported errors=Die operasie is voltooi sonder gerapporteerde foute.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Die waarde wat jy gespesifiseer het lyk buitengewoon groot aangesien dit nie 'n absolute waarde is nie maar relatief is tot die waarde gespesifiseer vir die aandrywers se temperatuurwaarskuwingsvlak op die Unraid vlak
 Thermal pauses=Termiese pouses
+This check writes parity corrections and may continue past the requested end=Hierdie tjek skryf pariteitskorreksies en kan verby die gevraagde einde voortgaan.
 This increment has paused The operation is incomplete=Die huidige segment is onderbreek. Die bewerking is nog nie voltooi nie.
 This might affect array integrity=Dit kan skikking-integriteit beïnvloed
 This report is unavailable or changed Reload History and try again=Hierdie verslag is onbeskikbaar of verander. Herlaai geskiedenis en probeer weer.
@@ -398,6 +469,7 @@ Thursday=Donderdag
 Tidy shutdown file not present in %s event=Netjiese afsluitlêer nie teenwoordig in %1$s gebeurtenis nie
 Time breakdown=Tydverdeling
 Trigger=Sneller
+Troubleshooting and help=Probleemoplossing en hulp
 Tuesday=Dinsdag
 Unable to save email settings Check the boot device=Kan nie e-posinstellings stoor nie. Gaan die selflaaitoestel na.
 Unable to stop array=Kan nie skikking stop nie
@@ -414,6 +486,7 @@ Unraid version=Unraid-weergawe
 Unrecognized option=Onherkende opsie
 Unsupported format=Onondersteunde formaat
 Unusually large value=Ongewoon groot waarde?
+Up to 32 historical syslog sectors in the requested range=Tot 32 historiese stelselsektorsektore in die gevraagde reeks.
 Update cron table entries=Dateer cron-tabelinskrywings op
 Updated cron settings are in %s=Opgedateerde cron-instellings is in %1$s
 Usage=Gebruik
@@ -431,6 +504,7 @@ Waiting=Wag
 Waiting for=Wag vir
 Wednesday=Woensdag
 Weekly=Weekliks
+What does a parity error mean=Wat beteken 'n pariteitsfout?
 Write Corrections to Parity=Skryf korreksies vir pariteit
 Write current settings to syslog=Skryf huidige instellings na syslog
 Yes.=Ja
@@ -448,46 +522,23 @@ Zoom out=Zoem uit
 :end
 
 :parityProblemsPlus_end_plug:
-> Kies waar jy wil hê die tjek moet beëindig word. Jy kan die eindpunt spesifiseer as óf 'n sektornommer óf as 'n persentasie van die grootte van die grootste pariteitskyf.
->
-> Om tegniese redes kan die tjek in die praktyk later eindig as die punt wat jy spesifiseer, aangesien 'n kontrole slegs een keer per minuut gedoen word om te sien of die eindpunt bereik is.
+> Gebruik 'n groter waarde om die eindpunt te spesifiseer. Die operasie kan na hierdie punt voortgaan tussen vorderingskontroles.
 :end
 
 :parityProblemsPlus_intro_plug:
-Die **Parity Check Tuning Plus Assistant** is deel van die **Parity Check Tuning Plus** inprop.<p/>
-Die huidige status is **EKSPERIMENTEEL** en dit is altyd moontlik dat hierdie assistent in die toekoms verwyder kan word).
-**(terugvoer word verwelkom oor die basiese konsep en idees vir verbetering)**.<p/>
-Die idee is dat hierdie assistent gebruik kan word nadat 'n pariteitskontrole of leeskontrole probleme aangemeld het en die besonderhede van enige probleemsektore by die stelsellog aangeteken het.
-In baie gevalle kan sulke foute te wyte wees aan eksterne faktore soos bekabeling of die kragtoevoer eerder as die werklike skywe.<p/>
-Dit is ook nie ongewoon nie, veral op **Ryzen/ThreadRipper** gebaseerde stelsels, om ewekansige pariteitsfoute te kry as die RAM oorgeklok is
-('n XMP profiel **is** 'n oorklok),
-en die moederbord/CPU-kombinasie kan ook limiete oplê wat laer is as wat die RAM kan ondersteun.<p/>
-As jy dink jy het reggestel wat ook al die probleme veroorsaak het, kan jy hierdie assistent gebruik om 'n gedeeltelike kontrole oor 'n nou reeks uit te voer om te sien of die probleem steeds voorkom.
-Dit kan baie vinniger wees as om 'n volle pariteitskontrole of leeskontrole uit te voer om te sien of jy die probleem opgelos het of om 'n skyfverlengde SMART-toets uit te voer om die werklike skyf te toets.<p/>
-**BELANGRIK**: Hierdie assistent moet nooit gebruik word as 'n alternatief vir die uitvoer van 'n volle pariteitskontrole sodra jy dink die probleem is opgelos nie.
+Ondersoek gerapporteerde pariteitsfoute in 'n geselekteerde reeks. Nadat u die oorsaak aangespreek het, voer 'n volledige pariteitskontrole uit.
 :end
 
 :parityProblemsPlus_sectors_plug:
-> Wanneer jy op die opsie klik om **Wys sektornommers** dan sal die 'n dialoog gewys word
-> wat inskrywings uit die syslog onttrek wat enige sektore getoon het waarvoor enige pariteit
-> sektor vertoon word en of dit reggestel is of 'n pariteitsfout is.
+> Hersien pariteitsboodskappe in die huidige stelsellogboek. Inskrywings van vroeëre stewels kan dalk nie beskikbaar wees nie.
 :end
 
 :parityProblemsPlus_start_plug:
-> Kies waar jy wil hê die tjek moet begin.  Jy kan die beginpunt spesifiseer as óf 'n sektornommer óf as 'n persentasie van die grootte van die grootste pariteitskyf.
->
-> Die spesifikasie van absolute sektore sal waarskynlik van besondere nut wees wanneer jy die sektornommers uit die *syslog* onttrek het wanneer die oorspronklike pariteitskontrole foute op daardie sektore gerapporteer het. In 'n toekomstige weergawe van hierdie inprop kan die inprop verbeter word om outomaties sulke sektore uit die *syslog* te onttrek en vir jou 'n aftreklys te gee, maar hierdie kenmerk is nog nie geïmplementeer nie.
->
-> In die praktyk kan die tjek om tegniese redes effens vroeër begin as die punt wat jy spesifiseer, maar dit sal slegs met 'n klein bedrag wees.
+> Kies die eerste sektor of persentasie. Die werklike begin word afgerond tot die naaste veelvoud van agt sektore.
 :end
 
 :parityProblemsPlus_type_plug:
-> Kies die manier waarop jy die begin- en eindpunte wil spesifiseer.
->
-> Jy sal waarskynlik absolute sektornommers wil gebruik as daar dié is wat voorheen in die stelsellog as 'n fout gelys is.
-> Die gebruik van absolute sektorgetalle is geneig om meer presies te wees en lei tot korter toetse, maar kan meer moeite wees om op te stel.
->
-> Die alternatief is om persentasies te gebruik. Wanneer persentasies gebruik word, word die sektorgetalle wat dit verteenwoordig, bereken as persentasies van die grootste pariteitskyf.
+> Gebruik sektore vir presiese log-liggings of persentasies vir 'n fraksie van die skikking. Die omskakeling van eenhede behou die reeks.
 :end
 
 :parity_tuning_plus_allops_plug:

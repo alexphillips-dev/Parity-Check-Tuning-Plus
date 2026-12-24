@@ -185,7 +185,9 @@ if os.environ.get('PCT_PLUS_CAPTURE_START') == '1':
         self.command('partial')
         import json
         state=json.loads((self.config/f'{PLUGIN}.partial').read_text())
-        self.assertEqual(state,{'startSector':200,'endSector':400,'correct':False,'kernelStart':1793700000,'size':1000,'lastSector':200,'action':'check P'})
+        self.assertEqual(state,{'startSector':200,'endSector':400,'correct':False,'kernelStart':1793700000,
+                                'size':1000,'lastSector':200,'action':'check P','requestedStart':200,
+                                'monitor':1,'version':'7.2.0','sectors':[],'startedAt':1793700000,'errors':0})
         self.assertEqual((self.root/'mdcmd-calls').read_text(),'check nocorrect 200\n')
         self.assertEqual(self.helper("pctPartialState()['endSector']"),400)
 

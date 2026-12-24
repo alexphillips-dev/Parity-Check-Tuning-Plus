@@ -30,6 +30,18 @@ $pctOptions = [
     'drives'=>[pctT('PDF temperatures by drive slot'),$pctToggle],
     'appendix'=>[pctT('PDF technical notes'),$pctToggle]
 ];
+$pctAssistantOptions = [
+    'partialFinished'=>pctT('Partial checks completed'),
+    'partialErrors'=>pctT('Partial checks with errors'),
+    'partialInterrupted'=>pctT('Interrupted or canceled checks'),
+    'partialFailed'=>pctT('Partial check not started'),
+    'partialStop'=>pctT('Automatic stop unconfirmed'),
+    'partialPdf'=>pctT('Attach Assistant PDF')
+];
+$pctAssistantActive = false;
+foreach ($pctAssistantOptions as $key=>$label) {
+    if ($key !== 'partialPdf' && $pctMail[$key] === '1') $pctAssistantActive = true;
+}
 $pctMailEvents = ['off'=>pctT('Off'),'completion'=>pctT('On completion'),'increment'=>pctT('At each increment pause'),
                   'both'=>pctT('On completion and at each increment pause')];
 ?>
@@ -140,7 +152,7 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
 }
 </style>
 <details id="pct-mail" class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
-<summary><?=pctH('Email reports')?> · SMTP <small><?=$pctConfigured ? pctH('Configured').' · '.pctEscape($pctMailEvents[$pctMail['events']]) : pctH('Off')?></small></summary>
+<summary><?=pctH('Email reports')?> · SMTP <small><?=$pctConfigured ? pctH('Configured').' · '.pctEscape($pctMailEvents[$pctMail['events']]) . ($pctAssistantActive ? ' · '.pctH('Partial check') : '') : pctH('Off')?></small></summary>
 <form id="pct-mail-settings" data-revision="<?=pctEscape($pctMailRevision)?>" method="post" action="/plugins/parity.check.tuning.plus/parity.check.tuning.plus.smtp.php" autocomplete="off">
   <dl>
     <dt><label for="pct-mail-events"><?=pctH('Send reports')?>:</label></dt>
@@ -210,6 +222,18 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
     <dd><input id="pct-mail-link" type="url" name="link" maxlength="270" value="<?=pctEscape($pctMail['link'])?>" placeholder="https://array.example.com">
       <p class="input-instructions"><?=pctH('Optional. A hostname and optional port add a Scheduler link to outgoing email. Leave blank to keep the address private.')?></p>
     </dd>
+    </dl>
+    <strong><?=pctH('Parity Check Tuning Plus Assistant')?></strong>
+    <p class="input-instructions"><?=pctH('Assistant email events are independent of regular reports. All are off by default.')?></p>
+    <dl>
+    <?php foreach ($pctAssistantOptions as $field=>$label): ?>
+    <dt><label for="pct-mail-<?=$field?>"><?=pctEscape($label)?>:</label></dt>
+    <dd><select id="pct-mail-<?=$field?>" name="<?=$field?>">
+      <?php foreach ($pctToggle as $value=>$choice): ?>
+      <option value="<?=$value?>" <?=$pctMail[$field]===(string)$value ? 'selected' : ''?>><?=pctEscape($choice)?></option>
+      <?php endforeach; ?>
+    </select></dd>
+    <?php endforeach; ?>
     </dl>
   </details>
   <dl>
@@ -552,7 +576,9 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
       }
       fields.password.value='';
       fields.password.placeholder=saved && fields.username.value ? <?=pctJ('Leave blank to keep the saved password')?> : '';
-      badge.textContent=saved ? <?=pctJ('Configured')?>+' · '+fields.events.selectedOptions[0].textContent : <?=pctJ('Off')?>;
+      const partial=Object.keys(defaults).some(k=>k.startsWith('partial') && k!=='partialPdf' && fields[k].value==='1');
+      badge.textContent=saved ? <?=pctJ('Configured')?>+' · '+fields.events.selectedOptions[0].textContent+
+        (partial ? ' · '+<?=pctJ('Partial check')?> : '') : <?=pctJ('Off')?>;
       test.disabled=remove.disabled=!saved;
       last.disabled=!saved || !last.dataset.last;
     }

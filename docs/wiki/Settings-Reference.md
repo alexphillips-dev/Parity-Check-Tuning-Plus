@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.13**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.14**
 
 ## Email reports on dev
 
@@ -52,7 +52,7 @@ The table is derived from checked `default.cfg`. Raw values do not imply that ev
 | `parityProblemPlusStartPercent` | `0` | Saved percentage start. |
 | `parityProblemPlusEndSector` | `100` | Saved sector end. |
 | `parityProblemPlusEndPercent` | `0` | Saved percentage end. |
-| `parityProblemPlusCorrect` | `0` | 0 non-correcting, 1 correcting. |
+| `parityProblemPlusCorrect` | `0` | CLI policy with 0 for non-correcting and 1 for correcting. On dev the web form confirms corrections per run and saves 0 after a confirmed start. |
 
 ## Important distinctions
 

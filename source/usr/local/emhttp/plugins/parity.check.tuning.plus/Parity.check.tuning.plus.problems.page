@@ -31,21 +31,27 @@ require_once "/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tu
 
 
 ?>
-<? 
+<?
 loadVars(0);
-$pctPartialResult = pctReadPartialResult();
-if ($parityTuningPlusNoParity)     echo "<p class='notice'>" . pctT('No Parity disk present') . ".</p>";
-if ($parityTuningPlusActive)   echo "<p class='notice'>" . pctEscape($parityTuningPlusDescription . ' ' . pctT('running')) . "</p>";
-if ($var['mdState'] != 'STARTED') echo "<p class='notice'>" . pctT('Array must be started to use this assistant') . "</p>";
+$pctLastAssistant = pctReadPartialResult($pctHistoryAvailable);
+$pctReason = '';
+if (!$parityTuningPlusStateValid) $pctReason = pctT('Array state unavailable');
+elseif (!$parityTuningPlusStarted) $pctReason = pctT('Array must be started to use this assistant');
+elseif ($parityTuningPlusNoParity) $pctReason = pctT('No Parity disk present');
+elseif ($parityTuningPlusActive) $pctReason = $parityTuningPlusDescription . ' · ' . ($parityTuningPlusPaused ? pctT('Paused') : pctT('running'));
+elseif (is_file(PARITY_TUNING_PLUS_STOPPING_FILE)) $pctReason = pctT('Array stopping');
+elseif (is_file(PARITY_TUNING_PLUS_RESTART_FILE)) $pctReason = pctT('Restart pending');
+elseif (parityTuningPlusPartial() || (int)$var['mdResync'] > 0) $pctReason = pctT('Awaiting operation confirmation');
+elseif (!$pctHistoryAvailable) $pctReason = pctT('Assistant history is unavailable');
+elseif ($parityTuningPlusSize <= 0 || $parityTuningPlusSize > 4503599627370495) $pctReason = pctT('Array size is not available');
 
 ?>
 
 <script>
 var totalSectors = <?=($parityTuningPlusSize * 2)?>;
 var noParity = <?=($parityTuningPlusNoParity ? 'true' : 'false')?>;
-var myWin;
 var pctProblemActive = <?=($parityTuningPlusActive ? 'true' : 'false')?>;
-var pctProblemReady = <?=(pctCanStartPartial() && !parityTuningPlusPartial() ? 'true' : 'false')?>;
+var pctProblemReady = <?=($pctReason === '' && pctCanStartPartial() && !parityTuningPlusPartial() ? 'true' : 'false')?>;
 
 $(function() {
   if ( typeof caPluginUpdateCheck === "function" ) {
@@ -57,147 +63,72 @@ $(document).ready(function(){
   var oForm = document.getElementById('parityProblemPlusPage');
   var isDisabled = !pctProblemReady || pctProblemActive || noParity;
   oForm.parityProblemPlusType.disabled         = isDisabled;
-  oForm.parityProblemPlusStartSector.disabled  = isDisabled;  
-  oForm.parityProblemPlusStartPercent.disabled = isDisabled;  
-  oForm.parityProblemPlusEndSector.disabled    = isDisabled;  
-  oForm.parityProblemPlusEndPercent.disabled   = isDisabled;  
+  oForm.parityProblemPlusStartSector.disabled  = isDisabled;
+  oForm.parityProblemPlusStartPercent.disabled = isDisabled;
+  oForm.parityProblemPlusEndSector.disabled    = isDisabled;
+  oForm.parityProblemPlusEndPercent.disabled   = isDisabled;
   oForm.parityProblemPlusCorrect.disabled      = isDisabled;
   setProblemType(oForm);
   oForm.addEventListener('input', () => checkStartEnd(oForm));
-  if (pctProblemActive) setTimeout(refreshPage, 1000 * 30);
+  if (pctProblemActive || !pctProblemReady) oForm.pctMonitor();
 });
 
-function refreshPage() {
-    window.location.reload(true);
-}
 
-function setProblemType(form) { 
-    if (form.parityProblemPlusType.value == "sector") {
-        document.getElementById('parityProblemPlusSectorStart').style.display  = "inline";
-        document.getElementById('parityProblemPlusSectorEnd').style.display    = "inline";
-        document.getElementById('parityProblemPlusPercentStart').style.display = "none";
-        document.getElementById('parityProblemPlusPercentEnd').style.display   = "none";
-    } else {
-        document.getElementById('parityProblemPlusPercentStart').style.display = "inline";
-        document.getElementById('parityProblemPlusPercentEnd').style.display   = "inline";
-        document.getElementById('parityProblemPlusSectorStart').style.display  = "none";
-        document.getElementById('parityProblemPlusSectorEnd').style.display    = "none";
-    }
-	checkStartEnd(form);
-}
-function checkStartEnd(form, showError = false) {
-    const type = form.parityProblemPlusType.value;
-    const percent = type === 'percent';
-    const first = percent ? form.parityProblemPlusStartPercent.value : form.parityProblemPlusStartSector.value;
-    const last = percent ? form.parityProblemPlusEndPercent.value : form.parityProblemPlusEndSector.value;
-    const pattern = percent ? <?=json_encode(PCT_PARTIAL_PERCENT_FORMAT)?> : <?=json_encode(PCT_PARTIAL_SECTOR_FORMAT)?>;
-    const format = new RegExp('^' + pattern + '$(?![\\s\\S])');
-    const limit = percent ? 100 : totalSectors;
-    const correction = form.parityProblemPlusCorrect.value;
-    const valid = pctProblemReady && !pctProblemActive && !noParity && totalSectors > 0
-        && Number.isSafeInteger(totalSectors) && (type === 'sector' || percent) && ['0', '1'].includes(correction)
-        && format.test(first) && format.test(last)
-        && Number.isFinite(Number(first)) && Number.isFinite(Number(last))
-        && Number(first) >= 0 && Number(last) > Number(first) && Number(last) <= limit;
-    form.elements['#apply'].disabled = !valid;
-    const preview = form.querySelector('.pct-range-preview');
-    if (valid) {
-        const start = percent ? Math.floor(Number(first) / 100 * totalSectors) : Number(first);
-        const end = percent ? Math.ceil(Number(last) / 100 * totalSectors) : Number(last);
-        const mode = correction === '1' ? <?=pctJ('Correcting')?> : <?=pctJ('Non-Correcting')?>;
-        preview.textContent = <?=pctJ('Aligned start sector')?> + ': ' + (start - start % <?=PCT_PARTIAL_SECTOR_ALIGNMENT?>) + ' · '
-            + <?=pctJ('Requested end sector')?> + ': ' + end + ' · ' + mode;
-    } else {
-        preview.textContent = '';
-    }
-    if (!valid && showError) {
-        swal({title: <?=pctJ('Invalid check range')?>,
-              text: <?=pctJ('Choose a start point and a larger end point within the disk')?>, icon: 'error'});
-    }
-    return valid;
-}
-
-function submitPartialCheck(form) {
-    if (!checkStartEnd(form, true)) return false;
-    const request = {};
-    for (const field of ['Type', 'StartSector', 'EndSector', 'StartPercent', 'EndPercent', 'Correct']) {
-        const name = 'parityProblemPlus' + field;
-        request[name] = form.elements[name].value;
-    }
-    form.elements['#arg[2]'].value = JSON.stringify(request);
-    return true;
-}
-
-function changeProblemStartSector(form) {
-    var v = form.parityProblemPlusStartSector.value / totalSectors * 100;
-    updateIfChanged(form.parityProblemPlusStartPercent, v.toFixed(1));
-    checkStartEnd(form);
-
-}
-
-function updateIfChanged(fld, newVal) {
-    if (fld.value != newVal) fld.value = newVal;
-}
-
-function changeProblemStartPercent(form) {
-    var v1 = Number(form.parityProblemPlusStartPercent.value);
-    if (!Number.isFinite(v1)) return checkStartEnd(form);
-    updateIfChanged (form.parityProblemPlusStartPercent, v1);
-    var v2 = Math.floor(parseFloat(v1)/100 * totalSectors);
-    updateIfChanged (form.parityProblemPlusStartSector, v2);
-    checkStartEnd(form);
-}
-
-
-function changeProblemEndSector(form) {
-    var v = form.parityProblemPlusEndSector.value / totalSectors * 100;
-    updateIfChanged (form.parityProblemPlusEndPercent, v.toFixed(1));
-    checkStartEnd(form);
-}
-
-function changeProblemEndPercent(form) {
-    var v1 = Number(form.parityProblemPlusEndPercent.value);
-    if (!Number.isFinite(v1)) return checkStartEnd(form); 
-    updateIfChanged (form.parityProblemPlusEndPercent, v1);
-    var v2 = Math.ceil(v1/100 * totalSectors);
-    updateIfChanged (form.parityProblemPlusEndSector, v2);
-    checkStartEnd(form);
-}
-
-
-// try to center popup relative to Unraid browser window
-
-function positionPopup() {
-    if (!myWin) return;
-	var left = window.screenX + 300;
-	var top  = window.screenY + 200;
-	myWin.moveBy(left,top);
-	myWin.focus();
-}
-
+<?php require PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.range.php'; ?>
 
 </script>
 
 <style>.pct-plus input[type="text"]{direction:ltr;unicode-bidi:isolate}</style>
 <div class="pluginUpdate"></div>
+<div markdown="1" id="pct-workbench" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
 
-<form   class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>" markdown = "1" 
+
+<form   class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>" markdown = "1"
         id       = "parityProblemPlusPage"
-        method   = "POST" 
-        action   = "/update.php" 
+        method   = "POST"
+        action   = "/update.php"
         target   = "progressFrame" onsubmit="return submitPartialCheck(this)">
-<input type="hidden" 
-       name="#command" 
+<input type="hidden"
+       name="#command"
        value="<?=PARITY_TUNING_PLUS_PHP_FILE?>">
 <input type="hidden"
        name="#arg[1]"
-       value="partial"><span style="float:right"><?=pctEscape($parityTuningPlusVersion)?></span>
+       value="partial">
 <input type="hidden" name="#arg[2]">
+
+<div class="pa-title"><strong><?=pctH('Parity Check Tuning Plus Assistant')?></strong><small><?=pctEscape($parityTuningPlusVersion)?></small></div>
 
 <?=pctHelp('parityProblemsPlus_intro_plug')?>
 
+<div class="pa-facts">
+  <div><?=pctH('Unraid server name')?><bdi><?=pctEscape($parityTuningPlusServer ?: pctT('Unavailable'))?></bdi></div>
+  <div><?=pctH('Parity disks')?><bdi><?=(int)$parityTuningPlusParity1 + (int)$parityTuningPlusParity2?></bdi></div>
+  <div><?=pctH('Checkable capacity')?><bdi id="pa-size">—</bdi></div>
+  <div><?=pctH('Array status')?><bdi id="pa-state"><?=pctEscape($pctReason ?: pctT('Ready'))?></bdi></div>
+</div>
+
+<div id="pa-live" class="pa-preview" hidden>
+  <strong id="pa-stage" role="status"></strong>
+  <div id="pa-metrics">
+    <p id="pa-position"></p>
+    <progress id="pa-progress" max="100" aria-label="<?=pctH('Partial check')?>"></progress>
+    <div class="pa-facts">
+      <div><?=pctH('Observed coverage')?><bdi id="pa-observed"></bdi></div>
+      <div><?=pctH('Elapsed Time')?><bdi id="pa-elapsed"></bdi></div>
+      <div><?=pctH('Speed')?><bdi id="pa-rate"></bdi></div>
+      <div><?=pctH('Errors')?><bdi id="pa-errors"></bdi></div>
+    </div>
+  </div>
+  <div class="pa-log"><span id="pa-updated"></span><a href="/Main"><?=pctH('Array status')?></a><input type="button" id="pa-refresh" value="<?=pctH('Refresh')?>"></div>
+</div>
+
+<div class="pa-log"><input type="button" id="showErrorSector" aria-controls="pct-assistant-log" aria-haspopup="dialog" value="<?=pctH('Show Sector Numbers')?>"><span><?=pctH('Click to show Parity check entries from syslog')?></span></div>
+
+<?=pctHelp('parityProblemsPlus_sectors_plug')?>
+
+
 <?=pctH('Method used to specify start and stop points')?>:
-: <select name="parityProblemPlusType" 
+: <select aria-label="<?=pctH('Method used to specify start and stop points')?>" name="parityProblemPlusType"
 	size='1' class='auto' onchange="setProblemType(this.form)">
     <?=mk_option($parityTuningPlusCfg['parityProblemPlusType'], "sector", pctT('Sector Numbers')) . "\n"?>
     <?=mk_option($parityTuningPlusCfg['parityProblemPlusType'], "percent", pctT('Percentage')) . "\n"?>
@@ -209,14 +140,14 @@ function positionPopup() {
 : <span id="parityProblemPlusSectorStart">
 <input type="text"
          size='1' class='narrow'
-         name="parityProblemPlusStartSector"
+         aria-label="<?=pctH('Start point for check')?>" aria-describedby="pct-range-error" inputmode="numeric" name="parityProblemPlusStartSector"
          value="<?=pctEscape($parityTuningPlusCfg['parityProblemPlusStartSector'])?>"
          onchange="changeProblemStartSector(this.form)"> <?=pctH('sector')?>
 </span>
 <span id="parityProblemPlusPercentStart">
 <input type="text"
          size='1' class='narrow'
-         name="parityProblemPlusStartPercent"
+         aria-label="<?=pctH('Start point for check')?>" aria-describedby="pct-range-error" inputmode="decimal" name="parityProblemPlusStartPercent"
          value="<?=pctEscape($parityTuningPlusCfg['parityProblemPlusStartPercent'])?>"
          onchange="changeProblemStartPercent(this.form)"> <?=pctH('percent')?>
 </span>
@@ -227,14 +158,14 @@ function positionPopup() {
 : <span id="parityProblemPlusSectorEnd">
 <input type="text"
          size='1' class='narrow'
-         name="parityProblemPlusEndSector"
+         aria-label="<?=pctH('End point for check')?>" aria-describedby="pct-range-error" inputmode="numeric" name="parityProblemPlusEndSector"
          value="<?=pctEscape($parityTuningPlusCfg['parityProblemPlusEndSector'])?>"
          onchange="changeProblemEndSector(this.form)"> <?=pctH('sector')?>
 </span>
 <span id="parityProblemPlusPercentEnd">
 <input type="text"
          size='1' class='narrow'
-         name="parityProblemPlusEndPercent"
+         aria-label="<?=pctH('End point for check')?>" aria-describedby="pct-range-error" inputmode="decimal" name="parityProblemPlusEndPercent"
          value="<?=pctEscape($parityTuningPlusCfg['parityProblemPlusEndPercent'])?>"
          onchange="changeProblemEndPercent(this.form)"> <?=pctH('percent')?>
 </span>
@@ -242,57 +173,64 @@ function positionPopup() {
 <?=pctHelp('parityProblemsPlus_end_plug')?>
 
 <?=pctH('Write Corrections to Parity')?>:
-: <select name="parityProblemPlusCorrect" 
+: <select aria-label="<?=pctH('Write Corrections to Parity')?>" name="parityProblemPlusCorrect"
           size='1' class='narrow'>
-    <?=mk_option($parityTuningPlusCfg['parityProblemPlusCorrect'], "0", pctT("No")) . "\n"?>
-    <?=mk_option($parityTuningPlusCfg['parityProblemPlusCorrect'], "1", pctT("Yes")) . "\n"?>
+    <?=mk_option('0', "0", pctT("No")) . "\n"?>
+    <?=mk_option('0', "1", pctT("Yes")) . "\n"?>
   </select>
 
 <?=pctHelp('parityProblemsPlus_correct_plug')?>
 
-<p class="pct-range-preview" aria-live="polite"></p>
+<p class="pct-range-error" id="pct-range-error" aria-live="polite"></p>
+<p id="pct-request" role="status"></p>
+<div class="pa-preview" id="pa-draft">
+  <strong><?=pctH('Check preview')?></strong>
+  <p class="pct-range-preview" aria-live="polite"></p>
+  <div id="pa-bounds" dir="ltr">
+    <div class="pa-bar"><i></i><span id="pa-pins"></span></div>
+    <span id="pa-previous"></span> <span id="pa-hits" hidden></span>
+    <div class="pa-axis"><span>0%</span><span>50%</span><span>100%</span></div>
+    <div id="pa-zoom" hidden>
+      <div class="pa-axis"><span id="pa-left"></span><span>⊕ <?=pctH("Sectors")?></span><span id="pa-right"></span></div>
+      <div class="pa-bar"><i></i></div>
+    </div>
+  </div>
+  <div class="pa-facts">
+    <div><?=pctH('Requested size')?><bdi id="pa-span">—</bdi></div>
+    <div><?=pctH('Array coverage')?><bdi id="pa-coverage">—</bdi></div>
+    <div><?=pctH('Historical speed')?><bdi id="pa-speed">—</bdi></div>
+    <div><?=pctH('Estimated active time')?><bdi id="pa-estimate">—</bdi></div>
+  </div>
+  <p class="pa-caution"><?=pctH('Monitor interval')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min. <?=pctH('The check may continue beyond the requested end before Plus can stop it.')?></p>
+</div>
 
-&nbsp; <!--  This is to have a dummy field so buttons are correctly aligned --> 
- 
-: <span class="buttons-spaced"><input type="button"
-     value="<?=pctH('Show Sector Numbers')?>" 
-     id="showErrorSector"
-	 onclick = "myWin=window.open('/plugins/parity.check.tuning.plus/parity.check.tuning.plus.entries.php','errorSectors','scrollbars=yes,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=900,left=0,top=0');positionPopup()">
-	 <?=pctH('Click to show Parity check entries from syslog')?></span>
-
-<?=pctHelp('parityProblemsPlus_sectors_plug')?>
-
-&nbsp; <!--  This is to have a dummy field so buttons are correctly aligned -->
-	 
-: <span class="buttons-spaced"><input type="submit"
-     name="#apply" 
-     value="<?=pctH('Check')?>" 
+<div class="pa-actions"><input type="submit"
+     name="#apply"
+     value="<?=pctH('Start partial check')?>"
      id='Apply'
 	 onclick="return checkStartEnd(this.form, true)">
-<input type="button" 
-     id="DONE" 
+<input type="button"
+     id="DONE"
      value="<?=pctH('Done')?>"
-     onclick="done()"></span>
-	 
+     onclick="done()"></div>
+
 
 <?=pctHelp('parityProblemsPlus_check_plug')?>
 
 </form>
 
-<?php if ($pctPartialResult): ?>
-<details class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
-  <summary><?=pctH('Last Assistant result')?></summary>
-  <p>
-    <?=pctEscape(pctPartialRangeText($pctPartialResult))?> ·
-    <?=$pctPartialResult['correct'] ? pctH('Correcting') : pctH('Non-Correcting')?> ·
-    <?=pctEscape(['finished' => pctT('finished'), 'canceled' => pctT('canceled'), 'error' => pctT('Error'),
-                   'interrupted' => pctT('Interrupted')][$pctPartialResult['outcome']])?>
-  </p>
-  <p><?=pctH('Last observed sector')?>:
-    <?=pctEscape($pctPartialResult['lastSector'] ?? pctT('Unavailable'))?> ·
-    <?=$pctPartialResult['stopConfirmed'] ? pctH('Plus stop confirmed') : pctH('No confirmed Plus stop')?>
-    <?php if ($pctPartialResult['errors'] !== null): ?> · <?=pctH('Errors')?>: <?=$pctPartialResult['errors']?><?php endif; ?>
-  </p>
-</details>
-<?php endif; ?>
 
+
+<?php require PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.assistant.history.view.php'; ?>
+
+<details class="pa-guide">
+  <summary><?=pctH('Troubleshooting and help')?></summary>
+  <p><strong><?=pctH('What does a parity error mean?')?></strong><br><?=pctH('A mismatch alone cannot identify a faulty disk. Check cabling, power, memory stability and disk health.')?></p>
+  <p><strong><?=pctH('Write Corrections to Parity')?></strong><br><?=pctH('Start with a non-correcting check. Enable corrections only when you intend to update parity.')?></p>
+  <p><strong><?=pctH('Monitor interval')?></strong><br><?=pctH('Progress is sampled periodically. A short check can pass its target between samples. The estimate uses comparable completed checks and excludes pauses and stopping delays.')?></p>
+  <p><strong><?=pctH('Show Sector Numbers')?></strong><br><?=pctH('Only the current system log is searched. A reboot or log rotation can remove older entries. Repeated errors warrant further investigation.')?></p>
+  <p><?=pctH('After addressing the cause, run a full parity check to verify the array.')?></p>
+</details>
+</div>
+<?php require PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.assistant.view.php'; ?>
+<?php require PARITY_TUNING_PLUS_EMHTTP_DIR . '/parity.check.tuning.plus.assistant.log.php'; ?>

@@ -434,13 +434,18 @@ switch (strtolower($command)) {
 	
     case 'partial':
         $request = isset($argv[2]) ? json_decode($argv[2], true) : $parityTuningPlusCfg;
-        if (is_array($request) && (!isset($argv[2]) || pctSaveAssistantSettings($request))) {
-            $result = pctStartPartial($request);
+        if (is_array($request)) {
+            $result = pctStartPartial($request, isset($argv[2]));
             $exitStatus = $result === true ? 0 : ($result === null ? 3 : 1);
             if ($exitStatus === 3) parityTuningPlusLoggerCLI(pctT('Native start accepted, awaiting confirmation'));
         } else {
             pctPartialNotStarted();
             $exitStatus = 1;
+        }
+        $requestId = $request['requestId'] ?? null;
+        if (isset($argv[2]) && is_string($requestId) && preg_match('/^[a-f0-9]{32}$/D', $requestId)) {
+            pctAtomicStateWrite('/var/run/parity.check.tuning.plus.assistant-request',
+                json_encode(['id' => $requestId, 'status' => $exitStatus]));
         }
         break;
 
@@ -736,6 +741,7 @@ end_started:
 			}
         } else {
 			parityTuningPlusLoggerDebug (sprintf(pctT('Array stopping while %s was in progress %s'), $parityTuningPlusDescription, parityTuningPlusCompleted()));
+            if (parityTuningPlusPartial()) pctCheckpointPartial($var);
             parityTuningPlusProgressWrite('STOPPING', PARITY_TUNING_PLUS_PROGRESS_FILE, $var);
 			sleep(1);
             $stopRecords = pctProgressRecords(@file(PARITY_TUNING_PLUS_PROGRESS_FILE));
@@ -861,7 +867,8 @@ CLI_Status:
         if (!$parityTuningPlusActive || is_file(PARITY_TUNING_PLUS_RESTART_FILE)) goto CLI_Status;
         $before = $var;
         $cancelDescription = $parityTuningPlusDescription;
-        if (!parityTuningPlusPartial() && !pctProgressTracksCurrentRun($var)) parityTuningPlusProgressWrite(operationTriggerType());
+        if (parityTuningPlusPartial()) pctCheckpointPartial($before);
+        elseif (!pctProgressTracksCurrentRun($var)) parityTuningPlusProgressWrite(operationTriggerType());
         exec(pctMdCommand('nocheck cancel', $before), $cancelOutput, $cancelStatus);
         if ($cancelStatus !== 0) goto CLI_Status;
         loadVars(5);
@@ -1955,17 +1962,10 @@ function pctConfigWithSettings($text, array $settings) {
     return ltrim($text, "\r\n") . "\n";
 }
 
-function pctSaveAssistantSettings(array $request) {
-    global $parityTuningPlusSize;
-    try {
-        if ($parityTuningPlusSize > intdiv(PHP_INT_MAX, 2)) return false;
-        pctPartialCheckRange($request, $parityTuningPlusSize * 2);
-    } catch (InvalidArgumentException $error) {
-        // Preserve the Assistant's existing validation and notification path.
-        return true;
-    }
-    $settings = ['parityProblemPlusType' => $request['parityProblemPlusType'],
-                 'parityProblemPlusCorrect' => (string)$request['parityProblemPlusCorrect']];
+function pctAssistantPreferences(array $request) {
+    if (!in_array($request['parityProblemPlusType'] ?? null, ['sector', 'percent'], true)) return [];
+    // Corrections belong to the accepted operation only, never the next form or CLI invocation.
+    $settings = ['parityProblemPlusType' => $request['parityProblemPlusType'], 'parityProblemPlusCorrect' => '0'];
     foreach (['Start', 'End'] as $edge) {
         foreach (['Sector' => PCT_PARTIAL_SECTOR_FORMAT, 'Percent' => PCT_PARTIAL_PERCENT_FORMAT] as $unit => $format) {
             $key = 'parityProblemPlus' . $edge . $unit;
@@ -1975,6 +1975,18 @@ function pctSaveAssistantSettings(array $request) {
             }
         }
     }
+    return $settings;
+}
+
+function pctSaveAssistantSettings(array $request, array $range) {
+    $settings = pctAssistantPreferences($request);
+    try {
+        $saved = pctPartialCheckRange($settings, $range['size'] * 2, $requestedStart);
+    } catch (InvalidArgumentException $error) {
+        return false;
+    }
+    if ($saved['startSector'] !== $range['startSector'] || $saved['endSector'] !== $range['endSector']
+        || $requestedStart !== ($range['requestedStart'] ?? null)) return false;
     return pctWithStateLock(PARITY_TUNING_PLUS_CRON_FILE . '.lock', static function () use ($settings) {
         if (!pctRecoverSchedule()) return false;
         $text = is_file(PARITY_TUNING_PLUS_CFG_FILE) ? @file_get_contents(PARITY_TUNING_PLUS_CFG_FILE) : '';
