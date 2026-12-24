@@ -100,7 +100,6 @@ module.exports = async function inspectAssistantHistory(page,dir) {
     assert.match(await row.first().innerText(),/16, 24/);
     await row.first().locator('[data-action=repeat]').click();
     assert.equal(await page.locator('[name=parityProblemPlusStartSector]').inputValue(),'9');
-    await page.locator('#pa-technical summary').click();
     await page.locator('#pm-grid .pm-past').first().waitFor();
     assert.equal(await page.locator('#pm-grid .pm-past').count(),92);
     assert.equal(await page.locator('#pm-grid .pm-aligned').count(),1);

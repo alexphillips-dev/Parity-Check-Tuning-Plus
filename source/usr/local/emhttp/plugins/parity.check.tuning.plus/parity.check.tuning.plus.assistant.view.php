@@ -85,6 +85,9 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
   font:inherit; font-weight:600; letter-spacing:normal; text-transform:none;
   background:var(--pa-action); border:1px solid transparent; border-radius:18px; color:#fff; padding:8px 14px; cursor:pointer}
 #pct-workbench #pa-advice button:hover {box-shadow:0 0 0 2px var(--pa-accent)}
+#pct-workbench #pa-technical {margin-top:16px; padding-block:14px; border-top:1px solid var(--pa-line)}
+#pct-workbench #pa-technical .pa-head {gap:4px 12px; margin-bottom:10px}
+#pct-workbench .pct-range-preview {font-size:.92em; color:var(--pa-muted); font-variant-numeric:tabular-nums}
 #pct-workbench #pa-samples {max-height:16em; overflow:auto}
 #pct-workbench #pa-timing {margin:12px 0}
 #pct-workbench .pa-primary {border-radius:12px; background:var(--pa-tint); padding:12px 16px; color:var(--pa-accent); margin-bottom:6px}
@@ -308,6 +311,7 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
   }
   form.pctPreview = range => {
     for (const preset of presets) preset.disabled = !(presetStart()+Number(preset.dataset.gib)*2097152 <= totalSectors);
+    form.querySelector('#pa-technical').hidden = !range;
     plot(range);
     const bar = form.querySelector('.pa-bar i');
     const width = range ? (range.end-range.aligned)*100/totalSectors : 0;
@@ -321,8 +325,6 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     const coverage = width < 0.001 ? '<0.001%' : width > 99.999 && range.end-range.aligned < totalSectors ? '>99.999%' :
       Number(width.toFixed(3))+'%';
     const source = sources[mode];
-    form.querySelector('#pa-technical').hidden = !range;
-    // Keep any expansion of the requested range visible even with sector details closed.
     const alignment = form.querySelector('#pa-alignment');
     alignment.hidden = !range || range.start === range.aligned;
     if (!alignment.hidden) alignment.textContent = <?=pctJ('Start point for check')?>+' · '+range.start+

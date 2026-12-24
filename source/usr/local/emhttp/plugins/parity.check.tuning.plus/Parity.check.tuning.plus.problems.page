@@ -245,6 +245,14 @@ $(document).ready(function(){
     </div>
     <small><?=pctH('Estimates assume one sampling interval. Native updates and stopping can take longer.')?></small>
   </div>
+  <p id="pa-monitor-note" class="pa-caution"><?=pctH('Monitor interval')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min. <?=pctH('The check may continue beyond the requested end before Plus can stop it.')?></p>
+  <section id="pa-technical" aria-labelledby="pa-technical-title" hidden>
+    <div class="pa-head">
+      <strong id="pa-technical-title"><?=pctH('Technical sector information')?></strong>
+      <span class="pct-range-preview"></span>
+    </div>
+    <div id="pa-map-slot"></div>
+  </section>
   <details id="pa-calculation" hidden>
     <summary><?=pctH('How this estimate was calculated')?></summary>
     <p><?=pctH('The median speed uses completed full checks. Each speed is the recorded array size divided by active time.')?></p>
@@ -261,12 +269,6 @@ $(document).ready(function(){
     </div>
     <p><?=pctH('Times include a possible sampling delay. Extra data is estimated for one interval, limited by remaining capacity. Native updates and stop delays can take longer.')?></p>
   </details>
-  <details id="pa-technical" hidden>
-    <summary><?=pctH('Technical sector information')?></summary>
-    <p class="pct-range-preview"></p>
-    <div id="pa-map-slot"></div>
-  </details>
-  <p id="pa-monitor-note" class="pa-caution"><?=pctH('Monitor interval')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min. <?=pctH('The check may continue beyond the requested end before Plus can stop it.')?></p>
 </div>
 
 <div class="pa-actions"><input type="submit"

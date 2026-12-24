@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.18**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.19**
 
 On **dev**, open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
 
@@ -36,7 +36,7 @@ The scan uses the last 2 MiB of the current syslog, skips lines longer than 4096
 
 ## Explore the array sector map
 
-On dev, open **Technical sector information** in the check preview. The overview above it always shows the full array. The map opens with nearby context on either side, clipped at the device limits. For example, a start of 0 and an exclusive end of 100 selects sectors 0–99. The initial window shows 0–199, so exactly half the visible blocks are selected. On a 10 TB device that is 51.2 kB and less than 0.001% of the array.
+On dev, enter a valid range. **Technical sector information** appears automatically below the timing summary in the check preview. The aligned start, requested end and correction mode appear above the map. The overview above it always shows the full array. The map opens with nearby context on either side, clipped at the device limits. For example, a start of 0 and an exclusive end of 100 selects sectors 0–99. The initial window shows 0–199, so exactly half the visible blocks are selected. On a 10 TB device that is 51.2 kB and less than 0.001% of the array.
 
 - **Inspect** a block with a click, tap or arrow key. Hover shows its tooltip. The detail panel follows the chosen block. Row labels show the first sector. Each sector is 512 bytes. The map groups larger ranges into at most 320 blocks and the last block may be smaller.
 - **Navigate** with zoom, **Fit selection**, **Full array**, **Reset view** or **Jump to sector**. Jumping opens a single-sector view around the number. **Expand map** opens a larger dialog. Escape or Close returns to the same view.

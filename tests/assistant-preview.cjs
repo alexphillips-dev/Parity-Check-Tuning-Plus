@@ -10,9 +10,11 @@ module.exports = async function inspectAssistantPreview(page) {
   assert.match(await value('source'),/Checks used · 3 .*Correction mode unknown/);
   assert.equal(await value('grade'),'Very small range');
   assert.ok(await page.locator('#pa-legacy').isVisible());
-  assert.ok(await page.locator('#pm-map').isHidden());
+  const technical = page.getByRole('region',{name:'Technical sector information'});
+  assert.ok(await technical.locator('#pm-map').isVisible());
+  assert.ok(await technical.evaluate(el=>!el.closest('details') && !el.querySelector('summary')));
+  assert.match(await technical.locator('.pct-range-preview').innerText(),/Aligned start sector: 0 .*Requested end sector: 100/);
   assert.ok(await page.locator('#pa-slow-time').isHidden());
-  await page.locator('#pa-technical summary').click();
   await require('./assistant-map.cjs')(page);
   assert.equal(await value('fast-time'),'≈ 1 sec');
   assert.equal(await value('fast-total'),'134.6 MB');
@@ -70,7 +72,11 @@ module.exports = async function inspectAssistantPreview(page) {
     assert.ok(await page.locator('#pa-precise').isHidden());
     assert.equal(await page.locator('[name="#arg[2]"]').inputValue(),'');
     await mode('sector');
+    await field('EndSector').fill('0');
+    assert.ok(await page.locator('#pa-technical').isHidden());
     await field('EndSector').fill('100');
+    assert.ok(await technical.locator('.pm-tile').first().isVisible());
+    assert.equal(await technical.locator('.pm-tile.pm-on').count(),100);
     for (const [unit,end] of [['MB',1954],['GB',1953125],['TB',1953125000],['MiB',2048],['GiB',2097152],['TiB',2147483648]]) {
       await mode(unit);
       assert.deepEqual(await request(),original);

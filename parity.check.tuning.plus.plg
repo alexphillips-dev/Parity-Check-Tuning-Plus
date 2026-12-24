@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.18">
+<!ENTITY version "2026.12.23.19">
 <!ENTITY branch "dev">
-<!ENTITY md5 "639c54efe2cb2bdce9ab286741ea9d9b">
-<!ENTITY sha256 "3a8894efbcf52e5e1d58411aff367062fca2bb756627c497b21c75d342082b4f">
+<!ENTITY md5 "28e339d47c2f37eb8cb23844d8364762">
+<!ENTITY sha256 "63d26c9eb24770ae7c608eeaedb3614b2b8f42f236aaf294f90bea5cbb8aded3">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,12 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.19
+
+- Show the sector map and exact bounds directly in the Assistant preview for every valid range.
+- Keep timing estimates and warnings above the map. Use Expand map for a larger view.
+- Hard-refresh the webGUI after updating.
+
 ### 2026.12.23.18
 
 - Explore an interactive array sector map in Technical sector information. Zoom, jump to a sector or expand the map.

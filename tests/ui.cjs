@@ -263,10 +263,9 @@ async function main() {
         await page.locator('[name="parityProblemPlusEndPercent"]').fill('20');
         await page.locator('[name="parityProblemPlusEndPercent"]').dispatchEvent('change');
         assert.equal(await page.locator('#Apply').isEnabled(),true);
+        assert.ok(await page.locator('#pa-technical #pm-map').isVisible(),item.locale);
         if (item.locale==='en_US') {
-          await page.locator('#pa-technical summary').click();
           assert.match(await page.locator('.pct-range-preview').innerText(),/Aligned start sector: 200/);
-          await page.locator('#pa-technical summary').click();
           assert.match(await page.locator('#pa-coverage').innerText(),/10%/);
           assert.equal(await page.locator('#pa-span').innerText(),'102.4 kB / 1.024 MB');
           assert.equal(await page.locator('#pa-estimate').innerText(),'6 min');

@@ -117,7 +117,6 @@ module.exports = async function inspectAssistantLog(page) {
     assert.deepEqual(await page.evaluate(()=>pctRangeValues(document.forms.parityProblemPlusPage)),
       {start:497952,aligned:497952,end:503048,correct:false});
     assert.equal(await page.locator('[name="#arg[2]"]').inputValue(),'');
-    await page.locator('#pa-technical summary').click();
     const logged=page.locator('#pm-grid .pm-tile:has(em)');
     await logged.first().waitFor();
     assert.equal(await logged.count(),2);
@@ -136,7 +135,6 @@ module.exports = async function inspectAssistantLog(page) {
     assert.deepEqual(await page.evaluate(()=>pctRangeValues(document.forms.parityProblemPlusPage)),
       {start:3000000,end:3000001,aligned:3000000,correct:false});
     assert.ok(!(await page.locator('#pm-map').innerHTML()).includes('kernel:'));
-    await page.locator('#pa-technical summary').click();
     await page.evaluate(()=>{pctProblemActive=true;});
     await trigger.click();
     assert.ok(await boxes.evaluateAll(list=>list.length>0 && list.every(el=>el.disabled)));

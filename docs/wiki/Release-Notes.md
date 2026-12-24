@@ -1,6 +1,10 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.18**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.19**
+
+## 2026.12.23.19 development
+
+The Assistant now shows **Technical sector information** and the interactive sector map directly below the timing summary for any valid range. The aligned start, requested end and correction mode appear above the grid. You can still expand the map for a larger view.
 
 ## 2026.12.23.18 development
 

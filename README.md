@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.18`
+**Development release:** `2026.12.23.19`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -18,7 +18,7 @@ The `2026.11.04.05` metadata update connects the plugin manager's **Support Thre
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
 
-The [2026.12.23.18 development release](docs/releases/2026.12.23.18.md) adds an interactive Assistant sector map, read-only live tracking and snapshots in completed HTML and PDF reports.
+The [2026.12.23.19 development release](docs/releases/2026.12.23.19.md) shows the interactive sector map directly in the Assistant check preview.
 
 The [2026.12.23.17 development release](docs/releases/2026.12.23.17.md) helps you choose an Assistant range, understand estimated stopping time and compare possible total scanning with your requested size.
 
@@ -189,7 +189,7 @@ Critical-temperature shutdown is a separate option and is disabled by default. C
 
 On dev, open **Tools → Parity Check Tuning Plus**. Choose sectors, percentages, MB, GB, TB, MiB, GiB or TiB. Fresh configurations select the first 10 GiB. Existing saved values stay in place. The 1, 10, 50 and 100 GiB presets extend from your start point and turn corrections off. They only prepare a range. You can also use **Show Sector Numbers** to filter P/Q messages and prepare a non-correcting range. The Assistant reads up to the last 2 MiB of the current syslog and displays at most 500 matches. The dialog can show raw local entries. Keep these private.
 
-Review the aligned start, end, selected size, total capacity and array coverage. Expand **How this estimate was calculated** to inspect the date, runtime, speed and errors for each contributing check. The main scale covers the entire array. Expand **Technical sector information** for the [interactive array sector map](docs/wiki/Parity-Assistant.md#explore-the-array-sector-map). Changes to the aligned start also appear above the main scale. Historical speed uses the best available group of comparable full checks. The preview identifies approximate estimates from same-size native checks when correction mode is unknown. Starts align down to eight 512-byte sectors. The server validates the bounds, correction mode, current array size and eligibility again. The web form requires separate confirmation for parity writes and saves corrections off after a confirmed start. The CLI uses saved preferences, including an existing correction setting.
+Review the aligned start, end, selected size, total capacity and array coverage. Expand **How this estimate was calculated** to inspect the date, runtime, speed and errors for each contributing check. The main scale covers the entire array. For every valid range, **Technical sector information** shows the [interactive array sector map](docs/wiki/Parity-Assistant.md#explore-the-array-sector-map) below the timing summary. Changes to the aligned start also appear above the main scale. Historical speed uses the best available group of comparable full checks. The preview identifies approximate estimates from same-size native checks when correction mode is unknown. Starts align down to eight 512-byte sectors. The server validates the bounds, correction mode, current array size and eligibility again. The web form requires separate confirmation for parity writes and saves corrections off after a confirmed start. The CLI uses saved preferences, including an existing correction setting.
 
 Each map block represents one or more 512-byte logical sectors. Inspect a block, jump to a sector or load previous P/Q messages with **Show Sector Numbers**. Drag across blocks, move a boundary or use Shift and the arrow keys to prepare a non-correcting selection. The map never starts an operation. During a verified Assistant run, it shows observed progress, the stop target and any observed overrun. Neither traversal nor a historical log entry establishes physical disk health.
 

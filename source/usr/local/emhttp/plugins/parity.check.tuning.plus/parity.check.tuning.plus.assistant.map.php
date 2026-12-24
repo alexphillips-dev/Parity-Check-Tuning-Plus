@@ -147,7 +147,6 @@ if (!defined('PARITY_TUNING_PLUS_PLUGIN')) return;
   let slot = form.querySelector('#pa-map-slot');
   const liveSlot=form.querySelector('#pa-live-map');
   let live=null, follow=true;
-  const technical = form.querySelector('#pa-technical');
   const panel = document.getElementById('pm-dialog');
   let closePanel=null, keepView=false, drag=null, anchor=null;
   slot.append(root);
@@ -527,7 +526,6 @@ if (!defined('PARITY_TUNING_PLUS_PLUGIN')) return;
       prepare(...sweep(anchor,j),true);
     }
   };
-  technical.addEventListener('toggle',()=>{if (technical.open) draw();});
   let width=0;
   new ResizeObserver(()=>{
     if (width!==grid.clientWidth) {width=grid.clientWidth;draw();}
