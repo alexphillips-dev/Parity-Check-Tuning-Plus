@@ -37,8 +37,12 @@ $pctLastAssistant = pctReadPartialResult($pctHistoryAvailable);
 $pctReason = '';
 $pctTheme = $display['theme'] ?? $dynamixCfg['display']['theme'] ?? 'white';
 if (!in_array($pctTheme, ['white','black','gray','azure'], true)) $pctTheme = 'white';
-if (!$parityTuningPlusStateValid) $pctReason = pctT('Array state unavailable');
-elseif (!$parityTuningPlusStarted) $pctReason = pctT('Array must be started to use this assistant');
+if (!$parityTuningPlusStateValid) {
+    $pctReason = pctT('Array state unavailable');
+    if ($parityTuningPlusAction !== '' && pctDisplayKind($parityTuningPlusAction) === '') {
+        $pctReason .= ' · ' . sprintf(pctT('Unknown action: %s'), $parityTuningPlusAction);
+    }
+} elseif (!$parityTuningPlusStarted) $pctReason = pctT('Array must be started to use this assistant');
 elseif ($parityTuningPlusNoParity) $pctReason = pctT('No Parity disk present');
 elseif ($parityTuningPlusActive) $pctReason = $parityTuningPlusDescription . ' · ' . ($parityTuningPlusPaused ? pctT('Paused') : pctT('running'));
 elseif (is_file(PARITY_TUNING_PLUS_STOPPING_FILE)) $pctReason = pctT('Array stopping');
@@ -245,7 +249,7 @@ $(document).ready(function(){
     </div>
     <small><?=pctH('Estimates assume one sampling interval. Native updates and stopping can take longer.')?></small>
   </div>
-  <p id="pa-monitor-note" class="pa-caution"><?=pctH('Monitor interval')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min. <?=pctH('The check may continue beyond the requested end before Plus can stop it.')?></p>
+  <p id="pa-monitor-note" class="pa-caution"><?=pctH('Monitor interval')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> <?=pctH('min')?>. <?=pctH('The check may continue beyond the requested end before Plus can stop it.')?></p>
   <section id="pa-technical" aria-labelledby="pa-technical-title" hidden>
     <div class="pa-head">
       <strong id="pa-technical-title"><?=pctH('Technical sector information')?></strong>
@@ -261,7 +265,7 @@ $(document).ready(function(){
   <details id="pa-advanced" hidden>
     <summary><?=pctH('Advanced monitoring and fallback estimates')?></summary>
     <p><?=pctH('If the endpoint watcher is unavailable, the scheduled monitor checks progress. Live status shows which method is in use.')?></p>
-    <strong><?=pctH('Fallback monitor')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min</strong>
+    <strong><?=pctH('Fallback monitor')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> <?=pctH('min')?></strong>
     <div class="pa-timing-row">
       <div><?=pctH('Estimated time to stop')?><bdi id="pa-slow-time"></bdi></div>
       <div><?=pctH('Possible total scanned')?><bdi id="pa-slow-total"></bdi></div>

@@ -458,6 +458,48 @@ register_shutdown_function(static function () {
         a.host.command('analyze')
         self.assertIn('Fewer than three',self.message(5,'completion','COMPLETED')[0])
 
+    def test_speed_review_boundary_agrees_in_email_pdf_and_preview(self):
+        a = self.a
+        # 170 GB in 1,700 seconds is 100 MB/s. In 2,000 seconds it is exactly 85 MB/s.
+        size = 166015625
+        inventory = a.root/'var/local/emhttp/disks.ini'
+        inventory.write_text(inventory.read_text().replace('size="1000"',f'size="{size}"'))
+        a.native_state(mdResyncSize=size)
+        def complete(seconds, errors=0):
+            a.host.command('nocorrect')
+            start = int(a.marker('progress').read_text().splitlines()[1].split('|')[3])
+            a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=start+seconds,sbSyncExit=0,sbSyncErrs=errors)
+            a.host.command('analyze')
+        for seconds in [1650,1700,1750]:
+            complete(seconds)
+        overlay = a.marker('history.overlay')
+        baseline = overlay.read_bytes()
+        self.post('save','saved',events='completion')
+        for count,(seconds,change,review,errors) in enumerate([
+                (1996,'-14.8%',False,0), (1999,'-14.96%',False,0),
+                (2000,'-15.0%',True,0), (2004,'-15.2%',True,0),
+                (2000,'-15.0%',False,7)],1):
+            with self.subTest(seconds=seconds,errors=errors):
+                overlay.write_bytes(baseline)
+                complete(seconds,errors)
+                text, markup, pdf = self.message(count,'completion','COMPLETED WITH ERRORS' if errors else 'COMPLETED')
+                latest = max(json.loads(overlay.read_text()).values(),key=lambda item:item['finish'])
+                key = hashlib.sha256(latest['row'].encode()).hexdigest()
+                preview = self.post('preview','preview',record=key)
+                for body in (text,markup,preview['html']):
+                    self.assertIn(change,body)
+                    self.assertEqual('below the recent median' in body,review)
+                    if errors:
+                        self.assertIn('Review disk health',body)
+                for document in (pdf,base64.b64decode(preview['pdf'])):
+                    self.assertIn(change.encode(),document)
+                    self.assertEqual(b'Review activity and cooling.' in document,review)
+                    if errors:
+                        self.assertIn(b'Review disk health',document)
+                    else:
+                        self.assertIn(f'Speed {change} vs median of 3 similar checks'.encode(),document)
+                        self.assertEqual(b'No reported errors.' in document,not review)
+
     def test_pre_611_report_comparisons_use_verified_annotation_size(self):
         a = self.a
         (a.root/'etc/unraid-version').write_text('version="6.10.3"\n')
@@ -624,7 +666,7 @@ register_shutdown_function(static function () {
                 ['PAUSE','',300,100,0,0,-4,'STARTED',0,500,1000],
                 ['COMPLETED','',700,400,700,0,0,'STARTED',0,0,1000]
             ];
-            return pctTraceSegments($rows,[],0,1000,0);
+            return pctTraceSegments($rows,[],0,1000);
         })()""")
         self.assertEqual(len(segments),1)
         self.assertEqual(segments[0]['number'],2)
@@ -800,7 +842,7 @@ register_shutdown_function(static function () {
         self.assertFalse(self.server.messages)
         self.post('save', 'saved', events='increment')
         # Replay the actual journal, including a later observation of the same paused increment.
-        expression = ('(function(){foreach (["completion","mail","report"] as $module) require '
+        expression = ('(function(){foreach (["completion","mail","report"] as $module) require_once '
                       'PARITY_TUNING_PLUS_EMHTTP_DIR."/parity.check.tuning.plus.".$module.".php";'
                       '$rows=pctProgressRecords(file(PARITY_TUNING_PLUS_PROGRESS_FILE));'
                       '$last=end($rows);$last[4]++;pctMailSettings($revision);pctMailIncrement(array_merge($rows,[$last]),$revision);'

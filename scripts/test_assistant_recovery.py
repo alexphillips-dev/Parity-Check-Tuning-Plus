@@ -64,6 +64,8 @@ class AssistantRecovery(unittest.TestCase):
         if prior != 1793700000:
             self.assertEqual((a.root/'mdcmd-calls').read_text(), 'check nocorrect 80\n')
             self.assertFalse(a.marker('partial').exists())
+            self.assertTrue(a.marker('partial-uncertain').exists())
+            self.assertFalse(a.marker('shutdown').exists())
             return
         self.assertEqual((a.root/'mdcmd-calls').read_text(), 'check nocorrect 80\nnocheck\n')
         self.assertTrue(json.loads(a.marker('partial-result').read_text())['stopConfirmed'])
@@ -97,8 +99,30 @@ class AssistantRecovery(unittest.TestCase):
         a.native_state(mdResyncAction='check P', sbSynced=1793700600)
         a.host.command('monitor')
         self.assertFalse(a.marker('partial').exists())
-        self.assertNotIn('PARTIAL|', a.marker('progress').read_text())
+        self.assertTrue(a.marker('partial-uncertain').exists())
+        self.assertFalse(a.marker('progress').exists())
+        self.assertFalse(a.marker('shutdown').exists())
         self.assertEqual((a.root/'mdcmd-calls').read_text(), 'check nocorrect 80\n')
+
+    def test_stale_terminal_past_startup_wait_cannot_release_known_dispatch(self):
+        a = self.a
+        receipt = self.pending()
+        receipt['issuedAt'] = int(time.time()) - 40
+        a.marker('partial').write_text(json.dumps(receipt))
+        a.native_state(sbSynced=1793690000, sbSynced2=1793690100)
+        a.host.command('monitor')
+        guard = a.marker('partial-uncertain')
+        self.assertTrue(guard.exists())
+        a.native_state(mdResync=1, mdResyncPos=250, sbSynced=1793700000, sbSynced2=0, mdResyncAction='check P')
+        a.host.command('monitor')
+        self.assertTrue(guard.exists())
+        self.assertFalse(a.marker('shutdown').exists())
+        self.assertEqual((a.root/'mdcmd-calls').read_text(), 'check nocorrect 80\n')
+        a.native_state(mdResync=0, mdResyncPos=0, sbSynced2=1793700600)
+        a.host.command('monitor')
+        self.assertFalse(guard.exists())
+        self.assertFalse(a.host.history_rows())
+        self.assertFalse((a.root/'shutdown-calls').exists())
 
     def track_restart(self):
         self.a.active()

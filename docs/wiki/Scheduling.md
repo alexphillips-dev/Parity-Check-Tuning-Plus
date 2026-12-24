@@ -1,6 +1,6 @@
 # Scheduling
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.19**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
 
 ## Two schedules with different jobs
 
@@ -8,7 +8,7 @@ Unraid's Scheduler starts normal scheduled parity checks. Plus controls pause/re
 
 Scheduled, manual, automatic, parity-sync/data-rebuild, and disk-clear categories are configured independently. Extending rebuild/sync or clear work also extends the time before that operation finishes; those choices default off.
 
-Plus skips its scheduled pause/resume commands when native cumulative mode is enabled. Regenerating cron omits those jobs and keeps Plus monitoring active. Switching from an invalid Custom schedule to a valid Daily or Weekly schedule restores Apply.
+Plus skips its scheduled pause/resume commands when native cumulative mode is enabled. On dev, the preview and generated jobs exclude unavailable operation types. Saved choices remain available if parity returns. Regenerating cron omits those jobs and keeps Plus monitoring active. Switching from an invalid Custom schedule to a valid Daily or Weekly schedule restores Apply.
 
 ## Daily increments
 
@@ -35,6 +35,8 @@ Custom schedules use a five-field subset of cron. Lists, ranges, steps, name ali
 Settings reject pause and resume expressions that can occur in the same minute. For already-saved overlaps, pause wins the tie. Cron and monitoring record observed edges, and monitoring reconciles missed edges and retries failed native transitions. A normal check can begin its first increment before the first Plus closing edge. Once a pause is Plus-owned, turning off the associated policy releases it when the remaining blockers clear.
 
 On dev, both edges must be possible. February 29 is valid. February 31 by itself is invalid. A restricted day of month and a restricted weekday use cron's either-day rule, so a matching weekday can still make an expression valid. Preview and Apply check expanded lists and ranges for overlap. Invalid submissions leave the last working schedule intact.
+
+In custom expressions, use whole month and weekday names such as `jan-mar` and `mon,wed`. Adjacent names without a comma or range separator are invalid. A corrupted monitor interval falls back to its shipped value in memory.
 
 On dev, a step wider than its range selects just the first value. For example, `1-2/5 * * * *` selects minute 1 each hour. When all increment types are off, Apply keeps the saved custom expressions and ignores hidden edits. Re-enable a type to review and validate those fields.
 

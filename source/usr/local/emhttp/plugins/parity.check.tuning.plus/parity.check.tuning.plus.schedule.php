@@ -18,8 +18,16 @@ function pctScheduleNow($timestamp = null) {
     return (new DateTimeImmutable('@' . ($timestamp ?? time())))->setTimezone($timezone);
 }
 
-function pctScheduleTypes(array $config) {
-    $types = ['Scheduled', 'Manual', 'Automatic', 'Recon', 'Clear'];
+// Saved switches survive changes in native mode and parity assignment.
+function pctScheduleEligibility($nativeCumulative = null) {
+    global $parityTuningPlusCumulative, $parityTuningPlusNoParity;
+    $checks = !($nativeCumulative ?? $parityTuningPlusCumulative);
+    $parity = $checks && !$parityTuningPlusNoParity;
+    return ['Scheduled'=>$checks, 'Manual'=>$checks, 'Automatic'=>$checks, 'Recon'=>$parity, 'Clear'=>$parity];
+}
+
+function pctScheduleTypes(array $config, $nativeCumulative = null) {
+    $types = array_keys(array_filter(pctScheduleEligibility($nativeCumulative)));
     return array_values(array_filter($types, static function ($type) use ($config) {
         return ($config['parityTuningPlus'.$type] ?? '0') === '1';
     }));
@@ -174,8 +182,8 @@ function pctLatestScheduleEdge(array $config, DateTimeImmutable $now) {
 }
 
 function pctSchedulePreview(array $config, $nativeCumulative, DateTimeImmutable $now) {
-    $types = pctScheduleTypes($config);
-    $edges = $types && !$nativeCumulative ? pctScheduleEdges($config) : false;
+    $types = pctScheduleTypes($config, $nativeCumulative);
+    $edges = $types ? pctScheduleEdges($config) : false;
     $state = $nativeCumulative ? 'native' : (!$types ? 'disabled' : ($edges === false ? 'invalid' : 'enabled'));
     $events = [];
     if ($state === 'enabled') {
@@ -211,11 +219,13 @@ function pctSettingsInput(array $request, array $defaults, array $candidate, $sc
         }, ARRAY_FILTER_USE_KEY);
     }
     $draft = array_replace($candidate, $request);
+    $eligibility = pctScheduleEligibility();
     $enabled = pctScheduleTypes($draft);
     $mode = $request['parityTuningPlusFrequency'] ?? $candidate['parityTuningPlusFrequency'];
     foreach ($request as $key => $value) {
         if (!isset($defaults[$key]) || strpos($key, 'parityTuningPlus') !== 0) return false;
         $field = substr($key, strlen('parityTuningPlus'));
+        if (isset($eligibility[$field]) && !$eligibility[$field]) continue;
         $custom = $field === 'ResumeCustom' || $field === 'PauseCustom';
         if ($custom && (!$enabled || $mode !== '1')) continue;
         if (!is_string($value) || strlen($value) > 256) return false;
@@ -236,19 +246,22 @@ function pctSettingsInput(array $request, array $defaults, array $candidate, $sc
         }
         $settings[$key] = $value;
     }
-    if ($scheduleOnly) return $settings ?: false;
+    if ($scheduleOnly) return $request ? $settings : false;
     $effective = array_replace($candidate, $settings);
-    if (($effective['parityTuningPlusHeat'] ?? '0') === '1' && !pctHeatOffsetsValid($effective)) return false;
+    if (($effective['parityTuningPlusHeat'] ?? '0') === '1') {
+        $limit = pctMinimumHeatLimit();
+        if (!pctHeatOffsetsValid($effective) || $limit === false
+            || ($limit !== null && (float)$effective['parityTuningPlusHeatLow'] >= $limit)) return false;
+    }
     if (($effective['parityTuningPlusHeatShutdown'] ?? '0') === '1'
         && !pctCriticalOffsetValid($effective['parityTuningPlusHeatCritical'])) return false;
     return $settings ?: false;
 }
 
 function pctOperationUsesSchedule(array $config, $action, $trigger, $cumulative) {
-    if ($cumulative) return false;
     $type = ['recon' => 'Recon', 'clear' => 'Clear'][strtok($action, ' ')] ?? null;
     if ($type === null && strtok($action, ' ') === 'check') {
         $type = ['SCHEDULED' => 'Scheduled', 'AUTOMATIC' => 'Automatic', 'MANUAL' => 'Manual'][$trigger] ?? null;
     }
-    return $type !== null && in_array($type, pctScheduleTypes($config), true);
+    return $type !== null && in_array($type, pctScheduleTypes($config, $cumulative), true);
 }

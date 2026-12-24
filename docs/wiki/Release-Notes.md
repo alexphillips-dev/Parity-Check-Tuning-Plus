@@ -1,6 +1,14 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.19**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+
+## 2026.12.23.20 development
+
+- Plus checks operation ownership before resuming or stopping work and requires a verified clean result for completion shutdown. Inspect **Main** if the Assistant cannot confirm a start or stop.
+- [Assistant](Parity-Assistant) percentage calculations, marker navigation and progress reporting now respect exact boundaries. Hand-edited CLI corrections require a literal `1`.
+- [History](Parity-History) preserves native failures and uses the original disk layout for comparisons when available. Email and PDF agree at the 15% slowdown threshold.
+- Review the temperature offsets, schedule and logging destination after upgrading. Existing preferences stay in place. New installations and Defaults use syslog.
+- [Read the complete development notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/releases/2026.12.23.20.md).
 
 ## 2026.12.23.19 development
 

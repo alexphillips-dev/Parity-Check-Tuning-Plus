@@ -25,7 +25,7 @@ All sizes=Toate dimensiunile
 Analyze results from an array operation=Analizați rezultatele unei operații cu matrice
 Another array operation is running=Se execută o altă operație de matrice
 Appears to be a %s array operation=Pare a fi un%1$soperare matrice
-Apply=Aplicați
+Apply=Aplică
 Approximate estimate from same-size Unraid checks Correction mode unknown=Estimare aproximativă de la aceeași dimensiune Unraid verificări. Mod de corectare necunoscut.
 Array coverage=Acoperire matrice
 Array has just been started=Array tocmai a început
@@ -63,6 +63,7 @@ Basic=De bază
 Before you can set this option to Yes you must first have enabled system notifications=Înainte de a putea seta această opțiune la Da, trebuie să aveți mai întâi activate notificările de sistem.
 Block size=Dimensiunea blocului
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Blocurile reprezintă sectoare logice de 512 octeți. Harta nu poate determina starea discului.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Ambele decalaje trebuie să fie sub cea mai mică limită de avertizare a discului matrice activată (%1$s °C).
 Byte offset=Byte offset
 Cancel=Anulează
 Cancel a running parity check=Anulați o verificare de paritate în curs de desfășurare
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Verificați pauza Unraid îna
 Check the report options, alias and HTTPS address=Verificați opțiunile de raport, aliasul și adresa HTTPS.
 Check the server, port, email addresses and login details=Verificați serverul, portul, adresele de e-mail și detaliile de conectare.
 Checkable capacity=Capacitate verificabilă
-Checks used=Cecuri folosite
+Checks used=Verificări utilizate
 Choose sectors or percentages=Alegeți sectoare sau procente
 Choose whether to write corrections=Alegeți dacă scrieți corecții
 Clear Assistant history=Ștergeți istoricul Asistentului
@@ -97,7 +98,7 @@ Connection security=Securitatea conexiunii
 Copied=Copiat
 Copy sector=Sector de copiere
 Corrected=Corectat
-Correcting=Corectarea
+Correcting=Cu corectare
 Correction mode=Modul de corectare
 Current restrictions=Restricții actuale
 Custom=Personalizat
@@ -108,7 +109,7 @@ Data drives=Unități de date
 Data-Rebuild=Reconstrucție de date
 Date=Data
 Debug=Depanați
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Modul de depanare este menit să ofere utilizatorilor o idee despre când pluginul este activ. Modul de depanare poate genera frecvente intrări suplimentare de jurnal în fișierul syslog, așa că nu lăsați modul de depanare activ dacă nu sunteți interesat de aceste informații.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Modul de depanare înregistrează decizii suplimentare în destinația jurnalului selectată. Reveniți la Basic după depanare.
 Defaults=Valori implicite
 Delete all saved Assistant results=Ștergeți toate rezultatele salvate ale Asistentului?
 Delete result=Șterge rezultatul
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=Doar flash
 Following drives overheated=Unitățile următoare s-au supraîncălzit
 Friday=vineri
-Full array=Matrice completă
+Full array=Întreaga matrice
 Full checks with matching size and correction mode Layout unknown=Verificări complete cu dimensiunea potrivită și modul de corecție. Aspect necunoscut.
 Full checks with matching size, layout and correction mode=Verificări complete cu dimensiunea, aspectul și modul de corecție potrivite
 High disk temperatures can shutdown server=Temperaturile ridicate ale discului pot închide serverul
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=Nu există paritate, deci nu exi
 No restart information present=Nu există informații de repornire prezente
 No saved Assistant checks=Nu au fost salvate verificări ale Asistentului
 No upcoming schedule edges=Fără margini de program viitoare
-Non-Correcting=Necorectiv
+Non-Correcting=Fără corectare
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Verificare necorectivă. Examinați starea discului și istoricul de paritate înainte de a decide asupra unei verificări de corectare.
 Not allowed as %s already running=Nu este permis ca%1$srulează deja
 Not automatic check %s=Verificare nu automată (%1$s)
@@ -394,8 +395,8 @@ Restart pending=Reporniți în așteptare
 Restart requested - but appears to not be happening=Repornirea solicitată - dar pare să nu se întâmple
 Restart will not be attempted=Repornirea nu va fi încercată
 Restarted but prior pause could not be restored=Repornit, dar pauza anterioară nu a putut fi restabilită
-Resume=Reluați
-Resume %s=Reluați%1$s
+Resume=Reluare
+Resume %s=Reluare %1$s
 Resume a paused array operation=Reluați o operație de matrice întreruptă
 Resume an array operation at=Reluați o operație de matrice la
 Resume array operations on next array start=Reluați operațiunile cu matrice la următoarea pornire a matricei
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Începeți o verificare de paritate
 Start a partial parity check=Începeți o verificare parțială a parității
 Start alignment=Alinierea sectorului inițial
 Start confirmed=Start confirmat
-Start correcting check=Începeți verificarea corectă
+Start correcting check=Începe verificarea parității cu corectare
 Start date=Data de începere
 Start partial check=Începeți verificarea parțială
 Start point for check=Punctul de pornire pentru verificare
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Pauza și reluarea temperaturii?
 Temperature summary=Rezumatul temperaturii
 Test report=Raport de testare
 Testing=Testare
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Modul de testare este utilizat în mod normal numai de către autorul pluginului sau atunci când se adună dovezi ale unei erori suspectate în plugin. Modul de testare este foarte pronunțat și generează o mulțime de intrări suplimentare de jurnal, așa că nu doriți să fie activat decât dacă este cu adevărat necesar.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Modul de testare produce intrări detaliate, frecvente în jurnal. Utilizați-l numai în timp ce investigați o problemă.
 The Pause and Resume times cannot be identical=Timpul de pauză și de reluare nu poate fi identic.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Timpul de pauză și de reluare ar da o durată de creștere de mai mult de 12 ore, ceea ce este neobișnuit.  Ești sigur că acestea sunt drumul corect?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Valoarea Reluare trebuie să fie mai mare decât cea Pauză pentru ca Pauză și Reluare legate de căldură să funcționeze corect, deoarece ambele sunt scăzute din valoarea de avertizare a temperaturii discului atunci când se calculează temperatura dorită.
@@ -615,17 +616,7 @@ Investigați erorile de paritate raportate într-un interval selectat. După abo
 :end
 
 :parity_tuning_plus_background_plug:
-> Această opțiune este relevantă numai dacă ați activat opțiunea Setări->Notificări de sistem (foarte recomandat).
->
-> Setarea acestei opțiuni la<strong>Da</strong>înseamnă că vi se va trimite o notificare fiecare
-> momentul în care pornește sau se finalizează o activitate de fundal, cum ar fi Appdata Backup sau mutatorul. Dacă această opțiune
-> este setat, apoi notificarea este trimisă ori de câte ori aceste operațiuni pornesc sau se opresc în timpul unei matrice
-> operațiunea este activă chiar dacă nu ați setat operația să fie întreruptă sau reluată în timp ce
-> astfel de sarcini rulează. Acest lucru poate fi util pentru a vedea când performanța matricei
-> operațiunea este probabil să interacționeze prost cu sarcina de fundal în ceea ce privește performanța.
->
->Dacă preferați să nu primiți astfel de notificări, lăsați această opțiune setată la **Nu**.
->Notificarea este trimisă ca mesaj din categoria **Notice** către ținta(țințele) specificată(e) sub *<a href="Settings/Notifications">Setări->Setări de notificare</a>*.
+> Anunțați-mă când începe sau se termină o activitate de fundal în timpul unei operațiuni de matrice, chiar dacă întreruperea automată este dezactivată. Configurați livrarea sub <a href="/Settings/Notifications">Setări de notificare</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Investigați erorile de paritate raportate într-un interval selectat. După abo
 :end
 
 :parity_tuning_plus_critical_plug:
-> Această valoare indică cât de aproape de valoarea setată pentru pragul de temperatură critică a discului este permisă atingerea temperaturii unui disc înainte de declanșarea unei închideri a serverului.
-> Poate doriți o mică valoare pozitivă pentru a declanșa pauza înainteUnraidajunge să vă trimită o notificare că pragul critic de temperatură a fost atins pentru un disc.
+> Scădeți acest decalaj din temperatura critică a fiecărei unități pentru a determina când să închideți serverul. O compensare pozitivă declanșează oprirea mai devreme. O unitate cu o limită critică dezactivată este exclusă.
 >
->Dacă a fost definit un prag explicit pentru o unitate individuală, atunci aceasta este valoarea utilizată.  Dacă nu, se va folosi setarea globală.
+> De exemplu, o limită de 55 °C și o compensare de 3 °C declanșează oprirea la 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Investigați erorile de paritate raportate într-un interval selectat. După abo
 :parity_tuning_plus_logging_plug:
 > **De bază** raportează operațiuni și erori. **Depanare** adaugă decizii interne. **Testarea** adaugă diagnostice detaliate și poate genera mesaje frecvente.
 >
-> Jurnalul de sistem este păstrat în RAM. Testarea poate scrie, de asemenea, un jurnal flash în directorul pluginului. Plus rotește acel jurnal la 4 MiB și păstrează un jurnal anterior. Utilizați înregistrarea flash numai în timp ce colectați diagnostice.
+> Noile instalări și valorile implicite folosesc jurnalul de sistem. Puteți alege destinația la orice nivel de înregistrare. Actualizările vă păstrează alegerea salvată. Utilizați înregistrarea flash numai pentru diagnosticare. Pluginul rotește jurnalul flash la 4 MiB și păstrează o copie anterioară.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Investigați erorile de paritate raportate într-un interval selectat. După abo
 :end
 
 :parity_tuning_plus_notify_plug:
-> Această opțiune este relevantă doar dacă ați activat opțiunea Setări->Notificări de sistem (foarte recomandat).
->
-> Setarea acestei opțiuni la<strong>Da</strong>înseamnă că vi se va trimite o notificare de fiecare dată când pluginul întrerupe sau reia o creștere în timpul unei operațiuni de matrice.
->
->Dacă preferați să nu primiți astfel de notificări, lăsați această opțiune setată la **Nu**.
->
->Notificările care sunt considerate a fi doar informative sunt trimise ca mesaj de categorie **Normal** (verde) către țintele specificate la *<a href="Settings/Notifications">Setări->Setări de notificare</a>*, deși cele mai importante vor folosi notificările de tip **Avertisment** (portocaliu) sau *Eroare** (roșu) acolo unde se pare că este cazul.
+> Activați notificările pentru pauze și reluări în timpul incrementelor programate. Configurați livrarea sub <a href="/Settings/Notifications">Setări de notificare</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Investigați erorile de paritate raportate într-un interval selectat. După abo
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Dacă este setată la **Da**, atunci începe automat o închidere ordonată a serverului dacă orice disc din matrice sau pool-uri atinge pragul de temperatură definit.
-> Temperaturile sunt verificate în raport cu pragurile setate pentru nivelurile de temperatură **critice** ale discului. Dacă a fost definită o temperatură critică pentru o unitate individuală (accesată făcând clic pe unitate în fila Principal), atunci aceasta este valoarea utilizată. Dacă nu setarea globală (*<a href="Settings/DisplaySettings">Setări->Setări afișare</a>) vor fi folosite.
+> Activați oprirea automată a serverului atunci când o unitate de matrice sau de grup atinge temperatura sa critică minus offset-ul configurat. Verificați limitele individuale ale unității și valorile implicite globale mai jos <a href="/Settings/DisplaySettings">Setări de afișare</a>.
 >
->Această opțiune este destinată să fie declanșată dacă, dintr-un anumit motiv, sistemul de răcire al sistemului este insuficient sau dacă a eșuat într-un fel. Ideea este că doriți să faceți o oprire ordonată înainte ca discurile să fie deteriorate din cauza supraîncălzirii. Oprirea care este declanșată este funcțional aceeași ca și în cazul apăsării butonului Shutdown de pe pagina principală aUnraidGUI. Dacă notificările sunt activate, vi se trimite una pentru a indica faptul că acest lucru s-a întâmplat.
+> Pluginul trimite o alertă înainte de oprire și verifică temperaturile și setarea din nou după 30 de secunde. La următoarea pornire a matricei, pluginul înregistrează oprirea termică anterioară.
 >
->Când serverul este pornit din nou după o astfel de închidere, atunci când matricea este pornită, veți fi anunțat că a avut loc o oprire legată de temperatură în cazul în care nu cunoașteți motivul.
->
->**ATENȚIE:** Dacă matricea este oprită în timp ce o operație de matrice este incompletă, atunci cea implicităUnraidcomportamentul este că progresul de până acum este pierdut și nu poate fi repornit decât de la început.
->
->Dacă ați activat opțiunea de repornire în acest plugin *și* închiderea este o închidere ordonată), atunci se va încerca să reporniți operația matricei din punctul în care a ajuns anterior.
+> **Atenție**
+> O operațiune întreruptă poate pierde progresul. Dacă repornirea este activată, pluginul încearcă să repornească operațiunile eligibile după o oprire curată.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Setarea acestei opțiuni la **Da** înseamnă că vi se va trimite o notificare de fiecare dată când pluginul întrerupe sau reia o operațiune de matrice din cauza temperaturii unităților dvs.<br>Dacă preferați să nu primiți astfel de notificări, lăsați această opțiune setată la **Nu**. Notificarea este trimisă ca mesaj din categoria **Notice** către ținta(țințele) specificată(e) sub *<a href="Settings/Notifications">Setări->Setări de notificare</a>*.
+> Setarea acestei opțiuni la **Da** înseamnă că vi se va trimite o notificare de fiecare dată când pluginul întrerupe sau reia o operațiune de matrice din cauza temperaturii unităților dvs.<br>Dacă preferați să nu primiți astfel de notificări, lăsați această opțiune setată la **Nu**. Notificarea este trimisă ca mesaj din categoria **Notice** către ținta(țințele) specificată(e) sub *<a href="/Settings/Notifications">Setări->Setări de notificare</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

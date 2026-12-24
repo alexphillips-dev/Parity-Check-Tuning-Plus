@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.19**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
 
 ## Email reports on dev
 
@@ -42,7 +42,7 @@ The table is derived from checked `default.cfg`. Raw values do not imply that ev
 | `parityTuningPlusHeatCritical` | `2` | Shutdown offset below critical limit. |
 | `parityTuningPlusHeatTooLong` | `30` | Minutes for excessive heat-pause notification handling. |
 | `parityTuningPlusLogging` | `0` | 0 Basic, 1 Debug, 2 Testing. |
-| `parityTuningPlusLogTarget` | `1` | 0 syslog, 1 syslog+flash, 2 flash; UI forces 0 outside Testing. |
+| `parityTuningPlusLogTarget` | `0` | 0 syslog, 1 syslog and flash, 2 flash only. Applies to every logging level. |
 | `parityTuningPlusMonitorDefault` | `17` | Idle monitor interval, minutes. |
 | `parityTuningPlusMonitorHeat` | `7` | Temperature-oriented monitor interval, minutes. |
 | `parityTuningPlusMonitorBusy` | `6` | Active-operation monitor interval, minutes. |
@@ -59,7 +59,7 @@ The table is derived from checked `default.cfg`. Raw values do not imply that ev
 - Fresh informational background messages default off; mover/backup pauses default on.
 - Updates preserve saved settings rather than forcibly applying these defaults.
 - Defaults replaces saved values, reloads them, and regenerates schedules.
-- Raw log target defaults to 1. The UI forces target 0 in Basic/Debug; inspect effective values when diagnosing flash writes.
+- Fresh installations and Defaults use syslog. Updates preserve the saved destination. Check the target before using flash logging.
 - Monitor fields control periodic cron observations, not instantaneous subscriptions.
 - Percentage and sector fields are separate; backend validation derives the selected method's authoritative running range.
 - Retired Docker/container keys can remain in saved configurations after a normal update, but current runtime code ignores them. Defaults intentionally replaces the saved file with the current defaults.

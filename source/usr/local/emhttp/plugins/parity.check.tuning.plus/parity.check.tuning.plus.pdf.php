@@ -51,7 +51,7 @@ function pctPdfTables(array $r) {
         $tables[] = ['Observed waits','Durations can overlap. Bars are relative to the longest observed wait.',$waits];
     }
 
-    if (count($r['history'] ?? []) >= 3) {
+    if (isset($r['speedComparison'])) {
         $rows = [];
         $rows[] = ['Current    '.$r['metrics'][1][2].'   /   Previous    '.number_format(reset($r['history'])['speed'],2).' MB/s'];
         $max = max(1,max(array_column($r['history'],'speed')),$r['speedMB']);
@@ -63,14 +63,16 @@ function pctPdfTables(array $r) {
         $rows = [];
         foreach (['runtime'=>'Runtime','speed'=>'Speed (MB/s)','errors'=>'Errors','increments'=>'Increments','inactive'=>'Inactive time'] as $key=>$label) {
             $sample = array_filter(array_column($r['history'],$key),'is_numeric');
-            $median = pctReportMedian($sample);
+            $median = $key === 'speed' ? $r['speedComparison']['median'] : pctReportMedian($sample);
             if ($median === null) continue;
             $value = ['runtime'=>$r['duration'],'speed'=>$r['speedMB'],'errors'=>$r['errors'],'increments'=>$r['increments'],
                 'inactive'=>$r['end']-$r['start']-$r['duration']][$key];
             $time = in_array($key,['runtime','inactive'],true);
+            $change = $key === 'speed' ? $r['speedComparison']['label']
+                : ($median > 0 ? sprintf('%+.1f%%',100*($value/$median-1)) : '-');
             $rows[] = [sprintf('%-21s %-15s %-15s %-13s %d',$label,$time ? pctReportTime($value) : number_format($value,2),
                 $time ? pctReportTime((int)round($median)) : number_format($median,2),
-                $median > 0 ? sprintf('%+.1f%%',100*($value/$median-1)) : '-',count($sample))];
+                $change,count($sample))];
         }
         $tables[] = ['Baseline comparison','Metric                Current         Median          Change        Samples',$rows];
     }

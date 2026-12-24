@@ -63,6 +63,7 @@ Basic=Básico
 Before you can set this option to Yes you must first have enabled system notifications=Antes de poder definir esta opção para Sim, deve primeiro ter ativado as notificações do sistema.
 Block size=Tamanho do bloco
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Os blocos representam sectores lógicos de 512 bytes. O mapa não pode determinar a integridade do disco.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Ambos os deslocamentos devem estar abaixo do limite mais baixo de aviso de disco da matriz ativada (%1$s °C).
 Byte offset=Deslocamento de bytes
 Cancel=Cancelar
 Cancel a running parity check=Cancelar uma verificação de paridade em execução
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Verifique a pausa em Unraid a
 Check the report options, alias and HTTPS address=Verifique as opções de relatório, alias e endereço HTTPS.
 Check the server, port, email addresses and login details=Verifique o servidor, a porta, os endereços de e-mail e os dados de início de sessão.
 Checkable capacity=Capacidade verificável
-Checks used=Cheques usados
+Checks used=Verificações utilizadas
 Choose sectors or percentages=Escolha setores ou percentagens
 Choose whether to write corrections=Escolha se pretende escrever correções
 Clear Assistant history=Limpar histórico do Assistente
@@ -97,7 +98,7 @@ Connection security=Segurança de ligação
 Copied=Copiado
 Copy sector=Copiar setor
 Corrected=Corrigido
-Correcting=Corrigindo
+Correcting=Com correção
 Correction mode=Modo de correção
 Current restrictions=Restrições atuais
 Custom=Personalizado
@@ -108,7 +109,7 @@ Data drives=Unidades de dados
 Data-Rebuild=Reconstrução de dados
 Date=Data
 Debug=Depurar
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=O modo de depuração tem como objetivo dar aos utilizadores uma ideia de quando o plugin está ativo. O modo de depuração pode gerar entradas de registo adicionais frequentes no ficheiro syslog, por isso não deixe o modo de depuração ativo se não estiver interessado nesta informação.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=O modo de depuração regista decisões adicionais no destino de registo selecionado. Regresse ao Básico após a resolução de problemas.
 Defaults=Padrões
 Delete all saved Assistant results=Apagar todos os resultados guardados do Assistente?
 Delete result=Apagar resultado
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=Nenhuma paridade presente, porta
 No restart information present=Nenhuma informação de reinicialização presente
 No saved Assistant checks=Nenhuma verificação guardada do Assistente
 No upcoming schedule edges=Sem limites de programação futuros
-Non-Correcting=Não Corretivo
+Non-Correcting=Sem correção
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Verificação sem correção. Reveja a integridade do disco e o histórico de paridade antes de decidir sobre uma verificação de correção.
 Not allowed as %s already running=Não permitido como%1$sjá está em execução
 Not automatic check %s=Verificação não automática (%1$s)
@@ -394,8 +395,8 @@ Restart pending=Reinicialização pendente
 Restart requested - but appears to not be happening=Reinicialização solicitada - mas parece não estar a acontecer
 Restart will not be attempted=A reinicialização não será tentada
 Restarted but prior pause could not be restored=Reiniciado, mas a pausa anterior não pôde ser restaurada
-Resume=Currículo
-Resume %s=Currículo%1$s
+Resume=Retomar
+Resume %s=Retomar %1$s
 Resume a paused array operation=Retomar uma operação de array em pausa
 Resume an array operation at=Retomar uma operação de array em
 Resume array operations on next array start=Retomar as operações do array no próximo início do array
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Inicie uma verificação de paridad
 Start a partial parity check=Iniciar uma verificação de paridade parcial
 Start alignment=Alinhamento do setor inicial
 Start confirmed=Início confirmado
-Start correcting check=Comece a corrigir a verificação
+Start correcting check=Iniciar verificação de paridade com correção
 Start date=Data de início
 Start partial check=Iniciar verificação parcial
 Start point for check=Ponto de partida para verificação
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Pausa e retoma da temperatura?
 Temperature summary=Resumo de temperatura
 Test report=Relatório de teste
 Testing=Teste
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=O modo de teste é normalmente utilizado apenas pelo autor do plugin ou quando se recolhem provas de uma suspeita de bug no plugin. O modo de teste é muito detalhado e gera muitas entradas de registo adicionais, pelo que não o quer ativar, a menos que seja realmente necessário.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=O modo de teste produz entradas de registo frequentes e detalhadas. Utilize-o apenas ao investigar um problema.
 The Pause and Resume times cannot be identical=Os tempos de pausa e de retoma não podem ser idênticos.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Os tempos de pausa e de retoma dariam uma duração de incremento de mais de 12 horas, o que é invulgar.  Tem a certeza de que este é o caminho certo?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=O valor de Resume deve ser superior ao de Pause para que a Pausa e o Resume relacionados com o calor funcionem corretamente, uma vez que ambos são subtraídos do valor de aviso da temperatura do disco ao calcular a temperatura desejada
@@ -615,17 +616,7 @@ Investigue os erros de paridade reportados num intervalo selecionado. Depois de 
 :end
 
 :parity_tuning_plus_background_plug:
-> Esta opção só é relevante se tiver activado a opção Definições->Notificações do Sistema (altamente recomendada).
->
-> Definir esta opção para<strong>Sim</strong>significa que receberá uma notificação a cada
-> momento em que uma tarefa de segundo plano, como o Appdata Backup ou mover, é iniciada ou concluída. Se esta opção
-> estiver definido, a notificação será enviada sempre que estas operações iniciarem ou pararem enquanto um array
-> operação está ativa mesmo que não tenha definido a operação para ser colocada em pausa ou retomada enquanto
-> tais tarefas estão em execução. Isto pode ser útil para ajudar a ver quando o desempenho do array
-> é provável que a operação esteja a interagir mal com a tarefa em segundo plano em termos de desempenho.
->
->Se preferir não receber estas notificações, deixe esta opção definida como **Não**.
->A notificação é enviada como uma mensagem da categoria **Aviso** para o(s) alvo(s) especificado(s) em *<a href="Settings/Notifications">Definições->Definições de notificação</a>*.
+> Notificar-me quando uma tarefa de segundo plano é iniciada ou concluída durante uma operação de matriz, mesmo que a pausa automática esteja desativada. Configurar a entrega em <a href="/Settings/Notifications">Configurações de notificação</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Investigue os erros de paridade reportados num intervalo selecionado. Depois de 
 :end
 
 :parity_tuning_plus_critical_plug:
-> Este valor indica o quão próximo do valor definido para o Limite de temperatura crítica do disco a temperatura de um disco pode atingir antes de ser acionado um encerramento do servidor.
-> Talvez queira que um pequeno valor positivo acione a pausa antesUnraidenvia uma notificação de que o limite crítico de temperatura foi atingido para um disco.
+> Subtraia este deslocamento à temperatura crítica de cada unidade para determinar quando desligar o servidor. Um deslocamento positivo desencadeia o encerramento mais cedo. Uma unidade com limite crítico desativado é eliminada.
 >
->Se tiver sido definido um limite explícito para uma unidade individual, então este será o valor utilizado.  Caso contrário, será utilizada a configuração global.
+> Por exemplo, um limite de 55 °C e um deslocamento de 3 °C desencadeiam o encerramento a 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Investigue os erros de paridade reportados num intervalo selecionado. Depois de 
 :parity_tuning_plus_logging_plug:
 > **Básico** reporta operações e erros. **Debug** adiciona decisões internas. Os **Testes** acrescentam diagnósticos detalhados e podem gerar mensagens frequentes.
 >
-> O log do sistema é mantido na RAM. O teste também pode gravar um registo flash no diretório do plugin. Além disso, roda este registo em 4 MiB e mantém um registo anterior. Utilize o registo flash apenas durante a recolha de diagnósticos.
+> As novas instalações e normas utilizam o log do sistema. Pode escolher o destino em qualquer nível de registo. As atualizações preservam a sua escolha guardada. Utilize o registo flash apenas para diagnóstico. O plugin roda o flash de registo em 4 MiB e mantém uma cópia anterior.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Investigue os erros de paridade reportados num intervalo selecionado. Depois de 
 :end
 
 :parity_tuning_plus_notify_plug:
-> Esta opção só é relevante se tiver activado a opção Definições->Notificações do Sistema (altamente recomendada).
->
-> Definir esta opção para<strong>Sim</strong>significa que receberá uma notificação sempre que o plugin pausar ou retomar um incremento durante uma operação de array.
->
->Se preferir não receber estas notificações, deixe esta opção definida como **Não**.
->
->As notificações consideradas apenas informativas são enviadas como uma mensagem de categoria **Normal** (verde) para os alvos especificados em *<a href="Settings/Notifications">Definições->Definições de notificação</a>*, embora os mais importantes utilizem notificações do tipo **Aviso** (laranja) ou *Erro** (vermelho) quando parecer apropriado.
+> Ative as notificações para pausas e retomas durante os incrementos programados. Configurar a entrega em <a href="/Settings/Notifications">Configurações de notificação</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Investigue os erros de paridade reportados num intervalo selecionado. Depois de 
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Se estiver definido para **Sim**, iniciará automaticamente um encerramento organizado do servidor se algum disco na matriz ou nos pools atingir o limite de temperatura definido.
-> As temperaturas são verificadas em relação aos limites definidos para os níveis de temperatura do disco **crítico**. Se tiver sido definida uma temperatura crítica para um variador individual (acedido clicando no variador no separador Principal), então este será o valor utilizado. Se não for a configuração global (*<a href="Settings/DisplaySettings">Configurações-> Configurações de visualização</a>) será utilizado.
+> Active o encerramento automático do servidor quando uma unidade de array ou pool atingir a sua temperatura crítica menos o deslocamento configurado. Verifique os limites individuais das unidades e os padrões globais em <a href="/Settings/DisplaySettings">Configurações de visualização</a>.
 >
->Esta opção destina-se a ser acionada se por algum motivo o sistema de refrigeração do sistema for insuficiente ou se tiver falhado de alguma forma. A ideia é que queira fazer um encerramento organizado antes que os discos sejam danificados devido ao sobreaquecimento. O desligar acionado é funcionalmente o mesmo que seria o caso de premir o botão Desligar na página principal doUnraidGUI. Se as notificações estiverem ativadas, receberá uma para indicar que isso aconteceu.
+> O plugin envia um alerta antes do encerramento e verifica as temperaturas e as definições novamente após 30 segundos. Na próxima inicialização do array, o plug-in regista o encerramento térmico anterior.
 >
->Quando o servidor for reiniciado após este encerramento, quando o array for iniciado, será notificado de que ocorreu um encerramento relacionado com a temperatura, caso não estivesse ciente do motivo.
->
->**ATENÇÃO:** Se o array for interrompido enquanto uma operação do array estiver incompleta, o padrãoUnraidcomportamento é que o progresso até agora está perdido e só pode ser reiniciado desde o início.
->
->Se tiver ativado a opção de reinicialização neste plugin *e* o encerramento for um encerramento organizado), então será feita uma tentativa de reiniciar a operação do array a partir do ponto em que foi atingido anteriormente.
+> **Cuidado**
+> Uma operação interrompida pode perder o progresso. Se a reinicialização estiver ativada, o plug-in tentará reiniciar as operações elegíveis após um encerramento limpo.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Definir esta opção como **Sim** significa que receberá uma notificação sempre que o plugin pausar ou retomar uma operação do array devido à temperatura das suas unidades.<br>Se preferir não receber estas notificações, deixe esta opção definida como **Não**. A notificação é enviada como uma mensagem da categoria **Aviso** para o(s) alvo(s) especificado(s) em *<a href="Settings/Notifications">Definições->Definições de notificação</a>*.
+> Definir esta opção como **Sim** significa que receberá uma notificação sempre que o plugin pausar ou retomar uma operação do array devido à temperatura das suas unidades.<br>Se preferir não receber estas notificações, deixe esta opção definida como **Não**. A notificação é enviada como uma mensagem da categoria **Aviso** para o(s) alvo(s) especificado(s) em *<a href="/Settings/Notifications">Definições->Definições de notificação</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

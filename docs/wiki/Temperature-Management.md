@@ -1,6 +1,6 @@
 # Temperature management
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.19**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
 
 ## Relative thresholds
 
@@ -12,6 +12,8 @@ Settings are offsets from Unraid warning/critical limits, not absolute temperatu
 | Resume | 8 | `37°C` |
 
 Plus labels all three offsets in Celsius, including on Fahrenheit hosts. With heat pausing enabled, Apply requires the resume offset to be at least one degree Celsius greater than the pause offset. The resulting gap prevents repeated transitions near one threshold. Dev accepts exact decimal gaps such as `3.1` and `4.1`.
+
+On dev, both offsets must be below the lowest enabled array disk warning limit. If a drive limit later drops below a saved offset, Plus keeps a usable pause point where possible. It uses the 3 °C and 8 °C defaults where they fit. For very low limits it can pause at the native warning and resume below the pause point. Check the offsets after changing native warning limits.
 
 Explicit nonnegative per-drive limits take precedence. Zero disables that limit. Negative per-drive values inherit native NVMe-reported limits, SSD overrides, or general Unraid limits. Malformed offsets use shipped defaults in memory, and overlapping saved offsets use a safer resume threshold. Valid drive entries remain eligible for critical checks when another record is malformed.
 
@@ -31,7 +33,7 @@ Shutdown affects more than parity performance. Review built-in help and validate
 
 ## Excessive pause notification
 
-The raw `parityTuningPlusHeatTooLong` default is 30 minutes. A heat pause remaining above the resume threshold can produce the corresponding notification when heat notifications are enabled.
+The raw `parityTuningPlusHeatTooLong` default is 30 minutes. When heat notifications are enabled, a sustained heat pause can produce one reminder on the first eligible poll at or beyond the interval, even when the drive is still hot. Once cooling is complete, a closed schedule can still prevent a resume. Status distinguishes that wait from thermal blocking.
 
 ## Reporting
 

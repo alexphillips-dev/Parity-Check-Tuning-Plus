@@ -63,6 +63,7 @@ Basic=Základní
 Before you can set this option to Yes you must first have enabled system notifications=Než budete moci nastavit tuto možnost na Ano, musíte nejprve povolit systémová upozornění.
 Block size=Velikost bloku
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Bloky představují logické sektory o délce 512 bajtů. Mapa nemůže určit stav disku.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Oba posuny musí být pod nejnižším povoleným limitem varování disku pole (%1$s °C).
 Byte offset=Posun bajtů
 Cancel=Zrušit
 Cancel a running parity check=Zrušte probíhající kontrolu parity
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Zkontrolujte pauzu Unraid př
 Check the report options, alias and HTTPS address=Zkontrolujte možnosti sestavy, alias a adresu HTTPS.
 Check the server, port, email addresses and login details=Zkontrolujte server, port, e-mailové adresy a přihlašovací údaje.
 Checkable capacity=Kontrolovatelná kapacita
-Checks used=Použité šeky
+Checks used=Použité kontroly
 Choose sectors or percentages=Vyberte sektory nebo procenta
 Choose whether to write corrections=Vyberte, zda chcete psát opravy
 Clear Assistant history=Vymazat historii Asistenta
@@ -97,7 +98,7 @@ Connection security=Zabezpečení připojení
 Copied=Zkopírováno
 Copy sector=Kopírovat sektor
 Corrected=Opraveno
-Correcting=Opravování
+Correcting=S opravou
 Correction mode=Korekční režim
 Current restrictions=Současná omezení
 Custom=Vlastní
@@ -108,7 +109,7 @@ Data drives=Datové disky
 Data-Rebuild=Data-Rebuild
 Date=Datum
 Debug=Ladit
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Režim ladění má uživatelům poskytnout pocit, kdy je plugin aktivní. Režim ladění může generovat časté dodatečné položky protokolu v souboru syslog, takže pokud vás tyto informace nezajímají, nenechávejte režim ladění aktivní.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Režim ladění zaznamenává další rozhodnutí do vybraného cíle protokolu. Po odstranění závady se vraťte k základnímu.
 Defaults=Výchozí
 Delete all saved Assistant results=Smazat všechny uložené výsledky Asistenta?
 Delete result=Smazat výsledek
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=Pouze blesk
 Following drives overheated=Následující disky se přehřály
 Friday=pátek
-Full array=Celá řada
+Full array=Celé pole
 Full checks with matching size and correction mode Layout unknown=Plné kontroly s odpovídající velikostí a režimem korekce. Rozložení neznámé.
 Full checks with matching size, layout and correction mode=Plné kontroly s odpovídající velikostí, rozložením a režimem korekce
 High disk temperatures can shutdown server=Vysoké teploty disku mohou server vypnout
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=Žádná parita, takže žádná
 No restart information present=Nejsou k dispozici žádné informace o restartu
 No saved Assistant checks=Žádné uložené kontroly Asistenta
 No upcoming schedule edges=Žádné nadcházející časové limity
-Non-Correcting=Neopravující
+Non-Correcting=Bez opravy
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Neopravující kontrola. Před rozhodnutím o opravné kontrole zkontrolujte stav disku a historii parity.
 Not allowed as %s already running=Není povoleno, protože %1$s již běží
 Not automatic check %s=Není automatická kontrola (%1$s)
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Spusťte kontrolu parity s napláno
 Start a partial parity check=Spusťte kontrolu částečné parity
 Start alignment=Zarovnání počátečního sektoru
 Start confirmed=Start potvrzen
-Start correcting check=Začněte opravovat kontrolu
+Start correcting check=Spustit kontrolu parity s opravou
 Start date=Datum zahájení
 Start partial check=Spusťte částečnou kontrolu
 Start point for check=Výchozí bod pro kontrolu
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Teplotní pauza a obnovení?
 Temperature summary=Shrnutí teploty
 Test report=Zkušební zpráva
 Testing=Testování
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Testovací režim obvykle používá pouze autor pluginu nebo při shromažďování důkazů o podezření na chybu v pluginu. Testovací režim je velmi podrobný a generuje mnoho dalších položek protokolu, takže jej nechcete aktivovat, pokud to není opravdu nutné.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Testovací režim vytváří podrobné a časté záznamy protokolu. Použijte jej pouze při vyšetřování problému.
 The Pause and Resume times cannot be identical=Časy pauzy a obnovení nemohou být stejné.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Časy Pause a Resume by zvýšily délku o více než 12 hodin, což je neobvyklé.  Jste si jisti, že to je ta správná cesta?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Hodnota Pokračovat musí být větší než Pozastavit, aby funkce Pozastavení a Pokračování související s teplem fungovaly správně, protože se obě odečítají od varovné hodnoty teploty disku při výpočtu požadované teploty.
@@ -615,17 +616,7 @@ Prozkoumejte hlášené chyby parity ve vybraném rozsahu. Po vyřešení pří�
 :end
 
 :parity_tuning_plus_background_plug:
-> Tato možnost je relevantní pouze v případě, že jste povolili možnost Nastavení->Oznámení systému (vřele doporučujeme).
->
-> Nastavení této možnosti na <strong>Ano</strong> znamená, že vám bude vždy zasláno upozornění
-> čas spuštění nebo dokončení úlohy na pozadí, jako je zálohování nebo přesun dat aplikace. Pokud tato možnost
-> je nastaveno, pak se upozornění odešle vždy, když se tyto operace spustí nebo zastaví během pole
-> operace je aktivní, i když jste nenastavili, aby byla operace pozastavena nebo obnovena
-> takové úkoly běží. To může pomoci zjistit, kdy je výkon pole
-> operace pravděpodobně špatně interaguje s úlohou na pozadí z hlediska výkonu.
->
->Pokud nechcete dostávat taková upozornění, ponechte tuto možnost nastavenou na **Ne**.
->Oznámení je odesláno jako zpráva kategorie **Oznámení** na cíl (cíle) uvedené v části *<a href="Settings/Notifications">Nastavení->Nastavení oznámení</a>*.
+> Upozornit mě, když se úloha na pozadí spustí nebo skončí během operace pole, i když je automatické pozastavení zakázáno. Nakonfigurujte doručení pod <a href="/Settings/Notifications">Nastavení oznámení</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Prozkoumejte hlášené chyby parity ve vybraném rozsahu. Po vyřešení pří�
 :end
 
 :parity_tuning_plus_critical_plug:
-> Tato hodnota udává, jak blízko k hodnotě nastavené pro prahovou hodnotu kritické teploty disku může teplota disku dosáhnout, než dojde k vypnutí serveru.
-> Možná budete chtít malou kladnou hodnotu, která spustí pauzu, než vám Unraid odešle upozornění, že pro disk bylo dosaženo kritického teplotního prahu.
+> Odečtěte tuto odchylku od kritické teploty každého disku, abyste určili, kdy má být server vypnut. Kladný offset spustí vypnutí dříve. Pohon s deaktivovaným kritickým limitem je vyloučen.
 >
->Pokud byl pro jednotlivý měnič definován explicitní práh, pak je to použitá hodnota.  Pokud ne, použije se globální nastavení.
+> Například limit 55 °C a offset spouštěcí vypínání 3 °C při 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Prozkoumejte hlášené chyby parity ve vybraném rozsahu. Po vyřešení pří�
 :parity_tuning_plus_logging_plug:
 > **Základní** hlásí operace a chyby. **Debug** přidává interní rozhodnutí. **Testování** přidává podrobnou diagnostiku a může generovat časté zprávy.
 >
-> Systémový protokol je uložen v paměti RAM. Testování může také zapsat flash log do adresáře pluginu. Plus otáčí tento protokol rychlostí 4 MiB a uchovává jeden předchozí protokol. Flash logování používejte pouze při shromažďování diagnostiky.
+> Nové instalace a výchozí nastavení používají systémový protokol. Cíl si můžete vybrat na jakékoli úrovni protokolování. Aktualizace zachovají vaši uloženou volbu. Flash logování používejte pouze pro diagnostiku. Plugin otočí flash log rychlostí 4 MiB a zachová jednu předchozí kopii.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Prozkoumejte hlášené chyby parity ve vybraném rozsahu. Po vyřešení pří�
 :end
 
 :parity_tuning_plus_notify_plug:
-> Tato možnost je relevantní pouze v případě, že jste povolili možnost Nastavení->Oznámení systému (důrazně doporučujeme).
->
-> Nastavení této možnosti na <strong>Yes</strong> znamená, že vám bude zasláno upozornění pokaždé, když plugin pozastaví nebo obnoví přírůstek během operace pole.
->
->Pokud nechcete dostávat taková upozornění, ponechte tuto možnost nastavenou na **Ne**.
->
->Oznámení, která jsou považována pouze za informativní, se odesílají jako zpráva kategorie **Normální** (zelená) na cíle uvedené v části *<a href="Settings/Notifications">Nastavení->Nastavení oznámení</a>*, i když důležitější budou používat oznámení typu **Varování** (oranžová) nebo *Chyba** (červená), kde se to zdá vhodné.
+> Povolit upozornění na pozastavení a obnovení během naplánovaných přírůstků. Nakonfigurujte doručení pod <a href="/Settings/Notifications">Nastavení oznámení</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Prozkoumejte hlášené chyby parity ve vybraném rozsahu. Po vyřešení pří�
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Pokud je nastaveno na **Ano**, automaticky se spustí řádné vypnutí serveru, pokud některý disk v poli nebo fondech dosáhne definovaného teplotního prahu.
-> Teploty jsou kontrolovány podle prahových hodnot nastavených pro **Kritické** úrovně teploty disku. Pokud byla pro jednotlivý pohon definována kritická teplota (dostupná kliknutím na jednotku v záložce Hlavní), pak se použije tato hodnota. Pokud ne, použije se globální nastavení (*<a href="Settings/DisplaySettings">Settings->Display Settings</a>).
+> Povolit automatické vypnutí serveru, když disk pole nebo bazénu dosáhne kritické teploty mínus nakonfigurovaný offset. Zkontrolujte limity jednotlivých jednotek a globální výchozí hodnoty <a href="/Settings/DisplaySettings">Nastavení zobrazení</a>.
 >
->Tato možnost je určena ke spuštění, pokud je z nějakého důvodu systém chlazení nedostatečný nebo pokud nějakým způsobem selhal. Myšlenka je taková, že chcete udělat pořádné vypnutí, než se disky poškodí kvůli přehřátí. Vypnutí, které se spustí, je funkčně stejné jako v případě stisknutí tlačítka Vypnout na hlavní stránce GUI Unraid. Pokud jsou oznámení povolena, je vám zasláno oznámení, že k tomu došlo.
+> Plugin před vypnutím odešle upozornění a po 30 sekundách znovu zkontroluje teploty a nastavení. Při příštím spuštění pole plugin zaznamená předchozí tepelné vypnutí.
 >
->Když se server po takovém vypnutí znovu spustí, pak při spuštění pole budete upozorněni, že došlo k vypnutí souvisejícímu s teplotou v případě, že jste si nebyli vědomi důvodu.
->
->**UPOZORNĚNÍ:** Pokud je pole zastaveno, zatímco operace pole není dokončena, výchozí chování Unraid je takové, že se ztratí dosavadní postup a lze jej restartovat pouze od začátku.
->
->Pokud jste v tomto pluginu povolili možnost restartu *a* vypnutí je úhledným vypnutím), dojde k pokusu o restartování operace pole od bodu, do kterého předtím dosáhl.
+> **Pozor**
+> Přerušená operace může ztratit průběh. Pokud je restart povolen, plugin se pokusí restartovat způsobilé operace po čistém vypnutí.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Nastavení této možnosti na **Ano** znamená, že vám bude zasláno upozornění pokaždé, když plugin pozastaví nebo obnoví operaci pole kvůli teplotě vašich disků.<br>Pokud nechcete dostávat taková upozornění, ponechte tuto možnost nastavenou na **Ne**. Oznámení je odesláno jako zpráva kategorie **Oznámení** na cíl (cíle) uvedené v části *<a href="Settings/Notifications">Nastavení->Nastavení oznámení</a>*.
+> Nastavení této možnosti na **Ano** znamená, že vám bude zasláno upozornění pokaždé, když plugin pozastaví nebo obnoví operaci pole kvůli teplotě vašich disků.<br>Pokud nechcete dostávat taková upozornění, ponechte tuto možnost nastavenou na **Ne**. Oznámení je odesláno jako zpráva kategorie **Oznámení** na cíl (cíle) uvedené v části *<a href="/Settings/Notifications">Nastavení->Nastavení oznámení</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

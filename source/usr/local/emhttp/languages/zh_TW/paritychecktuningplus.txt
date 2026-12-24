@@ -25,7 +25,7 @@ All sizes=所有容量
 Analyze results from an array operation=分析數組操作的結果
 Another array operation is running=另一個數組操作正在運行
 Appears to be a %s array operation=似乎是一個%1$s數組操作
-Apply=申請
+Apply=套用
 Approximate estimate from same-size Unraid checks Correction mode unknown=相同尺寸的近似估計 Unraid 檢查。校正模式未知。
 Array coverage=陣列覆蓋範圍
 Array has just been started=陣列剛剛啟動
@@ -63,6 +63,7 @@ Basic=基礎
 Before you can set this option to Yes you must first have enabled system notifications=您必須先啟用系統通知，然後才能將此選項設為「是」。
 Block size=區塊大小
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=區塊代表 512 位元組的邏輯磁區。該映射無法確定磁碟運行狀況。
+Both offsets must be below the lowest enabled array disk warning limit %s °C=兩個偏移量必須低於啟用的最低陣列磁碟警告限制 (%1$s °C).
 Byte offset=位元組偏移量
 Cancel=取消
 Cancel a running parity check=取消正在執行的奇偶校驗
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=檢查暫停時間 Unraid 在
 Check the report options, alias and HTTPS address=檢查報告選項、別名和 HTTPS 位址。
 Check the server, port, email addresses and login details=檢查伺服器、連接埠、電子郵件地址和登入詳細資訊。
 Checkable capacity=可檢查容量
-Checks used=使用的支票
+Checks used=採用的檢查次數
 Choose sectors or percentages=選擇部門或百分比
 Choose whether to write corrections=選擇是否寫入更正
 Clear Assistant history=清除助理歷史記錄
@@ -97,7 +98,7 @@ Connection security=連線安全
 Copied=已複製
 Copy sector=複製區
 Corrected=已更正
-Correcting=修正
+Correcting=修正錯誤
 Correction mode=校正方式
 Current restrictions=目前的限制
 Custom=客製化
@@ -108,7 +109,7 @@ Data drives=Data drives
 Data-Rebuild=資料重建
 Date=日期
 Debug=偵錯
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=調試模式旨在讓使用者了解插件何時處於活動狀態。偵錯模式可以在系統日誌檔案中頻繁產生附加日誌條目，因此如果您對此資訊不感興趣，請不要使偵錯模式處於活動狀態。
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Debug mode records additional decisions in the selected log destination.故障排除後回傳基本模式。
 Defaults=預設值
 Delete all saved Assistant results=刪除所有已儲存的 Google 助理結果？
 Delete result=刪除結果
@@ -166,7 +167,7 @@ Export record as JSON=將記錄匯出為 JSON
 Extended range=較大的掃描範圍
 Failed=失敗
 Fallback monitor=回退監視器
-Fewer than three comparable checks=少於三張可比較的支票
+Fewer than three comparable checks=可供比較的檢查少於三次
 Filters=過濾器
 Finish estimates=完成估算
 Fit selection=顯示完整選取範圍
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=僅閃光燈
 Following drives overheated=跟隨驅動器過熱
 Friday=週五
-Full array=全陣
+Full array=整個陣列
 Full checks with matching size and correction mode Layout unknown=全面檢查匹配尺寸和校正模式。佈局未知。
 Full checks with matching size, layout and correction mode=全面檢查匹配尺寸、佈局和校正模式
 High disk temperatures can shutdown server=高磁碟溫度可能會導致伺服器關閉
@@ -195,7 +196,7 @@ Increment resume time=增加恢復時間
 Increment window=增量視窗
 Increments=增量
 Interrupted=被打斷
-Interrupted or canceled checks=支票中斷或取消
+Interrupted or canceled checks=檢查中斷或取消
 Invalid check range=檢查範圍無效
 Invalid schedule=時間表無效
 Invalid timestamp=時間戳無效
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=不存在奇偶校驗，因此�
 No restart information present=不存在重啟訊息
 No saved Assistant checks=沒有保存的助理檢查
 No upcoming schedule edges=沒有即將到來的時間表邊緣
-Non-Correcting=不糾正
+Non-Correcting=不修正
 Non-correcting check Review disk health and parity history before deciding on a correcting check=非更正檢查。在決定進行修正檢查之前，請檢查磁碟運作狀況和奇偶校驗歷史記錄。
 Not allowed as %s already running=不允許作為%1$s已經運行
 Not automatic check %s=不自動檢查（%1$s)
@@ -364,7 +365,7 @@ Range=範圍
 Range from start point=從起點開始的範圍
 Raw entries=原始條目
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=如果伺服器、連接埠、安全性或使用者名稱發生更改，請重新輸入密碼。將兩個登入欄位留空，以進行無需身份驗證的中繼。
-Read Check=閱讀支票
+Read Check=讀取檢查
 Read-Check=讀檢查
 Ready=準備好
 Recent increments=最近的增量
@@ -394,8 +395,8 @@ Restart pending=重啟待定
 Restart requested - but appears to not be happening=請求重新啟動 - 但似乎沒有發生
 Restart will not be attempted=不會嘗試重新啟動
 Restarted but prior pause could not be restored=已重新啟動但無法恢復先前的暫停
-Resume=履歷
-Resume %s=履歷%1$s
+Resume=繼續
+Resume %s=繼續 %1$s
 Resume a paused array operation=恢復暫停的數組操作
 Resume an array operation at=恢復數組操作
 Resume array operations on next array start=在下一個數組開始時恢復數組操作
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=使用預定設定啟動奇偶校�
 Start a partial parity check=啟動部分奇偶校驗
 Start alignment=起始磁區對齊
 Start confirmed=開始確認
-Start correcting check=開始糾正檢查
+Start correcting check=開始同位檢查並修正錯誤
 Start date=開始日期
 Start partial check=開始部分檢查
 Start point for check=檢查起點
@@ -494,7 +495,7 @@ Temperature Pause and Resume=溫度暫停和恢復？
 Temperature summary=溫度匯總
 Test report=檢測報告
 Testing=測試
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=測試模式通常僅由插件作者使用或在收集插件中可疑錯誤的證據時使用。測試模式非常冗長，並會產生大量額外的日誌條目，因此除非確實有必要，否則您不希望啟用它。
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Testing mode produces detailed, frequent log entries.僅在調查問題時使用它。
 The Pause and Resume times cannot be identical=暫停和恢復時間不能相同。
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=暫停和恢復時間的增量長度將超過 12 小時，這是不尋常的。  您確定這些方法是正確的嗎？
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=恢復值必須大於暫停值，以便與熱量相關的暫停和恢復正常工作，因為在計算所需溫度時，它們都會從磁碟溫度警告值中減去
@@ -564,7 +565,7 @@ Weekly=每週
 What does a parity error mean=奇偶校驗錯誤是什麼意思？
 Write Corrections to Parity=寫入奇偶校驗更正
 Write current settings to syslog=將目前設定寫入系統日誌
-Yes.=是的
+Yes.=是
 Your saved selection matches the old 100-sector default=您儲存的選擇與舊的 100 磁區預設值一致。
 Zoom in=放大
 Zoom out=縮小
@@ -615,17 +616,7 @@ Zoom out=縮小
 :end
 
 :parity_tuning_plus_background_plug:
-> 僅當您啟用了“設定”->“系統通知”選項（強烈建議）時，此選項才相關。
->
-> 將此選項設為<strong>是的</strong>意味著您將每隔
-> 後台任務（例如應用程式資料備份或行動器）啟動或完成的時間。如果這個選項
-> 設定後，只要這些操作在陣列中開始或停止，就會發送通知
-> 即使您未將操作設定為暫停或恢復，操作仍處於活動狀態
-> 此类任务正在运行。这有助于查看阵列的性能
-> 就效能而言，操作可能與後台任務互動不良。
->
->如果您不想收到此類通知，請將此選項設為**否**。
->通知作為 **通知** 類別訊息發送到 * 下指定的目標<a href="Settings/Notifications">設定->通知設定</a>*.
+> 當後台任務在陣列操作期間啟動或完成時通知我，即使自動暫停已停用。配置下交付 <a href="/Settings/Notifications">通知設定</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Zoom out=縮小
 :end
 
 :parity_tuning_plus_critical_plug:
-> 該值指示在觸發伺服器關閉之前允許磁碟溫度達到與為關鍵磁碟溫度閾值設定的值的接近程度。
-> 您可能需要一個小的正值來觸發先前的暫停Unraid向您發送通知，告知磁碟已達到溫度臨界閾值。
+> 從每個磁碟機的臨界溫度中減去此偏移量，以確定何時關閉伺服器。正偏移量會更早觸發關閉。排除禁用關鍵限制的磁碟機。
 >
->如果已為單一磁碟機定義了明確的閾值，則這就是所使用的值。  如果不是，將使用全域設定。
+> 例如，55 °C 限制和 3 °C 偏移會在 52 °C 時觸發關閉。
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Zoom out=縮小
 :parity_tuning_plus_logging_plug:
 > **基本**報告操作和錯誤。 **除錯**新增內部決策。 **測試**添加了詳細的診斷並可以產生頻繁的訊息。
 >
-> 系統日誌保存在 RAM 中。測試也可以在插件目錄下寫入flash日誌。 Plus 以 4 MiB 的速度輪換該日誌並保留先前的日誌。僅在收集診斷資訊時使用快閃記憶體日誌記錄。
+> 新安裝和預設安裝使用系統日誌。您可以選擇任何日誌記錄等級的目標。更新會保留您已儲存的選擇。僅將閃存日誌記錄用於診斷。該插件以 4 MiB 的速度輪換閃存日誌並保留先前的副本。
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Zoom out=縮小
 :end
 
 :parity_tuning_plus_notify_plug:
-> 僅當您啟用了“設定”->“系統通知”選項（強烈建議）時，此選項才相關。
->
-> 將此選項設為<strong>是的</strong>意味著每次插件在數組操作期間暫停或恢復增量時，您都會收到通知。
->
->如果您不想收到此類通知，請將此選項設為**否**。
->
->被視為僅提供資訊的通知將作為 **正常**（綠色）類別訊息發送到 * 下指定的目標<a href="Settings/Notifications">設定->通知設定</a>*，儘管更重要的通知會在適當的情況下使用 **警告**（橙色）或 *錯誤**（紅色）類型通知。
+> 在計劃增量期間啟用暫停和恢復通知。配置下交付 <a href="/Settings/Notifications">通知設定</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Zoom out=縮小
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> 如果設定為**是**，則在陣列或池中的任何磁碟達到定義的溫度閾值時，自動啟動伺服器的整齊關閉。
-> 根據為 **關鍵** 磁碟溫度等級設定的閾值檢查溫度。如果已為單一磁碟機定義了臨界溫度（透過按一下「主要」標籤中的磁碟機進行存取），則這就是所使用的值。如果不是全域設定（*<a href="Settings/DisplaySettings">設定->顯示設定</a>）將被使用。
+> 當陣列或池驅動器達到其臨界溫度減去配置的偏移量時，啟用伺服器自動關閉。檢查各個驅動器限制和全域預設值 <a href="/Settings/DisplaySettings">顯示設定</a>.
 >
->如果由於某種原因係統的冷卻系統不足或以某種方式發生故障，則會觸發此選項。這個想法是，您希望在磁碟因過熱而損壞之前徹底關閉。觸發的關機在功能上與按下主頁面上的關機按鈕的情況相同。Unraid圖形使用者介面。如果啟用了通知，則會向您發送通知以表示已發生這種情況。
+> 該插件在關閉前發送警報，並在 30 秒後再次檢查溫度和設定。當陣列下次啟動時，插件會記錄先前的熱關閉。
 >
->當伺服器在此類關閉後再次啟動時，當陣列啟動時，您將收到通知，發生與溫度相關的關閉，以防您不知道原因。
->
->**注意：** 如果在數組操作未完成時停止數組，則預設值Unraid行為是到目前為止的進度都失去了，只能從頭開始。
->
->如果您在此外掛程式中啟用了重新啟動選項*並且*關閉是一次整潔的關閉），那麼將嘗試從先前到達的位置重新啟動陣列操作。
+> **注意事項**
+> 中斷的操作可能會遺失進度。如果啟用重新啟動，外掛程式會在乾淨關閉後嘗試重新啟動符合條件的操作。
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> 將此選項設為**是**意味著每次插件因驅動器溫度而暫停或恢復陣列操作時，您都會收到通知。<br>如果您不想收到此類通知，請將此選項設為**否**。通知作為 **通知** 類別訊息發送到 * 下指定的目標<a href="Settings/Notifications">設定->通知設定</a>*.
+> 將此選項設為**是**意味著每次插件因驅動器溫度而暫停或恢復陣列操作時，您都會收到通知。<br>如果您不想收到此類通知，請將此選項設為**否**。通知作為 **通知** 類別訊息發送到 * 下指定的目標<a href="/Settings/Notifications">設定->通知設定</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -849,7 +829,7 @@ exit code=退出代碼
 finished=完成
 hr=小時
 manual=手冊
-min=分分鐘
+min=分鐘
 mover=搬運工
 no action taken as appears restart outstanding=未采取任何行动，看来重启未完成
 no array operation in progress=沒有正在進行的數組操作

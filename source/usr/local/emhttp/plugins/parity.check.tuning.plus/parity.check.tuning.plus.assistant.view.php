@@ -154,7 +154,8 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     return Number((n/1000**index).toPrecision(4))+' '+['B','kB','MB','GB','TB','PB'][index];
   };
   const put = (key,text) => {form.querySelector('#pa-'+key).textContent = text;};
-  put('size',totalSectors > 0 && Number.isSafeInteger(totalSectors) ? bytes(totalSectors*512) : missing);
+  const capacity = totalSectors > 0 && Number.isSafeInteger(totalSectors) ? bytes(totalSectors*512) : missing;
+  put('size',capacity);
   const earlier = <?=json_encode(($pctLastAssistant['size'] ?? null) === $parityTuningPlusSize ?
     [$pctLastAssistant['startSector'], $pctLastAssistant['endSector']] : null)?>;
   form.pctShowPrevious=earlier=>{
@@ -401,29 +402,43 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
   };
   let awaitingStart = false, previous = null, timer = null, controller = null, id = '', attempts = 0;
   function paint(state) {
-    const d = state.details;
-    const label = labels[state.state] || labels.unknown;
+    const sameSize = Number.isSafeInteger(state.size) && state.size > 0 && state.size === totalSectors;
+    const tracking = ['running','paused','reached','stopping','retry'].includes(state.state);
+    const sample = state.details;
+    const d = sameSize && tracking && sample && [sample.id,sample.start,sample.end,sample.position].every(Number.isSafeInteger)
+      && sample.id > 0 && typeof sample.correct === 'boolean' && sample.start >= 0
+      && sample.start % <?=PCT_PARTIAL_SECTOR_ALIGNMENT?> === 0 && sample.start < sample.end && sample.end <= totalSectors
+      && sample.position > 0 && sample.position >= sample.start && sample.position <= totalSectors ? sample : null;
+    const label = tracking && !d ? labels.unknown : labels[state.state] || labels.unknown;
+    put('size',sameSize ? capacity : missing);
     put('stage', label);
     put('state',label);
     put('updated',<?=pctJ('Server time')?>+' · '+(state.checked || missing));
-    form.pctMap.live(state);
+    form.pctMap.live(d);
     form.querySelector('#pa-metrics').hidden = !d;
-    if (!d) {previous = null;return;}
-    put('watch',state.state === 'running' ? (d.fast ? <?=pctJ('Endpoint watch')?>+' · 1 s' :
-      <?=pctJ('Fallback monitor')?>+' · '+interval+' min') : '');
-    const done = Math.max(0,d.position-d.start);
-    const percent = Math.min(100,done*100/(d.end-d.start));
-    form.querySelector('#pa-progress').value = percent;
+    const progress = form.querySelector('#pa-progress');
+    if (!d) {
+      previous = null;
+      progress.removeAttribute('value');
+      for (const key of ['position','watch','observed','elapsed','errors','rate']) put(key,'');
+      return;
+    }
+    put('watch',state.state === 'running' ? (d.fast === true ? <?=pctJ('Endpoint watch')?>+' · 1 s' :
+      <?=pctJ('Fallback monitor')?>+' · '+interval+' '+<?=pctJ('min')?>) : '');
+    const done = d.position-d.start;
+    const percent = d.position >= d.end ? 100 : Math.min(99.9,done*100/(d.end-d.start));
+    progress.value = percent;
     put('position',(d.correct ? <?=pctJ('Correcting')?> : <?=pctJ('Non-Correcting')?>)+' · '+
       <?=pctJ('Sectors')?>+' '+d.start+' – '+d.end+' · '+<?=pctJ('Last observed sector')?>+' '+d.position+' · '+percent.toFixed(1)+'%');
     put('observed',bytes(done*512));
-    put('elapsed',d.elapsed === null ? missing : duration(d.elapsed));
-    put('errors',d.errors ?? missing);
+    put('elapsed',Number.isSafeInteger(d.elapsed) && d.elapsed >= 0 ? duration(d.elapsed) : missing);
+    put('errors',Number.isSafeInteger(d.errors) && d.errors >= 0 ? d.errors : missing);
     const now = performance.now();
-    const rate = state.state === 'running' && previous && previous.id === d.id && now-previous.at>=1000 &&
+    const rate = state.state === 'running' && previous && previous.id === d.id && previous.start === d.start
+        && previous.end === d.end && previous.correct === d.correct && now-previous.at>=1000 &&
         d.position >= previous.position ? (d.position-previous.position)*512000/(now-previous.at) : null;
     put('rate',rate === null ? missing : bytes(rate)+'/s');
-    previous = state.state === 'running' ? {at:now,id:d.id,position:d.position} : null;
+    previous = state.state === 'running' ? {at:now,id:d.id,start:d.start,end:d.end,correct:d.correct,position:d.position} : null;
   }
   async function monitor() {
     clearTimeout(timer);
@@ -442,7 +457,7 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     if (!form.isConnected) return;
     if (id && state && [0,1,3].includes(state.status)) {
       awaitingStart = state.status === 3;
-      notice.textContent = state.status === 1 ? (state.active ? labels.uncertain : <?=pctJ('Partial check not started')?>) :
+      notice.textContent = state.status === 1 ? (state.state === 'uncertain' ? labels.uncertain : <?=pctJ('Partial check not started')?>) :
         (state.status === 3 ? <?=pctJ('Native start accepted, awaiting confirmation')?> : <?=pctJ('Start confirmed')?>);
       id = '';
     } else if (id && ++attempts>=12) {
@@ -483,7 +498,7 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
       dialog.querySelector('#pct-confirm-text').textContent =
         <?=pctJ('Start point for check')?>+' · '+range.start+'\n'+form.querySelector('.pct-range-preview').textContent+
         '\n'+<?=pctJ('Requested size')?>+' · '+((range.end-range.aligned)*512).toLocaleString()+' B\n'+
-        <?=pctJ('Monitor interval')?>+' · '+interval+' min';
+        <?=pctJ('Monitor interval')?>+' · '+interval+' '+<?=pctJ('min')?>;
       const close = openDialog(dialog,button);
       dialog.querySelector('[data-confirm]').onclick = () => {
         close();

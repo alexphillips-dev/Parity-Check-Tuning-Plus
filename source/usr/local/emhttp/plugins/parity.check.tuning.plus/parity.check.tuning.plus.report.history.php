@@ -8,9 +8,9 @@ require_once __DIR__.'/parity.check.tuning.plus.wait.php';
 
 // A native row can share an end time with an annotation. Match the persisted
 // Plus row, allowing only reconciliation of status and errors, before using its size.
-function pctReportHistorySize(array $fields, $entry, $data) {
+function pctReportHistorySize(array $fields, $entry, $data, $finish) {
     if (!$data || !is_string($entry['row'] ?? null)
-        || ($entry['finish'] ?? null) !== pctHistoryTimestamp($fields[0])
+        || ($entry['finish'] ?? null) !== $finish
         || ($entry['action'] ?? null) !== ($fields[5] ?? '')) return null;
     $saved = explode('|',$entry['row']);
     if (array_diff_key($fields,[3=>1,4=>1]) !== array_diff_key($saved,[3=>1,4=>1])) return null;
@@ -29,13 +29,13 @@ function pctAssistantRateSamples($size, $layout) {
     $samples = [];
     $annotations = pctHistoryAnnotations(true);
     $rows = $size > 0 && is_array($annotations)
-        ? pctHistoryRows(CONFIG_DIR.'/parity-checks.log', $annotations) : [];
+        ? pctHistoryRows(CONFIG_DIR.'/parity-checks.log', $annotations, $origins, $epochs) : [];
     $now = time();
-    foreach (array_reverse($rows) as $row) {
+    foreach (array_reverse($rows, true) as $index=>$row) {
         $fields = array_map('trim', explode('|', $row));
-        $finish = pctHistoryTimestamp($fields[0]);
+        $finish = $epochs[$index];
         if (!$finish || $finish >= $now || !preg_match('/^check [PQ](?: [PQ])?$/D', $fields[5] ?? '')) continue;
-        $data = pctHistoryRecord($row, [], $reason, true)['data'] ?? null;
+        $data = pctHistoryRecord($row, [], $reason, true, $finish)['data'] ?? null;
         if (!$data || !$data['fullCheck'] || $data['runtimeSeconds'] > $finish) continue;
         $key = $finish.'|'.$fields[5];
         $entry = $annotations[$key] ?? [];
@@ -44,7 +44,7 @@ function pctAssistantRateSamples($size, $layout) {
         if ($extended && (!$data['increments'] || $data['elapsedSeconds'] < $data['runtimeSeconds']
             || $data['elapsedSeconds'] > $finish || $data['mode'] === 'unknown')) continue;
         if ($entry) {
-            if (pctReportHistorySize($fields, $entry, $data) !== $size) continue;
+            if (pctReportHistorySize($fields, $entry, $data, $finish) !== $size) continue;
         } elseif ($data['sizeKiB'] !== (float)$size) continue;
         $savedLayout = $entry['layout'] ?? $entry['report']['layout']['key'] ?? '';
         if ($savedLayout !== '' && $savedLayout !== $layout) continue;
@@ -74,20 +74,21 @@ function pctAssistantRateSamples($size, $layout) {
 function pctReportChoices() {
     $annotations = pctHistoryAnnotations();
     $choices = [];
-    foreach (array_reverse(pctHistoryRows(CONFIG_DIR.'/parity-checks.log',$annotations)) as $row) {
+    $rows = pctHistoryRows(CONFIG_DIR.'/parity-checks.log', $annotations, $origins, $epochs);
+    foreach (array_reverse($rows, true) as $index=>$row) {
         $fields = explode('|',$row);
-        $finish = pctHistoryTimestamp($fields[0]);
+        $finish = $epochs[$index];
         $action = $fields[5] ?? '';
         if (!$finish || !preg_match('/^(?:check(?: [PQ]){0,2}|(?:recon|clear)(?: (?:[PQ]|D?[0-9]{1,3})){0,2})$/D',$action)) continue;
         $entry = $annotations[$finish.'|'.$action] ?? [];
-        $data = pctHistoryRecord($row,[],$reason,true)['data'] ?? null;
+        $data = pctHistoryRecord($row,[],$reason,true,$finish)['data'] ?? null;
         if (!$data || !$data['runtimeSeconds'] || $data['elapsedSeconds'] < $data['runtimeSeconds']
             || $data['elapsedSeconds'] > $finish || !$data['increments'] || $data['errors'] === null
             || $data['status'] === null || in_array($data['operation'],['unknown','partial'],true)
             || ($data['operation']==='paritycheck' && $data['mode']==='unknown')) continue;
-        $size = pctReportHistorySize($fields, $entry, $data);
+        $size = pctReportHistorySize($fields, $entry, $data, $finish);
         if ($size === null) continue;
-        $id = hash('sha256',$row);
+        $id = hash('sha256',pctHistoryTimestamp($fields[0]) === $finish ? $row : $finish.'|'.$row);
         $choices[$id] = ['data'=>$data,'action'=>$action,'end'=>$finish,'size'=>(int)$size,'entry'=>$entry];
         if (count($choices) >= 25) break;
     }
@@ -105,11 +106,7 @@ function pctReportRestore(array $choice) {
     $snapshot = is_array($entry['report'] ?? null) ? $entry['report'] : [];
     $context = ['id'=>'HISTORY','waits'=>[],'drives'=>[],'segments'=>[]];
     if (is_string($snapshot['id'] ?? null) && preg_match('/^[A-F0-9]{10}$/D',$snapshot['id'])) $context['id'] = $snapshot['id'];
-    $layout = $snapshot['layout'] ?? [];
-    if (is_string($layout['key'] ?? null) && preg_match('/^[a-f0-9]{64}$/D',$layout['key'])
-        && is_int($layout['data'] ?? null) && is_int($layout['parity'] ?? null)) {
-        $context['layout'] = array_intersect_key($layout,array_flip(['key','data','parity']));
-    }
+    $context['layout'] = pctReportSavedLayout($snapshot['layout'] ?? null);
     foreach (pctWaitReasons() as $reason) {
         $seconds = $entry['waits'][$reason] ?? null;
         if (is_int($seconds) && $seconds>0) $context['waits'][$reason] = $seconds;

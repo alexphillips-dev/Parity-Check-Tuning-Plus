@@ -18,7 +18,7 @@ The `2026.11.04.05` metadata update connects the plugin manager's **Support Thre
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
 
-The [2026.12.23.19 development release](docs/releases/2026.12.23.19.md) shows the interactive sector map directly in the Assistant check preview.
+The [2026.12.23.20 development release](docs/releases/2026.12.23.20.md) strengthens range validation, operation tracking and the checks before completion shutdown.
 
 The [2026.12.23.17 development release](docs/releases/2026.12.23.17.md) helps you choose an Assistant range, understand estimated stopping time and compare possible total scanning with your requested size.
 
@@ -157,6 +157,8 @@ The installer rejects the previous plugin and foreign symlink ownership of the n
 
 With native cumulative parity checking enabled, Plus skips scheduled increment commands and omits the pause/resume jobs when regenerating cron. Manual CLI controls and separately enabled background and thermal policies remain available.
 
+New dev installations and **Defaults** use syslog only. The logging destination is visible at every level. Ordinary updates preserve your existing preference, including a saved flash target. Use flash logging only while diagnosing a problem.
+
 The [complete settings reference](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Settings-Reference) includes raw configuration defaults, monitor intervals, and the distinction between UI-enforced logging targets and the raw default file.
 
 ## Scheduling example
@@ -181,11 +183,15 @@ Informational background notifications are opt-in on fresh installations. Changi
 
 Temperature thresholds are offsets from Unraid's warning and critical limits. With a warning temperature of `45°C`, pause offset `3`, and resume offset `8`, the corresponding thresholds are `42°C` and `37°C`. Per-drive overrides and disabled native limits affect the result. Heat pausing requires a resume offset at least one degree Celsius greater than the pause offset.
 
-On dev, an enabled critical offset must leave every enabled disk threshold above zero. A previously saved offset that no longer fits a disk uses that disk's native critical limit. Completion shutdown requires a saved result with no recorded errors and another check of the policy, terminal state and matching native History after the warning.
+On dev, both heat offsets must be below the lowest enabled array disk warning limit. An enabled critical offset must leave every enabled disk threshold above zero. A previously saved offset that no longer fits a disk uses that disk's native critical limit. Completion shutdown requires a saved result with no recorded errors and another check of the policy, terminal state and matching native History after the warning.
 
 Critical-temperature shutdown is a separate option and is disabled by default. Completion shutdown is also disabled by default and does not check whether unrelated server work is running. Read the built-in help before enabling either option.
 
 ## Assistant and partial checks
+
+On dev, Plus converts decimal percentages to sectors before aligning the start down to a multiple of eight. Review the aligned start before confirming a correcting check. Only a literal `1` in the saved `parityProblemPlusCorrect` setting enables CLI corrections. The web form confirms corrections for one run.
+
+If automatic stopping is unconfirmed, inspect the operation on **Main**. Missing command evidence or damaged bounds cannot authorize Plus to stop a different operation. Plus withholds full completion and shutdown while ownership is uncertain.
 
 On dev, open **Tools → Parity Check Tuning Plus**. Choose sectors, percentages, MB, GB, TB, MiB, GiB or TiB. Fresh configurations select the first 10 GiB. Existing saved values stay in place. The 1, 10, 50 and 100 GiB presets extend from your start point and turn corrections off. They only prepare a range. You can also use **Show Sector Numbers** to filter P/Q messages and prepare a non-correcting range. The Assistant reads up to the last 2 MiB of the current syslog and displays at most 500 matches. The dialog can show raw local entries. Keep these private.
 
@@ -228,7 +234,7 @@ Status is read-only. Operation commands verify the expected native outcome befor
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-Dev includes 42 canonical catalogs with 639 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
+Dev includes 42 canonical catalogs with 640 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 

@@ -87,6 +87,12 @@ if [ -n "${PCT_PLUS_EXPECTED_NATIVE:-}" ]; then
   ' /proc/mdstat) || exit 1
   [ "$pct_state" = "$PCT_PLUS_EXPECTED_NATIVE" ] || exit 1
 fi
+# A lifecycle event can begin during preparation or while awaiting the driver lock.
+if [ "$pct_caller" = plus_internal ] && [ "$1" = check ] && [ -n "${PCT_PLUS_FULL_START_GUARD:-}" ]; then
+  for marker in stopping restart partial partial-uncertain; do
+    [ ! -e "${PCT_PLUS_FULL_START_GUARD}$marker" ] || exit 1
+  done
+fi
 printf '%s\n' "$*" > /proc/mdcmd || exit "$?"
 # Publish the last successful check transition under the same lock as the native write.
 # A cancel, pause, resume or new check supersedes an observer still awaiting emhttp.

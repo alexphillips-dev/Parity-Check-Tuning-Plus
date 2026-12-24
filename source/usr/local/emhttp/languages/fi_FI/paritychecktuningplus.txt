@@ -63,6 +63,7 @@ Basic=Perus
 Before you can set this option to Yes you must first have enabled system notifications=Ennen kuin voit asettaa tämän vaihtoehdon arvoon Kyllä, sinun on ensin otettava järjestelmäilmoitukset käyttöön.
 Block size=Lohkon koko
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Lohkot edustavat 512 tavun loogisia sektoreita. Kartta ei voi määrittää levyn kuntoa.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Molempien siirtymien on oltava alimman käytössä olevan levyn varoitusrajan alapuolella (%1$s °C).
 Byte offset=Tavupoikkeama
 Cancel=Peruuta
 Cancel a running parity check=Peruuta käynnissä oleva pariteettitarkistus
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Tarkista tauko sisään Unrai
 Check the report options, alias and HTTPS address=Tarkista raportin asetukset, alias ja HTTPS-osoite.
 Check the server, port, email addresses and login details=Tarkista palvelin, portti, sähköpostiosoitteet ja kirjautumistiedot.
 Checkable capacity=Tarkistettava kapasiteetti
-Checks used=Sekkejä käytetty
+Checks used=Käytetyt tarkistukset
 Choose sectors or percentages=Valitse sektorit tai prosenttiosuudet
 Choose whether to write corrections=Valitse, kirjoitetaanko korjaukset
 Clear Assistant history=Tyhjennä Assistantin historia
@@ -86,7 +87,7 @@ Click to show Array Operations history=Napsauta näyttääksesi Array Operations
 Click to show Parity check entries from syslog=Napsauta näyttääksesi pariteettitarkistusmerkinnät syslogista
 Close=Sulje
 Command Line was=Komentorivi oli
-Compare similar checks=Vertaa vastaavia shekkejä
+Compare similar checks=Vertaa vastaavia tarkistuksia
 Completed=Valmis
 Completed full parity checks only Missing values are excluded from averages=Vain täydelliset pariteettitarkistukset suoritettu. Puuttuvat arvot jätetään pois keskiarvoista.
 Completed partial check %s=Osittainen tarkistus suoritettu (%1$s)
@@ -97,7 +98,7 @@ Connection security=Yhteyden suojaus
 Copied=Kopioitu
 Copy sector=Kopioi sektori
 Corrected=Korjattu
-Correcting=Korjataan
+Correcting=Korjaava
 Correction mode=Korjaustila
 Current restrictions=Nykyiset rajoitukset
 Custom=Mukautettu
@@ -108,7 +109,7 @@ Data drives=Data-asemat
 Data-Rebuild=Tietojen uudelleenrakentaminen
 Date=Päivämäärä
 Debug=Debug
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Vianetsintätilan tarkoituksena on antaa käyttäjille käsitys siitä, milloin laajennus on aktiivinen. Vianetsintätila voi luoda usein lisälokimerkintöjä syslog-tiedostoon, joten älä jätä virheenkorjaustilaa aktiiviseksi, jos et ole kiinnostunut näistä tiedoista.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Virheenkorjaustila tallentaa lisäpäätökset valittuun lokikohteeseen. Palaa perustilaan vianmäärityksen jälkeen.
 Defaults=Oletukset
 Delete all saved Assistant results=Poistetaanko kaikki tallennetut Assistant-tulokset?
 Delete result=Poista tulos
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=Vain salama
 Following drives overheated=Seuraavat ajot ylikuumenivat
 Friday=Perjantai
-Full array=Täysi joukko
+Full array=Koko levypakka
 Full checks with matching size and correction mode Layout unknown=Täydelliset tarkastukset, joissa on vastaava koko ja korjaustila. Asettelu tuntematon.
 Full checks with matching size, layout and correction mode=Täydelliset tarkistukset, joissa on vastaava koko, asettelu ja korjaustila
 High disk temperatures can shutdown server=Korkea levylämpötila voi sammuttaa palvelimen
@@ -248,7 +249,7 @@ No array operation in progress=Ei taulukkotoimintoa käynnissä
 No array operation in progress and no restart information saved=Matriisitoimintoa ei ole käynnissä eikä uudelleenkäynnistystietoja ole tallennettu
 No array operation in progress but restart information saved=Matriisitoimintoa ei ole käynnissä, mutta uudelleenkäynnistystiedot on tallennettu
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=Mitään tarkistusta ei tehdä, onko palvelimella käynnissä muuta toimintaa, kun taulukkotoiminto päättyy. Jos kytket tämän vaihtoehdon pois päältä, kun ryhmätoiminto on käynnissä, sammutus keskeytyy turvatoimenpiteenä.
-No comparable checks=Ei vertailukelpoisia shekkejä
+No comparable checks=Ei vertailukelpoisia tarkistuksia
 No compatible full parity checks found History needs a successful check with matching size and recorded runtime=Yhteensopivia täydellisiä pariteettitarkistuksia ei löytynyt. Historia tarvitsee onnistuneen tarkistuksen, jossa on vastaava koko ja tallennettu suoritusaika.
 No confirmed Plus stop=Ei vahvistettua Plus-pysäkkiä
 No matching history rows=Ei vastaavia historiarivejä
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=Ei pariteettia, joten ei automaa
 No restart information present=Uudelleenkäynnistystietoja ei ole saatavilla
 No saved Assistant checks=Ei tallennettuja Assistant-tarkistuksia
 No upcoming schedule edges=Ei tulevia aikataulureunoja
-Non-Correcting=Ei-korjaava
+Non-Correcting=Ilman korjausta
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Korjaamaton tarkistus. Tarkista levyn kunto ja pariteettihistoria ennen korjaustarkistuksen tekemistä.
 Not allowed as %s already running=Ei sallittu as%1$sjo käynnissä
 Not automatic check %s=Ei automaattinen tarkistus (%1$s)
@@ -395,7 +396,7 @@ Restart requested - but appears to not be happening=Uudelleenkäynnistystä pyyd
 Restart will not be attempted=Uudelleenkäynnistystä ei yritetä
 Restarted but prior pause could not be restored=Käynnistettiin uudelleen, mutta aikaisempaa taukoa ei voitu palauttaa
 Resume=Jatka
-Resume %s=Jatka%1$s
+Resume %s=Jatka %1$s
 Resume a paused array operation=Jatka keskeytettyä taulukkotoimintoa
 Resume an array operation at=Jatka taulukkotoimintoa osoitteessa
 Resume array operations on next array start=Jatka taulukkotoimintoja seuraavan taulukon alkaessa
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Aloita pariteetin tarkistus ajoitet
 Start a partial parity check=Aloita osittainen pariteettitarkistus
 Start alignment=Aloitussektorin kohdistus
 Start confirmed=Aloitus vahvistettu
-Start correcting check=Aloita tarkistuksen korjaaminen
+Start correcting check=Aloita pariteettitarkistus ja korjaus
 Start date=Aloituspäivämäärä
 Start partial check=Aloita osittainen tarkistus
 Start point for check=Tarkastuksen aloituspiste
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Lämpötila tauko ja jatkaminen?
 Temperature summary=Lämpötilan yhteenveto
 Test report=Testiraportti
 Testing=Testaus
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Testaustilaa käyttää tavallisesti vain laajennuksen tekijä tai kun se kerää todisteita laajennuksen epäillyistä virheistä. Testaustila on hyvin monisanainen ja luo paljon ylimääräisiä lokimerkintöjä, joten et halua sen olevan käytössä, ellei se ole todella välttämätöntä.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Testaustila tuottaa yksityiskohtaisia, toistuvia lokimerkintöjä. Käytä sitä vain ongelmaa tutkiessasi.
 The Pause and Resume times cannot be identical=Tauko- ja jatkamisajat eivät voi olla identtisiä.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Tauko- ja jatkamisajat antaisivat yli 12 tunnin lisäyksen, mikä on epätavallista.  Oletko varma, että nämä ovat oikea tapa?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Jatka-arvon on oltava suurempi kuin Tauko-arvon, jotta lämpöön liittyvät tauko- ja jatkamistoiminnot toimivat oikein, koska ne molemmat vähennetään levyn lämpötilan varoitusarvosta haluttua lämpötilaa laskettaessa.
@@ -615,17 +616,7 @@ Tutki valitun alueen raportoituja pariteettivirheitä. Kun olet korjannut syyn, 
 :end
 
 :parity_tuning_plus_background_plug:
-> Tämä vaihtoehto on merkityksellinen vain, jos olet ottanut käyttöön Asetukset->Järjestelmäilmoitukset-vaihtoehdon (erittäin suositeltavaa).
->
-> Asetetaan tämä vaihtoehto<strong>Kyllä</strong>tarkoittaa, että sinulle lähetetään ilmoitus joka kerta
-> kun taustatehtävä, kuten Appdata Backup tai Mover, alkaa tai valmistuu. Jos tämä vaihtoehto
-> on asetettu, ilmoitus lähetetään aina, kun nämä toiminnot alkavat tai loppuvat taulukon aikana
-> toiminto on aktiivinen, vaikka et olisi asettanut toimintoa keskeytettäväksi tai jatkamaan sitä
-> sellaiset tehtävät ovat käynnissä. Tämä voi auttaa näkemään taulukon suorituskyvyn
-> toiminta on todennäköisesti huonosti vuorovaikutuksessa taustatehtävän kanssa suorituskyvyn kannalta.
->
->Jos et halua saada tällaisia ilmoituksia, jätä tämän vaihtoehdon arvoksi **Ei**.
->Ilmoitus lähetetään **Ilmoitus**-luokkaviestinä kohdassa * määritetyille kohteille<a href="Settings/Notifications">Asetukset-> Ilmoitusasetukset</a>*.
+> Ilmoita minulle, kun taustatehtävä alkaa tai päättyy taulukkotoiminnon aikana, vaikka automaattinen keskeytys olisi poistettu käytöstä. Määritä toimitus kohdassa <a href="/Settings/Notifications">Ilmoitusasetukset</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Tutki valitun alueen raportoituja pariteettivirheitä. Kun olet korjannut syyn, 
 :end
 
 :parity_tuning_plus_critical_plug:
-> Tämä arvo ilmaisee, kuinka lähellä kriittisen levyn lämpötilakynnykselle asetettua arvoa levyn lämpötilan sallitaan saavuttaa, ennen kuin palvelimen sammutus laukaistaan.
-> Haluat ehkä pienen positiivisen arvon käynnistääksesi tauon ennenUnraidlähettää sinulle ilmoituksen, että levyn lämpötilakriittinen kynnys on saavutettu.
+> Vähennä tämä poikkeama kunkin aseman kriittisestä lämpötilasta määrittääksesi, milloin palvelin on sammutettava. Positiivinen offset laukaisee sammutuksen aikaisemmin. Taajuusmuuttaja, jonka kriittinen raja on poistettu käytöstä, on poissuljettu.
 >
->Jos yksittäiselle taajuusmuuttajalle on määritetty selkeä kynnysarvo, käytetään tätä arvoa.  Jos ei, käytetään yleistä asetusta.
+> Esimerkiksi 55 °C:n raja ja 3 °C:n offset laukaisevat sammutuksen 52 °C:ssa.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Tutki valitun alueen raportoituja pariteettivirheitä. Kun olet korjannut syyn, 
 :parity_tuning_plus_logging_plug:
 > **Perus** raportoi toiminnoista ja virheistä. **Debug** lisää sisäiset päätökset. **Testaus** lisää yksityiskohtaista diagnostiikkaa ja voi luoda usein viestejä.
 >
-> Järjestelmäloki säilytetään RAM-muistissa. Testaus voi myös kirjoittaa flash-lokin laajennushakemistoon. Plus kiertää lokia 4 MiB:llä ja säilyttää yhden edellisen lokin. Käytä flash-lokia vain diagnostiikkatietojen keräämisen aikana.
+> Uudet asennukset ja oletukset käyttävät järjestelmälokia. Voit valita kohteen millä tahansa kirjaustasolla. Päivitykset säilyttävät tallennetun valinnan. Käytä flash-lokia vain diagnostiikkaan. Plugin pyörittää flash-lokia 4 MiB:n nopeudella ja säilyttää yhden edellisen kopion.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Tutki valitun alueen raportoituja pariteettivirheitä. Kun olet korjannut syyn, 
 :end
 
 :parity_tuning_plus_notify_plug:
-> Tämä vaihtoehto on merkityksellinen vain, jos olet ottanut käyttöön Asetukset->Järjestelmäilmoitukset-vaihtoehdon (erittäin suositeltavaa).
->
-> Asetetaan tämä vaihtoehto<strong>Kyllä</strong>tarkoittaa, että sinulle lähetetään ilmoitus aina, kun laajennus keskeyttää tai jatkaa kasvua taulukkotoiminnon aikana.
->
->Jos et halua saada tällaisia ilmoituksia, jätä tämän vaihtoehdon arvoksi **Ei**.
->
->Pelkästään informatiivisiksi katsotut ilmoitukset lähetetään **Normaali** (vihreä) luokkaviestinä kohdassa * määritettyihin kohteisiin.<a href="Settings/Notifications">Asetukset-> Ilmoitusasetukset</a>*, vaikka tärkeämmät käyttävät **Varoitus** (oranssi) tai *Virhe** (punainen) -tyyppisiä ilmoituksia, jos se näyttää sopivalta.
+> Ota käyttöön ilmoitukset tauoista ja jatkumisesta ajoitetun lisäyksen aikana. Määritä toimitus kohdassa <a href="/Settings/Notifications">Ilmoitusasetukset</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Tutki valitun alueen raportoituja pariteettivirheitä. Kun olet korjannut syyn, 
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Jos asetuksena on **Kyllä**, käynnistä palvelimen siisti sammutus automaattisesti, jos jokin taulukon tai poolien levyistä saavuttaa määritellyn lämpötilakynnyksen.
-> Lämpötilat tarkistetaan **kriittisille**-levyn lämpötilatasoille asetettuja kynnyksiä vastaan. Jos yksittäiselle asemalle on määritetty kriittinen lämpötila (pääsee napsauttamalla asemaa Main-välilehdellä), käytetään tätä arvoa. Jos ei globaali asetus (*<a href="Settings/DisplaySettings">Asetukset-> Näyttöasetukset</a>) käytetään.
+> Ota automaattinen palvelimen sammutus käyttöön, kun ryhmä- tai pooliasema saavuttaa kriittisen lämpötilansa, josta on vähennetty määritetty siirtymä. Tarkista yksittäisten asemien rajat ja globaalit oletusasetukset kohdasta <a href="/Settings/DisplaySettings">Näyttöasetukset</a>.
 >
->Tämä vaihtoehto on tarkoitettu laukeamaan, jos järjestelmän jäähdytysjärjestelmä on jostain syystä riittämätön tai jos se on jollain tavalla epäonnistunut. Ajatuksena on, että haluat tehdä siistin sammutuksen ennen kuin levyt vaurioituvat ylikuumenemisen vuoksi. Laukaiseva sammutus on toiminnallisesti sama kuin jos painettaisiin Shutdown-painiketta pääsivulla.UnraidGUI. Jos ilmoitukset ovat käytössä, sinulle lähetetään ilmoitus tämän tapahtuneen.
+> Plugin lähettää hälytyksen ennen sammutusta ja tarkistaa lämpötilat ja asetukset uudelleen 30 sekunnin kuluttua. Kun matriisi käynnistyy seuraavan kerran, laajennus kirjaa edellisen lämpösammutuksen.
 >
->Kun palvelin käynnistetään uudelleen tällaisen sammutuksen jälkeen, taulukon käynnistyessä saat ilmoituksen lämpötilaan liittyvästä sammutuksesta, jos et tiennyt syytä.
->
->**VAROITUS:** Jos taulukko pysäytetään, kun taulukkotoiminto on kesken, oletusarvoUnraidkäyttäytyminen on, että tähänastinen edistys on menetetty ja se voidaan aloittaa vain alusta.
->
->Jos olet ottanut uudelleenkäynnistysvaihtoehdon käyttöön tässä laajennuksessa *ja* sammutus on siisti sammutus), taulukkotoiminto yritetään käynnistää uudelleen pisteestä, johon se oli aiemmin saavuttanut.
+> **Varoitus**
+> Keskeytetty toiminta voi menettää edistymisen. Jos uudelleenkäynnistys on käytössä, laajennus yrittää käynnistää kelvolliset toiminnot uudelleen puhtaan sammutuksen jälkeen.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Tämän asetuksen asettaminen arvoon **Kyllä** tarkoittaa, että sinulle lähetetään ilmoitus aina, kun laajennus keskeyttää tai jatkaa ryhmätoimintoa asemiesi lämpötilan vuoksi.<br>Jos et halua saada tällaisia ilmoituksia, jätä tämän vaihtoehdon arvoksi **Ei**. Ilmoitus lähetetään **Ilmoitus**-luokkaviestinä kohdassa * määritetyille kohteille<a href="Settings/Notifications">Asetukset-> Ilmoitusasetukset</a>*.
+> Tämän asetuksen asettaminen arvoon **Kyllä** tarkoittaa, että sinulle lähetetään ilmoitus aina, kun laajennus keskeyttää tai jatkaa ryhmätoimintoa asemiesi lämpötilan vuoksi.<br>Jos et halua saada tällaisia ilmoituksia, jätä tämän vaihtoehdon arvoksi **Ei**. Ilmoitus lähetetään **Ilmoitus**-luokkaviestinä kohdassa * määritetyille kohteille<a href="/Settings/Notifications">Asetukset-> Ilmoitusasetukset</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

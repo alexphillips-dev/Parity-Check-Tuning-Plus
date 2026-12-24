@@ -26,7 +26,7 @@ Analyze results from an array operation=تحليل النتائج من عملي�
 Another array operation is running=يتم الآن تشغيل عملية صفيف أخرى
 Appears to be a %s array operation=يبدو أنها عملية صفيف %1$s
 Apply=تطبيق
-Approximate estimate from same-size Unraid checks Correction mode unknown=تقدير تقريبي من نفس الحجم Unraid الشيكات. وضع التصحيح غير معروف.
+Approximate estimate from same-size Unraid checks Correction mode unknown=تقدير تقريبي من نفس الحجم Unraid الفحوصات. وضع التصحيح غير معروف.
 Array coverage=تغطية المصفوفة
 Array has just been started=لقد بدأ المصفوفة للتو
 Array is being started=يتم الآن بدء تشغيل المصفوفة
@@ -63,6 +63,7 @@ Basic=الأساسية
 Before you can set this option to Yes you must first have enabled system notifications=قبل أن تتمكن من ضبط هذا الخيار على نعم، يجب عليك أولاً تمكين إشعارات النظام.
 Block size=حجم الكتلة
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=تمثل الكتل قطاعات منطقية بحجم 512 بايت. لا يمكن للخريطة تحديد صحة القرص.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=يجب أن تكون كلا الإزاحتين أقل من الحد الأدنى لتحذير قرص الصفيف الممكّن (%1$s °C).
 Byte offset=إزاحة البايت
 Cancel=إلغاء
 Cancel a running parity check=قم بإلغاء التحقق من التكافؤ قيد التشغيل
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=تحقق من الإيقاف 
 Check the report options, alias and HTTPS address=تحقق من خيارات التقرير والاسم المستعار وعنوان HTTPS.
 Check the server, port, email addresses and login details=تحقق من الخادم والمنفذ وعناوين البريد الإلكتروني وتفاصيل تسجيل الدخول.
 Checkable capacity=القدرة القابلة للتحقق
-Checks used=الشيكات المستخدمة
+Checks used=الفحوصات المستخدمة
 Choose sectors or percentages=اختر القطاعات أو النسب المئوية
 Choose whether to write corrections=اختر ما إذا كنت تريد كتابة التصحيحات
 Clear Assistant history=مسح سجل المساعد
@@ -86,7 +87,7 @@ Click to show Array Operations history=انقر لإظهار سجل عمليات
 Click to show Parity check entries from syslog=انقر لإظهار إدخالات التحقق من التكافؤ من سجل النظام
 Close=إغلاق
 Command Line was=كان سطر الأوامر
-Compare similar checks=قارن الشيكات المماثلة
+Compare similar checks=قارن الفحوصات المماثلة
 Completed=مكتمل
 Completed full parity checks only Missing values are excluded from averages=استكمال عمليات التحقق من التكافؤ الكامل فقط. يتم استبعاد القيم المفقودة من المتوسطات.
 Completed partial check %s=تم الانتهاء من الفحص الجزئي (%1$s)
@@ -97,7 +98,7 @@ Connection security=أمان الاتصال
 Copied=منقول
 Copy sector=قطاع النسخ
 Corrected=تصحيح
-Correcting=تصحيح
+Correcting=مع التصحيح
 Correction mode=وضع التصحيح
 Current restrictions=القيود الحالية
 Custom=مخصص
@@ -108,7 +109,7 @@ Data drives=محركات البيانات
 Data-Rebuild=إعادة بناء البيانات
 Date=التاريخ
 Debug=تصحيح
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=يهدف وضع التصحيح إلى منح المستخدمين فكرة عن الوقت الذي يكون فيه المكون الإضافي نشطًا. يمكن أن يقوم وضع التصحيح بإنشاء إدخالات سجل إضافية متكررة في ملف سجل النظام، لذا لا تترك وضع التصحيح نشطًا إذا لم تكن مهتمًا بهذه المعلومات.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=يسجل وضع تصحيح الأخطاء قرارات إضافية في وجهة السجل المحددة. العودة إلى الأساسي بعد استكشاف الأخطاء وإصلاحها.
 Defaults=الافتراضيات
 Delete all saved Assistant results=هل تريد حذف جميع نتائج "مساعد Google" المحفوظة؟
 Delete result=حذف النتيجة
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=فلاش فقط
 Following drives overheated=بعد محركات الأقراص محموما
 Friday=الجمعة
-Full array=مجموعة كاملة
+Full array=المصفوفة بأكملها
 Full checks with matching size and correction mode Layout unknown=فحوصات كاملة مع مطابقة الحجم ووضع التصحيح. التخطيط غير معروف.
 Full checks with matching size, layout and correction mode=فحوصات كاملة مع مطابقة الحجم والتخطيط ووضع التصحيح
 High disk temperatures can shutdown server=يمكن أن تؤدي درجات حرارة القرص المرتفعة إلى إيقاف تشغيل الخادم
@@ -195,7 +196,7 @@ Increment resume time=زيادة وقت الاستئناف
 Increment window=نافذة الزيادة
 Increments=الزيادات
 Interrupted=تمت مقاطعته
-Interrupted or canceled checks=الشيكات المتقطعة أو الملغاة
+Interrupted or canceled checks=الفحوصات المتقطعة أو الملغاة
 Invalid check range=نطاق الاختيار غير صالح
 Invalid schedule=الجدول الزمني غير صالح
 Invalid timestamp=الطابع الزمني غير صالح
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=لا يوجد تكافؤ، لذ�
 No restart information present=لا توجد معلومات إعادة التشغيل موجودة
 No saved Assistant checks=لم يتم حفظ أي فحوصات مساعد
 No upcoming schedule edges=لا توجد حواف الجدول الزمني القادمة
-Non-Correcting=غير تصحيح
+Non-Correcting=دون تصحيح
 Non-correcting check Review disk health and parity history before deciding on a correcting check=فحص غير تصحيحي. قم بمراجعة صحة القرص وسجل التكافؤ قبل اتخاذ قرار بشأن التحقق من التصحيح.
 Not allowed as %s already running=غير مسموح به لأن %1$s قيد التشغيل بالفعل
 Not automatic check %s=ليس فحصًا تلقائيًا (%1$s)
@@ -310,8 +311,8 @@ Parity-Sync=مزامنة التكافؤ
 Partial=جزئي
 Partial check=فحص جزئي
 Partial check not started=لم يبدأ الفحص الجزئي
-Partial checks completed=تم الانتهاء من الشيكات الجزئية
-Partial checks with errors=الشيكات الجزئية مع الأخطاء
+Partial checks completed=تم الانتهاء من الفحوصات الجزئية
+Partial checks with errors=الفحوصات الجزئية مع الأخطاء
 Partial parity check %s=التحقق من التكافؤ الجزئي (%1$s)
 Partly selected=مختارة جزئيا
 Partly traversed=اجتازت جزئيا
@@ -354,8 +355,8 @@ Preview schedule=جدول المعاينة
 Preview support data=معاينة بيانات الدعم
 Preview uses the current options without sending or saving Sending uses the saved recipient and latest completed operation=تستخدم المعاينة الخيارات الحالية دون الإرسال أو الحفظ. يستخدم الإرسال المستلم المحفوظ وآخر عملية مكتملة.
 Previous=السابق
-Previous Assistant checks=الشيكات المساعد السابقة
-Previous checks=الشيكات السابقة
+Previous Assistant checks=الفحوصات المساعد السابقة
+Previous checks=الفحوصات السابقة
 Previous comparable check=فحص مماثل سابق
 Previous reported sector=القطاع المذكور سابقا
 Progress=التقدم
@@ -395,7 +396,7 @@ Restart requested - but appears to not be happening=تم طلب إعادة ال�
 Restart will not be attempted=لن تتم محاولة إعادة التشغيل
 Restarted but prior pause could not be restored=تمت إعادة التشغيل ولكن تعذرت استعادة الإيقاف المؤقت السابق
 Resume=استئناف
-Resume %s=السيرة الذاتية %1$s
+Resume %s=استئناف %1$s
 Resume a paused array operation=استئناف عملية الصفيف المتوقفة مؤقتًا
 Resume an array operation at=استئناف عملية الصفيف في
 Resume array operations on next array start=استئناف عمليات الصفيف عند بدء الصفيف التالي
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=ابدأ التحقق من التك
 Start a partial parity check=بدء التحقق من التكافؤ الجزئي
 Start alignment=محاذاة قطاع البداية
 Start confirmed=تم تأكيد البدء
-Start correcting check=البدء في تصحيح الاختيار
+Start correcting check=بدء فحص التكافؤ مع التصحيح
 Start date=تاريخ البدء
 Start partial check=ابدأ الفحص الجزئي
 Start point for check=نقطة البداية للتحقق
@@ -494,7 +495,7 @@ Temperature Pause and Resume=توقف درجة الحرارة واستئناف؟
 Temperature summary=ملخص درجات الحرارة
 Test report=تقرير الاختبار
 Testing=اختبار
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=عادةً ما يتم استخدام وضع الاختبار فقط بواسطة مؤلف البرنامج الإضافي أو عند جمع أدلة على وجود خطأ مشتبه به في البرنامج الإضافي. وضع الاختبار مطول للغاية وينشئ الكثير من إدخالات السجل الإضافية، لذا لا تريد تمكينه إلا إذا كان ذلك ضروريًا حقًا.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=يُنتج وضع الاختبار إدخالات سجل مفصلة ومتكررة. استخدمه فقط أثناء التحقيق في المشكلة.
 The Pause and Resume times cannot be identical=لا يمكن أن تكون أوقات الإيقاف المؤقت والاستئناف متطابقة.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=ستوفر أوقات الإيقاف المؤقت والاستئناف طولًا إضافيًا يزيد عن 12 ساعة وهو أمر غير معتاد.  هل أنت متأكد من أن هذه هي الطريق الصحيح؟
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=يجب أن تكون قيمة الاستئناف أكبر من قيمة الإيقاف المؤقت لكي تعمل الإيقاف المؤقت والاستئناف المرتبطان بالحرارة بشكل صحيح حيث يتم طرحهما من قيمة تحذير درجة حرارة القرص عند حساب درجة الحرارة المطلوبة
@@ -615,17 +616,7 @@ Zoom out=تصغير
 :end
 
 :parity_tuning_plus_background_plug:
-> يكون هذا الخيار مناسبًا فقط إذا قمت بتمكين خيار الإعدادات->إشعارات النظام (موصى به بشدة).
->
-> تعيين هذا الخيار على <strong>Yes</strong> يعني أنه سيتم إرسال إشعار إليك كل يوم
-> الوقت الذي تبدأ فيه مهمة في الخلفية مثل Appdata Backup أو المحرك أو تكتمل. إذا كان هذا الخيار
-> تم تعيينه ثم يتم إرسال الإشعار عند بدء هذه العمليات أو توقفها أثناء المصفوفة
-> تكون العملية نشطة حتى لو لم تقم بضبط العملية على الإيقاف المؤقت أو الاستئناف أثناء ذلك
-> يتم تشغيل مثل هذه المهام. يمكن أن يكون هذا مفيدًا للمساعدة في معرفة متى يكون أداء المصفوفة
-> من المحتمل أن تتفاعل العملية بشكل سيئ مع مهمة الخلفية من حيث الأداء.
->
->إذا كنت تفضل عدم تلقي مثل هذه الإشعارات، فاترك هذا الخيار مضبوطًا على **لا**.
->يتم إرسال الإشعار كرسالة فئة **إشعار** إلى الهدف (الأهداف) المحددة ضمن *<a href="Settings/Notifications">إعدادات->إعدادات الإشعارات</a>*.
+> أعلمني عندما تبدأ مهمة في الخلفية أو تنتهي أثناء عملية الصفيف، حتى إذا تم تعطيل الإيقاف المؤقت التلقائي. تكوين التسليم تحت <a href="/Settings/Notifications">إعدادات الإخطار</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Zoom out=تصغير
 :end
 
 :parity_tuning_plus_critical_plug:
-> تشير هذه القيمة إلى مدى اقتراب درجة حرارة القرص من القيمة المعينة لعتبة درجة حرارة القرص الحرجة التي يُسمح للقرص بالوصول إليها قبل تشغيل إيقاف تشغيل الخادم.
-> قد ترغب في الحصول على قيمة موجبة صغيرة لبدء الإيقاف المؤقت قبل أن يرسل Unraid إشعارًا إليك يفيد بوصول القرص إلى الحد الحرج لدرجة الحرارة.
+> قم بطرح هذه الإزاحة من درجة الحرارة الحرجة لكل محرك أقراص لتحديد وقت إيقاف تشغيل الخادم. تؤدي الإزاحة الإيجابية إلى إيقاف التشغيل مبكرًا. يتم استبعاد محرك الأقراص ذو الحد الحرج المعطل.
 >
->إذا تم تحديد حد صريح لمحرك أقراص فردي، فهذه هي القيمة المستخدمة.  إذا لم يكن سيتم استخدام الإعداد العالمي.
+> على سبيل المثال، حد 55 درجة مئوية وإزاحة 3 درجات مئوية يؤدي إلى إيقاف التشغيل عند 52 درجة مئوية.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Zoom out=تصغير
 :parity_tuning_plus_logging_plug:
 > **الأساسية** تقارير العمليات والأخطاء. **تصحيح** يضيف قرارات داخلية. يضيف **الاختبار** تشخيصات تفصيلية ويمكنه إنشاء رسائل متكررة.
 >
-> يتم الاحتفاظ بسجل النظام في ذاكرة الوصول العشوائي (RAM). يمكن للاختبار أيضًا كتابة سجل فلاش في دليل البرنامج المساعد. بالإضافة إلى تدوير هذا السجل بسرعة 4 ميجابايت والاحتفاظ بسجل سابق واحد. استخدم تسجيل الفلاش فقط أثناء جمع التشخيصات.
+> تستخدم عمليات التثبيت والافتراضيات الجديدة سجل النظام. يمكنك اختيار الوجهة على أي مستوى التسجيل. تحافظ التحديثات على اختيارك المحفوظ. استخدم تسجيل الفلاش فقط للتشخيص. يقوم البرنامج المساعد بتدوير سجل الفلاش بسرعة 4 ميجابايت ويحتفظ بنسخة واحدة سابقة.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Zoom out=تصغير
 :end
 
 :parity_tuning_plus_notify_plug:
-> يكون هذا الخيار مناسبًا فقط إذا قمت بتمكين خيار الإعدادات->إشعارات النظام (موصى به بشدة).
->
-> تعيين هذا الخيار على <strong>Yes</strong> يعني أنه سيتم إرسال إشعار إليك في كل مرة يتوقف فيها المكون الإضافي مؤقتًا أو يستأنف الزيادة أثناء عملية المصفوفة.
->
->إذا كنت تفضل عدم تلقي مثل هذه الإشعارات، فاترك هذا الخيار مضبوطًا على **لا**.
->
->يتم إرسال الإشعارات التي تعتبر إعلامية فقط كرسالة فئة **عادية** (خضراء) إلى الأهداف المحددة ضمن *<a href="Settings/Notifications">الإعدادات->إعدادات الإشعارات</a>*، على الرغم من أن الإشعارات الأكثر أهمية ستستخدم إشعارات من النوع **تحذير** (برتقالي) أو *خطأ** (أحمر) حيثما يبدو ذلك مناسبًا.
+> تمكين الإشعارات الخاصة بالتوقف المؤقت والاستئناف أثناء الزيادات المجدولة. تكوين التسليم تحت <a href="/Settings/Notifications">إعدادات الإخطار</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Zoom out=تصغير
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> إذا تم التعيين على **نعم**، فسيتم بدء إيقاف تشغيل الخادم بشكل مرتب تلقائيًا إذا وصل أي قرص في المصفوفة أو التجمعات إلى حد درجة الحرارة المحدد.
-> يتم فحص درجات الحرارة وفقًا للحدود المحددة لمستويات درجة حرارة القرص **الحرجة**. إذا تم تحديد درجة الحرارة الحرجة لمحرك أقراص فردي (يمكن الوصول إليها عن طريق النقر فوق محرك الأقراص في علامة التبويب الرئيسية)، فهذه هي القيمة المستخدمة. إذا لم يكن الأمر كذلك، فسيتم استخدام الإعداد العام (*<a href="Settings/DisplaySettings">الإعدادات->إعدادات العرض</a>).
+> تمكين إيقاف تشغيل الخادم تلقائيًا عندما يصل مصفوفة أو محرك تجمع إلى درجة الحرارة الحرجة مطروحًا منها الإزاحة التي تم تكوينها. تحقق من حدود محرك الأقراص الفردية والإعدادات الافتراضية العامة ضمن <a href="/Settings/DisplaySettings">إعدادات العرض</a>.
 >
->تم تصميم هذا الخيار ليتم تشغيله إذا كان نظام تبريد النظام غير كافٍ لسبب ما أو إذا فشل بطريقة ما. الفكرة هي أنك تريد إجراء إيقاف تشغيل مرتب قبل أن تتلف الأقراص بسبب ارتفاع درجة الحرارة. إن إيقاف التشغيل الذي يتم تشغيله هو من الناحية الوظيفية نفس حالة الضغط على زر إيقاف التشغيل في الصفحة الرئيسية لواجهة المستخدم الرسومية Unraid. إذا تم تمكين الإشعارات، فسيتم إرسال واحدة إليك للإشارة إلى حدوث ذلك.
+> يرسل البرنامج المساعد تنبيهًا قبل إيقاف التشغيل ويتحقق من درجات الحرارة ويضبطها مرة أخرى بعد 30 ثانية. عندما يبدأ المصفوفة بعد ذلك، يقوم البرنامج الإضافي بتسجيل الإغلاق الحراري السابق.
 >
->عند بدء تشغيل الخادم مرة أخرى بعد إيقاف التشغيل هذا، عند بدء تشغيل المصفوفة، سيتم إعلامك بحدوث إيقاف تشغيل مرتبط بدرجة الحرارة في حالة عدم علمك بالسبب.
->
->**تنبيه:** إذا تم إيقاف المصفوفة أثناء عدم اكتمال عملية المصفوفة، فإن السلوك الافتراضي Unraid هو فقدان التقدم حتى الآن ولا يمكن إعادة تشغيله إلا من البداية.
->
->إذا قمت بتمكين خيار إعادة التشغيل في هذا البرنامج الإضافي *و* إيقاف التشغيل هو إيقاف تشغيل مرتب) فستتم محاولة إعادة تشغيل المصفوفة من النقطة التي وصلت إليها مسبقًا.
+> **الحذر**
+> قد تفقد العملية المتقطعة التقدم. إذا تم تمكين إعادة التشغيل، يحاول البرنامج الإضافي إعادة تشغيل العمليات المؤهلة بعد إيقاف التشغيل النظيف.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> تعيين هذا الخيار على **Yes** يعني أنه سيتم إرسال إشعار إليك في كل مرة يقوم فيها المكون الإضافي بإيقاف المصفوفة مؤقتًا أو استئنافها بسبب درجة حرارة محركات الأقراص لديك.<br>إذا كنت تفضل عدم الحصول على مثل هذه الإشعارات، فاترك هذا الخيار مضبوطًا على **لا**. يتم إرسال الإشعار كرسالة فئة **إشعار** إلى الهدف (الأهداف) المحددة ضمن *<a href="Settings/Notifications">الإعدادات->إعدادات الإشعارات</a>*.
+> تعيين هذا الخيار على **نعم** يعني أنه سيتم إرسال إشعار إليك في كل مرة يقوم فيها المكون الإضافي بإيقاف المصفوفة مؤقتًا أو استئنافها بسبب درجة حرارة محركات الأقراص لديك.<br>إذا كنت تفضل عدم الحصول على مثل هذه الإشعارات، فاترك هذا الخيار مضبوطًا على **لا**. يتم إرسال الإشعار كرسالة فئة **إشعار** إلى الهدف (الأهداف) المحددة ضمن *<a href="/Settings/Notifications">الإعدادات->إعدادات الإشعارات</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

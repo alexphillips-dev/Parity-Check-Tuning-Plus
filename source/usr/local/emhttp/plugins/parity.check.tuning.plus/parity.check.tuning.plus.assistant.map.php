@@ -249,13 +249,10 @@ if (!defined('PARITY_TUNING_PLUS_PLUGIN')) return;
       node.append(edge);
     }
   }
-  function updateLive(state) {
-    const d=state.details;
+  // The live panel validates the snapshot once for both metrics and map.
+  function updateLive(d) {
     slot=liveSlot;
-    if (!d || !['running','paused','reached','stopping','retry'].includes(state.state)
-        || state.size!==totalSectors || !Number.isSafeInteger(totalSectors)
-        || ![d.id,d.start,d.end,d.position].every(Number.isSafeInteger) || d.id<=0 || typeof d.correct!=='boolean'
-        || d.start<0 || d.start%unit || d.start>=d.end || d.end>totalSectors || d.position<d.start || d.position>totalSectors) {
+    if (!d) {
       if (closePanel) closePanel();
       root.hidden=true;
       range=live=null;
@@ -442,8 +439,13 @@ if (!defined('PARITY_TUNING_PLUS_PLUGIN')) return;
   function navigate(direction) {
     const entries=navigation();
     if (!entries.length) return;
-    const ordered=direction===1 ? entries : entries.reverse();
-    jump((ordered.find(hit=>(hit.sector-cursor)*direction>0) || ordered[0]).sector);
+    // Entries can be the shared log. Traverse without rearranging it and
+    // skip every report at the current sector before wrapping.
+    const first=direction===1 ? 0 : entries.length-1;
+    for (let i=first;i>=0 && i<entries.length;i+=direction) {
+      if ((entries[i].sector-cursor)*direction>0) return jump(entries[i].sector);
+    }
+    jump(entries[first].sector);
   }
   el('prev').onclick=()=>navigate(-1);
   el('next').onclick=()=>navigate(1);

@@ -40,7 +40,9 @@ function pctHelp($key) {
     return '<blockquote>' . nl2br(pctEscape(preg_replace('/^> ?/m', '', $text))) . '</blockquote>';
 }
 
-function pctVersion($file) {
+function pctVersion($file, $incoming = null) {
+    $pattern = '/^\d{4}\.\d{2}\.\d{2}(?:\.\d+)?$/D';
+    if (is_string($incoming) && preg_match($pattern, $incoming)) return $incoming;
     $version = trim((string)@file_get_contents($file));
-    return preg_match('/^\d{4}\.\d{2}\.\d{2}(?:\.\d+)?$/D', $version) ? $version : pctT('unknown');
+    return preg_match($pattern, $version) ? $version : pctT('unknown');
 }

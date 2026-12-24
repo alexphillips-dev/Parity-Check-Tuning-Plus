@@ -25,7 +25,7 @@ All sizes=Visi izmēri
 Analyze results from an array operation=Analizējiet masīva darbības rezultātus
 Another array operation is running=Notiek cita masīva darbība
 Appears to be a %s array operation=Šķiet, ka a%1$smasīva darbība
-Apply=Pieteikties
+Apply=Lietot
 Approximate estimate from same-size Unraid checks Correction mode unknown=Aptuvens aprēķins no tāda paša izmēra Unraid pārbaudes. Korekcijas režīms nav zināms.
 Array coverage=Masīva pārklājums
 Array has just been started=Masīvs ir tikko sākts
@@ -63,6 +63,7 @@ Basic=Pamata
 Before you can set this option to Yes you must first have enabled system notifications=Lai šo opciju varētu iestatīt uz Jā, vispirms ir jāiespējo sistēmas paziņojumi.
 Block size=Bloka izmērs
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Bloki ir 512 baitu loģiskie sektori. Karte nevar noteikt diska stāvokli.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Abām nobīdēm ir jābūt zem zemākā iespējotā masīva diska brīdinājuma ierobežojuma (%1$s °C).
 Byte offset=Baitu nobīde
 Cancel=Atcelt
 Cancel a running parity check=Atceliet notiekošo paritātes pārbaudi
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Pārbaudiet pauzi Unraid pirm
 Check the report options, alias and HTTPS address=Pārbaudiet pārskata opcijas, aizstājvārdu un HTTPS adresi.
 Check the server, port, email addresses and login details=Pārbaudiet serveri, portu, e-pasta adreses un pieteikšanās informāciju.
 Checkable capacity=Pārbaudāma ietilpība
-Checks used=Izmantoti čeki
+Checks used=Izmantotās pārbaudes
 Choose sectors or percentages=Izvēlieties sektorus vai procentus
 Choose whether to write corrections=Izvēlieties, vai rakstīt labojumus
 Clear Assistant history=Notīrīt Asistenta vēsturi
@@ -97,7 +98,7 @@ Connection security=Savienojuma drošība
 Copied=Kopēts
 Copy sector=Kopēšanas sektors
 Corrected=Labots
-Correcting=Labot
+Correcting=Ar labošanu
 Correction mode=Korekcijas režīms
 Current restrictions=Pašreizējie ierobežojumi
 Custom=Pielāgots
@@ -108,7 +109,7 @@ Data drives=Datu diskdziņi
 Data-Rebuild=Datu pārbūve
 Date=Datums
 Debug=Atkļūdošana
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Atkļūdošanas režīms ir paredzēts, lai sniegtu lietotājiem sajūtu, kad spraudnis ir aktīvs. Atkļūdošanas režīms var bieži ģenerēt papildu žurnāla ierakstus syslog failā, tāpēc neatstājiet atkļūdošanas režīmu aktīvu, ja šī informācija jūs neinteresē.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Atkļūdošanas režīms reģistrē papildu lēmumus atlasītajā žurnāla galamērķī. Pēc problēmu novēršanas atgriezieties pie pamata.
 Defaults=Noklusējumi
 Delete all saved Assistant results=Vai dzēst visus saglabātos Asistenta rezultātus?
 Delete result=Dzēst rezultātu
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=Tikai zibspuldze
 Following drives overheated=Sekojošie diski pārkarsuši
 Friday=piektdiena
-Full array=Pilns masīvs
+Full array=Viss masīvs
 Full checks with matching size and correction mode Layout unknown=Pilnas pārbaudes ar atbilstošu izmēru un korekcijas režīmu. Izkārtojums nav zināms.
 Full checks with matching size, layout and correction mode=Pilnas pārbaudes ar atbilstošu izmēru, izkārtojumu un labošanas režīmu
 High disk temperatures can shutdown server=Augsta diska temperatūra var izslēgt serveri
@@ -248,7 +249,7 @@ No array operation in progress=Netiek veikta masīva darbība
 No array operation in progress and no restart information saved=Netiek veikta masīva darbība, un nav saglabāta restartēšanas informācija
 No array operation in progress but restart information saved=Netiek veikta masīva darbība, taču ir saglabāta restartēšanas informācija
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=Netiek pārbaudīts, vai masīva darbības pabeigšanas laikā serverī nedarbojas kāda cita darbība. Drošības nolūkos, ja izslēdzat šo opciju, kamēr darbojas masīva darbība, izslēgšana tiks pārtraukta.
-No comparable checks=Nav salīdzināmu čeku
+No comparable checks=Nav salīdzināmu pārbaužu
 No compatible full parity checks found History needs a successful check with matching size and recorded runtime=Nav atrasta neviena saderīga pilnas paritātes pārbaude. Vēsturei ir nepieciešama veiksmīga pārbaude ar atbilstošu izmēru un ierakstītu izpildlaiku.
 No confirmed Plus stop=Nav apstiprināta Plus pietura
 No matching history rows=Nav atbilstošu vēstures rindu
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=Nav paritātes, tāpēc nav auto
 No restart information present=Nav restartēšanas informācijas
 No saved Assistant checks=Nav saglabātu Asistenta čeku
 No upcoming schedule edges=Nav gaidāmu grafiku malu
-Non-Correcting=Nekoriģējošs
+Non-Correcting=Bez labošanas
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Nekoriģējoša pārbaude. Pirms izlemjat veikt labošanas pārbaudi, pārskatiet diska stāvokli un paritātes vēsturi.
 Not allowed as %s already running=Nav atļauts kā%1$sjau darbojas
 Not automatic check %s=Nav automātiska pārbaude (%1$s)
@@ -395,7 +396,7 @@ Restart requested - but appears to not be happening=Restartēšana ir pieprasīt
 Restart will not be attempted=Restartēt netiks mēģināts
 Restarted but prior pause could not be restored=Restartēts, bet iepriekšējo pauzi nevarēja atjaunot
 Resume=Atsākt
-Resume %s=Atsākt%1$s
+Resume %s=Atsākt %1$s
 Resume a paused array operation=Atsākt apturētu masīva darbību
 Resume an array operation at=Atsākt masīva darbību plkst
 Resume array operations on next array start=Atsākt masīva darbības nākamajā masīva sākumā
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Sāciet paritātes pārbaudi ar iep
 Start a partial parity check=Sāciet daļēju paritātes pārbaudi
 Start alignment=Sākuma sektora līdzinājums
 Start confirmed=Sākums apstiprināts
-Start correcting check=Sāciet labot pārbaudi
+Start correcting check=Sākt paritātes pārbaudi ar labošanu
 Start date=Sākuma datums
 Start partial check=Sāciet daļēju pārbaudi
 Start point for check=Pārbaudes sākuma punkts
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Temperatūra Pauzēt un atsākt?
 Temperature summary=Temperatūras kopsavilkums
 Test report=Pārbaudes ziņojums
 Testing=Testēšana
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Testēšanas režīmu parasti izmanto tikai spraudņa autors vai vāc pierādījumus par iespējamu spraudņa kļūdu. Testēšanas režīms ir ļoti detalizēts un ģenerē daudz papildu žurnāla ierakstu, tāpēc jūs nevēlaties to iespējot, ja vien tas nav patiešām nepieciešams.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Testēšanas režīms nodrošina detalizētus, biežus žurnāla ierakstus. Izmantojiet to tikai problēmas izmeklēšanas laikā.
 The Pause and Resume times cannot be identical=Pauzes un atsākšanas laiki nevar būt identiski.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Pauzes un atsākšanas laiki nodrošinātu vairāk nekā 12 stundu pieaugumu, kas ir neparasti.  Vai esat pārliecināts, ka tas ir pareizais ceļš?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Atsākšanas vērtībai ir jābūt lielākai par Pause vērtību, lai ar karstumu saistītās Pauze un Atsākšana darbotos pareizi, jo tās abas tiek atņemtas no diska temperatūras brīdinājuma vērtības, aprēķinot vēlamo temperatūru.
@@ -615,17 +616,7 @@ Izpētiet ziņotās paritātes kļūdas atlasītajā diapazonā. Pēc iemesla no
 :end
 
 :parity_tuning_plus_background_plug:
-> Šī opcija ir svarīga tikai tad, ja esat iespējojis opciju Iestatījumi-> Sistēmas paziņojumi (ļoti ieteicams).
->
-> Iestatot šo opciju uz<strong>Jā</strong>nozīmē, ka jums tiks nosūtīts paziņojums katru reizi
-> kad tiek sākts vai pabeigts fona uzdevums, piemēram, Appdata Backup vai Mover. Ja šī opcija
-> ir iestatīts, tad paziņojums tiek nosūtīts ikreiz, kad šīs darbības tiek sāktas vai pārtrauktas masīva laikā
-> darbība ir aktīva pat tad, ja neesat iestatījis, lai darbība tiktu apturēta vai atsākta
-> šādi uzdevumi darbojas. Tas var būt noderīgi, lai redzētu masīva veiktspēju
-> darbība, visticamāk, slikti mijiedarbojas ar fona uzdevumu veiktspējas ziņā.
->
->Ja nevēlaties saņemt šādus paziņojumus, atstājiet šo opciju uz **Nē**.
->Paziņojums tiek nosūtīts kā **Paziņojuma** kategorijas ziņojums uz mērķi(-iem), kas norādīts(-i) sadaļā *<a href="Settings/Notifications">Iestatījumi-> Paziņojumu iestatījumi</a>*.
+> Paziņot man, kad masīva darbības laikā sākas vai beidzas fona uzdevums, pat ja automātiskā pauze ir atspējota. Konfigurējiet piegādi sadaļā <a href="/Settings/Notifications">Paziņojumu iestatījumi</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Izpētiet ziņotās paritātes kļūdas atlasītajā diapazonā. Pēc iemesla no
 :end
 
 :parity_tuning_plus_critical_plug:
-> Šī vērtība norāda, cik tuvu vērtībai, kas iestatīta kritiskā diska temperatūras slieksnim, diska temperatūrai ir atļauts sasniegt, pirms tiek aktivizēta servera izslēgšana.
-> Iespējams, vēlēsities nelielu pozitīvu vērtību, lai pirms tam aktivizētu pauziUnraidnosūta jums paziņojumu, ka ir sasniegts diska temperatūras kritiskais slieksnis.
+> Atņemiet šo nobīdi no katra diskdziņa kritiskās temperatūras, lai noteiktu, kad serveris jāizslēdz. Pozitīva nobīde izraisa izslēgšanu agrāk. Disks ar atspējotu kritisko robežu ir izslēgts.
 >
->Ja atsevišķam diskam ir definēts precīzs slieksnis, tā ir izmantotā vērtība.  Ja nē, tiks izmantots globālais iestatījums.
+> Piemēram, 55 °C robeža un 3 °C nobīde izraisa izslēgšanu pie 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Izpētiet ziņotās paritātes kļūdas atlasītajā diapazonā. Pēc iemesla no
 :parity_tuning_plus_logging_plug:
 > **Pamata** ziņo par darbībām un kļūdām. **Atkļūdošana** pievieno iekšējos lēmumus. **Pārbaude** pievieno detalizētu diagnostiku un var ģenerēt bieži ziņojumus.
 >
-> Sistēmas žurnāls tiek glabāts RAM. Testēšana var arī ierakstīt zibatmiņas žurnālu spraudņa direktorijā. Plus pagriež šo žurnālu ar ātrumu 4 MiB un saglabā vienu iepriekšējo žurnālu. Izmantojiet zibatmiņas reģistrēšanu tikai diagnostikas apkopošanas laikā.
+> Jaunās instalācijas un noklusējuma iestatījumi izmanto sistēmas žurnālu. Jūs varat izvēlēties galamērķi jebkurā reģistrēšanas līmenī. Atjauninājumi saglabā jūsu saglabāto izvēli. Izmantojiet zibatmiņas reģistrēšanu tikai diagnostikai. Spraudnis pagriež zibatmiņas žurnālu ar ātrumu 4 MiB un saglabā vienu iepriekšējo kopiju.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Izpētiet ziņotās paritātes kļūdas atlasītajā diapazonā. Pēc iemesla no
 :end
 
 :parity_tuning_plus_notify_plug:
-> Šī opcija ir svarīga tikai tad, ja esat iespējojis opciju Iestatījumi-> Sistēmas paziņojumi (ļoti ieteicams).
->
-> Iestatot šo opciju uz<strong>Jā</strong>nozīmē, ka jums tiks nosūtīts paziņojums katru reizi, kad spraudnis aptur vai atsāk pieaugumu masīva darbības laikā.
->
->Ja nevēlaties saņemt šādus paziņojumus, atstājiet šo opciju uz **Nē**.
->
->Paziņojumi, kas tiek uzskatīti par tikai informatīviem, tiek nosūtīti kā **Normāla** (zaļa) kategorijas ziņojums uz mērķiem, kas norādīti sadaļā *<a href="Settings/Notifications">Iestatījumi-> Paziņojumu iestatījumi</a>*, lai gan svarīgākos gadījumos tiks izmantoti **Brīdinājums** (oranžs) vai *Kļūda** (sarkans) veida paziņojumi.
+> Iespējot paziņojumus par pauzēm un atsākumiem ieplānoto palielinājumu laikā. Konfigurējiet piegādi sadaļā <a href="/Settings/Notifications">Paziņojumu iestatījumi</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Izpētiet ziņotās paritātes kļūdas atlasītajā diapazonā. Pēc iemesla no
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Ja iestatīts uz **Jā**, automātiski sāciet kārtīgu servera izslēgšanu, ja kāds disks masīvā vai baseinos sasniedz noteikto temperatūras slieksni.
-> Temperatūras tiek pārbaudītas, salīdzinot ar sliekšņiem, kas iestatīti diska **Kritiskās** temperatūras līmeņos. Ja atsevišķam diskdzinim ir definēta kritiskā temperatūra (tai var piekļūt, cilnē Galvenā noklikšķinot uz diskdziņa), tad šī ir izmantotā vērtība. Ja ne globālais iestatījums (*<a href="Settings/DisplaySettings">Iestatījumi-> Displeja iestatījumi</a>) tiks izmantots.
+> Iespējot automātisku servera izslēgšanu, kad masīva vai pūla disks sasniedz kritisko temperatūru, atskaitot konfigurēto nobīdi. Pārbaudiet atsevišķu disku ierobežojumus un globālos noklusējuma iestatījumus <a href="/Settings/DisplaySettings">Displeja iestatījumi</a>.
 >
->Šī opcija ir paredzēta, lai aktivizētu, ja kāda iemesla dēļ sistēmas dzesēšanas sistēma ir nepietiekama vai tā ir kaut kādā veidā sabojājusies. Ideja ir tāda, ka vēlaties veikt kārtīgu izslēgšanu, pirms diski tiek sabojāti pārkaršanas dēļ. Izslēgšanās, kas tiek aktivizēta, ir funkcionāli tāda pati kā gadījumā, ja tiek nospiesta izslēgšanas poga galvenajā lapā.UnraidGUI. Ja paziņojumi ir iespējoti, jums tiek nosūtīts paziņojums, lai norādītu, ka tas ir noticis.
+> Spraudnis nosūta brīdinājumu pirms izslēgšanas un vēlreiz pārbauda temperatūru un iestatījumu pēc 30 sekundēm. Kad masīvs tiek startēts nākamreiz, spraudnis reģistrē iepriekšējo termisko izslēgšanu.
 >
->Kad serveris pēc šādas izslēgšanas tiek palaists atkārtoti, tad, kad masīvs tiks palaists, jūs saņemsit paziņojumu, ka notikusi ar temperatūru saistīta izslēgšana, ja nezināt iemeslu.
->
->**UZMANĪBU!** Ja masīvs tiek apturēts, kamēr masīva darbība ir nepilnīga, tad noklusējuma vērtībaUnraiduzvedība ir tāda, ka līdzšinējais progress tiek zaudēts un to var atsākt tikai no sākuma.
->
->Ja šajā spraudnī esat iespējojis restartēšanas opciju *un* izslēgšana ir kārtīga izslēgšana), tad tiks mēģināts restartēt masīva darbību no punkta, kurā tā bija sasniegusi iepriekš.
+> **Uzmanību**
+> Pārtraukta darbība var zaudēt progresu. Ja ir iespējota restartēšana, spraudnis pēc tīras izslēgšanas mēģina restartēt atbilstošās darbības.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Šīs opcijas iestatīšana uz **Jā** nozīmē, ka jums tiks nosūtīts paziņojums katru reizi, kad spraudnis aptur vai atsāk masīva darbību diskdziņu temperatūras dēļ.<br>Ja nevēlaties saņemt šādus paziņojumus, atstājiet šo opciju uz **Nē**. Paziņojums tiek nosūtīts kā **Paziņojuma** kategorijas ziņojums uz mērķi(-iem), kas norādīts(-i) sadaļā *<a href="Settings/Notifications">Iestatījumi-> Paziņojumu iestatījumi</a>*.
+> Šīs opcijas iestatīšana uz **Jā** nozīmē, ka jums tiks nosūtīts paziņojums katru reizi, kad spraudnis aptur vai atsāk masīva darbību diskdziņu temperatūras dēļ.<br>Ja nevēlaties saņemt šādus paziņojumus, atstājiet šo opciju uz **Nē**. Paziņojums tiek nosūtīts kā **Paziņojuma** kategorijas ziņojums uz mērķi(-iem), kas norādīts(-i) sadaļā *<a href="/Settings/Notifications">Iestatījumi-> Paziņojumu iestatījumi</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

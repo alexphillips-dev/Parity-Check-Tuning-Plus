@@ -5,9 +5,7 @@ require_once __DIR__ . '/parity.check.tuning.plus.helpers.php';
 header('Cache-Control: no-store');
 header('Content-Type: application/json; charset=utf-8');
 $id = $_GET['requestId'] ?? '';
-$receipt = json_decode((string)@file_get_contents('/var/run/parity.check.tuning.plus.assistant-request'), true);
-$status = is_string($id) && preg_match('/^[a-f0-9]{32}$/D', $id) && ($receipt['id'] ?? null) === $id
-    ? ($receipt['status'] ?? null) : null;
+$status = pctAssistantRequestIdValid($id) ? (pctAssistantReceipts()[$id]['status'] ?? null) : null;
 $range = pctPartialState();
 $state = 'idle';
 $details = null;

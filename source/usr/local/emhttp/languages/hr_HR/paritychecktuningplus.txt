@@ -25,7 +25,7 @@ All sizes=Sve veličine
 Analyze results from an array operation=Analizirajte rezultate operacije polja
 Another array operation is running=U tijeku je još jedna operacija niza
 Appears to be a %s array operation=Čini se da je a%1$srad niza
-Apply=primijeniti
+Apply=Primijeni
 Approximate estimate from same-size Unraid checks Correction mode unknown=Približna procjena iz iste veličine Unraid provjere. Način ispravljanja nepoznat.
 Array coverage=Pokrivenost niza
 Array has just been started=Niz je upravo pokrenut
@@ -63,6 +63,7 @@ Basic=Osnovno
 Before you can set this option to Yes you must first have enabled system notifications=Prije nego što ovu opciju možete postaviti na Da, prvo morate omogućiti obavijesti sustava.
 Block size=Veličina bloka
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Blokovi predstavljaju logičke sektore od 512 bajtova. Mapa ne može odrediti stanje diska.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Oba pomaka moraju biti ispod najniže omogućene granice upozorenja diska polja (%1$s °C).
 Byte offset=Byte offset
 Cancel=Odustani
 Cancel a running parity check=Otkažite tekuću provjeru pariteta
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Provjerite pauzu Unraid prije
 Check the report options, alias and HTTPS address=Provjerite opcije izvješća, alias i HTTPS adresu.
 Check the server, port, email addresses and login details=Provjerite poslužitelj, priključak, adrese e-pošte i podatke za prijavu.
 Checkable capacity=Kapacitet koji se može provjeriti
-Checks used=Korišteni čekovi
+Checks used=Korištene provjere
 Choose sectors or percentages=Odaberite sektore ili postotke
 Choose whether to write corrections=Odaberite hoćete li pisati ispravke
 Clear Assistant history=Brisanje povijesti Asistenta
@@ -97,7 +98,7 @@ Connection security=Sigurnost veze
 Copied=Kopirano
 Copy sector=Kopiraj sektor
 Corrected=Ispravljeno
-Correcting=Ispravljajući
+Correcting=S ispravcima
 Correction mode=Način ispravljanja
 Current restrictions=Trenutna ograničenja
 Custom=Custom
@@ -108,7 +109,7 @@ Data drives=Podatkovni pogoni
 Data-Rebuild=Obnova podataka
 Date=Datum
 Debug=Debug
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Način otklanjanja pogrešaka namijenjen je da korisnicima pruži dojam kada je dodatak aktivan. Način otklanjanja pogrešaka može generirati česte dodatne unose dnevnika u syslog datoteci, stoga ne ostavljajte aktivni način otklanjanja pogrešaka ako vas ove informacije ne zanimaju.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Način otklanjanja pogrešaka bilježi dodatne odluke u odabrano odredište dnevnika. Povratak na Osnovno nakon rješavanja problema.
 Defaults=Zadane postavke
 Delete all saved Assistant results=Izbrisati sve spremljene rezultate Asistenta?
 Delete result=Brisanje rezultata
@@ -239,7 +240,7 @@ Next=Dalje
 Next eligible window=Sljedeći prozor koji ispunjava uvjete
 Next reported sector=Sljedeći prijavljeni sektor
 Next scheduled window=Sljedeći zakazani prozor
-No.=br
+No.=Ne
 No Parity disk present=Nema paritetnog diska
 No action outstanding=Nema radnji na čekanju
 No action specified=Nije navedena radnja
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=Nema pariteta, pa nema automatsk
 No restart information present=Nema informacija o ponovnom pokretanju
 No saved Assistant checks=Nema spremljenih provjera Pomoćnika
 No upcoming schedule edges=Nema nadolazećih rubova rasporeda
-Non-Correcting=Neispravljajuće
+Non-Correcting=Bez ispravaka
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Provjera koja ne ispravlja. Pregledajte zdravlje diska i povijest pariteta prije nego što se odlučite za ispravnu provjeru.
 Not allowed as %s already running=Nije dopušteno kao%1$sveć trči
 Not automatic check %s=Nije automatska provjera (%1$s)
@@ -395,7 +396,7 @@ Restart requested - but appears to not be happening=Zatraženo je ponovno pokret
 Restart will not be attempted=Neće se pokušati ponovno pokrenuti
 Restarted but prior pause could not be restored=Ponovno pokrenuto, ali prethodna pauza nije se mogla vratiti
 Resume=Nastavi
-Resume %s=Nastavi%1$s
+Resume %s=Nastavi %1$s
 Resume a paused array operation=Nastavak pauzirane operacije polja
 Resume an array operation at=Nastavak operacije niza na
 Resume array operations on next array start=Nastavi s operacijama niza pri sljedećem pokretanju niza
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Pokrenite provjeru pariteta s zakaz
 Start a partial parity check=Pokrenite djelomičnu provjeru pariteta
 Start alignment=Poravnanje početnog sektora
 Start confirmed=Početak potvrđen
-Start correcting check=Počnite ispravljati ček
+Start correcting check=Pokreni provjeru pariteta s ispravcima
 Start date=Datum početka
 Start partial check=Pokrenite djelomičnu provjeru
 Start point for check=Početna točka za provjeru
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Temperatura pauzirati i nastaviti?
 Temperature summary=Sažetak temperature
 Test report=Izvješće o ispitivanju
 Testing=Testiranje
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Način testiranja obično koristi samo autor dodatka ili prilikom prikupljanja dokaza o sumnji na grešku u dodatku. Način testiranja je vrlo opširan i generira mnogo dodatnih unosa u dnevnik tako da ne želite da bude omogućen osim ako je stvarno neophodan.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Način testiranja proizvodi detaljne, česte unose u dnevnik. Koristite ga samo dok istražujete problem.
 The Pause and Resume times cannot be identical=Vremena pauze i nastavka ne mogu biti identična.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Vremena Pause i Resume dala bi duljinu povećanja od više od 12 sati, što je neuobičajeno.  Jeste li sigurni da je ovo pravi način?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Vrijednost Nastavi mora biti veća od one Pauze kako bi Pauza i Nastavak povezani s toplinom ispravno radili jer se obje oduzimaju od vrijednosti upozorenja o temperaturi diska prilikom izračuna željene temperature
@@ -564,7 +565,7 @@ Weekly=Tjedni
 What does a parity error mean=Što znači pogreška pariteta?
 Write Corrections to Parity=Napišite ispravke pariteta
 Write current settings to syslog=Zapišite trenutne postavke u syslog
-Yes.=da
+Yes.=Da
 Your saved selection matches the old 100-sector default=Vaš spremljeni odabir odgovara starim zadanim postavkama od 100 sektora.
 Zoom in=Povećaj
 Zoom out=Smanji
@@ -615,17 +616,7 @@ Istražite prijavljene pogreške pariteta u odabranom rasponu. Nakon rješavanja
 :end
 
 :parity_tuning_plus_background_plug:
-> Ova je opcija relevantna samo ako ste omogućili opciju Postavke->Obavijesti sustava (preporučljivo).
->
-> Postavljanje ove opcije na<strong>da</strong>znači da ćete dobiti obavijest svakih
-> vrijeme pokretanja ili dovršetka pozadinskog zadatka kao što je Appdata Backup ili pokretač. Ako ova opcija
-> postavljeno tada se obavijest šalje kad god ove operacije počnu ili zaustave dok niz
-> radnja je aktivna čak i ako niste postavili radnju na pauzu ili nastavak dok
-> takvi se zadaci izvode. To može biti od pomoći da vidite kada je izvedba niza
-> operacija će vjerojatno loše komunicirati s pozadinskim zadatkom u smislu izvedbe.
->
->Ako radije ne biste primali takve obavijesti, ostavite ovu opciju postavljenu na **Ne**.
->Obavijest se šalje kao poruka kategorije **Obavijest** cilj(ima) navedenim pod *<a href="Settings/Notifications">Postavke->Postavke obavijesti</a>*.
+> Obavijesti me kada pozadinski zadatak započne ili završi tijekom operacije niza, čak i ako je automatsko pauziranje onemogućeno. Konfigurirajte isporuku pod <a href="/Settings/Notifications">Postavke obavijesti</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Istražite prijavljene pogreške pariteta u odabranom rasponu. Nakon rješavanja
 :end
 
 :parity_tuning_plus_critical_plug:
-> Ova vrijednost pokazuje koliko je blizu vrijednosti postavljenoj za kritični temperaturni prag diska dopušteno doseći temperaturu prije nego što se pokrene gašenje poslužitelja.
-> Možda ćete htjeti malu pozitivnu vrijednost za pokretanje pauze prijeUnraidstiže vam poslati obavijest da je dosegnut temperaturni kritični prag za disk.
+> Oduzmite ovaj pomak od kritične temperature svakog pogona kako biste odredili kada isključiti poslužitelj. Pozitivan pomak ranije pokreće gašenje. Pogon s onemogućenim kritičnim ograničenjem je isključen.
 >
->Ako je eksplicitni prag definiran za pojedinačni pogon, tada je to korištena vrijednost.  Ako nije, koristit će se globalna postavka.
+> Na primjer, ograničenje od 55 °C i pomak od 3 °C aktiviraju isključivanje na 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Istražite prijavljene pogreške pariteta u odabranom rasponu. Nakon rješavanja
 :parity_tuning_plus_logging_plug:
 > **Osnovno** izvješćuje o operacijama i pogreškama. **Debug** dodaje interne odluke. **Testiranje** dodaje detaljnu dijagnostiku i može generirati česte poruke.
 >
-> Dnevnik sustava čuva se u RAM-u. Testiranje također može napisati flash zapisnik u direktoriju dodataka. Plus rotira taj dnevnik na 4 MiB i zadržava jedan prethodni zapisnik. Koristite flash zapis samo tijekom prikupljanja dijagnostike.
+> Nove instalacije i zadane postavke koriste zapisnik sustava. Možete odabrati odredište na bilo kojoj razini zapisivanja. Ažuriranja čuvaju vaš spremljeni izbor. Koristite flash zapis samo za dijagnostiku. Dodatak rotira flash zapis na 4 MiB i čuva jednu prethodnu kopiju.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Istražite prijavljene pogreške pariteta u odabranom rasponu. Nakon rješavanja
 :end
 
 :parity_tuning_plus_notify_plug:
-> Ova je opcija relevantna samo ako ste omogućili opciju Postavke->Obavijesti sustava (preporučljivo).
->
-> Postavljanje ove opcije na<strong>da</strong>znači da ćete dobiti obavijest svaki put kada dodatak pauzira ili nastavi inkrement tijekom operacije niza.
->
->Ako radije ne biste primali takve obavijesti, ostavite ovu opciju postavljenu na **Ne**.
->
->Obavijesti za koje se smatra da su samo informativne šalju se kao poruka kategorije **Normalno** (zeleno) ciljevima navedenim pod *<a href="Settings/Notifications">Postavke->Postavke obavijesti</a>*, iako će oni važniji koristiti obavijesti tipa **Upozorenje** (narančasto) ili *Pogreška** (crveno) gdje se to čini prikladnim.
+> Omogućite obavijesti za pauze i nastavke tijekom zakazanih inkremenata. Konfigurirajte isporuku pod <a href="/Settings/Notifications">Postavke obavijesti</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Istražite prijavljene pogreške pariteta u odabranom rasponu. Nakon rješavanja
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Ako je postavljeno na **Da** tada se automatski pokreće uredno gašenje poslužitelja ako bilo koji disk u nizu ili skupovima dosegne definirani temperaturni prag.
-> Temperature se uspoređuju s pragovima postavljenim za **Kritične** razine temperature diska. Ako je za pojedinačni pogon definirana kritična temperatura (kojoj se pristupa klikom na pogon u kartici Glavni), tada se koristi ova vrijednost. Ako nije globalna postavka (*<a href="Settings/DisplaySettings">Postavke->Postavke zaslona</a>) koristit će se.
+> Omogućite automatsko isključivanje poslužitelja kada pogon polja ili skupa dosegne kritičnu temperaturu minus konfigurirani pomak. Provjerite pojedinačna ograničenja pogona i globalne zadane postavke ispod <a href="/Settings/DisplaySettings">Postavke zaslona</a>.
 >
->Ova je opcija namijenjena za pokretanje ako iz nekog razloga sustav hlađenja sustava nije dovoljan ili ako je na neki način pokvaren. Ideja je da želite izvesti uredno gašenje prije nego što se diskovi oštete zbog pregrijavanja. Isključivanje koje se pokreće funkcionalno je isto kao i u slučaju pritiska na gumb Isključi na glavnoj straniciUnraidGUI. Ako su obavijesti omogućene, šalje vam se jedna koja označava da se to dogodilo.
+> Dodatak šalje upozorenje prije gašenja i ponovno provjerava temperature i postavke nakon 30 sekundi. Kada se niz sljedeći put pokrene, dodatak bilježi prethodno termalno isključivanje.
 >
->Kada se poslužitelj ponovno pokrene nakon takvog isključivanja, tada kada se niz pokrene, dobit ćete obavijest da je došlo do isključivanja povezanog s temperaturom u slučaju da niste bili svjesni razloga.
->
->**OPREZ:** Ako je niz zaustavljen dok operacija niza nije dovršena, onda je zadana vrijednostUnraidponašanje je da je dosadašnji napredak izgubljen i može se samo ponovno pokrenuti iz početka.
->
->Ako ste omogućili opciju ponovnog pokretanja u ovom dodatku *i* isključivanje je uredno) tada će se pokušati ponovno pokrenuti rad niza od točke do koje je prethodno došlo.
+> **Oprez**
+> Prekinuta operacija može izgubiti napredak. Ako je ponovno pokretanje omogućeno, dodatak pokušava ponovno pokrenuti prihvatljive operacije nakon potpunog isključivanja.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Postavljanje ove opcije na **Da** znači da ćete dobiti obavijest svaki put kada dodatak pauzira ili nastavi rad niza zbog temperature vaših pogona.<br>Ako radije ne biste primali takve obavijesti, ostavite ovu opciju postavljenu na **Ne**. Obavijest se šalje kao poruka kategorije **Obavijest** cilj(ima) navedenim pod *<a href="Settings/Notifications">Postavke->Postavke obavijesti</a>*.
+> Postavljanje ove opcije na **Da** znači da ćete dobiti obavijest svaki put kada dodatak pauzira ili nastavi rad niza zbog temperature vaših pogona.<br>Ako radije ne biste primali takve obavijesti, ostavite ovu opciju postavljenu na **Ne**. Obavijest se šalje kao poruka kategorije **Obavijest** cilj(ima) navedenim pod *<a href="/Settings/Notifications">Postavke->Postavke obavijesti</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

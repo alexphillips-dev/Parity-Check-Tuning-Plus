@@ -1,4 +1,5 @@
 """Assistant request, one-time correction and result contracts in an isolated host."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import shutil
@@ -21,11 +22,260 @@ class AssistantSafety(unittest.TestCase):
         self.receipt = a.root/'var/run/parity.check.tuning.plus.assistant-request'
         self.request = {'parityProblemPlusType': 'sector', 'parityProblemPlusStartSector': '83',
                         'parityProblemPlusEndSector': '400', 'parityProblemPlusCorrect': '1',
-                        'expectedSectors': 2000, 'requestId': 'ab01' * 8}
+                        'expectedSectors': 2000}
+        self.sequence = 0
+        self.endpoint = a.host.plugin/'parity.check.tuning.plus.assistant.status.php'
+        self.status_source = self.endpoint.read_text().replace('__DIR__', json.dumps(str(self.endpoint.parent)))
 
     def submit(self, status=0, **overrides):
-        request = dict(self.request, **overrides)
+        self.sequence += 1
+        request = dict(self.request, requestId=f'{self.sequence:032x}')
+        request.update(overrides)
         self.a.host.command('partial', expected_status=status, arguments=(json.dumps(request),))
+        return request['requestId']
+
+    def poll(self, key):
+        self.endpoint.write_text(self.status_source.replace('<?php','<?php $_GET["requestId"]='+json.dumps(key)+';',1))
+        return json.loads(self.a.render(self.endpoint.name))['status']
+
+    def test_reverse_polling_and_duplicate_ids_never_repeat_a_start(self):
+        a = self.a
+        first = self.submit()
+        second = self.submit(1)
+        before = self.receipt.read_bytes()
+        self.assertEqual([self.poll(second), self.poll(first)], [1, 0])
+        self.assertEqual(self.receipt.read_bytes(), before)
+        a.native_state(mdResyncPos=200)
+        a.host.command('monitor')
+        self.assertFalse(a.marker('partial').exists())
+        for key in (first, second):
+            self.submit(1, requestId=key)
+        self.submit(1, requestId=first, parityProblemPlusEndSector='600')
+        self.assertEqual(self.receipt.read_bytes(), before)
+        self.assertEqual((a.root/'mdcmd-calls').read_text(), 'check correct 80\nnocheck\n')
+
+    def test_concurrent_rejections_preserve_all_receipts(self):
+        self.a.native_state(mdState='STOPPED')
+        keys = [f'{i:032x}' for i in range(8)]
+        def reject(key):
+            payload = json.dumps(dict(self.request, requestId=key))
+            self.a.host.command('partial', expected_status=1, arguments=(payload,))
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(reject, keys))
+        self.assertEqual([self.poll(key) for key in keys], [1]*len(keys))
+        self.assertFalse((self.a.root/'mdcmd-calls').exists())
+
+    def test_pending_or_unwritable_receipt_prevents_start(self):
+        self.receipt.mkdir()
+        self.submit(1)
+        self.receipt.rmdir()
+        key = 'a'*32
+        self.receipt.write_text(json.dumps({key:dict(at=int(time.time()),status=None)}))
+        self.submit(1, requestId=key)
+        self.assertIsNone(self.poll(key))
+        self.assertFalse((self.a.root/'mdcmd-calls').exists())
+        self.assertFalse(self.a.marker('partial').exists())
+
+    def test_failed_result_write_preserves_reservation_and_stop(self):
+        a = self.a
+        helpers = a.host.plugin/'parity.check.tuning.plus.helpers.php'
+        signature = 'function pctAtomicStateWrite($path, $text) {'
+        helpers.write_text(helpers.read_text().replace(signature, signature + '''
+            if ($path === PCT_ASSISTANT_RECEIPTS && strpos($text, '"status":0') !== false) return false;
+        '''))
+        key = self.submit()
+        self.assertIsNone(self.poll(key))
+        a.native_state(mdResyncPos=200)
+        a.host.command('monitor')
+        self.submit(1, requestId=key)
+        self.assertEqual((a.root/'mdcmd-calls').read_text(), 'check correct 80\nnocheck\n')
+
+    def test_receipts_are_bounded_expire_and_ignore_damaged_data(self):
+        self.a.native_state(mdState='STOPPED')
+        now = int(time.time())
+        first, second = 'a'*32, 'b'*32
+        self.receipt.write_text(json.dumps(dict(id=first,status=0)))
+        self.submit(1, requestId=second)
+        self.assertEqual([self.poll(first), self.poll(second)], [0, 1])
+        self.receipt.write_text(json.dumps(dict(id=first,status=0)))
+        os.utime(self.receipt,(now-301,now-301))
+        self.assertIsNone(self.poll(first))
+        for data in ('{', '0', '[]', '{"id":[],"status":0}', ' '*16385):
+            self.receipt.write_text(data)
+            self.assertIsNone(self.poll(first))
+        self.submit(1, requestId=first)
+        record = json.loads(self.receipt.read_text())[first]
+        for invalid in (dict(at=now-301), dict(at=now+300), dict(status=True), dict(status=2), dict(status='0')):
+            self.receipt.write_text(json.dumps({first:dict(record, **invalid), second:record}))
+            self.assertIsNone(self.poll(first))
+            self.assertEqual(self.poll(second), 1)
+        keys = [f'{i:032x}' for i in range(64)]
+        rows = dict.fromkeys(keys, record)
+        rows[first] = dict(record, at=now-301)
+        rows['not-an-id'] = record
+        self.receipt.write_text(json.dumps(rows))
+        self.submit(1, requestId=second)
+        self.assertEqual(list(json.loads(self.receipt.read_text())), keys[1:]+[second])
+        self.assertEqual([self.poll(keys[0]), self.poll(keys[1]), self.poll(second)], [None, 1, 1])
+
+    def test_decimal_percentages_preserve_exact_correcting_offsets(self):
+        a = self.a
+        for size, start, end, expected, target in (
+                (1000, '2.8', '3.6', 56, 72),
+                (9766350000, '8.2', '100', 1601681400, 19532700000)):
+            with self.subTest(size=size):
+                a.native_state(mdResyncSize=size)
+                self.submit(expectedSectors=size*2, parityProblemPlusType='percent',
+                            parityProblemPlusStartPercent=start, parityProblemPlusEndPercent=end)
+                state = json.loads(a.marker('partial').read_text())
+                self.assertEqual((state['requestedStart'], state['startSector'], state['endSector']),
+                                 (expected, expected, target))
+                self.assertEqual((a.root/'mdcmd-calls').read_text().splitlines()[-1], f'check correct {expected}')
+                a.native_state(mdResync=0, mdResyncPos=0, sbSynced2=state['kernelStart']+10, sbSyncExit=-4)
+                a.host.command('monitor')
+
+    def test_membership_must_remain_valid_through_dispatch(self):
+        a = self.a
+        disks = a.root/'var/local/emhttp/disks.ini'
+        one = disks.read_text()
+        two = one + one.replace('parity', 'parity2').replace('fixture-disk', 'fixture-second')
+        callback = a.root/'usr/local/sbin/update_cron'
+        callback.write_text(callback.read_text() + 'cp "$PCT_PLUS_FIXTURE/next" "$PCT_PLUS_FIXTURE/var/local/emhttp/disks.ini"\n')
+        for old, new in ((one, ''), (one, one.replace('DISK_OK','DISK_NP_DSBL')),
+                         (one, one.replace('fixture-disk','replacement')), (two, one),
+                         (one, two), (two, two.replace('DISK_OK','DISK_DSBL'))):
+            disks.write_text(old)
+            (a.root/'next').write_text(new)
+            self.submit(1)
+            self.assertFalse(a.marker('partial').exists())
+            self.assertFalse((a.root/'mdcmd-calls').exists())
+        disks.unlink()
+        disks.mkdir()
+        self.submit(1)
+        self.assertFalse((a.root/'mdcmd-calls').exists())
+        disks.rmdir()
+        disks.write_text(two)
+        (a.root/'next').write_text(two.replace('temp="30"', 'temp="31"'))
+        self.submit()
+        self.assertEqual((a.root/'mdcmd-calls').read_text(), 'check correct 80\n')
+
+    def test_same_second_terminal_needs_owned_accepted_bound_stop(self):
+        a = self.a
+        native = a.root/'usr/local/sbin/mdcmd'
+        native.write_text(native.read_text().replace("str(max(int(state['sbSynced'])+600,int(state['sbSynced2'])+1))",
+                                                    "state['sbSynced']"))
+        self.submit()
+        a.native_state(mdResync=0, mdResyncPos=0, sbSynced2=1793700000, sbSyncExit=-4)
+        a.host.command('monitor')
+        self.assertTrue(a.marker('partial').exists())
+        self.assertFalse(a.marker('partial-result').exists())
+        a.native_state(mdResync=1, mdResyncPos=220, sbSynced2=0, sbSyncExit=0)
+        a.host.command('monitor')
+        self.assertFalse(a.marker('partial').exists())
+        row = json.loads(a.marker('partial-result').read_text())
+        self.assertEqual((row['outcome'], row['stopConfirmed'], row['lastSector']), ('finished', True, 440))
+        self.assertIsNone(row['duration'])
+        self.assertFalse(a.host.history_rows())
+
+    def test_uncertain_partial_cannot_cancel_or_become_full_completion(self):
+        a = self.a
+        a.enable_history_scaling()
+        a.configure({'parityTuningPlusShutdown':'1'})
+        native = a.root/'usr/local/sbin/mdcmd'
+        command = native.read_text()
+        for case in ('truncated', 'missing', 'no receipt'):
+            with self.subTest(case=case):
+                if case == 'no receipt':
+                    native.write_text(command.replace("print(var.read_text(), end='')", "pass"))
+                    self.submit(1)
+                else:
+                    self.submit()
+                    if case == 'truncated':
+                        a.marker('partial').write_text('{')
+                    else:
+                        a.marker('partial').unlink()
+                a.native_state(mdResyncPos=250)
+                a.host.command('monitor')
+                self.assertFalse(a.marker('partial').exists())
+                guard = a.marker('partial-uncertain')
+                self.assertTrue(guard.exists())
+                start = json.loads(guard.read_text())['start']
+                if case != 'no receipt':
+                    self.assertIn('PARTIAL|', a.marker('progress').read_text())
+                    guard.unlink()  # Losing the secondary marker must still respect the journal.
+                a.host.command('monitor')
+                self.assertFalse(a.marker('shutdown').exists())
+                self.assertNotIn('nocheck', (a.root/'mdcmd-calls').read_text())
+                a.native_state(mdResync=0, mdResyncPos=0, mdResyncAction='', mdResyncCorr=0,
+                               sbSynced2=start+60, sbSyncExit=0)
+                a.host.command('monitor')
+                a.host.command('analyze')
+                self.assertFalse(guard.exists())
+                self.assertFalse(a.marker('progress').exists())
+                self.assertFalse(a.marker('partial-result').exists())
+                self.assertFalse(a.host.history_rows())
+                self.assertFalse((a.root/'shutdown-calls').exists())
+                self.assertIn('Automatic stop unconfirmed', a.marker('log').read_text())
+
+    def test_partial_resume_missed_between_monitors_vetoes_full_completion(self):
+        a = self.a
+        a.enable_history_scaling()
+        a.configure({'parityTuningPlusShutdown':'1'})
+        for lost in (None, 'partial', 'progress'):
+            with self.subTest(lost=lost):
+                self.submit()
+                start = json.loads(a.marker('partial').read_text())['kernelStart']
+                if lost:
+                    a.marker(lost).unlink()
+                # Neither the callback nor a scheduled sample recorded the pause.
+                a.native_state(mdResyncPos=90, mdResync=0, sbSynced2=start+60)
+                a.native_state(mdResyncPos=220, mdResync=1, sbSynced=start+100, sbSynced2=0)
+                a.host.command('monitor')
+                a.host.command('monitor')
+                self.assertTrue(a.marker('partial-uncertain').exists())
+                self.assertFalse(a.marker('shutdown').exists())
+                self.assertNotIn('nocheck', (a.root/'mdcmd-calls').read_text())
+                a.native_state(mdResyncPos=0, mdResync=0, sbSynced2=start+700, sbSyncExit=0,
+                               mdResyncAction='', mdResyncCorr=0)
+                a.host.command('monitor')
+                a.host.command('analyze')
+                self.assertFalse(a.marker('partial-uncertain').exists())
+                self.assertFalse(a.marker('progress').exists())
+                self.assertFalse(a.host.history_rows())
+                self.assertFalse((a.root/'shutdown-calls').exists())
+                overlay = json.loads(a.marker('history.overlay').read_text())
+                self.assertTrue(overlay[f'partial:{start+700}|check P']['partial'])
+
+    def test_verified_main_replacement_respects_exact_partial_journal(self):
+        a = self.a
+        self.submit()
+        journal = a.marker('progress')
+        initial = journal.read_bytes()
+        a.marker('partial').unlink()
+        a.command_hook('mdcmd', 'emhttpd', 'check', 'correct', previous=0)
+        self.assertEqual(journal.read_bytes(), initial)
+        self.assertFalse(a.marker('manual').exists())
+        a.native_state(mdResyncPos=250, sbSynced=1793700200)
+        a.command_hook('mdcmd', 'emhttpd', 'check', 'correct', previous=1793700000)
+        a.host.command('monitor')
+        self.assertEqual(a.marker('progress.save').read_bytes(), initial)
+        self.assertIn('MANUAL|', journal.read_text())
+        self.assertFalse(a.marker('partial-uncertain').exists())
+
+    def test_only_verified_new_dispatch_supersedes_guard(self):
+        a = self.a
+        self.submit()
+        a.marker('partial').write_text('{')
+        a.host.command('monitor')
+        a.native_state(mdResyncPos=250, sbSynced=1793700200)
+        a.host.command('monitor')
+        self.assertTrue(a.marker('partial-uncertain').exists())
+        self.assertIn('PARTIAL|', a.marker('progress').read_text())
+        a.command_hook('mdcmd', 'crond', 'check', 'correct', previous=1793700000)
+        self.assertFalse(a.marker('partial-uncertain').exists())
+        self.assertIn('PARTIAL|', a.marker('progress.save').read_text())
+        self.assertIn('SCHEDULED|', a.marker('progress').read_text())
+        self.assertEqual((a.root/'mdcmd-calls').read_text(), 'check correct 80\n')
 
     def enable_watcher(self):
         # Only the owned symlink enables the detached observer. Replace its target
@@ -167,10 +417,10 @@ class AssistantSafety(unittest.TestCase):
         a.native_state(mdState='STARTED')
         native = a.root/'usr/local/sbin/mdcmd'
         native.write_text('#!/bin/sh\nexit 1\n')
-        self.submit(1)
+        key = self.submit(1)
         self.assertEqual(a.host.cfg.read_bytes(), before)
         self.assertFalse(a.marker('partial').exists())
-        self.assertEqual(json.loads(self.receipt.read_text()), {'id': self.request['requestId'], 'status': 1})
+        self.assertEqual(self.poll(key), 1)
 
     def test_array_stopping_blocks_correcting_start_while_still_started(self):
         a = self.a
@@ -210,21 +460,22 @@ class AssistantSafety(unittest.TestCase):
         a = self.a
         before = a.host.cfg.read_bytes()
         for capacity in (1000, None, [], True, '02000', '2000\n'):
-            self.submit(1, expectedSectors=capacity)
+            key = self.submit(1, expectedSectors=capacity)
             self.assertEqual(a.host.cfg.read_bytes(), before)
             self.assertFalse((a.root/'mdcmd-calls').exists())
-        self.assertEqual(json.loads(self.receipt.read_text())['status'], 1)
+        self.assertEqual(self.poll(key), 1)
         self.receipt.unlink()
         for invalid in (None, [], 'f' * 31, 'F' * 32, 'f' * 32 + '\n'):
-            self.submit(1, expectedSectors=999, requestId=invalid)
+            self.submit(1, requestId=invalid)
             self.assertFalse(self.receipt.exists())
+            self.assertFalse((a.root/'mdcmd-calls').exists())
 
     def test_correction_is_one_time_and_an_active_range_is_immutable(self):
         a = self.a
-        self.submit(expectedSectors='2000')
+        key = self.submit(expectedSectors='2000')
         self.assertIn('parityProblemPlusCorrect="0"', a.host.cfg.read_text())
         self.assertIn('parityProblemPlusStartSector="83"', a.host.cfg.read_text())
-        self.assertEqual(json.loads(self.receipt.read_text()), {'id': self.request['requestId'], 'status': 0})
+        self.assertEqual(self.poll(key), 0)
         self.assertNotIn('requestId', a.host.cfg.read_text())
         saved = a.host.cfg.read_bytes()
         state = a.marker('partial').read_bytes()
@@ -245,9 +496,9 @@ class AssistantSafety(unittest.TestCase):
         original = native.read_text()
         native.write_text(original.replace("var.write_text(''.join", "receipt = (''.join").replace(
             "print(var.read_text(), end='')", "print(receipt, end='')"))
-        self.submit(3)
+        key = self.submit(3)
         self.assertEqual(a.host.cfg.read_bytes(), before)
-        self.assertEqual(json.loads(self.receipt.read_text())['status'], 3)
+        self.assertEqual(self.poll(key), 3)
         a.native_state(mdResync=1, mdResyncPos=42, mdResyncAction='check P', mdResyncCorr=1)
         a.host.command('monitor')
         self.assertIn('parityProblemPlusStartSector="83"', a.host.cfg.read_text())

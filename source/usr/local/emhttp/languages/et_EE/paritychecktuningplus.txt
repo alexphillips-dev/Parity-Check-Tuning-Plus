@@ -63,6 +63,7 @@ Basic=Põhiline
 Before you can set this option to Yes you must first have enabled system notifications=Enne kui saate määrata selle suvandi väärtusele Jah, peate esmalt lubama süsteemiteatised.
 Block size=Ploki suurus
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Plokid esindavad 512 baidiseid loogilisi sektoreid. Kaart ei saa ketta seisundit kindlaks teha.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Mõlemad nihked peavad olema alla madalaima lubatud massiivi ketta hoiatuslimiidi (%1$s °C).
 Byte offset=Baiti nihe
 Cancel=Tühista
 Cancel a running parity check=Tühistage töötav paarsuskontroll
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Kontrollige pausi sisse Unrai
 Check the report options, alias and HTTPS address=Kontrollige aruande valikuid, varjunime ja HTTPS-aadressi.
 Check the server, port, email addresses and login details=Kontrollige serverit, porti, e-posti aadresse ja sisselogimisandmeid.
 Checkable capacity=Kontrollitav võimsus
-Checks used=Kasutatud tšekke
+Checks used=Kasutatud kontrollid
 Choose sectors or percentages=Valige sektorid või protsendid
 Choose whether to write corrections=Valige, kas kirjutada parandused
 Clear Assistant history=Kustuta assistendi ajalugu
@@ -86,7 +87,7 @@ Click to show Array Operations history=Klõpsake massiivi operatsioonide ajaloo 
 Click to show Parity check entries from syslog=Klõpsake Syslogi paarsuskontrolli kirjete kuvamiseks
 Close=Sule
 Command Line was=Käsurida oli
-Compare similar checks=Võrrelge sarnaseid tšekke
+Compare similar checks=Võrrelge sarnaseid kontrolle
 Completed=Lõpetatud
 Completed full parity checks only Missing values are excluded from averages=Lõpetanud ainult täieliku pariteedikontrolli. Puuduvad väärtused jäetakse keskmistest välja.
 Completed partial check %s=Lõpetatud osaline kontroll (%1$s)
@@ -97,7 +98,7 @@ Connection security=Ühenduse turvalisus
 Copied=Kopeeritud
 Copy sector=Kopeeri sektor
 Corrected=Parandatud
-Correcting=Parandades
+Correcting=Parandustega
 Correction mode=Parandusrežiim
 Current restrictions=Praegused piirangud
 Custom=Kohandatud
@@ -108,7 +109,7 @@ Data drives=Andmedraivid
 Data-Rebuild=Andmete ümberehitamine
 Date=Kuupäev
 Debug=Silumine
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Silumisrežiimi eesmärk on anda kasutajatele tunne, millal pistikprogramm on aktiivne. Silumisrežiim võib syslogi faili sageli luua täiendavaid logikirjeid, seega ärge jätke silumisrežiimi aktiivseks, kui see teave teid ei huvita.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Silumisrežiim salvestab täiendavad otsused valitud logi sihtkohas. Pärast tõrkeotsingut naaske põhifunktsiooni.
 Defaults=Vaikimisi
 Delete all saved Assistant results=Kas kustutada kõik salvestatud assistendi tulemused?
 Delete result=Kustuta tulemus
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=Ainult välklamp
 Following drives overheated=Järgmised ajamid on ülekuumenenud
 Friday=reedel
-Full array=Täielik massiiv
+Full array=Kogu massiiv
 Full checks with matching size and correction mode Layout unknown=Täielikud kontrollid sobiva suuruse ja parandusrežiimiga. Paigutus teadmata.
 Full checks with matching size, layout and correction mode=Täielikud kontrollid sobiva suuruse, paigutuse ja parandusrežiimiga
 High disk temperatures can shutdown server=Kõrge kettatemperatuur võib serveri välja lülitada
@@ -248,7 +249,7 @@ No array operation in progress=Massiivitoimingut ei toimu
 No array operation in progress and no restart information saved=Massiivitoimingut ei toimu ja taaskäivitamise teavet pole salvestatud
 No array operation in progress but restart information saved=Massiivitoimingut ei toimu, kuid taaskäivitamise teave on salvestatud
 No check is made to see if there is any other activity running on the server at the time the array operation completes As a safety measure if you switch off this option while an array operation is running then the shutdown will be aborted=Massiivitoimingu lõpuleviimise ajal ei kontrollita, kas serveris töötab mõni muu tegevus. Ohutusmeetmena kui lülitate selle valiku massiivi toimingu ajal välja, katkestatakse seiskamine.
-No comparable checks=Võrreldavaid tšekke pole
+No comparable checks=Võrreldavaid kontrolle pole
 No compatible full parity checks found History needs a successful check with matching size and recorded runtime=Ühilduvaid täispaarsuse kontrolle ei leitud. Ajalugu vajab edukat kontrolli sobiva suuruse ja salvestatud käitusajaga.
 No confirmed Plus stop=Kinnitatud Plus-peatust pole
 No matching history rows=Ühtegi sobivat ajaloorida pole
@@ -257,9 +258,9 @@ No parity check entries found in syslog=Syslogist ei leitud paarsuskontrolli kir
 No parity check history present=Pariteedikontrolli ajalugu pole olemas
 No parity present, so no automatic parity check=Paarsus puudub, seega pole automaatset paarsuskontrolli
 No restart information present=Taaskäivitamise teave puudub
-No saved Assistant checks=Assistendi tšekke pole salvestatud
+No saved Assistant checks=Assistendi kontrolle pole salvestatud
 No upcoming schedule edges=Tulevasi ajakava servi pole
-Non-Correcting=Mittekorrigeeriv
+Non-Correcting=Ilma parandusteta
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Mittekorrigeeriv kontroll. Enne paranduskontrolli otsustamist vaadake üle ketta seisund ja paarsusajalugu.
 Not allowed as %s already running=Pole lubatud, kuna %1$s juba töötab
 Not automatic check %s=Pole automaatne kontroll (%1$s)
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Alustage paarsuskontrolli ajastatud
 Start a partial parity check=Käivitage osaline paarsuskontroll
 Start alignment=Algussektori joondus
 Start confirmed=Start kinnitatud
-Start correcting check=Alustage kontrolli parandamist
+Start correcting check=Käivita paarsuskontroll parandustega
 Start date=Alguskuupäev
 Start partial check=Alusta osalist kontrolli
 Start point for check=Kontrolli alguspunkt
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Temperatuuri peatamine ja jätkamine?
 Temperature summary=Temperatuuri kokkuvõte
 Test report=Katsearuanne
 Testing=Testimine
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Testimisrežiimi kasutab tavaliselt ainult pistikprogrammi autor või tõendite kogumisel pistikprogrammi kahtlustatava vea kohta. Testimisrežiim on väga üksikasjalik ja genereerib palju täiendavaid logikirjeid, nii et te ei soovi seda lubada, kui see pole tõesti vajalik.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Testimisrežiim loob üksikasjalikud ja sagedased logikirjed. Kasutage seda ainult probleemi uurimise ajal.
 The Pause and Resume times cannot be identical=Pausi ja jätkamise ajad ei saa olla identsed.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Pausi ja jätkamise ajad annaksid pikenemise pikkuseks üle 12 tunni, mis on ebatavaline.  Kas olete kindel, et see on õige tee?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Jätkamise väärtus peab olema suurem kui pausi väärtus, et kuumusega seotud paus ja jätkamine õigesti töötaksid, kuna need mõlemad lahutatakse soovitud temperatuuri arvutamisel ketta temperatuuri hoiatuse väärtusest
@@ -615,17 +616,7 @@ Uurige valitud vahemikus teatatud paarsusvigu. Pärast põhjuse kõrvaldamist k�
 :end
 
 :parity_tuning_plus_background_plug:
-> See suvand on asjakohane ainult siis, kui olete lubanud valiku Seadistused->Süsteemi teatised (väga soovitatav).
->
-> Selle valiku määramine<strong>Jah</strong>tähendab, et teile saadetakse iga kord teatis
-> ajal, mil taustaülesanne (nt Appdata Backup või Mover) käivitub või lõpetatakse. Kui see valik
-> on määratud, saadetakse teade alati, kui need toimingud massiivi ajal algavad või peatuvad
-> toiming on aktiivne isegi siis, kui te pole määranud toimingut peatama või jätkama
-> sellised ülesanded käivad. See võib aidata näha massiivi jõudlust
-> toimimine toimib tõenäoliselt halvasti taustaülesandega.
->
->Kui te pigem ei soovi selliseid märguandeid saada, jätke selle valiku väärtuseks **Ei**.
->Teade saadetakse kategooria **Teade** sõnumina punktis * määratud sihtmärgi(te)le.<a href="Settings/Notifications">Seaded-> Teavitusseaded</a>*.
+> Teavita mind, kui massiivitoimingu ajal taustaülesanne algab või lõpeb, isegi kui automaatne peatamine on keelatud. Seadistage kohaletoimetamine all <a href="/Settings/Notifications">Teavituste seaded</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Uurige valitud vahemikus teatatud paarsusvigu. Pärast põhjuse kõrvaldamist k�
 :end
 
 :parity_tuning_plus_critical_plug:
-> See väärtus näitab, kui lähedale kriitilise ketta temperatuuri läve jaoks seatud väärtusele on lubatud ketta temperatuur jõuda enne serveri seiskamise käivitamist.
-> Võib-olla soovite pausi käivitada väikese positiivse väärtuse, enne kui Unraid hakkab teile saatma teatise ketta temperatuurikriitilise läve saavutamise kohta.
+> Lahutage see nihe iga draivi kriitilisest temperatuurist, et määrata, millal server välja lülitada. Positiivne nihe käivitab väljalülitamise varem. Keelatud kriitilise piiriga draiv on välistatud.
 >
->Kui konkreetse draivi jaoks on määratletud selge lävi, kasutatakse seda väärtust.  Kui mitte, kasutatakse globaalset sätet.
+> Näiteks 55 °C piir ja 3 °C nihe vallandavad väljalülituse 52 °C juures.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Uurige valitud vahemikus teatatud paarsusvigu. Pärast põhjuse kõrvaldamist k�
 :parity_tuning_plus_logging_plug:
 > **Basic** teatab toimingutest ja vigadest. **Silumine** lisab sisemised otsused. **Testimine** lisab üksikasjalikku diagnostikat ja võib genereerida sagedasi sõnumeid.
 >
-> Süsteemi logi hoitakse RAM-is. Testimine võib kirjutada ka flash logi pluginate kataloogi. Plus pöörab seda logi 4 MiB ja säilitab ühe eelmise logi. Kasutage välklogimist ainult diagnostika kogumise ajal.
+> Uued installid ja vaikeseaded kasutavad süsteemilogi. Saate valida sihtkoha igal logimistasemel. Värskendused säilitavad teie salvestatud valiku. Kasutage välklogimist ainult diagnostikaks. Pistikprogramm pöörab välgulogi kiirusega 4 MiB ja säilitab ühe eelmise koopia.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Uurige valitud vahemikus teatatud paarsusvigu. Pärast põhjuse kõrvaldamist k�
 :end
 
 :parity_tuning_plus_notify_plug:
-> See suvand on asjakohane ainult siis, kui olete lubanud valiku Seadistused->Süsteemi märguanded (väga soovitatav).
->
-> Selle valiku määramine<strong>Jah</strong>tähendab, et teile saadetakse märguanne iga kord, kui pistikprogramm massiivitoimingu ajal tõusu peatab või jätkab.
->
->Kui te pigem ei soovi selliseid märguandeid saada, jätke selle valiku väärtuseks **Ei**.
->
->Teavitused, mida peetakse lihtsalt informatiivseteks, saadetakse **Tavalise** (rohelise) kategooria sõnumina punktis * määratud sihtmärkidele<a href="Settings/Notifications">Seaded-> Teavitusseaded</a>*, kuigi olulisemad kasutavad **Hoiatus** (oranž) või *Viga** (punane) tüüpi märguandeid, kui see tundub asjakohane.
+> Lubage märguanded pausi ja jätkamise kohta ajastatud sammude ajal. Seadistage kohaletoimetamine all <a href="/Settings/Notifications">Teavituste seaded</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Uurige valitud vahemikus teatatud paarsusvigu. Pärast põhjuse kõrvaldamist k�
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Kui see on seatud väärtusele **Jah**, käivitage automaatselt serveri korralik väljalülitamine, kui mõni massiivi või kogumite ketas saavutab määratletud temperatuuriläve.
-> Temperatuure kontrollitakse **kriitiliste** ketta temperatuuritasemete jaoks seatud lävedega. Kui üksikule draivile on määratud kriitiline temperatuur (sellele pääsete juurde vahekaardil Main kettale klõpsates), siis kasutatakse seda väärtust. Kui mitte globaalne seadistus (*<a href="Settings/DisplaySettings">Seadistused->Ekraani seaded</a>) kasutatakse.
+> Lubage serveri automaatne väljalülitamine, kui massiivi või kogumi draiv saavutab kriitilise temperatuuri, millest on maha arvatud konfigureeritud nihe. Kontrollige üksikute draivi piiranguid ja globaalseid vaikeseadeid alt <a href="/Settings/DisplaySettings">Kuva seaded</a>.
 >
->See valik on mõeldud käivitumiseks, kui süsteemi jahutussüsteem on mingil põhjusel ebapiisav või kui see on mingil moel rikkis. Idee seisneb selles, et soovite teha korraliku seiskamise enne, kui kettad saavad ülekuumenemise tõttu kahjustatud. Käivitatud seiskamine on funktsionaalselt sama, mis Unraid GUI põhilehel nupu Shutdown vajutamisel. Kui märguanded on lubatud, saadetakse teile teavitus, mis näitab, et see on juhtunud.
+> Pistikprogramm saadab enne väljalülitamist hoiatuse ning kontrollib temperatuure ja sätteid uuesti 30 sekundi pärast. Kui massiiv järgmisel käivitub, logib pistikprogramm eelmise termilise väljalülituse.
 >
->Kui server käivitatakse pärast sellist seiskamist uuesti, siis massiivi käivitamisel teavitatakse teid temperatuuriga seotud seiskamisest, kui te ei teadnud põhjust.
->
->**ETTEVAATUST.** Kui massiiv peatatakse, kui massiivi toiming on pooleli, siis vaikekäitumine Unraid on see, et senine edenemine kaob ja seda saab taaskäivitada ainult algusest.
->
->Kui olete selles pistikprogrammis taaskäivitamise suvandi *ja* lubanud, siis proovitakse massiivi taaskäivitada punktist, kuhu see oli varem jõudnud.
+> **Ettevaatust**
+> Katkestatud toiming võib edenemise kaotada. Kui taaskäivitamine on lubatud, proovib pistikprogramm pärast puhast väljalülitamist taaskäivitada sobivaid toiminguid.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Selle suvandi seadmine väärtusele **Jah** tähendab, et teile saadetakse märguanne iga kord, kui pistikprogramm peatab või jätkab massiivi toimingut teie draivide temperatuuri tõttu.<br>Kui te pigem ei soovi selliseid märguandeid saada, jätke selle valiku väärtuseks **Ei**. Teade saadetakse kategooria **Teade** sõnumina punktis * määratud sihtmärgi(te)le.<a href="Settings/Notifications">Seaded-> Teavitusseaded</a>*.
+> Selle suvandi seadmine väärtusele **Jah** tähendab, et teile saadetakse märguanne iga kord, kui pistikprogramm peatab või jätkab massiivi toimingut teie draivide temperatuuri tõttu.<br>Kui te pigem ei soovi selliseid märguandeid saada, jätke selle valiku väärtuseks **Ei**. Teade saadetakse kategooria **Teade** sõnumina punktis * määratud sihtmärgi(te)le.<a href="/Settings/Notifications">Seaded-> Teavitusseaded</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

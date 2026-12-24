@@ -12,6 +12,7 @@ import io
 import re
 import subprocess
 import tarfile
+from validate_package import VERSION_PATTERN
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = 'parity.check.tuning.plus'
@@ -82,7 +83,7 @@ def allowed_path(name):
     if name in ROOT_FILES or name in ISSUE_FILES:
         return True
     path = PurePosixPath(name)
-    if re.fullmatch(re.escape(PLUGIN) + r'-\d{4}\.\d{2}\.\d{2}\.\d+\.(?:txz|plg|md5|sha256)', path.name) and path.parent.as_posix() == 'archives':
+    if re.fullmatch(re.escape(PLUGIN) + '-' + VERSION_PATTERN + r'\.(?:txz|plg|md5|sha256)', path.name) and path.parent.as_posix() == 'archives':
         return True
     if name.startswith('docs/') and path.suffix == '.md':
         return True

@@ -67,7 +67,7 @@ $pctDate = static function ($stamp) {
         <div><?=pctH('Start date')?><bdi dir="ltr"><?=pctEscape($date)?></bdi></div>
         <div><?=pctH('End date')?><bdi dir="ltr"><?=pctEscape($pctDate($item['completedAt']))?></bdi></div>
         <div><?=pctH('Elapsed Time')?><bdi dir="ltr"><?=$pctClock($item['duration'])?></bdi></div>
-        <div><?=pctH('Monitor interval')?><bdi><?=$item['monitor'] === null ? '—' : $item['monitor'].' min'?></bdi></div>
+        <div><?=pctH('Monitor interval')?><bdi><?=$item['monitor'] === null ? '—' : $item['monitor'].' '.pctH('min')?></bdi></div>
       </div>
       <div class="pa-observed">
         <?=pctH('Last observed sector')?>: <bdi><?=$item['lastSector'] ?? pctH('Unavailable')?></bdi> ·

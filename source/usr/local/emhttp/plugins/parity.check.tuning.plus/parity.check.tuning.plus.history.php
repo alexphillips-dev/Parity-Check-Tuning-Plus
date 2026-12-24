@@ -37,7 +37,7 @@ require_once "$docroot/webGui/include/Translations.php";
 $locale = pctLocaleDefinition();
 $annotations = pctHistoryAnnotations();
 $origins = [];
-$lines = pctHistoryRows('/boot/config/parity-checks.log', $annotations, $origins);
+$lines = pctHistoryRows('/boot/config/parity-checks.log', $annotations, $origins, $epochs);
 $detailsByRow = [];
 foreach ($annotations as $entry) {
     if (!is_string($entry['row'] ?? null)) continue;
@@ -45,17 +45,18 @@ foreach ($annotations as $entry) {
     if (!is_array($versions) || !$versions || array_values($versions) !== $versions
         || array_filter($versions, 'pctValidatedVersion') !== $versions) $versions = null;
     $waits = is_array($entry['waits'] ?? null) ? $entry['waits'] : [];
-    $detailsByRow[hash('sha256', $entry['row'])] = [$versions, array_filter(
+    if (!is_int($entry['finish'] ?? null)) continue;
+    $detailsByRow[$entry['finish']][hash('sha256', $entry['row'])] = [$versions, array_filter(
         array_intersect_key($waits, array_flip(pctWaitReasons())),
         static function ($value) { return is_int($value) && $value > 0; })];
 }
 $records = [];
 $legacyCount = 0;
 $skipped = ['format'=>0, 'date'=>0, 'malformed'=>0];
-foreach (array_reverse($lines) as $row) {
+foreach (array_reverse($lines, true) as $index=>$row) {
     $hash = hash('sha256', $row);
-    [$versions, $waits] = $detailsByRow[$origins[$hash] ?? $hash] ?? [null, []];
-    $record = pctHistoryRecord($row, $waits, $reason);
+    [$versions, $waits] = $detailsByRow[$epochs[$index]][$origins[$hash] ?? $hash] ?? [null, []];
+    $record = pctHistoryRecord($row, $waits, $reason, false, $epochs[$index]);
     if (!$record) {
         $skipped[$reason]++;
         continue;
@@ -78,7 +79,7 @@ $metrics = ['bytesPerSecond'=>pctT('Speed'),'runtimeSeconds'=>pctT('Runtime'),'e
 $columns = ['date'=>pctT('Date'),'operation'=>pctT('Action'),'runtimeSeconds'=>pctT('Runtime'),
     'elapsedSeconds'=>pctT('Elapsed Time'),'bytesPerSecond'=>pctT('Speed'),'errors'=>pctT('Errors'),'result'=>pctT('Outcome')];
 $periods = ['30'=>pctT('Last 30 days'),'90'=>pctT('Last 90 days'),'6'=>pctT('Last 6 months'),'12'=>pctT('Last 12 months'),'custom'=>pctT('Custom')];
-$today = new DateTimeImmutable('today');
+$today = pctScheduleNow()->setTime(0, 0);
 $cutoffs = [];
 foreach ([30,90] as $days) $cutoffs[$days] = $today->modify('-'.($days-1).' days')->format('Y-m-d');
 foreach ([6,12] as $months) {

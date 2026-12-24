@@ -25,7 +25,7 @@ All sizes=Alle størrelser
 Analyze results from an array operation=Analyser resultater fra en array-operation
 Another array operation is running=En anden array-handling kører
 Appears to be a %s array operation=Ser ud til at være en %1$s array-operation
-Apply=Ansøg
+Apply=Anvend
 Approximate estimate from same-size Unraid checks Correction mode unknown=Omtrentlig skøn fra samme størrelse Unraid checks. Korrektionstilstand ukendt.
 Array coverage=Array dækning
 Array has just been started=Array er lige startet
@@ -63,6 +63,7 @@ Basic=Grundlæggende
 Before you can set this option to Yes you must first have enabled system notifications=Før du kan indstille denne indstilling til Ja, skal du først have aktiveret systemmeddelelser.
 Block size=Blokstørrelse
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Blokke repræsenterer logiske sektorer på 512 bytes. Kortet kan ikke bestemme diskens tilstand.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Begge forskydninger skal være under den laveste aktiverede array-diskadvarselsgrænse (%1$s °C).
 Byte offset=Byte offset
 Cancel=Annuller
 Cancel a running parity check=Annuller en løbende paritetskontrol
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Tjek pausen ind Unraid før d
 Check the report options, alias and HTTPS address=Tjek rapportindstillingerne, alias og HTTPS-adresse.
 Check the server, port, email addresses and login details=Tjek server, port, e-mail-adresser og loginoplysninger.
 Checkable capacity=Kontrollerbar kapacitet
-Checks used=Checks brugt
+Checks used=Anvendte kontroller
 Choose sectors or percentages=Vælg sektorer eller procenter
 Choose whether to write corrections=Vælg om du vil skrive rettelser
 Clear Assistant history=Ryd assistenthistorik
@@ -97,7 +98,7 @@ Connection security=Forbindelsessikkerhed
 Copied=Kopieret
 Copy sector=Kopier sektor
 Corrected=Rettet
-Correcting=Retter
+Correcting=Med rettelse
 Correction mode=Korrektionstilstand
 Current restrictions=Nuværende restriktioner
 Custom=Brugerdefineret
@@ -108,7 +109,7 @@ Data drives=Datadrev
 Data-Rebuild=Data-genopbygning
 Date=Dato
 Debug=Debug
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Debug-tilstand er beregnet til at give brugerne en fornemmelse af, hvornår plugin'et er aktivt. Fejlretningstilstand kan generere hyppige yderligere logposter i syslog-filen, så lad ikke fejlfindingstilstand være aktiv, hvis du ikke er interesseret i disse oplysninger.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Debug-tilstand registrerer yderligere beslutninger i den valgte logdestination. Vend tilbage til Basic efter fejlfinding.
 Defaults=Standarder
 Delete all saved Assistant results=Vil du slette alle gemte Assistent-resultater?
 Delete result=Slet resultat
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=Kun flash
 Following drives overheated=Følgende drev er overophedet
 Friday=fredag
-Full array=Fuldt array
+Full array=Hele arrayet
 Full checks with matching size and correction mode Layout unknown=Fuld kontrol med matchende størrelse og korrektionstilstand. Layout ukendt.
 Full checks with matching size, layout and correction mode=Fuld kontrol med matchende størrelse, layout og korrektionstilstand
 High disk temperatures can shutdown server=Høje disktemperaturer kan lukke serveren
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=Ingen paritet til stede, så ing
 No restart information present=Ingen genstartsinformation til stede
 No saved Assistant checks=Ingen gemte Assistent-tjek
 No upcoming schedule edges=Ingen kommende tidsplankanter
-Non-Correcting=Ikke korrigerende
+Non-Correcting=Uden rettelse
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Ikke-korrigerende kontrol. Gennemgå diskens tilstand og paritetshistorik, før du beslutter dig for et korrigerende tjek.
 Not allowed as %s already running=Ikke tilladt, da %1$s allerede kører
 Not automatic check %s=Ikke automatisk kontrol (%1$s)
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Start et paritetstjek med planlagte
 Start a partial parity check=Start en delvis paritetskontrol
 Start alignment=Justering af startsektor
 Start confirmed=Start bekræftet
-Start correcting check=Begynd at rette tjek
+Start correcting check=Start paritetskontrol med rettelse
 Start date=Startdato
 Start partial check=Start delvis kontrol
 Start point for check=Startpunkt for kontrol
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Pause og genoptage temperatur?
 Temperature summary=Temperaturoversigt
 Test report=Testrapport
 Testing=Afprøvning
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Testtilstand bruges normalt kun af plugin-forfatteren, eller når der indsamles beviser for en formodet fejl i plugin'et. Testtilstand er meget omfattende og genererer en masse ekstra logposter, så du ikke vil have den aktiveret, medmindre det virkelig er nødvendigt.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Testtilstand producerer detaljerede, hyppige logindtastninger. Brug det kun, mens du undersøger et problem.
 The Pause and Resume times cannot be identical=Pause- og Genoptag-tider kan ikke være identiske.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Pause- og Genoptag-tiderne ville give en stigningslængde på mere end 12 timer, hvilket er usædvanligt.  Er du sikker på, at disse er den rigtige vej rundt?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Genoptag-værdien skal være større end Pause-værdien, for at den varmerelaterede Pause og Genoptag fungerer korrekt, da de begge trækkes fra diskens temperaturadvarselsværdi, når den ønskede temperatur beregnes
@@ -615,17 +616,7 @@ Undersøg rapporterede paritetsfejl i et udvalgt område. Efter at have rettet �
 :end
 
 :parity_tuning_plus_background_plug:
-> Denne mulighed er kun relevant, hvis du har aktiveret indstillingen Indstillinger->Systemmeddelelser (anbefales stærkt).
->
-> Indstilling af denne indstilling til <strong>Ja</strong> betyder, at du får tilsendt en meddelelse hver
-> gang en baggrundsopgave såsom Appdata Backup eller mover starter eller fuldfører. Hvis denne mulighed
-> er indstillet, sendes meddelelsen, hver gang disse operationer starter eller stopper, mens et array
-> betjeningen er aktiv, selvom du ikke har indstillet betjeningen til at blive sat på pause eller genoptage imens
-> sådanne opgaver kører. Dette kan være nyttigt for at hjælpe med at se, hvornår arrayets ydeevne
-> driften vil sandsynligvis interagere dårligt med baggrundsopgaven med hensyn til ydeevne.
->
->Hvis du hellere ikke vil modtage sådanne meddelelser, skal du lade denne indstilling være indstillet til **Nej**.
->Meddelelsen sendes som en **Bemærkning**-kategorimeddelelse til de(t) mål, der er specificeret under *<a href="Settings/Notifications">Indstillinger->Meddelelsesindstillinger</a>*.
+> Giv mig besked, når en baggrundsopgave starter eller afsluttes under en array-handling, selvom automatisk pause er deaktiveret. Konfigurer levering under <a href="/Settings/Notifications">Notifikationsindstillinger</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Undersøg rapporterede paritetsfejl i et udvalgt område. Efter at have rettet �
 :end
 
 :parity_tuning_plus_critical_plug:
-> Denne værdi angiver, hvor tæt på den værdi, der er indstillet for den kritiske disktemperaturtærskel, temperaturen på en disk må nå, før en nedlukning af serveren udløses.
-> Du vil måske have en lille positiv værdi for at udløse pausen, før Unraid når til at sende dig en meddelelse om, at den kritiske temperaturgrænse for en disk er nået.
+> Træk denne offset fra den kritiske temperatur på hvert drev for at bestemme, hvornår serveren skal lukkes ned. En positiv offset udløser nedlukning tidligere. Et drev med en deaktiveret kritisk grænse er udelukket.
 >
->Hvis der er defineret en eksplicit tærskel for et individuelt drev, er dette den anvendte værdi.  Hvis ikke vil den globale indstilling blive brugt.
+> For eksempel udløser en 55 °C grænse og en 3 °C offset nedlukning ved 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Undersøg rapporterede paritetsfejl i et udvalgt område. Efter at have rettet �
 :parity_tuning_plus_logging_plug:
 > **Grundlæggende** rapporterer operationer og fejl. **Debug** tilføjer interne beslutninger. **Test** tilføjer detaljeret diagnostik og kan generere hyppige beskeder.
 >
-> Systemloggen opbevares i RAM. Test kan også skrive en flash-log i plugin-biblioteket. Plus roterer den log med 4 MiB og beholder en tidligere log. Brug kun flash-logning under indsamling af diagnostik.
+> Nye installationer og standarder bruger systemloggen. Du kan vælge destinationen på ethvert logningsniveau. Opdateringer bevarer dit gemte valg. Brug kun flash-logning til diagnostik. Plugin'et roterer flashloggen ved 4 MiB og beholder en tidligere kopi.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Undersøg rapporterede paritetsfejl i et udvalgt område. Efter at have rettet �
 :end
 
 :parity_tuning_plus_notify_plug:
-> Denne mulighed er kun relevant, hvis du har aktiveret indstillingen Indstillinger->Systemmeddelelser (anbefales stærkt).
->
-> Indstilling af denne indstilling til <strong>Ja</strong> betyder, at du vil blive sendt en meddelelse, hver gang plugin'et pauser eller genoptager et trin under en array-operation.
->
->Hvis du hellere ikke vil modtage sådanne meddelelser, skal du lade denne indstilling være indstillet til **Nej**.
->
->Meddelelser, der anses for blot at være informative, sendes som en **Normal** (grøn) kategorimeddelelse til de mål, der er specificeret under *<a href="Settings/Notifications">Indstillinger->Meddelelsesindstillinger</a>*, selvom vigtigere vil bruge meddelelserne **Advarsel** (orange) eller *Fejl** (rød) hvor det synes passende.
+> Aktiver meddelelser om pauser og genoptagelser under planlagte trin. Konfigurer levering under <a href="/Settings/Notifications">Notifikationsindstillinger</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Undersøg rapporterede paritetsfejl i et udvalgt område. Efter at have rettet �
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Hvis indstillet til **Ja**, så start automatisk en ryddelig lukning af serveren, hvis en disk i arrayet eller pools når den definerede temperaturtærskel.
-> Temperaturerne kontrolleres i forhold til de tærskler, der er indstillet for de **Kritiske** disktemperaturniveauer. Hvis der er defineret en kritisk temperatur for et individuelt drev (tilgås ved at klikke på drevet på fanen Hoved), er dette den anvendte værdi. Hvis ikke, vil den globale indstilling (*<a href="Settings/DisplaySettings">Indstillinger->Skærmindstillinger</a>) blive brugt.
+> Aktiver automatisk servernedlukning, når et array- eller pooldrev når sin kritiske temperatur minus den konfigurerede offset. Tjek individuelle drevgrænser og de globale standardindstillinger under <a href="/Settings/DisplaySettings">Skærmindstillinger</a>.
 >
->Denne mulighed er beregnet til at blive udløst, hvis systemets kølesystem af en eller anden grund er utilstrækkeligt, eller hvis det på en eller anden måde har fejlet. Tanken er, at du vil lave en ryddelig nedlukning, inden diskene bliver beskadiget på grund af overophedning. Den nedlukning, der udløses, er funktionelt den samme, som ville være tilfældet ved at trykke på knappen Shutdown på hovedsiden af ​​Unraid GUI. Hvis meddelelser er aktiveret, får du tilsendt en for at angive, at dette er sket.
+> Pluginnet sender en advarsel før nedlukning og kontrollerer temperaturerne og indstillingen igen efter 30 sekunder. Når arrayet næste gang starter, logger plugin den tidligere termiske nedlukning.
 >
->Når serveren startes op igen efter en sådan nedlukning, vil du, når arrayet startes, blive underrettet om, at en temperaturrelateret nedlukning skete, hvis du ikke var klar over årsagen.
->
->**FORSIGTIG:** Hvis arrayet stoppes, mens en array-handling er ufuldstændig, er standard Unraid-adfærden, at fremskridtene indtil videre går tabt, og det kan kun genstartes fra begyndelsen.
->
->Hvis du har aktiveret genstartsmuligheden i dette plugin *og* nedlukningen er en ryddelig nedlukning), vil der blive gjort et forsøg på at genstarte array-operationen fra det punkt, den tidligere havde nået.
+> **Forsigtig**
+> En afbrudt operation kan miste fremskridt. Hvis genstart er aktiveret, forsøger plugin'et at genstarte kvalificerede operationer efter en ren nedlukning.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Hvis du indstiller denne indstilling til **Ja**, betyder det, at du får tilsendt en meddelelse, hver gang pluginnet sætter en array-operation på pause eller genoptager den på grund af temperaturen på dine drev.<br>Hvis du hellere ikke vil modtage sådanne meddelelser, så lad denne indstilling være indstillet til **Nej**. Meddelelsen sendes som en **Besked**-kategorimeddelelse til de(t) mål, der er specificeret under *<a href="Settings/Notifications">Indstillinger->Meddelelsesindstillinger</a>*.
+> Hvis du indstiller denne indstilling til **Ja**, betyder det, at du får tilsendt en meddelelse, hver gang pluginnet sætter en array-operation på pause eller genoptager den på grund af temperaturen på dine drev.<br>Hvis du hellere ikke vil modtage sådanne meddelelser, så lad denne indstilling være indstillet til **Nej**. Meddelelsen sendes som en **Besked**-kategorimeddelelse til de(t) mål, der er specificeret under *<a href="/Settings/Notifications">Indstillinger->Meddelelsesindstillinger</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

@@ -38,6 +38,11 @@ def check_attribution(text, names):
             assert re.match(r'\s*(?:\*|#|/\*) Copyright ', line), 'Non-notice inherited attribution'
 
 
+def validate_sidecar(archive_path, algorithm, digest):
+    expected = f"{digest}  {archive_path.name}\n".encode('ascii')
+    assert archive_path.with_suffix(f".{algorithm}").read_bytes() == expected, f"Invalid {algorithm} checksum line"
+
+
 def check(branch='dev', root=ROOT):
     root = Path(root)
     plugin_dir = root / "source/usr/local/emhttp/plugins" / PLUGIN
@@ -99,7 +104,7 @@ def check(branch='dev', root=ROOT):
     for algorithm in ("md5", "sha256"):
         digest = hashlib.new(algorithm, payload).hexdigest()
         assert re.search(rf'<!ENTITY {algorithm} "{digest}">', manifest.read_text()), f"Manifest {algorithm} differs"
-        assert archive_path.with_suffix(f".{algorithm}").read_text().split()[0] == digest
+        validate_sidecar(archive_path, algorithm, digest)
     assert xml.find("FILE[@Name]/SHA256").text == hashlib.sha256(payload).hexdigest()
     assert archive_path.with_suffix(".plg").read_bytes() == manifest.read_bytes()
     assert all(p.name.startswith(PLUGIN + "-") for p in (root / "archives").iterdir()), "Inherited distribution remains"

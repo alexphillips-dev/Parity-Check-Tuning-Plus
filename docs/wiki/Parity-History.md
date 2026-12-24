@@ -1,10 +1,12 @@
 # Parity history
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.19**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
 
 Open History on Main or under **Settings > Scheduler**. Plus merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
 
 On dev, Plus matches terminal records by finish time, action and size when recorded. A different check inside the same time window remains separate. If Unraid later records a higher error count, cancellation or failure for a matching check, reopening History shows the updated result in the table, details and downloads. Previously delivered messages cannot change.
+
+Plus records the finish time and UTC offset for new annotations. When local times repeat at the end of daylight saving time, an ambiguous native record cannot authorize completion shutdown. An inconsistent annotation cannot replace a native row. If a pending write outlives the original disk layout evidence, the comparison shows an unknown layout.
 
 On desktop, the modern History dialog defaults to 90% of the browser width, up to 1440 pixels. Unraid uses your saved width if you have resized a dialog. Drag the right edge to adjust it on versions with a resize handle. Unraid shares that preference with other resizable dialogs.
 

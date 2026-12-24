@@ -25,8 +25,8 @@ All sizes=Totes les mides
 Analyze results from an array operation=Analitzar els resultats d'una operació de matriu
 Another array operation is running=S'està executant una altra operació de matriu
 Appears to be a %s array operation=Sembla ser una operació de matriu %1$s
-Apply=Aplicar
-Approximate estimate from same-size Unraid checks Correction mode unknown=Estimació aproximada de la mateixa mida Unraid xecs. Mode de correcció desconegut.
+Apply=Aplica
+Approximate estimate from same-size Unraid checks Correction mode unknown=Estimació aproximada de la mateixa mida Unraid controls. Mode de correcció desconegut.
 Array coverage=Cobertura de matriu
 Array has just been started=Array acaba de començar
 Array is being started=S'està iniciant la matriu
@@ -63,6 +63,7 @@ Basic=Bàsica
 Before you can set this option to Yes you must first have enabled system notifications=Abans de poder establir aquesta opció com a Sí, primer heu de tenir activades les notificacions del sistema.
 Block size=Mida del bloc
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Els blocs representen sectors lògics de 512 bytes. El mapa no pot determinar la salut del disc.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Tots dos desplaçaments han d'estar per sota del límit d'avís de disc de matriu activat més baix (%1$s °C).
 Byte offset=Desplaçament de bytes
 Cancel=Cancel·la
 Cancel a running parity check=Cancel·la una comprovació de paritat en curs
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Comproveu la pausa Unraid aba
 Check the report options, alias and HTTPS address=Comproveu les opcions d'informe, l'àlies i l'adreça HTTPS.
 Check the server, port, email addresses and login details=Comproveu el servidor, el port, les adreces de correu electrònic i les dades d'inici de sessió.
 Checkable capacity=Capacitat comprovable
-Checks used=Els xecs utilitzats
+Checks used=Comprovacions utilitzades
 Choose sectors or percentages=Trieu sectors o percentatges
 Choose whether to write corrections=Trieu si voleu escriure correccions
 Clear Assistant history=Esborra l'historial de l'Assistent
@@ -86,7 +87,7 @@ Click to show Array Operations history=Feu clic per mostrar l'historial d'operac
 Click to show Parity check entries from syslog=Feu clic per mostrar les entrades de comprovació de paritat del syslog
 Close=Tancar
 Command Line was=La línia d'ordres era
-Compare similar checks=Compareu xecs similars
+Compare similar checks=Compareu controls similars
 Completed=Completat
 Completed full parity checks only Missing values are excluded from averages=Només s'han completat comprovacions de paritat total. Els valors que falten s'exclouen de les mitjanes.
 Completed partial check %s=Comprovació parcial completada (%1$s)
@@ -97,7 +98,7 @@ Connection security=Seguretat de connexió
 Copied=Copiat
 Copy sector=Sector de còpia
 Corrected=Corregit
-Correcting=Correcció
+Correcting=Amb correcció
 Correction mode=Mode de correcció
 Current restrictions=Restriccions actuals
 Custom=Personalitzat
@@ -108,7 +109,7 @@ Data drives=Unitats de dades
 Data-Rebuild=Reconstrucció de dades
 Date=Data
 Debug=Depuració
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=El mode de depuració està pensat per donar als usuaris una idea de quan el connector està actiu. El mode de depuració pot generar entrades de registre addicionals freqüents al fitxer syslog, així que no deixeu el mode de depuració actiu si no us interessa aquesta informació.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=El mode de depuració registra decisions addicionals a la destinació de registre seleccionada. Torna a Bàsic després de la resolució de problemes.
 Defaults=Per defecte
 Delete all saved Assistant results=Vols suprimir tots els resultats desats de l'Assistent?
 Delete result=Suprimeix el resultat
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=No hi ha paritat, per tant, no h
 No restart information present=No hi ha informació de reinici present
 No saved Assistant checks=No s'han desat cap xec de l'Assistent
 No upcoming schedule edges=No hi ha límits de programació propera
-Non-Correcting=No corregir
+Non-Correcting=Sense correcció
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Comprovació no correctora. Reviseu la salut del disc i l'historial de paritat abans de decidir una comprovació de correcció.
 Not allowed as %s already running=No es permet perquè %1$s ja s'està executant
 Not automatic check %s=Comprovació no automàtica (%1$s)
@@ -394,8 +395,8 @@ Restart pending=Reinicia pendent
 Restart requested - but appears to not be happening=S'ha sol·licitat reinici, però sembla que no s'està produint
 Restart will not be attempted=No s'intentarà reiniciar
 Restarted but prior pause could not be restored=S'ha reiniciat però no s'ha pogut restaurar la pausa anterior
-Resume=Currículum
-Resume %s=Currículum %1$s
+Resume=Reprèn
+Resume %s=Reprèn %1$s
 Resume a paused array operation=Reprèn una operació de matriu en pausa
 Resume an array operation at=Reprèn una operació de matriu a
 Resume array operations on next array start=Reprèn les operacions de la matriu al proper inici de la matriu
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Inicieu una comprovació de paritat
 Start a partial parity check=Inicieu una comprovació de paritat parcial
 Start alignment=Alineació del sector inicial
 Start confirmed=S'ha confirmat l'inici
-Start correcting check=Comença a corregir el control
+Start correcting check=Inicia la comprovació de paritat amb correcció
 Start date=Data d'inici
 Start partial check=Inicieu la comprovació parcial
 Start point for check=Punt d'inici per a la comprovació
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Pausa i reinici de la temperatura?
 Temperature summary=Resum de la temperatura
 Test report=Informe de prova
 Testing=Prova
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=El mode de prova normalment només l'utilitza l'autor del connector o quan recopila proves d'un error sospitós al connector. El mode de prova és molt detallat i genera moltes entrades de registre addicionals, de manera que no voleu que estigui activat tret que sigui realment necessari.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=El mode de prova produeix entrades de registre detallades i freqüents. Utilitzeu-lo només quan investigueu un problema.
 The Pause and Resume times cannot be identical=Els temps de pausa i reinici no poden ser idèntics.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Els temps de pausa i reinici donarien una durada d'increment de més de 12 hores, cosa inusual.  Esteu segur que aquests són el camí correcte?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=El valor de resum ha de ser més gran que el de Pausa perquè la Pausa i la Reprendre relacionades amb la calor funcionin correctament, ja que totes dues es resten del valor d'avís de temperatura del disc quan es calcula la temperatura desitjada.
@@ -615,17 +616,7 @@ Investigueu els errors de paritat reportats en un interval seleccionat. Després
 :end
 
 :parity_tuning_plus_background_plug:
-> Aquesta opció només és rellevant si heu activat l'opció Configuració->Notificacions del sistema (molt recomanable).
->
-> Establir aquesta opció a <strong>Sí</strong> significa que se us enviarà una notificació cada cop
-> temps que s'iniciï o finalitzi una tasca en segon pla, com ara la còpia de seguretat d'Appdata o el motor. Si aquesta opció
-> s'estableix llavors la notificació s'envia sempre que aquestes operacions s'inicien o s'aturen mentre una matriu
-> L'operació està activa fins i tot si no heu configurat l'operació perquè s'aturi o es reprendrà mentre
-> aquestes tasques s'estan executant. Això pot ser útil per ajudar a veure quan el rendiment de la matriu
-> És probable que l'operació interaccioni malament amb la tasca de fons en termes de rendiment.
->
->Si preferiu no rebre aquestes notificacions, deixeu aquesta opció establerta a **No**.
->La notificació s'envia com a missatge de categoria **Avís** als destinataris especificats a *<a href="Settings/Notifications">Configuració->Configuració de notificacions</a>*.
+> Aviseu-me quan s'iniciï o s'acabi una tasca en segon pla durant una operació de matriu, fins i tot si la pausa automàtica està desactivada. Configura el lliurament a <a href="/Settings/Notifications">Configuració de notificacions</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Investigueu els errors de paritat reportats en un interval seleccionat. Després
 :end
 
 :parity_tuning_plus_critical_plug:
-> Aquest valor indica a quina distància del valor establert per al llindar de temperatura crític del disc es permet que assoleixi la temperatura d'un disc abans que s'activi l'aturada del servidor.
-> És possible que vulgueu un petit valor positiu per activar la pausa abans que Unraid us enviï una notificació que s'ha assolit el llindar crític de temperatura per a un disc.
+> Resta aquest desplaçament de la temperatura crítica de cada unitat per determinar quan apagar el servidor. Un desplaçament positiu provoca l'aturada abans. S'exclou una unitat amb un límit crític desactivat.
 >
->Si s'ha definit un llindar explícit per a una unitat individual, aquest és el valor utilitzat.  Si no, s'utilitzarà la configuració global.
+> Per exemple, un límit de 55 °C i un desplaçament de 3 °C desencadenen l'apagada a 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Investigueu els errors de paritat reportats en un interval seleccionat. Després
 :parity_tuning_plus_logging_plug:
 > **Bàsic** informa d'operacions i errors. **Depuració** afegeix decisions internes. **Proves** afegeix diagnòstics detallats i pot generar missatges freqüents.
 >
-> El registre del sistema es manté a la memòria RAM. Les proves també poden escriure un registre flash al directori del connector. A més, gira aquest registre a 4 MiB i manté un registre anterior. Utilitzeu el registre flash només mentre reculleu diagnòstics.
+> Les instal·lacions noves i per defecte utilitzen el registre del sistema. Podeu triar la destinació a qualsevol nivell de registre. Les actualitzacions conserven la vostra elecció desada. Utilitzeu el registre flash només per al diagnòstic. El connector gira el registre flash a 4 MiB i conserva una còpia anterior.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Investigueu els errors de paritat reportats en un interval seleccionat. Després
 :end
 
 :parity_tuning_plus_notify_plug:
-> Aquesta opció només és rellevant si heu activat l'opció Configuració->Notificacions del sistema (molt recomanable).
->
-> Establir aquesta opció a <strong>Sí</strong> vol dir que se us enviarà una notificació cada vegada que el connector faci una pausa o reprèn un increment durant una operació de matriu.
->
->Si preferiu no rebre aquestes notificacions, deixeu aquesta opció establerta a **No**.
->
->Les notificacions que es consideren només informatives s'envien com a missatge de categoria **Normal** (verd) als objectius especificats a *<a href="Settings/Notifications">Configuració->Configuració de notificacions</a>*, encara que les més importants utilitzaran les notificacions de tipus **Avís** (taronja) o *Error** (vermell) quan sembli apropiat.
+> Activa les notificacions per a les pauses i els currículums durant els increments programats. Configura el lliurament a <a href="/Settings/Notifications">Configuració de notificacions</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Investigueu els errors de paritat reportats en un interval seleccionat. Després
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Si s'estableix a **Sí**, s'inicia automàticament un apagat ordenat del servidor si algun disc de la matriu o de les agrupacions assoleix el llindar de temperatura definit.
-> Les temperatures es comproven amb els llindars establerts per als nivells de temperatura del disc **crítics**. Si s'ha definit una temperatura crítica per a una unitat individual (s'hi accedeix fent clic a la unitat a la pestanya Principal), aquest és el valor utilitzat. Si no, s'utilitzarà la configuració global (*<a href="Settings/DisplaySettings">Configuració->Configuració de la pantalla</a>).
+> Activeu l'aturada automàtica del servidor quan una matriu o una unitat de conjunt arribi a la seva temperatura crítica menys el desplaçament configurat. Comproveu els límits de la unitat individual i els valors predeterminats globals a sota <a href="/Settings/DisplaySettings">Configuració de la pantalla</a>.
 >
->Aquesta opció està pensada per activar-se si per algun motiu el sistema de refrigeració del sistema és insuficient o si ha fallat d'alguna manera. La idea és que voleu fer un apagat ordenat abans que els discs es facin malbé a causa del sobreescalfament. L'apagada que s'activa és funcionalment la mateixa que seria el cas de prémer el botó Apagar a la pàgina principal de la GUI Unraid. Si les notificacions estan habilitades, se n'envia una per indicar que això ha passat.
+> El connector envia una alerta abans de l'apagada i torna a comprovar les temperatures i la configuració després de 30 segons. Quan s'inicia la matriu, el connector registra l'aturada tèrmica anterior.
 >
->Quan el servidor s'iniciï de nou després d'un tancament d'aquest tipus, quan s'iniciï la matriu se us notificarà que s'ha produït un tancament relacionat amb la temperatura en cas que no en sabieu el motiu.
->
->**ATENCIÓ:** Si la matriu s'atura mentre una operació de matriu està incompleta, el comportament predeterminat Unraid és que es perd el progrés fins ara i només es pot reiniciar des del principi.
->
->Si heu activat l'opció de reinici d'aquest connector *i* l'apagada és una apagada ordenada), s'intentarà reiniciar l'operació de la matriu des del punt al qual havia arribat anteriorment.
+> **Precaució**
+> Una operació interrompuda pot perdre el progrés. Si el reinici està habilitat, el connector intenta reiniciar les operacions elegibles després d'un apagat net.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Establir aquesta opció a **Sí** vol dir que se us enviarà una notificació cada vegada que el connector posa en pausa o reprèn una operació de matriu a causa de la temperatura de les vostres unitats.<br>Si preferiu no rebre aquestes notificacions, deixeu aquesta opció establerta a **No**. La notificació s'envia com a missatge de categoria **Avís** als destinataris especificats a *<a href="Settings/Notifications">Configuració->Configuració de notificacions</a>*.
+> Establir aquesta opció a **Sí** vol dir que se us enviarà una notificació cada vegada que el connector posa en pausa o reprèn una operació de matriu a causa de la temperatura de les vostres unitats.<br>Si preferiu no rebre aquestes notificacions, deixeu aquesta opció establerta a **No**. La notificació s'envia com a missatge de categoria **Avís** als destinataris especificats a *<a href="/Settings/Notifications">Configuració->Configuració de notificacions</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

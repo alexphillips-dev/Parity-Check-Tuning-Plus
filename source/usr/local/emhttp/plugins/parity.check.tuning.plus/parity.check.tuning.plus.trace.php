@@ -13,7 +13,8 @@ function pctTraceRead(array $records) {
         return in_array($owner,pctWaitReasons(),true);
     });
     $state['drives'] = pctReportDriveReadings($state['drives']);
-    return ['run'=>$run,'drives'=>$state['drives'],'owners'=>$state['owners']];
+    return ['run'=>$run,'drives'=>$state['drives'],'owners'=>$state['owners'],
+        'layout'=>pctReportSavedLayout($state['layout'] ?? null)];
 }
 
 function pctReportDriveReadings(array $source) {
@@ -39,6 +40,12 @@ function pctTraceObserve(array $records, $owner = null) {
             $state['owners'] = array_slice($state['owners'],-256,null,true);
         }
         [$disks,$display] = pctTemperatureInputs();
+        if ($last[7] === 'STARTED' && (int)$last[9] > 0 && !in_array($last[0], ['COMPLETED','CANCELLED'], true)) {
+            $layout = pctReportLayout($disks);
+            if (!isset($state['layout']) && count($records) === 1) $state['layout'] = $layout;
+            // An observed slot change during a run invalidates exact comparisons.
+            if (($state['layout']['key'] ?? '') !== $layout['key']) $state['layout'] = [];
+        }
         $entries = pctDiskEntries(is_array($disks) ? $disks : []);
         foreach ($entries as $name=>$disk) {
             if (!preg_match('/^(?:parity2?|disk[0-9]{1,3})$/D',$name)) continue;
@@ -46,14 +53,14 @@ function pctTraceObserve(array $records, $owner = null) {
             $temp = pctDiskTemperature($disk);
             $limit = $parityTuningPlusCfg['parityTuningPlusHeat'] && is_array($display)
                 ? pctDiskTemperatureLimit($disk,$display,'hotTemp') : 0;
+            [$pause, $resume] = pctHeatThresholds($limit, $parityTuningPlusCfg);
             $prior = $state['drives'][$name] ?? [];
             $high = $prior['peak'] ?? null;
             $state['drives'][$name] = [
                 'first'=>$prior ? $prior['first'] : $temp,
                 'peak'=>$temp === null ? $high : ($high === null ? $temp : max($temp,$high)),
                 'last'=>$temp,
-                'pause'=>$limit > 0 ? $limit - (float)$parityTuningPlusCfg['parityTuningPlusHeatHigh'] : null,
-                'resume'=>$limit > 0 ? $limit - (float)$parityTuningPlusCfg['parityTuningPlusHeatLow'] : null,
+                'pause'=>$pause,'resume'=>$resume,
             ];
         }
         foreach ($state['drives'] as $name=>$values) {
@@ -68,7 +75,7 @@ function pctTraceObserve(array $records, $owner = null) {
 
 // Derive one event per native segment. Repeated hook and monitor rows share a
 // start. A cumulative error checkpoint is never treated as an error delta.
-function pctTraceSegments(array $records, array $owners, $exit, $reached, $offset) {
+function pctTraceSegments(array $records, array $owners, $exit, $reached) {
     $segments = [];
     $peaks = [];
     $ends = pctProgressSegmentEnds($records);
@@ -86,7 +93,7 @@ function pctTraceSegments(array $records, array $owners, $exit, $reached, $offse
         $position = $terminal ? ($exit === 0 ? $reached : null) : (int)$row[9];
         // Keep a measured position even if the kernel never reported a
         // finish. It is the baseline for the following segment, not a rate.
-        $segments[$start] = ['start'=>$start+$offset,'end'=>$end+$offset,
+        $segments[$start] = ['start'=>$start,'end'=>$end,
             'position'=>$position > 0 && $position <= $size ? $position : null,
             'errors'=>$peaks[$start],'reason'=>$reason];
     }

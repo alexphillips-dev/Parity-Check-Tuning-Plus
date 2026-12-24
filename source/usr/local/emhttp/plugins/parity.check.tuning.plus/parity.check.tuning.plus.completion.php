@@ -17,6 +17,13 @@ function pctProgressNumberValid($value, $signed) {
     return (string)(int)$value === ($canonical === '' || $canonical === '-' ? '0' : $canonical);
 }
 
+// The native snapshot and a persisted active observation must meet the same
+// bounds. Terminal fields may subsequently be cleared by the driver.
+function pctActiveFieldsValid($position, $size, $action, $correct) {
+    return (int)$position > 0 && (int)$position <= (int)$size && in_array((int)$correct, [0, 1], true)
+        && is_string($action) && preg_match('/^(?:check(?:[ \t]+[PQ]){0,2}|recon(?:[ \t]+(?:[PQ]|(?:disk|D)?[0-9]+))+|clear(?:[ \t]+(?:disk|D)?[0-9]+)*)$/D', $action);
+}
+
 /** Validate the shared progress protocol before claiming notification ownership or analysis. */
 function pctProgressRecords($lines) {
     if (!is_array($lines)) return false;
@@ -31,6 +38,8 @@ function pctProgressRecords($lines) {
             if (!pctProgressNumberValid($fields[$index], $index === 6)) return false;
         }
         if (!in_array($fields[7], ['STARTED','STOPPED'], true) || (int)$fields[2] <= 0) return false;
+        if ($fields[7] === 'STARTED' && (int)$fields[9] > 0
+            && !pctActiveFieldsValid($fields[9], $fields[10], $fields[12], $fields[11])) return false;
         $records[] = $fields;
     }
     return $records ?: false;
@@ -231,7 +240,7 @@ function pctOwnsNativeFinish(array $notice, $directory, array $var, $now = null)
     $now = $now ?? time();
     $receipt = json_decode((string)@file_get_contents($directory . '/parity.check.tuning.plus.completion.json'), true);
     $valid = is_array($receipt) && is_string($receipt['action'] ?? null)
-        && pctParityKind($receipt['action']) === ($receipt['kind'] ?? null);
+        && pctDisplayKind($receipt['action']) !== '' && pctParityKind($receipt['action']) === ($receipt['kind'] ?? null);
     foreach (['start', 'end', 'status', 'errors', 'created', 'size', 'correct'] as $key) {
         $valid = $valid && is_int($receipt[$key] ?? null);
     }

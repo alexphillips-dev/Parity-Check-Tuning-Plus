@@ -12,7 +12,7 @@ import shutil
 import tarfile
 import tempfile
 import xml.etree.ElementTree as ET
-from validate_package import validate_members
+from validate_package import VERSION_PATTERN, validate_members
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = "parity.check.tuning.plus"
@@ -82,7 +82,7 @@ def manifest_channel(text, expected=None):
     if expected is not None and channel != expected:
         raise ValueError(f'Manifest channel mismatch: expected {expected}, found {channel}')
     version = xml.attrib.get('version', '')
-    if not re.fullmatch(r'[0-9]{4}\.[0-9]{2}\.[0-9]{2}(?:\.[0-9]+)?', version):
+    if not re.fullmatch(VERSION_PATTERN, version):
         raise ValueError('Invalid plugin version')
     base = f'https://raw.githubusercontent.com/{REPOSITORY}/{channel}/'
     if xml.attrib.get('name') != PLUGIN or xml.attrib.get('pluginURL') != base+f'{PLUGIN}.plg':
@@ -90,6 +90,7 @@ def manifest_channel(text, expected=None):
     downloads = xml.findall('FILE/URL')
     package = xml.findall('FILE[@Name]')
     if (len(downloads) != 1 or len(package) != 1
+            or package[0].get('Run') != 'upgradepkg --install-new'
             or package[0].find('URL') is not downloads[0]
             or downloads[0].text != base+f'archives/{PLUGIN}-{version}.txz'
             or package[0].attrib['Name'] != f'/boot/config/plugins/{PLUGIN}/{PLUGIN}-{version}.txz'):

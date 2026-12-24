@@ -25,8 +25,8 @@ All sizes=すべてのサイズ
 Analyze results from an array operation=配列演算の結果を分析する
 Another array operation is running=別の配列操作が実行中です
 Appears to be a %s array operation=のように見えます%1$s配列演算
-Apply=申し込む
-Approximate estimate from same-size Unraid checks Correction mode unknown=同一サイズからのおおよその見積り Unraid 小切手。補正モードが不明。
+Apply=適用
+Approximate estimate from same-size Unraid checks Correction mode unknown=同一サイズからのおおよその見積り Unraid チェック。補正モードが不明。
 Array coverage=アレイのカバレッジ
 Array has just been started=アレイは開始されたばかりです
 Array is being started=アレイが開始されています
@@ -63,6 +63,7 @@ Basic=基本
 Before you can set this option to Yes you must first have enabled system notifications=このオプションを「はい」に設定するには、まずシステム通知を有効にする必要があります。
 Block size=ブロックサイズ
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=ブロックは 512 バイトの論理セクターを表します。マップではディスクの健全性を判断できません。
+Both offsets must be below the lowest enabled array disk warning limit %s °C=両方のオフセットは、有効なアレイ ディスクの警告制限の最小値を下回っている必要があります (%1$s °C).
 Byte offset=バイトオフセット
 Cancel=キャンセル
 Cancel a running parity check=実行中のパリティ チェックをキャンセルする
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=一時停止を確認して�
 Check the report options, alias and HTTPS address=レポート オプション、エイリアス、HTTPS アドレスを確認します。
 Check the server, port, email addresses and login details=サーバー、ポート、電子メール アドレス、ログインの詳細を確認します。
 Checkable capacity=確認できる容量
-Checks used=使用される小切手
+Checks used=使用したチェック数
 Choose sectors or percentages=セクターまたはパーセンテージを選択してください
 Choose whether to write corrections=訂正を書くかどうかを選択してください
 Clear Assistant history=アシスタントの履歴をクリアする
@@ -97,7 +98,7 @@ Connection security=接続のセキュリティ
 Copied=コピーされました
 Copy sector=セクタのコピー
 Corrected=修正しました
-Correcting=修正中
+Correcting=修正あり
 Correction mode=補正モード
 Current restrictions=現在の制限事項
 Custom=カスタム
@@ -108,7 +109,7 @@ Data drives=データドライブ
 Data-Rebuild=データ再構築
 Date=日付
 Debug=デバッグ
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=デバッグ モードは、プラグインがアクティブになっているときの感覚をユーザーに提供することを目的としています。デバッグ モードでは、syslog ファイルに追加のログ エントリが頻繁に生成される可能性があるため、この情報に興味がない場合はデバッグ モードをアクティブのままにしないでください。
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=デバッグ モードでは、選択したログの保存先に追加の決定が記録されます。トラブルシューティング後は基本に戻ります。
 Defaults=デフォルト
 Delete all saved Assistant results=保存されているアシスタントの結果をすべて削除しますか?
 Delete result=結果の削除
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=フラッシュのみ
 Following drives overheated=次のドライブが過熱しました
 Friday=金曜日
-Full array=フルアレイ
+Full array=アレイ全体
 Full checks with matching size and correction mode Layout unknown=マッチングサイズと補正モードで完全チェック。レイアウト不明。
 Full checks with matching size, layout and correction mode=サイズ、レイアウト、修正モードを一致させて完全チェック
 High disk temperatures can shutdown server=ディスク温度が高いとサーバーがシャットダウンする可能性があります
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=パリティが存在しない�
 No restart information present=再起動情報が存在しません
 No saved Assistant checks=保存されたアシスタント チェックはありません
 No upcoming schedule edges=今後のスケジュールのエッジはありません
-Non-Correcting=非修正
+Non-Correcting=修正なし
 Non-correcting check Review disk health and parity history before deciding on a correcting check=無修正チェック。修正チェックを決定する前に、ディスクの健全性とパリティ履歴を確認してください。
 Not allowed as %s already running=次のようには許可されません%1$sすでに実行中
 Not automatic check %s=自動チェックではありません(%1$s)
@@ -395,7 +396,7 @@ Restart requested - but appears to not be happening=再起動が要求されま�
 Restart will not be attempted=再起動は試行されません
 Restarted but prior pause could not be restored=再起動しましたが、前の一時停止を復元できませんでした
 Resume=再開
-Resume %s=再開%1$s
+Resume %s=%1$s を再開
 Resume a paused array operation=一時停止したアレイ操作を再開する
 Resume an array operation at=で配列操作を再開します。
 Resume array operations on next array start=次回のアレイ開始時にアレイ操作を再開する
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=スケジュールされた設定�
 Start a partial parity check=部分パリティチェックを開始する
 Start alignment=開始セクターの位置合わせ
 Start confirmed=開始確認済み
-Start correcting check=修正チェック開始
+Start correcting check=修正ありでパリティチェックを開始
 Start date=開始日
 Start partial check=部分チェックを開始
 Start point for check=チェックの開始点
@@ -494,7 +495,7 @@ Temperature Pause and Resume=温度の一時停止と再開?
 Temperature summary=温度の概要
 Test report=試験報告書
 Testing=テスト
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=テスト モードは通常、プラグインの作成者によって、またはプラグインのバグの疑いの証拠を収集する場合にのみ使用されます。テスト モードは非常に冗長であり、大量の追加ログ エントリが生成されるため、本当に必要な場合を除き、有効にしないでください。
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=テスト モードでは、詳細なログ エントリが頻繁に生成されます。問題を調査する場合にのみ使用してください。
 The Pause and Resume times cannot be identical=一時停止時間と再開時間を同じにすることはできません。
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=一時停止時間と再開時間の増分の長さは 12 時間を超えますが、これは異例です。  これらが正しい方法だと確信していますか?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=熱関連の一時停止と再開が正しく機能するには、再開の値が一時停止の値より大きい必要があります。これは、希望の温度を計算するときに両方の一時停止と再開がディスク温度の警告値から差し引かれるためです。
@@ -615,17 +616,7 @@ Zoom out=ズームアウト
 :end
 
 :parity_tuning_plus_background_plug:
-> このオプションは、[設定] -> [システム通知] オプションを有効にした場合にのみ関係します (強く推奨)。
->
-> このオプションを次のように設定すると、<strong>はい</strong>通知が毎回送信されることを意味します
-> Appdata バックアップやムーバーなどのバックグラウンド タスクが開始または完了する時間。このオプションの場合
-> が設定されている場合、アレイの実行中にこれらの操作が開始または停止されるたびに通知が送信されます。
-> 操作を一時停止または再開するように設定していなくても、操作はアクティブになります。
-> そのようなタスクが実行されています。これは、アレイのパフォーマンスがいつ低下するかを確認するのに役立ちます。
-> この操作は、パフォーマンスの点でバックグラウンド タスクと悪影響を及ぼしている可能性があります。
->
->このような通知を受け取りたくない場合は、このオプションを **いいえ** に設定したままにしてください。
->通知は、**通知** カテゴリ メッセージとして * で指定されたターゲットに送信されます。<a href="Settings/Notifications">設定 -> 通知設定</a>*.
+> 自動一時停止が無効になっている場合でも、配列操作中にバックグラウンド タスクが開始または終了すると通知を受け取ります。以下で配信を設定します <a href="/Settings/Notifications">通知設定</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Zoom out=ズームアウト
 :end
 
 :parity_tuning_plus_critical_plug:
-> この値は、サーバーのシャットダウンがトリガーされる前に、ディスクの温度が到達できる限界ディスク温度しきい値にどの程度近づくかを示します。
-> 前に一時停止をトリガーするには、小さな正の値が必要な場合があります。Unraidディスクの温度が重大なしきい値に達したことを知らせる通知が送信されます。
+> 各ドライブの臨界温度からこのオフセットを減算して、サーバーをいつシャットダウンするかを決定します。正のオフセットを指定すると、より早くシャットダウンがトリガーされます。クリティカル制限が無効になっているドライブは除外されます。
 >
->個別のドライブに対して明示的なしきい値が定義されている場合、これが使用される値です。  そうでない場合は、グローバル設定が使用されます。
+> たとえば、55 °C の制限と 3 °C のオフセットにより、52 °C でシャットダウンがトリガーされます。
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Zoom out=ズームアウト
 :parity_tuning_plus_logging_plug:
 > **基本** は操作とエラーを報告します。 **デバッグ** は内部決定を追加します。 **テスト** では詳細な診断が追加され、頻繁にメッセージが生成される場合があります。
 >
-> システムログはRAMに保持されます。テストでは、プラグイン ディレクトリにフラッシュ ログを書き込むこともできます。 Plus はそのログを 4 MiB でローテーションし、前のログを 1 つ保持します。フラッシュ ロギングは、診断の収集中​​にのみ使用してください。
+> 新規インストールとデフォルトではシステム ログが使用されます。任意のログ レベルで宛先を選択できます。更新では、保存した選択内容が保持されます。フラッシュ ロギングは診断目的のみに使用してください。プラグインはフラッシュ ログを 4 MiB でローテーションし、以前のコピーを 1 つ保持します。
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Zoom out=ズームアウト
 :end
 
 :parity_tuning_plus_notify_plug:
-> このオプションは、[設定] -> [システム通知] オプションを有効にした場合にのみ関係します (強く推奨)。
->
-> このオプションを次のように設定すると、<strong>はい</strong>これは、プラグインが配列操作中に増分を一時停止または再開するたびに通知が送信されることを意味します。
->
->このような通知を受け取りたくない場合は、このオプションを **いいえ** に設定したままにしてください。
->
->単なる情報と見なされる通知は、**通常** (緑色) カテゴリ メッセージとして * で指定されたターゲットに送信されます。<a href="Settings/Notifications">設定 -> 通知設定</a>* ただし、より重要なものは、適切と思われる場合、**警告** (オレンジ) または *エラー** (赤色) タイプの通知を使用します。
+> スケジュールされた増分中の一時停止と再開の通知を有効にします。以下で配信を設定します <a href="/Settings/Notifications">通知設定</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Zoom out=ズームアウト
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> **Yes** に設定すると、アレイまたはプール内のいずれかのディスクが定義された温度しきい値に達した場合に、サーバーの適切なシャットダウンが自動的に開始されます。
-> 温度は、**クリティカル** ディスク温度レベルに設定されたしきい値と比較してチェックされます。個々のドライブに対して限界温度が定義されている場合 ([メイン] タブでドライブをクリックしてアクセス)、これが使用される値です。グローバル設定ではない場合 (*<a href="Settings/DisplaySettings">設定 -> 表示設定</a>）が使用されます。
+> アレイまたはプール ドライブが、設定されたオフセットを差し引いた臨界温度に達したときに、自動サーバー シャットダウンを有効にします。個々のドライブの制限とグローバルのデフォルトを確認します。 <a href="/Settings/DisplaySettings">表示設定</a>.
 >
->このオプションは、何らかの理由でシステムの冷却システムが不十分である場合、または何らかの方法で障害が発生した場合にトリガーされることを目的としています。過熱によりディスクが損傷する前に、適切なシャットダウンを実行したいという考えがあります。トリガーされるシャットダウンは、機能的には、メイン ページのシャットダウン ボタンを押した場合と同じです。UnraidGUI。通知が有効になっている場合は、これが発生したことを示す通知が送信されます。
+> プラグインはシャットダウン前にアラートを送信し、30 秒後に温度と設定を再度チェックします。次にアレイが起動すると、プラグインは前回のサーマル シャットダウンを記録します。
 >
->このようなシャットダウン後にサーバーが再度起動され、アレイが起動されると、理由がわからなかった場合に備えて、温度に関連したシャットダウンが発生したことが通知されます。
->
->**注意:** アレイ操作が不完全な間にアレイが停止した場合、デフォルトのUnraidこの動作では、これまでの進行状況が失われ、最初からやり直すことしかできません。
->
->このプラグインで再起動オプションを有効にしており、*かつ* シャットダウンが適切なシャットダウンである場合は、以前に到達した時点からアレイ操作を再起動しようとします。
+> **注意**
+> 操作が中断されると、進行状況が失われる可能性があります。再起動が有効な場合、プラグインはクリーン シャットダウン後に対象となる操作を再起動しようとします。
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> このオプションを **はい** に設定すると、ドライブの温度によりプラグインがアレイ操作を一時停止または再開するたびに通知が送信されます。<br>このような通知を受け取りたくない場合は、このオプションを **いいえ** に設定したままにしてください。通知は、**通知** カテゴリ メッセージとして * で指定されたターゲットに送信されます。<a href="Settings/Notifications">設定 -> 通知設定</a>*.
+> このオプションを **はい** に設定すると、ドライブの温度によりプラグインがアレイ操作を一時停止または再開するたびに通知が送信されます。<br>このような通知を受け取りたくない場合は、このオプションを **いいえ** に設定したままにしてください。通知は、**通知** カテゴリ メッセージとして * で指定されたターゲットに送信されます。<a href="/Settings/Notifications">設定 -> 通知設定</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

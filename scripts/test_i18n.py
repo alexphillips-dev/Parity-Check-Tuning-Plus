@@ -66,6 +66,37 @@ class Languages(unittest.TestCase):
         }echo json_encode($count);'''
         self.assertGreater(self.php(code),500)
 
+    def test_operational_terms_help_and_notification_templates(self):
+        overrides = read(ROOT/'translations/overrides.json')
+        metadata = read(BASE/'locales/locales.json')
+        for code in metadata['locales']:
+            catalog = read(BASE/'locales'/f'{code}.json')
+            self.assertNotEqual(catalog['No'], catalog['Yes'], code)
+            self.assertNotEqual(catalog['Non-Correcting'], catalog['Correcting'], code)
+            if code != 'en_US':
+                for key in ['Resume', 'Resume %s', 'Checks used', 'Apply', 'Start correcting check',
+                            'Non-Correcting', 'Correcting', 'Full array']:
+                    self.assertEqual(catalog[key], overrides[code][key], (code,key))
+            if code in ['bs_BA', 'hr_HR', 'sl_SI', 'sr_RS']:
+                self.assertEqual(catalog['No'], 'Не' if code == 'sr_RS' else 'Ne')
+            for key in ('background','notify','temp_notify','shutdown'):
+                self.assertIn('href="/Settings/',catalog[f'_parity_tuning_plus_{key}_plug'],code)
+        runtime = json.dumps((BASE/f'{PLUGIN}.i18n.php').as_posix())
+        actual = self.php('require '+runtime+''';
+            $out = [];
+            foreach (['de_DE','fr_FR','es_ES','ja_JA','ar_AR'] as $locale) {
+                $_SESSION['locale']=$locale;
+                $out[]=[pctT('Apply'),pctT('Resume'),sprintf(pctT('Resume %s'),'TEST'),pctT('min')];
+            }
+            echo json_encode($out);''')
+        self.assertEqual(actual, [
+            ['Übernehmen','Fortsetzen','TEST fortsetzen','min'],
+            ['Appliquer','Reprendre','Reprendre TEST','min'],
+            ['Aplicar','Reanudar','Reanudar TEST','min'],
+            ['適用','再開','TEST を再開','分'],
+            ['تطبيق','استئناف','استئناف TEST','دقيقة'],
+        ])
+
     def test_translated_html_and_javascript_are_escaped(self):
         with tempfile.TemporaryDirectory(prefix='pct-plus-i18n-') as directory:
             root=Path(directory)

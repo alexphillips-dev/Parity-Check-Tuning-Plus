@@ -63,6 +63,7 @@ Basic=Podstawowe
 Before you can set this option to Yes you must first have enabled system notifications=Zanim będziesz mógł ustawić tę opcję na Tak, musisz najpierw włączyć powiadomienia systemowe.
 Block size=Rozmiar bloku
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Bloki reprezentują sektory logiczne o wielkości 512 bajtów. Mapa nie może określić kondycji dysku.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Obydwa przesunięcia muszą znajdować się poniżej najniższego włączonego limitu ostrzeżeń dotyczących dysku macierzowego (%1$s °C).
 Byte offset=Przesunięcie bajtu
 Cancel=Anuluj
 Cancel a running parity check=Anuluj bieżącą kontrolę parzystości
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Sprawdź pauzę Unraid przed 
 Check the report options, alias and HTTPS address=Sprawdź opcje raportu, alias i adres HTTPS.
 Check the server, port, email addresses and login details=Sprawdź serwer, port, adresy e-mail i dane logowania.
 Checkable capacity=Możliwość sprawdzenia pojemności
-Checks used=Sprawdzone
+Checks used=Wykorzystane kontrole
 Choose sectors or percentages=Wybierz sektory lub wartości procentowe
 Choose whether to write corrections=Zdecyduj, czy chcesz pisać poprawki
 Clear Assistant history=Wyczyść historię Asystenta
@@ -97,7 +98,7 @@ Connection security=Bezpieczeństwo połączenia
 Copied=Skopiowano
 Copy sector=Skopiuj sektor
 Corrected=Poprawione
-Correcting=Poprawianie
+Correcting=Z korektą
 Correction mode=Tryb korekcji
 Current restrictions=Aktualne ograniczenia
 Custom=Niestandardowe
@@ -108,7 +109,7 @@ Data drives=Dyski danych
 Data-Rebuild=Odbudowa danych
 Date=Data
 Debug=Debuguj
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Tryb debugowania ma dać użytkownikom wyczucie, kiedy wtyczka jest aktywna. Tryb debugowania może generować częste dodatkowe wpisy dziennika w pliku syslog, więc nie zostawiaj trybu debugowania aktywnego, jeśli nie interesują Cię te informacje.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Tryb debugowania rejestruje dodatkowe decyzje w wybranym miejscu docelowym dziennika. Po rozwiązaniu problemu wróć do wersji podstawowej.
 Defaults=Domyślne
 Delete all saved Assistant results=Usunąć wszystkie zapisane wyniki Asystenta?
 Delete result=Usuń wynik
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=Tylko Flash
 Following drives overheated=Następujące dyski uległy przegrzaniu
 Friday=piątek
-Full array=Pełna tablica
+Full array=Cała macierz
 Full checks with matching size and correction mode Layout unknown=Pełna kontrola z dopasowaniem rozmiaru i trybem korekcji. Układ nieznany.
 Full checks with matching size, layout and correction mode=Pełne kontrole z dopasowaniem rozmiaru, układu i trybu korekcji
 High disk temperatures can shutdown server=Wysoka temperatura dysku może spowodować zamknięcie serwera
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=Brak parzystości, więc nie ma 
 No restart information present=Brak informacji o ponownym uruchomieniu
 No saved Assistant checks=Brak zapisanych kontroli Asystenta
 No upcoming schedule edges=Brak nadchodzących krawędzi harmonogramu
-Non-Correcting=Niekorygujące
+Non-Correcting=Bez korekty
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Kontrola niekorygująca. Przed podjęciem decyzji o sprawdzeniu korygującym sprawdź stan dysku i historię parzystości.
 Not allowed as %s already running=Niedozwolone jako%1$sjuż działa
 Not automatic check %s=Nie sprawdzanie automatyczne (%1$s)
@@ -395,7 +396,7 @@ Restart requested - but appears to not be happening=Zażądano ponownego uruchom
 Restart will not be attempted=Próba ponownego uruchomienia nie zostanie podjęta
 Restarted but prior pause could not be restored=Uruchomiono ponownie, ale nie można było przywrócić wcześniejszej pauzy
 Resume=Wznów
-Resume %s=Wznów%1$s
+Resume %s=Wznów %1$s
 Resume a paused array operation=Wznów wstrzymaną operację na tablicy
 Resume an array operation at=Wznów operację na tablicy o godz
 Resume array operations on next array start=Wznów operacje na tablicy przy następnym uruchomieniu tablicy
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Rozpocznij kontrolę parzystości z
 Start a partial parity check=Rozpocznij częściową kontrolę parzystości
 Start alignment=Wyrównanie sektora początkowego
 Start confirmed=Start potwierdzony
-Start correcting check=Rozpocznij korygowanie kontroli
+Start correcting check=Rozpocznij sprawdzanie parzystości z korektą
 Start date=Data rozpoczęcia
 Start partial check=Rozpocznij częściową kontrolę
 Start point for check=Punkt początkowy do sprawdzenia
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Temperatura Wstrzymaj i wznów?
 Temperature summary=Podsumowanie temperatury
 Test report=Raport z testu
 Testing=Testowanie
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Tryb testowy jest zwykle używany tylko przez autora wtyczki lub podczas zbierania dowodów na podejrzenie błędu we wtyczce. Tryb testowy jest bardzo szczegółowy i generuje wiele dodatkowych wpisów w dzienniku, więc nie chcesz go włączać, chyba że jest to naprawdę konieczne.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Tryb testowy generuje szczegółowe i częste wpisy w dzienniku. Używaj go tylko podczas badania problemu.
 The Pause and Resume times cannot be identical=Czasy wstrzymania i wznowienia nie mogą być identyczne.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Czasy pauzy i wznowienia dadzą przyrost o długości ponad 12 godzin, co jest niezwykłe.  Czy jesteś pewien, że to właściwa droga?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Wartość Wznów musi być większa niż wartość Wstrzymaj, aby funkcje Wstrzymania i Wznowienia związane z ciepłem działały prawidłowo, ponieważ obie wartości są odejmowane od wartości ostrzegawczej temperatury dysku podczas obliczania żądanej temperatury
@@ -615,17 +616,7 @@ Sprawdź zgłoszone błędy parzystości w wybranym zakresie. Po usunięciu przy
 :end
 
 :parity_tuning_plus_background_plug:
-> Ta opcja ma zastosowanie tylko wtedy, gdy włączyłeś opcję Ustawienia->Powiadomienia systemowe (bardzo zalecane).
->
-> Ustawienie tej opcji na<strong>Tak</strong>oznacza, że będziesz otrzymywać powiadomienia co
-> czas rozpoczęcia lub zakończenia zadania w tle, takiego jak kopia zapasowa aplikacji lub narzędzie do przenoszenia. Jeśli ta opcja
-> jest ustawiona, powiadomienie jest wysyłane za każdym razem, gdy te operacje rozpoczynają się lub kończą na tablicy
-> operacja jest aktywna, nawet jeśli nie ustawiono wstrzymania lub wznowienia operacji
-> takie zadania są uruchomione. Może to być pomocne przy sprawdzaniu wydajności tablicy
-> operacja prawdopodobnie będzie źle współdziałać z zadaniem w tle pod względem wydajności.
->
->Jeśli nie chcesz otrzymywać takich powiadomień, pozostaw tę opcję ustawioną na **Nie**.
->Powiadomienie jest wysyłane jako wiadomość kategorii **Powiadomienie** do celów określonych w *<a href="Settings/Notifications">Ustawienia->Ustawienia powiadomień</a>*.
+> Powiadamiaj mnie, gdy zadanie w tle rozpocznie się lub zakończy podczas operacji na tablicy, nawet jeśli automatyczne wstrzymywanie jest wyłączone. Skonfiguruj dostawę w ramach <a href="/Settings/Notifications">Ustawienia powiadomień</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Sprawdź zgłoszone błędy parzystości w wybranym zakresie. Po usunięciu przy
 :end
 
 :parity_tuning_plus_critical_plug:
-> Wartość ta wskazuje, jak blisko wartości ustawionej dla krytycznego progu temperatury dysku, jaką może osiągnąć temperatura dysku, zanim nastąpi wyłączenie serwera.
-> Możesz chcieć, aby mała wartość dodatnia uruchomiła wcześniej pauzęUnraidzajmie się wysłaniem powiadomienia o osiągnięciu krytycznego progu temperatury dla dysku.
+> Odejmij to przesunięcie od temperatury krytycznej każdego dysku, aby określić, kiedy należy wyłączyć serwer. Dodatnie przesunięcie powoduje wcześniejsze wyłączenie. Dysk z wyłączonym limitem krytycznym jest wykluczony.
 >
->Jeśli dla pojedynczego napędu zdefiniowano wyraźny próg, wówczas jest to używana wartość.  W przeciwnym razie użyte zostanie ustawienie globalne.
+> Na przykład limit 55°C i przesunięcie 3°C powodują wyłączenie przy 52°C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Sprawdź zgłoszone błędy parzystości w wybranym zakresie. Po usunięciu przy
 :parity_tuning_plus_logging_plug:
 > **Podstawowy** raportuje operacje i błędy. **Debugowanie** dodaje decyzje wewnętrzne. **Testowanie** dodaje szczegółową diagnostykę i może generować częste komunikaty.
 >
-> Dziennik systemowy jest przechowywany w pamięci RAM. Testowanie może również zapisać dziennik flash w katalogu wtyczki. Plus obraca ten dziennik z prędkością 4 MiB i zachowuje jeden poprzedni dziennik. Używaj rejestrowania flash tylko podczas zbierania danych diagnostycznych.
+> Nowe instalacje i ustawienia domyślne korzystają z dziennika systemowego. Miejsce docelowe możesz wybrać na dowolnym poziomie logowania. Aktualizacje zachowują zapisany wybór. Rejestrowania flash używaj wyłącznie do celów diagnostycznych. Wtyczka obraca dziennik flash o wielkości 4 MiB i zachowuje jedną poprzednią kopię.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Sprawdź zgłoszone błędy parzystości w wybranym zakresie. Po usunięciu przy
 :end
 
 :parity_tuning_plus_notify_plug:
-> Ta opcja ma zastosowanie tylko wtedy, gdy włączyłeś opcję Ustawienia->Powiadomienia systemowe (wysoce zalecane).
->
-> Ustawienie tej opcji na<strong>Tak</strong>oznacza, że ​​otrzymasz powiadomienie za każdym razem, gdy wtyczka wstrzymuje lub wznawia przyrost podczas operacji na tablicy.
->
->Jeśli nie chcesz otrzymywać takich powiadomień, pozostaw tę opcję ustawioną na **Nie**.
->
->Powiadomienia uważane za informacyjne są wysyłane jako wiadomość kategorii **Normalna** (zielona) do odbiorców określonych w *<a href="Settings/Notifications">Ustawienia->Ustawienia powiadomień</a>*, choć ważniejsze będą używać powiadomień typu **Ostrzeżenie** (pomarańczowy) lub *Błąd** (czerwony), tam gdzie uzna to za stosowne.
+> Włącz powiadomienia o wstrzymaniach i wznowieniach podczas zaplanowanych przyrostów. Skonfiguruj dostawę w ramach <a href="/Settings/Notifications">Ustawienia powiadomień</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Sprawdź zgłoszone błędy parzystości w wybranym zakresie. Po usunięciu przy
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Jeśli ustawione na **Tak**, automatycznie rozpocznie się dokładne zamykanie serwera, jeśli którykolwiek dysk w macierzy lub pulach osiągnie zdefiniowany próg temperatury.
-> Temperatury są sprawdzane względem progów ustawionych dla **Krytycznych** poziomów temperatur dysków. Jeżeli dla pojedynczego napędu zdefiniowano temperaturę krytyczną (dostępną po kliknięciu na dysk w zakładce Główne), wówczas jest to używana wartość. Jeśli nie ustawienie globalne (*<a href="Settings/DisplaySettings">Ustawienia->Ustawienia wyświetlania</a>) zostanie wykorzystany.
+> Włącz automatyczne wyłączanie serwera, gdy macierz lub dysk w puli osiągnie temperaturę krytyczną pomniejszoną o skonfigurowane przesunięcie. Sprawdź limity poszczególnych dysków i globalne ustawienia domyślne w sekcji <a href="/Settings/DisplaySettings">Ustawienia wyświetlania</a>.
 >
->Ta opcja ma zostać uruchomiona, jeśli z jakiegoś powodu układ chłodzenia systemu jest niewystarczający lub w jakiś sposób uległ awarii. Pomysł jest taki, że chcesz przeprowadzić dokładne zamknięcie systemu, zanim dyski ulegną uszkodzeniu w wyniku przegrzania. Wywołane zamknięcie działa w taki sam sposób, jak w przypadku naciśnięcia przycisku Wyłącz na stronie głównejUnraidgraficzny interfejs użytkownika. Jeśli powiadomienia są włączone, zostanie wysłane powiadomienie, że tak się stało.
+> Wtyczka wysyła alert przed wyłączeniem i ponownie sprawdza temperaturę i ustawienia po 30 sekundach. Przy następnym uruchomieniu macierzy wtyczka rejestruje poprzednie wyłączenie termiczne.
 >
->When the server is started up again after such a shutdown then when the array is started you will be notified that a temperature related shutdown happened in case you were not aware of the reason.
->
->**UWAGA:** Jeśli tablica zostanie zatrzymana, gdy operacja na tablicy nie została ukończona, następuje ustawienie domyślneUnraidzachowanie polega na tym, że dotychczasowy postęp został utracony i można go jedynie rozpocząć od początku.
->
->Jeśli włączyłeś opcję ponownego uruchomienia w tej wtyczce *i* zamknięcie jest czystym zamknięciem), wówczas zostanie podjęta próba ponownego uruchomienia operacji macierzy od punktu, w którym została wcześniej osiągnięta.
+> **Uwaga**
+> Przerwana operacja może spowodować utratę postępu. Jeśli ponowne uruchomienie jest włączone, wtyczka spróbuje ponownie uruchomić kwalifikujące się operacje po czystym zamknięciu.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Ustawienie tej opcji na **Tak** oznacza, że otrzymasz powiadomienie za każdym razem, gdy wtyczka wstrzymuje lub wznawia działanie macierzy ze względu na temperaturę dysków.<br>Jeśli nie chcesz otrzymywać takich powiadomień, pozostaw tę opcję ustawioną na **Nie**. Powiadomienie jest wysyłane jako wiadomość kategorii **Powiadomienie** do celów określonych w *<a href="Settings/Notifications">Ustawienia->Ustawienia powiadomień</a>*.
+> Ustawienie tej opcji na **Tak** oznacza, że otrzymasz powiadomienie za każdym razem, gdy wtyczka wstrzymuje lub wznawia działanie macierzy ze względu na temperaturę dysków.<br>Jeśli nie chcesz otrzymywać takich powiadomień, pozostaw tę opcję ustawioną na **Nie**. Powiadomienie jest wysyłane jako wiadomość kategorii **Powiadomienie** do celów określonych w *<a href="/Settings/Notifications">Ustawienia->Ustawienia powiadomień</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

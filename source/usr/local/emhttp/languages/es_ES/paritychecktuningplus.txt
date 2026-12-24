@@ -26,7 +26,7 @@ Analyze results from an array operation=Analizar los resultados de una operació
 Another array operation is running=Se está ejecutando otra operación de matriz
 Appears to be a %s array operation=Parece ser una operación de matriz %1$s
 Apply=Aplicar
-Approximate estimate from same-size Unraid checks Correction mode unknown=Estimación aproximada del mismo tamaño. Unraid cheques. Modo de corrección desconocido.
+Approximate estimate from same-size Unraid checks Correction mode unknown=Estimación basada en comprobaciones de Unraid del mismo tamaño. Se desconoce el modo de corrección.
 Array coverage=Cobertura de matriz
 Array has just been started=La matriz acaba de iniciarse
 Array is being started=Se está iniciando la matriz
@@ -63,6 +63,7 @@ Basic=Básico
 Before you can set this option to Yes you must first have enabled system notifications=Antes de poder configurar esta opción en Sí, primero debe haber habilitado las notificaciones del sistema.
 Block size=Tamaño del bloque
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Los bloques representan sectores lógicos de 512 bytes. El mapa no puede determinar el estado del disco.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Ambas compensaciones deben estar por debajo del límite de advertencia de disco de matriz habilitado más bajo (%1$s °C).
 Byte offset=Desplazamiento de bytes
 Cancel=Cancelar
 Cancel a running parity check=Cancelar una verificación de paridad en ejecución
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Comprueba la pausa en Unraid 
 Check the report options, alias and HTTPS address=Verifique las opciones del informe, alias y dirección HTTPS.
 Check the server, port, email addresses and login details=Verifique el servidor, el puerto, las direcciones de correo electrónico y los detalles de inicio de sesión.
 Checkable capacity=Capacidad comprobable
-Checks used=Cheques utilizados
+Checks used=Comprobaciones utilizadas
 Choose sectors or percentages=Elige sectores o porcentajes
 Choose whether to write corrections=Elija si desea escribir correcciones
 Clear Assistant history=Borrar historial del Asistente
@@ -86,7 +87,7 @@ Click to show Array Operations history=Haga clic para mostrar el historial de op
 Click to show Parity check entries from syslog=Haga clic para mostrar las entradas de verificación de paridad de syslog
 Close=Cerrar
 Command Line was=La línea de comando era
-Compare similar checks=Comparar cheques similares
+Compare similar checks=Comparar controles similares
 Completed=Completado
 Completed full parity checks only Missing values are excluded from averages=Completó únicamente verificaciones de paridad completas. Los valores faltantes se excluyen de los promedios.
 Completed partial check %s=Verificación parcial completada (%1$s)
@@ -97,7 +98,7 @@ Connection security=Seguridad de la conexión
 Copied=Copiado
 Copy sector=Copiar sector
 Corrected=Corregido
-Correcting=Corrección
+Correcting=Con corrección
 Correction mode=Modo de corrección
 Current restrictions=Restricciones actuales
 Custom=personalizado
@@ -108,7 +109,7 @@ Data drives=unidades de datos
 Data-Rebuild=Reconstrucción de datos
 Date=Fecha
 Debug=Depurar
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=El modo de depuración está destinado a dar a los usuarios una idea de cuándo está activo el complemento. El modo de depuración puede generar entradas de registro adicionales frecuentes en el archivo syslog, por lo que no deje el modo de depuración activo si no está interesado en esta información.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=El modo de depuración registra decisiones adicionales en el destino de registro seleccionado. Regrese a Básico después de solucionar el problema.
 Defaults=Valores predeterminados
 Delete all saved Assistant results=¿Eliminar todos los resultados guardados del Asistente?
 Delete result=Eliminar resultado
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=No hay paridad presente, por lo 
 No restart information present=No hay información de reinicio presente
 No saved Assistant checks=No hay comprobaciones del Asistente guardadas
 No upcoming schedule edges=No hay límites de programación próximos
-Non-Correcting=No corregir
+Non-Correcting=Sin corrección
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Cheque no corrector. Revise el estado del disco y el historial de paridad antes de decidir realizar una verificación de corrección.
 Not allowed as %s already running=No permitido porque %1$s ya se está ejecutando
 Not automatic check %s=Verificación no automática (%1$s)
@@ -308,7 +309,7 @@ Parity drives=Unidades de paridad
 Parity-Check=Verificación de paridad
 Parity-Sync=Sincronización de paridad
 Partial=Parcial
-Partial check=cheque parcial
+Partial check=control parcial
 Partial check not started=Verificación parcial no iniciada
 Partial checks completed=Comprobaciones parciales completadas
 Partial checks with errors=Comprobaciones parciales con errores.
@@ -364,7 +365,7 @@ Range=Rango
 Range from start point=Rango desde el punto de inicio
 Raw entries=Entradas sin procesar
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Vuelva a ingresar la contraseña si cambia el servidor, el puerto, la seguridad o el nombre de usuario. Deje ambos campos de inicio de sesión vacíos para una retransmisión sin autenticación.
-Read Check=Leer cheque
+Read Check=Comprobación de lectura
 Read-Check=Lectura-comprobación
 Ready=Listo
 Recent increments=Incrementos recientes
@@ -394,8 +395,8 @@ Restart pending=Reiniciar pendiente
 Restart requested - but appears to not be happening=Reinicio solicitado, pero parece no estar sucediendo
 Restart will not be attempted=No se intentará reiniciar
 Restarted but prior pause could not be restored=Reiniciado pero la pausa anterior no se pudo restaurar
-Resume=Currículum
-Resume %s=Currículum %1$s
+Resume=Reanudar
+Resume %s=Reanudar %1$s
 Resume a paused array operation=Reanudar una operación de matriz pausada
 Resume an array operation at=Reanudar una operación de matriz en
 Resume array operations on next array start=Reanudar las operaciones de la matriz en el siguiente inicio de la matriz
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Iniciar una verificación de parida
 Start a partial parity check=Iniciar una verificación de paridad parcial
 Start alignment=Alineación del sector inicial
 Start confirmed=Inicio confirmado
-Start correcting check=Comience a corregir el cheque
+Start correcting check=Iniciar comprobación de paridad con corrección
 Start date=Fecha de inicio
 Start partial check=Iniciar verificación parcial
 Start point for check=Punto de inicio para el control
@@ -494,7 +495,7 @@ Temperature Pause and Resume=¿Pausa y reanudación de temperatura?
 Temperature summary=Resumen de temperatura
 Test report=Informe de prueba
 Testing=Pruebas
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=El modo de prueba normalmente sólo lo utiliza el autor del complemento o cuando se recopila evidencia de un error sospechoso en el complemento. El modo de prueba es muy detallado y genera muchas entradas de registro adicionales, por lo que no desea habilitarlo a menos que sea realmente necesario.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=El modo de prueba produce entradas de registro detalladas y frecuentes. Úselo sólo mientras investiga un problema.
 The Pause and Resume times cannot be identical=Los tiempos de pausa y reanudación no pueden ser idénticos.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Los tiempos de pausa y reanudación darían un incremento de más de 12 horas, lo cual es inusual.  ¿Estás seguro de que estos son los correctos?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=El valor de Reanudar debe ser mayor que el de Pausa para que la Pausa y la Reanudar relacionadas con el calor funcionen correctamente, ya que ambos se restan del valor de advertencia de temperatura del disco al calcular la temperatura deseada.
@@ -533,7 +534,7 @@ Unknown size=Tamaño desconocido
 Unobserved=no observado
 Unraid HTTPS address=Unraid dirección HTTPS
 Unraid cumulative scheduling controls increments=Unraid incrementos de controles de programación acumulativos
-Unraid scheduled check=Unraid cheque programado
+Unraid scheduled check=Unraid control programado
 Unraid server name=Unraid nombre del servidor
 Unraid version=Versión de Unraid
 Unrecognized option=Opción no reconocida
@@ -564,7 +565,7 @@ Weekly=Semanal
 What does a parity error mean=¿Qué significa un error de paridad?
 Write Corrections to Parity=Escribir correcciones a la paridad
 Write current settings to syslog=Escribir la configuración actual en syslog
-Yes.=si
+Yes.=Sí
 Your saved selection matches the old 100-sector default=Su selección guardada coincide con el antiguo valor predeterminado de 100 sectores.
 Zoom in=Acercar
 Zoom out=Alejar
@@ -615,17 +616,7 @@ Investigue los errores de paridad informados en un rango seleccionado. Después 
 :end
 
 :parity_tuning_plus_background_plug:
-> Esta opción sólo es relevante si ha habilitado la opción Configuración->Notificaciones del sistema (muy recomendable).
->
-> Establecer esta opción en<strong>si</strong>significa que se le enviará una notificación cada
-> momento en que se inicia o completa una tarea en segundo plano, como Appdata Backup o mover. Si esta opción
-> está configurado, la notificación se envía cada vez que estas operaciones comienzan o se detienen mientras una matriz
-> La operación está activa incluso si no ha configurado la operación para pausarla o reanudarla mientras
-> tales tareas se están ejecutando. Esto puede resultar útil para ayudar a ver cuándo mejora el rendimiento de la matriz.
-> Es probable que la operación interactúe mal con la tarea en segundo plano en términos de rendimiento.
->
->Si prefiere no recibir dichas notificaciones, deje esta opción configurada en **No**.
->La notificación se envía como un mensaje de categoría **Aviso** a los destinatarios especificados en *<a href="Settings/Notifications">Configuración->Configuración de notificaciones</a>*.
+> Notificarme cuando una tarea en segundo plano comienza o finaliza durante una operación de matriz, incluso si la pausa automática está desactivada. Configurar la entrega en <a href="/Settings/Notifications">Configuración de notificaciones</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Investigue los errores de paridad informados en un rango seleccionado. Después 
 :end
 
 :parity_tuning_plus_critical_plug:
-> Este valor indica qué tan cerca del valor establecido para el umbral de temperatura crítica del disco se permite que alcance la temperatura de un disco antes de que se active el apagado del servidor.
-> Es posible que desee que un pequeño valor positivo active la pausa antes de que Unraid le envíe una notificación de que se ha alcanzado el umbral crítico de temperatura para un disco.
+> Reste esta compensación de la temperatura crítica de cada unidad para determinar cuándo apagar el servidor. Una compensación positiva desencadena el cierre antes. Se excluye una unidad con un límite crítico deshabilitado.
 >
->Si se ha definido un umbral explícito para una unidad individual, este es el valor utilizado.  De lo contrario, se utilizará la configuración global.
+> Por ejemplo, un límite de 55 °C y una compensación de 3 °C activan el apagado a 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Investigue los errores de paridad informados en un rango seleccionado. Después 
 :parity_tuning_plus_logging_plug:
 > **Básico** informa operaciones y errores. **Depurar** agrega decisiones internas. **Las pruebas** agregan diagnósticos detallados y pueden generar mensajes frecuentes.
 >
-> El registro del sistema se guarda en la RAM. Las pruebas también pueden escribir un registro flash en el directorio del complemento. Además, rota ese registro a 4 MiB y mantiene un registro anterior. Utilice el registro flash únicamente mientras recopila diagnósticos.
+> Las nuevas instalaciones y los valores predeterminados utilizan el registro del sistema. Puede elegir el destino en cualquier nivel de registro. Las actualizaciones conservan su elección guardada. Utilice el registro flash solo para diagnóstico. El complemento rota el registro flash a 4 MiB y conserva una copia anterior.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Investigue los errores de paridad informados en un rango seleccionado. Después 
 :end
 
 :parity_tuning_plus_notify_plug:
-> Esta opción sólo es relevante si ha habilitado la opción Configuración->Notificaciones del sistema (muy recomendable).
->
-> Establecer esta opción en<strong>si</strong>significa que se le enviará una notificación cada vez que el complemento haga una pausa o reanude un incremento durante una operación de matriz.
->
->Si prefiere no recibir dichas notificaciones, deje esta opción configurada en **No**.
->
->Las notificaciones que se consideran solo informativas se envían como un mensaje de categoría **Normal** (verde) a los objetivos especificados en *<a href="Settings/Notifications">Configuración->Configuración de notificaciones</a>*, aunque las más importantes utilizarán notificaciones de tipo **Aviso** (naranja) o *Error** (rojo) cuando lo crea oportuno.
+> Habilite notificaciones para pausas y reanudaciones durante los incrementos programados. Configurar la entrega en <a href="/Settings/Notifications">Configuración de notificaciones</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Investigue los errores de paridad informados en un rango seleccionado. Después 
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Si se establece en **Sí**, se iniciará automáticamente un apagado ordenado del servidor si algún disco de la matriz o de los grupos alcanza el umbral de temperatura definido.
-> Las temperaturas se comparan con los umbrales establecidos para los niveles de temperatura del disco **críticos**. Si se ha definido una temperatura crítica para una unidad individual (a la que se accede haciendo clic en la unidad en la pestaña Principal), este es el valor utilizado. Si no es la configuración global (*<a href="Settings/DisplaySettings">Configuración->Configuración de pantalla</a>) se utilizará.
+> Habilite el apagado automático del servidor cuando una unidad de matriz o grupo alcance su temperatura crítica menos el desplazamiento configurado. Verifique los límites de unidad individuales y los valores predeterminados globales en <a href="/Settings/DisplaySettings">Configuración de pantalla</a>.
 >
->Esta opción está destinada a activarse si por algún motivo el sistema de refrigeración del sistema es insuficiente o si ha fallado de alguna manera. La idea es que desee realizar un apagado ordenado antes de que los discos se dañen debido al sobrecalentamiento. El apagado que se activa es funcionalmente el mismo que sería el caso de presionar el botón Apagar en la página principal de la GUI de Unraid. Si las notificaciones están habilitadas, se le enviará una para indicar que esto ha sucedido.
+> El complemento envía una alerta antes del apagado y verifica las temperaturas y la configuración nuevamente después de 30 segundos. La próxima vez que se inicia la matriz, el complemento registra el apagado térmico anterior.
 >
->Cuando el servidor se reinicie nuevamente después de dicho apagado, cuando se inicie la matriz, se le notificará que se produjo un apagado relacionado con la temperatura en caso de que no estuviera al tanto del motivo.
->
->**PRECAUCIÓN:** Si la matriz se detiene mientras una operación de matriz está incompleta, entonces el comportamiento predeterminado de Unraid es que el progreso hasta el momento se pierde y solo se puede reiniciar desde el principio.
->
->Si ha habilitado la opción de reinicio en este complemento *y* el apagado es un apagado ordenado), se intentará reiniciar la operación de la matriz desde el punto al que había llegado anteriormente.
+> **Precaución**
+> Una operación interrumpida puede perder progreso. Si el reinicio está habilitado, el complemento intenta reiniciar las operaciones elegibles después de un apagado limpio.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Establecer esta opción en **Sí** significa que se le enviará una notificación cada vez que el complemento detenga o reanude una operación de matriz debido a la temperatura de sus unidades.<br>Si prefiere no recibir dichas notificaciones, deje esta opción configurada en **No**. La notificación se envía como un mensaje de categoría **Aviso** a los destinatarios especificados en *<a href="Settings/Notifications">Configuración->Configuración de notificaciones</a>*.
+> Establecer esta opción en **Sí** significa que se le enviará una notificación cada vez que el complemento detenga o reanude una operación de matriz debido a la temperatura de sus unidades.<br>Si prefiere no recibir dichas notificaciones, deje esta opción configurada en **No**. La notificación se envía como un mensaje de categoría **Aviso** a los destinatarios especificados en *<a href="/Settings/Notifications">Configuración->Configuración de notificaciones</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
@@ -849,7 +829,7 @@ exit code=código de salida
 finished=terminado
 hr=hora
 manual=manuales
-min=mín.
+min=min
 mover=agente de mudanzas
 no action taken as appears restart outstanding=no se ha realizado ninguna acción, ya que parece reiniciar pendiente
 no array operation in progress=no hay operación de matriz en progreso

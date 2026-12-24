@@ -95,8 +95,9 @@ def check_defaults(old):
     assert current.keys() == original.keys()
     differences = {key:(original[key],current[key]) for key in original if original[key] != current[key]}
     assert differences == {'parityTuningPlusBackground': ('"1"','"0"'),
+                           'parityTuningPlusLogTarget': ('"1"','"0"'),
                            'parityProblemPlusEndSector': ('"100"','"20971520"')}, differences
-    print(f'PASS: {len(current)} retained settings; documented background notification and 10 GiB Assistant defaults differ.')
+    print(f'PASS: {len(current)} retained settings; background notification, syslog-only and 10 GiB Assistant defaults differ.')
 
 
 def check_policies(old):
@@ -105,7 +106,7 @@ def check_policies(old):
     function operationTriggerType(){return $GLOBALS['trigger'];}'''
     code = ''.join(definitions(path, ['configuredAction','isRunInIncrements'], ns, stubs)
                    for ns,path in [('Original',old/f'{ORIGINAL}.php'),('Current',CURRENT/f'{PLUGIN}.php')])
-    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.schedule.php').as_posix())+',["pctScheduleTypes","pctOperationUsesSchedule"]));'
+    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.schedule.php').as_posix())+',["pctScheduleEligibility","pctScheduleTypes","pctOperationUsesSchedule"]));'
     code += r'''
     $parityTuningPlusDescription='fixture';$count=0;
     $keys=['Scheduled','Manual','Automatic','Recon','Clear'];
@@ -162,6 +163,8 @@ def check_state(old, scratch):
     for name in ['SCHEDULED','AUTOMATIC','MANUAL','PARTIAL']:
         code += 'define("PARITY_TUNING_PLUS_'+name+'_FILE",'+json.dumps((scratch/name).as_posix())+');'
     stubs = 'function parityTuningPlusLoggerTesting($s){} function pctT($s){return $s;} function actionDescription(...$args){return "fixture";}'
+    code += definitions(CURRENT/f'{PLUGIN}.completion.php',
+                        ['pctActiveFieldsValid', 'pctDisplayKind', 'pctParityKind'], 'Current')
     code += ''.join(definitions(path,['loadVars'],ns,stubs) for ns,path in
                     [('Original',old/f'{ORIGINAL}.helpers.php'),('Current',CURRENT/f'{PLUGIN}.helpers.php')])
     code += r'''
@@ -213,7 +216,7 @@ def check_cron(old, scratch):
     code += definitions(old/f'{ORIGINAL}.php',['updateCronEntries'],'Original',stubs)
     code += definitions(CURRENT/f'{PLUGIN}.php',['updateCronEntries','pctUpdateCronEntriesLocked','pctRecoverSchedule','pctRestoreCron','pctClearWindowObservation','pctCronText','pctWindowRevision'],'Current',stubs)
     code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.helpers.php').as_posix())+',["pctCronGrammar","pctCronExpression","pctWithStateLock","pctAtomicStateWrite"]));'
-    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.schedule.php').as_posix())+',["pctScheduleTypes","pctScheduleEdges","pctCronSchedulesOverlap","pctCronMatchesDate","pctCronJobExpressions","pctCronFields","pctCronValues"]));'
+    code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.schedule.php').as_posix())+',["pctScheduleEligibility","pctScheduleTypes","pctScheduleEdges","pctCronSchedulesOverlap","pctCronMatchesDate","pctCronJobExpressions","pctCronFields","pctCronValues"]));'
     code += '$defaults=parse_ini_file('+json.dumps((CURRENT/'default.cfg').as_posix())+');'
     code += r'''
     $count=0;

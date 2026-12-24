@@ -272,7 +272,8 @@ async function main() {
         for (const field of ['Scheduled','Manual','Automatic','Recon','Clear','Mover','Backup','Heat','HeatShutdown']) form['parityTuningPlus' + field].value = '0';
         presetParityTuningPlus(form);
       });
-      for (const id of ['IncrementDisplay','BackgroundDisplay','HeatDisplay','CriticalDisplay']) {
+      assert.ok(await page.locator('[name="parityTuningPlusBackground"]').isVisible(), 'Notices remain available without automatic pauses');
+      for (const id of ['IncrementDisplay','HeatDisplay','CriticalDisplay']) {
         assert.equal(await page.locator('#parityTuningPlus' + id).isVisible(), false, 'Disabled conditional group: ' + id);
       }
       assert.deepEqual(await inspect(page, false), [], 'Disabled optional groups retain layout');

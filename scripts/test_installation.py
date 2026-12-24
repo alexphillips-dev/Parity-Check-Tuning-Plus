@@ -36,6 +36,7 @@ class Installation(unittest.TestCase):
         self.cli.parent.mkdir(parents=True, exist_ok=True)
         (self.root / 'var/run').mkdir(parents=True, exist_ok=True)
         # Stub only the application command; manifest hook and removal logic run unchanged.
+        self.packaged_cli = (self.plugin / f"{PLUGIN}.php").read_text()
         self.write(self.plugin / f"{PLUGIN}.php", "#!/bin/sh\nprintf '%s\\n' \"$*\" >> " + shlex.quote(str(self.root / "config-calls")) + "\n", executable=True)
         self.write(self.root / "usr/local/sbin/update_cron", "#!/bin/sh\nexit 0\n", executable=True)
         self.write(self.root / "bin/removepkg", "#!/bin/sh\nexit 0\n", executable=True)
@@ -79,7 +80,7 @@ class Installation(unittest.TestCase):
         # Redirect packaged PHP only in this temporary installation.
         for path in self.plugin.glob('*.php'):
             text = path.read_text()
-            for prefix in ('/usr/local/', '/boot/', '/var/local/', '/etc/unraid-version', '/var/log/'):
+            for prefix in ('/usr/local/', '/boot/', '/var/local/', '/etc/unraid-version', '/var/log/', '/var/run/', '/etc/localtime'):
                 text = text.replace(prefix, str(self.root) + prefix)
             path.write_text(text)
         self.write(self.root/'etc/unraid-version', 'version="7.4.1"\n')
@@ -212,6 +213,21 @@ function my_scale($v,&$u,$p){$u='B';return (string)$v;}
         self.assertFalse(self.config.exists())
         self.assertFalse(self.plugin.exists())
 
+    def test_update_preserves_live_array_stopping_marker(self):
+        self.install()
+        marker = self.config / f'{PLUGIN}.stopping'
+        self.assertFalse(marker.exists())
+        marker.write_bytes(b'prior stop')
+        self.install()
+        self.assertEqual(marker.read_bytes(), b'prior stop')
+        # A stop can begin after preflight while config is activating cron.
+        marker.unlink()
+        self.write(self.plugin/f'{PLUGIN}.php',
+                   '#!/bin/sh\nprintf "stop during config" > ' + shlex.quote(str(marker)) + '\n',
+                   executable=True)
+        self.install()
+        self.assertEqual(marker.read_bytes(), b'stop during config')
+
     def test_legacy_history_is_restored(self):
         self.history.unlink()
         self.history = self.root / "usr/local/emhttp/plugins/dynamix/include/ParityHistory.php"
@@ -233,6 +249,45 @@ function my_scale($v,&$u,$p){$u='B';return (string)$v;}
             self.assertFalse(hook.is_symlink())
             self.assertFalse(self.backup(hook).exists())
             self.assertEqual(hook.read_bytes(),original[hook])
+
+    @unittest.skipUnless(shutil.which('php'), 'Requires PHP CLI')
+    def test_incoming_version_logged_before_activation_and_published_only_on_success(self):
+        cli = self.plugin/f'{PLUGIN}.php'
+        self.write(cli, self.packaged_cli.replace('$sleepTime = rand(5,10);', '$sleepTime = 0;'), executable=True)
+        self.history_fixture()
+        version = self.plugin/f'{PLUGIN}.version'
+        incoming = self.xml.attrib['version']
+        log = self.root/'syslog'
+        observed = self.root/'version-at-activation'
+        self.write(self.root/'bin/logger',
+                   '#!/bin/sh\nprintf "%s\\n" "$*" >> ' + shlex.quote(str(log)) + '\n', executable=True)
+        for old in (None, '2025.06.01.01'):
+            for success in (False, True):
+                with self.subTest(old=old, success=success):
+                    if old:
+                        version.write_text(old+'\n')
+                    log.write_text('')
+                    observed.unlink(missing_ok=True)
+                    self.write(self.root/'usr/local/sbin/update_cron',
+                               '#!/bin/sh\n(cat ' + shlex.quote(str(version)) + ' 2>/dev/null || echo absent) > '
+                               + shlex.quote(str(observed)) + f'\nexit {int(not success)}\n', executable=True)
+                    self.run_script(0)
+                    result = self.run_script(1, success=success)
+                    self.assertEqual(result.stderr, '')
+                    self.assertEqual(observed.read_text().strip(), old or 'absent')
+                    self.assertIn(f'Versions: Unraid 7.4.1, Plugin {incoming}\n', log.read_text())
+                    self.assertEqual('installed.' in result.stdout, success)
+                    self.assertEqual(version.read_text().strip() if version.exists() else None,
+                                     incoming if success else old)
+        # Standalone CLI config and invalid installer input must use the installed version.
+        for entry, override in ((self.cli, '2025.01.01.01'), (cli, '2025.01.01.01\ninvalid')):
+            log.write_text('')
+            env = dict(os.environ, PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'],
+                       PCT_PLUS_INSTALL_VERSION=override)
+            result = subprocess.run([str(entry),'config'], capture_output=True, text=True, env=env, timeout=15)
+            self.assertEqual((result.returncode, result.stderr), (0, ''))
+            self.assertIn(f'Versions: Unraid 7.4.1, Plugin {incoming}\n', log.read_text())
+            self.assertNotIn(override, log.read_text())
 
     def test_orphaned_backups_and_foreign_cli_stop_before_install(self):
         native = {p:(p.read_bytes(),p.stat().st_mode) for p in (self.mdcmd,self.history,self.notify)}

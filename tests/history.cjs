@@ -15,6 +15,7 @@ module.exports = async function historyDialog(page, dir, jquery) {
     '.sweet-alert.nchan{position:fixed;top:0;max-width:1200px} pre#swalbody{overflow:auto;min-height:0;flex:1}'+
     'html{font-size:10px;--background-color:white;--border-color:#ddd}</style>'+
     '<script>'+jquery+'</script></head><body><button id="other">Native</button>'+
+    '<form id="neighbor" style="width:150px"><select><option>Native</option></select><input type="search"></form>'+
     '<div class="sweet-alert nchan"><h2>History</h2><p></p><div class="sa-button-container">'+
     '<button class="confirm">Done</button></div><a class="nchan-close" title="Close">X</a></div></body>');
   const nativeWidth = await page.locator('#other').evaluate(el=>el.offsetWidth);
@@ -210,6 +211,21 @@ module.exports = async function historyDialog(page, dir, jquery) {
   assert.equal(data.result,'passed');
   assert.deepEqual(Object.keys(data).sort(),['bytesPerSecond','date','elapsedSeconds','errors','fullCheck',
     'inactiveSeconds','increments','mode','operation','result','runtimeSeconds','sizeKiB','status','trigger','unraidVersions','waitSeconds']);
+  const themes=['white','black','gray','azure'];
+  const nativeSizes=theme=>page.evaluate(name=>{
+    const sidebar=['gray','azure'].includes(name);
+    document.documentElement.className='Theme--'+name+' Theme--'+(sidebar?'sidebar':'nav-top');
+    const dialog=document.querySelector('.sweet-alert'), dark=['black','gray'].includes(name);
+    dialog.style.setProperty('--background-color',dark?'#222':'white');
+    dialog.style.color=dark?'white':'black';
+    return [...document.querySelectorAll('#neighbor select,#neighbor input')].map(el=>[el.offsetWidth,getComputedStyle(el).minWidth]);
+  },theme);
+  await page.evaluate(()=>$('#swalbody').text('Native log'));
+  const baseline={};
+  for (const theme of themes) baseline[theme]=await nativeSizes(theme);
+  assert.equal(baseline.gray[0][1],'188px');
+  assert.equal(baseline.azure[0][1],'188px');
+  let layouts=0;
   for (const locale of ['en_US','de_DE','ar_AR','ja_JA']) {
     await open(locale);
     assert.equal(await visible(),5);
@@ -220,27 +236,38 @@ module.exports = async function historyDialog(page, dir, jquery) {
     await page.click('.ph-detail:visible summary');
     await pick('period','custom');
     for (const width of [1050,640,350,290]) {
-      await page.locator('.sweet-alert').evaluate((el,w)=>{
-        el.style.width=w+'px';
-        el.style.setProperty('--background-color',w===640?'#222':'white');
-        el.style.color=w===640?'white':'black';
-      },width);
-      const layout=await page.evaluate(()=>{
-        const container=document.querySelector('#swalbody'), row=container.querySelector('[data-record]');
-        return [container.scrollWidth-container.clientWidth,getComputedStyle(row).display];
-      });
-      assert.ok(layout[0]<=2,locale+' overflow at '+width+': '+layout[0]);
-      assert.equal(layout[1],width===1050?'table-row':'grid');
+      await page.setViewportSize({width:width<390?390:1280,height:900});
+      await page.locator('.sweet-alert').evaluate((el,w)=>el.style.width=w+'px',width);
+      for (const theme of themes) {
+        const context=[theme,locale,width].join(' ');
+        assert.deepEqual(await nativeSizes(theme),baseline[theme],context+' changed neighboring inputs');
+        const layout=await page.evaluate(()=>{
+          const container=document.querySelector('#swalbody'), row=container.querySelector('[data-record]');
+          const outside=[];
+          for (const el of container.querySelectorAll('.ph-flex input,.ph-flex select')) {
+            if (!el.offsetWidth) continue;
+            const label=el.closest('label').getBoundingClientRect(), box=el.getBoundingClientRect();
+            if (box.left<label.left-1 || box.right>label.right+1) outside.push(el.dataset.filter||el.type);
+          }
+          return {outside,overflow:container.scrollWidth-container.clientWidth,display:getComputedStyle(row).display};
+        });
+        assert.deepEqual(layout.outside,[],context+' fields outside their labels');
+        assert.ok(layout.overflow<=2,context+' overflow: '+layout.overflow);
+        assert.equal(layout.display,width===1050?'table-row':'grid');
+        layouts++;
+      }
     }
     await page.selectOption('[data-order]','errors');
     await page.selectOption('[data-direction]','asc');
     assert.equal(await page.locator('th[aria-sort=ascending] button').getAttribute('data-sort'),'errors');
   }
+  await page.setViewportSize({width:1280,height:900});
+  await page.evaluate(()=>document.documentElement.className='');
   assert.equal(await page.locator('#other').evaluate(el=>el.offsetWidth),nativeWidth);
   await page.evaluate(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked');}}));
   await open('en_US',true);
   assert.equal(await visible(),10);
   await page.selectOption('[data-limit]','50');
   assert.equal(await visible(),17);
-  console.log('PASS: History injection, reopen, 16 dialog layouts, keyboard, outcomes, filters, paging, charts and downloads.');
+  console.log('PASS: History injection, reopen, '+layouts+' themed dialog layouts, keyboard, outcomes, filters, paging, charts and downloads.');
 };

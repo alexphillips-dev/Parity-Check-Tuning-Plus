@@ -23,8 +23,9 @@ function pctStatusBlockers(DateTimeImmutable $now, $scheduled, $owner, $backup =
     if ($parityTuningPlusCfg['parityTuningPlusBackup'] === '1' && ($backup ?? pctBackupStatus()) === 'running') $blockers[] = 'backup';
     if ($parityTuningPlusCfg['parityTuningPlusHeat']) {
         $temperatures = pctReadArrayTemperatures($parityTuningPlusCfg);
-        if (pctOwnsHeatPause() || $temperatures['hot']
-            || ($temperatures['unknown'] && !in_array($owner, ['manual','unowned'], true))) $blockers[] = 'heat';
+        if (pctThermalResumeBlocked($temperatures, pctOwnsHeatPause(), in_array($owner, ['manual','unowned'], true))) {
+            $blockers[] = 'heat';
+        }
     }
     if ($scheduled && !pctScheduleWindowOpen($parityTuningPlusCfg, is_file(PARITY_TUNING_PLUS_INCREMENT_FILE),
         (int)$now->format('w'), (int)$now->format('G'), (int)$now->format('i'))) $blockers[] = 'window';
@@ -50,7 +51,7 @@ function pctHookHealth($path, $target, $executable) {
     } elseif ($launcher && is_file($path) && @file_get_contents($path, false, null, 0, 512) === "#!/bin/sh\nexec $runtime\n") {
         if (!is_file($runtime) || !is_executable($runtime)) return 'missing';
     } else {
-        if ($launcher && (file_exists($backup) || is_link($backup))) return 'conflict';
+        if (file_exists($backup) || is_link($backup)) return 'conflict';
         return is_file($path) && (!$executable || is_executable($path)) ? 'native' : 'missing';
     }
     if (!is_file($path) || ($executable && !is_executable($path))) return 'missing';
@@ -59,6 +60,18 @@ function pctHookHealth($path, $target, $executable) {
 
 function pctRecordRestartResult($outcome) {
     pctAtomicStateWrite(PARITY_TUNING_PLUS_FILE_PREFIX . 'restart-result', json_encode(['outcome' => $outcome, 'time' => time()]));
+}
+
+// Preflight checks both History locations, even when the other one is active.
+function pctHistoryHookHealth() {
+    $script = '/usr/local/emhttp/plugins/dynamix/scripts/parity_history';
+    $legacy = '/usr/local/emhttp/plugins/dynamix/include/ParityHistory.php';
+    $modern = pctHookHealth($script, '.history.php', true);
+    $older = pctHookHealth($legacy, '.history.php', false);
+    foreach (['conflict', 'missing_backup'] as $problem) {
+        if ($modern === $problem || $older === $problem) return $problem;
+    }
+    return file_exists($script) || is_link($script) ? $modern : $older;
 }
 
 function pctStatusSnapshot(DateTimeImmutable $now) {
@@ -84,8 +97,6 @@ function pctStatusSnapshot(DateTimeImmutable $now) {
     $outcome = $last['outcome'] ?? '';
     $last = in_array($outcome, ['restarted', 'restarted_pause_failed', 'skipped'], true) && is_int($last['time'] ?? null)
         ? ['outcome' => $outcome, 'time' => $last['time']] : null;
-    $history = '/usr/local/emhttp/plugins/dynamix/scripts/parity_history';
-    if (!file_exists($history) && !is_link($history)) $history = '/usr/local/emhttp/plugins/dynamix/include/ParityHistory.php';
     $backup = pctBackupStatus();
     return [
         'schema' => 1, 'observed_at' => $now->getTimestamp(),
@@ -98,7 +109,7 @@ function pctStatusSnapshot(DateTimeImmutable $now) {
         'native_cumulative' => (bool)$parityTuningPlusCumulative, 'last_restart' => $last,
         'hooks' => [
             'mdcmd' => pctHookHealth('/usr/local/sbin/mdcmd', '.mdcmd', true),
-            'history' => pctHookHealth($history, '.history.php', false),
+            'history' => pctHistoryHookHealth(),
             'notify' => pctHookHealth('/usr/local/emhttp/webGui/scripts/notify', '.notify.php', true),
         ],
     ];

@@ -253,10 +253,9 @@ function pctReportPdf(array $r, &$sheets = null) {
         ($r['status']==='COMPLETED' ? 'The operation finished without reported errors.' : 'Review the result in Unraid Main and History.'));
     if ($r['event'] === 'completion' && !$r['exit'] && !$r['correct'] && $r['errors'] && preg_match('/^check [PQ]/',$r['action']))
         $note = 'Non-correcting check. Review disk health and parity history before taking action.';
-    if (count($r['history'] ?? []) >= 3 && !$r['errors']) {
-        $median = pctReportMedian(array_column($r['history'],'speed'));
-        $note = sprintf('Speed %+.1f%% vs median of %d similar checks. ',100*($r['speedMB']/$median-1),count($r['history']))
-            .($r['speedMB'] < .85*$median ? 'Review activity and cooling.' : 'No reported errors.');
+    if (isset($r['speedComparison']) && !$r['errors']) {
+        $note = sprintf('Speed %s vs median of %d similar checks. ',$r['speedComparison']['label'],count($r['history']))
+            .($r['speedComparison']['review'] ? 'Review activity and cooling.' : 'No reported errors.');
     }
     $text(36,202,11,'B',$paper,$note);
     $box(0,214,595,78,'#f1f5fa');

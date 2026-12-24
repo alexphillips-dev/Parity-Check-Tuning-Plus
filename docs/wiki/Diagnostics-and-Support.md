@@ -1,6 +1,6 @@
 # Diagnostics and support
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.19**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
 
 Use the [Unraid support thread](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/) for discussion and troubleshooting. The plugin manager's **Support Thread** link opens that topic. Use the [Plus issue tracker](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues) for structured bug reports and feature requests. Support replies and host diagnostics are not uploaded automatically.
 
@@ -60,7 +60,7 @@ The CLI can generate the same snapshot with `parity.check.plus status --json`. C
 | Debug | Additional activity/context useful during diagnosis. |
 | Testing | Detailed internal observations for focused investigation. |
 
-The UI restricts non-Testing modes to syslog. The raw default target is separate; inspect effective settings rather than assuming raw-file and UI-enforced values are identical. Testing logs can grow substantially. Do not leave flash logging enabled without a reason and file-size management.
+On dev, the logging destination is visible at every level. Fresh installations and Defaults use syslog. Updates keep the saved destination, including explicit flash targets. Testing logs can grow substantially. Do not leave flash logging enabled without a reason and file-size management.
 
 ## Preserve evidence
 

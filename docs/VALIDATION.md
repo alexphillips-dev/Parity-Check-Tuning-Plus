@@ -1,5 +1,17 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.20
+
+The synthetic lifecycle tests intercepted native array and shutdown commands. Cases included missing and damaged Assistant state, delayed or missing command evidence, superseded starts and resumes, literal correction settings, same-second cancellation, repeated local clock times, changing error counts, delayed pause timestamps, disk replacement and failed journal writes. Independent PHP and JavaScript comparisons matched both endpoints in 5,006 decimal percentage and capacity cases using exact rational arithmetic.
+
+History tests injected malformed annotations and changed the slot layout during a failed-write retry. Mail tests compared the warning in the email and PDF on both sides of a 15% slowdown and at the threshold. Concurrent requests and reverse polling were tested against isolated Assistant endpoints. Browser checks included duplicate log markers, a changed live capacity, a competing request, old and new History dialogs, keyboard controls, RTL, native layout and unchanged neighboring controls.
+
+The catalog check covers 42 languages with 640 messages each and three native aliases. Translation checks cover structure and selected terms. The tests do not establish native-speaker accuracy, live array timing, notification delivery to an external mailbox or behavior on a physical shutdown.
+
+## Development release 2026.12.23.19
+
+The audit of this snapshot reproduced the narrow History filter overlap on the sidebar themes and several incorrect completion paths under injected faults. These cases informed the 2026.12.23.20 regression tests.
+
 ## Development release 2026.12.23.18
 
 An isolated 10 TB fixture rendered 200 individual blocks for a 0 to 100 selection. Exactly 100 were selected. Zoom, fit, reset, last-sector jumps, previous and next P/Q entries, grouped mixed-status markers, alignment, history deletion and error clearing were exercised. Reverse drag, boundary handles, Shift with arrows and margin selection prepared non-correcting requests with the native command payload left empty. The native and legacy expanded dialogs blocked submission. A 320-pixel regression checks the width of blocks near the last sector. A separate touch-enabled Chromium run checked tap, start selection, expand, last-sector navigation and return without submission.

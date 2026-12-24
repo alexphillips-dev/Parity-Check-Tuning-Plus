@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.19**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
 
 On **dev**, open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
 
@@ -78,6 +78,14 @@ For optional event emails and a separate attachment switch, see [Email reports](
 Validation is repeated before creating a running marker or invoking `mdcmd`. Invalid, injected, out-of-range, or incorrectly ordered values do not start a check.
 
 The running `parity.check.tuning.plus.partial` JSON stores `startSector`, `endSector`, `correct`, `kernelStart`, and `size`. Each submission carries its own range and correction policy. The native command wrapper captures the start during serialized dispatch. Plus matches that captured start to the observed size, operation type, correction policy, and position before assigning ownership. The page disables submission on stopped arrays. The monitor uses the original stored endpoint even when saved settings change.
+
+The Assistant tracks up to 64 submission results in memory for five minutes. Each browser request checks its own result. If a request remains unconfirmed, inspect **Main** before retrying. Progress stays below 100% until the observed position reaches the requested end. If the array capacity changes, the page hides incompatible measurements.
+
+On dev, Plus converts decimal percentages exactly, rounding the start down and the end up to whole sectors before start alignment. Switching units keeps a reversed range invalid until you edit it. The aligned start can precede the requested start by up to seven sectors.
+
+If Plus cannot verify the start or loses trustworthy bounds, inspect **Main**. A pending guard blocks a new Plus start, full-check reporting and completion shutdown until a verified replacement, terminal state or array stop clears it. Untrusted bounds cannot authorize a stop. An equal start and finish time is sufficient for a bounded stop only with an accepted stop at the target and native cancellation evidence.
+
+For hand-edited CLI settings, use the literal `1` to enable corrections or `0` to disable them. Values such as `yes` or `on` are invalid. Web confirmation remains specific to one request.
 
 ## Timing and interpretation
 

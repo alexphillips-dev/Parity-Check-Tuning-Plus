@@ -3,10 +3,11 @@
 // Copyright 2026 alexphillips-dev.
 
 // Keep the slot layout comparable without retaining disk identifiers.
-function pctReportLayout() {
+function pctReportLayout($inventory = null) {
     global $disks;
+    $inventory = $inventory ?? $disks;
     $slots = [];
-    foreach (pctDiskEntries(is_array($disks) ? $disks : []) as $name=>$disk) {
+    foreach (pctDiskEntries(is_array($inventory) ? $inventory : []) as $name=>$disk) {
         if (preg_match('/^(?:parity2?|disk[0-9]+)$/D',$name)) $slots[$name] = (int)($disk['size'] ?? 0);
     }
     ksort($slots);
@@ -14,12 +15,21 @@ function pctReportLayout() {
     return ['key'=>$slots ? hash('sha256',json_encode($slots)) : '', 'data'=>count($slots)-$parity,'parity'=>$parity];
 }
 
-function pctReportContext(array $records, $end, $pause, $exit = null, $reached = null, $offset = 0) {
-    $context = ['layout'=>pctReportLayout(), 'waits'=>array_filter(pctAccumulateWaits(pctReadWaitState($records),$end)),
-        'id'=>strtoupper(substr(hash('sha256',implode('|',$records[0])),0,10))];
+function pctReportSavedLayout($layout) {
+    if (!is_string($layout['key'] ?? null) || !preg_match('/^[a-f0-9]{64}$/D',$layout['key'])
+        || !is_int($layout['data'] ?? null) || $layout['data'] < 0
+        || !is_int($layout['parity'] ?? null) || $layout['parity'] < 0 || $layout['parity'] > 2) return [];
+    return array_intersect_key($layout,array_flip(['key','data','parity']));
+}
+
+function pctReportContext(array $records, $end, $pause, $exit = null, $reached = null) {
     $state = pctTraceRead($records);
+    // An older journal may be retried after a reboot or a later run. Only
+    // the matching trace can establish its original slot layout.
+    $context = ['layout'=>$state['layout'] ?? [], 'waits'=>array_filter(pctAccumulateWaits(pctReadWaitState($records),$end)),
+        'id'=>strtoupper(substr($state['run'],0,10))];
     $context['drives'] = $state['drives'];
-    $context['segments'] = pctTraceSegments($records,$state['owners'],$exit,$reached,$offset);
+    $context['segments'] = pctTraceSegments($records,$state['owners'],$exit,$reached);
     if ($pause) {
         global $var;
         $context['pause'] = pctPauseIdentity($var);
@@ -33,16 +43,16 @@ function pctReportComparisons(array $r, $depth) {
     if (!$layout || !$r['timed'] || $r['event'] !== 'completion' || $r['exit'] !== 0
         || pctDisplayKind($r['action']) !== 'paritycheck' || (float)$r['fraction'] !== 1.0) return [];
     $annotations = pctHistoryAnnotations();
-    $rows = pctHistoryRows(CONFIG_DIR.'/parity-checks.log',$annotations);
+    $rows = pctHistoryRows(CONFIG_DIR.'/parity-checks.log',$annotations,$origins,$epochs);
     $prior = [];
-    foreach (array_reverse($rows) as $row) {
+    foreach (array_reverse($rows,true) as $index=>$row) {
         $fields = explode('|',$row);
-        $finish = pctHistoryTimestamp($fields[0]);
+        $finish = $epochs[$index];
         if (!$finish || $finish >= $r['start'] || ($fields[5] ?? null) !== $r['action']) continue;
         $entry = $annotations[$finish.'|'.$r['action']] ?? [];
         if (($entry['layout'] ?? '') !== $layout || isset($prior[$finish])) continue;
-        $data = pctHistoryRecord($row,[],$reason,true)['data'] ?? null;
-        if (!$data || !$data['fullCheck'] || pctReportHistorySize($fields, $entry, $data) !== $r['size']
+        $data = pctHistoryRecord($row,[],$reason,true,$finish)['data'] ?? null;
+        if (!$data || !$data['fullCheck'] || pctReportHistorySize($fields, $entry, $data, $finish) !== $r['size']
             || $data['mode'] !== ($r['correct'] ? 'correcting' : 'noncorrecting')) continue;
         $prior[$finish] = ['runtime'=>$data['runtimeSeconds'],'errors'=>$data['errors'],
             'increments'=>$data['increments'],'inactive'=>$data['inactiveSeconds'],
@@ -140,10 +150,16 @@ function pctReportEnrich(array $r, array $mail) {
             $n = count($r['history']);
             if ($n >= 3) {
                 $median = pctReportMedian(array_column($r['history'],'speed'));
-                $change = 100*($r['speedMB']/$median-1);
+                // Normalize floating-point noise at the inclusive 15% boundary.
+                // Use extra display precision if rounding would imply a warning.
+                $change = round(100*($r['speedMB']/$median-1), 10);
+                $digits = 1;
+                while ($digits < 10 && $change > -15 && round($change, $digits) === -15.0) $digits++;
+                $r['speedComparison'] = ['median'=>$median, 'review'=>$change <= -15,
+                    'label'=>sprintf('%+.'.$digits.'F%%',$change)];
                 $info[] = [pctT('Median speed').' ('.$n.')','Median speed',number_format($median,2).' MB/s'];
-                $info[] = [pctT('Speed change'),'Speed change',sprintf('%+.1f%%',$change)];
-                if (!$r['errors'] && $change <= -15) $r['note'] = pctT('Speed is below the recent median. Review concurrent activity, cooling and drive health if this persists.');
+                $info[] = [pctT('Speed change'),'Speed change',$r['speedComparison']['label']];
+                if (!$r['errors'] && $r['speedComparison']['review']) $r['note'] = pctT('Speed is below the recent median. Review concurrent activity, cooling and drive health if this persists.');
             } else $info[] = [pctT('History'),'History',pctT('Fewer than three comparable checks')];
         }
     }

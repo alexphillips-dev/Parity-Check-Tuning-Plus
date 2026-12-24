@@ -34,7 +34,7 @@ if (!defined('PCT_PLUS_READ_ONLY') || !isset($records, $columns)) exit;
 .pct-parity-history .ph-between {justify-content:space-between}
 .pct-parity-history .ph-flex {margin-block:10px; align-items:end}
 .pct-parity-history .ph-flex label {flex:1 1 135px; display:grid; gap:4px; font-size:13px}
-.pct-parity-history .ph-flex :is(input,select) {width:100%; font-size:14px}
+.pct-parity-history .ph-flex :is(input,select) {width:100%; min-width:0; font-size:14px}
 .pct-parity-history .ph-flex .ph-markers {display:flex; align-items:center; gap:6px; min-height:34px}
 .pct-parity-history .ph-markers input[type=checkbox] {width:18px; min-height:18px; height:18px; padding:0; appearance:auto}
 .pct-parity-history .ph-summary {display:grid; grid-template-columns:repeat(5,1fr); gap:6px}

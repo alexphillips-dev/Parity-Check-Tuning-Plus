@@ -2,13 +2,39 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright 2026 alexphillips-dev.
 
-function pctHistoryTimestamp($value) {
+// Parse the recorded clock fields without allowing calendar overflow or a
+// timezone transition to change the date. UTC here gives a neutral clock.
+function pctHistoryClock($value) {
     $date = trim($value);
-    if (!preg_match('/^\d{4}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}$/D', $date)) return false;
-    $parsed = date_parse_from_format('Y M j H:i:s', preg_replace('/\s+/', ' ', $date));
-    if ($parsed['warning_count'] || $parsed['error_count']) return false;
-    $stamp = preg_split('/\s+/', trim($value));
-    return count($stamp) === 4 ? strtotime("$stamp[2] $stamp[1] $stamp[0] $stamp[3]") : false;
+    if (!preg_match('/^\d{4}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}$/D', $date)) return null;
+    $clock = DateTimeImmutable::createFromFormat('!Y M j H:i:s', preg_replace('/\s+/', ' ', $date), new DateTimeZone('UTC'));
+    $errors = DateTimeImmutable::getLastErrors();
+    if (!$clock || ($errors && ($errors['warning_count'] || $errors['error_count']))) return null;
+    return $clock;
+}
+
+// The native PHP environment uses the server's /etc/localtime. CLI defaults
+// can differ. A wall time alone cannot distinguish the two sides of a fold.
+function pctHistoryTimes($value) {
+    $clock = pctHistoryClock($value);
+    if (!$clock) return [];
+    $zone = pctScheduleNow()->getTimezone();
+    $wall = $clock->getTimestamp();
+    $possibilities = [];
+    // Check the actual offsets in effect, including non-hour changes. A
+    // skipped clock time has no matching epoch and must not roll forward.
+    $transitions = $zone->getTransitions($wall - 86400, $wall + 86400);
+    $offsets = $transitions ? array_unique(array_column($transitions, 'offset')) : [$zone->getOffset($clock)];
+    foreach ($offsets as $offset) {
+        $stamp = $wall - $offset;
+        if ($zone->getOffset($clock->setTimestamp($stamp)) === $offset) $possibilities[] = $stamp;
+    }
+    return $possibilities;
+}
+
+function pctHistoryTimestamp($value) {
+    $times = pctHistoryTimes($value);
+    return count($times) === 1 ? $times[0] : false;
 }
 
 function pctHistoryAnnotations($forWrite = false) {
@@ -34,6 +60,11 @@ function pctStoreHistoryAnnotation($key, array $entry) {
             parityTuningPlusLogger('History overlay unreadable or invalid. Preserving existing data and deferring the write.');
             return false;
         }
+        // Retain the clock used to write the row if the server later moves
+        // to another zone. Its finish epoch remains the operation identity.
+        if (isset($entry['row'], $entry['action']) && is_int($entry['finish'] ?? null)) {
+            $entry['utcOffset'] = pctScheduleNow($entry['finish'])->getOffset();
+        }
         $entries[$key] = $entry;
         // Limit detailed report retention without pruning History rows or older annotations.
         if (isset($entry['report'])) {
@@ -53,13 +84,29 @@ function pctStoreHistoryAnnotation($key, array $entry) {
 
 // Native rows have five to seven fields. A missing legacy action or size is
 // unknown, but an explicit mismatch cannot belong to the tracked completion.
-function pctHistoryMatchesNative(array $fields, $finish, $action, $size) {
-    if (count($fields) < 5 || count($fields) > 7 || pctHistoryTimestamp($fields[0]) !== $finish
-        || !preg_match('/^-?[0-9]+$/D', $fields[3]) || !ctype_digit($fields[4])) return false;
+function pctHistoryCompatibleOperation(array $fields, $action, $size) {
     if (($fields[5] ?? '') !== '' && $fields[5] !== $action) return false;
     $nativeSize = $fields[6] ?? '';
     return $nativeSize === '' || $nativeSize === '0' || !$size
         || (is_numeric($nativeSize) && (float)$nativeSize === (float)$size);
+}
+
+function pctHistoryMatchesNative(array $fields, $finish, $action, $size) {
+    return count($fields) >= 5 && count($fields) <= 7 && pctHistoryTimestamp($fields[0]) === $finish
+        && preg_match('/^-?[0-9]+$/D', $fields[3]) && ctype_digit($fields[4])
+        && pctHistoryCompatibleOperation($fields, $action, $size);
+}
+
+// A plausible conflicting row can veto power-off without being attributed
+// to the run. Retain native fallback for folds and older PHP-local writers.
+function pctHistoryBlocksShutdown(array $fields, $finish, $action, $size) {
+    if (count($fields) < 4 || count($fields) > 7 || !pctHistoryCompatibleOperation($fields, $action, $size)) return false;
+    $times = pctHistoryTimes($fields[0]);
+    if (!in_array($finish, $times, true)) {
+        $clock = preg_replace('/\s+/', ' ', trim($fields[0]));
+        return $clock === date('Y M j H:i:s', $finish) || $clock === date('Y M d H:i:s', $finish);
+    }
+    return count($times) !== 1 || !preg_match('/^0+$/D', $fields[3]) || !preg_match('/^0+$/D', $fields[4] ?? '');
 }
 
 // A confirmed terminal result resolves an already observed pause (-4).
@@ -81,7 +128,35 @@ function pctHistoryAnnotationSize($entry) {
     return $size;
 }
 
-function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
+// An annotation can replace a native result only if its embedded record
+// agrees with its own operation metadata and can be displayed afterwards.
+function pctHistoryAnnotationValid($entry) {
+    if (!is_string($entry['row'] ?? null) || !is_int($entry['finish'] ?? null) || $entry['finish'] <= 0
+        || !is_string($entry['action'] ?? null) || !pctDisplayKind($entry['action'])) return false;
+    $fields = array_map('trim', explode('|', $entry['row']));
+    $count = count($fields);
+    if ($count < 8 || $count > 10 || ($count >= 9 && $fields[5] !== $entry['action'])) return false;
+    $finish = $entry['finish'];
+    $clock = pctHistoryClock($fields[0]);
+    if (!$clock) return false;
+    if (array_key_exists('utcOffset', $entry)) {
+        $offset = $entry['utcOffset'];
+        if (!is_int($offset) || abs($offset) > 86400 || $clock->getTimestamp() !== $finish + $offset) return false;
+    } elseif (!in_array($finish, pctHistoryTimes($fields[0]), true)
+        && $clock->getTimestamp() !== $finish + (int)date('Z', $finish)) {
+        // Older writers used PHP's default zone without retaining an offset.
+        return false;
+    }
+    $data = pctHistoryRecord($entry['row'], [], $reason, true, $finish)['data'] ?? null;
+    if (!$data || !$data['runtimeSeconds'] || !$data['elapsedSeconds'] || !$data['increments']
+        || $data['status'] === null || $data['errors'] === null || $data['operation'] === 'partial') return false;
+    $size = pctHistoryAnnotationSize($entry);
+    if ((isset($entry['sizeKiB']) || isset($entry['report']['size'])) && $size === null) return false;
+    if ($count === 10 && (!pctHistoryNumber($fields[6]) || ($size && (int)$fields[6] !== $size))) return false;
+    return true;
+}
+
+function pctHistoryRows($nativeFile, $annotations = null, &$origins = [], &$epochs = []) {
     $rows = @file($nativeFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
     $annotations = $annotations ?? pctHistoryAnnotations();
     $replacements = [];
@@ -89,8 +164,7 @@ function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
     $sources = [];
     $sizes = [];
     foreach ($annotations as $entry) {
-        if (!is_string($entry['row'] ?? null) || !is_int($entry['finish'] ?? null)
-            || !is_string($entry['action'] ?? null)) continue;
+        if (!pctHistoryAnnotationValid($entry)) continue;
         $key = $entry['finish'] . '|' . $entry['action'];
         $replacements[$key] = $entry['row'];
         $byFinish[$entry['finish']][] = $key;
@@ -100,11 +174,11 @@ function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
     }
     foreach ($rows as $index => $row) {
         $hash = hash('sha256', trim($row));
-        if (!empty($annotations['hide:' . $hash]['hide'])) {
+        $fields = array_map('trim', explode('|', $row));
+        if (($annotations['hide:' . $hash]['hide'] ?? false) === true && ($fields[3] ?? '') === '-4') {
             unset($rows[$index]);
             continue;
         }
-        $fields = array_map('trim', explode('|', $row));
         if (count($fields) < 5 || count($fields) > 7) continue;
         $finish = pctHistoryTimestamp($fields[0]);
         if ($finish === false) continue;
@@ -121,7 +195,6 @@ function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
         if (!isset($replacements[$key])) continue;
         $saved = $replacements[$key];
         $plus = explode('|', $saved);
-        if (count($plus) < 8 || count($plus) > 10) continue;
         $size = count($plus) === 10 ? $plus[6] : $sizes[$key];
         if (!pctHistoryMatchesNative($fields, $finish, $action, $size)) continue;
         unset($rows[$index]);
@@ -134,10 +207,20 @@ function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
             $replacements[$key] = $merged;
         }
     }
-    $rows = array_values(array_merge($rows, $replacements));
-    $dates = array_map(static function ($row) { return (int)pctHistoryTimestamp(explode('|', $row, 2)[0]); }, $rows);
+    // Keep the epoch with its own row, even when two Plus checks end at
+    // identical local clock readings on the day the clocks go back.
+    $rows = array_values($rows);
+    $epochs = array_map(static function ($row) { return pctHistoryTimestamp(explode('|', $row, 2)[0]); }, $rows);
+    foreach ($replacements as $key=>$row) {
+        $rows[] = $row;
+        $epochs[] = (int)explode('|', $key, 2)[0];
+    }
+    $dates = $epochs;
+    foreach ($dates as $i=>$stamp) {
+        if ($stamp === false) $dates[$i] = pctHistoryTimes(explode('|', $rows[$i], 2)[0])[0] ?? 0;
+    }
     $order = array_keys($rows);
-    array_multisort($dates, SORT_ASC, SORT_NUMERIC, $order, SORT_ASC, SORT_NUMERIC, $rows);
+    array_multisort($dates, SORT_ASC, SORT_NUMERIC, $order, SORT_ASC, SORT_NUMERIC, $rows, $epochs);
     return $rows;
 }
 
@@ -161,7 +244,7 @@ function pctHistoryNumber($text) {
     return (string)(int)$digits === $digits ? (int)$digits : null;
 }
 
-function pctHistoryRecord($row, $waits, &$reason, $dataOnly = false) {
+function pctHistoryRecord($row, $waits, &$reason, $dataOnly = false, $epoch = null) {
     $fields = array_map('trim', explode('|', $row));
     $count = count($fields);
     $reason = 'format';
@@ -178,8 +261,13 @@ function pctHistoryRecord($row, $waits, &$reason, $dataOnly = false) {
     [$date, $duration, $speed, $status, $error, $action, $size] = array_pad($fields, 7, '');
     $reason = 'date';
     // Early Unraid rows can have a space-padded day. Never supply a missing year.
-    $stamp = pctHistoryTimestamp($date);
-    if ($stamp === false) return null;
+    if (is_int($epoch)) {
+        if (!pctHistoryClock($date)) return null;
+    } else {
+        $epoch = pctHistoryTimes($date)[0] ?? null;
+        if ($epoch === null) return null;
+    }
+    $clock = pctScheduleNow($epoch);
     $reason = 'malformed';
     $runtime = pctHistoryNumber($duration);
     if ($runtime === null || ($size !== '' &&
@@ -206,7 +294,7 @@ function pctHistoryRecord($row, $waits, &$reason, $dataOnly = false) {
     }
     // Only typed values and enumerated tokens are made available to downloads.
     $data = [
-        'date'=>date('Y-m-d H:i:s', $stamp), 'operation'=>$kind, 'trigger'=>$trigger, 'mode'=>$mode,
+        'date'=>$clock->format('Y-m-d H:i:s'), 'operation'=>$kind, 'trigger'=>$trigger, 'mode'=>$mode,
         'result'=>$outcome, 'status'=>$code, 'errors'=>$errors, 'sizeKiB'=>$size,
         'runtimeSeconds'=>$runtime ?: null, 'elapsedSeconds'=>$elapsed,
         'inactiveSeconds'=>$runtime && $elapsed >= $runtime ? $elapsed - $runtime : null,
@@ -217,7 +305,7 @@ function pctHistoryRecord($row, $waits, &$reason, $dataOnly = false) {
     if ($dataOnly) return ['data'=>$data];
     $unit = '';
     return [
-        'data'=>$data, 'legacy'=>$legacy, 'weekday'=>pctT(date('l', $stamp)), 'statusText'=>$status,
+        'data'=>$data, 'legacy'=>$legacy, 'weekday'=>pctT($clock->format('l')), 'statusText'=>$status,
         'sizeText'=>$size ? my_scale($size*1024, $unit, -1)." $unit" : '—',
         'speedText'=>!$speed ? '—' : (is_numeric($speed)
             ? ($data['bytesPerSecond'] ? my_scale($speed, $unit, 1)." $unit/s" : '—') : $speed),

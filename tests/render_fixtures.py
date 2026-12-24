@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from test_runtime import Runtime
+from check_runtime_references import javascript_issues
 
 output=ROOT/'build/ui-cases'
 output.mkdir(parents=True,exist_ok=True)
@@ -72,7 +73,8 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
             (output/name).write_text(result.stdout,encoding='utf-8',newline='\n')
             cases.append({'locale':code,'canonical':canonical,'kind':kind,'file':name,
                           'rtl':metadata['locales'][canonical]['rtl'],
-                          'expected':{key:catalog[key] for key in ['Start partial check','Done','Do you really want Debug logging mode?','Increment frequency','Method used to specify start and stop points','sector','percent','Action','Scheduled','Non-Correcting','Read-Check']}})
+                          'expected':{key:catalog[key] for key in ['Start partial check','Done','Do you really want Debug logging mode?','Increment frequency','Method used to specify start and stop points','sector','percent','Action','Scheduled','Non-Correcting','Read-Check',
+                                                                  'Parity Operation History','min','Apply','Resume','Yes','No','Start correcting check']}})
     # A separate multi-result Assistant page keeps the original legacy fixture intact.
     history=fixture.config/f'{fixture.plugin.name}.partial-result'
     legacy=history.read_bytes()
@@ -111,9 +113,13 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
     log.write_bytes(saved_log)
     # Render saved integration preferences while the corresponding controls are unavailable.
     fixture.cfg.write_text('parityTuningPlusResumeMinute="17"\nparityTuningPlusBackup="1"\n'
+                           'parityTuningPlusRecon="1"\nparityTuningPlusClear="1"\n'
                            'parityTuningPlusScheduled="1"\nparityTuningPlusHeatShutdown="1"\n')
     (fixture.root/'boot/config/plugins/appdata.backup.plg').unlink()
+    disks = fixture.root/'var/local/emhttp/disks.ini'
+    saved_disks = disks.read_bytes()
     for cumulative in (0,1):
+        disks.write_bytes(saved_disks if cumulative else b'[parity]\nstatus="DISK_NP_DSBL"\n')
         fixture.write(fixture.root/'boot/config/plugins/dynamix/dynamix.cfg',f'[parity]\ncumulative="{cumulative}"\n')
         result=subprocess.run(['php','-d','short_open_tag=1',str(ROOT/'tests/render_page.php'),'en_US',
                                'Parity.check.tuning.plus.page','/Settings/Scheduler'],
@@ -130,6 +136,12 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
     name='en_US-assistant-stopped.html'
     (output/name).write_text(result.stdout,encoding='utf-8',newline='\n')
     cases.append({'locale':'en_US','kind':'assistant-stopped','file':name})
+    # Check real assembled pages as well as the static view inventory. All
+    # locales share these handlers. Include the stopped and saved-state cases.
+    for path in output.glob('en_US-*.html'):
+        errors = javascript_issues({path.name: path.read_text(encoding='utf-8')})
+        if errors:
+            raise AssertionError(f'Unused browser functions in {path.name}: {errors}')
     (output/'cases.json').write_text(json.dumps(cases,ensure_ascii=False,indent=2),encoding='utf-8',newline='\n')
     print(f'Rendered {len(cases)} pages using official Unraid parsers, including native locale aliases.')
 finally:

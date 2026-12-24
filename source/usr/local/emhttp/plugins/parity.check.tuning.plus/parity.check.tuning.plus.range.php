@@ -39,6 +39,15 @@ function pctCapacityEdge(text, unit, end) {
     return {scaled,sector:String((bytes+(end ? divisor-1n : 0n))/divisor)};
 }
 
+function pctPercentEdge(text, end) {
+    // Match pctPercentSector for all 39 possible fractional digits.
+    const [integer,fraction=''] = text.split('.');
+    const scaled = BigInt((integer || '0')+fraction.padEnd(39,'0'));
+    const divisor = 10n**41n;
+    if (scaled > divisor) return null;
+    return {scaled,sector:String((scaled*BigInt(totalSectors)+(end ? divisor-1n : 0n))/divisor)};
+}
+
 function setProblemType(form) {
     const unitName = form.parityProblemPlusType.value;
     for (const edge of ['Start','End']) {
@@ -81,13 +90,12 @@ function pctRangeDraft(form) {
                           : [form.parityProblemPlusStartPercent, form.parityProblemPlusEndPercent];
     const pattern = percent ? <?=json_encode(PCT_PARTIAL_PERCENT_FORMAT)?> : <?=json_encode(PCT_PARTIAL_SECTOR_FORMAT)?>;
     const format = new RegExp('^' + pattern + '$(?![\\s\\S])');
-    const limit = percent ? 100 : totalSectors;
     const previous = form.pctRangeState;
     if (capacity && previous?.unit !== type) {
         inputs.forEach((input,i) => {
             const sector = previous ? previous.edges[i].sector :
                 (i ? form.parityProblemPlusEndSector : form.parityProblemPlusStartSector).value;
-            input.value = /^\d+$/.test(sector) ? pctCapacityText(sector,type) : '';
+            input.value = previous?.edges[i][type] ?? (/^\d+$/.test(sector) ? pctCapacityText(sector,type) : '');
         });
     }
     const positions = capacity ? inputs.map((input,i)=>pctCapacityEdge(input.value,type,i)) : null;
@@ -103,18 +111,20 @@ function pctRangeDraft(form) {
             if (prior && value.sector === prior.sector) return {...prior,[type]:text};
             return {source:'sector',sector:value.sector,percent:pctRangePercent(value.sector),[type]:text};
         }
-        const value = Number(text);
-        if (!format.test(text) || !Number.isFinite(value) || value < 0 || value > limit)
+        const value = format.test(text) && (percent ? pctPercentEdge(text,i) : Number(text) <= totalSectors);
+        if (!value)
             return {source:type,sector:'',percent:'',[type]:text,invalid:true};
-        if (!percent) return {source:type,sector:text,percent:pctRangePercent(value)};
-        const sector = (i === 0 ? Math.floor : Math.ceil)(value / 100 * totalSectors);
-        return {source:type,sector:String(sector),percent:text};
+        if (!percent) return {source:type,sector:text,percent:pctRangePercent(text)};
+        return {source:type,sector:value.sector,percent:text};
     });
     const [first,last] = edges;
     const mixed = first.source !== last.source;
     const untouched = previous && edges.every((edge,i) => previous.edges[i] === edge);
     const source = untouched ? previous.source : (mixed ? (capacity ? 'sector' : type) : first.source);
-    form.pctRangeState = {size:totalSectors,edges,source,unit:type};
+    // Unit switches may round a reversed pair of sub-sector endpoints into
+    // increasing sectors. Only a user edit can repair an invalid ordering.
+    const stillReversed = previous?.reversed && previous.size === totalSectors && (untouched || previous.unit !== type);
+    form.pctRangeState = {size:totalSectors,edges,source,unit:type,reversed:stillReversed};
     if (capacity) {
         form.parityProblemPlusStartSector.value = first.sector;
         form.parityProblemPlusEndSector.value = last.sector;
@@ -127,12 +137,16 @@ function pctRangeDraft(form) {
         : <?=pctJ('Sector endpoints must be whole numbers within the disk')?>};
 
     const start = Number(first.sector), end = Number(last.sector);
-    if (end <= start || (capacity && positions[1].scaled <= positions[0].scaled) || (source === 'percent' && Number(last.percent) <= Number(first.percent)))
+    const percentages = source === 'percent' ? edges.map((edge,i)=>pctPercentEdge(edge.percent,i)) : null;
+    if (stillReversed || end <= start || (capacity && positions[1].scaled <= positions[0].scaled)
+        || (percentages && percentages[1].scaled <= percentages[0].scaled)) {
+        form.pctRangeState.reversed = true;
         return {error:<?=pctJ('The end point must be larger than the start')?>, invalid:[inputs[1]]};
+    }
     // A mixed pair can only be submitted in percentages if the server's
     // floor/ceil operations reproduce the untouched sector exactly.
-    if (mixed && source === 'percent' && (Math.floor(Number(first.percent)/100*totalSectors) !== start ||
-        Math.ceil(Number(last.percent)/100*totalSectors) !== end)) form.pctRangeState.source = 'sector';
+    if (mixed && percentages && percentages.some((edge,i)=>edge.sector !== edges[i].sector))
+        form.pctRangeState.source = 'sector';
     const correction = form.parityProblemPlusCorrect.value;
     if (!['0','1'].includes(correction))
         return {error:<?=pctJ('Choose whether to write corrections')?>, invalid:[form.parityProblemPlusCorrect]};

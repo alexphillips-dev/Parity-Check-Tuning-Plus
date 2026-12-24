@@ -242,7 +242,7 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
       <select name="record" id="pct-mail-record">
         <option value="sample"><?=pctH('Sample data')?></option>
         <?php foreach ($pctReports as $id=>$choice): ?>
-        <option value="<?=$id?>"><?=pctEscape(pctScheduleNow($choice['end'])->format('Y-m-d H:i').' · '.$choice['action'].' · '.pctT('Errors').' '.$choice['data']['errors'])?></option>
+        <option value="<?=$id?>"><?=pctEscape(pctScheduleNow($choice['end'])->format('Y-m-d H:i P').' · '.$choice['action'].' · '.pctT('Errors').' '.$choice['data']['errors'])?></option>
         <?php endforeach; ?>
       </select>
       <p class="input-instructions"><?=pctH('Preview uses the current options without sending or saving. Sending uses the saved recipient and latest completed operation.')?></p>

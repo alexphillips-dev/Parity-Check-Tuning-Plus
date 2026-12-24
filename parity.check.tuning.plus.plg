@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.19">
+<!ENTITY version "2026.12.23.20">
 <!ENTITY branch "dev">
-<!ENTITY md5 "28e339d47c2f37eb8cb23844d8364762">
-<!ENTITY sha256 "63d26c9eb24770ae7c608eeaedb3614b2b8f42f236aaf294f90bea5cbb8aded3">
+<!ENTITY md5 "25904cfa1e034240124b2101d615b015">
+<!ENTITY sha256 "7b0060a5ae65d34585486716b49e42289d52111da24e471ba1a90d92ce46ba72">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,15 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.20
+
+- Protect partial checks, native starts and resumes against stale ownership. Require a verified clean result before completion shutdown.
+- Preserve observed errors, original disk layout and server time in History. Keep native failures visible when saved data is inconsistent.
+- Use exact sector bounds for percentages. Track each Assistant submission separately and clear stale progress after a capacity change.
+- Validate custom schedules and disk temperature offsets. Improve heat reminders and the visibility of background notifications.
+- Align email and PDF speed warnings, fix narrow History filters and improve translated controls and help.
+- Use syslog for new installations and Defaults. Keep existing saved log targets on upgrade.
+
 ### 2026.12.23.19
 
 - Show the sector map and exact bounds directly in the Assistant preview for every valid range.
@@ -544,9 +553,9 @@ if [ -f "&historyPath;" ]; then
 elif [ -f /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php ]; then
   install_hook /usr/local/emhttp/plugins/dynamix/include/ParityHistory.php "$plugin_dir/&plugin;.history.php"
 fi
-"$plugin_dir/&plugin;.php" config
+PCT_PLUS_INSTALL_VERSION="&version;" "$plugin_dir/&plugin;.php" config
 echo "&version;" &gt; "$plugin_dir/&plugin;.version"
-rm -f "$config_dir/&plugin;.stopping"
+# Only the array lifecycle can confirm a stop or a subsequent successful start.
 trap - EXIT
 echo "Parity Check Tuning Plus &version; installed."
 </INLINE>

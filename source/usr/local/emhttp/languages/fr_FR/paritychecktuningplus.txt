@@ -25,8 +25,8 @@ All sizes=Toutes tailles
 Analyze results from an array operation=Analyser les résultats d'une opération de réseau
 Another array operation is running=Une autre opération de tableau est en cours
 Appears to be a %s array operation=Semble être une opération de tableau %1$s
-Apply=Postuler
-Approximate estimate from same-size Unraid checks Correction mode unknown=Estimation approximative à partir de la même taille Unraid chèques. Mode de correction inconnu.
+Apply=Appliquer
+Approximate estimate from same-size Unraid checks Correction mode unknown=Estimation basée sur des vérifications Unraid de même taille. Mode de correction inconnu.
 Array coverage=Couverture du réseau
 Array has just been started=Le tableau vient d'être démarré
 Array is being started=Le tableau est en cours de démarrage
@@ -63,6 +63,7 @@ Basic=De base
 Before you can set this option to Yes you must first have enabled system notifications=Avant de pouvoir définir cette option sur Oui, vous devez d'abord avoir activé les notifications système.
 Block size=Taille du bloc
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Les blocs représentent des secteurs logiques de 512 octets. La carte ne peut pas déterminer l'état du disque.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Les deux décalages doivent être inférieurs à la limite d'avertissement de disque de matrice activée la plus basse (%1$s °C).
 Byte offset=Décalage d'octet
 Cancel=Annuler
 Cancel a running parity check=Annuler un contrôle de parité en cours
@@ -77,7 +78,7 @@ Check the pause in Unraid before resuming manually=Vérifiez la pause dans Unrai
 Check the report options, alias and HTTPS address=Vérifiez les options de rapport, l'alias et l'adresse HTTPS.
 Check the server, port, email addresses and login details=Vérifiez le serveur, le port, les adresses e-mail et les informations de connexion.
 Checkable capacity=Capacité vérifiable
-Checks used=Chèques utilisés
+Checks used=Vérifications utilisées
 Choose sectors or percentages=Choisissez des secteurs ou des pourcentages
 Choose whether to write corrections=Choisir d'écrire ou non des corrections
 Clear Assistant history=Effacer l'historique de l'Assistant
@@ -86,7 +87,7 @@ Click to show Array Operations history=Cliquez pour afficher l'historique des op
 Click to show Parity check entries from syslog=Cliquez pour afficher les entrées de contrôle de parité de Syslog
 Close=Fermer
 Command Line was=La ligne de commande était
-Compare similar checks=Comparez des chèques similaires
+Compare similar checks=Comparez des contrôles similaires
 Completed=Terminé
 Completed full parity checks only Missing values are excluded from averages=Vérifications de parité complètes effectuées uniquement. Les valeurs manquantes sont exclues des moyennes.
 Completed partial check %s=Vérification partielle terminée (%1$s)
@@ -97,7 +98,7 @@ Connection security=Sécurité de la connexion
 Copied=Copié
 Copy sector=Secteur de copie
 Corrected=Corrigé
-Correcting=Correction
+Correcting=Avec correction
 Correction mode=Mode correction
 Current restrictions=Restrictions actuelles
 Custom=Personnalisé
@@ -108,7 +109,7 @@ Data drives=Lecteurs de données
 Data-Rebuild=Reconstruction des données
 Date=Date
 Debug=Débogage
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Le mode débogage est destiné à donner aux utilisateurs une idée du moment où le plugin est actif. Le mode débogage peut générer des entrées de journal supplémentaires fréquentes dans le fichier syslog. Ne laissez donc pas le mode débogage actif si ces informations ne vous intéressent pas.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Le mode débogage enregistre des décisions supplémentaires dans la destination du journal sélectionnée. Revenez à Basic après le dépannage.
 Defaults=Valeurs par défaut
 Delete all saved Assistant results=Supprimer tous les résultats enregistrés avec l'Assistant ?
 Delete result=Supprimer le résultat
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=Flash uniquement
 Following drives overheated=Les disques suivants ont surchauffé
 Friday=vendredi
-Full array=Gamme complète
+Full array=Ensemble des disques
 Full checks with matching size and correction mode Layout unknown=Vérifications complètes avec taille correspondante et mode de correction. Disposition inconnue.
 Full checks with matching size, layout and correction mode=Vérifications complètes avec taille, mise en page et mode de correction correspondants
 High disk temperatures can shutdown server=Des températures de disque élevées peuvent arrêter le serveur
@@ -257,9 +258,9 @@ No parity check entries found in syslog=Aucune entrée de contrôle de parité t
 No parity check history present=Aucun historique de contrôle de parité n'est présent
 No parity present, so no automatic parity check=Aucune parité présente, donc pas de contrôle de parité automatique
 No restart information present=Aucune information de redémarrage présente
-No saved Assistant checks=Aucun chèque Assistant enregistré
+No saved Assistant checks=Aucun contrôle Assistant enregistré
 No upcoming schedule edges=Aucun bord de planning à venir
-Non-Correcting=Non-correction
+Non-Correcting=Sans correction
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Chèque non correcteur. Examinez l’état de santé du disque et l’historique de parité avant de décider d’une vérification de correction.
 Not allowed as %s already running=Non autorisé car %1$s est déjà en cours d'exécution
 Not automatic check %s=Pas de vérification automatique (%1$s)
@@ -364,7 +365,7 @@ Range=Gamme
 Range from start point=Portée depuis le point de départ
 Raw entries=Entrées brutes
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Ressaisissez le mot de passe si le serveur, le port, la sécurité ou le nom d'utilisateur changent. Laissez les deux champs de connexion vides pour un relais sans authentification.
-Read Check=Lire le chèque
+Read Check=Vérification en lecture
 Read-Check=Lecture-vérification
 Ready=Prêt
 Recent increments=Augmentations récentes
@@ -394,7 +395,7 @@ Restart pending=Redémarrage en attente
 Restart requested - but appears to not be happening=Redémarrage demandé – mais ne semble pas se produire
 Restart will not be attempted=Le redémarrage ne sera pas tenté
 Restarted but prior pause could not be restored=Redémarré mais la pause précédente n'a pas pu être restaurée
-Resume=CV
+Resume=Reprendre
 Resume %s=Reprendre %1$s
 Resume a paused array operation=Reprendre une opération de tableau en pause
 Resume an array operation at=Reprendre une opération de tableau à
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Démarrer un contrôle de parité a
 Start a partial parity check=Lancer un contrôle de parité partiel
 Start alignment=Alignement du secteur initial
 Start confirmed=Départ confirmé
-Start correcting check=Commencer à corriger le chèque
+Start correcting check=Lancer la vérification de parité avec correction
 Start date=Date de début
 Start partial check=Lancer une vérification partielle
 Start point for check=Point de départ du contrôle
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Pause et reprise de la température ?
 Temperature summary=Résumé de la température
 Test report=Rapport d'essai
 Testing=Tests
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=Le mode test n'est normalement utilisé que par l'auteur du plugin ou lors de la collecte de preuves d'un bug suspecté dans le plugin. Le mode test est très détaillé et génère de nombreuses entrées de journal supplémentaires, vous ne souhaitez donc pas l'activer à moins que cela ne soit vraiment nécessaire.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Le mode test produit des entrées de journal détaillées et fréquentes. Utilisez-le uniquement lorsque vous enquêtez sur un problème.
 The Pause and Resume times cannot be identical=Les temps de Pause et de Reprise ne peuvent pas être identiques.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Les temps de pause et de reprise donneraient une durée d'incrémentation de plus de 12 heures, ce qui est inhabituel.  Etes-vous sûr d'être dans le bon sens ?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=La valeur de reprise doit être supérieure à celle de la pause pour que la pause et la reprise liées à la chaleur fonctionnent correctement, car elles sont toutes deux soustraites de la valeur d'avertissement de température du disque lors du calcul de la température souhaitée.
@@ -615,17 +616,7 @@ Examinez les erreurs de parité signalées dans une plage sélectionnée. Après
 :end
 
 :parity_tuning_plus_background_plug:
-> Cette option n'est pertinente que si vous avez activé l'option Paramètres->Notifications système (fortement recommandée).
->
-> Définir cette option sur <strong>Oui</strong> signifie que vous recevrez une notification tous les
-> heure à laquelle une tâche en arrière-plan telle que Appdata Backup ou un déménageur démarre ou se termine. Si cette option
-> est défini, la notification est envoyée chaque fois que ces opérations démarrent ou s'arrêtent pendant qu'un tableau
-> l'opération est active même si vous n'avez pas configuré l'opération pour qu'elle soit suspendue ou reprise pendant
-> de telles tâches sont en cours d'exécution. Cela peut être utile pour déterminer quand les performances de la baie
-> l’opération est susceptible d’interagir mal avec la tâche en arrière-plan en termes de performances.
->
->Si vous préférez ne pas recevoir de telles notifications, laissez cette option définie sur **Non**.
->La notification est envoyée sous forme de message de catégorie **Avis** à la ou aux cibles spécifiées sous *<a href="Settings/Notifications">Paramètres->Paramètres de notification</a>*.
+> M'avertir lorsqu'une tâche en arrière-plan démarre ou se termine pendant une opération sur un tableau, même si la pause automatique est désactivée. Configurez la livraison sous <a href="/Settings/Notifications">Paramètres de notification</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Examinez les erreurs de parité signalées dans une plage sélectionnée. Après
 :end
 
 :parity_tuning_plus_critical_plug:
-> Cette valeur indique à quel point la température d'un disque peut être proche de la valeur définie pour le seuil de température critique du disque avant de déclencher un arrêt du serveur.
-> Vous souhaiterez peut-être qu'une petite valeur positive déclenche la pause avant que Unraid ne vous envoie une notification indiquant que le seuil critique de température a été atteint pour un disque.
+> Soustrayez ce décalage de la température critique de chaque disque pour déterminer quand arrêter le serveur. Un décalage positif déclenche un arrêt plus tôt. Un lecteur avec une limite critique désactivée est exclu.
 >
->Si un seuil explicite a été défini pour un lecteur individuel, c'est la valeur utilisée.  Sinon, le paramètre global sera utilisé.
+> Par exemple, une limite de 55 °C et un arrêt de déclenchement décalé de 3 °C à 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Examinez les erreurs de parité signalées dans une plage sélectionnée. Après
 :parity_tuning_plus_logging_plug:
 > **Basic** signale les opérations et les erreurs. **Debug** ajoute des décisions internes. **Tests** ajoute des diagnostics détaillés et peut générer des messages fréquents.
 >
-> Le journal système est conservé dans la RAM. Les tests peuvent également écrire un journal flash dans le répertoire du plugin. De plus, fait pivoter ce journal à 4 Mio et conserve un journal précédent. Utilisez la journalisation Flash uniquement lors de la collecte des diagnostics.
+> Les nouvelles installations et les valeurs par défaut utilisent le journal système. Vous pouvez choisir la destination à n’importe quel niveau de journalisation. Les mises à jour préservent votre choix enregistré. Utilisez la journalisation Flash uniquement à des fins de diagnostic. Le plugin fait pivoter le journal flash à 4 Mio et conserve une copie précédente.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Examinez les erreurs de parité signalées dans une plage sélectionnée. Après
 :end
 
 :parity_tuning_plus_notify_plug:
-> Cette option n'est pertinente que si vous avez activé l'option Paramètres->Notifications système (fortement recommandée).
->
-> Définir cette option sur <strong>Yes</strong> signifie que vous recevrez une notification chaque fois que le plugin suspend ou reprend un incrément pendant une opération sur le tableau.
->
->Si vous préférez ne pas recevoir de telles notifications, laissez cette option définie sur **Non**.
->
->Les notifications considérées comme simplement informatives sont envoyées sous forme de message de catégorie **Normal** (vert) aux cibles spécifiées sous *<a href="Settings/Notifications">Paramètres->Paramètres de notification</a>*, bien que les plus importantes utiliseront les notifications de type **Avertissement** (orange) ou *Erreur** (rouge) lorsque cela semble approprié.
+> Activez les notifications pour les pauses et les reprises pendant les incréments planifiés. Configurez la livraison sous <a href="/Settings/Notifications">Paramètres de notification</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Examinez les erreurs de parité signalées dans une plage sélectionnée. Après
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> S'il est défini sur **Oui**, démarrez automatiquement un arrêt soigné du serveur si un disque de la baie ou des pools atteint le seuil de température défini.
-> Les températures sont vérifiées par rapport aux seuils définis pour les niveaux de température de disque **Critiques**. Si une température critique a été définie pour un lecteur individuel (accessible en cliquant sur le lecteur dans l'onglet Principal), alors c'est la valeur utilisée. Sinon, le paramètre global (*<a href="Settings/DisplaySettings">Paramètres->Paramètres d'affichage</a>) sera utilisé.
+> Activez l'arrêt automatique du serveur lorsqu'un disque de baie ou de pool atteint sa température critique moins le décalage configuré. Vérifiez les limites individuelles des lecteurs et les valeurs par défaut globales sous <a href="/Settings/DisplaySettings">Paramètres d'affichage</a>.
 >
->Cette option est destinée à être déclenchée si, pour une raison quelconque, le système de refroidissement du système est insuffisant ou s'il tombe en panne d'une manière ou d'une autre. L'idée est que vous souhaitiez effectuer un arrêt soigné avant que les disques ne soient endommagés en raison d'une surchauffe. L'arrêt déclenché est fonctionnellement le même que ce serait le cas en appuyant sur le bouton Arrêter sur la page principale de l'interface graphique Unraid. Si les notifications sont activées, vous en recevez une pour indiquer que cela s'est produit.
+> Le plugin envoie une alerte avant l'arrêt et vérifie à nouveau les températures et les réglages après 30 secondes. Au prochain démarrage de la baie, le plug-in enregistre l'arrêt thermique précédent.
 >
->Lorsque le serveur est redémarré après un tel arrêt, lorsque la baie est démarrée, vous serez averti qu'un arrêt lié à la température s'est produit au cas où vous n'en connaîtriez pas la raison.
->
->**ATTENTION :** Si le tableau est arrêté alors qu'une opération sur le tableau est incomplète, le comportement par défaut Unraid est que la progression jusqu'à présent est perdue et qu'elle ne peut être redémarrée qu'à partir du début.
->
->Si vous avez activé l'option de redémarrage dans ce plugin *et* que l'arrêt est un arrêt soigné), alors une tentative sera faite pour redémarrer le fonctionnement de la baie à partir du point qu'elle avait atteint précédemment.
+> **Attention**
+> Une opération interrompue peut perdre la progression. Si le redémarrage est activé, le plugin tente de redémarrer les opérations éligibles après un arrêt propre.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Définir cette option sur **Oui** signifie que vous recevrez une notification chaque fois que le plugin suspend ou reprend une opération de baie en raison de la température de vos disques.<br>Si vous préférez ne pas recevoir de telles notifications, laissez cette option définie sur **Non**. La notification est envoyée sous forme de message de catégorie **Avis** à la ou aux cibles spécifiées sous *<a href="Settings/Notifications">Paramètres->Paramètres de notification</a>*.
+> Définir cette option sur **Oui** signifie que vous recevrez une notification chaque fois que le plugin suspend ou reprend une opération de baie en raison de la température de vos disques.<br>Si vous préférez ne pas recevoir de telles notifications, laissez cette option définie sur **Non**. La notification est envoyée sous forme de message de catégorie **Avis** à la ou aux cibles spécifiées sous *<a href="/Settings/Notifications">Paramètres->Paramètres de notification</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:

@@ -25,7 +25,7 @@ All sizes=Gach méid
 Analyze results from an array operation=Déan anailís ar thorthaí oibríocht eagair
 Another array operation is running=Tá oibríocht eagar eile ar siúl
 Appears to be a %s array operation=Dealraíonn sé a%1$soibríocht eagar
-Apply=Cuir iarratas isteach
+Apply=Cuir i bhfeidhm
 Approximate estimate from same-size Unraid checks Correction mode unknown=Neas-mheastachán ón méid céanna Unraid seiceanna. Modh ceartúcháin anaithnid.
 Array coverage=Clúdach eagar
 Array has just been started=Tá Array díreach tosaithe
@@ -63,6 +63,7 @@ Basic=Bunúsach
 Before you can set this option to Yes you must first have enabled system notifications=Sular féidir leat an rogha seo a shocrú go Tá ní mór duit fógraí córais a bheith cumasaithe agat ar dtús.
 Block size=Méid bloc
 Blocks represent logical sectors of 512 bytes The map cannot determine disk health=Is ionann bloic agus earnálacha loighciúla de 512 beart. Ní féidir leis an léarscáil sláinte diosca a chinneadh.
+Both offsets must be below the lowest enabled array disk warning limit %s °C=Caithfidh an dá fhritháireamh a bheith faoi bhun na teorann rabhaidh diosca eagair cumasaithe is ísle (%1$s °C).
 Byte offset=Fritháireamh beart
 Cancel=Cealaigh
 Cancel a running parity check=Cealaigh seiceáil paireacht reatha
@@ -97,7 +98,7 @@ Connection security=Slándála ceangail
 Copied=Cóipeáladh
 Copy sector=Earnáil cóipe
 Corrected=Ceartaithe
-Correcting=Ag ceartú
+Correcting=Le ceartú
 Correction mode=Modh ceartúcháin
 Current restrictions=Srianta reatha
 Custom=Saincheaptha
@@ -108,7 +109,7 @@ Data drives=Tiománaithe sonraí
 Data-Rebuild=Sonraí-Athóg
 Date=Dáta
 Debug=Dífhabhtaithe
-Debug mode is intended to give users a feel for when the plugin is active Debug mode can generate frequent additional log entries in the syslog file so do not leave debug mode active if you are not interested in this information=Tá an mód dífhabhtaithe ceaptha chun mothú a thabhairt d'úsáideoirí faoi nuair a bhíonn an breiseán gníomhach . Is féidir leis an mód dífhabhtaithe iontrálacha logála breise go minic a ghiniúint sa chomhad syslog mar sin ná fág an mód dífhabhtaithe gníomhach mura bhfuil suim agat san fhaisnéis seo.
+Debug mode records additional decisions in the selected log destination Return to Basic after troubleshooting=Taifeadann mód dífhabhtaithe cinntí breise sa cheann scríbe logála roghnaithe. Fill ar ais go Basic tar éis fabhtcheartaithe.
 Defaults=Réamhshocruithe
 Delete all saved Assistant results=Scrios gach toradh Assistant atá sábháilte?
 Delete result=Scrios an toradh
@@ -174,7 +175,7 @@ Flash logging increases writes to the flash drive Plus keeps the current log and
 Flash only=Flash amháin
 Following drives overheated=Tar éis thiomáineann róthéite
 Friday=Dé hAoine
-Full array=Sraith iomlán
+Full array=An t-eagar iomlán
 Full checks with matching size and correction mode Layout unknown=Seiceálacha iomlána le méid meaitseála agus modh ceartúcháin. Leagan amach anaithnid.
 Full checks with matching size, layout and correction mode=Seiceálacha iomlána le méid meaitseála, leagan amach agus modh ceartúcháin
 High disk temperatures can shutdown server=Is féidir le teochtaí arda diosca freastalaí múchadh
@@ -259,7 +260,7 @@ No parity present, so no automatic parity check=Níl aon phaireacht i láthair, 
 No restart information present=Níl aon fhaisnéis atosú i láthair
 No saved Assistant checks=Níl aon seiceálacha Assistant sábháilte
 No upcoming schedule edges=Níl aon imill sceidil le teacht
-Non-Correcting=Neamh-cheartú
+Non-Correcting=Gan cheartú
 Non-correcting check Review disk health and parity history before deciding on a correcting check=Seiceáil neamhcheartúcháin. Déan athbhreithniú ar shláinte diosca agus stair paireacht roimh chinneadh a dhéanamh ar sheiceáil cheartúcháin.
 Not allowed as %s already running=Ní cheadaítear mar%1$sag rith cheana féin
 Not automatic check %s=Ní seiceáil uathoibríoch é (%1$s)
@@ -394,8 +395,8 @@ Restart pending=Atosaigh ar feitheamh
 Restart requested - but appears to not be happening=Iarrtar ar atosú - ach is cosúil nach bhfuil sé ag tarlú
 Restart will not be attempted=Ní dhéanfar iarracht a atosú
 Restarted but prior pause could not be restored=Atosaithe ach níorbh fhéidir an sos roimhe seo a chur ar ais
-Resume=Atosaigh
-Resume %s=Atosaigh%1$s
+Resume=Lean ar aghaidh
+Resume %s=Lean ar aghaidh %1$s
 Resume a paused array operation=Lean ar aghaidh le hoibríocht eagair ar sos
 Resume an array operation at=Atosaigh oibríocht eagar ag
 Resume array operations on next array start=Lean ar aghaidh le hoibríochtaí eagair ar an gcéad tosú eagair eile
@@ -466,7 +467,7 @@ Start a parity check with scheduled settings=Tosaigh seiceáil paireacht le socr
 Start a partial parity check=Tosaigh seiceáil paireacht pháirteach
 Start alignment=Ailíniú na chéad earnála
 Start confirmed=Tús deimhnithe
-Start correcting check=Tosaigh seiceáil a cheartú
+Start correcting check=Tosaigh seiceáil paireachta le ceartú
 Start date=Dáta tosaithe
 Start partial check=Tosaigh seiceáil páirteach
 Start point for check=Pointe tosaigh le haghaidh seiceála
@@ -494,7 +495,7 @@ Temperature Pause and Resume=Teocht Sos agus Lean ar aghaidh?
 Temperature summary=Achoimre teochta
 Test report=Tuarascáil tástála
 Testing=Tástáil
-Testing mode is normally only used by the plugin author or when gathering evidence of a suspected bug in the plugin Testing mode is very verbose and generates a lot of additional log entries so you do not want it enabled unless it is really necessary=De ghnáth ní úsáideann údar an bhreiseáin an modh tástála ach amháin nó nuair a bhíonn fianaise á bhailiú go bhfuil fabht amhrasta sa bhreiseán . Tá an modh tástála an-bhriathartha agus gineann sé go leor iontrálacha logála breise ionas nach dteastaíonn uait é a chumasú mura bhfuil sé fíor-riachtanach.
+Testing mode produces detailed, frequent log entries Use it only while investigating a problem=Táirgeann modh tástála iontrálacha loga mionsonraithe, minice. Bain úsáid as é agus tú ag fiosrú fadhb amháin.
 The Pause and Resume times cannot be identical=Ní féidir na hamanna Sos agus Atosaithe a bheith comhionann.
 The Pause and Resume times would give an increment length of more than 12 hours which is unusual Are you sure you these are the right way around=Thabharfadh na hamanna Sos agus Atosaithe fad incriminte níos mó ná 12 uair an chloig, rud atá neamhghnách.  An bhfuil tú cinnte gurb iad seo an bealach ceart timpeall?
 The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature=Caithfidh an luach Atosaithe a bheith níos mó ná an luach Sos don Sos teas-ghaolmhar agus Lean ar aghaidh chun oibriú i gceart mar go bhfuil siad araon dealaithe ó luach rabhaidh teocht an diosca agus an teocht atá ag teastáil á ríomh
@@ -615,17 +616,7 @@ Fiosraigh earráidí paireacht tuairiscithe i raon roghnaithe. Tar éis dul i ng
 :end
 
 :parity_tuning_plus_background_plug:
-> Níl an rogha seo ábhartha ach amháin má tá an rogha Socruithe->Fógraí Córais cumasaithe agat (moltar go mór).
->
-> Ag socrú an rogha seo go<strong>Tá</strong>ciallaíonn sé go seolfar fógra chugat gach
-> am a thosaíonn nó a chríochnaíonn tasc cúlra ar nós Appdata Backup nó mover. Má tá an rogha seo
-> Socraítear ansin seoltar an fógra aon uair a thosaíonn nó a stopann na hoibríochtaí seo fad is a bhíonn eagar
-> tá an oibríocht gníomhach fiú mura bhfuil an oibríocht socraithe agat le cur ar sos nó le atosú ar feadh tamaill
-> tascanna den sórt sin ar siúl. D’fhéadfadh sé seo a bheith ina chuidiú le fáil amach cén uair a fheidhmíonn an t-eagar
-> is dócha go mbeidh an oibríocht ag idirghníomhú go dona leis an tasc cúlra i dtéarmaí feidhmíochta.
->
->Más fearr leat gan fógraí den sórt sin a fháil fág an rogha seo socraithe go **Ní hea**.
->Seoltar an fógra mar theachtaireacht chatagóir **Fógra** chuig an sprioc(na spriocanna) atá sonraithe faoi *<a href="Settings/Notifications">Socruithe-> Socruithe Fógraí</a>*.
+> Cuir in iúl dom nuair a thosaíonn nó nuair a chríochnaíonn tasc cúlra le linn oibríocht eagair, fiú má tá sos uathoibríoch díchumasaithe. Cumraigh seachadadh faoi <a href="/Settings/Notifications">Socruithe Fógraí</a>.
 :end
 
 :parity_tuning_plus_backup_plug:
@@ -651,10 +642,9 @@ Fiosraigh earráidí paireacht tuairiscithe i raon roghnaithe. Tar éis dul i ng
 :end
 
 :parity_tuning_plus_critical_plug:
-> Léiríonn an luach seo cé chomh cóngarach don luach atá socraithe don Thairseach Criticiúil Teochta Diosca a cheadaítear do theocht diosca a bhaint amach sula n-ionsaítear an freastalaí.
-> B'fhéidir gur mhaith leat luach dearfach beag chun an sos a spreagadh roimhe seoUnraidchun fógra a sheoladh chugat go bhfuil an tairseach chriticiúil teochta bainte amach do dhiosca.
+> Dealaigh an fritháireamh seo ó theocht chriticiúil gach tiomántáin chun a fháil amach cathain is ceart an freastalaí a dhúnadh. Spreagann fritháireamh dearfach múchadh níos luaithe. Ní áirítear tiomántán a bhfuil teorainn chriticiúil faoi mhíchumas air.
 >
->Más rud é go bhfuil tairseach shainráite sainithe do thiomáint aonair is é seo an luach a úsáidtear.  Mura bhfuil, bainfear úsáid as an socrú domhanda.
+> Mar shampla, teorainn 55 °C agus múchadh truicear fritháirimh 3 °C ag 52 °C.
 :end
 
 :parity_tuning_plus_defaults_plug:
@@ -725,7 +715,7 @@ Fiosraigh earráidí paireacht tuairiscithe i raon roghnaithe. Tar éis dul i ng
 :parity_tuning_plus_logging_plug:
 > Tuairiscíonn **Bunús** oibríochtaí agus earráidí. Cuireann **Dífhabhtú** cinntí inmheánacha leis. Cuireann **tástáil** diagnóisic mhionsonraithe leis agus féadann sé teachtaireachtaí minice a ghiniúint.
 >
-> Coinnítear loga an chórais i RAM. Is féidir le tástáil logáil splanc a scríobh freisin san eolaire breiseán. Plus rothlaíonn an logáil sin ag 4 MiB agus coimeádann logáil amháin roimhe sin. Bain úsáid as splanc-logáil agus diagnóisic á bailiú agat.
+> Úsáideann suiteálacha nua agus Réamhshocruithe logáil an chórais. Is féidir leat an ceann scríbe a roghnú ag aon leibhéal logála. Caomhnaíonn nuashonruithe do rogha shábháil. Úsáid splanc-logáil le haghaidh diagnóisic amháin. Rothlaíonn an breiseán an loga flash ag 4 MiB agus coinníonn sé cóip amháin roimhe seo.
 :end
 
 :parity_tuning_plus_low_plug:
@@ -753,13 +743,7 @@ Fiosraigh earráidí paireacht tuairiscithe i raon roghnaithe. Tar éis dul i ng
 :end
 
 :parity_tuning_plus_notify_plug:
-> Níl an rogha seo ábhartha ach amháin má tá an rogha Socruithe->Fógraí Córais cumasaithe agat (moltar go mór).
->
-> Ag socrú an rogha seo go<strong>Tá</strong>Ciallaíonn sé seo go seolfar fógra chugat gach uair a stopann nó a thosaíonn an breiseán incrimint le linn oibríocht eagair.
->
->Más fearr leat gan fógraí den sórt sin a fháil fág an rogha seo socraithe go **Ní hea**.
->
->Seoltar fógraí a mheastar a bheith díreach faisnéiseach mar theachtaireacht chatagóir **Gnáth** (glas) chuig na spriocanna atá sonraithe faoi *<a href="Settings/Notifications">Socruithe-> Socruithe Fógraí</a>*, cé go mbainfidh cinn níos tábhachtaí úsáid as na fógraí den chineál **Rabhadh** (oráiste) nó *Earráid** (dearg) nuair is cuí sin.
+> Cumasaigh fógraí le haghaidh sosanna agus atosú le linn incrimintí sceidealaithe. Cumraigh seachadadh faoi <a href="/Settings/Notifications">Socruithe Fógraí</a>.
 :end
 
 :parity_tuning_plus_pause_plug:
@@ -798,20 +782,16 @@ Fiosraigh earráidí paireacht tuairiscithe i raon roghnaithe. Tar éis dul i ng
 :end
 
 :parity_tuning_plus_shutdown_plug:
-> Má shocraítear go **Tá** ansin cuir tús go huathoibríoch le múchadh slachtmhar den fhreastalaí má shroicheann diosca ar bith san eagar nó sna linnte an tairseach teochta sainithe.
-> Déantar na teochtaí a sheiceáil i gcoinne na dtairseach a shocraítear do na leibhéil teochta diosca **Criticiúil**. Má tá teocht Chriticiúil sainmhínithe do thiomáint aonair (a rochtain trí chliceáil ar an tiomántán sa Phríomh-chluaisín) is é seo an luach a úsáidtear. Mura bhfuil an socrú domhanda (*<a href="Settings/DisplaySettings">Socruithe->Socruithe Taispeána</a>) a úsáidfear.
+> Cumasaigh múchadh freastalaí uathoibríoch nuair a shroicheann eagar nó tiomántán linne a theocht chriticiúil lúide an fhritháireamh cumraithe. Seiceáil teorainneacha tiomána aonair agus na mainneachtainí domhanda faoi <a href="/Settings/DisplaySettings">Socruithe Taispeána</a>.
 >
->Tá sé beartaithe an rogha seo a chur i ngníomh mura leor, ar chúis éigin, córas fuaraithe an chórais nó má theip air ar bhealach éigin. Is é an smaoineamh gur mhaith leat múchadh slachtmhar a dhéanamh sula ndéantar damáiste do na dioscaí mar gheall ar róthéamh. Is ionann an múchadh a spreagtar go feidhmiúil agus a bheadh i gcás an cnaipe Múchadh a bhrú ar Phríomhleathanach anUnraidGUI. Má tá fógraí cumasaithe seoltar fógra chugat chun a chur in iúl gur tharla sé seo.
+> Seolann an breiseán foláireamh roimh múchadh agus seiceálann sé na teochtaí agus socrú arís tar éis 30 soicind. Nuair a thosaíonn an t-eagar eile, logálann an breiseán an múchadh teirmeach roimhe seo.
 >
->Nuair a thosófar ar an bhfreastalaí arís tar éis a leithéid de mhúchadh cuirfear in iúl duit, nuair a thosófar ar an eagar, gur tharla múchadh a bhaineann le teocht ar eagla nach raibh tú ar an eolas faoin gcúis.
->
->**AIRE:** Má stoptar an t-eagar fad is atá oibríocht eagair neamhiomlán, ansin an réamhshocrúUnraidiompar ná go gcailltear dul chun cinn go dtí seo agus ní féidir é a atosú ach ón tús.
->
->Má tá an rogha atosaithe cumasaithe agat sa bhreiseán seo *agus* gur múchadh slachtmhar é an múchadh) déanfar iarracht an oibríocht eagar a atosú ón bpointe a bhain sé amach roimhe seo.
+> **Rabhadh**
+> D’fhéadfadh go gcaillfí dul chun cinn le hoibríocht a gcuirtear isteach uirthi. Má tá atosú cumasaithe, déanann an breiseán iarracht oibríochtaí incháilithe a atosú tar éis múchadh glan.
 :end
 
 :parity_tuning_plus_temp_notify_plug:
-> Má shocraítear an rogha seo go **Tá**, cuirfear in iúl duit go seolfar fógra chugat gach uair a chuirfidh an breiseán oibríocht eagar ar sos nó a atosú mar gheall ar theocht do thiomántáin.<br>Más fearr leat gan fógraí den sórt sin a fháil fág an rogha seo socraithe go **Ní hea**. Seoltar an fógra mar theachtaireacht chatagóir **Fógra** chuig an sprioc(na spriocanna) atá sonraithe faoi *<a href="Settings/Notifications">Socruithe-> Socruithe Fógraí</a>*.
+> Má shocraítear an rogha seo go **Tá**, cuirfear in iúl duit go seolfar fógra chugat gach uair a chuirfidh an breiseán oibríocht eagar ar sos nó a atosú mar gheall ar theocht do thiomántáin.<br>Más fearr leat gan fógraí den sórt sin a fháil fág an rogha seo socraithe go **Ní hea**. Seoltar an fógra mar theachtaireacht chatagóir **Fógra** chuig an sprioc(na spriocanna) atá sonraithe faoi *<a href="/Settings/Notifications">Socruithe-> Socruithe Fógraí</a>*.
 :end
 
 :parity_tuning_plus_warn_plug:
