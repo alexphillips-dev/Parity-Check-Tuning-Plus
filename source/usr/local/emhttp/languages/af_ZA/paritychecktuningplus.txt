@@ -140,6 +140,8 @@ Email settings saved=E-posinstellings gestoor.
 End date=Einddatum
 End date must be on or after the start date=Einddatum moet op of na die begindatum wees.
 End point for check=Eindpunt vir kontrole
+Endpoint watch=Eindpunt horlosie
+Enter a decimal capacity within the array using a decimal point=Voer 'n desimale kapasiteit binne die skikking in deur 'n desimale punt te gebruik.
 Error=Fout
 Error in custom entry=Fout in gepasmaakte inskrywing
 Errors=Foute
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Foute is aange
 Estimated active time=Geskatte aktiewe tyd
 Estimated active time left=Geskatte aktiewe tyd oor
 Estimated finish if uninterrupted=Geskatte afwerking indien ononderbroke
+Estimated time to stop=Geskatte tyd om te stop
 Estimated windows left=Geskatte vensters oor
 Export all as CSV=Voer alles uit as CSV
 Export matches as CSV=Voer passings as CSV uit
 Export record as JSON=Voer rekord as JSON uit
 Failed=Misluk
+Fallback monitor=Terugvalmonitor
 Fewer than three comparable checks=Minder as drie vergelykbare tjeks
 Filters=Filters
 Finish estimates=Voltooi skattings
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Volledige tjeks met o
 High disk temperatures can shutdown server=Hoë skyftemperature kan bediener afsluit
 Historical speed=Historiese spoed
 History=Geskiedenis
+How this estimate was calculated=Hoe hierdie skatting bereken is
 Inactive time=Onaktiewe tyd
 Incompatible options=Onversoenbare opsies
 Inconsisten state information - Restart requested but no progress file=Inkonsekwente staatinligting - Herbegin versoek maar geen vorderinglêer nie
@@ -193,7 +198,6 @@ Latest change=Jongste verandering
 Leave blank to keep the saved password=Laat leeg om die gestoorde wagwoord te hou
 Legacy=Ou formaat
 Legacy records included=Ouer rekords ingesluit
-Less than a second=Minder as 'n sekonde
 Loading schedule preview=Laai skedulevoorskou
 Mail delivery is unavailable Check PHP and curl on the server=E-pos kan nie gestuur word nie. Kontroleer PHP en curl op die bediener.
 Malformed record=Misvormde rekord
@@ -318,7 +322,9 @@ Plus operation types=Plus tipes operasie
 Plus stop confirmed=Plus stop bevestig
 Port=Port
 Position=Posisie
+Possible overrun=Moontlike oorskryding
 Prepare range=Berei reeks voor
+Presets use your start point and turn corrections off Only ranges that fit are available=Voorinstellings gebruik jou beginpunt en skakel regstellings af. Slegs reekse wat pas is beskikbaar.
 Preview email and PDF=Voorskou e-pos en PDF
 Preview ready No email was sent=Voorskou gereed. Geen e-pos is gestuur nie.
 Preview report=Voorskou verslag
@@ -332,6 +338,7 @@ Previous comparable check=Vorige vergelykbare tjek
 Progress=Vordering
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Vordering word periodiek gemonster. 'n Kort tjek kan sy teiken tussen monsters slaag. Die skatting gebruik vergelykbare voltooide tjeks en sluit pouses en stopvertragings uit.
 Range=Reeks
+Range from start point=Reeks vanaf beginpunt
 Raw entries=Rou inskrywings
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Voer die wagwoord weer in as die bediener, poort, sekuriteit of gebruikersnaam verander. Laat beide aanmeldvelde leeg vir 'n aflos sonder verifikasie.
 Read Check=Lees Check
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Die aangehegte PDF bevat die tegn
 The check may continue beyond the requested end before Plus can stop it=Die tjek kan verder as die verlangde einde voortgaan voordat Plus dit kan stop.
 The end point must be larger than the start=Die eindpunt moet groter as die begin wees
 The following are also available for testing purposes only=Die volgende is ook slegs vir toetsdoeleindes beskikbaar
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Die mediaanspoed gebruik voltooide volle kontrole. Elke spoed is die aangetekende skikkinggrootte gedeel deur aktiewe tyd.
 The operation failed Review the native status and Unraid system log=Die operasie het misluk. Hersien die inheemse status en Unraid stelsel log.
 The operation finished without reported errors=Die operasie is voltooi sonder gerapporteerde foute.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Die waarde wat jy gespesifiseer het lyk buitengewoon groot aangesien dit nie 'n absolute waarde is nie maar relatief is tot die waarde gespesifiseer vir die aandrywers se temperatuurwaarskuwingsvlak op die Unraid vlak
@@ -471,10 +479,13 @@ Thermal pauses=Termiese pouses
 This check writes parity corrections and may continue past the requested end=Hierdie tjek skryf pariteitskorreksies en kan verby die gevraagde einde voortgaan.
 This increment has paused The operation is incomplete=Die huidige segment is onderbreek. Die bewerking is nog nie voltooi nie.
 This might affect array integrity=Dit kan skikking-integriteit beïnvloed
+This range is shorter than the fallback monitor interval Check the live monitoring status=Hierdie reeks is korter as die terugvalmonitorinterval. Gaan die lewendige moniteringstatus na.
+This range may finish between one-second observations The check may continue past your target=Hierdie reeks kan eindig tussen waarnemings van een sekonde. Die tjek kan dalk verby jou teiken voortgaan.
 This report is unavailable or changed Reload History and try again=Hierdie verslag is onbeskikbaar of verander. Herlaai geskiedenis en probeer weer.
 Thursday=Donderdag
 Tidy shutdown file not present in %s event=Netjiese afsluitlêer nie teenwoordig in %1$s gebeurtenis nie
 Time breakdown=Tydverdeling
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Tye sluit 'n moontlike steekproefvertraging in. Ekstra data word geskat vir een interval, beperk deur oorblywende kapasiteit. Inheemse opdaterings en stopvertragings kan langer neem.
 Trigger=Sneller
 Troubleshooting and help=Probleemoplossing en hulp
 Tuesday=Dinsdag
@@ -519,9 +530,7 @@ Zoom in=Zoem in
 Zoom out=Zoem uit
 Zoomed sector range=Gezoemde sektorreeks
 :parityProblemsPlus_check_plug:
-> **Check** versoek 'n gedeeltelike tjek van die belynde beginsektor deur die gespesifiseerde eindpunt. Stel **Skryfkorreksies** na **Ja** om pariteitskorreksies te skryf.
->
-> Plus verifieer die oorspronklike begin voordat eienaarskap geneem word en kontroleer vordering met die gedeeltelike monitor-interval. 'n Bevestigde tjek kan die gevraagde einde slaag voordat Plus dit kan stop.
+> Plus verifieer die oorspronklike begin voordat die eindpunt gemonitor word. Tydens 'n aktiewe kontrole vorder 'n tydelike waarnemer monsters elke sekonde. Die gereelde gedeeltelike monitor bied terugval en herprobeer. Die operasie kan verder as die teiken voortgaan.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Ondersoek gerapporteerde pariteitsfoute in 'n geselekteerde reeks. Nadat u die o
 :end
 
 :parityProblemsPlus_start_plug:
-> Kies die eerste sektor of persentasie. Die werklike begin word afgerond tot die naaste veelvoud van agt sektore.
+> Voer 'n beginsektor, persentasie of kapasiteitsverrekening in. Die werklike begin rond af tot 'n veelvoud van agt sektore.
 :end
 
 :parityProblemsPlus_type_plug:
-> Gebruik sektore vir presiese log-liggings of persentasies vir 'n fraksie van die skikking. Die omskakeling van eenhede behou die reeks.
+> Kies sektore, persentasies of kapasiteitseenhede. Voer kapasiteit offsets vanaf die begin van die skikking in. Die begin rond af en die einde rond op na hele sektore. Kapasiteitkeuses word as sektore gestoor.
 :end
 
 :parity_tuning_plus_allops_plug:

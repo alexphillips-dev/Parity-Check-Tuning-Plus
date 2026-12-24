@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.16
+
+Three synthetic same-size native History rows on a simulated 10 TB array produced a median of 134.5 MB/s. Chromium showed 51.2 kB for 100 sectors, less than 0.001% coverage, 0.381 ms of estimated scan time and 134.5 MB or 8.07 GB of possible additional work over one second or one minute. The preview exposed all three samples, capped the estimates at the remaining capacity and preserved endpoints through each unit switch. All four presets disabled parity writes and prepared a range without starting a check.
+
+An isolated PHP process confirmed the new 10 GiB default and preservation of a saved 100-sector endpoint. A delayed start exposed a watcher exit when the driver timestamp appeared before a positive position. After the correction, synthetic checks exercised that delay, watcher exclusion, peak errors, pause, ownership changes, invalid state, hook removal and failed-stop recovery through the ordinary monitor. The tests used synthetic native commands throughout.
+
+The packaged dev candidate passed 356 Linux tests with no skips, 228 browser route cases, 975 layout cases and 602 upstream comparisons. Additional native stylesheet checks covered 12 page renders and 36 dialogs across Black, White, Gray and Azure. Windows and Linux builds matched byte for byte. Offline checks covered 42 catalogs of 600 messages and three aliases. Live Unraid scheduling, update behavior and physical stop timing still require host verification.
+
 ## Development release 2026.12.23.15
 
 A synthetic 10 TB device with a native seven-field History row reproduced the missing speed and exponential percentage. The corrected 100-sector preview showed 51.2 kB, less than 0.001% coverage, 166.7 MB/s from one same-size check and less than a second of estimated active work. The sample disclosed the unknown correction mode. The preview left native History unchanged.

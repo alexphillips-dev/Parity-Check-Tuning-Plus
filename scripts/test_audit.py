@@ -1496,6 +1496,7 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         self.assertTrue(json.loads(self.marker('partial-result').read_text())['stopConfirmed'])
 
     def test_partial_stops_on_first_late_confirmation(self):
+        self.configure({'parityProblemPlusEndSector':'100'})
         self.disk(30)
         self.native_state(mdState='STARTED')
         self.host.simulate_kernel()

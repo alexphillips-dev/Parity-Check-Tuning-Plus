@@ -140,6 +140,8 @@ Email settings saved=이메일 설정이 저장되었습니다.
 End date=종료일
 End date must be on or after the start date=종료일은 시작일 또는 그 이후여야 합니다.
 End point for check=점검 종료 지점
+Endpoint watch=엔드포인트 감시
+Enter a decimal capacity within the array using a decimal point=소수점을 사용하여 배열 내의 소수점 용량을 입력합니다.
 Error=오류
 Error in custom entry=사용자 정의 항목에 오류가 있습니다.
 Errors=오류
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=오류가 보�
 Estimated active time=예상 활동 시간
 Estimated active time left=남은 예상 활동 시간
 Estimated finish if uninterrupted=방해받지 않을 경우 예상 완료 시간
+Estimated time to stop=정지 예상 시간
 Estimated windows left=남은 예상 창
 Export all as CSV=모두 CSV로 내보내기
 Export matches as CSV=일치 항목을 CSV로 내보내기
 Export record as JSON=레코드를 JSON으로 내보내기
 Failed=실패
+Fallback monitor=대체 모니터
 Fewer than three comparable checks=비교 가능한 수표가 3개 미만입니다.
 Filters=필터
 Finish estimates=견적 완료
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=크기, 레이아웃 
 High disk temperatures can shutdown server=디스크 온도가 높으면 서버가 종료될 수 있음
 Historical speed=역사적 속도
 History=역사
+How this estimate was calculated=이 추정치가 계산된 방법
 Inactive time=비활성 시간
 Incompatible options=호환되지 않는 옵션
 Inconsisten state information - Restart requested but no progress file=일관성 없는 상태 정보 - 다시 시작이 요청되었지만 진행 파일이 없습니다.
@@ -193,7 +198,6 @@ Latest change=최신 변경사항
 Leave blank to keep the saved password=저장된 비밀번호를 유지하려면 비워두세요.
 Legacy=이전 형식
 Legacy records included=포함된 이전 기록
-Less than a second=1초 미만
 Loading schedule preview=로딩 일정 미리보기
 Mail delivery is unavailable Check PHP and curl on the server=이메일을 보낼 수 없습니다. 서버에서 PHP와 curl을 확인하세요.
 Malformed record=잘못된 기록
@@ -318,7 +322,9 @@ Plus operation types=플러스 작업 유형
 Plus stop confirmed=플러스스톱 확정
 Port=항구
 Position=위치
+Possible overrun=오버런 가능성
 Prepare range=범위를 준비하십시오
+Presets use your start point and turn corrections off Only ranges that fit are available=사전 설정은 시작점을 사용하고 수정 사항을 끕니다. 맞는 범위만 사용할 수 있습니다.
 Preview email and PDF=이메일 및 PDF 미리보기
 Preview ready No email was sent=미리보기가 준비되었습니다. 이메일이 전송되지 않았습니다.
 Preview report=보고서 미리보기
@@ -332,6 +338,7 @@ Previous comparable check=이전 비교 검사
 Progress=진행상황
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=진행 상황은 주기적으로 샘플링됩니다. 짧은 검사를 통해 샘플 간에 목표를 전달할 수 있습니다. 추정치는 유사한 완료된 점검을 사용하며 일시 중지 및 중지 지연을 제외합니다.
 Range=범위
+Range from start point=시작점으로부터의 범위
 Raw entries=원시 항목
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=서버, 포트, 보안, 사용자 이름이 변경된 경우 비밀번호를 다시 입력하세요. 인증 없이 릴레이하려면 두 로그인 필드를 모두 비워 두세요.
 Read Check=읽기 확인
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=첨부된 PDF에는 기술 보고
 The check may continue beyond the requested end before Plus can stop it=Plus가 중지하기 전에 요청된 종료 이후에도 검사가 계속될 수 있습니다.
 The end point must be larger than the start=끝점은 시작점보다 커야 합니다.
 The following are also available for testing purposes only=다음은 테스트 목적으로만 사용할 수도 있습니다.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=중앙 속도는 완료된 전체 검사를 사용합니다. 각 속도는 기록된 배열 크기를 활성 시간으로 나눈 값입니다.
 The operation failed Review the native status and Unraid system log=작업이 실패했습니다. 기본 상태를 검토하고 Unraid 시스템 로그.
 The operation finished without reported errors=보고된 오류 없이 작업이 완료되었습니다.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=지정한 값은 절대값이 아니라 드라이브의 온도 경고 수준에 대해 지정된 값에 상대적이므로 비정상적으로 큰 것 같습니다.Unraid레벨
@@ -471,10 +479,13 @@ Thermal pauses=열 일시 중지
 This check writes parity corrections and may continue past the requested end=이 검사는 패리티 수정 사항을 기록하고 요청된 끝을 지나 계속될 수 있습니다.
 This increment has paused The operation is incomplete=현재 구간이 일시 중지되었습니다. 작업이 아직 완료되지 않았습니다.
 This might affect array integrity=이는 어레이 무결성에 영향을 미칠 수 있습니다.
+This range is shorter than the fallback monitor interval Check the live monitoring status=이 범위는 대체 모니터 간격보다 짧습니다. 실시간 모니터링 상태를 확인하세요.
+This range may finish between one-second observations The check may continue past your target=이 범위는 1초 관찰 사이에 끝날 수 있습니다. 점검은 목표를 지나 계속될 수 있습니다.
 This report is unavailable or changed Reload History and try again=이 보고서는 사용할 수 없거나 변경되었습니다. 기록을 다시 로드하고 다시 시도하세요.
 Thursday=목요일
 Tidy shutdown file not present in %s event=깔끔한 종료 파일이 없습니다.%1$s이벤트
 Time breakdown=시간 내역
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=시간에는 가능한 샘플링 지연이 포함됩니다. 추가 데이터는 한 간격 동안 추정되며 남은 용량에 따라 제한됩니다. 기본 업데이트 및 중지 지연은 더 오래 걸릴 수 있습니다.
 Trigger=트리거
 Troubleshooting and help=문제 해결 및 도움말
 Tuesday=화요일
@@ -519,9 +530,7 @@ Zoom in=확대
 Zoom out=축소
 Zoomed sector range=확대된 섹터 범위
 :parityProblemsPlus_check_plug:
-> **검사**는 지정된 끝점을 통해 정렬된 시작 섹터에서 부분 검사를 요청합니다. 패리티 수정 사항을 쓰려면 **Write Corrections**를 **Yes**로 설정합니다.
->
-> Plus는 소유권을 갖기 전에 기본 시작을 확인하고 부분 모니터 간격으로 진행 상황을 확인합니다. 확인된 검사는 Plus가 이를 중지하기 전에 요청된 끝을 통과할 수 있습니다.
+> Plus는 엔드포인트를 모니터링하기 전에 기본 시작을 확인합니다. 활성 검사 중에 임시 감시자는 매초마다 샘플을 진행합니다. 일반 부분 모니터는 대체 및 재시도를 제공합니다. 목표를 넘어서도 작업이 계속될 수 있습니다.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Zoomed sector range=확대된 섹터 범위
 :end
 
 :parityProblemsPlus_start_plug:
-> 첫 번째 부문이나 비율을 선택하세요. 실제 시작은 8개 섹터의 가장 가까운 배수로 내림됩니다.
+> 시작 섹터, 백분율 또는 용량 오프셋을 입력합니다. 실제 시작은 8개 섹터의 배수로 내림됩니다.
 :end
 
 :parityProblemsPlus_type_plug:
-> 정확한 로그 위치 또는 배열의 일부에 대한 비율을 확인하려면 섹터를 사용하세요. 단위를 전환하면 범위가 유지됩니다.
+> 섹터, 비율 또는 용량 단위를 선택하세요. 어레이 시작 부분부터 용량 오프셋을 입력합니다. 시작은 반올림되고 끝은 전체 섹터로 반올림됩니다. 용량 선택은 섹터로 저장됩니다.
 :end
 
 :parity_tuning_plus_allops_plug:

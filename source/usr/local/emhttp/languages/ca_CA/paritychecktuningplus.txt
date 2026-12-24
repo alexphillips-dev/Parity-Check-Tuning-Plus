@@ -140,6 +140,8 @@ Email settings saved=S'ha desat la configuració del correu electrònic.
 End date=Data de finalització
 End date must be on or after the start date=La data de finalització ha de ser a partir de la data d'inici.
 End point for check=Punt final per a la comprovació
+Endpoint watch=Rellotge de punt final
+Enter a decimal capacity within the array using a decimal point=Introduïu una capacitat decimal dins de la matriu mitjançant un punt decimal.
 Error=Error
 Error in custom entry=Error en l'entrada personalitzada
 Errors=Errors
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=S'han informat
 Estimated active time=Temps actiu estimat
 Estimated active time left=Temps actiu estimat restant
 Estimated finish if uninterrupted=Acabat estimat si no s'interromp
+Estimated time to stop=Temps estimat per aturar-se
 Estimated windows left=Finestra estimada a l'esquerra
 Export all as CSV=Exporteu-ho tot com a CSV
 Export matches as CSV=Exporta les coincidències com a CSV
 Export record as JSON=Exporta el registre com a JSON
 Failed=Ha fallat
+Fallback monitor=Monitor de retrocés
 Fewer than three comparable checks=Menys de tres controls comparables
 Filters=Filtres
 Finish estimates=Acabar els pressupostos
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Comprovacions complet
 High disk temperatures can shutdown server=Les altes temperatures del disc poden tancar el servidor
 Historical speed=Velocitat històrica
 History=Història
+How this estimate was calculated=Com es va calcular aquesta estimació
 Inactive time=Temps inactiu
 Incompatible options=Opcions incompatibles
 Inconsisten state information - Restart requested but no progress file=Informació d'estat incoherent: s'ha sol·licitat un reinici però no hi ha cap fitxer de progrés
@@ -193,7 +198,6 @@ Latest change=Últim canvi
 Leave blank to keep the saved password=Deixa en blanc per mantenir la contrasenya desada
 Legacy=Format antic
 Legacy records included=Registres antics inclosos
-Less than a second=Menys d'un segon
 Loading schedule preview=S'està carregant la vista prèvia de la programació
 Mail delivery is unavailable Check PHP and curl on the server=No es pot enviar el correu electrònic. Comproveu PHP i curl al servidor.
 Malformed record=Registre mal format
@@ -318,7 +322,9 @@ Plus operation types=A més de tipus d'operacions
 Plus stop confirmed=A més parada confirmada
 Port=Port
 Position=Posició
+Possible overrun=Possible desbordament
 Prepare range=Prepara la gamma
+Presets use your start point and turn corrections off Only ranges that fit are available=Els valors predefinits utilitzen el vostre punt d'inici i desactiven les correccions. Només estan disponibles les gammes que s'ajusten.
 Preview email and PDF=Vista prèvia del correu electrònic i PDF
 Preview ready No email was sent=Vista prèvia llesta. No s'ha enviat cap correu electrònic.
 Preview report=Vista prèvia de l'informe
@@ -332,6 +338,7 @@ Previous comparable check=Comprovació comparable anterior
 Progress=Progrés
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=El progrés es mostra periòdicament. Una comprovació breu pot passar el seu objectiu entre mostres. L'estimació utilitza comprovacions completades comparables i exclou les pauses i els retards d'aturada.
 Range=Interval
+Range from start point=Interval des del punt inicial
 Raw entries=Entrades en brut
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Torneu a introduir la contrasenya si canvia el servidor, el port, la seguretat o el nom d'usuari. Deixeu els dos camps d'inici de sessió buits per a una retransmissió sense autenticació.
 Read Check=Llegir Comprovar
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=El PDF adjunt conté l'informe t�
 The check may continue beyond the requested end before Plus can stop it=El control pot continuar més enllà del final sol·licitat abans que Plus pugui aturar-lo.
 The end point must be larger than the start=El punt final ha de ser més gran que l'inici
 The following are also available for testing purposes only=Els següents també estan disponibles només per a proves
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=La velocitat mitjana utilitza comprovacions completes completades. Cada velocitat és la mida de la matriu registrada dividida pel temps actiu.
 The operation failed Review the native status and Unraid system log=L'operació ha fallat. Revisar l'estat nadiu i Unraid registre del sistema.
 The operation finished without reported errors=L'operació s'ha acabat sense errors reportats.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=El valor que heu especificat sembla inusualment gran, ja que no és un valor absolut, sinó que és relatiu al valor especificat per al nivell d'avís de temperatura de les unitats al nivell Unraid
@@ -471,10 +479,13 @@ Thermal pauses=Pauses tèrmiques
 This check writes parity corrections and may continue past the requested end=Aquesta comprovació escriu correccions de paritat i pot continuar més enllà del final sol·licitat.
 This increment has paused The operation is incomplete=El tram actual està en pausa. L’operació encara no ha acabat.
 This might affect array integrity=Això pot afectar la integritat de la matriu
+This range is shorter than the fallback monitor interval Check the live monitoring status=Aquest interval és més curt que l'interval del monitor de reserva. Comproveu l'estat del seguiment en directe.
+This range may finish between one-second observations The check may continue past your target=Aquest interval pot acabar entre observacions d'un segon. La comprovació pot continuar més enllà del vostre objectiu.
 This report is unavailable or changed Reload History and try again=Aquest informe no està disponible o ha canviat. Torna a carregar l'historial i torna-ho a provar.
 Thursday=dijous
 Tidy shutdown file not present in %s event=El fitxer de tancament ordenat no està present a l'esdeveniment %1$s
 Time breakdown=Desglossament temporal
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Els temps inclouen un possible retard de mostreig. S'estimen dades addicionals per a un interval, limitades per la capacitat restant. Les actualitzacions natives i els retards d'aturada poden trigar més.
 Trigger=Disparador
 Troubleshooting and help=Resolució de problemes i ajuda
 Tuesday=dimarts
@@ -519,9 +530,7 @@ Zoom in=Apropa
 Zoom out=Allunya el zoom
 Zoomed sector range=Interval de sector ampliat
 :parityProblemsPlus_check_plug:
-> **Check** sol·licita una comprovació parcial des del sector inicial alineat fins al punt final especificat. Estableix **Escriure correccions** a **Sí** per escriure correccions de paritat.
->
-> Plus verifica l'inici natiu abans de prendre'n possessió i comprova el progrés a l'interval del monitor parcial. Un xec confirmat pot passar el final sol·licitat abans que Plus pugui aturar-lo.
+> Plus verifica l'inici natiu abans de supervisar el punt final. Durant una comprovació activa, les mostres d'un observador temporal progressen cada segon. El monitor parcial normal proporciona una alternativa i un nou intent. L'operació pot continuar més enllà de l'objectiu.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Investigueu els errors de paritat reportats en un interval seleccionat. Després
 :end
 
 :parityProblemsPlus_start_plug:
-> Trieu el primer sector o percentatge. L'inici real s'arrodoneix al múltiple més proper de vuit sectors.
+> Introduïu un sector inicial, percentatge o compensació de capacitat. L'inici real s'arrodoneix a un múltiple de vuit sectors.
 :end
 
 :parityProblemsPlus_type_plug:
-> Utilitzeu sectors per a ubicacions de registre precises o percentatges per a una fracció de la matriu. Les unitats de commutació preserva el rang.
+> Trieu sectors, percentatges o unitats de capacitat. Introduïu desplaçaments de capacitat des del principi de la matriu. L'inici arrodoneix cap avall i el final arrodoneix a sectors sencers. Les seleccions de capacitat es guarden com a sectors.
 :end
 
 :parity_tuning_plus_allops_plug:

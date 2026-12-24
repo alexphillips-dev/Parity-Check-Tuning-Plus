@@ -140,6 +140,8 @@ Email settings saved=تم حفظ إعدادات البريد الإلكترون�
 End date=تاريخ الانتهاء
 End date must be on or after the start date=يجب أن يكون تاريخ الانتهاء في تاريخ البدء أو بعده.
 End point for check=نقطة النهاية للتحقق
+Endpoint watch=مراقبة نقطة النهاية
+Enter a decimal capacity within the array using a decimal point=أدخل سعة عشرية داخل المصفوفة باستخدام نقطة عشرية.
 Error=خطأ
 Error in custom entry=خطأ في الإدخال المخصص
 Errors=أخطاء
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=تم الإب�
 Estimated active time=الوقت النشط المقدر
 Estimated active time left=الوقت النشط المقدر المتبقي
 Estimated finish if uninterrupted=الانتهاء المقدر إذا لم يتم انقطاعه
+Estimated time to stop=الوقت المقدر للتوقف
 Estimated windows left=النوافذ المقدرة المتبقية
 Export all as CSV=تصدير الكل كملف CSV
 Export matches as CSV=تصدير التطابقات كملف CSV
 Export record as JSON=سجل التصدير كـ JSON
 Failed=فشل
+Fallback monitor=مراقب التراجع
 Fewer than three comparable checks=أقل من ثلاثة فحوصات قابلة للمقارنة
 Filters=المرشحات
 Finish estimates=الانتهاء من التقديرات
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=فحوصات كامل
 High disk temperatures can shutdown server=يمكن أن تؤدي درجات حرارة القرص المرتفعة إلى إيقاف تشغيل الخادم
 Historical speed=السرعة التاريخية
 History=التاريخ
+How this estimate was calculated=كيف تم حساب هذا التقدير
 Inactive time=الوقت غير النشط
 Incompatible options=خيارات غير متوافقة
 Inconsisten state information - Restart requested but no progress file=معلومات الحالة غير متناسقة - تم طلب إعادة التشغيل ولكن لا يوجد ملف تقدم
@@ -193,7 +198,6 @@ Latest change=أحدث التغيير
 Leave blank to keep the saved password=اتركه فارغًا للاحتفاظ بكلمة المرور المحفوظة
 Legacy=تنسيق قديم
 Legacy records included=السجلات القديمة المضمّنة
-Less than a second=أقل من ثانية
 Loading schedule preview=جارٍ تحميل معاينة الجدول الزمني
 Mail delivery is unavailable Check PHP and curl on the server=يتعذر إرسال البريد الإلكتروني. تحقق من PHP وcurl على الخادم.
 Malformed record=سجل مشوه
@@ -318,7 +322,9 @@ Plus operation types=بالإضافة إلى أنواع العمليات
 Plus stop confirmed=بالإضافة إلى التوقف المؤكد
 Port=ميناء
 Position=الموقف
+Possible overrun=تجاوز محتمل
 Prepare range=إعداد النطاق
+Presets use your start point and turn corrections off Only ranges that fit are available=تستخدم الإعدادات المسبقة نقطة البداية الخاصة بك وتقوم بإيقاف تشغيل التصحيحات. تتوفر فقط النطاقات المناسبة.
 Preview email and PDF=معاينة البريد الإلكتروني وPDF
 Preview ready No email was sent=المعاينة جاهزة. لم يتم إرسال أي بريد إلكتروني.
 Preview report=معاينة التقرير
@@ -332,6 +338,7 @@ Previous comparable check=فحص مماثل سابق
 Progress=التقدم
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=يتم أخذ عينات من التقدم بشكل دوري. يمكن للفحص القصير أن يمرر هدفه بين العينات. يستخدم التقدير فحوصات مكتملة قابلة للمقارنة ويستبعد فترات التوقف المؤقت وتأخير التوقف.
 Range=النطاق
+Range from start point=المدى من نقطة البداية
 Raw entries=الإدخالات الخام
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=أعد إدخال كلمة المرور إذا تغير الخادم أو المنفذ أو الأمان أو اسم المستخدم. اترك حقلي تسجيل الدخول فارغين للترحيل بدون مصادقة.
 Read Check=قراءة التحقق
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=يحتوي ملف PDF المرف�
 The check may continue beyond the requested end before Plus can stop it=قد يستمر الشيك إلى ما بعد النهاية المطلوبة قبل أن يتمكن Plus من إيقافه.
 The end point must be larger than the start=يجب أن تكون نقطة النهاية أكبر من البداية
 The following are also available for testing purposes only=ما يلي متاح أيضًا لأغراض الاختبار فقط
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=تستخدم السرعة المتوسطة عمليات فحص كاملة مكتملة. كل سرعة هي حجم المصفوفة المسجلة مقسومًا على الوقت النشط.
 The operation failed Review the native status and Unraid system log=فشلت العملية. مراجعة الحالة الأصلية و Unraid سجل النظام.
 The operation finished without reported errors=انتهت العملية دون الإبلاغ عن الأخطاء.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=تبدو القيمة التي حددتها كبيرة بشكل غير عادي لأنها ليست قيمة مطلقة ولكنها مرتبطة بالقيمة المحددة لمستوى تحذير درجة حرارة محركات الأقراص عند المستوى Unraid
@@ -471,10 +479,13 @@ Thermal pauses=توقفات حرارية
 This check writes parity corrections and may continue past the requested end=يقوم هذا التحقق بكتابة تصحيحات التكافؤ وقد يستمر بعد النهاية المطلوبة.
 This increment has paused The operation is incomplete=توقف الجزء الحالي مؤقتًا. لم تكتمل العملية بعد.
 This might affect array integrity=قد يؤثر هذا على سلامة المصفوفة
+This range is shorter than the fallback monitor interval Check the live monitoring status=هذا النطاق أقصر من الفاصل الزمني للمراقبة الاحتياطية. تحقق من حالة المراقبة المباشرة.
+This range may finish between one-second observations The check may continue past your target=قد ينتهي هذا النطاق بين ملاحظات مدتها ثانية واحدة. قد يستمر الفحص بعد هدفك.
 This report is unavailable or changed Reload History and try again=هذا التقرير غير متوفر أو تم تغييره. أعد تحميل السجل وحاول مرة أخرى.
 Thursday=الخميس
 Tidy shutdown file not present in %s event=ملف إيقاف التشغيل المرتب غير موجود في حدث %1$s
 Time breakdown=توزيع الوقت
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=تتضمن الأوقات تأخيرًا محتملًا لأخذ العينات. يتم تقدير البيانات الإضافية لفترة زمنية واحدة، وتكون محدودة بالسعة المتبقية. يمكن أن تستغرق التحديثات الأصلية وتأخير الإيقاف وقتًا أطول.
 Trigger=الزناد
 Troubleshooting and help=استكشاف الأخطاء وإصلاحها والمساعدة
 Tuesday=الثلاثاء
@@ -519,9 +530,7 @@ Zoom in=تكبير
 Zoom out=تصغير
 Zoomed sector range=نطاق القطاع التكبير
 :parityProblemsPlus_check_plug:
-> **الفحص** يطلب فحصًا جزئيًا من قطاع البداية المحاذي حتى نقطة النهاية المحددة. اضبط **كتابة التصحيحات** على **نعم** لكتابة تصحيحات التكافؤ.
->
-> بالإضافة إلى التحقق من البداية الأصلية قبل الحصول على الملكية والتحقق من التقدم خلال فترة المراقبة الجزئية. قد يجتاز الشيك المؤكد النهاية المطلوبة قبل أن يتمكن Plus من إيقافه.
+> بالإضافة إلى التحقق من البداية الأصلية قبل مراقبة نقطة النهاية. أثناء الفحص النشط، يقوم مراقب مؤقت بأخذ عينات من التقدم كل ثانية. توفر المراقبة الجزئية العادية إمكانية الرجوع وإعادة المحاولة. قد تستمر العملية خارج الهدف.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Zoomed sector range=نطاق القطاع التكبير
 :end
 
 :parityProblemsPlus_start_plug:
-> اختر القطاع الأول أو النسبة المئوية. يتم تقريب البداية الفعلية إلى أقرب مضاعف لثمانية قطاعات.
+> أدخل قطاع البداية أو النسبة المئوية أو إزاحة السعة. يتم تقريب البداية الفعلية إلى مضاعفات ثمانية قطاعات.
 :end
 
 :parityProblemsPlus_type_plug:
-> استخدم القطاعات لمواقع السجل الدقيقة أو النسب المئوية لجزء صغير من المصفوفة. وحدات التبديل تحافظ على النطاق.
+> اختر القطاعات أو النسب المئوية أو وحدات القدرة. أدخل إزاحات السعة من بداية المصفوفة. يتم تقريب البداية للأسفل والنهاية للقطاعات بأكملها. يتم حفظ تحديدات السعة كقطاعات.
 :end
 
 :parity_tuning_plus_allops_plug:

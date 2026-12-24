@@ -140,6 +140,8 @@ Email settings saved=Đã lưu cài đặt email.
 End date=Ngày kết thúc
 End date must be on or after the start date=Ngày kết thúc phải trùng hoặc sau ngày bắt đầu.
 End point for check=Điểm cuối để kiểm tra
+Endpoint watch=Đồng hồ điểm cuối
+Enter a decimal capacity within the array using a decimal point=Nhập dung lượng thập phân trong mảng bằng dấu thập phân.
 Error=Lỗi
 Error in custom entry=Lỗi trong mục nhập tùy chỉnh
 Errors=Lỗi
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Lỗi đã đ�
 Estimated active time=Thời gian hoạt động ước tính
 Estimated active time left=Thời gian hoạt động ước tính còn lại
 Estimated finish if uninterrupted=Dự kiến kết thúc nếu không bị gián đoạn
+Estimated time to stop=Thời gian dự kiến dừng lại
 Estimated windows left=Cửa sổ ước tính còn lại
 Export all as CSV=Xuất tất cả dưới dạng CSV
 Export matches as CSV=Xuất kết quả trùng khớp dưới dạng CSV
 Export record as JSON=Xuất bản ghi dưới dạng JSON
 Failed=thất bại
+Fallback monitor=Màn hình dự phòng
 Fewer than three comparable checks=Ít hơn ba lần kiểm tra tương đương
 Filters=Bộ lọc
 Finish estimates=Hoàn thành ước tính
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Kiểm tra đầy đ�
 High disk temperatures can shutdown server=Nhiệt độ đĩa cao có thể tắt máy chủ
 Historical speed=Tốc độ lịch sử
 History=Lịch sử
+How this estimate was calculated=Cách ước tính này được tính toán
 Inactive time=Thời gian không hoạt động
 Incompatible options=Tùy chọn không tương thích
 Inconsisten state information - Restart requested but no progress file=Thông tin trạng thái không nhất quán - Yêu cầu khởi động lại nhưng không có tệp tiến trình
@@ -193,7 +198,6 @@ Latest change=Thay đổi mới nhất
 Leave blank to keep the saved password=Để trống để giữ mật khẩu đã lưu
 Legacy=Định dạng cũ
 Legacy records included=Bản ghi cũ được đưa vào
-Less than a second=Chưa đầy một giây
 Loading schedule preview=Đang tải bản xem trước lịch trình
 Mail delivery is unavailable Check PHP and curl on the server=Không thể gửi email. Kiểm tra PHP và curl trên máy chủ.
 Malformed record=Bản ghi không đúng định dạng
@@ -318,7 +322,9 @@ Plus operation types=Các loại hoạt động cộng
 Plus stop confirmed=Đã xác nhận dừng cộng
 Port=Cảng
 Position=Vị trí
+Possible overrun=Có thể bị tràn
 Prepare range=Chuẩn bị phạm vi
+Presets use your start point and turn corrections off Only ranges that fit are available=Các cài đặt trước sử dụng điểm bắt đầu của bạn và tắt các chỉnh sửa. Chỉ có phạm vi phù hợp có sẵn.
 Preview email and PDF=Xem trước email và PDF
 Preview ready No email was sent=Xem trước đã sẵn sàng. Không có email nào được gửi.
 Preview report=Xem trước báo cáo
@@ -332,6 +338,7 @@ Previous comparable check=Kiểm tra so sánh trước đó
 Progress=Tiến độ
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Tiến độ được lấy mẫu định kỳ. Một lần kiểm tra ngắn có thể vượt qua mục tiêu giữa các mẫu. Ước tính này sử dụng các lần kiểm tra đã hoàn thành có thể so sánh được và loại trừ các lần tạm dừng và dừng chậm trễ.
 Range=Phạm vi
+Range from start point=Phạm vi từ điểm bắt đầu
 Raw entries=Mục thô
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Nhập lại mật khẩu nếu máy chủ, cổng, bảo mật hoặc tên người dùng thay đổi. Để trống cả hai trường đăng nhập cho một chuyển tiếp mà không cần xác thực.
 Read Check=Đọc kiểm tra
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Tệp PDF đính kèm chứa báo
 The check may continue beyond the requested end before Plus can stop it=Việc kiểm tra có thể tiếp tục vượt quá mục đích được yêu cầu trước khi Plus có thể dừng việc kiểm tra đó.
 The end point must be larger than the start=Điểm cuối phải lớn hơn điểm bắt đầu
 The following are also available for testing purposes only=Những điều sau đây cũng chỉ có sẵn cho mục đích thử nghiệm
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Tốc độ trung bình sử dụng các kiểm tra đầy đủ đã hoàn thành. Mỗi tốc độ là kích thước mảng được ghi chia cho thời gian hoạt động.
 The operation failed Review the native status and Unraid system log=Hoạt động không thành công. Xem lại trạng thái gốc và Unraid nhật ký hệ thống.
 The operation finished without reported errors=Hoạt động kết thúc mà không có lỗi được báo cáo.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Giá trị bạn đã chỉ định có vẻ lớn bất thường vì nó không phải là giá trị tuyệt đối mà liên quan đến giá trị được chỉ định cho mức Cảnh báo Nhiệt độ của ổ đĩa ở mứcUnraidcấp độ
@@ -471,10 +479,13 @@ Thermal pauses=Tạm dừng nhiệt
 This check writes parity corrections and may continue past the requested end=Việc kiểm tra này ghi các chỉnh sửa chẵn lẻ và có thể tiếp tục qua phần cuối được yêu cầu.
 This increment has paused The operation is incomplete=Giai đoạn hiện tại đã tạm dừng. Thao tác vẫn chưa hoàn tất.
 This might affect array integrity=Điều này có thể ảnh hưởng đến tính toàn vẹn của mảng
+This range is shorter than the fallback monitor interval Check the live monitoring status=Phạm vi này ngắn hơn khoảng thời gian theo dõi dự phòng. Kiểm tra trạng thái giám sát trực tiếp.
+This range may finish between one-second observations The check may continue past your target=Phạm vi này có thể kết thúc giữa các lần quan sát một giây. Việc kiểm tra có thể tiếp tục vượt quá mục tiêu của bạn.
 This report is unavailable or changed Reload History and try again=Báo cáo này không có sẵn hoặc đã thay đổi. Tải lại Lịch sử và thử lại.
 Thursday=thứ năm
 Tidy shutdown file not present in %s event=Tệp tắt máy gọn gàng không có trong%1$ssự kiện
 Time breakdown=Phân tích thời gian
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Thời gian bao gồm độ trễ lấy mẫu có thể xảy ra. Dữ liệu bổ sung được ước tính trong một khoảng thời gian, bị giới hạn bởi dung lượng còn lại. Cập nhật gốc và độ trễ dừng có thể mất nhiều thời gian hơn.
 Trigger=Trình kích hoạt
 Troubleshooting and help=Khắc phục sự cố và trợ giúp
 Tuesday=thứ ba
@@ -519,9 +530,7 @@ Zoom in=Phóng to
 Zoom out=Thu nhỏ
 Zoomed sector range=Phạm vi khu vực được phóng to
 :parityProblemsPlus_check_plug:
-> **Kiểm tra** yêu cầu kiểm tra một phần từ khu vực bắt đầu được căn chỉnh thông qua điểm cuối được chỉ định. Đặt **Write Corrections** thành **Yes** để ghi các chỉnh sửa chẵn lẻ.
->
-> Plus xác minh khởi đầu gốc trước khi nắm quyền sở hữu và kiểm tra tiến trình trong khoảng thời gian giám sát một phần. Kiểm tra đã được xác nhận có thể vượt qua yêu cầu cuối cùng trước khi Plus có thể dừng nó.
+> Plus xác minh điểm bắt đầu gốc trước khi theo dõi điểm cuối. Trong quá trình kiểm tra đang hoạt động, người theo dõi tạm thời sẽ lấy mẫu tiến trình mỗi giây. Trình giám sát một phần thông thường cung cấp tính năng dự phòng và thử lại. Hoạt động có thể tiếp tục vượt quá mục tiêu.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Zoomed sector range=Phạm vi khu vực được phóng to
 :end
 
 :parityProblemsPlus_start_plug:
-> Chọn khu vực hoặc tỷ lệ phần trăm đầu tiên. Điểm bắt đầu thực tế được làm tròn xuống bội số gần nhất của tám khu vực.
+> Nhập khu vực bắt đầu, tỷ lệ phần trăm hoặc mức chênh lệch công suất. Sự bắt đầu thực tế làm tròn xuống bội số của tám lĩnh vực.
 :end
 
 :parityProblemsPlus_type_plug:
-> Sử dụng các phần cho vị trí nhật ký chính xác hoặc tỷ lệ phần trăm cho một phần của mảng. Các đơn vị chuyển mạch bảo toàn phạm vi.
+> Chọn ngành, tỷ lệ phần trăm hoặc đơn vị năng lực. Nhập độ lệch công suất từ ​​đầu mảng. Phần bắt đầu làm tròn xuống và phần cuối làm tròn lên toàn bộ khu vực. Các lựa chọn công suất được lưu dưới dạng các cung.
 :end
 
 :parity_tuning_plus_allops_plug:

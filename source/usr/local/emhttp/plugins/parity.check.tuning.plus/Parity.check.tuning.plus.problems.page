@@ -69,6 +69,7 @@ $(document).ready(function(){
   oForm.parityProblemPlusStartPercent.disabled = isDisabled;
   oForm.parityProblemPlusEndSector.disabled    = isDisabled;
   oForm.parityProblemPlusEndPercent.disabled   = isDisabled;
+  for (const input of oForm.querySelectorAll('[data-capacity]')) input.disabled = isDisabled;
   oForm.parityProblemPlusCorrect.disabled      = isDisabled;
   setProblemType(oForm);
   oForm.addEventListener('input', () => checkStartEnd(oForm));
@@ -113,6 +114,7 @@ $(document).ready(function(){
   <strong id="pa-stage" role="status"></strong>
   <div id="pa-metrics">
     <p id="pa-position"></p>
+    <p id="pa-watch"></p>
     <progress id="pa-progress" max="100" aria-label="<?=pctH('Partial check')?>"></progress>
     <div class="pa-facts">
       <div><?=pctH('Observed coverage')?><bdi id="pa-observed"></bdi></div>
@@ -134,6 +136,7 @@ $(document).ready(function(){
 	size='1' class='auto' onchange="setProblemType(this.form)">
     <?=mk_option($parityTuningPlusCfg['parityProblemPlusType'], "sector", pctT('Sector Numbers')) . "\n"?>
     <?=mk_option($parityTuningPlusCfg['parityProblemPlusType'], "percent", pctT('Percentage')) . "\n"?>
+    <?php foreach (['MB','GB','TB','MiB','GiB','TiB'] as $pctUnit) echo mk_option('', $pctUnit, $pctUnit)."\n"; ?>
   </select>
 
 <?=pctHelp('parityProblemsPlus_type_plug')?>
@@ -153,6 +156,11 @@ $(document).ready(function(){
          value="<?=pctEscape($parityTuningPlusCfg['parityProblemPlusStartPercent'])?>"
          onchange="changeProblemStartPercent(this.form)"> <?=pctH('percent')?>
 </span>
+<span id="parityProblemPlusCapacityStart" hidden>
+<input type="text" data-capacity inputmode="decimal" maxlength="50"
+         aria-label="<?=pctH('Start point for check')?>" aria-describedby="pct-range-error" id="pa-StartCapacity">
+<bdi></bdi>
+</span>
 
 <?=pctHelp('parityProblemsPlus_start_plug')?>
 
@@ -171,6 +179,11 @@ $(document).ready(function(){
          value="<?=pctEscape($parityTuningPlusCfg['parityProblemPlusEndPercent'])?>"
          onchange="changeProblemEndPercent(this.form)"> <?=pctH('percent')?>
 </span>
+<span id="parityProblemPlusCapacityEnd" hidden>
+<input type="text" data-capacity inputmode="decimal" maxlength="50"
+         aria-label="<?=pctH('End point for check')?>" aria-describedby="pct-range-error" id="pa-EndCapacity">
+<bdi></bdi>
+</span>
 
 <?=pctHelp('parityProblemsPlus_end_plug')?>
 
@@ -183,6 +196,13 @@ $(document).ready(function(){
 
 <?=pctHelp('parityProblemsPlus_correct_plug')?>
 
+<div class="pa-presets">
+  <strong><?=pctH('Range from start point')?></strong>
+  <?php foreach ([1,10,50,100] as $pctGiB): ?>
+  <button type="button" data-gib="<?=$pctGiB?>" disabled><?=$pctGiB?> GiB</button>
+  <?php endforeach; ?>
+  <small><?=pctH('Presets use your start point and turn corrections off. Only ranges that fit are available.')?></small>
+</div>
 <p class="pct-range-error" id="pct-range-error" aria-live="polite"></p>
 <p id="pct-request" role="status"></p>
 <div class="pa-preview" id="pa-draft">
@@ -206,7 +226,19 @@ $(document).ready(function(){
     <div><?=pctH('Estimated active time')?><bdi id="pa-estimate">—</bdi></div>
   </div>
   <p id="pa-source" hidden></p>
-  <p class="pa-caution"><?=pctH('Monitor interval')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min. <?=pctH('The check may continue beyond the requested end before Plus can stop it.')?></p>
+  <details id="pa-calculation" hidden>
+    <summary><?=pctH('How this estimate was calculated')?></summary>
+    <p><?=pctH('The median speed uses completed full checks. Each speed is the recorded array size divided by active time.')?></p>
+    <div id="pa-samples"></div>
+  </details>
+  <div id="pa-timing" hidden>
+    <strong><?=pctH('Estimated time to stop')?></strong>
+    <div class="pa-timing-row"><span><?=pctH('Endpoint watch')?> · 1 s</span><bdi id="pa-fast-time"></bdi><bdi id="pa-fast-extra"></bdi></div>
+    <div class="pa-timing-row"><span><?=pctH('Fallback monitor')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min</span><bdi id="pa-slow-time"></bdi><bdi id="pa-slow-extra"></bdi></div>
+    <p><?=pctH('Times include a possible sampling delay. Extra data is estimated for one interval, limited by remaining capacity. Native updates and stop delays can take longer.')?></p>
+  </div>
+  <p id="pa-short" class="pa-caution" role="status" hidden></p>
+  <p id="pa-monitor-note" class="pa-caution"><?=pctH('Monitor interval')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min. <?=pctH('The check may continue beyond the requested end before Plus can stop it.')?></p>
 </div>
 
 <div class="pa-actions"><input type="submit"

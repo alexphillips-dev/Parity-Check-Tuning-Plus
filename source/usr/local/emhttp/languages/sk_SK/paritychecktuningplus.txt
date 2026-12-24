@@ -140,6 +140,8 @@ Email settings saved=Nastavenia e-mailu boli uložené.
 End date=Dátum ukončenia
 End date must be on or after the start date=Dátum ukončenia musí byť rovnaký alebo neskorší ako dátum začiatku.
 End point for check=Koncový bod na kontrolu
+Endpoint watch=Koncové hodinky
+Enter a decimal capacity within the array using a decimal point=Zadajte desatinnú kapacitu v rámci poľa pomocou desatinnej čiarky.
 Error=Chyba
 Error in custom entry=Chyba vo vlastnom zadaní
 Errors=Chyby
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Boli hlásené
 Estimated active time=Odhadovaný čas aktivity
 Estimated active time left=Odhadovaný zostávajúci čas aktivity
 Estimated finish if uninterrupted=Odhadovaný koniec, ak nie je prerušený
+Estimated time to stop=Odhadovaný čas na zastavenie
 Estimated windows left=Zostávajúce odhadované okná
 Export all as CSV=Exportovať všetko ako CSV
 Export matches as CSV=Exportujte zhody ako CSV
 Export record as JSON=Exportujte záznam ako JSON
 Failed=Nepodarilo sa
+Fallback monitor=Záložný monitor
 Fewer than three comparable checks=Menej ako tri porovnateľné kontroly
 Filters=Filtre
 Finish estimates=Dokončiť odhady
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Úplné kontroly so z
 High disk temperatures can shutdown server=Vysoké teploty disku môžu vypnúť server
 Historical speed=Historická rýchlosť
 History=História
+How this estimate was calculated=Ako sa vypočítal tento odhad
 Inactive time=Neaktívny čas
 Incompatible options=Nekompatibilné možnosti
 Inconsisten state information - Restart requested but no progress file=Nekonzistentné informácie o stave - Vyžaduje sa reštart, ale žiadny súbor priebehu
@@ -193,7 +198,6 @@ Latest change=Posledná zmena
 Leave blank to keep the saved password=Ak chcete zachovať uložené heslo, nechajte prázdne
 Legacy=Starší formát
 Legacy records included=Vrátane starších záznamov
-Less than a second=Menej ako sekundu
 Loading schedule preview=Načítava sa náhľad plánu
 Mail delivery is unavailable Check PHP and curl on the server=Odosielanie e-mailov nie je dostupné. Skontrolujte PHP a curl na serveri.
 Malformed record=Poškodený záznam
@@ -318,7 +322,9 @@ Plus operation types=Plus typy operácií
 Plus stop confirmed=Plus zastávka potvrdená
 Port=Port
 Position=pozícia
+Possible overrun=Možné prekročenie
 Prepare range=Pripravte rozsah
+Presets use your start point and turn corrections off Only ranges that fit are available=Predvoľby používajú váš počiatočný bod a vypínajú opravy. Dostupné sú iba vhodné rozsahy.
 Preview email and PDF=Ukážka e-mailu a PDF
 Preview ready No email was sent=Ukážka pripravená. Nebol odoslaný žiadny email.
 Preview report=Ukážka prehľadu
@@ -332,6 +338,7 @@ Previous comparable check=Predchádzajúca porovnateľná kontrola
 Progress=Pokrok
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Pokrok sa pravidelne vzorkuje. Krátka kontrola môže prejsť svojim cieľom medzi vzorkami. Odhad používa porovnateľné dokončené kontroly a nezahŕňa prestávky a oneskorenia pri zastavení.
 Range=Rozsah
+Range from start point=Rozsah od počiatočného bodu
 Raw entries=Surové záznamy
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Ak sa zmení server, port, zabezpečenie alebo používateľské meno, zadajte heslo znova. Pre relé bez overenia ponechajte obe prihlasovacie polia prázdne.
 Read Check=Prečítajte si Kontrola
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Priložený PDF obsahuje technick
 The check may continue beyond the requested end before Plus can stop it=Kontrola môže pokračovať až po požadovaný koniec, kým ju Plus zastaví.
 The end point must be larger than the start=Koncový bod musí byť väčší ako začiatok
 The following are also available for testing purposes only=Nasledujúce sú tiež dostupné len na testovacie účely
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Stredná rýchlosť využíva dokončené úplné kontroly. Každá rýchlosť je zaznamenaná veľkosť poľa vydelená aktívnym časom.
 The operation failed Review the native status and Unraid system log=Operácia zlyhala. Skontrolujte pôvodný stav a Unraid systémový denník.
 The operation finished without reported errors=Operácia sa dokončila bez hlásených chýb.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Hodnota, ktorú ste zadali, sa zdá byť nezvyčajne veľká, pretože nejde o absolútnu hodnotu, ale je relatívna k hodnote špecifikovanej pre úroveň výstrahy teploty pohonu naUnraidúrovni
@@ -471,10 +479,13 @@ Thermal pauses=Tepelné pauzy
 This check writes parity corrections and may continue past the requested end=Táto kontrola zapíše opravy parity a môže pokračovať za požadovaný koniec.
 This increment has paused The operation is incomplete=Aktuálny úsek je pozastavený. Operácia sa ešte neskončila.
 This might affect array integrity=To môže ovplyvniť integritu poľa
+This range is shorter than the fallback monitor interval Check the live monitoring status=Tento rozsah je kratší ako interval záložného monitora. Skontrolujte stav živého monitorovania.
+This range may finish between one-second observations The check may continue past your target=Tento rozsah môže skončiť medzi jednosekundovými pozorovaniami. Kontrola môže pokračovať za vaším cieľom.
 This report is unavailable or changed Reload History and try again=Tento prehľad je nedostupný alebo zmenený. Znova načítajte históriu a skúste to znova.
 Thursday=štvrtok
 Tidy shutdown file not present in %s event=Čistý súbor vypnutia sa nenachádza v%1$sudalosť
 Time breakdown=Časový rozpis
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Časy zahŕňajú možné oneskorenie vzorkovania. Ďalšie údaje sa odhadujú pre jeden interval, ktorý je obmedzený zostávajúcou kapacitou. Natívne aktualizácie a oneskorenia zastavenia môžu trvať dlhšie.
 Trigger=Spúšťač
 Troubleshooting and help=Riešenie problémov a pomoc
 Tuesday=utorok
@@ -519,9 +530,7 @@ Zoom in=Priblížiť
 Zoom out=Oddialiť
 Zoomed sector range=Zväčšený rozsah sektorov
 :parityProblemsPlus_check_plug:
-> **Kontrola** vyžaduje čiastočnú kontrolu od zarovnaného počiatočného sektora cez zadaný koncový bod. Ak chcete zapisovať opravy parity, nastavte **Opravy zápisu** na **Áno**.
->
-> Plus overuje natívny začiatok pred prevzatím vlastníctva a kontroluje priebeh v intervale čiastočného monitorovania. Potvrdená kontrola môže prejsť požadovaným koncom skôr, ako ju Plus môže zastaviť.
+> Plus overí natívny začiatok pred monitorovaním koncového bodu. Počas aktívnej kontroly dočasný pozorovateľ vzorky postupuje každú sekundu. Bežný čiastočný monitor poskytuje núdzové riešenie a opakovaný pokus. Operácia môže pokračovať za cieľom.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Preskúmajte nahlásené chyby parity vo vybranom rozsahu. Po odstránení prí�
 :end
 
 :parityProblemsPlus_start_plug:
-> Vyberte prvý sektor alebo percento. Skutočný začiatok sa zaokrúhli nadol na najbližší násobok ôsmich sektorov.
+> Zadajte počiatočný sektor, percentuálny alebo kapacitný posun. Skutočný začiatok sa zaokrúhľuje nadol na násobok ôsmich sektorov.
 :end
 
 :parityProblemsPlus_type_plug:
-> Použite sektory na presné umiestnenie protokolu alebo percentá pre zlomok poľa. Spínacie jednotky zachovávajú dosah.
+> Vyberte sektory, percentá alebo jednotky kapacity. Zadajte odchýlky kapacity od začiatku poľa. Začiatok sa zaokrúhľuje nadol a koniec nahor na celé sektory. Výber kapacity sa ukladá ako sektory.
 :end
 
 :parity_tuning_plus_allops_plug:

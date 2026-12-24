@@ -140,6 +140,8 @@ Email settings saved=Postavke e-pošte su sačuvane.
 End date=Datum završetka
 End date must be on or after the start date=Datum završetka mora biti na ili nakon datuma početka.
 End point for check=Krajnja tačka za provjeru
+Endpoint watch=Sat krajnje tačke
+Enter a decimal capacity within the array using a decimal point=Unesite decimalni kapacitet unutar niza koristeći decimalni zarez.
 Error=Greška
 Error in custom entry=Greška u prilagođenom unosu
 Errors=Greške
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Greške su pri
 Estimated active time=Procijenjeno vrijeme aktivnog rada
 Estimated active time left=Procijenjeno preostalo vrijeme aktivnog rada
 Estimated finish if uninterrupted=Procijenjeni završetak ako se ne prekida
+Estimated time to stop=Predviđeno vrijeme za zaustavljanje
 Estimated windows left=Procijenjeni prozori lijevo
 Export all as CSV=Izvezi sve kao CSV
 Export matches as CSV=Izvezite podudaranja kao CSV
 Export record as JSON=Izvezi zapis kao JSON
 Failed=Nije uspjelo
+Fallback monitor=Rezervni monitor
 Fewer than three comparable checks=Manje od tri uporedive provjere
 Filters=Filteri
 Finish estimates=Završite procjene
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Potpune provjere s od
 High disk temperatures can shutdown server=Visoke temperature diska mogu ugasiti server
 Historical speed=Istorijska brzina
 History=Istorija
+How this estimate was calculated=Kako je izračunata ova procjena
 Inactive time=Neaktivno vrijeme
 Incompatible options=Nekompatibilne opcije
 Inconsisten state information - Restart requested but no progress file=Nedosljedne informacije o stanju - Zatraženo je ponovno pokretanje, ali nema datoteke napretka
@@ -193,7 +198,6 @@ Latest change=Najnovija promjena
 Leave blank to keep the saved password=Ostavite prazno da sačuvate sačuvanu lozinku
 Legacy=Stari format
 Legacy records included=Uključeni stariji zapisi
-Less than a second=Manje od sekunde
 Loading schedule preview=Učitavanje pregleda rasporeda
 Mail delivery is unavailable Check PHP and curl on the server=Slanje e-pošte nije dostupno. Provjerite PHP i curl na serveru.
 Malformed record=Pogrešan zapis
@@ -318,7 +322,9 @@ Plus operation types=Plus tipovi operacija
 Plus stop confirmed=Plus stop potvrđen
 Port=Port
 Position=Pozicija
+Possible overrun=Moguće prekoračenje
 Prepare range=Pripremite domet
+Presets use your start point and turn corrections off Only ranges that fit are available=Unaprijed postavljene postavke koriste vašu početnu tačku i isključuju korekcije. Dostupni su samo rasponi koji odgovaraju.
 Preview email and PDF=Pregledajte e-poštu i PDF
 Preview ready No email was sent=Pregled spreman. E-mail nije poslan.
 Preview report=Pregled izvještaja
@@ -332,6 +338,7 @@ Previous comparable check=Prethodna uporediva provjera
 Progress=Napredak
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Napredak se periodično uzorkuje. Kratka provjera može proći svoju metu između uzoraka. Procjena koristi uporedive završene provjere i isključuje pauze i kašnjenja zaustavljanja.
 Range=Domet
+Range from start point=Raspon od početne tačke
 Raw entries=Sirovi unosi
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Ponovo unesite lozinku ako se promijeni server, port, sigurnost ili korisničko ime. Ostavite oba polja za prijavu prazna za relej bez autentifikacije.
 Read Check=Pročitajte ček
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Priloženi PDF sadrži tehnički 
 The check may continue beyond the requested end before Plus can stop it=Provjera se može nastaviti nakon traženog kraja prije nego što je Plus može zaustaviti.
 The end point must be larger than the start=Krajnja tačka mora biti veća od početne
 The following are also available for testing purposes only=Sljedeće je također dostupno samo u svrhu testiranja
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Srednja brzina koristi završene pune provjere. Svaka brzina je snimljena veličina niza podijeljena aktivnim vremenom.
 The operation failed Review the native status and Unraid system log=Operacija nije uspjela. Pregledajte izvorni status i Unraid sistemski dnevnik.
 The operation finished without reported errors=Operacija je završena bez prijavljenih grešaka.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Vrijednost koju ste naveli izgleda neobično velika jer nije apsolutna vrijednost, već je relativna u odnosu na vrijednost specificiranu za nivo upozorenja o temperaturi diskova na nivou Unraid
@@ -471,10 +479,13 @@ Thermal pauses=Termalne pauze
 This check writes parity corrections and may continue past the requested end=Ova provjera upisuje ispravke pariteta i može se nastaviti nakon traženog kraja.
 This increment has paused The operation is incomplete=Trenutni dio je pauziran. Postupak još nije završen.
 This might affect array integrity=Ovo može uticati na integritet niza
+This range is shorter than the fallback monitor interval Check the live monitoring status=Ovaj raspon je kraći od intervala zamjenskog monitora. Provjerite status praćenja uživo.
+This range may finish between one-second observations The check may continue past your target=Ovaj raspon se može završiti između posmatranja od jedne sekunde. Provjera se može nastaviti nakon vašeg cilja.
 This report is unavailable or changed Reload History and try again=Ovaj izvještaj nije dostupan ili je promijenjen. Ponovo učitaj historiju i pokušaj ponovo.
 Thursday=četvrtak
 Tidy shutdown file not present in %s event=Datoteka urednog isključivanja nije prisutna u događaju %1$s
 Time breakdown=Raspodjela vremena
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Vremena uključuju moguće kašnjenje uzorkovanja. Dodatni podaci se procjenjuju za jedan interval, ograničen preostalim kapacitetom. Izvorna ažuriranja i kašnjenja zaustavljanja mogu potrajati duže.
 Trigger=Okidač
 Troubleshooting and help=Rješavanje problema i pomoć
 Tuesday=utorak
@@ -519,9 +530,7 @@ Zoom in=Uvećajte
 Zoom out=Umanji
 Zoomed sector range=Zumirani raspon sektora
 :parityProblemsPlus_check_plug:
-> **Provjera** zahtijeva djelomičnu provjeru od poravnatog početnog sektora kroz navedenu krajnju tačku. Postavite **Write Corrections** na **Yes** da biste upisali ispravke pariteta.
->
-> Plus provjerava izvorni početak prije preuzimanja vlasništva i provjerava napredak u intervalu djelomičnog nadzora. Potvrđena provjera može proći traženi kraj prije nego što je Plus može zaustaviti.
+> Plus provjerava izvorni početak prije praćenja krajnje točke. Tokom aktivne provjere, privremeni promatrač uzorci napreduju svake sekunde. Redovni Parcijalni monitor pruža zamjenu i ponovni pokušaj. Operacija se može nastaviti izvan cilja.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Istražite prijavljene greške pariteta u odabranom rasponu. Nakon rješavanja u
 :end
 
 :parityProblemsPlus_start_plug:
-> Odaberite prvi sektor ili procenat. Stvarni početak se zaokružuje na najbliži višekratnik od osam sektora.
+> Unesite početni sektor, postotak ili pomak kapaciteta. Stvarni početak se zaokružuje na više od osam sektora.
 :end
 
 :parityProblemsPlus_type_plug:
-> Koristite sektore za precizne lokacije dnevnika ili procente za dio niza. Preklopne jedinice čuvaju domet.
+> Odaberite sektore, procente ili jedinice kapaciteta. Unesite pomake kapaciteta od početka niza. Početak se zaokružuje naniže, a kraj zaokružuje na cijele sektore. Izbor kapaciteta se pohranjuje kao sektori.
 :end
 
 :parity_tuning_plus_allops_plug:

@@ -116,7 +116,8 @@ class AssistantPage(unittest.TestCase):
         rows.extend(f'2024 Dec {n:02d} 10:00:00|200|5120|0|0|check P|1000' for n in range(1,30))
         rates,sources = estimate(rows)
         self.assertEqual(rates,dict(noncorrecting=20480,correcting=5120))
-        self.assertEqual(sources['noncorrecting'],dict(group='matched',count=1))
+        self.assertEqual(sources['noncorrecting'],dict(group='matched',count=1,checks=[
+            dict(date='2024-10-01 10:00:00',runtime=50,speed=20480,errors=0)]))
         self.assertEqual(sources['correcting']['count'],25)
         overlay.write_text('{')
         self.assertEqual(estimate(rows)[0],dict(noncorrecting=None,correcting=None))

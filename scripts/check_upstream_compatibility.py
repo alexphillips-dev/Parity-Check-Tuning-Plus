@@ -94,8 +94,9 @@ def check_defaults(old):
         original.pop('parityTuningPlus'+retired)
     assert current.keys() == original.keys()
     differences = {key:(original[key],current[key]) for key in original if original[key] != current[key]}
-    assert differences == {'parityTuningPlusBackground': ('"1"','"0"')}, differences
-    print(f'PASS: {len(current)} retained settings; only documented quiet-notification default differs.')
+    assert differences == {'parityTuningPlusBackground': ('"1"','"0"'),
+                           'parityProblemPlusEndSector': ('"100"','"20971520"')}, differences
+    print(f'PASS: {len(current)} retained settings; documented background notification and 10 GiB Assistant defaults differ.')
 
 
 def check_policies(old):

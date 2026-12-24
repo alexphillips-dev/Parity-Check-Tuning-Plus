@@ -52,7 +52,8 @@ function pctAssistantRateSamples($size, $layout) {
         $group = !$extended ? 'native' : ($savedLayout !== '' ? 'matched' : 'mode');
         $mode = $data['mode'];
         if (count($samples[$mode][$group] ?? []) < 25) {
-            $samples[$mode][$group][$finish] = $size * 1024 / $data['runtimeSeconds'];
+            $samples[$mode][$group][$finish] = ['date'=>$data['date'],'runtime'=>$data['runtimeSeconds'],
+                'speed'=>$size * 1024 / $data['runtimeSeconds'],'errors'=>$data['errors']];
         }
     }
     $sources = [];
@@ -60,8 +61,8 @@ function pctAssistantRateSamples($size, $layout) {
         foreach (['matched','mode','native'] as $group) {
             $values = $samples[$group === 'native' ? 'unknown' : $mode][$group] ?? [];
             if (!$values) continue;
-            $rates[$mode] = array_values($values);
-            $sources[$mode] = ['group'=>$group, 'count'=>count($values)];
+            $rates[$mode] = array_column($values, 'speed');
+            $sources[$mode] = ['group'=>$group, 'count'=>count($values),'checks'=>array_values($values)];
             break;
         }
     }

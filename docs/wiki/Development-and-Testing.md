@@ -1,6 +1,6 @@
 # Development and testing
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.15**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.16**
 
 Inspect intended files, callers, state owners, and tests before editing. Work/publish on `dev` unless another action is explicitly authorized. Local agent instructions and workspace configuration are not public repository inputs.
 
@@ -40,7 +40,7 @@ Run on Linux/WSL:
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-The synthetic suite covers package and hook ownership, interrupted settings and schedule activation, explicit pause and restart ownership, changing sensor readings, bounded Assistant checks, concurrent history and delivery, locale rendering, and publication boundaries. See the [release-specific validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) for test counts, results, and host acceptance.
+The synthetic suite covers package and hook ownership, interrupted settings and schedule activation, explicit pause and restart ownership, changing sensor readings, bounded Assistant checks, delayed start confirmation, duplicate watcher exclusion, ownership changes and failed stop recovery, concurrent history and delivery, locale rendering, and publication boundaries. See the [release-specific validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) for test counts, results, and host acceptance.
 
 Completion tests execute the parity section of the verbatim, blob-verified `tests/fixtures/unraid/monitor`. A temporary notifier captures delivery without contacting external services. A barrier holds the real analyzer during delivery while a native snapshot attempts to emit: it must wait and then suppress its duplicate. Other cases preserve cancellation/errors, resolve stale terminal progress, retain native fallback on failure, preserve unrelated history, and check notifier install/update/removal and pass-through behavior.
 
@@ -53,7 +53,7 @@ python -B tests/render_fixtures.py
 npm run test:ui
 ```
 
-The 228 cases include two saved-preference scenarios with missing backup support and native cumulative mode. They cover 42 canonical locales and three aliases across Settings, Plugins, assistant, popup and history routes, with an additional stopped-array case. Companion fixtures exercise multiple saved Assistant results, comparisons, downloads and deletion, plus a native History estimate for a 100-sector range on a simulated 10 TB array across all four theme classes. Settings, Assistant and History receive mobile overflow checks. The History dialog tests inject the fragment into the native-style container at four widths in four locales and check filtering, sorting, paging, native close and Done controls, browser storage, keyboard expansion, legacy downloads and SVG charts. Actual Unraid Markdown/translation parsers reproduce translation-before-evaluation order. An unrelated Scheduler Apply control is a negative control.
+The 228 cases include two saved-preference scenarios with missing backup support and native cumulative mode. They cover 42 canonical locales and three aliases across Settings, Plugins, assistant, popup and history routes, with an additional stopped-array case. Companion fixtures exercise multiple saved Assistant results, comparisons, downloads and deletion, plus a three-check native History estimate for a 100-sector range on a simulated 10 TB array across all four theme classes. They verify capacity conversions, four presets, timing estimates and limits near the device end. Settings, Assistant and History receive mobile overflow checks. The History dialog tests inject the fragment into the native-style container at four widths in four locales and check filtering, sorting, paging, native close and Done controls, browser storage, keyboard expansion, legacy downloads and SVG charts. Actual Unraid Markdown/translation parsers reproduce translation-before-evaluation order. An unrelated Scheduler Apply control is a negative control.
 
 The additional `tests/settings-layout.cjs` matrix uses the official native stylesheet recorded in the fixture registry. Its 975 layout cases cover Scheduler, Plugins, and Assistant routes, all 45 locale codes, widths 1920/1280/390, and daily/weekly/custom schedules. English settings also run at 1000, 810, 769, 768 and 320 pixels. The tests compare each row of email buttons and the status message with the center of the recipient field. Optional backup, temperature, critical-temperature, and background fields are exercised; disabled groups, expanded help, unrelated native controls, and a malformed-row negative control are checked. Browser assertions require the retired Docker controls/help to be absent and retain positive cases for native history dialog fallback, active Assistant controls/refresh scheduling, and popup behavior.
 

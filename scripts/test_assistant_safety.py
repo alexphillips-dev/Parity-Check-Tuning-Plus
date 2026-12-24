@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import unittest
+import time
 from unittest.mock import patch
 
 import test_audit
@@ -25,6 +26,136 @@ class AssistantSafety(unittest.TestCase):
     def submit(self, status=0, **overrides):
         request = dict(self.request, **overrides)
         self.a.host.command('partial', expected_status=status, arguments=(json.dumps(request),))
+
+    def enable_watcher(self):
+        # Only the owned symlink enables the detached observer. Replace its target
+        # in this private fixture with the synthetic kernel and no host actions.
+        a = self.a
+        cmd = a.root/'usr/local/sbin/mdcmd'
+        target = a.host.plugin/'parity.check.tuning.plus.mdcmd'
+        target.write_bytes(cmd.read_bytes())
+        target.chmod(0o755)
+        cmd.unlink()
+        cmd.symlink_to(target)
+        self.watch = a.root/'var/run/parity.check.tuning.plus.partial-watch'
+
+    def wait_for(self, condition, timeout=7):
+        deadline = time.monotonic()+timeout
+        while time.monotonic()<deadline:
+            if condition(): return
+            time.sleep(.05)
+        self.fail('Timed out awaiting synthetic watcher state')
+
+    def watching(self):
+        import fcntl
+        if not self.watch.is_file(): return False
+        with self.watch.open() as f:
+            try:
+                fcntl.flock(f,fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return len(f.read()) == 64
+        return False
+
+    def test_endpoint_watch_stops_without_web_or_cron_and_preserves_peak(self):
+        a = self.a
+        self.enable_watcher()
+        self.submit(parityProblemPlusCorrect='0')
+        self.wait_for(self.watching)
+        self.assertTrue(a.host.helper('pctPartialWatchActive(pctPartialState())'))
+        self.assertFalse(a.host.helper('pctPartialWatchActive(array_replace(pctPartialState(), ["endSector"=>402]))'))
+        a.native_state(mdResyncPos=199,sbSyncErrs=7)
+        a.host.command('partial-watch',arguments=(self.watch.read_text(),))
+        self.assertTrue(self.watching())
+        self.assertEqual((a.root/'mdcmd-calls').read_text(),'check nocorrect 80\n')
+        a.native_state(mdResyncPos=200,sbSyncErrs=1)
+        self.wait_for(lambda: not self.watching())
+        row=json.loads(a.marker('partial-result').read_text())
+        self.assertEqual((row['lastSector'],row['errors'],row['stopConfirmed']),(400,7,True))
+        self.assertEqual((a.root/'mdcmd-calls').read_text(),'check nocorrect 80\nnocheck\n')
+        self.assertFalse(a.marker('partial').exists())
+        self.assertFalse(a.host.history_rows())
+        self.assertFalse((a.root/'shutdown-calls').exists())
+
+    def test_watch_exits_on_changed_owner_pause_stop_or_removal(self):
+        a = self.a
+        self.enable_watcher()
+        self.submit()
+        self.wait_for(self.watching)
+        for change in [dict(sbSynced=1793700444),dict(mdResync=0),dict(mdResyncCorr=0),dict(mdResyncSize=1200),
+                       dict(mdResyncAction='recon P'),dict(mdResync='invalid'),dict(mdState='STOPPED')]:
+            a.native_state(**change,mdResyncPos=220)
+            self.wait_for(lambda: not self.watching())
+            a.native_state(mdResyncPos=42,mdState='STARTED',mdResync=1,mdResyncAction='check P',
+                           mdResyncSize=1000,mdResyncCorr=1,sbSynced=1793700000)
+            a.host.command('monitor')
+            self.wait_for(self.watching)
+        for action in ('stopping','restart'):
+            a.marker(action).touch()
+            a.native_state(mdResyncPos=220)
+            self.wait_for(lambda: not self.watching())
+            a.marker(action).unlink()
+            a.native_state(mdResyncPos=42)
+            a.host.command('monitor')
+            self.wait_for(self.watching)
+        (a.root/'usr/local/sbin/mdcmd').unlink()
+        self.wait_for(lambda: not self.watching())
+        self.assertTrue(a.marker('partial').is_file())
+        self.assertEqual((a.root/'mdcmd-calls').read_text(),'check correct 80\n')
+
+    def test_new_install_uses_ten_gib_without_corrections(self):
+        a=self.a
+        a.native_state(mdResyncSize=9766350000)
+        a.host.cfg.write_bytes((a.host.plugin/'default.cfg').read_bytes())
+        a.host.command('partial')
+        row=json.loads(a.marker('partial').read_text())
+        self.assertEqual((row['endSector']-row['startSector'])*512,10*1024**3)
+        self.assertFalse(row['correct'])
+        self.assertEqual((a.root/'mdcmd-calls').read_text(),'check nocorrect 0\n')
+
+    def test_watcher_confirms_delayed_receipt_without_cron(self):
+        a=self.a
+        cmd=a.root/'usr/local/sbin/mdcmd'
+        original=cmd.read_text()
+        cmd.write_text(original.replace("var.write_text(''.join", "receipt = (''.join").replace(
+            "print(var.read_text(), end='')", "print(receipt, end='')"))
+        self.enable_watcher()
+        self.submit(3)
+        self.wait_for(self.watching)
+        time.sleep(1.2)
+        self.assertTrue(self.watching())
+        self.assertNotIn('kernelStart',json.loads(a.marker('partial').read_text()))
+        cmd.write_text(original)
+        a.native_state(mdResync=1,mdResyncPos=210,mdResyncAction='check P',mdResyncCorr=1)
+        self.wait_for(lambda: not self.watching())
+        self.assertEqual((a.root/'mdcmd-calls').read_text(),'check correct 80\nnocheck\n')
+        self.assertTrue(json.loads(a.marker('partial-result').read_text())['stopConfirmed'])
+        self.assertIn('parityProblemPlusCorrect="0"',a.host.cfg.read_text())
+
+    def test_failed_watch_stop_returns_to_cron(self):
+        a=self.a
+        self.enable_watcher()
+        self.submit()
+        self.wait_for(self.watching)
+        cmd=a.root/'usr/local/sbin/mdcmd'
+        original=cmd.read_text()
+        cmd.write_text('#!/bin/sh\nexit 1\n')
+        a.native_state(mdResyncPos=250)
+        self.wait_for(lambda: not self.watching())
+        self.assertTrue(json.loads(a.marker('partial').read_text())['stopFailed'])
+        self.assertFalse(a.marker('partial-result').exists())
+        cmd.write_text(original)
+        a.host.command('monitor')
+        self.assertTrue(json.loads(a.marker('partial-result').read_text())['stopConfirmed'])
+        self.assertEqual((a.root/'mdcmd-calls').read_text(),'check correct 80\nnocheck\n')
+
+    def test_new_default_and_saved_legacy_boundary(self):
+        a=self.a
+        a.native_state(mdResyncSize=9766350000)
+        html = a.render('Parity.check.tuning.plus.problems.page')
+        self.assertIn('value="20971520"',html)
+        a.configure({'parityProblemPlusEndSector':'100'})
+        a.host.command('partial')
+        self.assertEqual(json.loads(a.marker('partial').read_text())['endSector'],100)
 
     def test_rejected_request_cannot_overwrite_earlier_preferences(self):
         a = self.a

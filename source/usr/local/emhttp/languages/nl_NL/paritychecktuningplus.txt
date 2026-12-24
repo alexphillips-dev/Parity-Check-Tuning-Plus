@@ -140,6 +140,8 @@ Email settings saved=E-mailinstellingen opgeslagen.
 End date=Einddatum
 End date must be on or after the start date=De einddatum moet op of na de startdatum liggen.
 End point for check=Eindpunt voor controle
+Endpoint watch=Eindpunt kijken
+Enter a decimal capacity within the array using a decimal point=Voer een decimale capaciteit binnen de array in met behulp van een decimaalpunt.
 Error=Fout
 Error in custom entry=Fout in aangepaste invoer
 Errors=Fouten
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Er zijn fouten
 Estimated active time=Geschatte actieve tijd
 Estimated active time left=Geschatte resterende actieve tijd
 Estimated finish if uninterrupted=Geschatte finish indien ononderbroken
+Estimated time to stop=Geschatte tijd om te stoppen
 Estimated windows left=Geschatte vensters links
 Export all as CSV=Exporteer alles als CSV
 Export matches as CSV=Exporteer overeenkomsten als CSV
 Export record as JSON=Exporteer record als JSON
 Failed=Mislukt
+Fallback monitor=Terugvalmonitor
 Fewer than three comparable checks=Minder dan drie vergelijkbare controles
 Filters=Filters
 Finish estimates=Maak schattingen af
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Volledige controles m
 High disk temperatures can shutdown server=Hoge schijftemperaturen kunnen de server uitschakelen
 Historical speed=Historische snelheid
 History=Geschiedenis
+How this estimate was calculated=Hoe deze schatting werd berekend
 Inactive time=Inactieve tijd
 Incompatible options=Incompatibele opties
 Inconsisten state information - Restart requested but no progress file=Inconsistente statusinformatie - Opnieuw opstarten aangevraagd, maar geen voortgangsbestand
@@ -193,7 +198,6 @@ Latest change=Laatste wijziging
 Leave blank to keep the saved password=Laat dit leeg om het opgeslagen wachtwoord te behouden
 Legacy=Oud formaat
 Legacy records included=Oudere vermeldingen inbegrepen
-Less than a second=Minder dan een seconde
 Loading schedule preview=Schemavoorbeeld laden
 Mail delivery is unavailable Check PHP and curl on the server=E-mail verzenden is niet beschikbaar. Controleer PHP en curl op de server.
 Malformed record=Misvormd record
@@ -318,7 +322,9 @@ Plus operation types=Plus soorten bewerkingen
 Plus stop confirmed=Plusstop bevestigd
 Port=Haven
 Position=Positie
+Possible overrun=Mogelijke overschrijding
 Prepare range=Bereik voorbereiden
+Presets use your start point and turn corrections off Only ranges that fit are available=Voorinstellingen gebruiken uw startpunt en schakelen correcties uit. Alleen assortimenten die passen zijn beschikbaar.
 Preview email and PDF=Bekijk een voorbeeld van e-mail en pdf
 Preview ready No email was sent=Voorbeeld klaar. Er is geen e-mail verzonden.
 Preview report=Voorbeeldrapport
@@ -332,6 +338,7 @@ Previous comparable check=Vorige vergelijkbare controle
 Progress=Vooruitgang
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=De voortgang wordt periodiek bemonsterd. Een korte controle kan tussen de monsters door zijn doel bereiken. De schatting maakt gebruik van vergelijkbare voltooide controles en sluit pauzes en stopvertragingen uit.
 Range=Bereik
+Range from start point=Bereik vanaf startpunt
 Raw entries=Ruwe inzendingen
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Voer het wachtwoord opnieuw in als de server, poort, beveiliging of gebruikersnaam verandert. Laat beide inlogvelden leeg voor een relay zonder authenticatie.
 Read Check=Lees Controle
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=De bijgevoegde PDF bevat het tech
 The check may continue beyond the requested end before Plus can stop it=De controle kan doorgaan tot voorbij het gevraagde einde voordat Plus deze kan stoppen.
 The end point must be larger than the start=Het eindpunt moet groter zijn dan het begin
 The following are also available for testing purposes only=Het volgende is ook alleen beschikbaar voor testdoeleinden
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=De gemiddelde snelheid maakt gebruik van voltooide volledige controles. Elke snelheid is de geregistreerde arraygrootte gedeeld door de actieve tijd.
 The operation failed Review the native status and Unraid system log=De operatie is mislukt. Bekijk de native status en Unraid systeemlogboek.
 The operation finished without reported errors=De bewerking is voltooid zonder gerapporteerde fouten.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=De waarde die u heeft opgegeven lijkt ongewoon groot, aangezien het geen absolute waarde is, maar relatief is ten opzichte van de waarde die is opgegeven voor de frequentieregelaars. Temperatuurwaarschuwingsniveau op hetUnraidniveau
@@ -471,10 +479,13 @@ Thermal pauses=Thermische pauzes
 This check writes parity corrections and may continue past the requested end=Deze controle schrijft pariteitscorrecties uit en kan doorgaan tot voorbij het gevraagde einde.
 This increment has paused The operation is incomplete=Het huidige deel is gepauzeerd. De bewerking is nog niet voltooid.
 This might affect array integrity=Dit kan de integriteit van de array beïnvloeden
+This range is shorter than the fallback monitor interval Check the live monitoring status=Dit bereik is korter dan het fallback-monitorinterval. Controleer de live monitoringstatus.
+This range may finish between one-second observations The check may continue past your target=Dit bereik kan eindigen tussen waarnemingen van één seconde. De controle kan voorbij uw doel doorgaan.
 This report is unavailable or changed Reload History and try again=Dit rapport is niet beschikbaar of gewijzigd. Laad de geschiedenis opnieuw en probeer het opnieuw.
 Thursday=Donderdag
 Tidy shutdown file not present in %s event=Netjes afsluitbestand niet aanwezig in%1$sevenement
 Time breakdown=Tijdverdeling
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=De tijden zijn inclusief een mogelijke bemonsteringsvertraging. Extra gegevens worden geschat voor één interval, beperkt door de resterende capaciteit. Systeemeigen updates en stopvertragingen kunnen langer duren.
 Trigger=Trigger
 Troubleshooting and help=Probleemoplossing en hulp
 Tuesday=Dinsdag
@@ -519,9 +530,7 @@ Zoom in=Zoom in
 Zoom out=Uitzoomen
 Zoomed sector range=Ingezoomd sectorbereik
 :parityProblemsPlus_check_plug:
-> **Check** vraagt om een gedeeltelijke controle van de uitgelijnde startsector via het opgegeven eindpunt. Stel **Schrijfcorrecties** in op **Ja** om pariteitscorrecties te schrijven.
->
-> Plus verifieert de oorspronkelijke start voordat het eigenaar wordt en controleert de voortgang met het gedeeltelijke monitorinterval. Een bevestigde cheque kan aan het gevraagde einde voldoen voordat Plus deze kan tegenhouden.
+> Plus verifieert de oorspronkelijke start voordat het eindpunt wordt bewaakt. Tijdens een actieve controle meet een tijdelijke waarnemer elke seconde de voortgang. De reguliere gedeeltelijke monitor biedt terugval en nieuwe pogingen. De operatie kan verder gaan dan het doel.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Onderzoek gerapporteerde pariteitsfouten in een geselecteerd bereik. Nadat u de 
 :end
 
 :parityProblemsPlus_start_plug:
-> Kies de eerste sector of percentage. De daadwerkelijke start wordt naar beneden afgerond op het dichtstbijzijnde veelvoud van acht sectoren.
+> Voer een startsector, percentage of capaciteitscompensatie in. De daadwerkelijke start wordt afgerond naar een veelvoud van acht sectoren.
 :end
 
 :parityProblemsPlus_type_plug:
-> Gebruik sectoren voor nauwkeurige loglocaties of percentages voor een fractie van de array. Door eenheden te schakelen blijft het bereik behouden.
+> Kies sectoren, percentages of capaciteitseenheden. Voer capaciteitsverschuivingen in vanaf het begin van de array. Het begin wordt naar beneden afgerond en het einde wordt naar boven afgerond op hele sectoren. Capaciteitsselecties worden opgeslagen als sectoren.
 :end
 
 :parity_tuning_plus_allops_plug:

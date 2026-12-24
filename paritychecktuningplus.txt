@@ -140,6 +140,8 @@ Email settings saved=Email settings saved.
 End date=End date
 End date must be on or after the start date=End date must be on or after the start date.
 End point for check=End point for check
+Endpoint watch=Endpoint watch
+Enter a decimal capacity within the array using a decimal point=Enter a decimal capacity within the array using a decimal point.
 Error=Error
 Error in custom entry=Error in custom entry
 Errors=Errors
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Errors were re
 Estimated active time=Estimated active time
 Estimated active time left=Estimated active time left
 Estimated finish if uninterrupted=Estimated finish if uninterrupted
+Estimated time to stop=Estimated time to stop
 Estimated windows left=Estimated windows left
 Export all as CSV=Export all as CSV
 Export matches as CSV=Export matches as CSV
 Export record as JSON=Export record as JSON
 Failed=Failed
+Fallback monitor=Fallback monitor
 Fewer than three comparable checks=Fewer than three comparable checks
 Filters=Filters
 Finish estimates=Finish estimates
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Full checks with matc
 High disk temperatures can shutdown server=High disk temperatures can shutdown server
 Historical speed=Historical speed
 History=History
+How this estimate was calculated=How this estimate was calculated
 Inactive time=Inactive time
 Incompatible options=Incompatible options
 Inconsisten state information - Restart requested but no progress file=Inconsisten state information - Restart requested but no progress file
@@ -193,7 +198,6 @@ Latest change=Latest change
 Leave blank to keep the saved password=Leave blank to keep the saved password
 Legacy=Legacy
 Legacy records included=Legacy records included
-Less than a second=Less than a second
 Loading schedule preview=Loading schedule preview
 Mail delivery is unavailable Check PHP and curl on the server=Mail delivery is unavailable. Check PHP and curl on the server.
 Malformed record=Malformed record
@@ -318,7 +322,9 @@ Plus operation types=Plus operation types
 Plus stop confirmed=Plus stop confirmed
 Port=Port
 Position=Position
+Possible overrun=Possible overrun
 Prepare range=Prepare range
+Presets use your start point and turn corrections off Only ranges that fit are available=Presets use your start point and turn corrections off. Only ranges that fit are available.
 Preview email and PDF=Preview email and PDF
 Preview ready No email was sent=Preview ready. No email was sent.
 Preview report=Preview report
@@ -332,6 +338,7 @@ Previous comparable check=Previous comparable check
 Progress=Progress
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Progress is sampled periodically. A short check can pass its target between samples. The estimate uses comparable completed checks and excludes pauses and stopping delays.
 Range=Range
+Range from start point=Range from start point
 Raw entries=Raw entries
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Re-enter the password if the server, port, security or username changes. Leave both login fields empty for a relay without authentication.
 Read Check=Read Check
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=The attached PDF contains the tec
 The check may continue beyond the requested end before Plus can stop it=The check may continue beyond the requested end before Plus can stop it.
 The end point must be larger than the start=The end point must be larger than the start
 The following are also available for testing purposes only=The following are also available for testing purposes only
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=The median speed uses completed full checks. Each speed is the recorded array size divided by active time.
 The operation failed Review the native status and Unraid system log=The operation failed. Review the native status and Unraid system log.
 The operation finished without reported errors=The operation finished without reported errors.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level
@@ -471,10 +479,13 @@ Thermal pauses=Thermal pauses
 This check writes parity corrections and may continue past the requested end=This check writes parity corrections and may continue past the requested end.
 This increment has paused The operation is incomplete=This increment has paused. The operation is incomplete.
 This might affect array integrity=This might affect array integrity
+This range is shorter than the fallback monitor interval Check the live monitoring status=This range is shorter than the fallback monitor interval. Check the live monitoring status.
+This range may finish between one-second observations The check may continue past your target=This range may finish between one-second observations. The check may continue past your target.
 This report is unavailable or changed Reload History and try again=This report is unavailable or changed. Reload History and try again.
 Thursday=Thursday
 Tidy shutdown file not present in %s event=Tidy shutdown file not present in %1$s event
 Time breakdown=Time breakdown
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Times include a possible sampling delay. Extra data is estimated for one interval, limited by remaining capacity. Native updates and stop delays can take longer.
 Trigger=Trigger
 Troubleshooting and help=Troubleshooting and help
 Tuesday=Tuesday
@@ -519,9 +530,7 @@ Zoom in=Zoom in
 Zoom out=Zoom out
 Zoomed sector range=Zoomed sector range
 :parityProblemsPlus_check_plug:
-> **Check** requests a partial check from the aligned start sector through the specified endpoint. Set **Write Corrections** to **Yes** to write parity corrections.
->
-> Plus verifies the native start before taking ownership and checks progress at the Partial monitor interval. A confirmed check may pass the requested end before Plus can stop it.
+> Plus verifies the native start before monitoring the endpoint. During an active check a temporary watcher samples progress every second. The regular Partial monitor provides fallback and retry. The operation may continue beyond the target.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Investigate reported parity errors in a selected range. After addressing the cau
 :end
 
 :parityProblemsPlus_start_plug:
-> Choose the first sector or percentage. The actual start is rounded down to the nearest multiple of eight sectors.
+> Enter a starting sector, percentage or capacity offset. The actual start rounds down to a multiple of eight sectors.
 :end
 
 :parityProblemsPlus_type_plug:
-> Use sectors for precise log locations or percentages for a fraction of the array. Switching units preserves the range.
+> Choose sectors, percentages or capacity units. Enter capacity offsets from the beginning of the array. The start rounds down and the end rounds up to whole sectors. Capacity selections are saved as sectors.
 :end
 
 :parity_tuning_plus_allops_plug:

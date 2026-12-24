@@ -32,7 +32,7 @@ if (PHP_SAPI !== 'cli') {
 }
 if (strtolower(trim($argv[1] ?? '')) === 'status') define('PCT_PLUS_READ_ONLY', true);
 // Do not assign fallback ownership before validating a native check start.
-if (in_array(strtolower(trim($argv[1] ?? '')), ['monitor', 'started'], true)
+if (in_array(strtolower(trim($argv[1] ?? '')), ['monitor', 'started', 'partial-watch'], true)
     || (in_array($argv[1] ?? '', ['mdcmd', 'mdcmd_prepare'], true) && strtolower($argv[3] ?? '') === 'check'
         && strtolower($argv[4] ?? '') !== 'resume')) define('PCT_PLUS_OBSERVING_START', true);
 require_once '/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tuning.plus.helpers.php';
@@ -67,7 +67,7 @@ if (!$parityTuningPlusCLI && in_array($command, ['pause', 'resume'], true)) {
     $pctFiredAt = intdiv(time(), 60) * 60;
     $pctScheduledWindow = $argv[2] ?? pctWindowRevision($parityTuningPlusCfg);
 }
-if (!$parityTuningPlusCLI && !in_array(strtolower($command), ['mdcmd', 'mdcmd_prepare'], true)) {
+if (!$parityTuningPlusCLI && !in_array(strtolower($command), ['mdcmd', 'mdcmd_prepare', 'partial-watch'], true)) {
 	$sleepTime = rand(5,10);
 	parityTuningPlusLoggerTesting (sprintf('waiting %d seconds to minimnise chance of race conditions', $sleepTime));
 	sleep ($sleepTime);		// Desynchonize calls via cron
@@ -175,6 +175,7 @@ switch (strtolower($command)) {
             if ($pause !== (bool)$parityTuningPlusPaused) break;
             if (parityTuningPlusPartial()) {
                 pctMonitorPartial($pause ? null : $dispatch);
+                if (!$pause) pctLaunchPartialWatch();
             } else {
                 if ($pause) {
                     if (!in_array($source, ['crond','array_started'], true)) pctRecordManualPause(pctPauseIdentity($var));
@@ -325,6 +326,7 @@ switch (strtolower($command)) {
 
         if (parityTuningPlusPartial()) {
             pctMonitorPartial();
+            pctLaunchPartialWatch();
             if (parityTuningPlusPartial() || !$parityTuningPlusActive) break;
         }
         if ($parityTuningPlusActive && !parityTuningPlusProgressSave(true, (int)$var['sbSynced'])) break;
@@ -432,6 +434,10 @@ switch (strtolower($command)) {
 
 	// Set up partial array parity checks for Parity Check Tuning Plus Assistant mode
 	
+    case 'partial-watch':
+        pctWatchPartial($argv[2] ?? '');
+        break;
+
     case 'partial':
         $request = isset($argv[2]) ? json_decode($argv[2], true) : $parityTuningPlusCfg;
         if (is_array($request)) {
@@ -442,6 +448,7 @@ switch (strtolower($command)) {
             pctPartialNotStarted();
             $exitStatus = 1;
         }
+        if ($exitStatus === 0 || $exitStatus === 3) pctLaunchPartialWatch();
         $requestId = $request['requestId'] ?? null;
         if (isset($argv[2]) && is_string($requestId) && preg_match('/^[a-f0-9]{32}$/D', $requestId)) {
             pctAtomicStateWrite('/var/run/parity.check.tuning.plus.assistant-request',

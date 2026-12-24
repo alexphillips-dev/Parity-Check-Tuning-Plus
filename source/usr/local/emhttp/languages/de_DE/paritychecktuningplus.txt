@@ -140,6 +140,8 @@ Email settings saved=E-Mail-Einstellungen gespeichert.
 End date=Enddatum
 End date must be on or after the start date=Das Enddatum muss am oder nach dem Startdatum liegen.
 End point for check=Endpunkt zur Kontrolle
+Endpoint watch=Endpunktüberwachung
+Enter a decimal capacity within the array using a decimal point=Geben Sie mithilfe eines Dezimalpunkts eine Dezimalkapazität innerhalb des Arrays ein.
 Error=Fehler
 Error in custom entry=Fehler bei der benutzerdefinierten Eingabe
 Errors=Fehler
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Es wurden Fehl
 Estimated active time=Geschätzte aktive Zeit
 Estimated active time left=Geschätzte verbleibende aktive Zeit
 Estimated finish if uninterrupted=Voraussichtliches Ende, wenn keine Unterbrechung erfolgt
+Estimated time to stop=Geschätzte Zeit zum Anhalten
 Estimated windows left=Geschätzte verbleibende Fenster
 Export all as CSV=Alles als CSV exportieren
 Export matches as CSV=Treffer als CSV exportieren
 Export record as JSON=Datensatz als JSON exportieren
 Failed=Fehlgeschlagen
+Fallback monitor=Fallback-Monitor
 Fewer than three comparable checks=Weniger als drei vergleichbare Schecks
 Filters=Filter
 Finish estimates=Schätzungen abschließen
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Vollständige Prüfun
 High disk temperatures can shutdown server=Hohe Festplattentemperaturen können zum Herunterfahren des Servers führen
 Historical speed=Historische Geschwindigkeit
 History=Geschichte
+How this estimate was calculated=Wie diese Schätzung berechnet wurde
 Inactive time=Inaktive Zeit
 Incompatible options=Inkompatible Optionen
 Inconsisten state information - Restart requested but no progress file=Inkonsistente Statusinformationen – Neustart angefordert, aber keine Fortschrittsdatei
@@ -193,7 +198,6 @@ Latest change=Letzte Änderung
 Leave blank to keep the saved password=Lassen Sie das Feld leer, um das gespeicherte Passwort beizubehalten
 Legacy=Altes Format
 Legacy records included=Enthaltene ältere Einträge
-Less than a second=Weniger als eine Sekunde
 Loading schedule preview=Zeitplanvorschau wird geladen
 Mail delivery is unavailable Check PHP and curl on the server=E-Mail-Versand nicht verfügbar. Prüfen Sie PHP und curl auf dem Server.
 Malformed record=Fehlerhafter Datensatz
@@ -318,7 +322,9 @@ Plus operation types=Plus Operationsarten
 Plus stop confirmed=Plus-Stopp bestätigt
 Port=Hafen
 Position=Position
+Possible overrun=Mögliche Überschreitung
 Prepare range=Sortiment vorbereiten
+Presets use your start point and turn corrections off Only ranges that fit are available=Voreinstellungen verwenden Ihren Startpunkt und schalten Korrekturen aus. Es stehen nur passende Sortimente zur Verfügung.
 Preview email and PDF=Vorschau von E-Mails und PDFs
 Preview ready No email was sent=Vorschau bereit. Es wurde keine E-Mail gesendet.
 Preview report=Vorschaubericht
@@ -332,6 +338,7 @@ Previous comparable check=Vorheriger Vergleichscheck
 Progress=Fortschritt
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Der Fortschritt wird regelmäßig überprüft. Eine kurze Prüfung kann ihr Ziel zwischen den Proben passieren. Die Schätzung basiert auf vergleichbaren abgeschlossenen Prüfungen und schließt Pausen und Stoppverzögerungen aus.
 Range=Reichweite
+Range from start point=Reichweite vom Startpunkt
 Raw entries=Roheinträge
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Geben Sie das Passwort erneut ein, wenn sich Server, Port, Sicherheit oder Benutzername ändern. Für ein Relay ohne Authentifizierung lassen Sie beide Anmeldefelder leer.
 Read Check=Lesen Sie Scheck
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Das beigefügte PDF enthält den 
 The check may continue beyond the requested end before Plus can stop it=Die Prüfung kann über das gewünschte Ende hinaus andauern, bevor Plus sie stoppen kann.
 The end point must be larger than the start=Der Endpunkt muss größer als der Anfang sein
 The following are also available for testing purposes only=Die folgenden stehen ebenfalls nur zu Testzwecken zur Verfügung
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Die mittlere Geschwindigkeit basiert auf abgeschlossenen Vollprüfungen. Jede Geschwindigkeit ist die aufgezeichnete Array-Größe geteilt durch die aktive Zeit.
 The operation failed Review the native status and Unraid system log=Der Vorgang ist fehlgeschlagen. Überprüfen Sie den nativen Status und Unraid Systemprotokoll.
 The operation finished without reported errors=Der Vorgang wurde ohne gemeldete Fehler abgeschlossen.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Der von Ihnen angegebene Wert scheint ungewöhnlich groß zu sein, da es sich nicht um einen absoluten Wert, sondern um einen relativen Wert handelt, der für die Temperaturwarnungsstufe des Laufwerks auf der Stufe Unraid angegeben wurde
@@ -471,10 +479,13 @@ Thermal pauses=Thermische Pausen
 This check writes parity corrections and may continue past the requested end=Diese Prüfung schreibt Paritätskorrekturen und kann über das angeforderte Ende hinaus fortgesetzt werden.
 This increment has paused The operation is incomplete=Der aktuelle Abschnitt wurde pausiert. Der Vorgang ist noch nicht abgeschlossen.
 This might affect array integrity=Dies könnte die Array-Integrität beeinträchtigen
+This range is shorter than the fallback monitor interval Check the live monitoring status=Dieser Bereich ist kürzer als das Fallback-Überwachungsintervall. Überprüfen Sie den Live-Überwachungsstatus.
+This range may finish between one-second observations The check may continue past your target=Dieser Bereich kann zwischen Beobachtungen von einer Sekunde enden. Die Prüfung kann über Ihr Ziel hinaus fortgesetzt werden.
 This report is unavailable or changed Reload History and try again=Dieser Bericht ist nicht verfügbar oder wurde geändert. Laden Sie den Verlauf neu und versuchen Sie es erneut.
 Thursday=Donnerstag
 Tidy shutdown file not present in %s event=Ordentliche Shutdown-Datei ist im %1$s-Ereignis nicht vorhanden
 Time breakdown=Zeitaufteilung
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Die Zeiten beinhalten eine mögliche Verzögerung bei der Probenahme. Zusätzliche Daten werden für ein Intervall geschätzt, begrenzt durch die verbleibende Kapazität. Native Updates und Stoppverzögerungen können länger dauern.
 Trigger=Auslöser
 Troubleshooting and help=Fehlerbehebung und Hilfe
 Tuesday=Dienstag
@@ -519,9 +530,7 @@ Zoom in=Vergrößern
 Zoom out=Herauszoomen
 Zoomed sector range=Vergrößerter Sektorbereich
 :parityProblemsPlus_check_plug:
-> **Check** fordert eine Teilprüfung vom ausgerichteten Startsektor bis zum angegebenen Endpunkt an. Setzen Sie **Korrekturen schreiben** auf **Ja**, um Paritätskorrekturen zu schreiben.
->
-> Plus überprüft den nativen Start vor der Besitzübernahme und prüft den Fortschritt im Teilüberwachungsintervall. Ein bestätigter Scheck kann das angeforderte Ende passieren, bevor Plus ihn stoppen kann.
+> Plus überprüft den nativen Start, bevor der Endpunkt überwacht wird. Während einer aktiven Prüfung überwacht ein temporärer Beobachter jede Sekunde den Fortschritt. Der reguläre Teilmonitor bietet Fallback und Wiederholungsversuche. Der Vorgang kann über das Ziel hinaus fortgesetzt werden.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Untersuchen Sie gemeldete Paritätsfehler in einem ausgewählten Bereich. Nachde
 :end
 
 :parityProblemsPlus_start_plug:
-> Wählen Sie den ersten Sektor oder Prozentsatz. Der tatsächliche Start wird auf das nächste Vielfache von acht Sektoren abgerundet.
+> Geben Sie einen Startsektor, einen Prozentsatz oder einen Kapazitätsoffset ein. Der tatsächliche Start wird auf ein Vielfaches von acht Sektoren abgerundet.
 :end
 
 :parityProblemsPlus_type_plug:
-> Verwenden Sie Sektoren für genaue Protokollpositionen oder Prozentsätze für einen Bruchteil des Arrays. Durch den Wechsel der Einheiten bleibt die Reichweite erhalten.
+> Wählen Sie Sektoren, Prozentsätze oder Kapazitätseinheiten. Geben Sie Kapazitätsoffsets vom Anfang des Arrays ein. Am Anfang wird ab- und am Ende auf ganze Sektoren aufgerundet. Kapazitätsauswahlen werden als Sektoren gespeichert.
 :end
 
 :parity_tuning_plus_allops_plug:

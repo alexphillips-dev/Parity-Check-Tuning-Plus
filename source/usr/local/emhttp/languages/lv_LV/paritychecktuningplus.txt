@@ -140,6 +140,8 @@ Email settings saved=E-pasta iestatījumi saglabāti.
 End date=Beigu datums
 End date must be on or after the start date=Beigu datumam ir jābūt sākuma datumam vai vēlākam.
 End point for check=Pārbaudes beigu punkts
+Endpoint watch=Galapunkta pulkstenis
+Enter a decimal capacity within the array using a decimal point=Ievadiet decimāldaļu masīvā, izmantojot decimālzīmi.
 Error=Kļūda
 Error in custom entry=Kļūda pielāgotajā ierakstā
 Errors=Kļūdas
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Tika ziņots p
 Estimated active time=Paredzamais aktīvais laiks
 Estimated active time left=Aptuvenais atlikušais aktīvais laiks
 Estimated finish if uninterrupted=Paredzamā apdare, ja tā ir nepārtraukta
+Estimated time to stop=Paredzamais apstāšanās laiks
 Estimated windows left=Paredzamie atlikušie logi
 Export all as CSV=Eksportēt visu kā CSV
 Export matches as CSV=Eksportēt atbilstības kā CSV
 Export record as JSON=Eksportēt ierakstu kā JSON
 Failed=Neizdevās
+Fallback monitor=Atkāpšanās monitors
 Fewer than three comparable checks=Mazāk nekā trīs salīdzināmas pārbaudes
 Filters=Filtri
 Finish estimates=Pabeidziet aplēses
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Pilnas pārbaudes ar 
 High disk temperatures can shutdown server=Augsta diska temperatūra var izslēgt serveri
 Historical speed=Vēsturiskais ātrums
 History=Vēsture
+How this estimate was calculated=Kā šī tāme tika aprēķināta
 Inactive time=Neaktīvs laiks
 Incompatible options=Nesaderīgas opcijas
 Inconsisten state information - Restart requested but no progress file=Nekonsekventa stāvokļa informācija — pieprasīta restartēšana, bet nav norises faila
@@ -193,7 +198,6 @@ Latest change=Pēdējās izmaiņas
 Leave blank to keep the saved password=Atstājiet tukšu, lai saglabātu saglabāto paroli
 Legacy=Vecais formāts
 Legacy records included=Iekļautie vecie ieraksti
-Less than a second=Mazāk par sekundi
 Loading schedule preview=Notiek grafika priekšskatījuma ielāde
 Mail delivery is unavailable Check PHP and curl on the server=E-pasta sūtīšana nav pieejama. Pārbaudiet PHP un curl serverī.
 Malformed record=Nepareizi veidots ieraksts
@@ -318,7 +322,9 @@ Plus operation types=Plus darbības veidi
 Plus stop confirmed=Plus pietura apstiprināta
 Port=Osta
 Position=Pozīcija
+Possible overrun=Iespējama pārsniegšana
 Prepare range=Sagatavojiet diapazonu
+Presets use your start point and turn corrections off Only ranges that fit are available=Sākotnējie iestatījumi izmanto jūsu sākuma punktu un izslēdz labojumus. Ir pieejami tikai piemēroti diapazoni.
 Preview email and PDF=Priekšskatiet e-pastu un PDF
 Preview ready No email was sent=Priekšskatījums gatavs. E-pasts netika nosūtīts.
 Preview report=Pārskata priekšskatījums
@@ -332,6 +338,7 @@ Previous comparable check=Iepriekšējā salīdzināmā pārbaude
 Progress=Progress
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Periodiski tiek ņemti paraugi no progresa. Īsa pārbaude var sasniegt mērķi starp paraugiem. Aprēķins izmanto salīdzināmas pabeigtās pārbaudes un neietver pauzes un apturēšanas aizkavi.
 Range=Diapazons
+Range from start point=Diapazons no sākuma punkta
 Raw entries=Neapstrādāti ieraksti
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Atkārtoti ievadiet paroli, ja mainās serveris, ports, drošība vai lietotājvārds. Atstājiet abus pieteikšanās laukus tukšus relejam bez autentifikācijas.
 Read Check=Izlasiet pārbaudi
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Pievienotajā PDF failā ir tehni
 The check may continue beyond the requested end before Plus can stop it=Pārbaude var turpināties pēc pieprasītā beigām, pirms Plus to var apturēt.
 The end point must be larger than the start=Beigu punktam jābūt lielākam par sākumu
 The following are also available for testing purposes only=Tālāk norādītie ir pieejami tikai testēšanas nolūkiem
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Vidējais ātrums izmanto pabeigtās pilnās pārbaudes. Katrs ātrums ir reģistrētais masīva lielums, dalīts ar aktīvo laiku.
 The operation failed Review the native status and Unraid system log=Operācija neizdevās. Pārskatiet vietējo statusu un Unraid sistēmas žurnāls.
 The operation finished without reported errors=Darbība tika pabeigta bez ziņotām kļūdām.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Jūsu norādītā vērtība šķiet neparasti liela, jo tā nav absolūta vērtība, bet ir saistīta ar vērtību, kas norādīta diskdziņa temperatūras brīdinājuma līmenimUnraidlīmenī
@@ -471,10 +479,13 @@ Thermal pauses=Termiskās pauzes
 This check writes parity corrections and may continue past the requested end=Šī pārbaude ieraksta paritātes labojumus un var turpināties pēc pieprasītā beigām.
 This increment has paused The operation is incomplete=Pašreizējais posms ir īslaicīgi apturēts. Darbība vēl nav pabeigta.
 This might affect array integrity=Tas var ietekmēt masīva integritāti
+This range is shorter than the fallback monitor interval Check the live monitoring status=Šis diapazons ir īsāks par atkāpšanās monitora intervālu. Pārbaudiet tiešās uzraudzības statusu.
+This range may finish between one-second observations The check may continue past your target=Šis diapazons var beigties starp vienas sekundes novērojumiem. Pārbaude var turpināties pēc mērķa.
 This report is unavailable or changed Reload History and try again=Šis pārskats nav pieejams vai ir mainīts. Atkārtoti ielādējiet vēsturi un mēģiniet vēlreiz.
 Thursday=ceturtdiena
 Tidy shutdown file not present in %s event=Sakārtots izslēgšanas fails nav atrodams%1$snotikumu
 Time breakdown=Laika sadalījums
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Laiki ietver iespējamu paraugu ņemšanas aizkavi. Papildu dati tiek aprēķināti vienam intervālam, ko ierobežo atlikušā jauda. Vietējie atjauninājumi un apturēšanas aizkave var aizņemt ilgāku laiku.
 Trigger=Sprūda
 Troubleshooting and help=Problēmu novēršana un palīdzība
 Tuesday=otrdiena
@@ -519,9 +530,7 @@ Zoom in=Pietuvināt
 Zoom out=Tālināt
 Zoomed sector range=Tuvināts sektoru diapazons
 :parityProblemsPlus_check_plug:
-> **Pārbaude** pieprasa daļēju pārbaudi no izlīdzinātā sākuma sektora līdz norādītajam beigu punktam. Iestatiet **Write Corrections** uz **Jā**, lai rakstītu paritātes labojumus.
->
-> Plus pārbauda sākotnējo sākumu pirms īpašumtiesību pārņemšanas un pārbauda progresu daļēja pārraudzības intervālā. Apstiprinātā pārbaude var izturēt pieprasīto beigas, pirms Plus to var apturēt.
+> Plus pirms galapunkta pārraudzības pārbauda sākotnējo sākumu. Aktīvās pārbaudes laikā pagaidu novērošanas paraugs progresē katru sekundi. Parastais daļējais monitors nodrošina atkāpšanos un atkārtotu mēģinājumu. Operācija var turpināties pēc mērķa.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Izpētiet ziņotās paritātes kļūdas atlasītajā diapazonā. Pēc iemesla no
 :end
 
 :parityProblemsPlus_start_plug:
-> Izvēlieties pirmo sektoru vai procentuālo daļu. Faktiskais sākums tiek noapaļots uz leju līdz tuvākajam astoņu sektoru reizinājumam.
+> Ievadiet sākuma sektoru, procentuālo daļu vai jaudas nobīdi. Faktiskais sākums tiek noapaļots līdz astoņiem sektoriem.
 :end
 
 :parityProblemsPlus_type_plug:
-> Izmantojiet sektorus precīzām žurnālu atrašanās vietām vai procentus masīva daļai. Ierīču pārslēgšana saglabā diapazonu.
+> Izvēlieties sektorus, procentus vai jaudas vienības. Ievadiet jaudas nobīdes no masīva sākuma. Sākums noapaļo uz leju un beigas noapaļo līdz veseliem sektoriem. Jaudas izvēles tiek saglabātas kā sektori.
 :end
 
 :parity_tuning_plus_allops_plug:

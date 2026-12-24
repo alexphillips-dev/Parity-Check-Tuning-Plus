@@ -1,6 +1,13 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.15**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.16**
+
+## 2026.12.23.16 development
+
+- The [Assistant](Parity-Assistant) accepts decimal MB, GB and TB and binary MiB, GiB and TiB alongside sectors and percentages. The 1, 10, 50 and 100 GiB shortcuts prepare a non-correcting range from your start point.
+- Fresh configurations select 10 GiB. Updates preserve saved boundaries, including the old 100-sector selection.
+- Compare the selected size with total capacity, expand the historical speed calculation and see subsecond estimates in milliseconds. Short ranges carry a warning when a check could pass the endpoint between observations.
+- A temporary watcher samples a verified Assistant run about once per second. The configured monitor remains available for recovery. The preview estimates extra data for both intervals. Native updates and stop delays can take longer.
 
 ## 2026.12.23.15 development
 

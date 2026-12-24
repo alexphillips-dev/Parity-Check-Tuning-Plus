@@ -266,7 +266,7 @@ async function main() {
         if (item.locale==='en_US') {
           assert.match(await page.locator('.pct-range-preview').innerText(),/Aligned start sector: 200/);
           assert.match(await page.locator('#pa-coverage').innerText(),/10%/);
-          assert.equal(await page.locator('#pa-span').innerText(),'102.4 kB');
+          assert.equal(await page.locator('#pa-span').innerText(),'102.4 kB / 1.024 MB');
           assert.equal(await page.locator('#pa-estimate').innerText(),'00:06:00');
           assert.match(await page.locator('#pa-source').innerText(),/Checks used · 2 .*Layout unknown/);
           await page.locator('[name="parityProblemPlusCorrect"]').selectOption('1');

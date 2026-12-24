@@ -36,6 +36,9 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
     helpers.write_text(text)
     var=fixture.root/'var/local/emhttp/var.ini'
     var.write_text(var.read_text().replace('mdState="STOPPED"','mdState="STARTED"'))
+    # Existing installations retain their saved 100-sector selection on upgrade.
+    with fixture.cfg.open('a') as settings:
+        settings.write('parityProblemPlusEndSector="100"\n')
     # Make optional setting groups available to the layout matrix without a live daemon.
     fixture.write(fixture.root/'boot/config/plugins/appdata.backup.plg','fixture')
     fixture.write(fixture.root/'var/log/syslog','Nov 3 kernel: md: recovery thread: P incorrect, sector=432 <script>bad()</script>\n')
@@ -92,7 +95,9 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
     log=fixture.root/'boot/config/parity-checks.log'
     saved_var,saved_log=var.read_bytes(),log.read_bytes()
     var.write_text(var.read_text().replace('mdResyncSize="1000"','mdResyncSize="9766350000"'))
-    log.write_text('2024 Nov 02 10:00:00|60000|166.7 MB/s|0|0|check P|9766350000\n')
+    log.write_text('2024 Sep 02 10:00:00|60000|166.7 MB/s|0|0|check P|9766350000\n'
+                   '2024 Oct 02 10:00:00|74355|134.5 MB/s|0|0|check P|9766350000\n'
+                   '2024 Nov 02 10:00:00|80000|125 MB/s|0|0|check P|9766350000\n')
     render_assistant('en_US-assistant-native.html')
     var.write_bytes(saved_var)
     log.write_bytes(saved_log)

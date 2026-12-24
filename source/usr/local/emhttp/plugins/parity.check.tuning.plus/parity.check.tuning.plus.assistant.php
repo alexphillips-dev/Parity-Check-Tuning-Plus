@@ -280,6 +280,114 @@ function pctRebindPartial(array $range, $dispatch) {
     });
 }
 
+// The normal cron monitor remains responsible for recovery, thermal policy and retries.
+// Watch only a captured driver start. The token binds this process to immutable bounds.
+const PCT_PARTIAL_WATCH = '/var/run/parity.check.tuning.plus.partial-watch';
+function pctPartialWatchKey($range) {
+    $start = $range['kernelStart'] ?? $range['observedStart'] ?? null;
+    if (!is_int($start) || $start <= 0 || !is_int($range['size'] ?? null) || !is_string($range['action'] ?? null)
+        || isset($range['pausedAt']) || !empty($range['stopAccepted']) || !empty($range['stopFailed'])) return '';
+    return hash('sha256', json_encode([$start, $range['size'], $range['action'], $range['correct'],
+        $range['startSector'], $range['endSector']]));
+}
+
+function pctPartialWatchReady() {
+    clearstatcache(true);
+    return !is_file(PARITY_TUNING_PLUS_STOPPING_FILE) && !is_file(PARITY_TUNING_PLUS_RESTART_FILE)
+        && is_file(PARITY_TUNING_PLUS_PHP_FILE) && is_file(PARITY_TUNING_PLUS_VERSION_FILE)
+        && is_link('/usr/local/sbin/mdcmd')
+        && @readlink('/usr/local/sbin/mdcmd') === PARITY_TUNING_PLUS_EMHTTP_DIR . '/' . PARITY_TUNING_PLUS_PLUGIN . '.mdcmd'
+        && is_executable('/usr/local/sbin/mdcmd');
+}
+
+function pctPartialWatchActive(array $range) {
+    $key = pctPartialWatchKey($range);
+    if (!$key || !($lock = @fopen(PCT_PARTIAL_WATCH, 'r'))) return false;
+    try {
+        return !flock($lock, LOCK_SH | LOCK_NB, $busy) && $busy && fread($lock, 65) === $key;
+    } finally {
+        fclose($lock);
+    }
+}
+
+// Called after releasing the partial lock. Neither a browser session nor its polling
+// is required. A failed launch leaves the existing cron job and marker untouched.
+function pctLaunchPartialWatch() {
+    if (PHP_SAPI !== 'cli' || !function_exists('exec') || !pctPartialWatchReady()) return;
+    $range = pctPartialState();
+    $key = pctPartialWatchKey($range);
+    if (!$key || pctPartialWatchActive($range)) return;
+    exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(PARITY_TUNING_PLUS_PHP_FILE)
+        .' partial-watch '.escapeshellarg($key).' </dev/null >/dev/null 2>&1 &');
+}
+
+function pctWatchPartial($key) {
+    global $var, $parityTuningPlusStateValid;
+    if (!preg_match('/^[a-f0-9]{64}$/D', $key) || !pctPartialWatchReady()
+        || pctPartialWatchKey(pctPartialState()) !== $key) return;
+    $version = @file_get_contents(PARITY_TUNING_PLUS_VERSION_FILE);
+    if (!$version || !($lock = @fopen(PCT_PARTIAL_WATCH, 'c+'))) return;
+    try {
+        // A previous run can take one more sample to notice its replacement.
+        if (!flock($lock, LOCK_EX | LOCK_NB)) {
+            sleep(1);
+            if (!flock($lock, LOCK_EX | LOCK_NB)) return;
+        }
+        if (!ftruncate($lock, 0) || fwrite($lock, $key) !== strlen($key) || !fflush($lock)) return;
+        $deadline = hrtime(true) + 86400 * 1000000000;
+        $peak = 0;
+        do {
+            if (!pctPartialWatchReady() || @file_get_contents(PARITY_TUNING_PLUS_VERSION_FILE) !== $version) return;
+            $range = pctPartialState();
+            if (pctPartialWatchKey($range) !== $key) return;
+            loadVars();
+            if (!$parityTuningPlusStateValid) return;
+            $pending = !isset($range['kernelStart']);
+            // emhttp can publish the start timestamp before the first positive position.
+            if ($pending && (int)$var['mdResyncPos'] === 0) {
+                if (!is_int($range['issuedAt'] ?? null) || time()-$range['issuedAt'] >= 30
+                    || $var['mdState'] !== 'STARTED') return;
+            } else {
+                if (!pctPartialNativeMatches($range, $var) || (int)$var['mdResync'] <= 0
+                    || ($pending ? (int)$var['sbSynced'] !== $range['observedStart'] : !pctPartialMatchesIdentity($range, $var))) return;
+                $peak = max($peak, pctPartialObservation($range, $var)['errors'] ?? 0);
+                if ($pending || $peak > ($range['errors'] ?? 0) || (int)$var['mdResyncPos'] * 2 >= $range['endSector']) {
+                    // Never sleep with the operation lock held between samples. Reload
+                    // identity, position and settings under it before any transition.
+                    $again = pctWithStateLock(PARITY_TUNING_PLUS_FILE_PREFIX . 'partial.lock', static function () use ($key, $version, $peak) {
+                        global $var, $parityTuningPlusStateValid, $parityTuningPlusCfg;
+                        if (!pctPartialWatchReady() || @file_get_contents(PARITY_TUNING_PLUS_VERSION_FILE) !== $version) return false;
+                        $range = pctPartialState();
+                        loadVars();
+                        if (!$parityTuningPlusStateValid || pctPartialWatchKey($range) !== $key
+                            || !pctPartialNativeMatches($range, $var) || (int)$var['mdResync'] <= 0) return false;
+                        $parityTuningPlusCfg = pctLoadConfig();
+                        if (!isset($range['kernelStart'])) {
+                            if (!is_int($range['previousStart'] ?? null) || !is_int($range['issuedAt'] ?? null)
+                                || (int)$var['sbSynced'] !== $range['observedStart']) return false;
+                            return pctConfirmPartialStart($range);
+                        }
+                        if (!pctPartialMatchesIdentity($range, $var)) return false;
+                        $reached = (int)$var['mdResyncPos'] * 2 >= $range['endSector'];
+                        if ($peak > ($range['errors'] ?? 0)) {
+                            $updated = pctPartialObservation($range, $var);
+                            $updated['errors'] = max($updated['errors'] ?? 0, $peak);
+                            if (pctWritePartialState($updated)) $range = $updated;
+                        }
+                        if (!$reached) return true;
+                        pctCheckPartialBound($range);
+                        return false;
+                    });
+                    if (!$again) return;
+                }
+            }
+            sleep(1);
+        } while (hrtime(true) < $deadline);
+    } finally {
+        fclose($lock);
+    }
+}
+
 function pctMonitorPartial($resumeDispatch = null, $newCheckDispatch = null) {
     return pctWithStateLock(PARITY_TUNING_PLUS_FILE_PREFIX . 'partial.lock', static function () use ($resumeDispatch, $newCheckDispatch) {
         global $var, $parityTuningPlusStateValid, $parityTuningPlusActive;

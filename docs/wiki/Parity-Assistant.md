@@ -1,15 +1,17 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.15**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.16**
 
 On **dev**, open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
 
 ## Choose a range
 
 1. Check the array status. A start requires an idle, started array with parity, a known size and readable Assistant history. Wait for any pending start, restart or array stop to finish.
-2. Enter sector numbers or percentages. Both endpoints must fit the device and the end must exceed the start. The browser keeps the selection when switching units. The server recomputes percentage bounds against current capacity, rounding the start down and the end up.
+2. Choose sectors, percentages, MB, GB, TB, MiB, GiB or TiB. Decimal units use powers of 1,000 and binary units use powers of 1,024. Both endpoints must fit the device and the end must exceed the start. Capacity entries convert to sectors with the start rounded down and the end rounded up. The server checks the bounds and current size and recomputes percentage requests.
 3. Check the map, size and coverage. The native offset aligns down to a multiple of eight 512-byte sectors. A request from sector 83 to 400 starts at 80 and targets 400. The map and estimated work include the extra three sectors.
 4. Leave **Write Corrections to Parity** off for diagnosis. Choosing a correcting run requires a separate confirmation and can change parity. The web form saves the range only after native confirmation, with correction off for next time. The [CLI](CLI-Reference) uses the stored policy, including a previously saved correcting setting.
+
+On a fresh configuration the selection runs from sector zero to 20,971,520 (10 GiB). An update preserves your saved selection. If you still see 100 sectors, select **10 GiB** to prepare a larger range. You can also select **1 GiB**, **50 GiB** or **100 GiB**. Each shortcut uses the start point you entered and turns off corrections. Shortcuts that exceed the remaining capacity are disabled. Choosing a shortcut sends no command.
 
 ## Investigate logged sectors
 
@@ -29,9 +31,11 @@ The Assistant follows the Black, White, Gray and Azure themes. **Full array** sh
 
 The preview skips known layout or correction conflicts, incomplete or partial checks, and records without a usable size, full parity action or runtime. Older rows can remain visible in [History](Parity-History) without enough evidence to estimate speed. The preview reads these records without changing them. Email and PDF comparisons retain their existing requirements.
 
-**Estimated active time** excludes pauses and stop delays. A tiny range can take less than a second of active work even though Plus observes the endpoint on a later monitor pass.
+Expand **How this estimate was calculated** to see each contributing date, active runtime, speed and error count. **Estimated active time** divides the selected size by the median speed. It excludes startup, pauses and stop delays. A 100-sector span at 134.5 MB/s gives about 0.381 ms. This calculation describes data transfer at the historical rate. A native check can take much longer.
 
-During a run the page polls read-only status. Live speed requires two suitable running samples. Review the position, elapsed time, error count and stop status. Refreshing status does not issue an array command. The monitor runs separately and can pass the selected end before it requests a stop.
+**Estimated time to stop** shows how the observation interval affects the estimate. For example, at 134.5 MB/s the check could cover another 134.5 MB in one second or 8.07 GB in a minute. The preview limits that figure to the remaining device capacity. Native updates can lag, and a stop request takes time to take effect. The figures are estimates for one interval, so actual overrun can be larger. A short-range warning highlights targets the operation may pass between observations.
+
+During a run the page polls read-only status. Live speed requires two suitable running samples. Review the position, elapsed time, error count, monitoring method and stop status. Refreshing the page sends no array command. Both monitoring methods work with the browser closed.
 
 ## Review a result
 
@@ -51,7 +55,7 @@ The running `parity.check.tuning.plus.partial` JSON stores `startSector`, `endSe
 
 On dev, Plus records the native action along with the original size, mode and bounds. The first confirmed observation checks the endpoint immediately, including when confirmation arrives late. If the position is zero but the driver still reports activity, Plus keeps monitoring until the state is consistent.
 
-Partial monitoring defaults to once per minute. The operation can pass the requested endpoint before the next observation and stop request. The selected end is not an exact physical I/O cutoff.
+**Endpoint watch** checks native progress about once per second during a verified run. It exits if the operation pauses, ownership changes, the plugin is removed or updated, or the array starts stopping. **Fallback monitor** uses the configured partial interval, one minute by default. It handles recovery and can start another watcher for an eligible run. The selected end is a target. Check **Main** if the Assistant cannot confirm a stop.
 
 A correcting check writes parity corrections. Choose deliberately and understand the array state. Logged sectors alone do not identify whether the cause is a disk, cable, power, memory, or another subsystem.
 

@@ -2,13 +2,22 @@ const assert = require('node:assert/strict');
 
 module.exports = async function inspectAssistantPreview(page) {
   const value = id => page.locator('#pa-'+id).innerText();
-  assert.equal(await value('span'),'51.2 kB');
+  assert.equal(await value('span'),'51.2 kB / 10 TB');
   assert.equal(await value('coverage'),'<0.001%');
-  assert.equal(await value('speed'),'166.7 MB/s');
-  assert.equal(await value('estimate'),'Less than a second');
-  assert.match(await value('source'),/Checks used · 1 .*Correction mode unknown/);
+  assert.equal(await value('speed'),'134.5 MB/s');
+  assert.equal(await value('estimate'),'0.381 ms');
+  assert.match(await value('source'),/Checks used · 3 .*Correction mode unknown/);
   assert.equal(await value('right'),'200');
   assert.deepEqual(await page.locator('.pa-scale').allTextContents(),['Full array','Zoomed sector range']);
+  assert.match(await value('fast-time'),/0.381 ms – 00:00:01/);
+  assert.match(await value('slow-time'),/0.381 ms – 00:01:00/);
+  assert.match(await value('fast-extra'),/134.5 MB/);
+  assert.match(await value('slow-extra'),/8.07 GB/);
+  assert.ok(await page.locator('#pa-short').isVisible());
+  await page.locator('#pa-calculation summary').click();
+  assert.equal(await page.locator('#pa-samples div').count(),3);
+  assert.match(await value('samples'),/2024-11-02.*10:00:00/s);
+  assert.match(await value('samples'),/134.5 MB\/s/);
   const themes = new Set();
   const size = page.viewportSize();
   try {
@@ -36,12 +45,60 @@ module.exports = async function inspectAssistantPreview(page) {
       }
     }
     assert.equal(themes.size,4);
+    const field = part=>page.locator(part.endsWith('Capacity') ? '#pa-'+part : '[name="parityProblemPlus'+part+'"]');
+    const mode = unit=>field('Type').selectOption(unit);
+    const request = ()=>page.evaluate(()=>pctRangeRequest(document.forms[0]));
+    const original = await request();
+    for (const [unit,end] of [['MB',1954],['GB',1953125],['TB',1953125000],['MiB',2048],['GiB',2097152],['TiB',2147483648]]) {
+      await mode(unit);
+      assert.deepEqual(await request(),original);
+      await field('EndCapacity').fill('1');
+      assert.equal((await request()).parityProblemPlusEndSector,String(end));
+      assert.equal((await request()).parityProblemPlusType,'sector');
+      await mode('sector');
+      await field('EndSector').fill('100');
+    }
+    await mode('GB');
+    await field('StartCapacity').fill('0.000001');
+    await field('EndCapacity').fill('0.0000011');
+    assert.equal((await request()).parityProblemPlusStartSector,'1');
+    assert.equal((await request()).parityProblemPlusEndSector,'3');
+    for (const bad of ['0.000001','0.00000099','1e3','-1','20000','1,2','']) {
+      await field('EndCapacity').fill(bad);
+      assert.equal(await request(),null,bad);
+      assert.ok(await page.locator('#Apply').isDisabled());
+    }
+    await mode('sector');
+    await field('StartSector').fill('83');
+    await field('EndSector').fill('199');
+    for (const n of [1,10,50,100]) {
+      await field('Correct').selectOption('1');
+      await page.locator('[data-gib="'+n+'"]').click();
+      const req = await request();
+      assert.equal(req.parityProblemPlusStartSector,'83');
+      assert.equal(req.parityProblemPlusEndSector,String(83+n*2097152));
+      assert.equal(req.parityProblemPlusCorrect,'0');
+      assert.equal(await field('Type').inputValue(),'GiB');
+    }
+    assert.equal(await page.locator('[name="#arg[2]"]').inputValue(),'');
+    await mode('sector');
+    await field('StartSector').fill('19532699997');
     await page.locator('[name="parityProblemPlusEndSector"]').fill('19532699999');
+    assert.equal(await page.locator('[data-gib]:disabled').count(),4);
+    assert.match(await value('fast-extra'),/512 B/);
+    const last = await request();
+    for (const unit of ['TB','TiB','GB','GiB','MiB','MB','percent','sector']) {
+      await mode(unit);
+      assert.deepEqual(await request(),last,unit);
+    }
+    await field('StartSector').fill('0');
     assert.equal(await value('coverage'),'>99.999%');
     assert.equal(await page.locator('#pa-zoom').isVisible(),false);
     await page.locator('[name="parityProblemPlusEndSector"]').fill('19532700000');
     assert.equal(await value('coverage'),'100%');
-    assert.equal(await value('estimate'),'16:40:00');
+    assert.equal(await value('estimate'),'20:39:15');
+    assert.ok(await page.locator('#pa-short').isHidden());
+    assert.match(await value('fast-extra'),/0 B/);
   } finally {
     await page.evaluate(()=>document.documentElement.className='');
     await page.setViewportSize(size);

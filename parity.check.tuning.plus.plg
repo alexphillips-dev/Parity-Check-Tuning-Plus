@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.15">
+<!ENTITY version "2026.12.23.16">
 <!ENTITY branch "dev">
-<!ENTITY md5 "bc8de63f5a4f5fdcda78facd0e9d3613">
-<!ENTITY sha256 "bab54569dbf62f6b04649c1efb480dc73d6c0b8b2a6237d4cbc8f0ad20e30cbe">
+<!ENTITY md5 "09bb85570e16ab32f19f8964602c3513">
+<!ENTITY sha256 "47444d0043574fa8d5a02f7322ab992df2d266f409270992cf2f3457ccd3dce6">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,14 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.16
+
+- Choose Assistant ranges in MB, GB, TB, MiB, GiB or TiB. Prepare 1, 10, 50 or 100 GiB from the selected start with corrections off.
+- Start fresh configurations at 10 GiB. Updates keep saved ranges, including 100 sectors.
+- See the checks behind the estimate, subsecond scan times in milliseconds, possible extra data and warnings for short ranges.
+- Watch a verified partial check about once a second. The configured monitor remains available for recovery. A stop can still pass the requested end.
+- Hard-refresh the webGUI after updating.
+
 ### 2026.12.23.15
 
 - Label the full array and zoomed sector scales. Show small percentages and subsecond estimates in plain language.

@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.15**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.16**
 
 ## Does Plus start the monthly check?
 
@@ -40,7 +40,7 @@ No. Runtime uses bundled files. Only maintainer authoring contacts a translation
 
 ## Is the partial endpoint exact?
 
-No. The default monitor checks once per minute. The bound is retained, but the operation can advance beyond it before stopping.
+No. On dev, a temporary watcher checks a verified Assistant operation about once per second. The fallback monitor defaults to once a minute. Both depend on native position updates and stop confirmation, so the check can go past the selected end. See the [Assistant guide](Parity-Assistant) for an example.
 
 ## Does uninstall keep settings?
 

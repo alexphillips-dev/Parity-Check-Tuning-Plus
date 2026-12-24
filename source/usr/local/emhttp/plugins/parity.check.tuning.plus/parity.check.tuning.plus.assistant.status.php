@@ -21,7 +21,7 @@ elseif ($range && pctPartialMatchesIdentity($range, $var) && pctPartialNativeMat
         : (!empty($range['stopAccepted']) ? 'stopping' : ($position >= $range['endSector'] ? 'reached' : 'running')));
     $sample = pctPartialObservation($range, $var);
     $details = ['id'=>$range['kernelStart'], 'start'=>$range['startSector'], 'end'=>$range['endSector'],
-        'position'=>$position, 'correct'=>$range['correct'], 'errors'=>$sample['errors'] ?? null,
+        'fast'=>pctPartialWatchActive($range), 'position'=>$position, 'correct'=>$range['correct'], 'errors'=>$sample['errors'] ?? null,
         'elapsed'=>$start && $start <= $now ? $now-$start : null];
 } elseif (parityTuningPlusPartial()) {
     if ($range && pctPartialTerminal($range, $var)) $state = 'saving';

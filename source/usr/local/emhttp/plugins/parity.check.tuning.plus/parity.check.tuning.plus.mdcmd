@@ -45,7 +45,7 @@ pct_lock_path=/var/run/parity.check.tuning.plus.mdcmd.lock
 exec {pct_lock}>>"$pct_lock_path" || exit 1
 flock -x "$pct_lock" || exit 1
 # A second check against a running, paused or starting operation cannot claim a new start.
-unset PCT_PLUS_PREVIOUS_START PCT_PLUS_RESUME_FROM
+unset PCT_PLUS_PREVIOUS_START PCT_PLUS_RESUME_FROM pct_observer
 if [ "$pct_caller" != plus_internal ] && [ "$1" = check ] && [ "$2" = resume ]; then
   # Capture the paused identity before the driver replaces its start timestamp.
   PCT_PLUS_RESUME_FROM=$(awk -F= '
@@ -121,5 +121,8 @@ flock -u "$pct_lock"
 exec {pct_lock}>&-
 # Call the observer outside the native write lock. Some callbacks perform reconciliation.
 php -f "$pct_runtime" mdcmd "$pct_caller" "$@"
+# A resumed Assistant may have launched a background endpoint observer. Release
+# this shared lock explicitly even if a descendant inherited the descriptor.
+if [ -n "${pct_observer:-}" ]; then flock -u "$pct_observer"; fi
 # A monitoring failure must not change the outcome of a successful native write.
 exit 0

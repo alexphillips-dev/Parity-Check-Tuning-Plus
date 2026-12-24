@@ -140,6 +140,8 @@ Email settings saved=Настройки электронной почты сох
 End date=Дата окончания
 End date must be on or after the start date=Дата окончания должна быть не позже даты начала.
 End point for check=Конечная точка проверки
+Endpoint watch=Конечные часы
+Enter a decimal capacity within the array using a decimal point=Введите десятичную разрядность в массиве, используя десятичную точку.
 Error=Ошибка
 Error in custom entry=Ошибка в пользовательской записи
 Errors=Ошибки
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Сообщал
 Estimated active time=Расчетное активное время
 Estimated active time left=Осталось примерное активное время
 Estimated finish if uninterrupted=Предполагаемое окончание при непрерывном режиме
+Estimated time to stop=Расчетное время остановки
 Estimated windows left=Примерное количество окон осталось
 Export all as CSV=Экспортировать все в формате CSV
 Export matches as CSV=Экспортировать совпадения в формате CSV
 Export record as JSON=Экспортировать запись в формате JSON
 Failed=Не удалось
+Fallback monitor=Резервный монитор
 Fewer than three comparable checks=Менее трех сопоставимых проверок
 Filters=Фильтры
 Finish estimates=Завершить смету
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Полная пров
 High disk temperatures can shutdown server=Высокая температура диска может привести к остановке сервера
 Historical speed=Историческая скорость
 History=История
+How this estimate was calculated=Как рассчитывалась эта оценка
 Inactive time=Неактивное время
 Incompatible options=Несовместимые опции
 Inconsisten state information - Restart requested but no progress file=Несогласованная информация о состоянии: запрос на перезагрузку, но файл прогресса отсутствует.
@@ -193,7 +198,6 @@ Latest change=Последнее изменение
 Leave blank to keep the saved password=Оставьте поле пустым, чтобы сохранить сохраненный пароль.
 Legacy=Старый формат
 Legacy records included=Включено старых записей
-Less than a second=Меньше секунды
 Loading schedule preview=Предварительный просмотр расписания загрузки
 Mail delivery is unavailable Check PHP and curl on the server=Отправка почты недоступна. Проверьте PHP и curl на сервере.
 Malformed record=Неверная запись
@@ -318,7 +322,9 @@ Plus operation types=Плюс типы операций
 Plus stop confirmed=Плюс остановка подтверждена
 Port=Порт
 Position=Позиция
+Possible overrun=Возможный перерасход
 Prepare range=Подготовьте диапазон
+Presets use your start point and turn corrections off Only ranges that fit are available=Предустановки используют начальную точку и отключают исправления. Доступны только подходящие диапазоны.
 Preview email and PDF=Предварительный просмотр электронной почты и PDF-файла
 Preview ready No email was sent=Предварительный просмотр готов. Электронное письмо не было отправлено.
 Preview report=Предварительный отчет
@@ -332,6 +338,7 @@ Previous comparable check=Предыдущий сопоставимый чек
 Progress=Прогресс
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Прогресс периодически проверяется. Короткая проверка может передавать цель между выборками. В оценке используются сопоставимые завершенные проверки и исключаются паузы и задержки остановки.
 Range=Диапазон
+Range from start point=Диапазон от начальной точки
 Raw entries=Необработанные записи
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Повторно введите пароль, если изменится сервер, порт, безопасность или имя пользователя. Оставьте оба поля входа пустыми для реле без аутентификации.
 Read Check=Чтение чека
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Прикрепленный PDF-ф
 The check may continue beyond the requested end before Plus can stop it=Проверка может продолжиться после запрошенного конца, прежде чем Plus сможет ее остановить.
 The end point must be larger than the start=Конечная точка должна быть больше начальной
 The following are also available for testing purposes only=Следующее также доступно только для целей тестирования.
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Медианная скорость использует завершенные полные проверки. Каждая скорость представляет собой размер записанного массива, разделенный на активное время.
 The operation failed Review the native status and Unraid system log=Операция провалилась. Просмотрите собственный статус и Unraid системный журнал.
 The operation finished without reported errors=Операция завершилась без сообщений об ошибках.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Указанное вами значение кажется необычно большим, поскольку оно не является абсолютным значением, а относится к значению, указанному для уровня предупреждения о температуре привода на уровне Unraid уровень
@@ -471,10 +479,13 @@ Thermal pauses=Термические паузы
 This check writes parity corrections and may continue past the requested end=Эта проверка записывает исправления четности и может продолжаться после запрошенного конца.
 This increment has paused The operation is incomplete=Текущий этап приостановлен. Операция ещё не завершена.
 This might affect array integrity=Это может повлиять на целостность массива
+This range is shorter than the fallback monitor interval Check the live monitoring status=Этот диапазон короче интервала резервного монитора. Проверьте статус мониторинга в реальном времени.
+This range may finish between one-second observations The check may continue past your target=Этот диапазон может заканчиваться между односекундными наблюдениями. Проверка может продолжиться и дальше вашей цели.
 This report is unavailable or changed Reload History and try again=Этот отчет недоступен или изменен. Перезагрузите историю и повторите попытку.
 Thursday=Четверг
 Tidy shutdown file not present in %s event=Файл завершения работы Tidy отсутствует в %1$s событие
 Time breakdown=Распределение времени
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Время включает возможную задержку отбора проб. Дополнительные данные оцениваются для одного интервала, ограниченного оставшейся емкостью. Собственные обновления и задержки остановки могут занять больше времени.
 Trigger=Триггер
 Troubleshooting and help=Устранение неполадок и помощь
 Tuesday=вторник
@@ -519,9 +530,7 @@ Zoom in=Увеличить масштаб
 Zoom out=Уменьшить масштаб
 Zoomed sector range=Увеличенный диапазон секторов
 :parityProblemsPlus_check_plug:
-> **Check** запрашивает частичную проверку от выровненного начального сектора до указанной конечной точки. Установите для параметра **Запись исправлений** значение **Да**, чтобы записать исправления четности.
->
-> Плюс проверяет собственный запуск перед тем, как стать владельцем, и проверяет ход выполнения с интервалом частичного мониторинга. Подтвержденная проверка может пройти запрошенное завершение до того, как Plus сможет ее остановить.
+> Плюс проверяет собственное начало перед мониторингом конечной точки. Во время активной проверки временный наблюдатель выполняет выборку каждую секунду. Обычный частичный монитор обеспечивает откат и повторную попытку. Операция может продолжиться за пределами цели.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Zoomed sector range=Увеличенный диапазон секторов
 :end
 
 :parityProblemsPlus_start_plug:
-> Выберите первый сектор или процент. Фактическое начало округляется до ближайшего числа, кратного восьми секторам.
+> Введите начальный сектор, процент или смещение емкости. Фактическое начало округляется до числа, кратного восьми секторам.
 :end
 
 :parityProblemsPlus_type_plug:
-> Используйте сектора для точного расположения журналов или проценты для части массива. Переключение блоков сохраняет диапазон.
+> Выберите секторы, проценты или единицы мощности. Введите смещения емкости от начала массива. Начало округляется вниз, а конец округляется до целых секторов. Выбор мощности сохраняется как сектор.
 :end
 
 :parity_tuning_plus_allops_plug:

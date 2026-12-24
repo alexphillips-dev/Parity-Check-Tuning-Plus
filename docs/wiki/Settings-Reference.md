@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.15**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.16**
 
 ## Email reports on dev
 
@@ -46,11 +46,11 @@ The table is derived from checked `default.cfg`. Raw values do not imply that ev
 | `parityTuningPlusMonitorDefault` | `17` | Idle monitor interval, minutes. |
 | `parityTuningPlusMonitorHeat` | `7` | Temperature-oriented monitor interval, minutes. |
 | `parityTuningPlusMonitorBusy` | `6` | Active-operation monitor interval, minutes. |
-| `parityTuningPlusMonitorPartial` | `1` | Partial monitor interval, minutes. |
-| `parityProblemPlusType` | `sector` | Assistant method: sector or percent. |
+| `parityTuningPlusMonitorPartial` | `1` | Fallback partial monitor interval in minutes. The temporary endpoint watcher operates separately. |
+| `parityProblemPlusType` | `sector` | Saved method is sector or percent. Capacity entries convert to sectors. |
 | `parityProblemPlusStartSector` | `0` | Saved sector start. |
 | `parityProblemPlusStartPercent` | `0` | Saved percentage start. |
-| `parityProblemPlusEndSector` | `100` | Saved sector end. |
+| `parityProblemPlusEndSector` | `20971520` | Saved sector end. The fresh default spans 10 GiB from zero. |
 | `parityProblemPlusEndPercent` | `0` | Saved percentage end. |
 | `parityProblemPlusCorrect` | `0` | CLI policy with 0 for non-correcting and 1 for correcting. On dev the web form confirms corrections per run and saves 0 after a confirmed start. |
 

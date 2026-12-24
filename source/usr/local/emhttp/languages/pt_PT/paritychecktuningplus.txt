@@ -140,6 +140,8 @@ Email settings saved=Definições de e-mail guardadas.
 End date=Data de término
 End date must be on or after the start date=A data de fim deve ser igual ou posterior à data de início.
 End point for check=Ponto final para verificação
+Endpoint watch=Observação de ponto final
+Enter a decimal capacity within the array using a decimal point=Introduza uma capacidade decimal na matriz utilizando um ponto decimal.
 Error=Erro
 Error in custom entry=Erro na entrada personalizada
 Errors=Erros
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Erros foram re
 Estimated active time=Tempo ativo estimado
 Estimated active time left=Tempo ativo restante estimado
 Estimated finish if uninterrupted=Conclusão estimada se ininterrupta
+Estimated time to stop=Tempo estimado para parar
 Estimated windows left=Janelas estimadas restantes
 Export all as CSV=Exportar tudo como CSV
 Export matches as CSV=Exportar correspondências como CSV
 Export record as JSON=Exportar registo como JSON
 Failed=Falha
+Fallback monitor=Monitor substituto
 Fewer than three comparable checks=Menos de três verificações comparáveis
 Filters=Filtros
 Finish estimates=Concluir estimativas
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Verificações comple
 High disk temperatures can shutdown server=As altas temperaturas do disco podem desligar o servidor
 Historical speed=Velocidade histórica
 History=História
+How this estimate was calculated=Como essa estimativa foi calculada
 Inactive time=Tempo inativo
 Incompatible options=Opções incompatíveis
 Inconsisten state information - Restart requested but no progress file=Informação de estado inconsistente – reinicialização solicitada, mas sem ficheiro de progresso
@@ -193,7 +198,6 @@ Latest change=Última alteração
 Leave blank to keep the saved password=Deixe em branco para manter a palavra-passe guardada
 Legacy=Formato antigo
 Legacy records included=Registos antigos incluídos
-Less than a second=Menos de um segundo
 Loading schedule preview=Carregando visualização da programação
 Mail delivery is unavailable Check PHP and curl on the server=Não foi possível enviar o e-mail. Verifique o PHP e o curl no servidor.
 Malformed record=Registo malformado
@@ -318,7 +322,9 @@ Plus operation types=Mais tipos de operação
 Plus stop confirmed=Mais paragem confirmada
 Port=Porto
 Position=Posição
+Possible overrun=Possível superação
 Prepare range=Preparar intervalo
+Presets use your start point and turn corrections off Only ranges that fit are available=As predefinições utilizam o seu ponto inicial e desativam as correções. Apenas faixas adequadas estão disponíveis.
 Preview email and PDF=Visualizar e-mail e PDF
 Preview ready No email was sent=Visualização pronta. Nenhum e-mail foi enviado.
 Preview report=Visualizar relatório
@@ -332,6 +338,7 @@ Previous comparable check=Verificação comparável anterior
 Progress=Progresso
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=O progresso é amostrado periodicamente. Uma breve verificação pode passar o seu alvo entre amostras. A estimativa utiliza verificações concluídas comparáveis ​​e exclui pausas e atrasos de paragem.
 Range=Alcance
+Range from start point=Alcance do ponto de partida
 Raw entries=Entradas brutas
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Introduza novamente a palavra-passe se o servidor, a porta, a segurança ou o nome de utilizador forem alterados. Deixe ambos os campos de início de sessão vazios para uma retransmissão sem autenticação.
 Read Check=Verificação de leitura
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=O PDF anexo contém o relatório 
 The check may continue beyond the requested end before Plus can stop it=A verificação pode continuar para além do final solicitado antes que o Plus a possa interromper.
 The end point must be larger than the start=O ponto final deve ser maior que o ponto inicial
 The following are also available for testing purposes only=Os seguintes itens também estão disponíveis apenas para fins de teste
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=A velocidade média utiliza verificações completas concluídas. Cada velocidade é o tamanho da matriz gravada dividido pelo tempo ativo.
 The operation failed Review the native status and Unraid system log=A operação falhou. Reveja o estatuto nativo e Unraid registo do sistema.
 The operation finished without reported errors=A operação foi concluída sem erros reportados.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=O valor que especificou parece invulgarmente grande, uma vez que não é um valor absoluto, mas é relativo ao valor especificado para o nível de aviso de temperatura das unidades no nívelUnraidnível
@@ -471,10 +479,13 @@ Thermal pauses=Pausas térmicas
 This check writes parity corrections and may continue past the requested end=Esta verificação grava as correções de paridade e pode continuar após o término solicitado.
 This increment has paused The operation is incomplete=A etapa atual está em pausa. A operação ainda não terminou.
 This might affect array integrity=Isto pode afetar a integridade da matriz
+This range is shorter than the fallback monitor interval Check the live monitoring status=Este intervalo é inferior ao intervalo do monitor substituto. Verifique o estado da monitorização ao vivo.
+This range may finish between one-second observations The check may continue past your target=Este intervalo pode terminar entre observações de um segundo. A verificação pode continuar para além do seu alvo.
 This report is unavailable or changed Reload History and try again=Este relatório não está disponível ou foi alterado. Recarregue o histórico e tente novamente.
 Thursday=Quinta-feira
 Tidy shutdown file not present in %s event=Ficheiro de desligamento organizado não presente no%1$sevento
 Time breakdown=Divisão de tempo
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Os tempos incluem um possível atraso de amostragem. Os dados extra são estimados para um intervalo, limitados pela capacidade restante. As atualizações nativas e os atrasos de interrupção podem demorar mais tempo.
 Trigger=Gatilho
 Troubleshooting and help=Resolução de problemas e ajuda
 Tuesday=Terça-feira
@@ -519,9 +530,7 @@ Zoom in=Ampliar
 Zoom out=Diminuir zoom
 Zoomed sector range=Faixa de setor alargada
 :parityProblemsPlus_check_plug:
-> **Check** solicita uma verificação parcial do setor inicial alinhado até ao ponto final especificado. Defina **Correções de gravação** para **Sim** para gravar correções de paridade.
->
-> Além disso, verifica o início nativo antes de assumir a propriedade e verifica o progresso no intervalo do monitor parcial. Uma verificação confirmada pode passar pelo final solicitado antes que o Plus a possa interromper.
+> Além disso, verifica o arranque nativo antes de monitorizar o endpoint. Durante uma verificação ativa, um observador temporário mostra o progresso a cada segundo. O monitor Parcial regular fornece alternativa e nova tentativa. A operação pode continuar para além do alvo.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Investigue os erros de paridade reportados num intervalo selecionado. Depois de 
 :end
 
 :parityProblemsPlus_start_plug:
-> Escolha o primeiro setor ou percentagem. O início real é arredondado para o múltiplo mais próximo de oito setores.
+> Introduza um setor inicial, percentagem ou deslocamento de capacidade. O início real é arredondado para um múltiplo de oito setores.
 :end
 
 :parityProblemsPlus_type_plug:
-> Utilize setores para localizações precisas de registos ou percentagens para uma fração da matriz. A troca de unidades preserva o alcance.
+> Escolha setores, percentagens ou unidades de capacidade. Introduza compensações de capacidade desde o início da matriz. O início é arredondado para baixo e o fim é arredondado para setores inteiros. As seleções de capacidade são guardadas como setores.
 :end
 
 :parity_tuning_plus_allops_plug:

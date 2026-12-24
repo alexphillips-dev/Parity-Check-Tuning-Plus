@@ -140,6 +140,8 @@ Email settings saved=Sähköpostiasetukset tallennettu.
 End date=Päättymispäivämäärä
 End date must be on or after the start date=Päättymispäivän on oltava sama kuin aloituspäivä tai sen jälkeen.
 End point for check=Tarkistuksen päätepiste
+Endpoint watch=Endpoint kello
+Enter a decimal capacity within the array using a decimal point=Syötä desimaaliluku taulukon sisällä desimaalipilkun avulla.
 Error=Virhe
 Error in custom entry=Virhe mukautetussa merkinnässä
 Errors=Virheet
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Virheistä ilm
 Estimated active time=Arvioitu aktiivisuusaika
 Estimated active time left=Arvioitu aktiivinen aika jäljellä
 Estimated finish if uninterrupted=Arvioitu viimeistely keskeytyksettä
+Estimated time to stop=Arvioitu pysähtymisaika
 Estimated windows left=Arvioidut ikkunat jäljellä
 Export all as CSV=Vie kaikki CSV-muodossa
 Export matches as CSV=Vie osumat CSV-muodossa
 Export record as JSON=Vie tietue JSON-muodossa
 Failed=Epäonnistui
+Fallback monitor=Varamonitori
 Fewer than three comparable checks=Alle kolme vertailukelpoista tarkastusta
 Filters=Suodattimet
 Finish estimates=Viimeistele arviot
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Täydelliset tarkistu
 High disk temperatures can shutdown server=Korkea levylämpötila voi sammuttaa palvelimen
 Historical speed=Historiallinen nopeus
 History=Historia
+How this estimate was calculated=Kuinka tämä arvio laskettiin
 Inactive time=Ei-aktiivinen aika
 Incompatible options=Yhteensopimattomat vaihtoehdot
 Inconsisten state information - Restart requested but no progress file=Epäjohdonmukaiset tilatiedot - Uudelleenkäynnistystä pyydettiin, mutta ei edistymistiedostoa
@@ -193,7 +198,6 @@ Latest change=Viimeisin muutos
 Leave blank to keep the saved password=Jätä tyhjäksi säilyttääksesi tallennettu salasana
 Legacy=Vanha muoto
 Legacy records included=Mukana vanhat tietueet
-Less than a second=Alle sekunti
 Loading schedule preview=Ladataan aikataulun esikatselua
 Mail delivery is unavailable Check PHP and curl on the server=Sähköpostin lähetys ei ole käytettävissä. Tarkista palvelimen PHP ja curl.
 Malformed record=Väärin muotoiltu tietue
@@ -318,7 +322,9 @@ Plus operation types=Plus toimintatyypit
 Plus stop confirmed=Plus pysäkki vahvistettu
 Port=Portti
 Position=asema
+Possible overrun=Mahdollinen ylitys
 Prepare range=Valmistele alue
+Presets use your start point and turn corrections off Only ranges that fit are available=Esiasetukset käyttävät aloituspistettäsi ja poistavat korjaukset käytöstä. Vain sopivat sarjat ovat saatavilla.
 Preview email and PDF=Esikatsele sähköposti ja PDF
 Preview ready No email was sent=Esikatselu valmis. Sähköpostia ei lähetetty.
 Preview report=Esikatseluraportti
@@ -332,6 +338,7 @@ Previous comparable check=Edellinen vertailukelpoinen tarkastus
 Progress=Edistyminen
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Edistymisestä otetaan näytteitä ajoittain. Lyhyt tarkistus voi läpäistä tavoitteensa näytteiden välillä. Arvio käyttää vertailukelpoisia suoritettuja tarkistuksia eikä sisällä taukoja ja pysäytysviiveitä.
 Range=Alue
+Range from start point=Alue aloituspisteestä
 Raw entries=Raaka merkinnät
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Anna salasana uudelleen, jos palvelin, portti, suojaus tai käyttäjätunnus muuttuu. Jätä molemmat kirjautumiskentät tyhjiksi välitykselle ilman todennusta.
 Read Check=Lue Tarkista
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Liitteenä oleva PDF sisältää 
 The check may continue beyond the requested end before Plus can stop it=Tarkistus voi jatkua pyydetyn lopun jälkeen ennen kuin Plus voi pysäyttää sen.
 The end point must be larger than the start=Loppupisteen on oltava suurempi kuin aloituspiste
 The following are also available for testing purposes only=Seuraavat ovat myös saatavilla vain testaustarkoituksiin
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Mediaaninopeus käyttää valmiita täydellisiä tarkistuksia. Jokainen nopeus on tallennettu taulukon koko jaettuna aktiivisella ajalla.
 The operation failed Review the native status and Unraid system log=Operaatio epäonnistui. Tarkista alkuperäinen tila ja Unraid järjestelmäloki.
 The operation finished without reported errors=Toiminto päättyi ilman raportoituja virheitä.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Määrittämäsi arvo vaikuttaa epätavallisen suurelta, koska se ei ole absoluuttinen arvo, vaan on suhteellinen taajuusmuuttajien lämpötilavaroitustasolle määritettyyn arvoon.Unraidtasolla
@@ -471,10 +479,13 @@ Thermal pauses=Terminen taukoja
 This check writes parity corrections and may continue past the requested end=Tämä tarkistus kirjoittaa pariteettikorjauksia ja voi jatkua pyydetyn lopun jälkeen.
 This increment has paused The operation is incomplete=Nykyinen jakso on tauolla. Toiminto on vielä kesken.
 This might affect array integrity=Tämä saattaa vaikuttaa taulukon eheyteen
+This range is shorter than the fallback monitor interval Check the live monitoring status=Tämä alue on lyhyempi kuin varavalvontaväli. Tarkista live-seurannan tila.
+This range may finish between one-second observations The check may continue past your target=Tämä vaihteluväli voi päättyä yhden sekunnin havaintojen välillä. Tarkistaminen voi jatkua tavoitteesi ohi.
 This report is unavailable or changed Reload History and try again=Tämä raportti ei ole saatavilla tai sitä on muutettu. Lataa historia uudelleen ja yritä uudelleen.
 Thursday=Torstai
 Tidy shutdown file not present in %s event=Siisti sammutustiedosto ei sisällä%1$stapahtuma
 Time breakdown=Ajan jakautuminen
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Aioihin sisältyy mahdollinen näytteenottoviive. Ylimääräiset tiedot arvioidaan yhdelle aikavälille jäljellä olevan kapasiteetin rajoittamana. Alkuperäiset päivitykset ja pysäytysviiveet voivat kestää kauemmin.
 Trigger=Liipaisin
 Troubleshooting and help=Vianetsintä ja apua
 Tuesday=Tiistai
@@ -519,9 +530,7 @@ Zoom in=Lähennä
 Zoom out=Loitonna
 Zoomed sector range=Zoomattu sektorialue
 :parityProblemsPlus_check_plug:
-> **Check** pyytää osittaista tarkistusta kohdistetusta aloitussektorista määritetyn päätepisteen kautta. Aseta **Write Corrections** -asetukseksi **Kyllä** kirjoittaaksesi pariteettikorjauksia.
->
-> Plus varmistaa alkuperäisen alun ennen omistajuuden ottamista ja tarkistaa edistymisen osittaisen monitoroinnin välein. Vahvistettu tarkistus voi läpäistä pyydetyn lopun ennen kuin Plus voi pysäyttää sen.
+> Plus vahvistaa alkuperäisen alun ennen päätepisteen valvontaa. Aktiivisen tarkistuksen aikana väliaikainen tarkkailija etenee joka sekunti. Tavallinen osittainen monitori mahdollistaa palautuksen ja uudelleen yrittämisen. Operaatio voi jatkua tavoitteen yli.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Tutki valitun alueen raportoituja pariteettivirheitä. Kun olet korjannut syyn, 
 :end
 
 :parityProblemsPlus_start_plug:
-> Valitse ensimmäinen sektori tai prosenttiosuus. Todellinen alku pyöristetään alaspäin lähimpään kahdeksan sektorin kerrannaiseen.
+> Syötä aloitussektori, prosentti tai kapasiteetin siirtymä. Varsinainen aloitus pyöristyy alaspäin kahdeksan sektorin kerrannaiseksi.
 :end
 
 :parityProblemsPlus_type_plug:
-> Käytä sektoreita tarkalle lokin sijainnille tai prosenttiosuuksille taulukon murto-osalle. Yksiköiden vaihtaminen säilyttää kantaman.
+> Valitse sektorit, prosentit tai kapasiteettiyksiköt. Syötä kapasiteetin siirtymät taulukon alusta. Alku pyöristyy alaspäin ja loppu ylöspäin kokonaisiin sektoreihin. Kapasiteettivalinnat tallennetaan sektoreina.
 :end
 
 :parity_tuning_plus_allops_plug:

@@ -140,6 +140,8 @@ Email settings saved=Meiliseaded on salvestatud.
 End date=Lõppkuupäev
 End date must be on or after the start date=Lõppkuupäev peab olema alguskuupäeval või hilisem.
 End point for check=Kontrollimise lõpp-punkt
+Endpoint watch=Lõpp-punkti kell
+Enter a decimal capacity within the array using a decimal point=Sisestage massiivi kümnendkoha maht koma abil.
 Error=Viga
 Error in custom entry=Viga kohandatud sisestuses
 Errors=Vead
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Teatati vigade
 Estimated active time=Hinnanguline aktiivne aeg
 Estimated active time left=Hinnanguliselt on jäänud aktiivset aega
 Estimated finish if uninterrupted=Eeldatav viimistlus katkestusteta
+Estimated time to stop=Hinnanguline peatumisaeg
 Estimated windows left=Hinnanguliselt jäänud aknad
 Export all as CSV=Ekspordi kõik CSV-vormingus
 Export matches as CSV=Ekspordi vasted CSV-vormingus
 Export record as JSON=Ekspordi kirje JSON-ina
 Failed=Ebaõnnestunud
+Fallback monitor=Varumonitor
 Fewer than three comparable checks=Vähem kui kolm võrreldavat kontrolli
 Filters=Filtrid
 Finish estimates=Lõpeta hinnangud
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Täielikud kontrollid
 High disk temperatures can shutdown server=Kõrge kettatemperatuur võib serveri välja lülitada
 Historical speed=Ajalooline kiirus
 History=Ajalugu
+How this estimate was calculated=Kuidas see hinnang arvutati
 Inactive time=Mitteaktiivne aeg
 Incompatible options=Ühildumatud valikud
 Inconsisten state information - Restart requested but no progress file=Ebajärjekindel olekuteave – taotleti taaskäivitamist, kuid edenemisfaili pole
@@ -193,7 +198,6 @@ Latest change=Viimane muudatus
 Leave blank to keep the saved password=Salvestatud parooli säilitamiseks jätke tühjaks
 Legacy=Vana vorming
 Legacy records included=Kaasatud vanad kirjed
-Less than a second=Vähem kui sekund
 Loading schedule preview=Ajakava eelvaate laadimine
 Mail delivery is unavailable Check PHP and curl on the server=E-kirju ei saa saata. Kontrollige serveris PHP ja curl toimimist.
 Malformed record=Vigane rekord
@@ -318,7 +322,9 @@ Plus operation types=Pluss operatsioonitüübid
 Plus stop confirmed=Pluss peatus kinnitatud
 Port=Port
 Position=positsioon
+Possible overrun=Võimalik ületamine
 Prepare range=Valmistage vahemik ette
+Presets use your start point and turn corrections off Only ranges that fit are available=Eelseaded kasutavad teie alguspunkti ja lülitavad parandused välja. Saadaval on ainult sobivad vahemikud.
 Preview email and PDF=Meili ja PDF-i eelvaade
 Preview ready No email was sent=Eelvaade on valmis. Meili ei saadetud.
 Preview report=Aruande eelvaade
@@ -332,6 +338,7 @@ Previous comparable check=Eelmine võrreldav tšekk
 Progress=Edusammud
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=Progressi proove võetakse perioodiliselt. Lühike kontroll võib proovide vahel oma eesmärgi ületada. Prognoos kasutab võrreldavaid lõpetatud kontrolle ega välista pause ja peatumise viivitusi.
 Range=Vahemik
+Range from start point=Vahemik alguspunktist
 Raw entries=Toores kanded
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Kui server, port, turvalisus või kasutajanimi muutub, sisestage parool uuesti. Autentimiseta relee puhul jätke mõlemad sisselogimisväljad tühjaks.
 Read Check=Lugege Kontrolli
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Lisatud PDF sisaldab tehnilist ar
 The check may continue beyond the requested end before Plus can stop it=Kontrollimine võib jätkuda pärast nõutud lõppu, enne kui Plus saab selle peatada.
 The end point must be larger than the start=Lõpp-punkt peab olema alguspunktist suurem
 The following are also available for testing purposes only=Järgmised on saadaval ka ainult testimise eesmärgil
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Keskmine kiirus kasutab lõpetatud täielikke kontrolle. Iga kiirus on salvestatud massiivi suurus jagatud aktiivse ajaga.
 The operation failed Review the native status and Unraid system log=Operatsioon ebaõnnestus. Vaadake üle oma olek ja Unraid süsteemi logi.
 The operation finished without reported errors=Toiming lõppes teatatud vigadeta.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Teie määratud väärtus tundub ebatavaliselt suur, kuna see ei ole absoluutväärtus, vaid on suhteline väärtusega, mis on määratud draivi temperatuurihoiatuse tasemele tasemel Unraid
@@ -471,10 +479,13 @@ Thermal pauses=Termilised pausid
 This check writes parity corrections and may continue past the requested end=See kontroll kirjutab paarsusparandused ja võib jätkuda pärast nõutud lõppu.
 This increment has paused The operation is incomplete=Praegune etapp on peatatud. Toiming pole veel lõppenud.
 This might affect array integrity=See võib mõjutada massiivi terviklikkust
+This range is shorter than the fallback monitor interval Check the live monitoring status=See vahemik on lühem kui varumonitori intervall. Kontrollige reaalajas jälgimise olekut.
+This range may finish between one-second observations The check may continue past your target=See vahemik võib lõppeda ühesekundiliste vaatluste vahel. Kontroll võib jätkuda sihtmärgist mööda.
 This report is unavailable or changed Reload History and try again=See aruanne pole saadaval või seda on muudetud. Laadige ajalugu uuesti ja proovige uuesti.
 Thursday=neljapäeval
 Tidy shutdown file not present in %s event=Korralikku sulgemisfaili %1$s sündmusel pole
 Time breakdown=Aja jaotus
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Ajad sisaldavad võimalikku proovivõtu viivitust. Lisaandmed on hinnanguliselt ühe intervalli kohta, mida piirab järelejäänud võimsus. Omavärskendused ja peatamise viivitused võivad võtta kauem aega.
 Trigger=Päästik
 Troubleshooting and help=Tõrkeotsing ja abi
 Tuesday=teisipäeval
@@ -519,9 +530,7 @@ Zoom in=Suumi sisse
 Zoom out=Suumi välja
 Zoomed sector range=Suumitud sektorivahemik
 :parityProblemsPlus_check_plug:
-> **Check** taotleb osalist kontrolli joondatud algussektorist läbi määratud lõpp-punkti. Pariteediparanduste kirjutamiseks määrake suvandi **Kirjutusparandused** väärtuseks **Jah**.
->
-> Plus kontrollib algset algust enne omanikuks saamist ja kontrollib edenemist osalise jälgimise intervalli järel. Kinnitatud kontroll võib soovitud lõpu läbida enne, kui Plus saab selle peatada.
+> Plus kontrollib algset algust enne lõpp-punkti jälgimist. Aktiivse kontrolli ajal jälgib ajutine jälgija proovide edenemist iga sekundi järel. Tavaline osaline monitor pakub varu ja uuesti proovimist. Operatsioon võib jätkuda sihtmärgist kaugemale.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Uurige valitud vahemikus teatatud paarsusvigu. Pärast põhjuse kõrvaldamist k�
 :end
 
 :parityProblemsPlus_start_plug:
-> Valige esimene sektor või protsent. Tegelik algus ümardatakse allapoole lähima kaheksa sektori kordseni.
+> Sisestage algussektor, protsent või võimsuse nihe. Tegelik algus ümardub kaheksa sektori kordseks.
 :end
 
 :parityProblemsPlus_type_plug:
-> Kasutage sektoreid täpsete logi asukohtade või massiivi murdosa jaoks protsentide jaoks. Seadmete vahetamine säilitab ulatuse.
+> Valige sektorid, protsendid või mahuühikud. Sisestage võimsuse nihked massiivi algusest. Algus ümardub alla ja lõpp terveteks sektoriteks. Võimsuse valikud salvestatakse sektoritena.
 :end
 
 :parity_tuning_plus_allops_plug:

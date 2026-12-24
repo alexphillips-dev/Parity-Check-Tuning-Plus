@@ -140,6 +140,8 @@ Email settings saved=ইমেল সেটিংস সংরক্ষিত।
 End date=শেষ তারিখ
 End date must be on or after the start date=শেষ তারিখটি শুরুর তারিখে বা তার পরে হতে হবে।
 End point for check=চেকের জন্য শেষ পয়েন্ট
+Endpoint watch=এন্ডপয়েন্ট ঘড়ি
+Enter a decimal capacity within the array using a decimal point=একটি দশমিক বিন্দু ব্যবহার করে অ্যারের মধ্যে একটি দশমিক ক্ষমতা লিখুন।
 Error=ত্রুটি
 Error in custom entry=কাস্টম এন্ট্রিতে ত্রুটি
 Errors=ত্রুটি
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=ত্রু�
 Estimated active time=আনুমানিক সক্রিয় সময়
 Estimated active time left=আনুমানিক সক্রিয় সময় বাকি
 Estimated finish if uninterrupted=নিরবচ্ছিন্ন থাকলে আনুমানিক সমাপ্তি
+Estimated time to stop=থামার আনুমানিক সময়
 Estimated windows left=আনুমানিক জানালা বাকি আছে
 Export all as CSV=সমস্ত CSV হিসাবে রপ্তানি করুন৷
 Export matches as CSV=CSV হিসাবে মিলগুলি রপ্তানি করুন৷
 Export record as JSON=JSON হিসাবে রেকর্ড রপ্তানি করুন
 Failed=ব্যর্থ হয়েছে
+Fallback monitor=ফলব্যাক মনিটর
 Fewer than three comparable checks=তিনটি তুলনামূলক চেক কম
 Filters=ফিল্টার
 Finish estimates=অনুমান শেষ করুন
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=ম্যাচিং
 High disk temperatures can shutdown server=উচ্চ ডিস্ক তাপমাত্রা সার্ভার বন্ধ করতে পারে
 Historical speed=ঐতিহাসিক গতি
 History=ইতিহাস
+How this estimate was calculated=কিভাবে এই অনুমান গণনা করা হয়েছিল
 Inactive time=নিষ্ক্রিয় সময়
 Incompatible options=বেমানান বিকল্প
 Inconsisten state information - Restart requested but no progress file=অসামঞ্জস্যপূর্ণ রাজ্য তথ্য - পুনরায় চালু করার অনুরোধ করা হয়েছে কিন্তু কোনো অগ্রগতি ফাইল নেই
@@ -193,7 +198,6 @@ Latest change=সর্বশেষ পরিবর্তন
 Leave blank to keep the saved password=সংরক্ষিত পাসওয়ার্ড রাখতে ফাঁকা রাখুন
 Legacy=পুরোনো বিন্যাস
 Legacy records included=অন্তর্ভুক্ত পুরোনো রেকর্ড
-Less than a second=এক সেকেন্ডেরও কম
 Loading schedule preview=সময়সূচীর পূর্বরূপ লোড হচ্ছে
 Mail delivery is unavailable Check PHP and curl on the server=ইমেল পাঠানো যাচ্ছে না। সার্ভারে PHP ও curl পরীক্ষা করুন।
 Malformed record=বিকৃত রেকর্ড
@@ -318,7 +322,9 @@ Plus operation types=প্লাস অপারেশন প্রকার
 Plus stop confirmed=প্লাস স্টপ নিশ্চিত
 Port=বন্দর
 Position=অবস্থান
+Possible overrun=সম্ভাব্য overrun
 Prepare range=পরিসীমা প্রস্তুত করুন
+Presets use your start point and turn corrections off Only ranges that fit are available=প্রিসেট আপনার স্টার্ট পয়েন্ট ব্যবহার করে এবং সংশোধন বন্ধ করে দেয়। শুধুমাত্র মানানসই পরিসীমা উপলব্ধ.
 Preview email and PDF=পূর্বরূপ ইমেল এবং PDF
 Preview ready No email was sent=পূর্বরূপ প্রস্তুত. কোন ইমেইল পাঠানো হয়নি.
 Preview report=পূর্বরূপ প্রতিবেদন
@@ -332,6 +338,7 @@ Previous comparable check=পূর্ববর্তী তুলনীয় �
 Progress=অগ্রগতি
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=অগ্রগতি পর্যায়ক্রমে নমুনা করা হয়. একটি সংক্ষিপ্ত চেক নমুনার মধ্যে তার লক্ষ্য পাস করতে পারেন. অনুমান তুলনামূলক সম্পন্ন চেক ব্যবহার করে এবং বিরতি এবং বিলম্ব বন্ধ করে।
 Range=পরিসর
+Range from start point=শুরু বিন্দু থেকে পরিসীমা
 Raw entries=কাঁচা এন্ট্রি
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=সার্ভার, পোর্ট, নিরাপত্তা বা ব্যবহারকারীর নাম পরিবর্তন হলে পাসওয়ার্ডটি পুনরায় লিখুন। প্রমাণীকরণ ছাড়া একটি রিলে জন্য উভয় লগইন ক্ষেত্র খালি ছেড়ে দিন।
 Read Check=চেক পড়ুন
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=সংযুক্ত পিড�
 The check may continue beyond the requested end before Plus can stop it=প্লাস এটি বন্ধ করার আগে চেক অনুরোধ করা শেষের বাইরে চলতে পারে।
 The end point must be larger than the start=শেষ বিন্দু শুরু থেকে বড় হতে হবে
 The following are also available for testing purposes only=নিম্নলিখিত শুধুমাত্র পরীক্ষার উদ্দেশ্যে উপলব্ধ
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=মাঝারি গতি সম্পূর্ণ সম্পূর্ণ চেক ব্যবহার করে। প্রতিটি গতি সক্রিয় সময়ের দ্বারা বিভক্ত রেকর্ড করা অ্যারের আকার।
 The operation failed Review the native status and Unraid system log=অপারেশন ব্যর্থ হয়েছে। দেশীয় অবস্থা পর্যালোচনা করুন এবং Unraid সিস্টেম লগ।
 The operation finished without reported errors=রিপোর্ট করা ত্রুটি ছাড়াই অপারেশন শেষ হয়েছে।
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=আপনি যে মানটি নির্দিষ্ট করেছেন তা অস্বাভাবিকভাবে বড় বলে মনে হচ্ছে কারণ এটি একটি পরম মান নয় তবে Unraid স্তরে ড্রাইভের তাপমাত্রা সতর্কতা স্তরের জন্য নির্দিষ্ট মানের সাথে আপেক্ষিক
@@ -471,10 +479,13 @@ Thermal pauses=তাপীয় বিরতি
 This check writes parity corrections and may continue past the requested end=এই চেকটি সমতা সংশোধন করে এবং অনুরোধ করা শেষের পরে চলতে পারে।
 This increment has paused The operation is incomplete=বর্তমান ধাপ সাময়িকভাবে থেমেছে। কাজটি এখনও শেষ হয়নি।
 This might affect array integrity=এটি অ্যারের অখণ্ডতাকে প্রভাবিত করতে পারে
+This range is shorter than the fallback monitor interval Check the live monitoring status=এই পরিসীমা ফলব্যাক মনিটরের ব্যবধানের চেয়ে ছোট। লাইভ মনিটরিং অবস্থা চেক করুন.
+This range may finish between one-second observations The check may continue past your target=এই পরিসীমা এক-সেকেন্ডের পর্যবেক্ষণের মধ্যে শেষ হতে পারে। চেক আপনার লক্ষ্য অতিক্রম চালিয়ে যেতে পারে.
 This report is unavailable or changed Reload History and try again=এই রিপোর্ট অনুপলব্ধ বা পরিবর্তিত. ইতিহাস পুনরায় লোড করুন এবং আবার চেষ্টা করুন।
 Thursday=বৃহস্পতিবার
 Tidy shutdown file not present in %s event=পরিপাটি শাটডাউন ফাইল %1$s ইভেন্টে উপস্থিত নেই৷
 Time breakdown=সময়ের বিভাজন
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=সময়ের মধ্যে একটি সম্ভাব্য নমুনা বিলম্ব অন্তর্ভুক্ত। একটি ব্যবধানের জন্য অতিরিক্ত ডেটা অনুমান করা হয়, অবশিষ্ট ক্ষমতা দ্বারা সীমিত। নেটিভ আপডেট এবং স্টপ বিলম্ব বেশি সময় নিতে পারে।
 Trigger=ট্রিগার
 Troubleshooting and help=সমস্যা সমাধান এবং সাহায্য
 Tuesday=মঙ্গলবার
@@ -519,9 +530,7 @@ Zoom in=জুম ইন করুন
 Zoom out=জুম আউট করুন
 Zoomed sector range=জুম করা সেক্টর পরিসীমা
 :parityProblemsPlus_check_plug:
-> **চেক** নির্দিষ্ট এন্ডপয়েন্টের মাধ্যমে সারিবদ্ধ স্টার্ট সেক্টর থেকে একটি আংশিক চেকের অনুরোধ করে। সমতা সংশোধন লিখতে **সংশোধন লিখুন** কে **হ্যাঁ** সেট করুন।
->
-> প্লাস মালিকানা নেওয়ার আগে নেটিভ স্টার্ট যাচাই করে এবং আংশিক মনিটর ব্যবধানে অগ্রগতি পরীক্ষা করে। প্লাস এটি বন্ধ করার আগে একটি নিশ্চিত চেক অনুরোধ করা শেষ পাস করতে পারে।
+> প্লাস এন্ডপয়েন্ট পর্যবেক্ষণ করার আগে নেটিভ স্টার্ট যাচাই করে। একটি সক্রিয় চেক চলাকালীন একটি অস্থায়ী পর্যবেক্ষক নমুনা প্রতি সেকেন্ডে অগ্রগতি. নিয়মিত আংশিক মনিটর ফলব্যাক এবং পুনরায় চেষ্টা প্রদান করে। লক্ষ্যমাত্রা ছাড়িয়ে অভিযান অব্যাহত থাকতে পারে।
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Zoomed sector range=জুম করা সেক্টর পরিসীমা
 :end
 
 :parityProblemsPlus_start_plug:
-> প্রথম সেক্টর বা শতাংশ নির্বাচন করুন। প্রকৃত সূচনা আটটি সেক্টরের নিকটতম মাল্টিপল ডাউন করা হয়।
+> একটি প্রারম্ভিক সেক্টর, শতাংশ বা ক্ষমতা অফসেট লিখুন। প্রকৃত সূচনা আটটি সেক্টরের একাধিক বৃত্তাকারে নেমে আসে।
 :end
 
 :parityProblemsPlus_type_plug:
-> অ্যারের একটি ভগ্নাংশের জন্য সুনির্দিষ্ট লগ অবস্থান বা শতাংশের জন্য সেক্টর ব্যবহার করুন। স্যুইচিং ইউনিট পরিসীমা সংরক্ষণ করে।
+> সেক্টর, শতাংশ বা ক্ষমতা ইউনিট নির্বাচন করুন. অ্যারের শুরু থেকে ক্ষমতা অফসেট লিখুন। শুরুর বৃত্তাকার নিচে এবং শেষ রাউন্ড পুরো সেক্টর পর্যন্ত. ক্ষমতা নির্বাচন সেক্টর হিসাবে সংরক্ষণ করা হয়.
 :end
 
 :parity_tuning_plus_allops_plug:

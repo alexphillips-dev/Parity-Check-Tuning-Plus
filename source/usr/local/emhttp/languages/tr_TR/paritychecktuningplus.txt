@@ -140,6 +140,8 @@ Email settings saved=E-posta ayarları kaydedildi.
 End date=Bitiş tarihi
 End date must be on or after the start date=Bitiş tarihi başlangıç tarihiyle aynı veya ondan sonra olmalıdır.
 End point for check=Kontrol için son nokta
+Endpoint watch=Uç nokta izleme
+Enter a decimal capacity within the array using a decimal point=Ondalık nokta kullanarak diziye bir ondalık sayı kapasitesi girin.
 Error=Hata
 Error in custom entry=Özel girişte hata
 Errors=Hatalar
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=Hatalar bildir
 Estimated active time=Tahmini aktif süre
 Estimated active time left=Kalan tahmini aktif süre
 Estimated finish if uninterrupted=Kesintisiz olması durumunda tahmini bitiş
+Estimated time to stop=Tahmini durma süresi
 Estimated windows left=Kalan tahmini pencere sayısı
 Export all as CSV=Tümünü CSV olarak dışa aktar
 Export matches as CSV=Eşleşmeleri CSV olarak dışa aktar
 Export record as JSON=Kaydı JSON olarak dışa aktar
 Failed=Başarısız
+Fallback monitor=Geri dönüş monitörü
 Fewer than three comparable checks=Üçten az karşılaştırılabilir kontrol
 Filters=Filtreler
 Finish estimates=Tahminleri bitir
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=Eşleşen boyut, düz
 High disk temperatures can shutdown server=Yüksek disk sıcaklıkları sunucuyu kapatabilir
 Historical speed=Tarihsel hız
 History=Tarih
+How this estimate was calculated=Bu tahmin nasıl hesaplandı?
 Inactive time=Etkin olmayan süre
 Incompatible options=Uyumsuz seçenekler
 Inconsisten state information - Restart requested but no progress file=Tutarsız durum bilgileri - Yeniden başlatma istendi ancak ilerleme dosyası yok
@@ -193,7 +198,6 @@ Latest change=Son değişiklik
 Leave blank to keep the saved password=Kaydedilen şifreyi korumak için boş bırakın
 Legacy=Eski biçim
 Legacy records included=Eski kayıtlar dahil
-Less than a second=Bir saniyeden az
 Loading schedule preview=Program önizlemesi yükleniyor
 Mail delivery is unavailable Check PHP and curl on the server=E-posta gönderilemiyor. Sunucudaki PHP ve curl yapılandırmasını kontrol edin.
 Malformed record=Hatalı biçimlendirilmiş kayıt
@@ -318,7 +322,9 @@ Plus operation types=Artı işlem türleri
 Plus stop confirmed=Artı durdurma onaylandı
 Port=Liman
 Position=Pozisyon
+Possible overrun=Olası taşma
 Prepare range=Aralığı hazırla
+Presets use your start point and turn corrections off Only ranges that fit are available=Ön ayarlar başlangıç noktanızı kullanır ve düzeltmeleri kapatır. Yalnızca uygun aralıklar mevcuttur.
 Preview email and PDF=E-postayı ve PDF'yi önizleyin
 Preview ready No email was sent=Önizleme hazır. Hiçbir e-posta gönderilmedi.
 Preview report=Raporu önizleyin
@@ -332,6 +338,7 @@ Previous comparable check=Önceki karşılaştırılabilir kontrol
 Progress=İlerleme
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=İlerleme periyodik olarak örneklenir. Kısa bir kontrol, numuneler arasında hedefini geçebilir. Tahmin, karşılaştırılabilir tamamlanmış kontrolleri kullanır ve duraklamaları ve durma gecikmelerini hariç tutar.
 Range=Aralık
+Range from start point=Başlangıç noktasından itibaren aralık
 Raw entries=Ham girişler
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=Sunucu, port, güvenlik veya kullanıcı adı değişirse şifreyi tekrar girin. Kimlik doğrulaması olmayan bir geçiş için her iki oturum açma alanını da boş bırakın.
 Read Check=Kontrol Oku
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=Ekteki PDF teknik raporu içermek
 The check may continue beyond the requested end before Plus can stop it=Plus durdurmadan önce kontrol istenen son noktadan sonra da devam edebilir.
 The end point must be larger than the start=Bitiş noktası başlangıçtan daha büyük olmalıdır
 The following are also available for testing purposes only=Aşağıdakiler yalnızca test amaçlı olarak da mevcuttur
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=Ortalama hız, tamamlanmış tam kontrolleri kullanır. Her hız, kaydedilen dizi boyutunun aktif süreye bölünmesiyle elde edilir.
 The operation failed Review the native status and Unraid system log=İşlem başarısız oldu. Yerel durumu inceleyin ve Unraid sistem günlüğü.
 The operation finished without reported errors=İşlem, rapor edilen hatalar olmadan tamamlandı.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=Belirttiğiniz değer, mutlak bir değer olmayıp, sürücünün Sıcaklık Uyarı düzeyi için belirtilen değere göre olduğundan alışılmadık derecede büyük görünüyor. Unraid seviye
@@ -471,10 +479,13 @@ Thermal pauses=Termal duraklamalar
 This check writes parity corrections and may continue past the requested end=Bu kontrol eşlik düzeltmelerini yazar ve istenen sondan sonra da devam edebilir.
 This increment has paused The operation is incomplete=Geçerli bölüm duraklatıldı. İşlem henüz tamamlanmadı.
 This might affect array integrity=Bu, dizi bütünlüğünü etkileyebilir
+This range is shorter than the fallback monitor interval Check the live monitoring status=Bu aralık, geri dönüş izleme aralığından daha kısadır. Canlı izleme durumunu kontrol edin.
+This range may finish between one-second observations The check may continue past your target=Bu aralık bir saniyelik gözlemler arasında sona erebilir. Kontrol hedefinizin ötesine geçerek devam edebilir.
 This report is unavailable or changed Reload History and try again=Bu rapor mevcut değil veya değiştirilmiş. Geçmişi yeniden yükleyin ve tekrar deneyin.
 Thursday=perşembe
 Tidy shutdown file not present in %s event=Düzenli kapatma dosyası mevcut değil %1$s olay
 Time breakdown=Zaman dökümü
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=Süreler olası bir örnekleme gecikmesini içerir. Ekstra veriler, kalan kapasiteyle sınırlı olacak şekilde bir aralık için tahmin edilir. Yerel güncellemeler ve durdurma gecikmeleri daha uzun sürebilir.
 Trigger=Tetikleyici
 Troubleshooting and help=Sorun giderme ve yardım
 Tuesday=Salı
@@ -519,9 +530,7 @@ Zoom in=Yakınlaştır
 Zoom out=Uzaklaştır
 Zoomed sector range=Yakınlaştırılmış sektör aralığı
 :parityProblemsPlus_check_plug:
-> **Kontrol**, hizalanmış başlangıç sektöründen belirtilen uç noktaya kadar kısmi bir kontrol ister. Eşlik düzeltmelerini yazmak için **Yazma Düzeltmeleri**'ni **Evet** olarak ayarlayın.
->
-> Plus, sahipliği almadan önce yerel başlangıcı doğrular ve Kısmi izleme aralığında ilerlemeyi kontrol eder. Onaylanmış bir kontrol, Plus'ın durdurmasından önce istenen son aşamaya geçebilir.
+> Plus, uç noktayı izlemeden önce yerel başlangıcı doğrular. Aktif bir kontrol sırasında, geçici bir izleyici her saniye ilerlemeyi örnekler. Normal Kısmi monitör, geri dönüş ve yeniden deneme sağlar. Operasyon hedefin ötesinde devam edebilir.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Seçilen bir aralıkta bildirilen eşlik hatalarını araştırın. Nedeni belir
 :end
 
 :parityProblemsPlus_start_plug:
-> İlk sektörü veya yüzdeyi seçin. Gerçek başlangıç ​​sekiz sektörün en yakın katına yuvarlanır.
+> Bir başlangıç sektörü, yüzdesi veya kapasite farkı girin. Gerçek başlangıç ​​sekiz sektörün katlarına yuvarlanır.
 :end
 
 :parityProblemsPlus_type_plug:
-> Dizinin bir kısmına ilişkin kesin günlük konumları veya yüzdeler için sektörleri kullanın. Anahtarlama üniteleri menzili korur.
+> Sektörleri, yüzdeleri veya kapasite birimlerini seçin. Dizinin başından itibaren kapasite farklarını girin. Başlangıç ​​aşağı yuvarlanır ve bitiş tüm sektörlere yuvarlanır. Kapasite seçimleri sektörler halinde kaydedilir.
 :end
 
 :parity_tuning_plus_allops_plug:

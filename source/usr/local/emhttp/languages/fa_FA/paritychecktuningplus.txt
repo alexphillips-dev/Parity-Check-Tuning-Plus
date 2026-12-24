@@ -140,6 +140,8 @@ Email settings saved=تنظیمات ایمیل ذخیره شد.
 End date=تاریخ پایان
 End date must be on or after the start date=تاریخ پایان باید در تاریخ شروع یا بعد از آن باشد.
 End point for check=نقطه پایان برای بررسی
+Endpoint watch=ساعت پایانی
+Enter a decimal capacity within the array using a decimal point=با استفاده از نقطه اعشار، ظرفیت اعشاری را در آرایه وارد کنید.
 Error=خطا
 Error in custom entry=خطا در ورود سفارشی
 Errors=خطاها
@@ -147,11 +149,13 @@ Errors were reported Review disk health and the operation history=خطاها گ�
 Estimated active time=زمان فعال تخمینی
 Estimated active time left=زمان تخمینی باقی مانده فعال
 Estimated finish if uninterrupted=پایان تخمینی در صورت عدم وقفه
+Estimated time to stop=زمان تخمینی برای توقف
 Estimated windows left=پنجره های تخمینی باقی مانده است
 Export all as CSV=همه را به صورت CSV صادر کنید
 Export matches as CSV=موارد منطبق را به عنوان CSV صادر کنید
 Export record as JSON=صادرات رکورد به عنوان JSON
 Failed=شکست خورد
+Fallback monitor=مانیتور بازگشتی
 Fewer than three comparable checks=کمتر از سه چک قابل مقایسه
 Filters=فیلترها
 Finish estimates=تخمین ها را تمام کنید
@@ -165,6 +169,7 @@ Full checks with matching size, layout and correction mode=بررسی کامل �
 High disk temperatures can shutdown server=دمای بالای دیسک می تواند سرور را خاموش کند
 Historical speed=سرعت تاریخی
 History=تاریخچه
+How this estimate was calculated=این برآورد چگونه محاسبه شد
 Inactive time=زمان غیر فعال
 Incompatible options=گزینه های ناسازگار
 Inconsisten state information - Restart requested but no progress file=اطلاعات وضعیت ناسازگار - راه اندازی مجدد درخواست شده است اما فایل پیشرفت وجود ندارد
@@ -193,7 +198,6 @@ Latest change=آخرین تغییر
 Leave blank to keep the saved password=برای حفظ رمز عبور ذخیره شده خالی بگذارید
 Legacy=قالب قدیمی
 Legacy records included=سوابق قدیمی موجود
-Less than a second=کمتر از یک ثانیه
 Loading schedule preview=در حال بارگیری پیش نمایش برنامه
 Mail delivery is unavailable Check PHP and curl on the server=ارسال ایمیل ممکن نیست. PHP و curl را روی سرور بررسی کنید.
 Malformed record=رکورد نادرست
@@ -318,7 +322,9 @@ Plus operation types=انواع عملیات پلاس
 Plus stop confirmed=توقف پلاس تایید شد
 Port=بندر
 Position=موقعیت
+Possible overrun=تجاوز احتمالی
 Prepare range=محدوده را آماده کنید
+Presets use your start point and turn corrections off Only ranges that fit are available=تنظیمات از پیش تعیین شده از نقطه شروع شما استفاده می کنند و اصلاحات را خاموش می کنند. فقط محدوده های مناسب موجود است.
 Preview email and PDF=پیش نمایش ایمیل و PDF
 Preview ready No email was sent=پیش نمایش آماده است. ایمیلی ارسال نشد.
 Preview report=پیش نمایش گزارش
@@ -332,6 +338,7 @@ Previous comparable check=چک قابل مقایسه قبلی
 Progress=پیشرفت
 Progress is sampled periodically A short check can pass its target between samples The estimate uses comparable completed checks and excludes pauses and stopping delays=پیشرفت به صورت دوره ای نمونه برداری می شود. یک چک کوتاه می تواند هدف خود را بین نمونه ها عبور دهد. برآورد از بررسی‌های تکمیل‌شده مشابه استفاده می‌کند و مکث‌ها و تأخیرهای توقف را حذف نمی‌کند.
 Range=محدوده
+Range from start point=محدوده از نقطه شروع
 Raw entries=ورودی های خام
 Re-enter the password if the server, port, security or username changes Leave both login fields empty for a relay without authentication=در صورت تغییر سرور، پورت، امنیت یا نام کاربری رمز عبور را دوباره وارد کنید. هر دو فیلد ورود را برای یک رله بدون احراز هویت خالی بگذارید.
 Read Check=چک را بخوانید
@@ -464,6 +471,7 @@ The attached PDF contains the technical report=فایل پی دی اف پیوس�
 The check may continue beyond the requested end before Plus can stop it=قبل از اینکه پلاس بتواند آن را متوقف کند، بررسی ممکن است فراتر از پایان درخواستی ادامه یابد.
 The end point must be larger than the start=نقطه پایان باید بزرگتر از نقطه شروع باشد
 The following are also available for testing purposes only=موارد زیر نیز فقط برای اهداف آزمایشی در دسترس هستند
+The median speed uses completed full checks Each speed is the recorded array size divided by active time=سرعت متوسط از بررسی‌های کامل شده استفاده می‌کند. هر سرعت اندازه آرایه ثبت شده تقسیم بر زمان فعال است.
 The operation failed Review the native status and Unraid system log=عملیات شکست خورد. بررسی وضعیت بومی و Unraid گزارش سیستم
 The operation finished without reported errors=عملیات بدون گزارش خطا به پایان رسید.
 The value you have specified seems unusually large as it is not an absolute value but is relative to the value specified for the drives Temperature Warning level at the Unraid level=مقداری که مشخص کرده‌اید به‌طور غیرعادی بزرگ به نظر می‌رسد، زیرا یک مقدار مطلق نیست، اما نسبت به مقدار مشخص‌شده برای سطح هشدار دما درایوها درUnraidسطح
@@ -471,10 +479,13 @@ Thermal pauses=مکث های حرارتی
 This check writes parity corrections and may continue past the requested end=این چک اصلاحات برابری را می نویسد و ممکن است پس از پایان درخواستی ادامه یابد.
 This increment has paused The operation is incomplete=مرحلهٔ فعلی موقتاً متوقف شده است. عملیات هنوز به پایان نرسیده است.
 This might affect array integrity=این ممکن است بر یکپارچگی آرایه تأثیر بگذارد
+This range is shorter than the fallback monitor interval Check the live monitoring status=این محدوده کوتاهتر از فاصله زمانی مانیتور برگشتی است. وضعیت نظارت زنده را بررسی کنید.
+This range may finish between one-second observations The check may continue past your target=این محدوده ممکن است بین مشاهدات یک ثانیه ای تمام شود. بررسی ممکن است از هدف شما گذشته باشد.
 This report is unavailable or changed Reload History and try again=این گزارش در دسترس نیست یا تغییر کرده است. تاریخچه را دوباره بارگیری کنید و دوباره امتحان کنید.
 Thursday=پنج شنبه
 Tidy shutdown file not present in %s event=فایل خاموش کردن مرتب وجود ندارد%1$sرویداد
 Time breakdown=تقسیم‌بندی زمان
+Times include a possible sampling delay Extra data is estimated for one interval, limited by remaining capacity Native updates and stop delays can take longer=زمان ها شامل تاخیر نمونه گیری احتمالی است. داده های اضافی برای یک بازه زمانی تخمین زده می شود که با ظرفیت باقی مانده محدود می شود. به‌روزرسانی‌های داخلی و تأخیرهای توقف ممکن است بیشتر طول بکشد.
 Trigger=ماشه
 Troubleshooting and help=عیب یابی و کمک
 Tuesday=سه شنبه
@@ -519,9 +530,7 @@ Zoom in=بزرگ‌نمایی
 Zoom out=کوچک‌نمایی
 Zoomed sector range=محدوده بخش بزرگنمایی شده
 :parityProblemsPlus_check_plug:
-> **Check** یک بررسی جزئی از بخش شروع تراز شده از طریق نقطه پایانی مشخص شده درخواست می کند. برای نوشتن اصلاحات برابری **Write Corrections** را روی **Yes** قرار دهید.
->
-> بعلاوه قبل از تصاحب مالکیت، شروع بومی را تأیید می کند و پیشرفت را در بازه زمانی مانیتور جزئی بررسی می کند. قبل از اینکه پلاس بتواند آن را متوقف کند، یک چک تأیید شده ممکن است از پایان درخواستی عبور کند.
+> Plus قبل از نظارت بر نقطه پایانی شروع بومی را تأیید می کند. در طول یک بررسی فعال، یک ناظر موقت در هر ثانیه پیشرفت را نشان می دهد. مانیتور جزئی معمولی امکان بازگشت مجدد و امتحان مجدد را فراهم می کند. ممکن است عملیات فراتر از هدف ادامه یابد.
 :end
 
 :parityProblemsPlus_correct_plug:
@@ -542,11 +551,11 @@ Zoomed sector range=محدوده بخش بزرگنمایی شده
 :end
 
 :parityProblemsPlus_start_plug:
-> اولین بخش یا درصد را انتخاب کنید. شروع واقعی به نزدیکترین مضرب هشت بخش به پایین گرد می شود.
+> بخش شروع، درصد یا ظرفیت جبران را وارد کنید. شروع واقعی به مضربی از هشت بخش کاهش می یابد.
 :end
 
 :parityProblemsPlus_type_plug:
-> از بخش ها برای مکان های ثبت دقیق یا درصد برای کسری از آرایه استفاده کنید. سوئیچینگ واحدها محدوده را حفظ می کند.
+> بخش ها، درصدها یا واحدهای ظرفیت را انتخاب کنید. جابجایی ظرفیت را از ابتدای آرایه وارد کنید. شروع به پایین و پایان به کل بخش ها می رسد. ظرفیت انتخابی به عنوان بخش ذخیره می شود.
 :end
 
 :parity_tuning_plus_allops_plug:

@@ -1,6 +1,6 @@
 # Architecture
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.15**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.16**
 
 ## Runtime responsibilities
 
@@ -12,7 +12,7 @@
 | `parity.check.tuning.plus.notify.php` | Narrow native notification guard with pass-through. |
 | `parity.check.tuning.plus.temperature.php` | Shared native-compatible temperature inheritance and critical classification. |
 | `parity.check.tuning.plus.background.php` | PID detection and coordinated background pause ownership. |
-| `parity.check.tuning.plus.assistant.php` | Serialized Assistant starts and endpoint monitoring against observed native state. |
+| `parity.check.tuning.plus.assistant.php` | Serialized Assistant starts, a temporary one-second endpoint watcher and fallback monitoring against observed native state. |
 | `range.php`, `assistant.view.php`, `assistant.status.php` (plugin suffixes) | Unit conversion, check preview, confirmation and read-only polling. |
 | `assistant.syslog.php`, `entries.php`, `assistant.log.php` (plugin suffixes) | Bounded log scans, filtering and range preparation. |
 | `assistant.history.php`, `assistant.history.view.php`, `assistant.export.php`, `assistant.report.php` (plugin suffixes) | Bounded history, comparisons, protected actions, PDF and optional SMTP reports. |
@@ -61,6 +61,8 @@ The Bash wrapper preserves argument quoting and returns native write failures. A
 Six dispatchers remain: `starting`, `array_started`, `started`, `stopping_array`, `stopping`, and `stopped`. They handle unclean-start observations, restart attempts, saved operation state, stop markers, and completion reconciliation. The installer removes nine old dispatchers whose handlers only returned without an operational action; those events no longer start a PHP process for diagnostic observation alone. See [installation hooks](Installation-Hooks-and-Removal) for the exact retired list.
 
 ## Kernel state and units
+
+The Assistant starts a temporary watcher only with the Plus command hook in place and a captured driver start. It takes an exclusive runtime lock, waits up to 30 seconds for an initial position and checks progress about once a second. Before a stop it rechecks the operation identity, bounds and native state under the partial lock. The native wrapper verifies driver state again before writing. Each watcher runs for at most 24 hours of polling. Cron continues to handle fallback, retries and recovery.
 
 The runtime observes `/var/local/emhttp/var.ini`. `mdResyncPos` and `mdResyncSize` use 1 KiB units; multiplying by two produces the 512-byte sector units used for partial/restart command offsets. Requested start offsets align down to a multiple of eight sectors. A started array with a positive position is active; an active operation with `mdResync` zero is paused. Positive `mdResync` indicates that the operation is running; it must not be interpreted as a Boolean-only protocol field.
 
