@@ -130,7 +130,7 @@ class AssistantPage(unittest.TestCase):
             a.host.write(config, '[display]\ntheme="'+theme+'"\n')
             html = a.render('Parity.check.tuning.plus.problems.page')
             expected = theme if theme != 'unknown' else 'white'
-            self.assertEqual(html.count(' data-pa-theme="'+expected+'"'),4)
+            self.assertEqual(html.count(' data-pa-theme="'+expected+'"'),5)
 
     def test_log_endpoint_bounds_and_empty_state(self):
         a = self.a
@@ -153,7 +153,8 @@ class AssistantPage(unittest.TestCase):
         a = self.a
         a.native_state(mdState='STARTED')
         a.host.simulate_kernel()
-        a.configure({'parityProblemPlusStartSector':'80','parityProblemPlusEndSector':'400'})
+        a.configure({'parityProblemPlusStartSector':'83','parityProblemPlusEndSector':'400'})
+        a.host.write(a.root/'var/log/syslog', 'Nov 3 kernel: md: recovery thread: P incorrect, sector=101 private-data\n')
         path = a.host.plugin/'parity.check.tuning.plus.assistant.status.php'
         path.write_text(path.read_text().replace('__DIR__', json.dumps(str(path.parent))))
         def read(expected):
@@ -169,6 +170,13 @@ class AssistantPage(unittest.TestCase):
         a.native_state(mdResyncPos=90,sbSyncErrs=6)
         self.assertEqual(read('running')['position'],180)
         self.assertEqual(read('running')['errors'],6)
+        self.assertEqual(read('running')['requested'],83)
+        self.assertEqual(read('running')['sectors'],[101])
+        self.assertNotIn('private-data',json.dumps(read('running')))
+        a.marker('partial').write_text(json.dumps(dict(json.loads(before),requestedStart=88,sectors=['bad'])))
+        self.assertIsNone(read('running')['requested'])
+        self.assertEqual(read('running')['sectors'],[])
+        a.marker('partial').write_bytes(before)
         a.native_state(mdResync=0)
         self.assertEqual(read('paused')['end'],400)
         a.native_state(mdResync=1,mdResyncPos=200)

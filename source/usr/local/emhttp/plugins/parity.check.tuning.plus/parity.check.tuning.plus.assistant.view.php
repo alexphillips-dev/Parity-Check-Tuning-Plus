@@ -154,7 +154,12 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
   put('size',totalSectors > 0 && Number.isSafeInteger(totalSectors) ? bytes(totalSectors*512) : missing);
   const earlier = <?=json_encode(($pctLastAssistant['size'] ?? null) === $parityTuningPlusSize ?
     [$pctLastAssistant['startSector'], $pctLastAssistant['endSector']] : null)?>;
-  if (earlier && totalSectors>0) {
+  form.pctShowPrevious=earlier=>{
+    form.querySelector('.pa-prior')?.remove();
+    put('previous','');
+    form.pctPrevious=earlier;
+    form.pctMap?.redraw();
+    if (!earlier || totalSectors<=0) return;
     const marker = document.createElement('span');
     marker.className = 'pa-prior';
     marker.style.left = (100*earlier[0]/totalSectors)+'%';
@@ -162,7 +167,8 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     marker.title = <?=pctJ('Last Assistant result')?>+' · '+earlier.join(' – ');
     form.querySelector('.pa-bar').append(marker);
     form.querySelector('#pa-previous').textContent = '▰ '+marker.title;
-  }
+  };
+  form.pctShowPrevious(earlier);
   let sectors = [];
   const duration = seconds => [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
   function plot(range) {
@@ -170,16 +176,7 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     const pins = form.querySelector('#pa-pins');
     pins.replaceChildren();
     hits.hidden = !sectors.length || !range;
-    const zoom = form.querySelector('#pa-zoom');
-    zoom.hidden = !range || (range.end-range.aligned)*100 >= totalSectors;
-    if (range && !zoom.hidden) {
-      const pad = range.end-range.aligned;
-      const left = Math.max(0,range.aligned-pad), right = Math.min(totalSectors,range.end+pad);
-      put('left',left.toLocaleString());
-      put('right',right.toLocaleString());
-      zoom.querySelector('i').style.left = ((range.aligned-left)*100/(right-left))+'%';
-      zoom.querySelector('i').style.width = (pad*100/(right-left))+'%';
-    }
+    form.pctMap.preview(range);
     if (hits.hidden) return;
     let count = 0;
     for (const n of sectors) {
@@ -194,7 +191,7 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     sectors = [...new Set(event.detail)].filter(n=>Number.isSafeInteger(n) && n>=0 && n<totalSectors);
     plot(pctRangeValues(form));
   });
-  window.pctPrepareRange = (first,last) => {
+  window.pctPrepareRange = (first,last,focus=true) => {
     if (pending || !pctProblemReady || pctProblemActive || !Number.isSafeInteger(first) ||
         !Number.isSafeInteger(last) || first<0 || last<=first || last>totalSectors) return false;
     delete form.pctRangeState;
@@ -203,7 +200,7 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     form.parityProblemPlusEndSector.value = last;
     form.parityProblemPlusCorrect.value = '0';
     const valid = setProblemType(form);
-    form.parityProblemPlusStartSector.focus();
+    if (focus) form.parityProblemPlusStartSector.focus();
     return valid;
   };
   const presets = [...form.querySelectorAll('button[data-gib]')];
@@ -346,13 +343,16 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
   };
   let pending = false, approved = null, proposal = null;
 
-  function openDialog(panel, trigger) {
+  function openDialog(panel, trigger, dismiss) {
     const first = panel.querySelector('[data-close]');
     const contain = event => { if (!panel.contains(event.target)) first.focus(); };
+    let backdrop;
     const close = () => {
+      backdrop?.remove();
       document.removeEventListener('focusin', contain);
       if (typeof panel.close === 'function' && !panel.classList.contains('pct-legacy')) panel.close();
       else panel.removeAttribute('open');
+      if (dismiss) dismiss();
       trigger.focus({preventScroll:true});
     };
     panel.querySelector('[data-close]').onclick = close;
@@ -366,7 +366,10 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     };
     if (typeof panel.showModal === 'function') panel.showModal();
     else {
-      document.body.appendChild(panel);
+      backdrop=document.createElement('div');
+      backdrop.style.cssText='position:fixed;inset:0;z-index:99999;touch-action:none';
+      backdrop.setAttribute('aria-hidden','true');
+      document.body.append(backdrop,panel);
       panel.classList.add('pct-legacy');
       panel.setAttribute('open','');
       document.addEventListener('focusin', contain);
@@ -401,6 +404,7 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     put('stage', label);
     put('state',label);
     put('updated',<?=pctJ('Server time')?>+' · '+(state.checked || missing));
+    form.pctMap.live(state);
     form.querySelector('#pa-metrics').hidden = !d;
     if (!d) {previous = null;return;}
     put('watch',state.state === 'running' ? (d.fast ? <?=pctJ('Endpoint watch')?>+' · 1 s' :
@@ -466,7 +470,7 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
   window.addEventListener('pageshow',e=>{if (e.persisted) location.reload();});
 
   window.submitPartialCheck = function(form) {
-    if (pending || !checkStartEnd(form,true)) return false;
+    if (pending || document.querySelector('.pct-assist-dialog[open]') || !checkStartEnd(form,true)) return false;
     const request = pctRangeRequest(form);
     const range = pctRangeValues(form);
     if (!request || !range) return false;
@@ -494,7 +498,9 @@ html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="g
     pctProblemReady = false;
     notice.textContent = <?=pctJ('Awaiting operation confirmation')?>;
     setTimeout(()=>{
-      for (const control of form.querySelectorAll('select,input[type=text],#Apply')) control.disabled = true;
+      for (const control of form.querySelectorAll('select,input[type=text],#Apply')) {
+        if (!control.closest('#pm-map')) control.disabled = true;
+      }
       id = request.requestId;
       monitor();
     },0);

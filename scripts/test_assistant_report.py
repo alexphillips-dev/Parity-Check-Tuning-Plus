@@ -67,6 +67,29 @@ class AssistantReport(unittest.TestCase):
                     self.assertIn('Check the operation on Main', text)
                     self.assertIn('STOP UNCONFIRMED', pdf)
 
+    def test_static_map_observations_and_alert_exclusion(self):
+        text,html,pdf=self.render(self.row)
+        self.assertIn('Observed overrun  20 Sectors',text)
+        self.assertIn('Array sector map',html)
+        self.assertIn('Overrun: +20 sectors',pdf)
+        self.assertEqual(html.count('bgcolor="#00796b"'),24)
+        self.assertEqual(html.count('border-bottom:4px solid #792891'),2)
+        self.assertNotIn('<script',html)
+        _,html,pdf=self.render(dict(self.row,lastSector=835))
+        self.assertEqual(html.count('bgcolor="#00796b"'),1)
+        self.assertEqual(html.count('bgcolor="#4682bb"'),1)
+        self.assertEqual(html.count('bgcolor="#d3dfed"'),22)
+        self.assertIn('Overrun: +0 sectors',pdf)
+        _,html,pdf=self.render(dict(self.row,endSector=801,requestedStart=800,lastSector=801,sectors=[800,801]))
+        self.assertEqual(html.count('bgcolor='),1)
+        self.assertEqual(html.count('border-bottom:4px solid #792891'),1)
+        for change in [dict(lastSector=None),dict(lastSector=799),dict(lastSector=8001),
+                       dict(startSector=799),dict(endSector=799),dict(outcome='stopUnconfirmed'),
+                       dict(outcome='notStarted'),dict(outcome='interrupted'),dict(outcome='canceled')]:
+            _,html,pdf=self.render(dict(self.row,**change))
+            self.assertNotIn('Array sector map',html)
+            self.assertNotIn('Array sector map',pdf)
+
     def test_sector_boundaries_extremes_and_translation(self):
         row = dict(self.row, startSector=100000, requestedStart=100001, endSector=101000,
                    size=100000, lastSector=100500, sectors=[99999, 100000, 101000, 'unsafe'] +

@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.17**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.18**
 
 ## Email reports on dev
 
@@ -13,7 +13,7 @@ If another tab saves or removes the settings, reload this page to review the cur
 
 **On completion** sends the result after Plus saves a tracked operation to History, including cancellations and recorded failures. **At each increment pause** sends cumulative progress when Plus observes a running segment become paused, including manual pauses. **Both** enables both events. Resume, restart bookkeeping and partial Assistant checks do not trigger those full-operation reports. Native Unraid notifications remain independent and can arrive alongside these emails.
 
-Under **Report options**, the [Assistant](Parity-Assistant) has separate switches for completed runs, errors, interruptions or cancellations, rejected starts and unconfirmed automatic stops. Each defaults to off. **Attach Assistant PDF** controls only these messages. A completed run with errors sends a single report when either matching option is enabled. The full-operation schedule can remain **Off** while these alerts are enabled. Disable all five event switches to stop Assistant emails while keeping the SMTP configuration. Reports exclude raw syslog text.
+Under **Report options**, the [Assistant](Parity-Assistant) has separate switches for completed runs, errors, interruptions or cancellations, rejected starts and unconfirmed automatic stops. Each defaults to off. **Attach Assistant PDF** controls only these messages. A completed run with errors sends a single report when either matching option is enabled. The full-operation schedule can remain **Off** while these alerts are enabled. Disable all five event switches to stop Assistant emails while keeping the SMTP configuration. Reports exclude raw syslog text. Completed Assistant HTML and PDF reports can show an [array sector map](Parity-Assistant#review-a-result) based on the recorded position and up to 32 historical sector numbers.
 
 On dev, verified native pauses and resumes are recorded regardless of the parent process. When the first observation is already paused, a coherent native start and pause contribute to the final duration and error count. An increment email requires an observed running segment and a native finish time later than its start. A later confirmed pause takes precedence over the initial observation time when calculating runtime.
 

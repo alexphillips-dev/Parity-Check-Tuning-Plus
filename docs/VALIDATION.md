@@ -1,5 +1,13 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.18
+
+An isolated 10 TB fixture rendered 200 individual blocks for a 0 to 100 selection. Exactly 100 were selected. Zoom, fit, reset, last-sector jumps, previous and next P/Q entries, grouped mixed-status markers, alignment, history deletion and error clearing were exercised. Reverse drag, boundary handles, Shift with arrows and margin selection prepared non-correcting requests with the native command payload left empty. The native and legacy expanded dialogs blocked submission. A 320-pixel regression checks the width of blocks near the last sector. A separate touch-enabled Chromium run checked tap, start selection, expand, last-sector navigation and return without submission.
+
+Synthetic native status covered verified running, pause, overrun, end of device, malformed optional fields and ownership changes. The live map cleared on incompatible capacity. A local SMTP fixture captured the HTML and PDF maps with logged sectors 90 and 101 and a recorded 40-sector overrun. Reports without usable position evidence and non-completion alerts omitted the map. The longest 32-sector sample and previous result fit a single rendered A4 page. Two HTML fixtures fit at 320, 390 and 960 pixels.
+
+The regression suite passed 357 Linux tests, 228 browser cases and 975 layout checks. Additional native stylesheet tests covered 12 page renders and 48 dialog openings across the four themes. Catalog checks covered 42 locales of 639 messages and three aliases. Windows and Linux produced identical package bytes. These synthetic checks do not establish physical disk health, live Unraid timing, native-speaker translation quality or delivery to an external inbox.
+
 ## Development release 2026.12.23.17
 
 The simulated 10 TB array with three native checks at a median of 134.5 MB/s displayed **Under 1 second** and **0.381 ms** for the saved 100-sector range. The suggested 10 GiB preview showed 0.107% coverage, 1 minute 20 seconds of active work and 10.13 GiB of possible total work with one extra second. Without compatible history the saved former default offered a 10 GiB preview without estimated times. On a faster fixture with custom saved bounds the suggestion changed to 50 GiB. Starting at sector 83 preserved the requested start and showed alignment to 80. The action turned off corrections and left the native submission payload empty.

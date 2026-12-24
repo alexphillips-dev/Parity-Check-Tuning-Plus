@@ -55,6 +55,7 @@ class AssistantHistory(unittest.TestCase):
         if action == 'pdf' and expected == 200:
             self.assertTrue(response.stdout.startswith(b'%PDF-'))
             self.assertIn(b'%%EOF', response.stdout)
+            self.assertIn(b'Array sector map', response.stdout)
         else:
             self.assertEqual(json.loads(response.stdout), {'ok': expected == 200})
 

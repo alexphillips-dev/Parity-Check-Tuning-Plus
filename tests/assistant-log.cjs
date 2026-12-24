@@ -117,6 +117,26 @@ module.exports = async function inspectAssistantLog(page) {
     assert.deepEqual(await page.evaluate(()=>pctRangeValues(document.forms.parityProblemPlusPage)),
       {start:497952,aligned:497952,end:503048,correct:false});
     assert.equal(await page.locator('[name="#arg[2]"]').inputValue(),'');
+    await page.locator('#pa-technical summary').click();
+    const logged=page.locator('#pm-grid .pm-tile:has(em)');
+    await logged.first().waitFor();
+    assert.equal(await logged.count(),2);
+    assert.match(await logged.first().getAttribute('title'),/Historical log entries ×2.*P Incorrect.*500,003/);
+    assert.match(await logged.last().getAttribute('title'),/Q Corrected.*501,000/);
+    assert.equal(await logged.last().innerText(),'✓');
+    await page.locator('#pm-full').click();
+    assert.equal(await page.locator('#pm-grid .pm-both').count(),1);
+    assert.match(await page.locator('#pm-grid .pm-both').locator('..').getAttribute('title'),/P Incorrect.*Q Corrected/);
+    await page.locator('#pm-next').click();
+    assert.match(await page.locator('#pm-info').innerText(),/500,003.*P Incorrect/s);
+    await page.locator('#pm-prev').click();
+    assert.match(await page.locator('#pm-info').innerText(),/3,000,000.*Q Incorrect/s);
+    await page.locator('#pm-margin').selectOption('0');
+    await page.locator('#pm-prepare').click();
+    assert.deepEqual(await page.evaluate(()=>pctRangeValues(document.forms.parityProblemPlusPage)),
+      {start:3000000,end:3000001,aligned:3000000,correct:false});
+    assert.ok(!(await page.locator('#pm-map').innerHTML()).includes('kernel:'));
+    await page.locator('#pa-technical summary').click();
     await page.evaluate(()=>{pctProblemActive=true;});
     await trigger.click();
     assert.ok(await boxes.evaluateAll(list=>list.length>0 && list.every(el=>el.disabled)));

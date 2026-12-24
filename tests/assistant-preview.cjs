@@ -10,13 +10,10 @@ module.exports = async function inspectAssistantPreview(page) {
   assert.match(await value('source'),/Checks used · 3 .*Correction mode unknown/);
   assert.equal(await value('grade'),'Very small range');
   assert.ok(await page.locator('#pa-legacy').isVisible());
-  assert.ok(await page.locator('#pa-zoom').isHidden());
+  assert.ok(await page.locator('#pm-map').isHidden());
   assert.ok(await page.locator('#pa-slow-time').isHidden());
   await page.locator('#pa-technical summary').click();
-  assert.ok(await page.locator('#pa-zoom').isVisible());
-  assert.equal(await value('right'),'200');
-  assert.match(await value('zoom'),/nearby sectors/);
-  assert.deepEqual(await page.locator('.pa-scale').allTextContents(),['Full array','Zoomed sector range']);
+  await require('./assistant-map.cjs')(page);
   assert.equal(await value('fast-time'),'≈ 1 sec');
   assert.equal(await value('fast-total'),'134.6 MB');
   assert.equal(await value('fast-extra'),'+ 134.5 MB');
@@ -46,7 +43,7 @@ module.exports = async function inspectAssistantPreview(page) {
       },theme);
       const scheme = ['black','gray'].includes(theme) ? 'dark' : 'light';
       assert.equal(styles.scheme,scheme);
-      assert.deepEqual(styles.dialogs,[scheme,scheme,scheme]);
+      assert.deepEqual(styles.dialogs,[scheme,scheme,scheme,scheme]);
       assert.equal(styles.outside,'normal');
       assert.equal(styles.panel,styles.live);
       themes.add(styles.panel);
@@ -121,7 +118,8 @@ module.exports = async function inspectAssistantPreview(page) {
     }
     await field('StartSector').fill('0');
     assert.equal(await value('coverage'),'>99.999%');
-    assert.equal(await page.locator('#pa-zoom').isVisible(),false);
+    assert.ok(await page.locator('#pm-map').isVisible());
+    assert.ok(await page.locator('.pm-tile').count()<=320);
     await page.locator('[name="parityProblemPlusEndSector"]').fill('19532700000');
     assert.equal(await value('coverage'),'100%');
     assert.equal(await value('estimate'),'20 hr 39 min 15 sec');

@@ -272,12 +272,15 @@ if (!defined('PARITY_TUNING_PLUS_PLUGIN')) return;
       const summary = data.entries.length ? String(data.entries.length) : <?=pctJ('No parity check entries found in syslog')?>;
       status.textContent = data.limited ? summary + ' · ' + <?=pctJ('Only recent entries are shown')?> : summary;
       records=data.entries.map(parse);
+      // Retain only parsed sector, parity slot and message type after the dialog closes.
+      document.getElementById('parityProblemPlusPage').pctMap.logs(records,data.limited);
       find('analysis').hidden=!records.length;
       draw(true);
       document.dispatchEvent(new CustomEvent('pct-sectors',{detail:visible.filter(inBounds).sort((a,b)=>a-b)}));
     } catch (_) {
       if (current === controller) {
         status.textContent = unavailable;
+        document.getElementById('parityProblemPlusPage').pctMap.logs(null);
         document.dispatchEvent(new CustomEvent('pct-sectors',{detail:[]}));
       }
     } finally {

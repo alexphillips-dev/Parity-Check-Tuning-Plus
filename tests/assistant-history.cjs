@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-module.exports = async function inspectAssistantHistory(page) {
+module.exports = async function inspectAssistantHistory(page,dir) {
   const history = page.locator('#pa-history');
   const row = history.locator('[data-record]');
   const action = key => history.locator('[data-action="'+key+'"]');
@@ -88,7 +88,7 @@ module.exports = async function inspectAssistantHistory(page) {
     })));
 
     // Keep the mocked transport while replacing the legacy page with a real archive.
-    const html=fs.readFileSync(path.join(__dirname,'../build/ui-cases/en_US-assistant-history.html'),'utf8');
+    const html=fs.readFileSync(path.join(dir,'en_US-assistant-history.html'),'utf8');
     const jquery=fs.readFileSync(require.resolve('jquery/dist/jquery.min.js'),'utf8');
     await page.setContent(html.replace('<head>','<head><script>'+jquery+'</script>'),{waitUntil:'domcontentloaded'});
     await page.evaluate(()=>new Promise(resolve=>$(resolve)));
@@ -100,6 +100,10 @@ module.exports = async function inspectAssistantHistory(page) {
     assert.match(await row.first().innerText(),/16, 24/);
     await row.first().locator('[data-action=repeat]').click();
     assert.equal(await page.locator('[name=parityProblemPlusStartSector]').inputValue(),'9');
+    await page.locator('#pa-technical summary').click();
+    await page.locator('#pm-grid .pm-past').first().waitFor();
+    assert.equal(await page.locator('#pm-grid .pm-past').count(),92);
+    assert.equal(await page.locator('#pm-grid .pm-aligned').count(),1);
     await history.locator('[data-earlier] > summary').click();
     await row.last().locator('summary').click();
     assert.ok(await row.last().locator('[data-action=repeat]').isDisabled(),'Different disk size blocks range reuse');
@@ -107,8 +111,9 @@ module.exports = async function inspectAssistantHistory(page) {
     await dialog.locator('[data-confirm]').click();
     await settled();
     assert.equal(await row.count(),2);
-    assert.equal(await page.locator('#pa-draft .pa-prior').count(),0);
-    assert.equal(await page.locator('#pa-previous').textContent(),'');
+    assert.equal(await page.locator('#pa-draft .pa-prior').count(),1);
+    assert.match(await page.locator('#pa-previous').textContent(),/8 – 100/);
+    assert.equal(await page.locator('#pm-grid .pm-past').count(),92);
     assert.equal(await row.first().getAttribute('data-record'),'b'.repeat(32));
     assert.equal(await row.first().locator('[data-heading]').innerText(),'Last Assistant result');
     assert.equal(await history.locator('[data-count]').innerText(),'1');
@@ -116,6 +121,8 @@ module.exports = async function inspectAssistantHistory(page) {
     await dialog.locator('[data-confirm]').click();
     await settled();
     assert.equal(await row.count(),0);
+    assert.equal(await page.locator('#pa-draft .pa-prior').count(),0);
+    assert.equal(await page.locator('#pm-grid .pm-past').count(),0);
     assert.deepEqual((await calls()).slice(-2).map(call=>[call.action,call.id]),
       [['delete','a'.repeat(32)],['clear','b'.repeat(32)]]);
   } finally {

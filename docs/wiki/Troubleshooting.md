@@ -1,6 +1,6 @@
 # Troubleshooting
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.17**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.18**
 
 ## SMTP reports on dev
 

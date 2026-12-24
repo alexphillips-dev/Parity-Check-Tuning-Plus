@@ -1,6 +1,13 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.17**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.18**
+
+## 2026.12.23.18 development
+
+- Open **Technical sector information** in the [Assistant](Parity-Assistant) to inspect a map of logical sectors. Zoom, jump, expand or navigate historical P/Q entries. The legend distinguishes alignment, selection and the previous range.
+- Drag across blocks, adjust a boundary or use Shift and the arrow keys. Range edits turn corrections off and leave starting the check to you.
+- During a verified run, compare the observed position with the requested stop. The map shows data traversed and cannot diagnose disk health.
+- Completed Assistant emails and PDF reports include a static sector map when a usable position was recorded. Historical log markers are separate from the native error count.
 
 ## 2026.12.23.17 development
 

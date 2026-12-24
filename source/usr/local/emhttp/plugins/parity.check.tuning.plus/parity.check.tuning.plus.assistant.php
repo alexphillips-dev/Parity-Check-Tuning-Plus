@@ -527,11 +527,15 @@ function pctFinishPartial(array $range) {
     return true;
 }
 
-function pctPartialResultMetadata(array $result, $archived = false) {
+function pctPartialRequestedStart(array $result) {
     $requested = $result['requestedStart'] ?? null;
-    $result['requestedStart'] = is_int($requested) && $requested >= $result['startSector']
+    return is_int($requested) && $requested >= $result['startSector']
         && $requested - $result['startSector'] < PCT_PARTIAL_SECTOR_ALIGNMENT
         && $requested < $result['endSector'] ? $requested : null;
+}
+
+function pctPartialResultMetadata(array $result, $archived = false) {
+    $result['requestedStart'] = pctPartialRequestedStart($result);
     foreach (['startedAt', 'completedAt'] as $key) {
         $stamp = $result[$key] ?? null;
         $result[$key] = is_int($stamp) && $stamp > 0 && ($archived || $stamp <= time()) ? $stamp : null;

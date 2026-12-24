@@ -6,6 +6,24 @@ if (!defined('PARITY_TUNING_PLUS_PLUGIN') && !defined('PCT_PLUS_READ_ONLY')) def
 require_once __DIR__.'/parity.check.tuning.plus.helpers.php';
 require_once __DIR__.'/parity.check.tuning.plus.report.php';
 
+// A bounded, left-to-right strip of the aligned range. A marked block contains
+// a saved pre-start syslog sample, never a new error inferred from an aggregate.
+function pctAssistantMapSnapshot($start, $end, $last, array $sectors) {
+    $width = intdiv($end-$start-1, 24)+1;
+    $blocks = [];
+    for ($a = $start; $a < $end; $a = $b) {
+        $b = $a+min($width, $end-$a);
+        $state = $last >= $b ? 'observed' : ($last > $a ? 'partial' : 'unseen');
+        $sample = false;
+        foreach ($sectors as $sector) {
+            if ($sector >= $a && $sector < $b) { $sample = true; break; }
+        }
+        $blocks[] = [$state, $sample];
+    }
+    return ['blocks'=>$blocks, 'width'=>$width, 'extra'=>max(0,$last-$end),
+        'colors'=>['observed'=>'#00796b', 'partial'=>'#4682bb', 'unseen'=>'#d3dfed']];
+}
+
 // Only explicitly typed observations reach a report. In particular, never infer
 // the final sector from a successful exit or treat historical hits as new errors.
 function pctAssistantReportData(array $record, array $mail) {
@@ -21,7 +39,6 @@ function pctAssistantReportData(array $record, array $mail) {
     $start = $number($record['startSector'] ?? null);
     $end = $number($record['endSector'] ?? null);
     $last = $number($record['lastSector'] ?? null);
-    $requested = $number($record['requestedStart'] ?? null);
     $errors = $number($record['errors'] ?? null);
     $duration = $number($record['duration'] ?? null);
     $monitor = $number($record['monitor'] ?? null);
@@ -58,8 +75,7 @@ function pctAssistantReportData(array $record, array $mail) {
         $note = ['Review the result in Unraid Main and History.', pctT('Review the result in Unraid Main and History.')];
     }
     $valid = $start !== null && $end > $start && (!$size || $end <= $size*2);
-    if (!$valid || $requested === null || $requested < $start || $requested >= $end
-        || $requested-$start >= PCT_PARTIAL_SECTOR_ALIGNMENT) $requested = null;
+    $requested = $valid ? pctPartialRequestedStart($record) : null;
     $sectors = [];
     if ($valid && is_array($record['sectors'] ?? null)) {
         foreach ($record['sectors'] as $sector) {
@@ -104,7 +120,9 @@ function pctAssistantReportData(array $record, array $mail) {
     $sections = [['Sector range', pctT('Range'), $bounds], ['Operation details', pctT('Operation details'), $details]];
     if ($prior) $sections[] = ['Previous comparable check', pctT('Previous'), $prior];
     $caption = pctT('Up to 32 historical syslog sectors in the requested range.');
-    return compact('identity','id','status','tone','note','fraction','metrics','sections','sectors','caption');
+    $map = $outcome === 'finished' && $fraction !== null && $start % PCT_PARTIAL_SECTOR_ALIGNMENT === 0
+        ? pctAssistantMapSnapshot($start,$end,$last,$sectors) : null;
+    return compact('identity','id','status','tone','note','fraction','metrics','sections','sectors','caption','map');
 }
 
 function pctAssistantText(array $record, array $mail = []): string {
@@ -121,6 +139,7 @@ function pctAssistantText(array $record, array $mail = []): string {
         $lines[] = $d['caption'];
         foreach (array_chunk($d['sectors'],4) as $group) $lines[] = implode('   ', $group);
     }
+    if ($d['map']) $lines[] = pctT('Observed overrun').'  '.$d['map']['extra'].' '.pctT('Sectors');
     if ($d['id']) $lines[] = pctT('Report identification').'  '.$d['id'];
     return implode("\r\n",$lines);
 }
@@ -150,6 +169,22 @@ function pctAssistantHtml(array $record, array $mail = []): string {
             .'<div style="height:8px;background:#00796b;width:'.$d['metrics'][0][2].'"></div></div>';
     }
     $html .= '</div><div style="padding:0 22px 22px">';
+    if ($map = $d['map']) {
+        $html .= '<h2 style="font-size:18px;margin:18px 0 6px">'.pctH('Array sector map').'</h2>'
+            .'<div style="font-size:13px;color:#52647b">'.pctH('Sectors per block').' &middot; '.$map['width']
+            .' &nbsp; '.pctH('Observed overrun').' &middot; '.$map['extra'].' '.pctH('Sectors').'</div>'
+            .'<table role="presentation" aria-hidden="true" dir="ltr" '.$table.'><tr>';
+        foreach ($map['blocks'] as [$state,$hit]) {
+            $html .= '<td height="18" bgcolor="'.$map['colors'][$state].'" style="border:1px solid white;'
+                .'border-bottom:4px solid '.($hit?'#792891':'#fff').';font-size:1px">&nbsp;</td>';
+        }
+        $html .= '</tr></table><div style="font-size:13px;color:#52647b">';
+        foreach (['observed'=>pctT('Observed traversal'),'partial'=>pctT('Partly traversed'),'unseen'=>pctT('Unobserved')] as $key=>$label) {
+            $html .= '<span style="color:'.$map['colors'][$key].'">&#9632;</span> '.pctEscape($label).' &nbsp; ';
+        }
+        if ($d['sectors']) $html .= '<span style="color:#792891">&#9644;</span> '.pctH('Historical log entries');
+        $html .= '</div><div style="font-size:12px;color:#52647b">'.pctH('The map covers the aligned range. The last block may be smaller.').'</div>';
+    }
     foreach ($d['sections'] as $index=>[, $title, $rows]) {
         $html .= '<h2 style="font-size:18px;margin:20px 0 6px"><span style="font:14px monospace;color:#a94a14">0'
             .($index+1).'</span>&nbsp; '.pctEscape($title).'</h2><table '.$table.'>';
@@ -202,18 +237,38 @@ function pctAssistantPdf(array $record, array $mail = []): string {
         $box(36,211,(int)floor(523*$d['fraction']),7,'#00796b');
     }
     $y = 261;
+    if ($map = $d['map']) {
+        $text(36,252,12,'B',$ink,'Array sector map');
+        $text(168,252,9,'M',$muted,'Sectors per block: '.$map['width']);
+        $text(382,252,9,'M',$muted,'Overrun: +'.$map['extra'].' sectors');
+        $count = count($map['blocks']);
+        foreach ($map['blocks'] as $i=>[$state,$hit]) {
+            $x = intdiv($i*523,$count);
+            $w = intdiv(($i+1)*523,$count)-$x-1;
+            $box(36+$x,259,$w,12,$map['colors'][$state]);
+            if ($hit) $box(36+$x,272,$w,3,'#792891');
+        }
+        $keys = [[36,'Observed','#00796b'],[129,'Partial','#4682bb'],[214,'Unobserved','#d3dfed']];
+        if ($d['sectors']) $keys[] = [318,'Historical syslog sector','#792891'];
+        foreach ($keys as [$x,$label,$fill]) {
+            $box($x,281,8,8,$fill);
+            $text($x+13,288,9,'R',$muted,$label);
+        }
+        $text(36,301,9,'R',$muted,'Aligned range only. The last block may be smaller. Progress does not indicate disk health.');
+        $y = 323;
+    }
     foreach ($d['sections'] as $index=>[$heading, , $rows]) {
         $text(36,$y,11,'M','#a94a14','0'.($index+1));
         $text(60,$y,14,'B',$ink,$heading);
         if ($index === 0) $text(361,$y,9,'M',$muted,'512 B PER SECTOR   /   EXCLUSIVE END');
         $y += 11;
         foreach ($rows as $i=>$row) {
-            if ($i % 2 === 0) $box(36,$y,523,20,'#f1f5fa');
+            if ($i % 2 === 0) $box(36,$y,523,18,'#f1f5fa');
             $text(44,$y+14,10,'R',$muted,$row[0]);
             $text(229,$y+14,10,'M',$ink,$row[2]);
-            $y += 20;
+            $y += 18;
         }
-        $y += 22;
+        $y += 16;
     }
     if ($d['sectors']) {
         $text(36,$y,11,'B',$ink,'Up to 32 historical syslog sectors in the requested range.');

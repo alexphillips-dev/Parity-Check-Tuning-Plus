@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.17**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.18**
 
 On **dev**, open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
 
@@ -34,9 +34,20 @@ For short ranges, the suggested preset is the smallest larger option that fits a
 
 The scan uses the last 2 MiB of the current syslog, skips lines longer than 4096 bytes and keeps up to 500 matching entries. Older lines may have rotated away. Raw entries are escaped for display and may contain private system details. Only a sample of up to 32 distinct sector numbers within the requested range is kept with a run. It represents earlier log evidence. The error count comes from native observations during the check.
 
+## Explore the array sector map
+
+On dev, open **Technical sector information** in the check preview. The overview above it always shows the full array. The map opens with nearby context on either side, clipped at the device limits. For example, a start of 0 and an exclusive end of 100 selects sectors 0–99. The initial window shows 0–199, so exactly half the visible blocks are selected. On a 10 TB device that is 51.2 kB and less than 0.001% of the array.
+
+- **Inspect** a block with a click, tap or arrow key. Hover shows its tooltip. The detail panel follows the chosen block. Row labels show the first sector. Each sector is 512 bytes. The map groups larger ranges into at most 320 blocks and the last block may be smaller.
+- **Navigate** with zoom, **Fit selection**, **Full array**, **Reset view** or **Jump to sector**. Jumping opens a single-sector view around the number. **Expand map** opens a larger dialog. Escape or Close returns to the same view.
+- **Load log evidence** with **Show Sector Numbers**. Once loaded, previous and next controls visit the reported sectors in order. An exclamation mark means a previous incorrect entry, a check mark means a corrected entry and a combined symbol means both occur in the block. Inspect the block for P/Q and occurrence information. The map keeps only parsed values after the log dialog closes. Current log filters apply inside that dialog.
+- **Select** by dragging across blocks, dragging the start or end handle, or holding Shift while moving with the arrow keys. **Set start** and **Set end** use the limits of the inspected block. **Prepare range** adds the chosen margin on each side of that block. Zoom to a single sector for exact selection. All map edits turn corrections off. Review the fields and aligned bounds before pressing Start.
+
+The legend identifies partially selected blocks, sectors added for eight-sector alignment and the previous result when the latest retained size matches. These are logical array positions. Use disk diagnostics to investigate physical health.
+
 ## Read the preview and live status
 
-The Assistant follows the Black, White, Gray and Azure themes. **Full array** shows how much of the whole device is selected. Open **Technical sector information** for the exact sector bounds. Below 1% coverage, **Zoomed sector range** magnifies the area around the selection. Any alignment change also appears above the full-array scale. For example, on a 10 TB device a range from sector 0 to 100 is 51.2 kB. It covers less than 0.001% of the array and half of a zoomed span from 0 to 200.
+The Assistant follows Black, White, Gray and Azure. During a verified Assistant check the map becomes read-only. It shows the observed portion of the aligned range, requested end, latest position and any extra sectors traversed. A diamond marks a sector in the saved pre-start log sample. The error count comes from Unraid and cannot locate individual errors. The map follows the page's status refreshes. It clears when ownership or capacity cannot be verified. Use **Reset view** to return to automatic framing after zooming.
 
 **Historical speed** is the median of up to 25 recent completed full checks from the first available group below. The Assistant uses the recorded size and active runtime, and shows the number of checks used.
 
@@ -57,6 +68,8 @@ During a run the page polls read-only status. Live speed requires two suitable r
 Expand **Last Assistant result** or an earlier row to see the original request, aligned start, outcome and last observed position. **Plus stop confirmed** indicates a successful stop request and a matching terminal observation. A naturally completed check can finish without it. The elapsed duration includes pauses when start and finish times are known. Unavailable measurements are left unknown.
 
 The Assistant keeps up to 25 results separately from full [History](Parity-History). A comparison uses an earlier retained finished result with the same size, aligned start, end and correction mode. This does not establish that every disk is unchanged. Use **Download PDF** without configuring SMTP. **Delete result** and **Clear Assistant history** require confirmation and affect only these diagnostic results. If history becomes unavailable, preserve the file for investigation before making changes.
+
+Completed HTML emails and PDF reports include a static strip of up to 24 blocks when the aligned bounds and last observed position are available. Colors distinguish observed, partly traversed and unobserved blocks. Purple marks blocks containing a pre-start log sample. The report shows extra sectors separately and never assumes full coverage from a completion message. Older results may lack these measurements.
 
 For optional event emails and a separate attachment switch, see [Email reports](Background-Tasks-and-Notifications#email-reports-on-dev). All Assistant email options default to off.
 

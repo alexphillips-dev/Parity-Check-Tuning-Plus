@@ -52,7 +52,7 @@ $pctDate = static function ($stamp) {
     <summary><?=pctH('Previous Assistant checks')?> · <bdi data-count><?=count($pctChecks)-1?></bdi></summary>
     <?php endif; ?>
     <details data-record="<?=pctEscape($item['id'])?>" style="--result:<?=$tone?>"
-             data-start="<?=$start?>" data-end="<?=$item['endSector']?>" data-size="<?=$item['size']?>">
+             data-aligned="<?=$item['startSector']?>" data-start="<?=$start?>" data-end="<?=$item['endSector']?>" data-size="<?=$item['size']?>">
       <summary>
         <span data-heading><?=$index===0 ? pctH('Last Assistant result') : pctH('Range')?></span>
         <span class="pa-meta"><bdi dir="ltr"><?=$item['startSector']?> – <?=$item['endSector']?></bdi>
@@ -125,8 +125,9 @@ $pctDate = static function ($stamp) {
     if (action==='clear') history.querySelectorAll('[data-record]').forEach(el=>el.remove());
     else row.remove();
     if (latest) {
-      document.querySelectorAll('#pa-draft .pa-prior').forEach(el=>el.remove());
-      document.getElementById('pa-previous').textContent='';
+      const promoted=first()?.dataset;
+      document.getElementById('parityProblemPlusPage').pctShowPrevious(
+        promoted && Number(promoted.size)*2===totalSectors ? [Number(promoted.aligned),Number(promoted.end)] : null);
     }
     // The comparison may refer to a removed result. Rebuild it on reload.
     if (!latest) history.querySelectorAll('.pa-comparison').forEach(el=>el.remove());

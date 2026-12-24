@@ -653,7 +653,10 @@ register_shutdown_function(static function () {
         self.assertIn('Completed with errors',str(message['Subject']))
         pdf, = message.iter_attachments()
         self.assertTrue(pdf.get_filename().startswith('parity-assistant-'))
+        self.assertIn('Array sector map',message.get_body(('html',)).get_content())
         raw = pdf.get_payload(decode=True)
+        self.assertIn(b'Array sector map',raw)
+        self.assertIn(b'Overrun: +40 sectors',raw)
         self.assertTrue(raw.startswith(b'%PDF-1.4'))
         for part in [message.get_body(('plain',)),message.get_body(('html',)),pdf]:
             body = part.get_payload(decode=True)

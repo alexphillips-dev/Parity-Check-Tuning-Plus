@@ -279,7 +279,7 @@ async function main() {
             assert.ok(await page.locator('#pa-'+id).isHidden(),id);
           }
           assert.match(await page.locator('#pa-source').innerText(),/No compatible full parity checks/);
-          await page.getByText('Last Assistant result',{exact:true}).click();
+          await page.locator('#pa-history [data-heading]').first().click();
           assert.match(await page.locator('details[open]').innerText(),/Last observed sector:\s*104/);
           assert.match(await page.locator('details[open]').innerText(),/Plus stop confirmed/);
           await page.setContent(html,{waitUntil:'domcontentloaded'});
@@ -325,7 +325,7 @@ async function main() {
           }
           await page.setContent(html,{waitUntil:'domcontentloaded'});
           await page.evaluate(()=>new Promise(resolve=>$(resolve)));
-          await require('./assistant-history.cjs')(page);
+          await require('./assistant-history.cjs')(page,dir);
           await page.setContent(html,{waitUntil:'domcontentloaded'});
           await page.evaluate(()=>new Promise(resolve=>$(resolve)));
           await require('./assistant-range.cjs')(page);
@@ -402,7 +402,7 @@ async function main() {
         assert.equal(await page.locator('#Apply').isDisabled(),true);
         if (item.locale==='en_US') {
           const activeHtml=html.replace('var pctProblemActive = false;', 'var pctProblemActive = true;')
-            .replace('<head>','<head><script>window.liveState={state:"running",details:{id:1,start:80,end:400,position:240,elapsed:30,correct:false,errors:7}};window.fetch=async()=>({ok:true,json:async()=>window.liveState});</script>');
+            .replace('<head>','<head><script>window.liveState={state:"running",size:2000,details:{id:1,start:80,requested:83,sectors:[101],end:400,position:240,elapsed:30,correct:false,errors:7}};window.fetch=async()=>({ok:true,json:async()=>window.liveState});</script>');
           await page.setContent(activeHtml,{waitUntil:'domcontentloaded'});
           await page.evaluate(() => new Promise(resolve => $(resolve)));
           assert.equal(await page.evaluate(()=>pctProblemActive),true);
@@ -414,12 +414,33 @@ async function main() {
           assert.equal(await page.locator('#pa-errors').innerText(),'7');
           assert.match(await page.locator('#pa-stage').innerText(),/Automatic stop armed/);
           assert.match(await page.locator('#pa-watch').innerText(),/Fallback monitor/);
+          assert.ok(await page.locator('#pa-live #pm-map').isVisible());
+          assert.ok(await page.locator('#pm-edit').isHidden());
+          assert.equal(await page.locator('#pm-grid .pm-done').count(),40);
+          assert.equal(await page.locator('#pm-grid .pm-extra').count(),0);
+          assert.equal(await page.locator('#pm-grid .pm-sample').count(),1);
+          assert.equal(await page.locator('#pm-grid .pm-now').count(),1);
+          assert.equal(await page.locator('#pm-grid .pm-target').count(),1);
+          await page.locator('#pm-next').click();
+          assert.match(await page.locator('#pm-info').innerText(),/Sector number 101/);
+          await page.locator('#pm-reset').click();
           await page.evaluate(()=>{liveState.details.fast=true;});
           await page.locator('#pa-refresh').click();
           assert.match(await page.locator('#pa-watch').innerText(),/Endpoint watch/);
           await page.evaluate(()=>{liveState.state='paused';});
           await page.locator('#pa-refresh').click();
           assert.equal(await page.locator('#pa-stage').innerText(),'Paused');
+          await page.evaluate(()=>{liveState.state='reached';liveState.details.position=440;});
+          await page.locator('#pa-refresh').click();
+          assert.match(await page.locator('#pm-progress').innerText(),/Observed overrun 40 Sectors/);
+          assert.equal(await page.locator('#pm-grid .pm-extra').count(),10);
+          await page.evaluate(()=>{liveState.details.position=2000;document.dispatchEvent(new CustomEvent('pct-sectors',{detail:[101]}));});
+          await page.locator('#pa-refresh').click();
+          assert.equal(await page.locator('#pm-grid .pm-now').count(),1);
+          assert.equal(await page.locator('#pm-window').innerText(),'0 – 1,999');
+          await page.evaluate(()=>{liveState.size=4000;});
+          await page.locator('#pa-refresh').click();
+          assert.ok(await page.locator('#pm-map').isHidden());
           await page.evaluate(()=>{window.liveState={state:'uncertain'};});
           await page.locator('#pa-refresh').click();
           assert.equal(await page.locator('#pa-metrics').isVisible(),false);

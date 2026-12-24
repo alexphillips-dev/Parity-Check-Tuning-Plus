@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.17">
+<!ENTITY version "2026.12.23.18">
 <!ENTITY branch "dev">
-<!ENTITY md5 "d9178977aca00215442ae9dd725cca5c">
-<!ENTITY sha256 "8e1829b61682935059403d638995e83347ed6e828ae599b53115c4c0e4ba8d46">
+<!ENTITY md5 "639c54efe2cb2bdce9ab286741ea9d9b">
+<!ENTITY sha256 "3a8894efbcf52e5e1d58411aff367062fca2bb756627c497b21c75d342082b4f">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,14 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.18
+
+- Explore an interactive array sector map in Technical sector information. Zoom, jump to a sector or expand the map.
+- Inspect alignment, the previous range and historical P/Q log entries. Drag or use the keyboard to prepare a non-correcting selection.
+- Follow observed progress, the requested stop and extra sectors during verified Assistant checks. The map cannot determine disk health.
+- Review static sector maps in completed Assistant emails and PDF reports when a position was recorded.
+- Hard-refresh the webGUI after updating. Saved settings and History stay in place.
+
 ### 2026.12.23.17
 
 - Recognize a saved 100-sector default and offer a larger preview without changing saved settings or starting a check.
