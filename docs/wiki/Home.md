@@ -1,10 +1,12 @@
 # Parity Check Tuning Plus
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.14** · Maintainer: **alexphillips-dev**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.15** · Maintainer: **alexphillips-dev**
 
 Parity Check Tuning Plus manages the execution of long-running Unraid array operations. It can apply scheduled increments, coordinate pauses around mover/backup activity, monitor temperature conditions, and extend operation history. The assistant can investigate a selected range after parity-error sectors have been identified.
 
 Support and troubleshooting: [Unraid forum thread](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). Structured bugs and feature requests: [GitHub Issues](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues).
+
+Development build [2026.12.23.15](Release-Notes#2026122315-development) makes the [Assistant](Parity-Assistant) follow Black, White, Gray and Azure. The preview labels both scales and explains the History behind the estimated time.
 
 Development build [2026.12.23.14](Release-Notes#2026122314-development) adds range previews, searchable sector records, live status, saved results and optional email reports to the [Assistant](Parity-Assistant).
 

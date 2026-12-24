@@ -1,5 +1,11 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.15
+
+A synthetic 10 TB device with a native seven-field History row reproduced the missing speed and exponential percentage. The corrected 100-sector preview showed 51.2 kB, less than 0.001% coverage, 166.7 MB/s from one same-size check and less than a second of estimated active work. The sample disclosed the unknown correction mode. The preview left native History unchanged.
+
+Eligibility tests covered legacy Plus size annotations, preference for matching layouts, wrong sizes, failed or canceled checks, future timestamps, invalid metadata and partial runs. The browser exercised the four native theme classes and the older configuration fallback was checked in PHP. Additional Chromium checks with Unraid stylesheets covered 12 desktop, mobile and RTL page renders and 36 dialog openings. Physical hardware timing and live webGUI appearance remain unverified.
+
 ## Development release 2026.12.23.14
 
 The four sequential Assistant stages passed 329, 331, 332 and 343 isolated Linux tests. The final packaged build passed 347 tests with no skips. Each stage and the final browser run passed 228 browser cases, 975 native layouts and 16 History dialogs. The final render also exercised a separate multi-result Assistant fixture. Windows and Linux produced identical package bytes and manifests. All 602 comparisons with the pinned original passed.

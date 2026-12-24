@@ -22,6 +22,52 @@ function pctReportHistorySize(array $fields, $entry, $data) {
     return (int)$size;
 }
 
+// The Assistant can estimate from a native full check even when it has no
+// report snapshot. Keep these samples separate from strict report comparisons.
+function pctAssistantRateSamples($size, $layout) {
+    $rates = ['noncorrecting'=>[], 'correcting'=>[]];
+    $samples = [];
+    $annotations = pctHistoryAnnotations(true);
+    $rows = $size > 0 && is_array($annotations)
+        ? pctHistoryRows(CONFIG_DIR.'/parity-checks.log', $annotations) : [];
+    $now = time();
+    foreach (array_reverse($rows) as $row) {
+        $fields = array_map('trim', explode('|', $row));
+        $finish = pctHistoryTimestamp($fields[0]);
+        if (!$finish || $finish >= $now || !preg_match('/^check [PQ](?: [PQ])?$/D', $fields[5] ?? '')) continue;
+        $data = pctHistoryRecord($row, [], $reason, true)['data'] ?? null;
+        if (!$data || !$data['fullCheck'] || $data['runtimeSeconds'] > $finish) continue;
+        $key = $finish.'|'.$fields[5];
+        $entry = $annotations[$key] ?? [];
+        if (isset($annotations['partial:'.$key])) continue;
+        $extended = count($fields) >= 8;
+        if ($extended && (!$data['increments'] || $data['elapsedSeconds'] < $data['runtimeSeconds']
+            || $data['elapsedSeconds'] > $finish || $data['mode'] === 'unknown')) continue;
+        if ($entry) {
+            if (pctReportHistorySize($fields, $entry, $data) !== $size) continue;
+        } elseif ($data['sizeKiB'] !== (float)$size) continue;
+        $savedLayout = $entry['layout'] ?? $entry['report']['layout']['key'] ?? '';
+        if ($savedLayout !== '' && $savedLayout !== $layout) continue;
+        // Native rows omit correction policy. Never combine these with matched runs.
+        $group = !$extended ? 'native' : ($savedLayout !== '' ? 'matched' : 'mode');
+        $mode = $data['mode'];
+        if (count($samples[$mode][$group] ?? []) < 25) {
+            $samples[$mode][$group][$finish] = $size * 1024 / $data['runtimeSeconds'];
+        }
+    }
+    $sources = [];
+    foreach ($rates as $mode=>$_) {
+        foreach (['matched','mode','native'] as $group) {
+            $values = $samples[$group === 'native' ? 'unknown' : $mode][$group] ?? [];
+            if (!$values) continue;
+            $rates[$mode] = array_values($values);
+            $sources[$mode] = ['group'=>$group, 'count'=>count($values)];
+            break;
+        }
+    }
+    return [$rates, $sources];
+}
+
 // Re-read reconciled History on every request. The browser selects an opaque
 // snapshot, never supplies a report body, action, recipient or filesystem path.
 function pctReportChoices() {

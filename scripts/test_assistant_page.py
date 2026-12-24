@@ -64,6 +64,73 @@ class AssistantPage(unittest.TestCase):
             html = a.render('Parity.check.tuning.plus.problems.page')
             self.assertIn('const speed = {"noncorrecting":'+expected+',"correcting":null}', html)
 
+    def test_native_check_estimate_without_report_metadata(self):
+        a = self.a
+        a.native_state(mdState='STARTED')
+        log = a.root/'boot/config/parity-checks.log'
+        a.host.write(log,'2024 Nov 03 10:00:00|100|10240|0|0|check P|1000\n')
+        before = log.read_bytes()
+        html = a.render('Parity.check.tuning.plus.problems.page')
+        self.assertIn('const speed = {"noncorrecting":10240,"correcting":10240}', html)
+        self.assertEqual(log.read_bytes(), before)
+
+    def test_estimates_prefer_layout_then_mode_then_native_and_skip_rejected_rows(self):
+        a = self.a
+        a.native_state(mdState='STARTED')
+        log = a.root/'boot/config/parity-checks.log'
+        def estimate(rows):
+            a.host.write(log, '\n'.join(rows)+'\n')
+            html = a.render('Parity.check.tuning.plus.problems.page')
+            def read(key):
+                return json.loads(html.split('const '+key+' = ',1)[1].split(';',1)[0])
+            return read('speed'), read('sources')
+        rejected = ['2024 Nov 01 10:00:00|100|10240|0|0|check P|1000',
+                    '2024 Nov 02 10:00:00|10|10240|0|0|check P|1000|10|1|Partial Non-Correcting Parity-Check',
+                    '2024 Nov 03 10:00:00|100|10240|0|0|check P|1000|90|1|Manual Non-Correcting Parity-Check',
+                    '2024 Nov 04 10:00:00|100|10240|0|0|check P|1500',
+                    '2024 Nov 05 10:00:00|100|10240|0|0|check P',
+                    '2024 Nov 06 10:00:00|100|10240|-4|0|check P|1000',
+                    '2024 Nov 07 10:00:00|100|10240|-5|0|check P|1000',
+                    '2024 Nov 08 10:00:00|100|10240|0|0|check|1000',
+                    '2024 Nov 09 10:00:00|100|10240|0|0|recon P|1000',
+                    '2024 Nov 10 10:00:00|0|10240|0|0|check P|1000',
+                    '2099 Nov 11 10:00:00|100|10240|0|0|check P|1000']
+        stamp = a.host.helper("strtotime('01 Nov 2024 10:00:00')")
+        entries = {'partial:'+str(stamp)+'|check P':dict(partial=True,size=1000)}
+        overlay = a.marker('history.overlay')
+        overlay.write_text(json.dumps(entries))
+        self.assertEqual(estimate(rejected)[0],dict(noncorrecting=None,correcting=None))
+        rows = rejected+['2024 Nov 12 10:00:00|200|5120|0|0|check P|1000',
+                         '2024 Nov 13 10:00:00|100|10240|0|0|check P|1000|200|2|Manual Non-Correcting Parity-Check']
+        rates,sources = estimate(rows)
+        self.assertEqual(rates,dict(noncorrecting=10240,correcting=5120))
+        self.assertEqual(sources['noncorrecting']['group'],'mode')
+        self.assertEqual(sources['correcting']['group'],'native')
+        # An older exact match wins even behind 25 more recent choices.
+        import hashlib
+        key = hashlib.sha256(b'{"parity":1000}').hexdigest()
+        stamp = a.host.helper("strtotime('01 Oct 2024 10:00:00')")
+        row = '2024 Oct 01 10:00:00|50|20480|0|0|check P|50|1|Manual Non-Correcting Parity-Check'
+        entries[str(stamp)+'|check P'] = dict(row=row,finish=stamp,action='check P',layout=key,sizeKiB=1000)
+        overlay.write_text(json.dumps(entries))
+        rows.extend(f'2024 Dec {n:02d} 10:00:00|200|5120|0|0|check P|1000' for n in range(1,30))
+        rates,sources = estimate(rows)
+        self.assertEqual(rates,dict(noncorrecting=20480,correcting=5120))
+        self.assertEqual(sources['noncorrecting'],dict(group='matched',count=1))
+        self.assertEqual(sources['correcting']['count'],25)
+        overlay.write_text('{')
+        self.assertEqual(estimate(rows)[0],dict(noncorrecting=None,correcting=None))
+
+    def test_legacy_theme_setting_is_whitelisted(self):
+        a = self.a
+        a.native_state(mdState='STARTED')
+        config = a.root/'boot/config/plugins/dynamix/dynamix.cfg'
+        for theme in ('gray','azure','white','black','unknown'):
+            a.host.write(config, '[display]\ntheme="'+theme+'"\n')
+            html = a.render('Parity.check.tuning.plus.problems.page')
+            expected = theme if theme != 'unknown' else 'white'
+            self.assertEqual(html.count(' data-pa-theme="'+expected+'"'),4)
+
     def test_log_endpoint_bounds_and_empty_state(self):
         a = self.a
         path = a.host.plugin/'parity.check.tuning.plus.entries.php'

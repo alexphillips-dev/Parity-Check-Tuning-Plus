@@ -15,23 +15,23 @@ $pctDate = static function ($stamp) {
 <style>
 #pa-history {margin-block:20px; font-variant-numeric:tabular-nums}
 #pa-history :is(summary,button) {overflow-wrap:anywhere; white-space:normal; text-align:start}
-#pa-history details[data-record] {margin-block:10px; padding:12px 16px; border:1px solid #8091aa66;
-  border-inline-start:4px solid var(--result,#8091aa); border-radius:12px; background:#8091aa0b}
+#pa-history details[data-record] {margin-block:10px; padding:12px 16px; border:1px solid var(--pa-line);
+  border-inline-start:4px solid var(--result,#8091aa); border-radius:12px; background:var(--pa-card)}
 #pa-history [data-record] summary {line-height:1.7}
 #pa-history .pa-meta {font-weight:400; margin-inline-start:8px}
 #pa-history .pa-label {font-weight:600; display:inline-block; padding:1px 10px; border-radius:18px; background:#8091aa21}
 #pa-history .pa-facts {margin-block:12px}
 #pa-history .pa-observed {line-height:1.7; margin-block:10px}
 #pa-history .pa-comparison {display:flex; gap:6px 16px; flex-wrap:wrap; padding:10px 14px;
-  background:#00867a14; border-radius:9px; margin-block:12px}
+  background:var(--pa-tint); border-radius:9px; margin-block:12px}
 #pa-history .pa-buttons {display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:14px}
 #pa-history button {max-width:100%; height:auto; min-height:40px; margin:0; padding:8px 14px; cursor:pointer;
-  font:inherit; border-radius:20px; border:1px solid #8091aa88; background:transparent; color:inherit}
+  font:inherit; border-radius:20px; border:1px solid var(--pa-line); background:transparent; color:inherit}
 #pa-history button:enabled:hover {border-color:var(--brand-orange,#e96120)}
-#pa-history button[data-action=repeat] {background:#05695f; color:white; border-color:#05695f}
+#pa-history button[data-action=repeat] {background:var(--pa-action); color:white; border-color:var(--pa-action)}
 #pa-history button:disabled {opacity:.55; cursor:default}
 #pa-history [role=status]:not(:empty) {margin-top:12px; padding:8px 12px; border-inline-start:3px solid #e96120}
-#pa-history-confirm {text-align:start; overflow-wrap:anywhere; background:var(--background-color,#fcfdff); color:var(--text-color,#202c40)}
+#pa-history-confirm {text-align:start; overflow-wrap:anywhere; background:var(--pa-card); color:var(--pa-ink)}
 #pa-history-confirm p {color:inherit; text-align:start}
 #pa-history-confirm button {max-width:100%}
 #pa-history-confirm [data-confirm] {background:#ac330e; color:white}
@@ -46,7 +46,7 @@ $pctDate = static function ($stamp) {
     $start = $item['requestedStart'] ?? $item['startSector'];
     $date = $pctDate($item['startedAt']);
     $tone = $item['outcome'] === 'error' || $item['errors'] > 0 ? '#df763a'
-        : ($item['outcome'] === 'finished' && $item['errors'] === 0 ? '#008d7f' : '#8091aa');
+        : ($item['outcome'] === 'finished' && $item['errors'] === 0 ? 'var(--pa-accent)' : '#8091aa');
     if ($index === 1): ?>
   <details data-earlier>
     <summary><?=pctH('Previous Assistant checks')?> · <bdi data-count><?=count($pctChecks)-1?></bdi></summary>
@@ -94,7 +94,7 @@ $pctDate = static function ($stamp) {
   <button type="button" data-action="clear" aria-haspopup="dialog" <?=$pctChecks ? '' : 'hidden'?>><?=pctH('Clear Assistant history')?></button>
   <div role="status" tabindex="-1"><?=$pctChecks ? '' : ($pctHistoryAvailable ? pctH('No saved Assistant checks') : pctH('Assistant history is unavailable'))?></div>
 </section>
-<dialog id="pa-history-confirm" class="pct-assist-dialog" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>"
+<dialog id="pa-history-confirm" class="pct-assist-dialog" data-pa-theme="<?=$pctTheme?>" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>"
         aria-modal="true" aria-labelledby="pa-remove-title" aria-describedby="pa-remove-detail">
   <strong id="pa-remove-title"></strong>
   <p id="pa-remove-detail"></p>

@@ -80,12 +80,22 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
         dict(common,id='b'*32,errors=3,startedAt=1793699000,completedAt=1793699200,duration=200),
         dict(common,id='c'*32,errors=5,size=2000,startedAt=1793698000,completedAt=1793698100,duration=100)])
     history.write_text(json.dumps(sample))
-    result=subprocess.run(['php','-d','short_open_tag=1',str(ROOT/'tests/render_page.php'),'en_US',
-                           'Parity.check.tuning.plus.problems.page','/Tools/Parity.check.tuning.plus.problems'],
-                          env=dict(os.environ,PCT_PLUS_FIXTURE=str(fixture.root)),capture_output=True,text=True,encoding='utf-8')
-    if result.returncode or result.stderr:raise RuntimeError(result.stdout+result.stderr)
-    (output/'en_US-assistant-history.html').write_text(result.stdout,encoding='utf-8',newline='\n')
+    def render_assistant(name):
+        result=subprocess.run(['php','-d','short_open_tag=1',str(ROOT/'tests/render_page.php'),'en_US',
+                               'Parity.check.tuning.plus.problems.page','/Tools/Parity.check.tuning.plus.problems'],
+                              env=dict(os.environ,PCT_PLUS_FIXTURE=str(fixture.root)),capture_output=True,text=True,encoding='utf-8')
+        if result.returncode or result.stderr:raise RuntimeError(result.stdout+result.stderr)
+        (output/name).write_text(result.stdout,encoding='utf-8',newline='\n')
+    render_assistant('en_US-assistant-history.html')
     history.write_bytes(legacy)
+    # A small selection on a multi-terabyte array with a native seven-field row.
+    log=fixture.root/'boot/config/parity-checks.log'
+    saved_var,saved_log=var.read_bytes(),log.read_bytes()
+    var.write_text(var.read_text().replace('mdResyncSize="1000"','mdResyncSize="9766350000"'))
+    log.write_text('2024 Nov 02 10:00:00|60000|166.7 MB/s|0|0|check P|9766350000\n')
+    render_assistant('en_US-assistant-native.html')
+    var.write_bytes(saved_var)
+    log.write_bytes(saved_log)
     # Render saved integration preferences while the corresponding controls are unavailable.
     fixture.cfg.write_text('parityTuningPlusResumeMinute="17"\nparityTuningPlusBackup="1"\n'
                            'parityTuningPlusScheduled="1"\nparityTuningPlusHeatShutdown="1"\n')

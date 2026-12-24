@@ -1,6 +1,12 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.14**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.15**
+
+## 2026.12.23.15 development
+
+- The [Assistant](Parity-Assistant) shows full-array coverage separately from a magnified sector range. A selection of 100 sectors is 51.2 kB. Very small coverage appears as `<0.001%`.
+- Estimates prefer full checks matching layout, size and correction mode. Older Plus results and native same-size checks can supply a fallback. The preview reports how many checks contributed and flags missing layout or correction information.
+- The Assistant follows Black, White, Gray and Azure across the form, live status, results and dialogs.
 
 ## 2026.12.23.14 development
 

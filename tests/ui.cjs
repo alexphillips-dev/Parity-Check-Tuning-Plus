@@ -267,7 +267,11 @@ async function main() {
           assert.match(await page.locator('.pct-range-preview').innerText(),/Aligned start sector: 200/);
           assert.match(await page.locator('#pa-coverage').innerText(),/10%/);
           assert.equal(await page.locator('#pa-span').innerText(),'102.4 kB');
+          assert.equal(await page.locator('#pa-estimate').innerText(),'00:06:00');
+          assert.match(await page.locator('#pa-source').innerText(),/Checks used · 2 .*Layout unknown/);
+          await page.locator('[name="parityProblemPlusCorrect"]').selectOption('1');
           assert.equal(await page.locator('#pa-estimate').innerText(),'Unavailable');
+          assert.match(await page.locator('#pa-source').innerText(),/No compatible full parity checks/);
           await page.getByText('Last Assistant result',{exact:true}).click();
           assert.match(await page.locator('details[open]').innerText(),/Last observed sector:\s*104/);
           assert.match(await page.locator('details[open]').innerText(),/Plus stop confirmed/);
@@ -281,6 +285,11 @@ async function main() {
           }),[true,{start:83,end:400,aligned:80,correct:false},false]);
           assert.match(await page.locator('#pa-hits').innerText(),/1 \/ 5/);
           await require('./assistant-log.cjs')(page);
+          const native = fs.readFileSync(path.join(dir,'en_US-assistant-native.html'),'utf8')
+            .replace('<head>',()=>'<head><script>'+jquery+'</script>');
+          await page.setContent(native,{waitUntil:'domcontentloaded'});
+          await page.evaluate(()=>new Promise(resolve=>$(resolve)));
+          await require('./assistant-preview.cjs')(page);
           await page.setContent(html,{waitUntil:'domcontentloaded'});
           await page.evaluate(()=>new Promise(resolve=>$(resolve)));
           await require('./assistant-history.cjs')(page);

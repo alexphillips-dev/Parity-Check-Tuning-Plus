@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.14">
+<!ENTITY version "2026.12.23.15">
 <!ENTITY branch "dev">
-<!ENTITY md5 "0ae4fef815d064000464c4a847054581">
-<!ENTITY sha256 "b165d6f1020b6f8a08c1d6f0382432205341802391198575d9dca13363da08cd">
+<!ENTITY md5 "bc8de63f5a4f5fdcda78facd0e9d3613">
+<!ENTITY sha256 "bab54569dbf62f6b04649c1efb480dc73d6c0b8b2a6237d4cbc8f0ad20e30cbe">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,13 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.15
+
+- Label the full array and zoomed sector scales. Show small percentages and subsecond estimates in plain language.
+- Use compatible native Unraid checks and older Plus History for Assistant estimates. Explain the sample count and unknown correction mode.
+- Match the Assistant preview, controls, saved results and dialogs to Black, White, Gray and Azure.
+- Hard-refresh the webGUI after updating. Saved settings and History stay in place.
+
 ### 2026.12.23.14
 
 - Preview Assistant ranges, aligned starts, coverage and estimated active time. Confirm parity writes separately for each web request.

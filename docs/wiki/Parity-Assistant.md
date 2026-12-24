@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.14**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.15**
 
 On **dev**, open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
 
@@ -19,7 +19,17 @@ The scan uses the last 2 MiB of the current syslog, skips lines longer than 4096
 
 ## Read the preview and live status
 
-Historical speed is the median from eligible full checks matching the array layout, size and correction mode. An unavailable estimate means there is insufficient comparable data. Estimated active time excludes pauses and delays before a stop.
+The Assistant follows the Black, White, Gray and Azure themes. **Full array** shows how much of the whole device is selected. Below 1% coverage, **Zoomed sector range** magnifies the area around the selection. For example, on a 10 TB device a range from sector 0 to 100 is 51.2 kB. It covers less than 0.001% of the array and half of a zoomed span from 0 to 200.
+
+**Historical speed** is the median of up to 25 recent completed full checks from the first available group below. The Assistant uses the recorded size and active runtime, and shows the number of checks used.
+
+1. Plus History with matching size, layout and correction mode.
+2. Matching size and correction mode with no recorded layout.
+3. Native Unraid parity checks with matching size. These records omit correction mode, so the estimate is approximate.
+
+The preview skips known layout or correction conflicts, incomplete or partial checks, and records without a usable size, full parity action or runtime. Older rows can remain visible in [History](Parity-History) without enough evidence to estimate speed. The preview reads these records without changing them. Email and PDF comparisons retain their existing requirements.
+
+**Estimated active time** excludes pauses and stop delays. A tiny range can take less than a second of active work even though Plus observes the endpoint on a later monitor pass.
 
 During a run the page polls read-only status. Live speed requires two suitable running samples. Review the position, elapsed time, error count and stop status. Refreshing status does not issue an array command. The monitor runs separately and can pass the selected end before it requests a stop.
 

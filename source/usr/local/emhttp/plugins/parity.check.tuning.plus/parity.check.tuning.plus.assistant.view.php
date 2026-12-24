@@ -5,40 +5,65 @@ require_once __DIR__ . '/parity.check.tuning.plus.temperature.php';
 require_once __DIR__ . '/parity.check.tuning.plus.insights.php';
 require_once __DIR__ . '/parity.check.tuning.plus.report.history.php';
 $pctLayout = pctReportLayout();
-$pctRates = ['noncorrecting'=>[], 'correcting'=>[]];
-foreach (pctReportChoices() as $pctChoice) {
-    $pctData = $pctChoice['data'];
-    if (!$pctData['fullCheck'] || !$pctLayout['key'] || ($pctChoice['entry']['layout'] ?? '') !== $pctLayout['key']
-        || $pctChoice['size'] !== $parityTuningPlusSize || $pctChoice['end'] >= time()) continue;
-    $pctRates[$pctData['mode']][] = $pctChoice['size'] * 1024 / $pctData['runtimeSeconds'];
-}
+[$pctRates, $pctSources] = pctAssistantRateSamples($parityTuningPlusSize, $pctLayout['key']);
 ?>
 <style>
-#pct-workbench {max-width:980px; margin:0 auto; padding:10px 14px; box-sizing:border-box; text-align:start; line-height:1.5; overflow-wrap:anywhere}
+/* Current webGUI applies Theme--* on html. Older hosts expose only display.theme. */
+[data-pa-theme] {
+  --pa-panel:var(--mild-background-color,#f7f9f9); --pa-card:var(--background-color,#fff);
+  --pa-ink:var(--text-color,#21252b); --pa-muted:#49535f; --pa-line:#ccd3da; --pa-track:#dbe2e7;
+  --pa-accent:#057165; --pa-action:#05695f; --pa-note:#92400e; --pa-past:#6046a5;
+  --pa-tint:#00867a13; --pa-pin:#aa4100; color-scheme:light;
+}
+html.Theme--azure [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="azure"] {
+  --pa-panel:#f3f6fa; --pa-card:#fff; --pa-ink:#183349; --pa-muted:#43576b; --pa-line:#bdcddc;
+  --pa-track:#d6e2ed; --pa-accent:#00588f; --pa-action:#004e86; --pa-tint:#0072c616;
+}
+html.Theme--black [data-pa-theme], html.Theme--gray [data-pa-theme],
+html:not([class*="Theme--"]) :is([data-pa-theme="black"],[data-pa-theme="gray"]) {
+  --pa-panel:var(--mild-background-color,#252525); --pa-card:var(--background-color,#151515);
+  --pa-ink:#f5f5f5; --pa-muted:#c6cbd1; --pa-line:#52575d; --pa-track:#484e54;
+  --pa-accent:#66dac7; --pa-note:#ffc691; --pa-past:#c7b6ff; --pa-tint:#54d7bf1f;
+  --pa-pin:#ffac64; color-scheme:dark;
+}
+html.Theme--gray [data-pa-theme], html:not([class*="Theme--"]) [data-pa-theme="gray"] {
+  --pa-panel:#212f3d; --pa-card:#18232e; --pa-ink:#f1f6fa; --pa-muted:#c0d0df; --pa-line:#536577;
+  --pa-track:#41576c; --pa-accent:#80caff; --pa-action:#075d93; --pa-tint:#80caff21;
+}
+#pct-workbench {max-width:980px; margin:0 auto; padding:10px 14px; box-sizing:border-box; text-align:start; line-height:1.5; overflow-wrap:anywhere; color:var(--pa-ink)}
 #pct-workbench .pa-title, #pct-workbench .pa-log, #pct-workbench .pa-actions {display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap; margin-block:16px}
 #pct-workbench .pa-title {justify-content:space-between; margin-block:0 6px}
 #pct-workbench .pa-title strong {font-size:1.24em; border-inline-start:4px solid var(--brand-orange,#e96120); padding-inline-start:12px}
 #pct-workbench small {opacity:.78}
 #pct-workbench :is(input,select) {max-width:100%; box-sizing:border-box}
 #pct-workbench input[type=button], #pct-workbench input[type=submit] {white-space:normal; height:auto; min-height:34px; overflow-wrap:anywhere}
-#pct-workbench .pa-facts {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; padding:16px; border-radius:12px; background:rgba(126,140,158,.1); font-size:.94em}
-#pct-workbench .pa-facts bdi {display:block; font-size:1.18em; font-weight:600; font-variant-numeric:tabular-nums; margin-top:4px}
-#pct-workbench .pa-preview {margin-block:18px 10px; padding:18px; border-radius:14px; background:#14273e; color:#f3f8ff; text-align:start}
+#pct-workbench .pa-facts {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; padding:16px; border-radius:12px; background:var(--pa-panel); color:var(--pa-muted); font-size:.94em}
+#pct-workbench .pa-facts bdi {display:block; color:var(--pa-ink); font-size:1.18em; font-weight:600; font-variant-numeric:tabular-nums; margin-top:4px}
+#pct-workbench .pa-preview {margin-block:18px 10px; padding:18px; border-radius:14px; background:var(--pa-panel); border:1px solid var(--pa-line); color:var(--pa-ink); text-align:start}
 #pct-workbench .pa-preview p {color:inherit; text-align:start; margin:8px 0 12px; line-height:1.55}
-#pct-workbench .pa-preview .pa-facts {background:#ffffff0d; color:#c8d8eb}
-#pct-workbench .pa-preview bdi {color:white}
-#pct-workbench .pa-preview .pa-caution {color:#ffd1ab; margin:14px 0 0}
-#pct-workbench .pa-bar {height:10px; background:#40536b; border-radius:8px; position:relative; overflow:hidden}
-#pct-workbench .pa-bar i {display:block; position:absolute; height:100%; background:#54d7bf; border-radius:6px}
-#pa-live progress {width:100%; height:12px; accent-color:#54d7bf; margin-bottom:12px}
-#pa-live a {color:#9ce5d7; text-decoration:underline}
+#pct-workbench .pa-preview .pa-facts {background:var(--pa-card); color:var(--pa-muted); margin-top:12px}
+#pct-workbench .pa-scale {color:var(--pa-muted); font-size:.9em; font-weight:600; margin-block:10px 6px}
+#pct-workbench #pa-source {color:var(--pa-muted); margin:10px 0 0; font-size:.92em}
+#pct-workbench :is(input[type=text],select):enabled, #pct-workbench select option {
+  color:var(--pa-ink); background-color:var(--pa-card); border-color:var(--pa-line)
+}
+#pct-workbench :is(input[type=button],input[type=submit]):enabled {
+  background:var(--pa-card); color:var(--pa-ink); border:1px solid var(--pa-line)
+}
+#pct-workbench #Apply:enabled {color:white; background:var(--pa-action); border-color:var(--pa-action)}
+#pct-workbench :is(input[type=button],input[type=submit]):enabled:hover {box-shadow:0 0 0 2px var(--pa-accent)}
+#pct-workbench .pa-preview .pa-caution {color:var(--pa-note); margin:14px 0 0}
+#pct-workbench .pa-bar {height:10px; background:var(--pa-track); border-radius:8px; position:relative; overflow:hidden}
+#pct-workbench .pa-bar i {display:block; position:absolute; height:100%; background:var(--pa-accent); border-radius:6px}
+#pa-live progress {width:100%; height:12px; accent-color:var(--pa-accent); margin-bottom:12px}
+#pa-live a {color:var(--pa-accent); text-decoration:underline}
 #pa-live .pa-log {margin-bottom:0}
-.pa-bar .pa-prior {position:absolute; bottom:0; height:3px; min-width:3px; background:#c3b7ff}
-#pa-previous {color:#c3b7ff}
-#pa-pins b {position:absolute; width:2px; height:100%; background:#ffac64}
-#pct-workbench .pa-axis {display:flex; justify-content:space-between; margin:4px 0 12px; font-size:.9em; color:#c8d8eb}
+#pct-workbench .pa-bar .pa-prior {position:absolute; bottom:0; height:3px; min-width:3px; background:var(--pa-past)}
+#pa-previous {color:var(--pa-past)}
+#pa-pins b {position:absolute; width:2px; height:100%; background:var(--pa-pin)}
+#pct-workbench .pa-axis {display:flex; justify-content:space-between; margin:4px 0 12px; font-size:.9em; color:var(--pa-muted)}
 #pct-workbench .pa-actions {justify-content:center}
-#pct-workbench details {padding:12px 0; border-top:1px solid #8293aa55}
+#pct-workbench details {padding:12px 0; border-top:1px solid var(--pa-line)}
 #pct-workbench summary {cursor:pointer; font-weight:600}
 #pct-workbench [hidden] {display:none !important}
 #pct-workbench :focus-visible {outline:2px solid var(--brand-orange,#eb681f); outline-offset:3px}
@@ -48,17 +73,18 @@ foreach (pctReportChoices() as $pctChoice) {
   #pct-workbench .pa-facts {grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px}
 }
 
-.pct-assist-dialog {box-sizing:border-box; width:min(520px,94vw); max-height:90vh; border:0; border-radius:14px; padding:24px; background:#fcfdff; color:#202c40; box-shadow:0 20px 65px #06142955; overflow:auto}
+.pct-assist-dialog {box-sizing:border-box; width:min(520px,94vw); max-height:90vh; border:0; border-radius:14px; padding:24px; background:var(--pa-card); color:var(--pa-ink); box-shadow:0 20px 65px #06142955; overflow:auto}
 .pct-assist-dialog:not([open]) {display:none}
 .pct-assist-dialog::backdrop {background:#06101fc2; backdrop-filter:blur(5px)}
 .pct-assist-dialog.pct-legacy {position:fixed; inset:0; margin:auto; height:fit-content; z-index:100000; box-shadow:0 0 0 100vmax #06101fc2}
-.pct-assist-dialog button {border:1px solid #c6cfdb; background:white; color:#223451; border-radius:20px; padding:10px 16px; cursor:pointer; margin-block:4px; white-space:normal}
+.pct-assist-dialog :is(strong,p,label,summary), #pct-workbench :is(strong,summary,dt,dd) {color:inherit}
+.pct-assist-dialog button {border:1px solid var(--pa-line); background:var(--pa-panel); color:var(--pa-ink); border-radius:20px; padding:10px 16px; cursor:pointer; margin-block:4px; white-space:normal}
 .pct-assist-dialog button[data-confirm] {background:#ac330e; color:white; border:1px solid #ac330e}
-.pct-assist-dialog :focus-visible {outline:3px solid #00867a; outline-offset:2px}
+.pct-assist-dialog :focus-visible {outline:3px solid var(--pa-accent); outline-offset:2px}
 #pct-confirm-text {white-space:pre-line; overflow-wrap:anywhere; line-height:1.65}
 #pct-range-error:not(:empty) {border-inline-start:4px solid #eb681f; padding-inline:10px}
 </style>
-<dialog id="pct-confirm" class="pct-assist-dialog" aria-modal="true" aria-labelledby="pct-c-title" aria-describedby="pct-confirm-text"
+<dialog id="pct-confirm" class="pct-assist-dialog" data-pa-theme="<?=$pctTheme?>" aria-modal="true" aria-labelledby="pct-c-title" aria-describedby="pct-confirm-text"
         dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
   <strong id="pct-c-title"><?=pctH('Write Corrections to Parity')?></strong>
   <p><?=pctH('Unraid server name')?> · <bdi><?=pctEscape($parityTuningPlusServer)?></bdi></p>
@@ -75,6 +101,12 @@ foreach (pctReportChoices() as $pctChoice) {
   const button = form.elements['#apply'];
   const interval = <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?>;
   const speed = <?=json_encode(array_map('pctReportMedian',$pctRates))?>;
+  const sources = <?=json_encode($pctSources)?>;
+  const basis = {
+    matched:<?=pctJ('Full checks with matching size, layout and correction mode')?>,
+    mode:<?=pctJ('Full checks with matching size and correction mode. Layout unknown.')?>,
+    native:<?=pctJ('Approximate estimate from same-size Unraid checks. Correction mode unknown.')?>
+  };
   const missing = <?=pctJ('Unavailable')?>;
   const bytes = n => {
     if (!n) return '0 B';
@@ -106,8 +138,8 @@ foreach (pctReportChoices() as $pctChoice) {
     if (range && !zoom.hidden) {
       const pad = range.end-range.aligned;
       const left = Math.max(0,range.aligned-pad), right = Math.min(totalSectors,range.end+pad);
-      put('left',left);
-      put('right',right);
+      put('left',left.toLocaleString());
+      put('right',right.toLocaleString());
       zoom.querySelector('i').style.left = ((range.aligned-left)*100/(right-left))+'%';
       zoom.querySelector('i').style.width = (pad*100/(right-left))+'%';
     }
@@ -145,12 +177,20 @@ foreach (pctReportChoices() as $pctChoice) {
     bar.style.width = width ? 'max(3px,'+width+'%)' : '0';
     bar.style.left = 'min('+start+'%,calc(100% - 3px))';
     const size = range && (range.end-range.aligned)*512;
-    const rate = range && speed[range.correct ? 'correcting' : 'noncorrecting'];
-    const seconds = rate ? Math.ceil(size/rate) : 0;
+    const mode = range && (range.correct ? 'correcting' : 'noncorrecting');
+    const rate = range && speed[mode];
+    const seconds = rate ? size/rate : 0;
+    const coverage = width < 0.001 ? '<0.001%' : width > 99.999 && range.end-range.aligned < totalSectors ? '>99.999%' :
+      Number(width.toFixed(3))+'%';
+    const source = sources[mode];
+    const note = form.querySelector('#pa-source');
+    note.hidden = !range;
+    note.textContent = source ? <?=pctJ('Checks used')?>+' · '+source.count+' · '+basis[source.group] :
+      <?=pctJ('No compatible full parity checks found. History needs a successful check with matching size and recorded runtime.')?>;
     put('span',range ? bytes(size) : '—');
-    put('coverage',width ? Number(width.toPrecision(5))+'%' : '—');
+    put('coverage',width ? coverage : '—');
     put('speed',rate ? bytes(rate)+'/s' : missing);
-    put('estimate',seconds ? duration(seconds) : missing);
+    put('estimate',seconds ? (seconds < 1 ? <?=pctJ('Less than a second')?> : duration(Math.ceil(seconds))) : missing);
     button.value = range && range.correct ? <?=pctJ('Start correcting check')?> : <?=pctJ('Start partial check')?>;
   };
   let pending = false, approved = null, proposal = null;

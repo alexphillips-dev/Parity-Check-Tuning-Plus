@@ -4,22 +4,22 @@ if (!defined('PARITY_TUNING_PLUS_PLUGIN')) return;
 ?>
 <style>
 #pct-assistant-log {width:min(980px,94vw); padding:clamp(14px,3vw,26px); text-align:start; overflow-wrap:anywhere;
-  background:var(--background-color,#fcfdff); color:var(--text-color,#202c40); font:14px/1.45 system-ui,sans-serif}
+  background:var(--pa-card); color:var(--pa-ink); font:14px/1.45 system-ui,sans-serif}
 #pct-assistant-log * {box-sizing:border-box; min-width:0}
 #pct-assistant-log [hidden] {display:none!important}
 #pct-assistant-log .pl-controls {display:flex; flex-wrap:wrap; align-items:end; gap:8px; margin-block:10px}
 #pct-assistant-log .pl-controls label {flex:1 1 130px; display:grid; gap:4px}
 #pct-assistant-log .pl-controls :is(input,select) {width:100%; height:auto; min-height:40px; padding:6px 9px; margin:0; font:inherit;
-  border:1px solid #8091aa99; border-radius:8px; background:var(--background-color,#fff); color:inherit}
-#pct-assistant-log [data-grid] {max-height:32vh; overflow:auto; overscroll-behavior:contain; border-block:1px solid #8091aa66}
+  border:1px solid var(--pa-line); border-radius:8px; background:var(--pa-panel); color:inherit}
+#pct-assistant-log [data-grid] {max-height:32vh; overflow:auto; overscroll-behavior:contain; border-block:1px solid var(--pa-line)}
 #pct-assistant-log .pl-row {display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px}
 #pct-assistant-log .pl-row:nth-child(odd) {background:#8091aa14}
-#pct-assistant-log .pl-row:has(:checked) {background:#009e8926; box-shadow:inset 0 -2px #00867a}
+#pct-assistant-log .pl-row:has(:checked) {background:var(--pa-tint); box-shadow:inset 0 -2px var(--pa-accent)}
 #pct-assistant-log .pl-row label {display:flex; align-items:center; flex:1 1 150px; gap:10px; font-weight:650}
-#pct-assistant-log .pl-row input {appearance:auto; width:20px; height:20px; margin:0; flex:none; accent-color:#00867a}
+#pct-assistant-log .pl-row input {appearance:auto; width:20px; height:20px; margin:0; flex:none; accent-color:var(--pa-accent)}
 #pct-assistant-log .pl-row span {flex:2 1 200px; font-variant-numeric:tabular-nums}
 #pct-assistant-log button:disabled {opacity:.5; cursor:default}
-#pct-assistant-log button[data-use] {background:#05695f; color:white; border-color:#05695f}
+#pct-assistant-log button[data-use] {background:var(--pa-action); color:white; border-color:var(--pa-action)}
 #pct-assistant-log summary {cursor:pointer; padding-block:8px; font-weight:600}
 #pct-assistant-log [data-summary] {font-weight:600; margin-block:8px}
 #pct-assistant-log .pct-log-header {display:flex; flex-wrap:wrap; align-items:center; gap:8px}
@@ -28,12 +28,12 @@ if (!defined('PARITY_TUNING_PLUS_PLUGIN')) return;
 #pct-assistant-log button[aria-disabled=true] {opacity:.65; cursor:wait}
 #pct-assistant-log [role=status] {margin:14px 0 0; font:14px/1.5 system-ui,sans-serif}
 #pct-assistant-log [data-lines] {max-height:58vh; overflow:auto; overscroll-behavior:contain; margin-top:12px;
-  background:#102036; color:#f0f5ff; border-radius:10px; text-align:left; font:13px/1.6 monospace; white-space:pre-wrap}
+  background:var(--pa-panel); color:var(--pa-ink); border-radius:10px; text-align:left; font:13px/1.6 monospace; white-space:pre-wrap}
 #pct-assistant-log [data-lines]:empty {display:none}
 #pct-assistant-log [data-lines] div {padding:10px 14px; unicode-bidi:isolate}
-#pct-assistant-log [data-lines] div:nth-child(even) {background:#ffffff0b}
+#pct-assistant-log [data-lines] div:nth-child(even) {background:#8091aa14}
 </style>
-<dialog class="pct-assist-dialog" id="pct-assistant-log" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>"
+<dialog class="pct-assist-dialog" data-pa-theme="<?=$pctTheme?>" id="pct-assistant-log" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>"
         aria-modal="true" aria-labelledby="pct-log-title">
   <div class="pct-log-header">
     <strong id="pct-log-title"><?=pctH('Parity check entries from syslog')?></strong>

@@ -35,6 +35,8 @@ require_once "/usr/local/emhttp/plugins/parity.check.tuning.plus/parity.check.tu
 loadVars(0);
 $pctLastAssistant = pctReadPartialResult($pctHistoryAvailable);
 $pctReason = '';
+$pctTheme = $display['theme'] ?? $dynamixCfg['display']['theme'] ?? 'white';
+if (!in_array($pctTheme, ['white','black','gray','azure'], true)) $pctTheme = 'white';
 if (!$parityTuningPlusStateValid) $pctReason = pctT('Array state unavailable');
 elseif (!$parityTuningPlusStarted) $pctReason = pctT('Array must be started to use this assistant');
 elseif ($parityTuningPlusNoParity) $pctReason = pctT('No Parity disk present');
@@ -80,7 +82,7 @@ $(document).ready(function(){
 
 <style>.pct-plus input[type="text"]{direction:ltr;unicode-bidi:isolate}</style>
 <div class="pluginUpdate"></div>
-<div markdown="1" id="pct-workbench" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
+<div markdown="1" id="pct-workbench" data-pa-theme="<?=$pctTheme?>" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>">
 
 
 <form   class="pct-plus" dir="<?=pctLocaleDefinition()['rtl'] ? 'rtl' : 'ltr'?>" markdown = "1"
@@ -187,20 +189,23 @@ $(document).ready(function(){
   <strong><?=pctH('Check preview')?></strong>
   <p class="pct-range-preview" aria-live="polite"></p>
   <div id="pa-bounds" dir="ltr">
+    <div class="pa-scale" dir="auto"><?=pctH('Full array')?></div>
     <div class="pa-bar"><i></i><span id="pa-pins"></span></div>
-    <span id="pa-previous"></span> <span id="pa-hits" hidden></span>
     <div class="pa-axis"><span>0%</span><span>50%</span><span>100%</span></div>
     <div id="pa-zoom" hidden>
-      <div class="pa-axis"><span id="pa-left"></span><span>⊕ <?=pctH("Sectors")?></span><span id="pa-right"></span></div>
+      <div class="pa-scale" dir="auto"><?=pctH('Zoomed sector range')?></div>
       <div class="pa-bar"><i></i></div>
+      <div class="pa-axis"><span id="pa-left"></span><span id="pa-right"></span></div>
     </div>
   </div>
+  <span id="pa-previous"></span> <span id="pa-hits" hidden></span>
   <div class="pa-facts">
     <div><?=pctH('Requested size')?><bdi id="pa-span">—</bdi></div>
-    <div><?=pctH('Array coverage')?><bdi id="pa-coverage">—</bdi></div>
+    <div><?=pctH('Array coverage')?><bdi id="pa-coverage" dir="ltr">—</bdi></div>
     <div><?=pctH('Historical speed')?><bdi id="pa-speed">—</bdi></div>
     <div><?=pctH('Estimated active time')?><bdi id="pa-estimate">—</bdi></div>
   </div>
+  <p id="pa-source" hidden></p>
   <p class="pa-caution"><?=pctH('Monitor interval')?> · <?=(int)$parityTuningPlusCfg['parityTuningPlusMonitorPartial']?> min. <?=pctH('The check may continue beyond the requested end before Plus can stop it.')?></p>
 </div>
 

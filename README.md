@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.14`
+**Development release:** `2026.12.23.15`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -17,6 +17,8 @@ Stable releases are published on `main`. Read the [current stable release notes]
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.15 development release](docs/releases/2026.12.23.15.md) improves Assistant History detection, explains small ranges and follows all four Unraid themes.
 
 The [2026.12.23.14 development release](docs/releases/2026.12.23.14.md) adds Assistant range previews, searchable parity sectors, live progress, saved comparisons, PDF exports and optional alerts.
 
@@ -181,7 +183,7 @@ Critical-temperature shutdown is a separate option and is disabled by default. C
 
 On dev, open **Tools → Parity Check Tuning Plus**. Enter sectors or percentages, or use **Show Sector Numbers** to filter P/Q messages and prepare a non-correcting range. The Assistant reads up to the last 2 MiB of the current syslog and displays at most 500 matches. The dialog can show raw local entries. Keep these private.
 
-Review the aligned start, end, size and array coverage. The estimated active time uses comparable full checks where available. Starts align down to eight 512-byte sectors. The server validates the bounds, correction mode, current array size and eligibility again. The web form requires separate confirmation for parity writes and saves corrections off after a confirmed start. The CLI uses saved preferences, including an existing correction setting.
+Review the aligned start, end, size and array coverage. The first scale covers the entire array. A second scale magnifies small ranges. Historical speed uses the best available group of comparable full checks. The preview identifies approximate estimates from same-size native checks when correction mode is unknown. Starts align down to eight 512-byte sectors. The server validates the bounds, correction mode, current array size and eligibility again. The web form requires separate confirmation for parity writes and saves corrections off after a confirmed start. The CLI uses saved preferences, including an existing correction setting.
 
 The default monitor interval is one minute. Work may continue beyond the requested end between observations. Plus retains the original bounds through a verified pause and resume, retries failed stops while ownership matches and checks the terminal state. If automatic stopping is uncertain, inspect the operation on **Main**. A partial check does not replace a full verification after addressing a problem.
 
@@ -216,7 +218,7 @@ Status is read-only. Operation commands verify the expected native outcome befor
 
 Language selection follows Unraid's session locale. Translation is offline after installation; the plugin does not call a translation service at runtime. An empty session locale returns to English.
 
-Dev includes 42 canonical catalogs with 581 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
+Dev includes 42 canonical catalogs with 589 messages each, plus native aliases for Danish (`da_DA`), Japanese (`ja_JA`), and Korean (`ko_KO`). Supported variants include Brazilian and European Portuguese, and Simplified and Traditional Chinese. The catalogs cover labels, dialogs, help, CLI descriptions, History, and notification templates.
 
 Paths, IDs, command names, severity codes, configuration keys, and history protocol fields remain stable. Translations are machine authored and structurally/browser validated; native-speaker review remains outstanding. See [Languages and accessibility](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Languages-and-Accessibility) for the complete locale table.
 
