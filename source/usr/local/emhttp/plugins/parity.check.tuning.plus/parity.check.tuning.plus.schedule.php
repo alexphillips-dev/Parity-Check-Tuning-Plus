@@ -203,21 +203,26 @@ function pctNativeNextCheck(DateTimeImmutable $now) {
     return $starts ? min($starts) : null;
 }
 
-function pctSettingsInput(array $request, array $defaults, array $candidate) {
+function pctSettingsInput(array $request, array $defaults, array $candidate, $scheduleOnly = false) {
     $settings = [];
+    if ($scheduleOnly) {
+        $request = array_filter($request, static function ($key) {
+            return preg_match('~'.PARITY_TUNING_PLUS_SCHEDULE_FIELDS.'~D', $key);
+        }, ARRAY_FILTER_USE_KEY);
+    }
     $draft = array_replace($candidate, $request);
     $enabled = pctScheduleTypes($draft);
     $mode = $request['parityTuningPlusFrequency'] ?? $candidate['parityTuningPlusFrequency'];
     foreach ($request as $key => $value) {
-        if (!is_string($value) || strlen($value) > 256 || !isset($defaults[$key])
-            || strpos($key, 'parityTuningPlus') !== 0) return false;
+        if (!isset($defaults[$key]) || strpos($key, 'parityTuningPlus') !== 0) return false;
         $field = substr($key, strlen('parityTuningPlus'));
+        $custom = $field === 'ResumeCustom' || $field === 'PauseCustom';
+        if ($custom && (!$enabled || $mode !== '1')) continue;
+        if (!is_string($value) || strlen($value) > 256) return false;
         if ($field === 'HeatCritical' && $draft['parityTuningPlusHeatShutdown'] === '0') continue;
         if (in_array($field, ['HeatHigh','HeatLow','HeatNotify'], true) && $draft['parityTuningPlusHeat'] === '0') continue;
-        if ($field === 'ResumeCustom' || $field === 'PauseCustom') {
-            if (!$enabled) continue;
+        if ($custom) {
             $value = pctCronExpression($value);
-            if ($value === false && $mode !== '1') continue;
             if ($value === false) return false;
         } elseif (in_array($field, ['HeatHigh', 'HeatLow', 'HeatCritical', 'HeatTooLong'], true)) {
             if (!preg_match('/^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/D', $value) || (float)$value > PHP_INT_MAX) return false;
@@ -231,6 +236,7 @@ function pctSettingsInput(array $request, array $defaults, array $candidate) {
         }
         $settings[$key] = $value;
     }
+    if ($scheduleOnly) return $settings ?: false;
     $effective = array_replace($candidate, $settings);
     if (($effective['parityTuningPlusHeat'] ?? '0') === '1' && !pctHeatOffsetsValid($effective)) return false;
     if (($effective['parityTuningPlusHeatShutdown'] ?? '0') === '1'

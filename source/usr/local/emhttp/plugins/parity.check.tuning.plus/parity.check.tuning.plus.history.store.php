@@ -65,8 +65,20 @@ function pctHistoryMatchesNative(array $fields, $finish, $action, $size) {
 // A confirmed terminal result resolves an already observed pause (-4).
 // A subsequent cancellation or a native failure must remain visible.
 function pctHistoryStatus($status, $native, $alreadyObserved) {
-    if ((int)$status !== 0 || ($alreadyObserved && (int)$native === -4)) return (int)$status;
-    return (int)$native;
+    $status = (int)$status;
+    $native = (int)$native;
+    if ($status !== 0 && $status !== -4) return $status;
+    if ($native !== 0 && $native !== -4) return $native;
+    return $native === -4 && !$alreadyObserved ? -4 : $status;
+}
+
+// Older Plus History rows omit size. Retain the independent measurement even
+// after detailed report retention expires, but never guess from a different row.
+function pctHistoryAnnotationSize($entry) {
+    $size = $entry['sizeKiB'] ?? $entry['report']['size'] ?? null;
+    if (!is_int($size) || $size <= 0 || $size > intdiv(PHP_INT_MAX, 1024)
+        || ($entry['report']['size'] ?? $size) !== $size) return null;
+    return $size;
 }
 
 function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
@@ -75,13 +87,16 @@ function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
     $replacements = [];
     $byFinish = [];
     $sources = [];
+    $sizes = [];
     foreach ($annotations as $entry) {
         if (!is_string($entry['row'] ?? null) || !is_int($entry['finish'] ?? null)
             || !is_string($entry['action'] ?? null)) continue;
         $key = $entry['finish'] . '|' . $entry['action'];
         $replacements[$key] = $entry['row'];
         $byFinish[$entry['finish']][] = $key;
-        $sources[$key] = $entry['source'] ?? null;
+        // Older overlays stored a single source hash or null.
+        $sources[$key] = (array)($entry['source'] ?? null);
+        $sizes[$key] = pctHistoryAnnotationSize($entry);
     }
     foreach ($rows as $index => $row) {
         $hash = hash('sha256', trim($row));
@@ -107,11 +122,11 @@ function pctHistoryRows($nativeFile, $annotations = null, &$origins = []) {
         $saved = $replacements[$key];
         $plus = explode('|', $saved);
         if (count($plus) < 8 || count($plus) > 10) continue;
-        $size = count($plus) === 10 ? $plus[6] : null;
+        $size = count($plus) === 10 ? $plus[6] : $sizes[$key];
         if (!pctHistoryMatchesNative($fields, $finish, $action, $size)) continue;
         unset($rows[$index]);
         $plus[4] = max((int)$plus[4], (int)$fields[4]);
-        $plus[3] = pctHistoryStatus($plus[3], $fields[3], $sources[$key] === $hash);
+        $plus[3] = pctHistoryStatus($plus[3], $fields[3], in_array($hash, $sources[$key], true));
         $merged = implode('|', $plus);
         if ($merged !== $saved) {
             $prior = hash('sha256', $saved);

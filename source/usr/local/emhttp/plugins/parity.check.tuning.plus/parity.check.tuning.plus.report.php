@@ -4,7 +4,7 @@
 
 require_once __DIR__.'/parity.check.tuning.plus.mail.php';
 require_once __DIR__.'/parity.check.tuning.plus.status.php';
-require_once __DIR__.'/parity.check.tuning.plus.history.store.php';
+require_once __DIR__.'/parity.check.tuning.plus.report.history.php';
 require_once __DIR__.'/parity.check.tuning.plus.insights.php';
 require_once __DIR__.'/parity.check.tuning.plus.trace.php';
 require_once __DIR__.'/parity.check.tuning.plus.pdf.php';

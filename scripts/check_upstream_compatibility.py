@@ -210,7 +210,7 @@ def check_cron(old, scratch):
     function parityTuningPlusDeleteFile($p){if(is_file($p))unlink($p);}
     function exec($s,&$output=null,&$status=null){$status=0;if($s!=='/usr/local/sbin/update_cron')throw new \\Exception('Unexpected command');$GLOBALS['cronCalls']++;}'''
     code += definitions(old/f'{ORIGINAL}.php',['updateCronEntries'],'Original',stubs)
-    code += definitions(CURRENT/f'{PLUGIN}.php',['updateCronEntries','pctUpdateCronEntriesLocked','pctRecoverSchedule','pctRestoreCron','pctClearWindowObservation','pctCronText'],'Current',stubs)
+    code += definitions(CURRENT/f'{PLUGIN}.php',['updateCronEntries','pctUpdateCronEntriesLocked','pctRecoverSchedule','pctRestoreCron','pctClearWindowObservation','pctCronText','pctWindowRevision'],'Current',stubs)
     code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.helpers.php').as_posix())+',["pctCronGrammar","pctCronExpression","pctWithStateLock","pctAtomicStateWrite"]));'
     code += 'eval("namespace Current;".pctFixtureFunctions('+json.dumps((CURRENT/f'{PLUGIN}.schedule.php').as_posix())+',["pctScheduleTypes","pctScheduleEdges","pctCronSchedulesOverlap","pctCronMatchesDate","pctCronJobExpressions","pctCronFields","pctCronValues"]));'
     code += '$defaults=parse_ini_file('+json.dumps((CURRENT/'default.cfg').as_posix())+');'
@@ -231,6 +231,12 @@ def check_cron(old, scratch):
             call_user_func($ns.'\\updateCronEntries');
             if($cronCalls!==1)throw new Exception('Cron callback missing');
             $results[]=file_get_contents(PARITY_TUNING_PLUS_CRON_FILE);
+          }
+          // Compare every legacy byte after verifying the additional Plus callback revision.
+          if ($increments) {
+            $revision=\Current\pctWindowRevision($parityTuningPlusCfg);
+            $results[1]=str_replace('" '.$revision.' &>', '" &>', $results[1], $countRevisions);
+            if ($countRevisions !== 2) throw new Exception('Schedule revision missing');
           }
           if($results[0]!==$results[1])throw new Exception(json_encode([$frequency,$increments,$mode,$results]));$count++;
         }

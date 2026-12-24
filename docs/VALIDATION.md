@@ -1,5 +1,15 @@
 # Parity Check Tuning Plus validation
 
+## Development release 2026.12.23.13
+
+The final isolated Linux run passed 318 tests without skips. Chromium exercised 228 routes, 975 settings layouts and 16 History dialogs. The browser also saved and reloaded SMTP settings, generated previews, canceled a send and delivered HTML and PDF reports through a local TLS listener. The original plugin comparison covered 602 cases.
+
+A delayed Assistant start first appeared paused, resumed beyond the requested end and stopped without a full-check result or completion shutdown. Additional cases covered a verified resume before the first poll, early completion, rejected replacement identities, late pause timestamps, overlapping heat and background holds, and an obsolete cron action blocked before dispatch. Repeated stopping preserved the restart position. Failed and short checkpoint writes did not announce a successful save.
+
+Seven observed errors survived a terminal reset to zero. Conflicting completion journals prevented shutdown. Canceling or failing a run after ten active minutes and fifty paused minutes produced matching History, email and PDF timing. A simulated 6.10.3 layout used the recorded size for comparison and kept a different-sized native result separate.
+
+The email preview kept its sandbox. Escape closed both dialog paths after a pointer click and scroll. A synthetic keypress before the browser finished returning focus could miss the first Escape. Keyboard entry into the message for scrolling uses Shift+Tab to return to the controls. No physical array, sensor, reboot, shutdown, deployed Unraid webGUI or external mail provider was exercised.
+
 ## Development release 2026.12.23.12
 
 Chromium opened sample and historical reports through a local PHP endpoint using the Unraid POST guard. Checks covered email and PDF tabs, navigation, zoom, PDF download, attachments off, returning focus to the preview button and subsequent delivery to a loopback TLS receiver. An initial visual check caught page controls on the email tab and collapsed spaces in technical tables. Both were corrected and the screenshots were rechecked.

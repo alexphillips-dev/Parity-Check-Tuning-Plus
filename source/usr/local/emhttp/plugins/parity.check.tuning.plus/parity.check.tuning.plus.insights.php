@@ -42,7 +42,7 @@ function pctReportComparisons(array $r, $depth) {
         $entry = $annotations[$finish.'|'.$r['action']] ?? [];
         if (($entry['layout'] ?? '') !== $layout || isset($prior[$finish])) continue;
         $data = pctHistoryRecord($row,[],$reason,true)['data'] ?? null;
-        if (!$data || !$data['fullCheck'] || (int)$data['sizeKiB'] !== $r['size']
+        if (!$data || !$data['fullCheck'] || pctReportHistorySize($fields, $entry, $data) !== $r['size']
             || $data['mode'] !== ($r['correct'] ? 'correcting' : 'noncorrecting')) continue;
         $prior[$finish] = ['runtime'=>$data['runtimeSeconds'],'errors'=>$data['errors'],
             'increments'=>$data['increments'],'inactive'=>$data['inactiveSeconds'],

@@ -290,6 +290,7 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
 <script>
 (function () {
   const form = document.getElementById('pct-mail-settings');
+  const panel = document.getElementById('pct-mail');
   const status = form.querySelector('[role=status]');
   const test = form.querySelector('[data-test-mail]');
   const remove = form.querySelector('[data-remove-mail]');
@@ -351,6 +352,16 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
   function containFocus(event) {
     if (!dialog.contains(event.target)) tabs[sheets.hidden ? 0 : 1].focus();
   }
+  // An opaque sandbox cannot forward Escape. Return pointer focus to the
+  // toolbar after the browser finishes transferring it into the frame.
+  // Explicit keyboard entry still lets users scroll and Shift+Tab back.
+  let enteringByTab=false;
+  function retainPreviewKeys() {
+    if (enteringByTab) return;
+    setTimeout(()=>{
+      if (dialog.hasAttribute('open') && document.activeElement===preview) tabs[0].focus({preventScroll:true});
+    },0);
+  }
   function openPreview(reply) {
     if (typeof reply.html!=='string' || !reply.html) throw new Error();
     pages=Array.isArray(reply.pages) ? reply.pages : [];
@@ -373,6 +384,7 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
       document.addEventListener('focusin',containFocus);
     }
     document.documentElement.classList.add('pct-report-open');
+    window.addEventListener('blur',retainPreviewKeys);
     tabs[0].focus({preventScroll:true});
   }
   function dismissPreview() {
@@ -383,8 +395,9 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
       document.removeEventListener('focusin',containFocus);
     }
     document.documentElement.classList.remove('pct-report-open');
+    window.removeEventListener('blur',retainPreviewKeys);
     clearPreview();
-    trigger.focus({preventScroll:true});
+    (panel.open ? trigger : panel.querySelector('summary')).focus({preventScroll:true});
   }
   close.onclick=dismissPreview;
   dialog.oncancel=event=>{event.preventDefault(); dismissPreview();};
@@ -396,6 +409,10 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
   };});
   zoom.onclick=()=>zoomPage(!sheets.classList.contains('pct-zoomed'));
   dialog.addEventListener('keydown',event=>{
+    if (event.key==='Tab') {
+      enteringByTab=true;
+      setTimeout(()=>{enteringByTab=false;},0);
+    }
     if (event.key==='Escape') {
       event.preventDefault();
       dismissPreview();
@@ -415,7 +432,7 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
       }
     }
   });
-  const badge = document.querySelector('#pct-mail summary small');
+  const badge = panel.querySelector('summary small');
   const messages = {
     preview: <?=pctJ('Preview ready. No email was sent.')?>,
     missing: <?=pctJ('This report is unavailable or changed. Reload History and try again.')?>,
@@ -493,22 +510,30 @@ html.pct-report-open, html.pct-report-open body {overflow:hidden}
     controls.forEach(el=>el.disabled=true);
     status.textContent=<?=pctJ('Waiting')?>+'…';
     let result='failed', httpError='';
+    const request=action==='preview' ? new AbortController() : null;
+    const cancelPreview=()=>{if (!panel.open) request.abort();};
+    if (request) panel.addEventListener('toggle',cancelPreview);
     try {
       const response=await fetch(form.getAttribute('action'),{method:'POST',body:data,headers:{'X-PCT-Token':token},
-        credentials:'same-origin',cache:'no-store',redirect:'error'});
+        credentials:'same-origin',cache:'no-store',redirect:'error',signal:request?.signal});
       if (response.ok) {
         const reply=await response.json();
         result=reply.result;
         if (result==='sent' && (action==='last' || fields.pdf.value==='off')) result='delivered';
-        if (action==='preview' && result==='preview') openPreview(reply);
+        if (request && !request.signal.aborted && panel.open && result==='preview') openPreview(reply);
         if (result==='saved' || result==='removed') form.dataset.revision=reply.revision;
       } else httpError=' (HTTP '+response.status+')';
     } catch (_) {
       if (action==='preview') clearPreview();
       result='failed';
     } finally {
+      if (request) panel.removeEventListener('toggle',cancelPreview);
       controls.forEach((el,i)=>el.disabled=disabled[i]);
       busy=false;
+    }
+    if (request && (request.signal.aborted || !panel.open)) {
+      status.textContent='';
+      return;
     }
     if (result==='stale') {
       controls.forEach(el=>el.disabled=true);

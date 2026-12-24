@@ -1,6 +1,16 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.12**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.13**
+
+## 2026.12.23.13 development
+
+- Keep [Assistant](Parity-Assistant) ranges when the first matching observation arrives late. Remember percentage inputs after reopening.
+- Keep recorded errors through counter resets. Check completion identity before shutdown or suppressing native notifications. Preserve restart positions across repeated stop events and report checkpoint write failures.
+- Wait for cooling when heat overlaps backup or mover. Confirm delayed pause times against the same operation. Ignore old [schedule](Scheduling) callbacks after Apply.
+- Distinguish active time from time spent paused before a cancellation or failure. Preserve later native failures in [History](Parity-History) and compare older reports when a matching size is available.
+- Accept exact one-degree decimal gaps. Ignore hidden Custom entries in Daily and Weekly modes. Close previews with Escape after clicking the email. Collapsing Email reports cancels a pending preview.
+
+Hard-refresh the webGUI after updating. Existing settings are retained.
 
 ## 2026.12.23.12 development
 

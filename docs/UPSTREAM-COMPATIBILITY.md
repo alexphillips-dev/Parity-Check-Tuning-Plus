@@ -28,7 +28,7 @@ default values, stored state, cron rules, or native host controls.
 | --- | --- |
 | Settings | All 39 retained keys/defaults match after naming normalization except the explicitly quieter background-information default. |
 | Operation policies | Scheduled, manual, automatic, read-check, parity-check, rebuild/sync, and clear flag bindings retain their behavior. |
-| Scheduling | Valid daily, weekly, and custom cron output retains the same native command forms and monitor intervals after naming normalization. |
+| Scheduling | Daily, weekly and custom jobs keep the same times and monitor intervals. Dev adds a schedule revision to pause and resume jobs. The checker verifies those arguments before comparing the remaining cron output. |
 | Kernel state | Running speed values above one remain valid. Paused state is an active operation with zero `mdResync`; malformed/stopped state is now guarded. |
 | Position units | Native positions/sizes are in 1 KiB units. Command offsets use 512-byte sectors and align down to eight sectors. |
 | Lifecycle | The six retained dispatchers have the same executable bodies after naming normalization. The nine retired handlers only exited. |

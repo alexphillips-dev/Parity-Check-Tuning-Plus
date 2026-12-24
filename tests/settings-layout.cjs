@@ -47,7 +47,7 @@ async function inspectReportDialog(page, legacy) {
       const data = request.body;
       if (data.get('action') !== 'preview' || ['username','password','host','from','to'].some(key => data.has(key)))
         throw new Error('Unexpected preview request');
-      return {ok:true, json:async () => ({result:'preview',html:'<p>Message</p>',
+      return {ok:true, json:async () => ({result:'preview',html:'<p>Message</p><div style="height:3000px"></div>',
         ...(data.get('pdf') === 'off' ? {} : {pdf:btoa('%PDF-1.4'),pages:[svg,svg]})})};
     };
   }, legacy);
@@ -85,9 +85,53 @@ async function inspectReportDialog(page, legacy) {
   assert.ok(await dialog.locator('#pct-mail-download').isHidden());
   assert.ok(await dialog.locator('#pct-tab-pdf').isHidden());
   assert.ok(await dialog.locator('.pct-page-tools').isHidden());
+  const message = page.frameLocator('#pct-mail-preview').locator('p');
+  const waitForScroll = async () => {
+    // The sandbox disables scripts, including timers and animation callbacks.
+    for (let attempt=0; attempt<50; attempt++) {
+      if (await message.evaluate(el => el.ownerDocument.scrollingElement.scrollTop > 0)) return;
+      await new Promise(resolve => setTimeout(resolve,40));
+    }
+    assert.fail('Email content did not scroll');
+  };
+  await message.click();
+  await page.waitForFunction(() => document.activeElement.id === 'pct-tab-email');
+  await dialog.locator('iframe').hover();
+  await page.mouse.wheel(0,300);
+  await waitForScroll();
+  await page.keyboard.press('Escape');
+  assert.ok(await dialog.isHidden(), 'Clicking and scrolling in the email must not swallow Escape');
+  assert.ok(await trigger.evaluate(el => el === document.activeElement));
+  await trigger.click();
+  await message.waitFor({state:'visible',timeout:3000});
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('PageDown');
+  await waitForScroll();
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id),'pct-tab-email');
   await dialog.locator('[data-close]').click();
   assert.ok(await dialog.isHidden());
   await page.locator('#pct-mail-options select[name=pdf]').selectOption('detailed');
+  // A delayed response can arrive after cancellation. Reopening the disclosure
+  // must not revive the obsolete preview, even when the transport ignores abort.
+  await page.evaluate(() => {
+    const original=window.fetch;
+    window.fetch=(url,request)=>new Promise(resolve=>{
+      window.finishPreview=()=>resolve(original(url,request));
+      window.pendingSignal=request.signal;
+    });
+  });
+  await trigger.click();
+  const summary = page.locator('#pct-mail > summary');
+  await summary.click();
+  await page.waitForFunction(() => window.pendingSignal.aborted, null, {timeout:3000});
+  await summary.click();
+  await page.evaluate(() => window.finishPreview());
+  await page.waitForFunction(() => !document.querySelector('#pct-mail [data-preview]').disabled);
+  assert.ok(await dialog.isHidden());
+  assert.ok(await summary.evaluate(el => el === document.activeElement));
+  assert.equal(await dialog.locator('[srcdoc],img[src],a[href]').count(),0);
+  assert.ok(await page.evaluate(() => !document.documentElement.classList.contains('pct-report-open')));
   await dialog.evaluate(el => { delete el.showModal; });
 }
 
@@ -238,6 +282,29 @@ async function main() {
           const form = document.getElementById('parityTuningPlusPage');
           form.parityTuningPlusScheduled.value = '1';
           presetParityTuningPlus(form);
+          form.parityTuningPlusFrequency.value='1';
+          form.parityTuningPlusResumeCustom.value='0 1 * * *'.padEnd(257);
+          form.parityTuningPlusPauseCustom.value='0 3 * * *';
+          if (checkCustomOptions(form,false)) throw Error('Oversized custom cron accepted');
+          for (const mode of ['0','2']) {
+            form.parityTuningPlusFrequency.value=mode;
+            presetParityTuningPlus(form);
+            if (!submitParityTuningPlus(form,null)) throw Error('Hidden cron blocked Apply');
+            const saved=JSON.parse(form.elements['#arg[2]'].value);
+            if ('parityTuningPlusResumeCustom' in saved || 'parityTuningPlusPauseCustom' in saved)
+              throw Error('Hidden custom value submitted');
+          }
+          form.parityTuningPlusHeat.value='1';
+          form.parityTuningPlusHeatHigh.value='3.1';
+          form.parityTuningPlusHeatLow.value='4.10';
+          if (!submitParityTuningPlus(form,null)) throw Error('Valid one-degree difference blocked');
+          form.parityTuningPlusHeatLow.value='4.09999999999999999';
+          if (submitParityTuningPlus(form,null)) throw Error('Sub-degree difference accepted');
+          if (!submitParityTuningPlus(form,{submitter:document.getElementById('Defaults')}))
+            throw Error('Invalid heat offsets blocked Defaults');
+          const preview=parityTuningPlusSettings(form,true);
+          if ('parityTuningPlusHeatLow' in preview || preview.parityTuningPlusFrequency!=='2')
+            throw Error('Schedule preview included unrelated fields or omitted the frequency');
         });
         await page.addStyleTag({content:'.inline_help{display:block}'});
         assert.deepEqual(await inspect(page, true), [], 'Expanded help must not disrupt setting columns');

@@ -6,6 +6,22 @@ require_once __DIR__.'/parity.check.tuning.plus.history.store.php';
 require_once __DIR__.'/parity.check.tuning.plus.completion.php';
 require_once __DIR__.'/parity.check.tuning.plus.wait.php';
 
+// A native row can share an end time with an annotation. Match the persisted
+// Plus row, allowing only reconciliation of status and errors, before using its size.
+function pctReportHistorySize(array $fields, $entry, $data) {
+    if (!$data || !is_string($entry['row'] ?? null)
+        || ($entry['finish'] ?? null) !== pctHistoryTimestamp($fields[0])
+        || ($entry['action'] ?? null) !== ($fields[5] ?? '')) return null;
+    $saved = explode('|',$entry['row']);
+    if (array_diff_key($fields,[3=>1,4=>1]) !== array_diff_key($saved,[3=>1,4=>1])) return null;
+    $size = $data['sizeKiB'];
+    $recorded = pctHistoryAnnotationSize($entry);
+    if ($size === null && count($fields) === 9) return $recorded;
+    if (!$size || (float)(int)$size !== (float)$size) return null;
+    if ((isset($entry['sizeKiB']) || isset($entry['report']['size'])) && $recorded !== (int)$size) return null;
+    return (int)$size;
+}
+
 // Re-read reconciled History on every request. The browser selects an opaque
 // snapshot, never supplies a report body, action, recipient or filesystem path.
 function pctReportChoices() {
@@ -17,17 +33,13 @@ function pctReportChoices() {
         $action = $fields[5] ?? '';
         if (!$finish || !preg_match('/^(?:check(?: [PQ]){0,2}|(?:recon|clear)(?: (?:[PQ]|D?[0-9]{1,3})){0,2})$/D',$action)) continue;
         $entry = $annotations[$finish.'|'.$action] ?? [];
-        if (!isset($entry['row']) || !is_string($entry['row'])) continue;
-        // Only replay a Plus completion. Reconciliation may change status and errors.
-        $saved = explode('|',$entry['row']);
-        if (array_diff_key($fields,[3=>1,4=>1]) !== array_diff_key($saved,[3=>1,4=>1])) continue;
         $data = pctHistoryRecord($row,[],$reason,true)['data'] ?? null;
         if (!$data || !$data['runtimeSeconds'] || $data['elapsedSeconds'] < $data['runtimeSeconds']
             || $data['elapsedSeconds'] > $finish || !$data['increments'] || $data['errors'] === null
             || $data['status'] === null || in_array($data['operation'],['unknown','partial'],true)
             || ($data['operation']==='paritycheck' && $data['mode']==='unknown')) continue;
-        $size = $data['sizeKiB'] ?? $entry['report']['size'] ?? null;
-        if (!is_numeric($size) || $size <= 0 || $size > PHP_INT_MAX/1024) continue;
+        $size = pctReportHistorySize($fields, $entry, $data);
+        if ($size === null) continue;
         $id = hash('sha256',$row);
         $choices[$id] = ['data'=>$data,'action'=>$action,'end'=>$finish,'size'=>(int)$size,'entry'=>$entry];
         if (count($choices) >= 25) break;

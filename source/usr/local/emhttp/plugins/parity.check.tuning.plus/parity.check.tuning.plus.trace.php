@@ -71,22 +71,22 @@ function pctTraceObserve(array $records, $owner = null) {
 function pctTraceSegments(array $records, array $owners, $exit, $reached, $offset) {
     $segments = [];
     $peaks = [];
+    $ends = pctProgressSegmentEnds($records);
     $size = max(array_column($records,10));
     foreach ($records as $row) {
         $start = (int)$row[3];
-        $end = (int)$row[4];
+        $end = $ends[$start] ?? 0;
         $event = $row[0];
-        $peaks[$start] = max($peaks[$start] ?? 0,(int)$row[5]);
+        $peaks[$start] = max($peaks[$start] ?? 0, pctProgressCheckpointErrors($row));
         if ($start <= 0) continue;
         $terminal = in_array($event,['COMPLETED','CANCELLED'],true);
         if (!$terminal && !pctPausedTrigger($row) && !in_array($event,['STOPPING','PAUSE','PAUSE (MANUAL)','PAUSE (RESTART)'],true)) continue;
-        $prior = $segments[$start] ?? [];
         $reason = $terminal ? ($exit === 0 ? 'complete' : ($exit === -4 ? 'canceled' : 'failed'))
             : ($owners[$start] ?? (in_array($event,['STOPPING','PAUSE (RESTART)'],true) ? 'restart' : 'unowned'));
         $position = $terminal ? ($exit === 0 ? $reached : null) : (int)$row[9];
         // Keep a measured position even if the kernel never reported a
         // finish. It is the baseline for the following segment, not a rate.
-        $segments[$start] = ['start'=>$start+$offset,'end'=>max($end+$offset,$prior['end'] ?? 0),
+        $segments[$start] = ['start'=>$start+$offset,'end'=>$end+$offset,
             'position'=>$position > 0 && $position <= $size ? $position : null,
             'errors'=>$peaks[$start],'reason'=>$reason];
     }

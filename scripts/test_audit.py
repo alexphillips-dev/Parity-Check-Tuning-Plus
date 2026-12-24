@@ -81,6 +81,11 @@ class Audit(unittest.TestCase):
         return dict(PCT_PLUS_DISPATCH='fixture',PCT_PLUS_PREVIOUS_START=str(previous))
 
     def command_hook(self, *arguments, previous=0):
+        # Invoke generated schedule callbacks with their actual configuration revision.
+        if arguments in [('pause',), ('resume',)] and self.marker('cron').is_file():
+            token = re.search(r'"'+arguments[0]+r'" ([0-9a-f]{64}) ', self.marker('cron').read_text())
+            if token:
+                arguments += (token[1],)
         env = dict(os.environ, PCT_PLUS_FIXTURE=str(self.root), PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
         if arguments[2:3]==('check',):
             env.update(self.dispatch_env(previous))
@@ -1766,6 +1771,78 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         self.assertEqual(self.host.cfg.read_bytes(), before)
         self.host.command('defaults')
         self.assertEqual(self.host.cfg.read_bytes(), (self.host.plugin/'default.cfg').read_bytes())
+
+    def test_superseded_cron_actions_cannot_change_window_or_array(self):
+        self.active()
+        self.disk(30)
+        self.host.simulate_kernel()
+        settings = {'parityTuningPlusManual':'1', 'parityTuningPlusFrequency':'1',
+                    'parityTuningPlusPauseCustom':'5 * * * *', 'parityTuningPlusResumeCustom':'15 * * * *'}
+        self.host.command('apply-settings', arguments=(json.dumps(settings),))
+        previous = re.search(r'"resume" ([0-9a-f]{64}) ', self.marker('cron').read_text())[1]
+        settings['parityTuningPlusResumeCustom'] = '30 * * * *'
+        self.host.command('apply-settings', arguments=(json.dumps(settings),))
+        self.assertNotIn(previous, self.marker('cron').read_text())
+        self.command_hook('pause', previous)
+        self.assertFalse(self.marker('window-edge').exists())
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.command_hook('pause')
+        self.assertTrue(self.marker('window-pause').is_file())
+        edge = self.marker('window-edge').read_bytes()
+        self.command_hook('resume', previous)
+        self.assertEqual(self.marker('window-edge').read_bytes(), edge)
+        self.assertFalse(self.marker('increment').exists())
+        self.assertEqual((self.root/'mdcmd-calls').read_text(), 'nocheck PAUSE\n')
+        self.command_hook('resume')
+        self.assertEqual((self.root/'mdcmd-calls').read_text(), 'nocheck PAUSE\ncheck resume\n')
+
+    def test_schedule_change_between_window_record_and_native_write(self):
+        import fcntl
+        self.active()
+        self.disk(30)
+        self.host.simulate_kernel()
+        settings = {'parityTuningPlusManual':'1', 'parityTuningPlusFrequency':'1',
+                    'parityTuningPlusPauseCustom':'5 * * * *', 'parityTuningPlusResumeCustom':'15 * * * *'}
+        self.host.command('apply-settings', arguments=(json.dumps(settings),))
+        revision = re.search(r'"pause" ([0-9a-f]{64}) ', self.marker('cron').read_text())[1]
+        env = dict(os.environ, PCT_PLUS_FIXTURE=str(self.root), PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
+        # Stop the callback after its edge was recorded but before it can dispatch.
+        with self.marker('transition.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            with subprocess.Popen(['php', '-d', 'short_open_tag=1', str(self.main), 'pause', revision],
+                                  env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as job:
+                try:
+                    for _ in range(300):
+                        if self.marker('window-edge').exists() or job.poll() is not None:
+                            break
+                        time.sleep(.01)
+                    self.assertTrue(self.marker('window-edge').exists())
+                    settings['parityTuningPlusPauseCustom'] = '35 * * * *'
+                    self.host.command('apply-settings', arguments=(json.dumps(settings),))
+                finally:
+                    fcntl.flock(lock, fcntl.LOCK_UN)
+                out, err = job.communicate(timeout=15)
+                self.assertEqual((job.returncode, err), (0, ''), out+err)
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.assertFalse(self.marker('window-edge').exists())
+        self.assertFalse(self.marker('window-pause').exists())
+
+    def test_legacy_cron_upgrade_keeps_window_and_rejects_already_queued_job(self):
+        self.active()
+        self.disk(30)
+        self.host.simulate_kernel()
+        self.configure({'parityTuningPlusFrequency':'1','parityTuningPlusManual':'1'})
+        self.host.command('config')
+        cron = self.marker('cron')
+        cron.write_text(re.sub(r' [0-9a-f]{64} &>', ' &>', cron.read_text()))
+        self.command_hook('resume')
+        self.assertTrue(self.marker('increment').exists())
+        self.host.command('updatecron')
+        self.assertTrue(self.marker('increment').exists())
+        env = dict(os.environ, PCT_PLUS_FIXTURE=str(self.root), PATH=str(self.root/'bin')+os.pathsep+os.environ['PATH'])
+        subprocess.run(['php','-d','short_open_tag=1',str(self.main),'pause'],env=env,check=True,timeout=10)
+        self.assertFalse((self.root/'mdcmd-calls').exists())
+        self.assertTrue(self.marker('increment').exists())
 
     def test_interrupted_schedule_commit_recovers_from_saved_settings(self):
         self.native_state(mdState='STARTED')

@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.12">
+<!ENTITY version "2026.12.23.13">
 <!ENTITY branch "dev">
-<!ENTITY md5 "f7926b80b9ea7737e64d50b7108c18ac">
-<!ENTITY sha256 "60e653c50311aab0e63cffa544b085b27522ca1b5a7f2eca2f2dd2af463edbbe">
+<!ENTITY md5 "95efae3217c3f4c81e5e76d78ec38757">
+<!ENTITY sha256 "384f95521cb2c99b061a590959b5d2ca29fa0fce1c40d693ab1841c6223580ca">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,15 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.23.13
+
+- Keep verified Assistant bounds through delayed starts and pauses. Preserve accepted percentage settings after reopening.
+- Retain observed errors if native counters reset. Block completion shutdown on inconsistent terminal evidence. Preserve native notices when identity is uncertain.
+- Respect cooling thresholds during backup and mover pauses. Confirm delayed pause times, ignore obsolete scheduled commands and protect restart checkpoints.
+- Keep paused time out of active runtime after cancellation or failure. Preserve late failures in History and use verified sizes for older report comparisons.
+- Accept exact one-degree decimal gaps and ignore inactive Custom fields. Fix Escape after clicking the email preview and cancel pending previews when collapsed.
+- Hard-refresh the webGUI after updating. Saved Plus settings are retained.
+
 ### 2026.12.23.12
 
 - Preview the email and PDF in a popup without leaving your settings. Browse pages, zoom and download the PDF when attachments are enabled.

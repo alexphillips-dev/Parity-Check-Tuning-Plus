@@ -4,7 +4,7 @@
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
 **Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.12`
+**Development release:** `2026.12.23.13`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -17,6 +17,8 @@ Stable releases are published on `main`. Read the [current stable release notes]
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 
 The cumulative notes cover all five reviewed original issue reports (#16, #17, #19, #21, and #22), the completed/canceled notification fix, and every connected repair from the source audit and later Plus development. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation) summarizes those reports and their evidence.
+
+The [2026.12.23.13 development release](docs/releases/2026.12.23.13.md) protects delayed Assistant starts, keeps recorded errors through counter resets, and checks restart and completion evidence. It also fixes overlapping cooling holds, stale schedule callbacks, History timing, settings validation and report previews.
 
 The [2026.12.23.12 development release](docs/releases/2026.12.23.12.md) opens email and PDF previews in one dialog with page navigation, zoom and download controls.
 
@@ -234,7 +236,7 @@ Open **Settings → Scheduler → Parity Check Tuning Plus**. Expand **Email rep
 
 An increment report waits for a confirmed native pause time. If another tab changes the saved settings, reload before saving, testing or removing them. A pending report is skipped if its settings change before dispatch. A message already being sent cannot be recalled. Each login field accepts up to 512 UTF-8 bytes.
 
-Use **Preview email and PDF** with sample data before configuring SMTP, or select a compatible record from History. The popup opens on the **Email** tab using your current options. When the attachment is enabled, switch to **PDF** to browse pages, zoom or download the file. The preview uses the same layout as the attachment. Fonts can vary slightly by device. On small screens the preview fills the display. Close it with the × button or Escape to return to the settings. Previewing saves nothing and sends no email.
+Use **Preview email and PDF** with sample data before configuring SMTP, or select a compatible record from History. The popup opens on the **Email** tab using your current options. When the attachment is enabled, switch to **PDF** to browse pages, zoom or download the file. The preview uses the same layout as the attachment. Fonts can vary slightly by device. On small screens the preview fills the display. Close it with the × button or Escape to return to the settings. If you tabbed into the email to scroll it, press Shift+Tab to return to the dialog controls first. Collapsing Email reports cancels a pending preview. Previewing saves nothing and sends no email.
 
 Sending the latest completed report requires saved email settings and confirmation. It always uses the latest eligible completion shown when the page loaded, independent of the preview selection. Reload after a new completion.
 

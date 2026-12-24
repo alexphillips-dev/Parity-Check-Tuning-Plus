@@ -458,6 +458,48 @@ register_shutdown_function(static function () {
         a.host.command('analyze')
         self.assertIn('Fewer than three',self.message(5,'completion','COMPLETED')[0])
 
+    def test_pre_611_report_comparisons_use_verified_annotation_size(self):
+        a = self.a
+        (a.root/'etc/unraid-version').write_text('version="6.10.3"\n')
+        self.post('save','saved')
+        for i in range(4):
+            a.host.command('nocorrect')
+            start = int(a.marker('progress').read_text().splitlines()[1].split('|')[3])
+            a.native_state(mdResyncPos=0,mdResync=0,sbSynced2=start+(1800 if i==3 else 900),sbSyncExit=0)
+            a.host.command('analyze')
+        text, _, pdf = self.message(4,'completion','COMPLETED')
+        self.assertIn('Median speed (3)',text)
+        self.assertIn(b'Speed -50.0% vs median of 3 similar checks',pdf)
+        overlay = a.marker('history.overlay')
+        entries = json.loads(overlay.read_text())
+        first, second, third, last = sorted(entries.values(),key=lambda e:e['finish'])
+        self.assertTrue(all(len(e['row'].split('|')) == 9 for e in entries.values()))
+        self.assertEqual(first['sizeKiB'],1000)
+        del first['report']  # Outside the detailed report retention limit.
+        del second['sizeKiB']  # Earlier Plus snapshot.
+        key = hashlib.sha256(last['row'].encode()).hexdigest()
+        def preview():
+            overlay.write_text(json.dumps(entries))
+            return self.post('preview','preview',record=key)['html']
+        self.assertIn('Median speed (3)',preview())
+        # Same timestamp and action, but a different size cannot overwrite the legacy result.
+        native = a.root/'boot/config/parity-checks.log'
+        stamp = second['row'].split('|')[0]
+        other = f'{stamp}|900|1|-5|9|check P|2000'
+        native.write_text(other+'\n')
+        self.assertIn(other, a.host.history_rows())
+        self.assertIn('Median speed (3)',preview())
+        native.write_text('')
+        for invalid in [None, 0, '1000', 1000.1, 999]:
+            second['report']['size'] = invalid
+            self.assertIn('Fewer than three',preview())
+        second['report']['size'] = 1000
+        third['report']['size'] = 999
+        self.assertIn('Fewer than three',preview())
+        third['report']['size'] = 1000
+        third['layout'] = 'different'
+        self.assertIn('Fewer than three',preview())
+
     def test_schedule_forecast_and_observation_boundaries(self):
         result = self.a.host.helper("""(function(){
             require PARITY_TUNING_PLUS_EMHTTP_DIR.'/parity.check.tuning.plus.trace.php';

@@ -37,6 +37,7 @@ define('PARITY_TUNING_PLUS_BOOT_DIR',    PLUGINS_DIR . '/' . PARITY_TUNING_PLUS_
 define('PARITY_TUNING_PLUS_FILE_PREFIX', PARITY_TUNING_PLUS_BOOT_DIR . '/' . PARITY_TUNING_PLUS_PLUGIN . '.');
 
 define('PARITY_TUNING_PLUS_DEFAULTS_FILE', PARITY_TUNING_PLUS_EMHTTP_DIR . '/default.cfg');
+define('PARITY_TUNING_PLUS_SCHEDULE_FIELDS', '^parityTuningPlus(?:Scheduled|Manual|Automatic|Recon|Clear|Frequency|(?:Resume|Pause)(?:Day|Hour|Minute|Custom))$');
 define('PARITY_TUNING_PLUS_CFG_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'cfg');
 define('PARITY_TUNING_PLUS_LOG_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'log');
 define('PARITY_TUNING_PLUS_HISTORY_OVERLAY', PARITY_TUNING_PLUS_FILE_PREFIX . 'history.overlay');
@@ -119,7 +120,15 @@ function pctNormalizeConfig(array $config) {
 }
 
 function pctHeatOffsetsValid(array $config) {
-    return (float)($config['parityTuningPlusHeatLow'] ?? 8) - (float)($config['parityTuningPlusHeatHigh'] ?? 3) >= 1;
+    $pause = (string)($config['parityTuningPlusHeatHigh'] ?? 3);
+    $resume = (string)($config['parityTuningPlusHeatLow'] ?? 8);
+    // Preserve the historical interpretation of hand-edited scientific notation.
+    if (strpbrk($pause.$resume, 'eE') !== false) return (float)$resume - (float)$pause >= 1;
+    // Compare decimal fractions as digits: 4.1 - 3.1 rounds below one in binary.
+    [$high, $highFraction] = array_pad(explode('.', $pause, 2), 2, '');
+    [$low, $lowFraction] = array_pad(explode('.', $resume, 2), 2, '');
+    $gap = (int)$low - (int)$high;
+    return $gap > 1 || ($gap === 1 && strcmp(rtrim($lowFraction, '0'), rtrim($highFraction, '0')) >= 0);
 }
 
 // Only want this line active while debugging to help clear up all PHP errors.

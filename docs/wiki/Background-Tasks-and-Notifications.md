@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.12**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.13**
 
 ## Email reports on dev
 
@@ -15,11 +15,11 @@ If another tab saves or removes the settings, reload this page to review the cur
 
 On dev, verified native pauses and resumes are recorded regardless of the parent process. When the first observation is already paused, a coherent native start and pause contribute to the final duration and error count. An increment email requires an observed running segment and a native finish time later than its start. A later confirmed pause takes precedence over the initial observation time when calculating runtime.
 
-Plus records a running segment before a backup or mover can pause it on first detection. A verified native abort (exit code `-5`) qualifies for a failure report. Internal restart bookkeeping does not. Elapsed time spans the first segment start through the final finish. Errors show the highest count observed at a pause, stop or completion, including the matching native History result. Adding counts across segments could count the same errors twice.
+Plus records a running segment before a backup or mover can pause it on first detection. A verified native abort (exit code `-5`) qualifies for a failure report. Internal restart bookkeeping does not. Elapsed time spans the first segment start through the final finish. Errors show the highest verified count observed while running, paused, stopped or finished, including the matching native History result. Adding counts across segments could count the same errors twice.
 
 The HTML and plain-text versions use the configured language. The printable A4 PDF uses English technical labels and a progress gauge. The time breakdown shows active time as a share of elapsed time. The details include the recorded trigger and native status. Compare active and elapsed time to see time spent inactive. Average speed uses bytes processed per active second in decimal MB/s. Position and size are in KiB, with decimal TB for capacity. A dash means the value is unavailable. Canceled operations do not claim full coverage. Reports include operation timing, errors, native action, exit status and versions. No disk serials or raw logs are attached.
 
-Use **Preview email and PDF** with sample data before configuring SMTP, or select a compatible record from History. The popup opens on the **Email** tab using your current options. When the attachment is enabled, switch to **PDF** to browse pages, zoom or download the file. The preview uses the same layout as the attachment. Fonts can vary slightly by device. On small screens the preview fills the display. Close it with the × button or Escape to return to the settings. Previewing saves nothing and sends no email.
+Use **Preview email and PDF** with sample data before configuring SMTP, or select a compatible record from History. The popup opens on the **Email** tab using your current options. When the attachment is enabled, switch to **PDF** to browse pages, zoom or download the file. The preview uses the same layout as the attachment. Fonts can vary slightly by device. On small screens the preview fills the display. Close it with the × button or Escape to return to the settings. If you tabbed into the email to scroll it, press Shift+Tab to return to the dialog controls first. Collapsing Email reports cancels a pending preview. Previewing saves nothing and sends no email.
 
 Sending the latest completed report requires saved email settings and confirmation. It always uses the latest eligible completion shown when the page loaded, independent of the preview selection. Reload after a new completion.
 
@@ -30,6 +30,8 @@ Increment reports show the pause owner, observed restrictions, remaining work an
 The detailed PDF plots active intervals and speed by increment. The email lists up to 10 recent increments. Compare with 3, 5 (default) or 10 earlier full checks of the same action, mode, size and recorded slot layout. A median needs at least three matches. A speed drop of 15% or more prompts a review. This comparison cannot detect a replacement drive of the same size in the same slot.
 
 Temperatures are sampled in Celsius by array slot. First, peak and latest describe observations, which can miss peaks or be interrupted by a reboot. Limits reflect the latest observed heat settings. Enable drive rows for individual readings in a detailed PDF. A dash marks missing data. No serial numbers are needed.
+
+For older Unraid layouts without a size column, report comparisons can use the matching Plus annotation or its saved measurements. An unknown or conflicting size excludes the result from comparisons.
 
 History previews use up to 25 recent compatible Plus results. The last 10 tracked operations retain detailed measurements for up to 128 recent increments each. Older records can lack coverage, temperature, timing or layout data. The plugin keeps the original History rows. Removing email settings does not delete History.
 
@@ -58,6 +60,8 @@ Background markers store JSON:
 | `notified` | Plus sent the start notification. |
 
 Mover and backup are observed together under a background-state lock. Ownership can transfer through overlapping tasks. Finishing mover while backup remains active cannot cause an early resume.
+
+When a native pause time arrives late, Plus checks the command, operation and paused position before accepting the timestamp. Older delivery receipts may lack enough operation details to suppress a native notification after updating.
 
 Manual pauses retain priority while mover, backup, and heat conditions are tracked. Before resuming, Plus checks the same pause identity, live background tasks, temperature, partial-check or restart ownership, and the increment window. Hot disks can transfer a Plus-owned pause to temperature handling.
 

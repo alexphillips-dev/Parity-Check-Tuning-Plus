@@ -1,6 +1,6 @@
 # Parity history
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.12**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.13**
 
 Open History on Main or under **Settings > Scheduler**. Plus merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
 
@@ -29,6 +29,8 @@ History reads dated four-field Unraid records alongside later layouts. Look for 
 If rows are skipped, expand **Records skipped** for counts of unsupported layouts, invalid timestamps and malformed records. The counts apply to the loaded history before filters. The viewer leaves the original log intact.
 
 ## Read the timing details
+
+On dev, canceling a paused check or observing a failure during the pause preserves the measured active interval. For example, ten minutes running followed by fifty minutes paused gives one hour elapsed, ten minutes active and fifty minutes inactive. Later native failures take precedence over cancellation for the same operation.
 
 Select a row or focus the operation button and press Enter or Space. The details show available size, increments, correction mode, trigger and native result. Runtime counts active work. Elapsed time includes pauses. If both are available and consistent, the bar shows the active share and the rest of the elapsed time.
 

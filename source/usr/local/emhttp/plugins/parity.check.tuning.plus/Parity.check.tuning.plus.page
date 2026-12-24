@@ -160,7 +160,7 @@ $(document).ready(function(){
 });
 
 function normalizedCron(value) {
-    if (/[\r\n\x00]/.test(value)) return false;
+    if (value.length > 256 || /[\r\n\x00]/.test(value)) return false;
     const {bounds, names, part: pattern} = <?=json_encode(pctCronGrammar(), JSON_HEX_TAG)?>;
     const fields = value.replace(/^[ \t]+|[ \t]+$/g, '').toLowerCase().split(/[ \t]+/);
     if (fields.length !== bounds.length) return false;
@@ -283,12 +283,21 @@ function checkHeatVeryLarge(value) {
 }
 
 function checkHeatLow(form) {
-  var difference = form.parityTuningPlusHeatLow.value - form.parityTuningPlusHeatHigh.value;
-  if (difference < 1 ) {
-    swal({title: <?=pctJ('Temperature Pause and Resume?')?>,
-          text:<?=pctJ('The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature')?>,
-          icon:"warning"});
-    }
+  if (form.parityTuningPlusHeat.value === '0') return true;
+  const pause = form.parityTuningPlusHeatHigh.value;
+  const resume = form.parityTuningPlusHeatLow.value;
+  const decimal = /^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/;
+  // Compare the same whole and fractional parts as pctHeatOffsetsValid().
+  if (decimal.test(pause) && decimal.test(resume) && pause.length <= 256 && resume.length <= 256) {
+    const [high, highFraction=''] = pause.split('.');
+    const [low, lowFraction=''] = resume.split('.');
+    const gap = BigInt(low) - BigInt(high);
+    if (gap > 1 || (gap === BigInt(1) && lowFraction.replace(/0+$/, '') >= highFraction.replace(/0+$/, ''))) return true;
+  }
+  swal({title: <?=pctJ('Temperature Pause and Resume?')?>,
+        text:<?=pctJ('The Resume value must be greater than the Pause one for the heat related Pause and Resume to work correctly as they are both subtracted from the disk temperature warning value when calculating the desired temperature')?>,
+        icon:"warning"});
+  return false;
 }
 
 function checkAutomaticMode (form) {
@@ -348,11 +357,18 @@ function parityTuningPlusHistory() {
 	}
 }
 
-function parityTuningPlusSettings(form) {
+function parityTuningPlusSettings(form, scheduleOnly = false) {
     const settings = Object.fromEntries(Array.from(new FormData(form)).filter(([name]) => name.startsWith('parityTuningPlus')));
-    if (!plusIncrementsEnabled(form)) {
+    if (!plusIncrementsEnabled(form) || form.parityTuningPlusFrequency.value !== '1') {
         delete settings.parityTuningPlusResumeCustom;
         delete settings.parityTuningPlusPauseCustom;
+    }
+    if (scheduleOnly) {
+        const scheduleField = new RegExp(<?=json_encode(PARITY_TUNING_PLUS_SCHEDULE_FIELDS)?>);
+        for (const key of Object.keys(settings)) {
+            if (!scheduleField.test(key)) delete settings[key];
+        }
+        return settings;
     }
     if (form.parityTuningPlusHeatShutdown.value === '0') delete settings.parityTuningPlusHeatCritical;
     if (form.parityTuningPlusHeat.value === '0') {
@@ -374,14 +390,14 @@ async function previewParityTuningPlus(form) {
         native: <?=pctJ('Unraid cumulative scheduling controls increments')?>,
         disabled: <?=pctJ('Plus increments are disabled')?>, invalid: <?=pctJ('Invalid schedule')?>
     };
-    const settings = JSON.stringify(parityTuningPlusSettings(form));
+    const settings = JSON.stringify(parityTuningPlusSettings(form, true));
     try {
         const query = new URLSearchParams({settings});
         const response = await fetch('/plugins/parity.check.tuning.plus/parity.check.tuning.plus.preview.php?' + query,
             {credentials: 'same-origin', cache: 'no-store'});
         if (!response.ok && response.status !== 422) throw new Error();
         const preview = await response.json();
-        if (settings !== JSON.stringify(parityTuningPlusSettings(form))) {
+        if (settings !== JSON.stringify(parityTuningPlusSettings(form, true))) {
             view.textContent = '';
             return;
         }
@@ -413,7 +429,7 @@ function submitParityTuningPlus(form, event) {
     form.elements['#arg[1]'].value = defaults ? 'defaults' : 'apply-settings';
     form.elements['#arg[2]'].value = '';
     if (defaults) return true;
-    if (!checkCustomOptions(form)) return false;
+    if (!checkCustomOptions(form) || !checkHeatLow(form)) return false;
     form.elements['#arg[2]'].value = JSON.stringify(parityTuningPlusSettings(form));
     return true;
 }

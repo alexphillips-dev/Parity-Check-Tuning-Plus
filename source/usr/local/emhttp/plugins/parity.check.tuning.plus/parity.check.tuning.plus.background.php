@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright 2026, alexphillips-dev.
 require_once __DIR__ . '/parity.check.tuning.plus.temperature.php';
+define('PCT_PLUS_MDCMD_LOCK', '/var/run/parity.check.tuning.plus.mdcmd.lock');
 
 /** Identify a mover process, rather than a command merely mentioning mover. */
 function pctMoverCommand(array $args) {
@@ -99,15 +100,58 @@ function pctPauseIdentity(array $var) {
     return ['paused' => pctPauseOperation($var), 'pausedAt' => (int)($var['sbSynced2'] ?? 0)];
 }
 
+function pctPauseDispatch() {
+    $dispatch = trim((string)@file_get_contents(PCT_PLUS_MDCMD_LOCK));
+    return preg_match('/^pause-[a-f0-9]{32}$/D', $dispatch) ? $dispatch : null;
+}
+
+function pctPauseMarkerIdentity(array $var) {
+    $identity = pctPauseIdentity($var);
+    if ($identity['pausedAt'] === 0 && ($dispatch = pctPauseDispatch())) {
+        $identity += ['dispatch' => $dispatch, 'position' => (int)$var['mdResyncPos']];
+    }
+    return $identity;
+}
+
 function pctPauseStateMatches($state, array $var) {
     $expected = pctPauseIdentity($var);
-    return $expected['paused'] && ($state['paused'] ?? null) === $expected['paused']
-        && (!isset($state['pausedAt']) || $state['pausedAt'] === $expected['pausedAt']);
+    if (!$expected['paused'] || ($state['paused'] ?? null) !== $expected['paused']) return false;
+    if (array_key_exists('dispatch', $state)) {
+        // A zero stamp can advance only on the exact pause that Plus dispatched.
+        return ($state['pausedAt'] ?? null) === 0 && ($state['position'] ?? 0) > 0
+            && $state['position'] === (int)($var['mdResyncPos'] ?? 0)
+            && ($expected['pausedAt'] === 0 || $expected['pausedAt'] >= $expected['paused']['start'])
+            && is_string($state['dispatch']) && $state['dispatch'] === pctPauseDispatch();
+    }
+    return !array_key_exists('pausedAt', $state) || $state['pausedAt'] === $expected['pausedAt'];
+}
+
+// Pin the first observed native stamp before any blocker releases ownership.
+function pctConfirmPauseTimestamp() {
+    global $var, $parityTuningPlusPaused;
+    if (!$parityTuningPlusPaused || (int)$var['sbSynced2'] === 0 || !pctPauseDispatch()) return true;
+    $expected = pctPauseIdentity($var);
+    return pctWithStateLock(PARITY_TUNING_PLUS_FILE_PREFIX . 'transition.lock', static function () use ($expected) {
+        global $var, $parityTuningPlusPaused;
+        loadVars();
+        if (!$parityTuningPlusPaused || pctPauseIdentity($var) !== $expected) return false;
+        foreach ([PARITY_TUNING_PLUS_MANUAL_PAUSE, PARITY_TUNING_PLUS_HOT_FILE, PARITY_TUNING_PLUS_WINDOW_PAUSE,
+                  PARITY_TUNING_PLUS_BACKUP_FILE, PARITY_TUNING_PLUS_MOVER_FILE] as $path) {
+            $state = json_decode((string)@file_get_contents($path), true);
+            if (!isset($state['dispatch']) || !pctPauseStateMatches($state, $var)) continue;
+            // Atomic replacement changes mtime. Preserve the excessive-heat wait timer.
+            if ($path === PARITY_TUNING_PLUS_HOT_FILE) $state['heatSince'] = @filemtime($path);
+            unset($state['dispatch'], $state['position']);
+            $state['pausedAt'] = (int)$var['sbSynced2'];
+            if (!pctAtomicStateWrite($path, json_encode($state))) return false;
+        }
+        return true;
+    });
 }
 
 function pctRecordHeatPause($drives) {
     global $var;
-    $identity = pctPauseIdentity($var);
+    $identity = pctPauseMarkerIdentity($var);
     if (!$identity['paused']) return false;
     $state = json_encode($identity + ['drives' => $drives]);
     return $state !== false && pctAtomicStateWrite(PARITY_TUNING_PLUS_HOT_FILE, $state);
@@ -118,6 +162,11 @@ function pctOwnsHeatPause() {
     return pctOwnsPauseMarker(PARITY_TUNING_PLUS_HOT_FILE, $var);
 }
 
+function pctHeatPauseSince() {
+    $state = json_decode((string)@file_get_contents(PARITY_TUNING_PLUS_HOT_FILE), true);
+    return is_int($state['heatSince'] ?? null) ? $state['heatSince'] : @filemtime(PARITY_TUNING_PLUS_HOT_FILE);
+}
+
 function pctOwnsPauseMarker($path, array $var) {
     if (!is_file($path)) return false;
     $state = json_decode((string)@file_get_contents($path), true);
@@ -125,7 +174,7 @@ function pctOwnsPauseMarker($path, array $var) {
 }
 
 function pctRecordPauseOwner($path, array $var) {
-    $identity = pctPauseIdentity($var);
+    $identity = pctPauseMarkerIdentity($var);
     if (!$identity['paused'] || !pctAtomicStateWrite($path, json_encode($identity))) {
         parityTuningPlusLogger('Unable to persist pause ownership');
         return false;
@@ -188,7 +237,8 @@ function pctRestoreRestartPauseOwner($owner) {
     $path = $markers[$owner];
     if (in_array($owner, ['', 'window', 'manual'], true)) return pctRecordPauseOwner($path, $var);
     $prior = json_decode((string)@file_get_contents($path), true);
-    $state = ['paused' => $operation, 'pausedAt' => (int)$var['sbSynced2']] + (is_array($prior) ? $prior : []);
+    if (is_array($prior)) unset($prior['dispatch'], $prior['position'], $prior['heatSince']);
+    $state = pctPauseMarkerIdentity($var) + (is_array($prior) ? $prior : []);
     if (!pctAtomicStateWrite($path, json_encode($state))) {
         parityTuningPlusLogger('Unable to restore saved restart pause ownership');
     }
@@ -245,7 +295,7 @@ function pctHandleBackgroundTasks(array $tasks) {
         $keepPause = $blocking ? ($owned && $task['running'] && $task['enabled']) : $ownerMarker === $task['marker'];
         if ($task['running'] || $keepPause) {
             $state = ['paused' => $keepPause ? $operation : false, 'notified' => $task['running'] && $notified];
-            if ($keepPause) $state['pausedAt'] = (int)$var['sbSynced2'];
+            if ($keepPause) $state += pctPauseMarkerIdentity($var);
             if ($state !== $task['prior']) {
                 if (!pctAtomicStateWrite($task['marker'], json_encode($state))) {
                     parityTuningPlusLogger('Unable to save background task pause state');
@@ -271,7 +321,7 @@ function backGroundTaskRunning() {
     }
     try {
         loadVars();
-        if (!$parityTuningPlusStateValid) return true;
+        if (!$parityTuningPlusStateValid || !pctConfirmPauseTimestamp()) return true;
         return pctHandleBackgroundTasks([
             ['config' => 'parityTuningPlusMover', 'label' => pctT('mover'),
              'marker' => PARITY_TUNING_PLUS_MOVER_FILE, 'running' => isMoverRunning()],
