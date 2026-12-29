@@ -18,6 +18,59 @@ class FormValidation(unittest.TestCase):
     def apply(self, values, status=0):
         self.host.command('apply-settings', expected_status=status, arguments=(json.dumps(values),))
 
+    def test_fresh_apply_survives_global_smart_settings_and_reload(self):
+        self.host.cfg.write_bytes((self.host.plugin/'default.cfg').read_bytes())
+        self.host.write(self.host.root/'etc/unraid-version', 'version="7.4.1"\n')
+        smart = self.host.root/'boot/config/smart-all.cfg'
+        for content in ['smSelect="1"\n', '[broken\n']:
+            smart.write_text(content)
+            for pause, shutdown in [('1','0'), ('0','1'), ('1','1')]:
+                self.apply(dict(parityTuningPlusResumeMinute='22', parityTuningPlusHeat=pause,
+                                parityTuningPlusHeatShutdown=shutdown))
+                cfg = self.host.helper('pctLoadConfig()')
+                self.assertEqual([cfg['parityTuningPlus'+key] for key in ('ResumeMinute','Heat','HeatShutdown')],
+                                 ['22', pause, shutdown])
+                self.assertIn('22 0 * * * ', (self.host.config/f'{PLUGIN}.cron').read_text())
+                self.assertEqual(smart.read_text(), content)
+
+    def test_per_disk_overrides_match_native_merge_and_refresh_in_process(self):
+        (self.host.root/'var/local/emhttp/disks.ini').write_text(
+            '[parity]\nid="A"\ntemp="34"\nhotTemp="-1"\n[cache]\nid="B"\ntemp="46"\n')
+        smart = self.host.root/'boot/config/smart-one.cfg'
+        smart.write_text('[A]\nhotTemp="37"\nmaxTemp="0"\n[B]\nhotTemp="5"\nmaxTemp="48"\n')
+        (self.host.root/'boot/config/smart-all.cfg').write_text('smSelect=1\n')
+        values = self.host.helper(r'''(function(){
+            global $docroot, $var, $disks;
+            require_once PARITY_TUNING_PLUS_EMHTTP_DIR . "/parity.check.tuning.plus.temperature.php";
+            require_once "$docroot/webGui/include/CustomMerge.php";
+            $cfg = pctLoadConfig();
+            $before = [$disks["parity"]["hotTemp"], $disks["cache"]["maxTemp"]];
+            $initial = [pctMinimumHeatLimit(), pctReadArrayTemperatures($cfg)["hot"], pctReadCriticalDrives($cfg)];
+            file_put_contents(CONFIG_DIR . "/smart-one.cfg", "[A]\nhotTemp=0\n[B]\nmaxTemp=0\n");
+            return [$before, $initial, pctMinimumHeatLimit(), pctReadCriticalDrives($cfg), $disks["parity"]["hotTemp"]];
+        })()''')
+        self.assertEqual(values, [['37','48'], [37, {'parity':34}, {'cache':46}], None, [], '37'])
+        smart.write_text('[A]\nhotTemp="37"\n[B]\nmaxTemp="48"\n')
+        self.apply(dict(parityTuningPlusHeat='1', parityTuningPlusHeatLow='37'), status=1)
+        self.apply(dict(parityTuningPlusHeatShutdown='1', parityTuningPlusHeatCritical='48'), status=1)
+        self.apply(dict(parityTuningPlusHeat='1', parityTuningPlusHeatLow='36'))
+
+    def test_invalid_temperature_data_blocks_automatic_resume_and_shutdown(self):
+        self.host.write(self.host.root/'var/local/emhttp/disks.ini', '[parity]\nid="A"\ntemp="61"\n')
+        self.apply(dict(parityTuningPlusHeat='1', parityTuningPlusHeatShutdown='1'))
+        saved = self.host.cfg.read_bytes()
+        # A malformed individual limit does not suppress the independent protection.
+        for data, expected in [('[broken\n', [True, []]), ('[A]\nhotTemp[]=2\n', [True, {'parity':61}]),
+                               ('[A]\nmaxTemp="oops"\n', [False, []])]:
+            self.host.write(self.host.root/'boot/config/smart-one.cfg', data)
+            self.apply(dict(parityTuningPlusResumeMinute='22'), status=1)
+            self.assertEqual(self.host.cfg.read_bytes(), saved)
+            self.assertEqual(self.host.helper('''(function(){
+                require_once PARITY_TUNING_PLUS_EMHTTP_DIR . "/parity.check.tuning.plus.temperature.php";
+                return [pctReadArrayTemperatures(pctLoadConfig())["unknown"],pctReadCriticalDrives(pctLoadConfig())];
+            })()'''), expected)
+        self.apply(dict(parityTuningPlusHeat='0', parityTuningPlusHeatShutdown='0'))
+
     def test_log_targets_survive_apply_and_defaults_use_syslog_only(self):
         self.host.cfg.unlink()
         flash = self.host.config/f'{PLUGIN}.log'

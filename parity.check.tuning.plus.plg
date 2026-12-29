@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.20">
+<!ENTITY version "2026.12.29.01">
 <!ENTITY branch "dev">
-<!ENTITY md5 "25904cfa1e034240124b2101d615b015">
-<!ENTITY sha256 "7b0060a5ae65d34585486716b49e42289d52111da24e471ba1a90d92ce46ba72">
+<!ENTITY md5 "133b1b71c393c37e4ecfe5df71c69972">
+<!ENTITY sha256 "57e702f471bc061780c1d7a20eebb1ff52aeee540074d385b1f29402ead9e74a">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,12 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.29.01
+
+- Save Scheduler changes with temperature protection enabled on systems with custom SMART settings.
+- Respect individual disk warning and critical limits, including disabled limits and changes during a shutdown warning.
+- Keep a warning visible after a failed Apply or Defaults until a successful save or reboot. Review your disk limits and reapply any unsaved changes.
+
 ### 2026.12.23.20
 
 - Protect partial checks, native starts and resumes against stale ownership. Require a verified clean result before completion shutdown.
@@ -615,6 +621,7 @@ if [ -L /usr/local/bin/parity.check.plus ] &amp;&amp;
   rm -f /usr/local/bin/parity.check.plus
 fi
 removepkg "&plugin;-&version;"
+rm -f -- "/var/run/&plugin;.settings-failed"
 for catalog in /usr/local/emhttp/languages/*/paritychecktuningplus.dot; do
   rm -f -- "$catalog"
 done

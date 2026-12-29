@@ -179,9 +179,13 @@ class CoreSafety(unittest.TestCase):
                                         ('automatic', 'recon D1', False), ('manual', 'check P', True)]:
             with self.subTest(trigger=trigger, action=action, failed=failed), fixture() as a:
                 a.marker(trigger).touch()
+                # Keep the scheduled trigger but prevent the wall clock from
+                # pausing the operation before the running samples are taken.
+                a.configure({'parityTuningPlusScheduled':'0'})
                 a.active()
                 a.native_state(mdResyncAction=action)
                 a.arm_completion_shutdown()
+                self.assertIn('mdResync="1"', (a.root/'var/local/emhttp/var.ini').read_text())
                 if failed:
                     lock = a.marker('completion.lock')
                     lock.unlink()

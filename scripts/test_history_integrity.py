@@ -113,3 +113,12 @@ class HistoryIntegrity(unittest.TestCase):
             a.host.command('monitor')
             reading = json.loads(trace.read_text())['drives']['parity']
             self.assertEqual((reading['pause'],reading['resume']), (None,None))
+            overrides = a.root/'boot/config/smart-one.cfg'
+            overrides.write_text('[fixture-disk]\nhotTemp=37\n')
+            a.host.command('monitor')
+            reading = json.loads(trace.read_text())['drives']['parity']
+            self.assertEqual((reading['pause'],reading['resume']), (34,29))
+            overrides.write_text('[different-disk]\nhotTemp=37\n')
+            a.host.command('monitor')
+            reading = json.loads(trace.read_text())['drives']['parity']
+            self.assertEqual((reading['pause'],reading['resume']), (None,None))

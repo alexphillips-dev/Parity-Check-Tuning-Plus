@@ -1,8 +1,8 @@
 # Background tasks and notifications
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
 
-## Email reports on dev
+## Email reports
 
 1. Use HTTPS to open **Settings → Scheduler → Parity Check Tuning Plus**. Expand **Email reports** at the bottom, below **History** when available. You can leave automatic delivery **Off** while testing.
 2. Enter the SMTP host and select required STARTTLS (usually port 587) or implicit TLS (usually 465). Custom ports are supported. Use a trusted certificate matching the host. Enter your username and an app password, or leave both empty for a relay that accepts unauthenticated mail over TLS.
@@ -15,7 +15,7 @@ If another tab saves or removes the settings, reload this page to review the cur
 
 Under **Report options**, the [Assistant](Parity-Assistant) has separate switches for completed runs, errors, interruptions or cancellations, rejected starts and unconfirmed automatic stops. Each defaults to off. **Attach Assistant PDF** controls only these messages. A completed run with errors sends a single report when either matching option is enabled. The full-operation schedule can remain **Off** while these alerts are enabled. Disable all five event switches to stop Assistant emails while keeping the SMTP configuration. Reports exclude raw syslog text. Completed Assistant HTML and PDF reports can show an [array sector map](Parity-Assistant#review-a-result) based on the recorded position and up to 32 historical sector numbers.
 
-On dev, verified native pauses and resumes are recorded regardless of the parent process. When the first observation is already paused, a coherent native start and pause contribute to the final duration and error count. An increment email requires an observed running segment and a native finish time later than its start. A later confirmed pause takes precedence over the initial observation time when calculating runtime.
+Verified native pauses and resumes are recorded regardless of the parent process. When the first observation is already paused, a coherent native start and pause contribute to the final duration and error count. An increment email requires an observed running segment and a native finish time later than its start. A later confirmed pause takes precedence over the initial observation time when calculating runtime.
 
 Plus records a running segment before a backup or mover can pause it on first detection. A verified native abort (exit code `-5`) qualifies for a failure report. Internal restart bookkeeping does not. Elapsed time spans the first segment start through the final finish. Errors show the highest verified count observed while running, paused, stopped or finished, including the matching native History result. Adding counts across segments could count the same errors twice.
 
@@ -37,7 +37,7 @@ For older Unraid layouts without a size column, report comparisons can use the m
 
 History previews use up to 25 recent compatible Plus results. The last 10 tracked operations retain detailed measurements for up to 128 recent increments each. Older records can lack coverage, temperature, timing or layout data. The plugin keeps the original History rows. Removing email settings does not delete History.
 
-Delivery uses PHP process support and `/usr/bin/curl` with SMTP and TLS 1.2 or later. Each attempt has a 15-second limit. Failed messages are logged by category without automatic resend. See [troubleshooting](Troubleshooting#smtp-reports-on-dev).
+Delivery uses PHP process support and `/usr/bin/curl` with SMTP and TLS 1.2 or later. Each attempt has a 15-second limit. Failed messages are logged by category without automatic resend. See [troubleshooting](Troubleshooting#smtp-reports).
 
 ## Detection
 

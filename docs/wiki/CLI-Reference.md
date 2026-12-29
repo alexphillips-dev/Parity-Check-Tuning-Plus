@@ -1,6 +1,6 @@
 # CLI reference
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
 
 The installer creates `/usr/local/bin/parity.check.plus` as a symlink to the Plus PHP entry point. That command name participates in CLI-mode detection; invoking the PHP file directly is not identical.
 
@@ -26,7 +26,7 @@ parity.check.plus status
 | `defaults` | Replace settings, reload defaults, and regenerate schedules. |
 | `partial` | Start from saved assistant inputs after backend validation. |
 
-On dev, status reports an operation with positive speed and zero position as unknown until progress is visible. A missing temperature reading that prevents an automatic resume appears as a temperature blocker. Q parity reconstruction is classified as parity sync.
+Status reports an operation with positive speed and zero position as unknown until progress is visible. A missing temperature reading that prevents an automatic resume appears as a temperature blocker. Q parity reconstruction is classified as parity sync.
 
 ## Operational effects
 
@@ -46,7 +46,7 @@ Inspect the CLI symlink and runtime entry point after installation. Do not point
 
 `check` maps native `write=NOCORRECT` to a non-correcting request and an empty native write option to a correcting request. A missing preference defaults to non-correcting. Full and partial starts require a started array and a matching active operation. Successful CLI cancellation retains the original operation description.
 
-In dev 2026.12.23.02, Plus checks immediately and then once a second for up to 30 seconds after a successful start request. It sends the command once. The scheduled correction preference printed by `check` does not change its **Manual** trigger. The native scheduler uses the same observation window for a new check.
+Plus checks immediately and then once a second for up to 30 seconds after a successful start request. It sends the command once. The scheduled correction preference printed by `check` does not change its **Manual** trigger. The native scheduler uses the same observation window for a new check.
 
 Plus waits for three consecutive matching observations of the start time, action, size and correction mode. It requires a positive running position within the recorded size. A new check, cancellation, pause or resume supersedes the pending request.
 

@@ -200,12 +200,16 @@ function my_scale($v,&$u,$p){$u='B';return (string)$v;}
         self.assertIn('parityTuningPlusBackground="0"',cfg.read_text())
         self.assertIn('parityTuningPlusMover="1"',cfg.read_text())
         cfg.write_text('parityTuningPlusScheduled="0"\nparityTuningPlusBackground="1"\n')
+        failed = self.root/'var/run'/f'{PLUGIN}.settings-failed'
+        failed.touch()
         self.install()
+        self.assertTrue(failed.exists())
         self.assertEqual(cfg.read_text(), 'parityTuningPlusScheduled="0"\nparityTuningPlusBackground="1"\n')
         for hook, data in native.items():
             self.assert_installed_hook(hook)
             self.assertEqual(self.backup(hook).read_bytes(), data)
         self.run_script(2)
+        self.assertFalse(failed.exists())
         for hook, data in native.items():
             self.assertFalse(hook.is_symlink())
             self.assertEqual(hook.read_bytes(), data)

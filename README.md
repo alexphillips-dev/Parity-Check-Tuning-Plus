@@ -3,8 +3,8 @@
 ![Parity Check Tuning Plus](parity.check.tuning.plus.svg)
 
 **Maintainer:** [alexphillips-dev](https://github.com/alexphillips-dev)
-**Stable release:** `2026.12.22.02`
-**Development release:** `2026.12.23.19`
+**Stable release:** `2026.12.23.21`
+**Development release:** `2026.12.29.01`
 **Update channels:** `main` (stable), `dev` (development)
 **Minimum declared Unraid version:** `6.9.2`
 
@@ -12,7 +12,9 @@ Parity Check Tuning Plus adjusts when long-running Unraid array operations run. 
 
 The normal scheduled workflow starts with an array operation initiated by Unraid. The plugin manages its execution after it starts. Explicit CLI and assistant commands can initiate operations, so review those controls separately.
 
-Stable releases are published on `main`. Read the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.22.02.md) and the [first stable release notes](docs/releases/2026.11.04.04.md) before migrating.
+Stable releases are published on `main`. Read the [current stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.23.21.md) and the [first stable release notes](docs/releases/2026.11.04.04.md) before migrating.
+
+The [2026.12.29.01 development release](docs/releases/2026.12.29.01.md) fixes Scheduler saves with custom SMART settings and refreshes per-disk temperature limits. Re-enter any changes that did not save. If Plus rejects Apply or Defaults, the settings page keeps a warning visible until a successful save or reboot.
 
 The `2026.11.04.05` metadata update connects the plugin manager's **Support Thread** link to the [Unraid forum topic](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). See the [update notes](docs/releases/2026.11.04.05.md).
 

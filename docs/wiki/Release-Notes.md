@@ -1,6 +1,26 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
+
+## 2026.12.29.01 development
+
+- Save settings with temperature protection enabled on hosts with custom SMART settings. Review [per-disk limits](Temperature-Management) and re-enter unsaved changes.
+- A failed Apply or Defaults leaves a warning on the settings page. See [troubleshooting](Troubleshooting#scheduler-settings-return-to-their-previous-values) and the [development release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/releases/2026.12.29.01.md).
+
+## 2026.12.23.21 stable
+
+- Start CLI and scheduled checks once and wait up to 30 seconds for progress. Distinguish command failures, unconfirmed starts and tracking problems.
+- Filter History, trends, summaries and matching CSV exports by size and recorded Unraid version. Show version changes without guessing older values.
+- Preserve native timestamps, errors, disk identity and pause durations. Keep partial results separate from full checks and avoid hiding native failures.
+- Add optional SMTP reports for completions, increments and Assistant events. Preview HTML and printable PDFs, send a test, and regenerate recent reports.
+- Review progress, pause reasons, temperature samples, performance comparisons and increment timelines. Choose report detail, attachments and server identification.
+- Preview Assistant ranges in sectors, percentages or storage units. Use non-correcting presets, historical speed estimates, stop warnings and a live interactive sector map.
+- Search logged sectors, confirm writes per web request, track progress and compare the last 25 Assistant results. A check can pass the requested endpoint.
+- Protect pause ownership, restart checkpoints and partial bounds. Validate custom schedules and temperature offsets. Require verified clean completion before completion shutdown.
+- Improve settings, notifications, translations and responsive layouts across all four themes. New installations and Defaults use syslog. New Assistant ranges default to 10 GiB.
+- Update through Plugins and hard-refresh the webGUI. Existing Plus preferences, saved ranges and History are retained. Automatic email starts disabled.
+
+[Full stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.23.21.md)
 
 ## 2026.12.23.20 development
 
@@ -48,7 +68,7 @@ The Assistant now shows **Technical sector information** and the interactive sec
 - Keep up to 25 Assistant results separately from full History. Compare earlier matching checks, download a technical PDF or delete saved results.
 - Enable specific Assistant emails and optional PDF attachments under Email reports. All Assistant delivery options start disabled.
 
-See [Parity Assistant](Parity-Assistant) and [Email reports](Background-Tasks-and-Notifications#email-reports-on-dev).
+See [Parity Assistant](Parity-Assistant) and [Email reports](Background-Tasks-and-Notifications#email-reports).
 
 ## 2026.12.23.13 development
 
@@ -62,7 +82,7 @@ Hard-refresh the webGUI after updating. Existing settings are retained.
 
 ## 2026.12.23.12 development
 
-[Preview email and PDF](Background-Tasks-and-Notifications#email-reports-on-dev) opens in a dialog. Switch tabs to inspect the message and attachment, move between pages, zoom or download the PDF. Closing the preview returns you to the settings. Hard-refresh the webGUI after updating.
+[Preview email and PDF](Background-Tasks-and-Notifications#email-reports) opens in a dialog. Switch tabs to inspect the message and attachment, move between pages, zoom or download the PDF. Closing the preview returns you to the settings. Hard-refresh the webGUI after updating.
 
 ## 2026.12.23.11 development
 
@@ -72,17 +92,17 @@ See pause reasons, conditional estimates and comparisons with similar checks. Th
 
 ## 2026.12.23.10 development
 
-[Email reports](Background-Tasks-and-Notifications#email-reports-on-dev) and PDF attachments now show the outcome, progress and active share of elapsed time together with the technical measurements. Late native pause times correct runtime in History and reports.
+[Email reports](Background-Tasks-and-Notifications#email-reports) and PDF attachments now show the outcome, progress and active share of elapsed time together with the technical measurements. Late native pause times correct runtime in History and reports.
 
 Hard-refresh after updating. An older settings page prompts you to reload if the saved configuration changed. Pending reports are skipped when their settings change. The form checks login field sizes and distinguishes busy settings, storage faults and unavailable mail transport.
 
 ## 2026.12.23.09 development
 
-The [email settings](Background-Tasks-and-Notifications#email-reports-on-dev) buttons and feedback now line up with the center of the recipient field, including when buttons wrap. Hard-refresh the webGUI after updating.
+The [email settings](Background-Tasks-and-Notifications#email-reports) buttons and feedback now line up with the center of the recipient field, including when buttons wrap. Hard-refresh the webGUI after updating.
 
 ## 2026.12.23.08 development
 
-Unraid validates the session token before passing web requests to the plugin. Plus now accepts those requests while checking its own header. [Email settings](Background-Tasks-and-Notifications#email-reports-on-dev) can be saved, tested and removed again. The buttons and messages are centered across the panel. A rejected HTTP request shows its status code.
+Unraid validates the session token before passing web requests to the plugin. Plus now accepts those requests while checking its own header. [Email settings](Background-Tasks-and-Notifications#email-reports) can be saved, tested and removed again. The buttons and messages are centered across the panel. A rejected HTTP request shows its status code.
 
 After updating, hard-refresh the page and re-enter any settings that failed to save. A successful save enables **Send test email** even when automatic delivery is **Off**.
 
@@ -96,7 +116,7 @@ Completion shutdown requires an error-free result and a final check after the wa
 
 ## 2026.12.23.06 development
 
-A new scheduled check keeps its pause policy while the previous [email report](Background-Tasks-and-Notifications#email-reports-on-dev) is in transit. Plus captures the first increment when a backup or mover immediately pauses work. Reports retain higher observed error counts and use the same elapsed time as History.
+A new scheduled check keeps its pause policy while the previous [email report](Background-Tasks-and-Notifications#email-reports) is in transit. Plus captures the first increment when a backup or mover immediately pauses work. Reports retain higher observed error counts and use the same elapsed time as History.
 
 Restart rejects positions beyond the saved progress checkpoint. The [Assistant](Parity-Assistant) checks the endpoint on the first confirmed observation and waits for consistent finish information. [History](Parity-History) keeps unrelated records separate and reflects late native errors, cancellations and failures.
 
@@ -108,11 +128,11 @@ The **Email reports** arrow lines up with the **History** button when the sectio
 
 ## 2026.12.23.04 development
 
-Find [Email reports](Background-Tasks-and-Notifications#email-reports-on-dev) below History. The centered dropdown uses Scheduler's responsive field layout. Saved settings and delivery behavior are unchanged.
+Find [Email reports](Background-Tasks-and-Notifications#email-reports) below History. The centered dropdown uses Scheduler's responsive field layout. Saved settings and delivery behavior are unchanged.
 
 ## 2026.12.23.03 development
 
-Opt into [email reports](Background-Tasks-and-Notifications#email-reports-on-dev) after a tracked operation, at each increment pause or both. Send a sample to test SMTP, the formatted email and the PDF. Protect saved credentials and flash backups.
+Opt into [email reports](Background-Tasks-and-Notifications#email-reports) after a tracked operation, at each increment pause or both. Send a sample to test SMTP, the formatted email and the PDF. Protect saved credentials and flash backups.
 
 ## 2026.12.23.02 development
 

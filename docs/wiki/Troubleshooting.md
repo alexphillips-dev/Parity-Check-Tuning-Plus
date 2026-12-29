@@ -1,14 +1,22 @@
 # Troubleshooting
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
 
-## SMTP reports on dev
+## Scheduler settings return to their previous values
 
-If **Save email settings** failed on an earlier dev version, update to 2026.12.23.08 or later and hard-refresh the webGUI. Re-enter any unsaved values. A successful save enables **Send test email**. If you see HTTP 403, reopen the authenticated webGUI and try saving again. Save checks the settings locally. Preview works without SMTP. Test, confirmed manual sends and automatic deliveries connect to the server. If there is no download link, check the PDF attachment setting. If the latest result changed, reload the page before sending again.
+On a fresh installation, Plus starts with its own defaults. On earlier builds a save could also fail when enabling temperature pausing or critical shutdown on a host with custom SMART settings. The fix is in development build 2026.12.29.01. Leave the native SMART files in place.
 
-After installing dev 2026.12.23.10, hard-refresh the page. If the settings have changed in another tab, reload to review the current values. A busy message means another request holds the settings lock. For a storage error check that the boot device is writable. The username and password each allow 512 UTF-8 bytes. Some characters use more than one byte.
+After updating, hard-refresh and reopen **Settings → Scheduler**. Re-enter any unsaved changes and check the values again after Apply. A failed activation leaves a warning until the next successful Apply or Defaults, or a reboot. The warning is shared across browser sessions and contains no settings. Rebooting clears the warning without saving changes.
 
-If the test fails after a successful save, verify the SMTP host, matching TLS mode, port, certificate trust, sender permissions and app password. Reopen the webGUI if the session expired. A successful test means the server accepted the message. Check spam filtering and attachment policies if it is missing. For automatic reports check the [event selection](Background-Tasks-and-Notifications#email-reports-on-dev), History and the plugin log. A `transport` result means the local mail process could not start or prepare the message. Check PHP process support and the system curl installation. Keep credentials and mail contents private.
+If the warning appears, review the schedule, [temperature limits](Temperature-Management) and relevant system log entries. Record the affected fields and versions before another attempt. Avoid Defaults or reinstalling while troubleshooting. No array operation is needed.
+
+## SMTP reports
+
+If **Save email settings** failed on an earlier dev version, update to the current stable release and hard-refresh the webGUI. Re-enter any unsaved values. A successful save enables **Send test email**. If you see HTTP 403, reopen the authenticated webGUI and try saving again. Save checks the settings locally. Preview works without SMTP. Test, confirmed manual sends and automatic deliveries connect to the server. If there is no download link, check the PDF attachment setting. If the latest result changed, reload the page before sending again.
+
+After updating, hard-refresh the page. If the settings have changed in another tab, reload to review the current values. A busy message means another request holds the settings lock. For a storage error check that the boot device is writable. The username and password each allow 512 UTF-8 bytes. Some characters use more than one byte.
+
+If the test fails after a successful save, verify the SMTP host, matching TLS mode, port, certificate trust, sender permissions and app password. Reopen the webGUI if the session expired. A successful test means the server accepted the message. Check spam filtering and attachment policies if it is missing. For automatic reports check the [event selection](Background-Tasks-and-Notifications#email-reports), History and the plugin log. A `transport` result means the local mail process could not start or prepare the message. Check PHP process support and the system curl installation. Keep credentials and mail contents private.
 
 ## Version shows unknown
 
@@ -52,7 +60,7 @@ Record locale, entry route (Settings, Plugins, Tools, popup, CLI), exact phrase,
 
 ## Check start unconfirmed
 
-On dev 2026.12.23.02, check Main and run `parity.check.plus status` before retrying. If a check is already running, leave it running. Note the command, time, correction mode and when progress appeared. Save the sanitized status and relevant debug lines before the state changes. See [CLI behavior](CLI-Reference#confirmed-native-transitions).
+Check Main and run `parity.check.plus status` before retrying. If a check is already running, leave it running. Note the command, time, correction mode and when progress appeared. Save the sanitized status and relevant debug lines before the state changes. See [CLI behavior](CLI-Reference#confirmed-native-transitions).
 
 ## Unexpected history
 

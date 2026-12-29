@@ -1,30 +1,14 @@
 # Parity Check Tuning Plus
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20** · Maintainer: **alexphillips-dev**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01** · Maintainer: **alexphillips-dev**
 
 Parity Check Tuning Plus manages the execution of long-running Unraid array operations. It can apply scheduled increments, coordinate pauses around mover/backup activity, monitor temperature conditions, and extend operation history. The assistant can investigate a selected range after parity-error sectors have been identified.
 
 Support and troubleshooting: [Unraid forum thread](https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/). Structured bugs and feature requests: [GitHub Issues](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues).
 
-Development build [2026.12.23.20](Release-Notes#2026122320-development) strengthens [Assistant](Parity-Assistant) range validation, operation tracking and the checks before completion shutdown.
+The [latest stable release](Release-Notes#2026122321-stable) adds [History filters by size and Unraid version](Parity-History), optional [email and PDF reports](Background-Tasks-and-Notifications#email-reports) and an [interactive sector map](Parity-Assistant). It also improves check startup, scheduling, restart recovery and shutdown safeguards.
 
-Development build [2026.12.23.17](Release-Notes#2026122317-development) adds [Assistant](Parity-Assistant) range suggestions, plain-language times and a comparison of requested size, possible total data scanned and extra work.
-
-Development build [2026.12.23.16](Release-Notes#2026122316-development) adds capacity units and presets to the [Assistant](Parity-Assistant). Review the individual checks behind the speed estimate and see how far the operation might run past your target.
-
-Development build [2026.12.23.15](Release-Notes#2026122315-development) makes the [Assistant](Parity-Assistant) follow Black, White, Gray and Azure. The preview labels both scales and explains the History behind the estimated time.
-
-Development build [2026.12.23.14](Release-Notes#2026122314-development) adds range previews, searchable sector records, live status, saved results and optional email reports to the [Assistant](Parity-Assistant).
-
-Development build [2026.12.23.13](Release-Notes#2026122313-development) protects partial checks, honors cooling requirements after backup or mover activity, and improves restart and completion reporting.
-
-Development build [2026.12.23.12](Release-Notes#2026122312-development) opens [email and PDF previews](Background-Tasks-and-Notifications#email-reports-on-dev) in a popup with page controls, zoom and a PDF download.
-
-Development build [2026.12.23.07](Release-Notes#2026122307-development) protects Assistant ranges after native resumes, checks errors before completion shutdown and improves [schedules](Scheduling) and reports.
-
-Development build [2026.12.23.06](Release-Notes#2026122306-development) protects scheduled pauses during email delivery and improves restart checks, Assistant stopping, [History](Parity-History) and schedule previews.
-
-The [latest stable release](Release-Notes#2026122202-stable) brings early records into [Parity History](Parity-History), remembers page size and improves detection of scheduled checks.
+[Development build 2026.12.29.01](Release-Notes#2026122901-development) corrects Scheduler saves and per-disk temperature limits on hosts with custom SMART settings.
 
 ## Start here
 
@@ -56,7 +40,7 @@ The [latest stable release](Release-Notes#2026122202-stable) brings early record
 - [Release notes](Release-Notes)
 - [FAQ](FAQ)
 
-Stable installations follow `main` and development installations follow `dev`. Read the [full release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.22.02.md) for the changes since the previous stable version.
+Stable installations follow `main` and development installations follow `dev`. Read the [full release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.23.21.md) for the changes since the previous stable version.
 
 The [release validation record](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/VALIDATION.md) records fixture, browser, package, and live-host evidence by version.
 

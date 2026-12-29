@@ -1,8 +1,8 @@
 # Parity assistant
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
 
-On **dev**, open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
+Open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
 
 ## Choose a range
 
@@ -36,7 +36,7 @@ The scan uses the last 2 MiB of the current syslog, skips lines longer than 4096
 
 ## Explore the array sector map
 
-On dev, enter a valid range. **Technical sector information** appears automatically below the timing summary in the check preview. The aligned start, requested end and correction mode appear above the map. The overview above it always shows the full array. The map opens with nearby context on either side, clipped at the device limits. For example, a start of 0 and an exclusive end of 100 selects sectors 0–99. The initial window shows 0–199, so exactly half the visible blocks are selected. On a 10 TB device that is 51.2 kB and less than 0.001% of the array.
+Enter a valid range. **Technical sector information** appears automatically below the timing summary in the check preview. The aligned start, requested end and correction mode appear above the map. The overview above it always shows the full array. The map opens with nearby context on either side, clipped at the device limits. For example, a start of 0 and an exclusive end of 100 selects sectors 0–99. The initial window shows 0–199, so exactly half the visible blocks are selected. On a 10 TB device that is 51.2 kB and less than 0.001% of the array.
 
 - **Inspect** a block with a click, tap or arrow key. Hover shows its tooltip. The detail panel follows the chosen block. Row labels show the first sector. Each sector is 512 bytes. The map groups larger ranges into at most 320 blocks and the last block may be smaller.
 - **Navigate** with zoom, **Fit selection**, **Full array**, **Reset view** or **Jump to sector**. Jumping opens a single-sector view around the number. **Expand map** opens a larger dialog. Escape or Close returns to the same view.
@@ -71,7 +71,7 @@ The Assistant keeps up to 25 results separately from full [History](Parity-Histo
 
 Completed HTML emails and PDF reports include a static strip of up to 24 blocks when the aligned bounds and last observed position are available. Colors distinguish observed, partly traversed and unobserved blocks. Purple marks blocks containing a pre-start log sample. The report shows extra sectors separately and never assumes full coverage from a completion message. Older results may lack these measurements.
 
-For optional event emails and a separate attachment switch, see [Email reports](Background-Tasks-and-Notifications#email-reports-on-dev). All Assistant email options default to off.
+For optional event emails and a separate attachment switch, see [Email reports](Background-Tasks-and-Notifications#email-reports). All Assistant email options default to off.
 
 ## Backend checks
 
@@ -81,7 +81,7 @@ The running `parity.check.tuning.plus.partial` JSON stores `startSector`, `endSe
 
 The Assistant tracks up to 64 submission results in memory for five minutes. Each browser request checks its own result. If a request remains unconfirmed, inspect **Main** before retrying. Progress stays below 100% until the observed position reaches the requested end. If the array capacity changes, the page hides incompatible measurements.
 
-On dev, Plus converts decimal percentages exactly, rounding the start down and the end up to whole sectors before start alignment. Switching units keeps a reversed range invalid until you edit it. The aligned start can precede the requested start by up to seven sectors.
+Plus converts decimal percentages exactly, rounding the start down and the end up to whole sectors before start alignment. Switching units keeps a reversed range invalid until you edit it. The aligned start can precede the requested start by up to seven sectors.
 
 If Plus cannot verify the start or loses trustworthy bounds, inspect **Main**. A pending guard blocks a new Plus start, full-check reporting and completion shutdown until a verified replacement, terminal state or array stop clears it. Untrusted bounds cannot authorize a stop. An equal start and finish time is sufficient for a bounded stop only with an accepted stop at the target and native cancellation evidence.
 
@@ -89,7 +89,7 @@ For hand-edited CLI settings, use the literal `1` to enable corrections or `0` t
 
 ## Timing and interpretation
 
-On dev, Plus records the native action along with the original size, mode and bounds. The first confirmed observation checks the endpoint immediately, including when confirmation arrives late. If the position is zero but the driver still reports activity, Plus keeps monitoring until the state is consistent.
+Plus records the native action along with the original size, mode and bounds. The first confirmed observation checks the endpoint immediately, including when confirmation arrives late. If the position is zero but the driver still reports activity, Plus keeps monitoring until the state is consistent.
 
 **Endpoint watch** checks native progress about once per second during a verified run. It exits if the operation pauses, ownership changes, the plugin is removed or updated, or the array starts stopping. **Fallback monitor** uses the configured partial interval, one minute by default. It handles recovery and can start another watcher for an eligible run. The selected end is a target. Check **Main** if the Assistant cannot confirm a stop.
 
@@ -99,7 +99,7 @@ A correcting check writes parity corrections. Choose deliberately and understand
 
 Plus only announces a partial start and issues an automatic stop after confirming the captured native ownership. A check with no verifiable start identity may continue under native controls. Once confirmed, monitoring retains ownership when a stop fails or native state is temporarily unavailable, and it verifies the terminal result before announcing completion. An array stop ends the partial check and preserves its diagnostic progress. The Assistant is ready for a fresh bounded request after array start.
 
-## Native pauses on dev
+## Native pauses
 
 A matching start can first appear paused or already finished. Plus keeps verified partial results separate from full checks. Percentage entries such as `5.` are saved as `5` and can be reused on the next visit.
 
