@@ -279,6 +279,13 @@ async function main() {
         });
         assert.equal(await page.locator('#native-scheduler input').isDisabled(),true);
       } else if (item.kind==='preferences') {
+        const error=page.locator('#parityTuningPlusPage .pct-settings-error[role=alert]');
+        assert.equal(await error.count(),item.cumulative?1:0);
+        if (item.cumulative) {
+          assert.ok(await error.isVisible());
+          assert.match(await error.textContent(),/Settings could not be activated/);
+        }
+        assert.equal(await page.locator('#native-scheduler .pct-settings-error').count(),0);
         for (const kind of ['Recon','Clear']) {
           const field=page.locator('[name=parityTuningPlus'+kind+']');
           assert.ok(await field.isDisabled());

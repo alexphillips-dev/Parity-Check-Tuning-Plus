@@ -1,6 +1,14 @@
 # Troubleshooting
 
-> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.29.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
+
+## Scheduler settings return to their previous values
+
+On a fresh installation, Plus starts with its own defaults. On earlier builds a save could also fail when enabling temperature pausing or critical shutdown on a host with custom SMART settings. The fix is in stable release 2026.12.29.02. Leave the native SMART files in place. Use one settings tab and wait for each save to finish. Overlapping requests can finish out of order.
+
+After updating, hard-refresh and reopen **Settings → Scheduler**. Re-enter any unsaved changes and check the values again after Apply. A failed activation leaves a warning until the next successful Apply or Defaults, or a reboot. The warning is shared across browser sessions and contains no settings. Rebooting clears the warning without saving changes.
+
+If the warning appears, review the schedule, [temperature limits](Temperature-Management) and relevant system log entries. Record the affected fields and versions before another attempt. Avoid Defaults or reinstalling while troubleshooting. No array operation is needed.
 
 ## SMTP reports
 

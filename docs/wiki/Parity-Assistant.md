@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.29.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
 
 Open **Tools → Parity Check Tuning Plus**. Use the Assistant to examine a particular area after reported parity problems. After addressing the cause, run a complete parity check to verify the array.
 

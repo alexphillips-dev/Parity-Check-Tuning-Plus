@@ -27,6 +27,26 @@ class PauseRecovery(unittest.TestCase):
         speed = int(bool(commands) and commands[-1] == 'check resume')
         self.assertIn(f'mdResync="{speed}"', (audit.root/'var/local/emhttp/var.ini').read_text())
 
+    def test_background_release_uses_current_smart_limit_for_heat_ownership(self):
+        for limit, reading, hold in [(50,44,False), (0,50,False), (37,34,True)]:
+            with self.subTest(limit=limit):
+                a = self.fixture()
+                worker = a.backup_task()
+                a.host.command('monitor')
+                self.assert_commands(a, 'nocheck PAUSE')
+                worker.unlink()
+                a.disk(reading)
+                (a.root/'boot/config/smart-one.cfg').write_text(f'[fixture-disk]\nhotTemp={limit}\n')
+                a.host.command('monitor')
+                self.assertEqual(a.marker('hot').exists(), hold)
+                if hold:
+                    a.disk(32)
+                    a.host.command('monitor')
+                    self.assert_commands(a, 'nocheck PAUSE')
+                    a.disk(29)
+                    a.host.command('monitor')
+                self.assert_commands(a, 'nocheck PAUSE', 'check resume')
+
     def test_heat_during_background_pause_must_clear_resume_threshold(self):
         for task in ('backup', 'mover'):
             for first in ('task', 'heat', 'both'):

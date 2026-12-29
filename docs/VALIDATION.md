@@ -1,5 +1,11 @@
 # Parity Check Tuning Plus validation
 
+## Stable release 2026.12.29.02
+
+The stable candidate contains the runtime from dev `f10766f`. The Unraid 7.4.1 fixture exercises SMART settings, Scheduler activation, configuration and cron persistence, validation failures, and recovery on retry. Temperature cases cover per-device limits, backup pauses, changes during a shutdown warning and report measurements.
+
+The tests use simulated native commands. Physical Unraid confirmation is pending. Two overlapping web commands can finish in reverse order. Use one tab and wait for Apply to finish before submitting another change.
+
 ## Stable release 2026.12.23.21
 
 The stable candidate includes dev `fa663f6`. The 138-file package is byte-identical to development build 2026.12.23.20. Windows and Linux reproduced the same stable installer, snapshot, archive, MD5 and SHA256 files. Archive SHA256 is `7b0060a5ae65d34585486716b49e42289d52111da24e471ba1a90d92ce46ba72`.

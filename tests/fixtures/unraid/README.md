@@ -7,3 +7,5 @@ The tests use these parsers to exercise Unraid's translation-before-evaluation o
 The SMTP regression runs the POST validation block from Unraid 7.4.1's `local_prepend.php` before dispatching the real handler. The harness supplies an isolated state file and replaces host logging. The original fixture stays byte-identical.
 
 The installation tests invoke Unraid 7.4.1's `StartCommand.php` with a fixed `parity_history` request against a temporary plugin tree. Native include files and configuration are simulated.
+
+The runtime tests redirect the boot paths in a temporary copy of Unraid 7.4.1's CustomMerge.php. The temperature tests compare Plus with a native merge performed after reading the disk and array state, including a second read in the same process.

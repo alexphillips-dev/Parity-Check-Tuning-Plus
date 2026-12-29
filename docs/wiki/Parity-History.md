@@ -1,6 +1,6 @@
 # Parity history
 
-> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.29.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
 
 Open History on Main or under **Settings > Scheduler**. Plus merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
 
@@ -44,7 +44,7 @@ All row formats require valid calendar dates. An unknown check suffix remains vi
 
 The average speed, last passed check and trends use completed, identifiable full parity checks in the filtered history with positive runtime. Full checks that completed with errors contribute to averages. Only passed checks count for the last pass. Read checks, partial operations, rebuilds, syncs, clears, cancellations and older entries without an action are excluded. Missing measurements are omitted from each average.
 
-Start with **All sizes** or select one array size for a like-for-like comparison. Connecting lines and the latest change require adjacent measurements with the same known size. Stable 2026.12.23.21 applies its size selector only to the chart.
+Start with **All sizes** or select one array size for a like-for-like comparison. Connecting lines and the latest change require adjacent measurements with the same known size.
 
 Each new operation tracked by Plus shows the Unraid versions observed during active work. A check that continues across an upgrade can show more than one version and matches either version filter. **Not recorded** covers missing or invalid version information. Plus never assigns the current release to old rows.
 
@@ -82,7 +82,7 @@ The `analyze` CLI command saves eligible completion annotations and can apply co
 
 ## Input and accounting safeguards
 
-Stable `2026.12.23.21` supports four- through ten-field rows. Four-field rows require a valid year and timestamp. Malformed duration/size/date rows are skipped, and displayed text is escaped. Duplicate pause/stop/restart observations count each kernel segment only once; duplicate resume observations do not add increments. The initial correction policy is retained if terminal metadata clears its flag. Corrupt progress is preserved for diagnosis and cannot take ownership of native finish notifications.
+Stable `2026.12.29.02` supports four- through ten-field rows. Four-field rows require a valid year and timestamp. Malformed duration/size/date rows are skipped, and displayed text is escaped. Duplicate pause/stop/restart observations count each kernel segment only once; duplicate resume observations do not add increments. The initial correction policy is retained if terminal metadata clears its flag. Corrupt progress is preserved for diagnosis and cannot take ownership of native finish notifications.
 
 Valid older progress annotations remain compatible. Partial-check diagnostic records are kept separate from full-check history even if a running marker has been lost: analysis saves those records for diagnosis without claiming a full-array completion or invoking completion shutdown.
 

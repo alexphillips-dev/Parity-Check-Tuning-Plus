@@ -130,8 +130,7 @@ switch (strtolower($command)) {
 	
     case 'apply-settings':
     case 'defaults':
-        $request = $command === 'defaults' ? null : json_decode($argv[2] ?? '', true);
-        $ok = ($command === 'defaults' || is_array($request)) && pctApplySettings($request);
+        $ok = pctApplySettings($command === 'defaults' ? null : ($argv[2] ?? ''));
         $message = !$ok ? pctT('Settings could not be activated. Check the current schedule and system log.')
             : ($command === 'defaults' ? pctT('Settings reset to default values') : pctT('Settings saved and schedule activated'));
         parityTuningPlusLogger($message);
@@ -2001,35 +2000,54 @@ function updateCronEntries($force = false) {
     });
 }
 
-function pctApplySettings(?array $request) {
-    return pctWithStateLock(PARITY_TUNING_PLUS_CRON_FILE . '.lock', static function () use ($request) {
-        global $parityTuningPlusCfg;
-        if (!pctRecoverSchedule()) return false;
-        $defaultsText = @file_get_contents(PARITY_TUNING_PLUS_DEFAULTS_FILE);
-        if ($defaultsText === false) return false;
-        $defaults = parse_ini_string($defaultsText);
-        if (!is_array($defaults)) return false;
-
-        $text = $defaultsText;
-        $candidate = $defaults;
-        if ($request !== null) {
-            $text = is_file(PARITY_TUNING_PLUS_CFG_FILE) ? @file_get_contents(PARITY_TUNING_PLUS_CFG_FILE) : '';
-            if ($text === false || !$request) return false;
-            $saved = pctParseSettings($text);
-            if (!is_array($saved)) return false;
-            $candidate = array_replace($defaults, $saved);
-            $settings = pctSettingsInput($request, $defaults, $candidate);
-            if ($settings === false) return false;
-            $text = pctConfigWithSettings($text, $settings);
-            $candidate = array_replace($candidate, $settings);
+// update.php reloads the page even when the child command fails. Keep only
+// the last activation failure in RAM, ordered by the same lock as the save.
+function pctApplySettings(?string $payload) {
+    $entered = false;
+    $ok = pctWithStateLock(PARITY_TUNING_PLUS_CRON_FILE . '.lock', static function () use ($payload, &$entered) {
+        $entered = true;
+        try {
+            $request = $payload === null ? null : json_decode($payload, true);
+            $saved = ($payload === null || is_array($request)) && pctApplySettingsLocked($request);
+        } catch (Throwable $error) {
+            parityTuningPlusLogger('Settings activation failed: ' . get_class($error));
+            $saved = false;
         }
-
-        $previous = $parityTuningPlusCfg;
-        $parityTuningPlusCfg = pctNormalizeConfig($candidate);
-        if (pctUpdateCronEntriesLocked($text)) return true;
-        $parityTuningPlusCfg = $previous;
-        return false;
+        if ($saved) parityTuningPlusDeleteFile(PARITY_TUNING_PLUS_SETTINGS_FAILED);
+        else pctAtomicStateWrite(PARITY_TUNING_PLUS_SETTINGS_FAILED, "1\n");
+        return $saved;
     });
+    if (!$entered) pctAtomicStateWrite(PARITY_TUNING_PLUS_SETTINGS_FAILED, "1\n");
+    return $ok;
+}
+
+function pctApplySettingsLocked(?array $request) {
+    global $parityTuningPlusCfg;
+    if (!pctRecoverSchedule()) return false;
+    $defaultsText = @file_get_contents(PARITY_TUNING_PLUS_DEFAULTS_FILE);
+    if ($defaultsText === false) return false;
+    $defaults = parse_ini_string($defaultsText);
+    if (!is_array($defaults)) return false;
+
+    $text = $defaultsText;
+    $candidate = $defaults;
+    if ($request !== null) {
+        $text = is_file(PARITY_TUNING_PLUS_CFG_FILE) ? @file_get_contents(PARITY_TUNING_PLUS_CFG_FILE) : '';
+        if ($text === false || !$request) return false;
+        $saved = pctParseSettings($text);
+        if (!is_array($saved)) return false;
+        $candidate = array_replace($defaults, $saved);
+        $settings = pctSettingsInput($request, $defaults, $candidate);
+        if ($settings === false) return false;
+        $text = pctConfigWithSettings($text, $settings);
+        $candidate = array_replace($candidate, $settings);
+    }
+
+    $previous = $parityTuningPlusCfg;
+    $parityTuningPlusCfg = pctNormalizeConfig($candidate);
+    if (pctUpdateCronEntriesLocked($text)) return true;
+    $parityTuningPlusCfg = $previous;
+    return false;
 }
 
 function pctConfigWithSettings($text, array $settings) {

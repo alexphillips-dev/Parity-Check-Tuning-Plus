@@ -139,8 +139,9 @@ class Regressions(unittest.TestCase):
         require HARNESS;
         eval(pctFixtureFunctions($base.'/parity.check.tuning.plus.helpers.php',['pctAtomicStateWrite']));
         $parityTuningPlusCfg=['parityTuningPlusHeat'=>'1','parityTuningPlusHeatHigh'=>'3','parityTuningPlusHeatLow'=>'8'];
-        $dynamixCfg=['display'=>['hot'=>45]];
-        $disks=['parity'=>['temp'=>44],'disk1'=>['temp'=>30],'cache'=>['temp'=>99]];
+        define('CONFIG_DIR',$fixture);
+        define('PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE',$fixture.'/disks.ini');
+        file_put_contents(PARITY_TUNING_PLUS_EMHTTP_DISKS_FILE,"[parity]\ntemp=44\n[disk1]\ntemp=30\n[cache]\ntemp=99\n");
         $var=['sbSynced'=>'100','sbSynced2'=>'101','mdResyncAction'=>'check P','mdResyncSize'=>'1000','mdResyncCorr'=>'0'];
         $hot=pctHotArrayDrives();
         $recorded=pctRecordHeatPause(implode(' ',$hot));

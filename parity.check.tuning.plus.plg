@@ -2,10 +2,10 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name "parity.check.tuning.plus">
 <!ENTITY author "alexphillips-dev">
-<!ENTITY version "2026.12.23.21">
+<!ENTITY version "2026.12.29.02">
 <!ENTITY branch "main">
-<!ENTITY md5 "25904cfa1e034240124b2101d615b015">
-<!ENTITY sha256 "7b0060a5ae65d34585486716b49e42289d52111da24e471ba1a90d92ce46ba72">
+<!ENTITY md5 "133b1b71c393c37e4ecfe5df71c69972">
+<!ENTITY sha256 "57e702f471bc061780c1d7a20eebb1ff52aeee540074d385b1f29402ead9e74a">
 <!ENTITY launch "Settings/Scheduler">
 <!ENTITY plugin "parity.check.tuning.plus">
 <!ENTITY plugdir "/usr/local/emhttp/plugins/&plugin;">
@@ -19,6 +19,14 @@
         support="https://forums.unraid.net/topic/201158-plugin-parity-check-tuning-plus/">
 <multiLanguage>true</multiLanguage>
 <CHANGES>
+### 2026.12.29.02
+
+- Save Scheduler changes with temperature protection enabled on hosts with custom SMART settings.
+- Show a persistent warning when Apply or Defaults fails. A successful save or reboot clears the warning.
+- Match warning and critical limits by disk ID for validation, monitoring, status and reports. Respect disabled limits.
+- Use current disk limits after mover or backup pauses and recheck critical limits after the shutdown warning.
+- Retain existing Plus preferences. Hard-refresh the webGUI and re-enter unsaved changes. Use one tab and let each save finish.
+
 ### 2026.12.23.21
 
 - Start CLI and scheduled checks once and wait up to 30 seconds for progress. Distinguish command failures, unconfirmed starts and tracking problems.
@@ -512,6 +520,7 @@ if [ -L /usr/local/bin/parity.check.plus ] &amp;&amp;
   rm -f /usr/local/bin/parity.check.plus
 fi
 removepkg "&plugin;-&version;"
+rm -f -- "/var/run/&plugin;.settings-failed"
 for catalog in /usr/local/emhttp/languages/*/paritychecktuningplus.dot; do
   rm -f -- "$catalog"
 done

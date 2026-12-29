@@ -52,6 +52,9 @@ function parse_plugin($catalog) {
         self.write(self.root / "usr/local/emhttp/webGui/include/Helpers.php", helpers)
         self.write(self.root / "usr/local/emhttp/webGui/include/Translations.php", translations)
         self.write(self.root / "usr/local/emhttp/plugins/dynamix/include/Wrappers.php", "<?php\n")
+        merge = (ROOT/'tests/fixtures/unraid/CustomMerge.php').read_text()
+        self.write(self.root/'usr/local/emhttp/webGui/include/CustomMerge.php',
+                   merge.replace('/boot/', self.root.as_posix() + '/boot/'))
         cron = self.root / "usr/local/sbin/update_cron"
         self.write(cron, '#!/bin/sh\necho called >> "$PCT_PLUS_FIXTURE/cron-calls"\n')
         cron.chmod(0o755)

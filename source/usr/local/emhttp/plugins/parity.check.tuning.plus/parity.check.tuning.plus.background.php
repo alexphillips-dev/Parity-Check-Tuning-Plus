@@ -84,9 +84,9 @@ function isBackupRunning() {
 }
 
 function pctHotArrayDrives() {
-    global $parityTuningPlusCfg, $dynamixCfg, $disks;
+    global $parityTuningPlusCfg;
     if (($parityTuningPlusCfg['parityTuningPlusHeat'] ?? '0') !== '1') return [];
-    return array_keys(pctArrayTemperatures($disks, $dynamixCfg['display'] ?? [], $parityTuningPlusCfg)['hot']);
+    return array_keys(pctReadArrayTemperatures($parityTuningPlusCfg)['hot']);
 }
 
 function pctPauseOperation(array $var) {

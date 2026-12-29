@@ -54,6 +54,7 @@ define('PARITY_TUNING_PLUS_MANUAL_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'ma
 define('PARITY_TUNING_PLUS_MANUAL_PAUSE', PARITY_TUNING_PLUS_FILE_PREFIX . 'manual-pause');
 define('PARITY_TUNING_PLUS_WINDOW_PAUSE', PARITY_TUNING_PLUS_FILE_PREFIX . 'window-pause');
 define('PARITY_TUNING_PLUS_SETTINGS_PENDING', PARITY_TUNING_PLUS_FILE_PREFIX . 'settings-pending');
+define('PARITY_TUNING_PLUS_SETTINGS_FAILED', '/var/run/parity.check.tuning.plus.settings-failed');
 define('PARITY_TUNING_PLUS_INCREMENT_FILE',  PARITY_TUNING_PLUS_FILE_PREFIX . 'increment');// Present when within increment times
 define('PARITY_TUNING_PLUS_MOVER_FILE',     PARITY_TUNING_PLUS_FILE_PREFIX . 'mover');	 // Present when paused because mover is running
 define('PARITY_TUNING_PLUS_BACKUP_FILE',    PARITY_TUNING_PLUS_FILE_PREFIX . 'backup');	// Present when paused because CA Backup is running

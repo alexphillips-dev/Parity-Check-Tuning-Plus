@@ -1,6 +1,18 @@
 # Release notes
 
-> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.29.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
+
+## 2026.12.29.02 stable
+
+- Save Scheduler changes with custom SMART settings and keep a failed-save warning visible after reload. See [troubleshooting](Troubleshooting#scheduler-settings-return-to-their-previous-values).
+- Respect [per-disk temperature limits](Temperature-Management) in settings, reports, background pause recovery and the final critical shutdown check.
+- Update in Plugins, hard-refresh the webGUI and re-enter any unsaved changes. Use one settings tab and wait for Apply to finish.
+- [Full stable release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.29.02.md)
+
+## 2026.12.29.01 development
+
+- Save settings with temperature protection enabled on hosts with custom SMART settings. Review [per-disk limits](Temperature-Management) and re-enter unsaved changes.
+- A failed Apply or Defaults leaves a warning on the settings page. See [troubleshooting](Troubleshooting#scheduler-settings-return-to-their-previous-values) and the [development release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/releases/2026.12.29.01.md).
 
 ## 2026.12.23.21 stable
 

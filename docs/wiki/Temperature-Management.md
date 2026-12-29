@@ -1,6 +1,6 @@
 # Temperature management
 
-> Stable release: **2026.12.23.21** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.20**
+> Stable release: **2026.12.29.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.29.01**
 
 ## Relative thresholds
 
@@ -16,6 +16,8 @@ Plus labels all three offsets in Celsius, including on Fahrenheit hosts. With he
 Both offsets must be below the lowest enabled array disk warning limit. If a drive limit later drops below a saved offset, Plus keeps a usable pause point where possible. It uses the 3 °C and 8 °C defaults where they fit. For very low limits it can pause at the native warning and resume below the pause point. Check the offsets after changing native warning limits.
 
 Explicit nonnegative per-drive limits take precedence. Zero disables that limit. Negative per-drive values inherit native NVMe-reported limits, SSD overrides, or general Unraid limits. Malformed offsets use shipped defaults in memory, and overlapping saved offsets use a safer resume threshold. Valid drive entries remain eligible for critical checks when another record is malformed.
+
+Stable release 2026.12.29.02 reads warning and critical overrides by disk ID on every check. Global SMART notification preferences are independent. If Plus cannot parse the per-disk configuration, it rejects saves requiring those limits, holds automatic heat-controlled resumes and cannot confirm a critical shutdown. A malformed individual limit leaves the independent limit and other valid disks available. Correct the native settings before relying on temperature protection.
 
 ## Pause/resume
 

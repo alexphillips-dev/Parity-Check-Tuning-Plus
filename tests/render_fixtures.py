@@ -119,6 +119,8 @@ function my_scale($value,&$unit,$precision){$unit='B';return (string)round($valu
     disks = fixture.root/'var/local/emhttp/disks.ini'
     saved_disks = disks.read_bytes()
     for cumulative in (0,1):
+        if cumulative:
+            fixture.write(fixture.root/'var/run'/f'{fixture.plugin.name}.settings-failed','1\n')
         disks.write_bytes(saved_disks if cumulative else b'[parity]\nstatus="DISK_NP_DSBL"\n')
         fixture.write(fixture.root/'boot/config/plugins/dynamix/dynamix.cfg',f'[parity]\ncumulative="{cumulative}"\n')
         result=subprocess.run(['php','-d','short_open_tag=1',str(ROOT/'tests/render_page.php'),'en_US',

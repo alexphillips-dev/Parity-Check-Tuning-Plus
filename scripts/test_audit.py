@@ -38,7 +38,6 @@ class Audit(unittest.TestCase):
             text = text.replace('sleep ($sleepTime);', 'usleep(1);')
             text = text.replace('loadVars($attempt ? 1 : 0);', 'loadVars(); // fixture start poll')
             path.write_text(text)
-        self.host.write(self.root/'usr/local/emhttp/webGui/include/CustomMerge.php', '<?php\n')
         self.host.write(self.root/'sbin/shutdown', '#!/bin/sh\nprintf "%s\\n" "$*" >> "$PCT_PLUS_FIXTURE/shutdown-calls"\n')
         (self.root/'sbin/shutdown').chmod(0o755)
         self.host.write(self.root/'usr/local/sbin/mdcmd', '#!/bin/sh\necho "$PCT_PLUS_START_ID" > "$PCT_PLUS_FIXTURE/var/run/parity.check.tuning.plus.mdcmd.lock"\nprintf "%s\\n" "$*" >> "$PCT_PLUS_FIXTURE/mdcmd-calls"\n')
@@ -503,6 +502,20 @@ sed -i 's/sbSynced="1793700000"/sbSynced="1793702000"/' "$PCT_PLUS_FIXTURE/var/l
         self.main.write_text(text)
         self.host.command('monitor')
         self.assertFalse((self.root/'shutdown-calls').exists())
+
+    def test_critical_shutdown_rechecks_smart_override_after_warning(self):
+        self.disk(50)
+        self.configure({'parityTuningPlusHeatShutdown':'1'})
+        smart = self.root/'boot/config/smart-one.cfg'
+        smart.write_text('[fixture-disk]\nmaxTemp="51"\n')
+        delay = "sendNotification(pctT('Array shutdown'), $msg, 'alert');\n    usleep(1);"
+        self.assertIn(delay, self.main.read_text())
+        self.main.write_text(self.main.read_text().replace(delay, delay + '\n    file_put_contents('
+            + json.dumps(str(smart)) + ', "[fixture-disk]\nmaxTemp=0\n");'))
+        self.host.command('monitor')
+        self.assertIn('maxTemp=0', smart.read_text(), 'Must reach the warning before disabling the limit')
+        self.assertFalse((self.root/'shutdown-calls').exists())
+        self.assertFalse(self.marker('critical').exists())
 
     def test_critical_shutdown_rechecks_native_disk_snapshot_after_warning(self):
         self.active()
@@ -1807,6 +1820,26 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         self.assertNotEqual(self.marker('cron').read_bytes(),prior)
         self.assertFalse(self.marker('increment').exists())
 
+    def test_settings_error_survives_reload_until_success(self):
+        page = 'Parity.check.tuning.plus.page'
+        warning = 'Settings could not be activated. Check the current schedule and system log.'
+        marker = self.root/'var/run'/f'{PLUGIN}.settings-failed'
+        before = self.host.cfg.read_bytes()
+        self.assertNotIn(warning, self.render(page))
+        for payload in ['null','{"parityTuningPlusResumeMinute":"60"}']:
+            self.host.command('apply-settings', expected_status=1, arguments=(payload,))
+            self.assertEqual(marker.read_text(), '1\n')
+            self.assertEqual(self.host.cfg.read_bytes(), before)
+            self.assertIn(warning, self.render(page))
+        self.host.command('config')
+        self.assertIn(warning, self.render(page))
+        self.host.command('defaults')
+        self.assertNotIn(warning, self.render(page))
+        (self.config/f'{PLUGIN}.cron.lock').unlink()
+        (self.config/f'{PLUGIN}.cron.lock').mkdir()
+        self.host.command('defaults', expected_status=1)
+        self.assertIn(warning, self.render(page))
+
     def test_apply_and_defaults_commit_only_after_cron_activation(self):
         self.configure({'parityTuningPlusFrequency':'2','parityTuningPlusResumeDay':'2'})
         self.host.command('config')
@@ -1825,7 +1858,9 @@ function mk_option_check($s,$v,$l){return mk_option($s,$v,$l);}
         self.assertEqual(self.host.cfg.read_bytes(), saved)
         self.assertEqual(self.marker('cron').read_bytes(), prior)
         self.assertEqual((self.root/'cron-calls').read_text().splitlines(), ['called'] * 5)
+        self.assertIn('pct-settings-error', self.render('Parity.check.tuning.plus.page'))
         self.host.command('apply-settings', arguments=request)
+        self.assertNotIn('pct-settings-error', self.render('Parity.check.tuning.plus.page'))
         self.assertEqual(self.host.helper('$parityTuningPlusCfg["parityTuningPlusResumeDay"]'), '4')
         self.assertIn('15 0 * * 4 ', self.marker('cron').read_text())
         before = self.host.cfg.read_bytes()

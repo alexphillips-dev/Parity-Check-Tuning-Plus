@@ -460,6 +460,10 @@ $(function() {
        value="apply-settings">
 <input type="hidden" name="#arg[2]">
 
+<?if (is_file(PARITY_TUNING_PLUS_SETTINGS_FAILED)):?>
+<p class="warning pct-settings-error" role="alert"><?=pctH('Settings could not be activated. Check the current schedule and system log.')?></p>
+<?endif;?>
+
 <?=pctHelp('parity_tuning_plus_explain_plug')?>
 
 <div>
